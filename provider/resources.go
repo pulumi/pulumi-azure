@@ -289,6 +289,7 @@ var moduleMap = map[string]string{
 	"graph":                   azureGraph,
 	"hdinsight":               azureHdInsight,
 	"healthcare":              azureHealthcare,
+	"horizondb":               "HorizonDB",
 	"hpc":                     azureHpc,
 	// Ignored: azureHsm. The only token is "azurerm_dedicated_hardware_security_module".
 	"hybrid":              azureHybrid,
