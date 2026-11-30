@@ -162,8 +162,8 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var adminGroupMember = new GroupMember("adminGroupMember", GroupMemberArgs.builder()
- *             .groupObjectId(dcAdmins.objectId())
- *             .memberObjectId(admin.objectId())
+ *             .groupObjectId(dcAdmins.get("objectId"))
+ *             .memberObjectId(admin.get("objectId"))
  *             .build());
  * 
  *         var example = new ServicePrincipal("example", ServicePrincipalArgs.builder()

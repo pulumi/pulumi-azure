@@ -250,9 +250,9 @@ class ActiveRoleAssignment(pulumi.CustomResource):
                  justification: pulumi.Input[Optional[_builtins.str]] = None,
                  principal_id: pulumi.Input[Optional[_builtins.str]] = None,
                  role_definition_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 schedule: pulumi.Input[Optional[Union['ActiveRoleAssignmentScheduleArgs', 'ActiveRoleAssignmentScheduleArgsDict', 'outputs.ActiveRoleAssignmentSchedule']]] = None,
+                 schedule: pulumi.Input[Optional[Union['ActiveRoleAssignmentScheduleArgs', 'ActiveRoleAssignmentScheduleArgsDict']]] = None,
                  scope: pulumi.Input[Optional[_builtins.str]] = None,
-                 ticket: pulumi.Input[Optional[Union['ActiveRoleAssignmentTicketArgs', 'ActiveRoleAssignmentTicketArgsDict', 'outputs.ActiveRoleAssignmentTicket']]] = None,
+                 ticket: pulumi.Input[Optional[Union['ActiveRoleAssignmentTicketArgs', 'ActiveRoleAssignmentTicketArgsDict']]] = None,
                  __props__=None):
         """
         Manages a PIM Active Role Assignment.
@@ -264,7 +264,7 @@ class ActiveRoleAssignment(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_azure as azure
-        import pulumiverse_time as time
+        import pulumi_time as time
 
         primary = azure.core.get_subscription()
         example = azure.core.get_client_config()
@@ -275,7 +275,7 @@ class ActiveRoleAssignment(pulumi.CustomResource):
             role_definition_id=f"{primary.id}{example_get_role_definition.id}",
             principal_id=example.object_id,
             schedule={
-                "start_date_time": example_static.rfc3339,
+                "start_date_time": example_static["rfc3339"],
                 "expiration": {
                     "duration_hours": 8,
                 },
@@ -292,7 +292,7 @@ class ActiveRoleAssignment(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_azure as azure
-        import pulumiverse_time as time
+        import pulumi_time as time
 
         example = azure.core.get_client_config()
         example_get_role_definition = azure.authorization.get_role_definition(name="Reader")
@@ -303,7 +303,7 @@ class ActiveRoleAssignment(pulumi.CustomResource):
             role_definition_id=example_get_role_definition.id,
             principal_id=example.object_id,
             schedule={
-                "start_date_time": example_static.rfc3339,
+                "start_date_time": example_static["rfc3339"],
                 "expiration": {
                     "duration_hours": 8,
                 },
@@ -338,9 +338,9 @@ class ActiveRoleAssignment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] justification: The justification for the role assignment. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] principal_id: Object ID of the principal for this role assignment. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] role_definition_id: The role definition ID for this role assignment. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['ActiveRoleAssignmentScheduleArgs', 'ActiveRoleAssignmentScheduleArgsDict', 'outputs.ActiveRoleAssignmentSchedule']] schedule: A `schedule` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['ActiveRoleAssignmentScheduleArgs', 'ActiveRoleAssignmentScheduleArgsDict']] schedule: A `schedule` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] scope: The scope for this role assignment, should be a valid resource ID. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['ActiveRoleAssignmentTicketArgs', 'ActiveRoleAssignmentTicketArgsDict', 'outputs.ActiveRoleAssignmentTicket']] ticket: A `ticket` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['ActiveRoleAssignmentTicketArgs', 'ActiveRoleAssignmentTicketArgsDict']] ticket: A `ticket` block as defined below. Changing this forces a new resource to be created.
         """
         ...
     @overload
@@ -358,7 +358,7 @@ class ActiveRoleAssignment(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_azure as azure
-        import pulumiverse_time as time
+        import pulumi_time as time
 
         primary = azure.core.get_subscription()
         example = azure.core.get_client_config()
@@ -369,7 +369,7 @@ class ActiveRoleAssignment(pulumi.CustomResource):
             role_definition_id=f"{primary.id}{example_get_role_definition.id}",
             principal_id=example.object_id,
             schedule={
-                "start_date_time": example_static.rfc3339,
+                "start_date_time": example_static["rfc3339"],
                 "expiration": {
                     "duration_hours": 8,
                 },
@@ -386,7 +386,7 @@ class ActiveRoleAssignment(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_azure as azure
-        import pulumiverse_time as time
+        import pulumi_time as time
 
         example = azure.core.get_client_config()
         example_get_role_definition = azure.authorization.get_role_definition(name="Reader")
@@ -397,7 +397,7 @@ class ActiveRoleAssignment(pulumi.CustomResource):
             role_definition_id=example_get_role_definition.id,
             principal_id=example.object_id,
             schedule={
-                "start_date_time": example_static.rfc3339,
+                "start_date_time": example_static["rfc3339"],
                 "expiration": {
                     "duration_hours": 8,
                 },
@@ -445,9 +445,9 @@ class ActiveRoleAssignment(pulumi.CustomResource):
                  justification: pulumi.Input[Optional[_builtins.str]] = None,
                  principal_id: pulumi.Input[Optional[_builtins.str]] = None,
                  role_definition_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 schedule: pulumi.Input[Optional[Union['ActiveRoleAssignmentScheduleArgs', 'ActiveRoleAssignmentScheduleArgsDict', 'outputs.ActiveRoleAssignmentSchedule']]] = None,
+                 schedule: pulumi.Input[Optional[Union['ActiveRoleAssignmentScheduleArgs', 'ActiveRoleAssignmentScheduleArgsDict']]] = None,
                  scope: pulumi.Input[Optional[_builtins.str]] = None,
-                 ticket: pulumi.Input[Optional[Union['ActiveRoleAssignmentTicketArgs', 'ActiveRoleAssignmentTicketArgsDict', 'outputs.ActiveRoleAssignmentTicket']]] = None,
+                 ticket: pulumi.Input[Optional[Union['ActiveRoleAssignmentTicketArgs', 'ActiveRoleAssignmentTicketArgsDict']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -484,9 +484,9 @@ class ActiveRoleAssignment(pulumi.CustomResource):
             principal_id: pulumi.Input[Optional[_builtins.str]] = None,
             principal_type: pulumi.Input[Optional[_builtins.str]] = None,
             role_definition_id: pulumi.Input[Optional[_builtins.str]] = None,
-            schedule: pulumi.Input[Optional[Union['ActiveRoleAssignmentScheduleArgs', 'ActiveRoleAssignmentScheduleArgsDict', 'outputs.ActiveRoleAssignmentSchedule']]] = None,
+            schedule: pulumi.Input[Optional[Union['ActiveRoleAssignmentScheduleArgs', 'ActiveRoleAssignmentScheduleArgsDict']]] = None,
             scope: pulumi.Input[Optional[_builtins.str]] = None,
-            ticket: pulumi.Input[Optional[Union['ActiveRoleAssignmentTicketArgs', 'ActiveRoleAssignmentTicketArgsDict', 'outputs.ActiveRoleAssignmentTicket']]] = None) -> 'ActiveRoleAssignment':
+            ticket: pulumi.Input[Optional[Union['ActiveRoleAssignmentTicketArgs', 'ActiveRoleAssignmentTicketArgsDict']]] = None) -> 'ActiveRoleAssignment':
         """
         Get an existing ActiveRoleAssignment resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -498,9 +498,9 @@ class ActiveRoleAssignment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] principal_id: Object ID of the principal for this role assignment. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] principal_type: Type of principal to which the role will be assigned.
         :param pulumi.Input[_builtins.str] role_definition_id: The role definition ID for this role assignment. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['ActiveRoleAssignmentScheduleArgs', 'ActiveRoleAssignmentScheduleArgsDict', 'outputs.ActiveRoleAssignmentSchedule']] schedule: A `schedule` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['ActiveRoleAssignmentScheduleArgs', 'ActiveRoleAssignmentScheduleArgsDict']] schedule: A `schedule` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] scope: The scope for this role assignment, should be a valid resource ID. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['ActiveRoleAssignmentTicketArgs', 'ActiveRoleAssignmentTicketArgsDict', 'outputs.ActiveRoleAssignmentTicket']] ticket: A `ticket` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['ActiveRoleAssignmentTicketArgs', 'ActiveRoleAssignmentTicketArgsDict']] ticket: A `ticket` block as defined below. Changing this forces a new resource to be created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 

@@ -331,7 +331,7 @@ class DiscoveryWorkspace(pulumi.CustomResource):
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DiscoveryWorkspaceScopeArgs', 'DiscoveryWorkspaceScopeArgsDict', 'outputs.DiscoveryWorkspaceScope']]]]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DiscoveryWorkspaceScopeArgs', 'DiscoveryWorkspaceScopeArgsDict']]]]] = None,
                  sku: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  workspace_roots: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -396,7 +396,7 @@ class DiscoveryWorkspace(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] location: Specifies the Azure Region where the Discovery resource is created. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: Specifies the name of the Discovery workspace. Must be 4-64 characters long, start with a letter, and contain only letters, numbers, and hyphens (no consecutive hyphens). Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] resource_group_name: Specifies the name of the Resource Group where the Storage Discovery Workspace should exist. Changing this forces a new resource to be created.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DiscoveryWorkspaceScopeArgs', 'DiscoveryWorkspaceScopeArgsDict', 'outputs.DiscoveryWorkspaceScope']]]] scopes: One or more `scope` blocks as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DiscoveryWorkspaceScopeArgs', 'DiscoveryWorkspaceScopeArgsDict']]]] scopes: One or more `scope` blocks as defined below.
                
                > **Note:** A maximum of 10 scopes are supported.
                
@@ -488,7 +488,7 @@ class DiscoveryWorkspace(pulumi.CustomResource):
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DiscoveryWorkspaceScopeArgs', 'DiscoveryWorkspaceScopeArgsDict', 'outputs.DiscoveryWorkspaceScope']]]]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DiscoveryWorkspaceScopeArgs', 'DiscoveryWorkspaceScopeArgsDict']]]]] = None,
                  sku: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  workspace_roots: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -529,7 +529,7 @@ class DiscoveryWorkspace(pulumi.CustomResource):
             location: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-            scopes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DiscoveryWorkspaceScopeArgs', 'DiscoveryWorkspaceScopeArgsDict', 'outputs.DiscoveryWorkspaceScope']]]]] = None,
+            scopes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DiscoveryWorkspaceScopeArgs', 'DiscoveryWorkspaceScopeArgsDict']]]]] = None,
             sku: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             workspace_roots: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'DiscoveryWorkspace':
@@ -544,7 +544,7 @@ class DiscoveryWorkspace(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] location: Specifies the Azure Region where the Discovery resource is created. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: Specifies the name of the Discovery workspace. Must be 4-64 characters long, start with a letter, and contain only letters, numbers, and hyphens (no consecutive hyphens). Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] resource_group_name: Specifies the name of the Resource Group where the Storage Discovery Workspace should exist. Changing this forces a new resource to be created.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DiscoveryWorkspaceScopeArgs', 'DiscoveryWorkspaceScopeArgsDict', 'outputs.DiscoveryWorkspaceScope']]]] scopes: One or more `scope` blocks as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DiscoveryWorkspaceScopeArgs', 'DiscoveryWorkspaceScopeArgsDict']]]] scopes: One or more `scope` blocks as defined below.
                
                > **Note:** A maximum of 10 scopes are supported.
                

@@ -53,6 +53,7 @@ class KubernetesClusterNodePoolArgs:
                  priority: pulumi.Input[Optional[_builtins.str]] = None,
                  proximity_placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  scale_down_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 security: pulumi.Input[Optional['KubernetesClusterNodePoolSecurityArgs']] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                  spot_max_price: pulumi.Input[Optional[_builtins.float]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -93,7 +94,7 @@ class KubernetesClusterNodePoolArgs:
                
                > **NOTE:** A Windows Node Pool cannot have a `name` longer than 6 characters.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] node_labels: A map of Kubernetes labels which should be applied to nodes in this Node Pool.
-        :param pulumi.Input['KubernetesClusterNodePoolNodeNetworkProfileArgs'] node_network_profile: A `node_network_profile` block as documented below.
+        :param pulumi.Input['KubernetesClusterNodePoolNodeNetworkProfileArgs'] node_network_profile: A `node_network_profile` block as defined below.
         :param pulumi.Input[_builtins.bool] node_public_ip_enabled: Should each node have a Public IP Address? Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] node_public_ip_prefix_id: Resource ID for the Public IP Addresses Prefix for the nodes in this Node Pool. `node_public_ip_enabled` should be `true`. Changing this forces a new resource to be created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] node_taints: A list of Kubernetes taints which should be applied to nodes in the agent pool (e.g `key=value:NoSchedule`).
@@ -112,6 +113,9 @@ class KubernetesClusterNodePoolArgs:
                
                > **Note:** When setting `priority` to Spot - you must configure an `eviction_policy`, `spot_max_price` and add the applicable `node_labels` and `node_taints` [as per the Azure Documentation](https://docs.microsoft.com/azure/aks/spot-node-pool).
         :param pulumi.Input[_builtins.str] scale_down_mode: Specifies how the node pool should deal with scaled-down nodes. Allowed values are `Delete` and `Deallocate`. Defaults to `Delete`.
+        :param pulumi.Input['KubernetesClusterNodePoolSecurityArgs'] security: A `security` block as documented below.
+               
+               > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the Snapshot which should be used to create this Node Pool. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.float] spot_max_price: The maximum price you're willing to pay in USD per Virtual Machine. Valid values are `-1` (the current on-demand price for a Virtual Machine) or a positive value with up to five decimal places. Changing this forces a new resource to be created.
                
@@ -121,12 +125,12 @@ class KubernetesClusterNodePoolArgs:
                > At this time there's a bug in the AKS API where Tags for a Node Pool are not stored in the correct case - you may wish to use [`ignoreChanges`](https://www.pulumi.com/docs/intro/concepts/programming-model/#ignorechanges) functionality to ignore changes to the casing until this is fixed in the AKS API.
         :param pulumi.Input[_builtins.str] temporary_name_for_rotation: Specifies the name of the temporary node pool used to cycle the node pool when one of the relevant properties are updated.
         :param pulumi.Input[_builtins.bool] ultra_ssd_enabled: Used to specify whether the UltraSSD is enabled in the Node Pool. Defaults to `false`. See [the documentation](https://docs.microsoft.com/azure/aks/use-ultra-disks) for more information. Changing this property requires specifying `temporary_name_for_rotation`.
-        :param pulumi.Input['KubernetesClusterNodePoolUpgradeSettingsArgs'] upgrade_settings: A `upgrade_settings` block as documented below.
+        :param pulumi.Input['KubernetesClusterNodePoolUpgradeSettingsArgs'] upgrade_settings: A `upgrade_settings` block as defined below.
         :param pulumi.Input[_builtins.str] vm_size: The SKU which should be used for the Virtual Machines used in this Node Pool. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] vnet_subnet_id: The ID of the Subnet where this Node Pool should exist. Changing this property requires specifying `temporary_name_for_rotation`.
                
                > **NOTE:** A route table must be configured on this Subnet.
-        :param pulumi.Input['KubernetesClusterNodePoolWindowsProfileArgs'] windows_profile: A `windows_profile` block as documented below. Changing this forces a new resource to be created.
+        :param pulumi.Input['KubernetesClusterNodePoolWindowsProfileArgs'] windows_profile: A `windows_profile` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] workload_runtime: Used to specify the workload runtime. Allowed values are `KataVmIsolation`, `OCIContainer` and `WasmWasi`.
                
                > **Note:** `KataVmIsolation` requires `os_sku` to be set to `AzureLinux` and the selected VM size must support nested virtualization.
@@ -197,6 +201,8 @@ class KubernetesClusterNodePoolArgs:
             pulumi.set(__self__, "proximity_placement_group_id", proximity_placement_group_id)
         if scale_down_mode is not None:
             pulumi.set(__self__, "scale_down_mode", scale_down_mode)
+        if security is not None:
+            pulumi.set(__self__, "security", security)
         if snapshot_id is not None:
             pulumi.set(__self__, "snapshot_id", snapshot_id)
         if spot_max_price is not None:
@@ -453,7 +459,7 @@ class KubernetesClusterNodePoolArgs:
     @pulumi.getter(name="nodeNetworkProfile")
     def node_network_profile(self) -> pulumi.Input[Optional['KubernetesClusterNodePoolNodeNetworkProfileArgs']]:
         """
-        A `node_network_profile` block as documented below.
+        A `node_network_profile` block as defined below.
         """
         return pulumi.get(self, "node_network_profile")
 
@@ -612,6 +618,20 @@ class KubernetesClusterNodePoolArgs:
         pulumi.set(self, "scale_down_mode", value)
 
     @_builtins.property
+    @pulumi.getter
+    def security(self) -> pulumi.Input[Optional['KubernetesClusterNodePoolSecurityArgs']]:
+        """
+        A `security` block as documented below.
+
+        > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
+        """
+        return pulumi.get(self, "security")
+
+    @security.setter
+    def security(self, value: pulumi.Input[Optional['KubernetesClusterNodePoolSecurityArgs']]):
+        pulumi.set(self, "security", value)
+
+    @_builtins.property
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -679,7 +699,7 @@ class KubernetesClusterNodePoolArgs:
     @pulumi.getter(name="upgradeSettings")
     def upgrade_settings(self) -> pulumi.Input[Optional['KubernetesClusterNodePoolUpgradeSettingsArgs']]:
         """
-        A `upgrade_settings` block as documented below.
+        A `upgrade_settings` block as defined below.
         """
         return pulumi.get(self, "upgrade_settings")
 
@@ -717,7 +737,7 @@ class KubernetesClusterNodePoolArgs:
     @pulumi.getter(name="windowsProfile")
     def windows_profile(self) -> pulumi.Input[Optional['KubernetesClusterNodePoolWindowsProfileArgs']]:
         """
-        A `windows_profile` block as documented below. Changing this forces a new resource to be created.
+        A `windows_profile` block as defined below. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "windows_profile")
 
@@ -790,6 +810,7 @@ class _KubernetesClusterNodePoolState:
                  priority: pulumi.Input[Optional[_builtins.str]] = None,
                  proximity_placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  scale_down_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 security: pulumi.Input[Optional['KubernetesClusterNodePoolSecurityArgs']] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                  spot_max_price: pulumi.Input[Optional[_builtins.float]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -831,7 +852,7 @@ class _KubernetesClusterNodePoolState:
                > **NOTE:** A Windows Node Pool cannot have a `name` longer than 6 characters.
         :param pulumi.Input[_builtins.str] node_image_version: The current node image version running on this Node Pool.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] node_labels: A map of Kubernetes labels which should be applied to nodes in this Node Pool.
-        :param pulumi.Input['KubernetesClusterNodePoolNodeNetworkProfileArgs'] node_network_profile: A `node_network_profile` block as documented below.
+        :param pulumi.Input['KubernetesClusterNodePoolNodeNetworkProfileArgs'] node_network_profile: A `node_network_profile` block as defined below.
         :param pulumi.Input[_builtins.bool] node_public_ip_enabled: Should each node have a Public IP Address? Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] node_public_ip_prefix_id: Resource ID for the Public IP Addresses Prefix for the nodes in this Node Pool. `node_public_ip_enabled` should be `true`. Changing this forces a new resource to be created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] node_taints: A list of Kubernetes taints which should be applied to nodes in the agent pool (e.g `key=value:NoSchedule`).
@@ -850,6 +871,9 @@ class _KubernetesClusterNodePoolState:
                
                > **Note:** When setting `priority` to Spot - you must configure an `eviction_policy`, `spot_max_price` and add the applicable `node_labels` and `node_taints` [as per the Azure Documentation](https://docs.microsoft.com/azure/aks/spot-node-pool).
         :param pulumi.Input[_builtins.str] scale_down_mode: Specifies how the node pool should deal with scaled-down nodes. Allowed values are `Delete` and `Deallocate`. Defaults to `Delete`.
+        :param pulumi.Input['KubernetesClusterNodePoolSecurityArgs'] security: A `security` block as documented below.
+               
+               > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the Snapshot which should be used to create this Node Pool. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.float] spot_max_price: The maximum price you're willing to pay in USD per Virtual Machine. Valid values are `-1` (the current on-demand price for a Virtual Machine) or a positive value with up to five decimal places. Changing this forces a new resource to be created.
                
@@ -859,12 +883,12 @@ class _KubernetesClusterNodePoolState:
                > At this time there's a bug in the AKS API where Tags for a Node Pool are not stored in the correct case - you may wish to use [`ignoreChanges`](https://www.pulumi.com/docs/intro/concepts/programming-model/#ignorechanges) functionality to ignore changes to the casing until this is fixed in the AKS API.
         :param pulumi.Input[_builtins.str] temporary_name_for_rotation: Specifies the name of the temporary node pool used to cycle the node pool when one of the relevant properties are updated.
         :param pulumi.Input[_builtins.bool] ultra_ssd_enabled: Used to specify whether the UltraSSD is enabled in the Node Pool. Defaults to `false`. See [the documentation](https://docs.microsoft.com/azure/aks/use-ultra-disks) for more information. Changing this property requires specifying `temporary_name_for_rotation`.
-        :param pulumi.Input['KubernetesClusterNodePoolUpgradeSettingsArgs'] upgrade_settings: A `upgrade_settings` block as documented below.
+        :param pulumi.Input['KubernetesClusterNodePoolUpgradeSettingsArgs'] upgrade_settings: A `upgrade_settings` block as defined below.
         :param pulumi.Input[_builtins.str] vm_size: The SKU which should be used for the Virtual Machines used in this Node Pool. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] vnet_subnet_id: The ID of the Subnet where this Node Pool should exist. Changing this property requires specifying `temporary_name_for_rotation`.
                
                > **NOTE:** A route table must be configured on this Subnet.
-        :param pulumi.Input['KubernetesClusterNodePoolWindowsProfileArgs'] windows_profile: A `windows_profile` block as documented below. Changing this forces a new resource to be created.
+        :param pulumi.Input['KubernetesClusterNodePoolWindowsProfileArgs'] windows_profile: A `windows_profile` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] workload_runtime: Used to specify the workload runtime. Allowed values are `KataVmIsolation`, `OCIContainer` and `WasmWasi`.
                
                > **Note:** `KataVmIsolation` requires `os_sku` to be set to `AzureLinux` and the selected VM size must support nested virtualization.
@@ -938,6 +962,8 @@ class _KubernetesClusterNodePoolState:
             pulumi.set(__self__, "proximity_placement_group_id", proximity_placement_group_id)
         if scale_down_mode is not None:
             pulumi.set(__self__, "scale_down_mode", scale_down_mode)
+        if security is not None:
+            pulumi.set(__self__, "security", security)
         if snapshot_id is not None:
             pulumi.set(__self__, "snapshot_id", snapshot_id)
         if spot_max_price is not None:
@@ -1206,7 +1232,7 @@ class _KubernetesClusterNodePoolState:
     @pulumi.getter(name="nodeNetworkProfile")
     def node_network_profile(self) -> pulumi.Input[Optional['KubernetesClusterNodePoolNodeNetworkProfileArgs']]:
         """
-        A `node_network_profile` block as documented below.
+        A `node_network_profile` block as defined below.
         """
         return pulumi.get(self, "node_network_profile")
 
@@ -1365,6 +1391,20 @@ class _KubernetesClusterNodePoolState:
         pulumi.set(self, "scale_down_mode", value)
 
     @_builtins.property
+    @pulumi.getter
+    def security(self) -> pulumi.Input[Optional['KubernetesClusterNodePoolSecurityArgs']]:
+        """
+        A `security` block as documented below.
+
+        > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
+        """
+        return pulumi.get(self, "security")
+
+    @security.setter
+    def security(self, value: pulumi.Input[Optional['KubernetesClusterNodePoolSecurityArgs']]):
+        pulumi.set(self, "security", value)
+
+    @_builtins.property
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1432,7 +1472,7 @@ class _KubernetesClusterNodePoolState:
     @pulumi.getter(name="upgradeSettings")
     def upgrade_settings(self) -> pulumi.Input[Optional['KubernetesClusterNodePoolUpgradeSettingsArgs']]:
         """
-        A `upgrade_settings` block as documented below.
+        A `upgrade_settings` block as defined below.
         """
         return pulumi.get(self, "upgrade_settings")
 
@@ -1470,7 +1510,7 @@ class _KubernetesClusterNodePoolState:
     @pulumi.getter(name="windowsProfile")
     def windows_profile(self) -> pulumi.Input[Optional['KubernetesClusterNodePoolWindowsProfileArgs']]:
         """
-        A `windows_profile` block as documented below. Changing this forces a new resource to be created.
+        A `windows_profile` block as defined below. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "windows_profile")
 
@@ -1521,10 +1561,10 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                  gpu_instance: pulumi.Input[Optional[_builtins.str]] = None,
                  host_encryption_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  host_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 kubelet_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolKubeletConfigArgs', 'KubernetesClusterNodePoolKubeletConfigArgsDict', 'outputs.KubernetesClusterNodePoolKubeletConfig']]] = None,
+                 kubelet_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolKubeletConfigArgs', 'KubernetesClusterNodePoolKubeletConfigArgsDict']]] = None,
                  kubelet_disk_type: pulumi.Input[Optional[_builtins.str]] = None,
                  kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 linux_os_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolLinuxOsConfigArgs', 'KubernetesClusterNodePoolLinuxOsConfigArgsDict', 'outputs.KubernetesClusterNodePoolLinuxOsConfig']]] = None,
+                 linux_os_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolLinuxOsConfigArgs', 'KubernetesClusterNodePoolLinuxOsConfigArgsDict']]] = None,
                  max_count: pulumi.Input[Optional[_builtins.int]] = None,
                  max_pods: pulumi.Input[Optional[_builtins.int]] = None,
                  min_count: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1532,7 +1572,7 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  node_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 node_network_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolNodeNetworkProfileArgs', 'KubernetesClusterNodePoolNodeNetworkProfileArgsDict', 'outputs.KubernetesClusterNodePoolNodeNetworkProfile']]] = None,
+                 node_network_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolNodeNetworkProfileArgs', 'KubernetesClusterNodePoolNodeNetworkProfileArgsDict']]] = None,
                  node_public_ip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  node_public_ip_prefix_id: pulumi.Input[Optional[_builtins.str]] = None,
                  node_taints: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1545,15 +1585,16 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                  priority: pulumi.Input[Optional[_builtins.str]] = None,
                  proximity_placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  scale_down_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 security: pulumi.Input[Optional[Union['KubernetesClusterNodePoolSecurityArgs', 'KubernetesClusterNodePoolSecurityArgsDict']]] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                  spot_max_price: pulumi.Input[Optional[_builtins.float]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  temporary_name_for_rotation: pulumi.Input[Optional[_builtins.str]] = None,
                  ultra_ssd_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 upgrade_settings: pulumi.Input[Optional[Union['KubernetesClusterNodePoolUpgradeSettingsArgs', 'KubernetesClusterNodePoolUpgradeSettingsArgsDict', 'outputs.KubernetesClusterNodePoolUpgradeSettings']]] = None,
+                 upgrade_settings: pulumi.Input[Optional[Union['KubernetesClusterNodePoolUpgradeSettingsArgs', 'KubernetesClusterNodePoolUpgradeSettingsArgsDict']]] = None,
                  vm_size: pulumi.Input[Optional[_builtins.str]] = None,
                  vnet_subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 windows_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolWindowsProfileArgs', 'KubernetesClusterNodePoolWindowsProfileArgsDict', 'outputs.KubernetesClusterNodePoolWindowsProfile']]] = None,
+                 windows_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolWindowsProfileArgs', 'KubernetesClusterNodePoolWindowsProfileArgsDict']]] = None,
                  workload_runtime: pulumi.Input[Optional[_builtins.str]] = None,
                  zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -1604,7 +1645,7 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
         <!-- This section is generated, changes will be overwritten -->
         This resource uses the following Azure API Providers:
 
-        * `Microsoft.ContainerService` - 2026-05-01
+        * `Microsoft.ContainerService` - 2026-07-01
 
         ## Import
 
@@ -1631,19 +1672,19 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                
                > **NOTE:** Additional fields must be configured depending on the value of this field - see below.
         :param pulumi.Input[_builtins.str] host_group_id: The fully qualified resource ID of the Dedicated Host Group to provision virtual machines from. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['KubernetesClusterNodePoolKubeletConfigArgs', 'KubernetesClusterNodePoolKubeletConfigArgsDict', 'outputs.KubernetesClusterNodePoolKubeletConfig']] kubelet_config: A `kubelet_config` block as defined below. Changing this requires specifying `temporary_name_for_rotation`.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolKubeletConfigArgs', 'KubernetesClusterNodePoolKubeletConfigArgsDict']] kubelet_config: A `kubelet_config` block as defined below. Changing this requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] kubelet_disk_type: The type of disk used by kubelet. Possible values are `OS` and `Temporary`. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes Cluster where this Node Pool should exist. Changing this forces a new resource to be created.
                
                > **NOTE:** The type of Default Node Pool for the Kubernetes Cluster must be `VirtualMachineScaleSets` to attach multiple node pools.
-        :param pulumi.Input[Union['KubernetesClusterNodePoolLinuxOsConfigArgs', 'KubernetesClusterNodePoolLinuxOsConfigArgsDict', 'outputs.KubernetesClusterNodePoolLinuxOsConfig']] linux_os_config: A `linux_os_config` block as defined below. Changing this requires specifying `temporary_name_for_rotation`.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolLinuxOsConfigArgs', 'KubernetesClusterNodePoolLinuxOsConfigArgsDict']] linux_os_config: A `linux_os_config` block as defined below. Changing this requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.int] max_pods: The maximum number of pods that can run on each agent. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] mode: Should this Node Pool be used for System or User resources? Possible values are `System` and `User`. Defaults to `User`.
         :param pulumi.Input[_builtins.str] name: The name of the Node Pool which should be created within the Kubernetes Cluster. Changing this forces a new resource to be created.
                
                > **NOTE:** A Windows Node Pool cannot have a `name` longer than 6 characters.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] node_labels: A map of Kubernetes labels which should be applied to nodes in this Node Pool.
-        :param pulumi.Input[Union['KubernetesClusterNodePoolNodeNetworkProfileArgs', 'KubernetesClusterNodePoolNodeNetworkProfileArgsDict', 'outputs.KubernetesClusterNodePoolNodeNetworkProfile']] node_network_profile: A `node_network_profile` block as documented below.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolNodeNetworkProfileArgs', 'KubernetesClusterNodePoolNodeNetworkProfileArgsDict']] node_network_profile: A `node_network_profile` block as defined below.
         :param pulumi.Input[_builtins.bool] node_public_ip_enabled: Should each node have a Public IP Address? Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] node_public_ip_prefix_id: Resource ID for the Public IP Addresses Prefix for the nodes in this Node Pool. `node_public_ip_enabled` should be `true`. Changing this forces a new resource to be created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] node_taints: A list of Kubernetes taints which should be applied to nodes in the agent pool (e.g `key=value:NoSchedule`).
@@ -1662,6 +1703,9 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                
                > **Note:** When setting `priority` to Spot - you must configure an `eviction_policy`, `spot_max_price` and add the applicable `node_labels` and `node_taints` [as per the Azure Documentation](https://docs.microsoft.com/azure/aks/spot-node-pool).
         :param pulumi.Input[_builtins.str] scale_down_mode: Specifies how the node pool should deal with scaled-down nodes. Allowed values are `Delete` and `Deallocate`. Defaults to `Delete`.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolSecurityArgs', 'KubernetesClusterNodePoolSecurityArgsDict']] security: A `security` block as documented below.
+               
+               > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the Snapshot which should be used to create this Node Pool. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.float] spot_max_price: The maximum price you're willing to pay in USD per Virtual Machine. Valid values are `-1` (the current on-demand price for a Virtual Machine) or a positive value with up to five decimal places. Changing this forces a new resource to be created.
                
@@ -1671,12 +1715,12 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                > At this time there's a bug in the AKS API where Tags for a Node Pool are not stored in the correct case - you may wish to use [`ignoreChanges`](https://www.pulumi.com/docs/intro/concepts/programming-model/#ignorechanges) functionality to ignore changes to the casing until this is fixed in the AKS API.
         :param pulumi.Input[_builtins.str] temporary_name_for_rotation: Specifies the name of the temporary node pool used to cycle the node pool when one of the relevant properties are updated.
         :param pulumi.Input[_builtins.bool] ultra_ssd_enabled: Used to specify whether the UltraSSD is enabled in the Node Pool. Defaults to `false`. See [the documentation](https://docs.microsoft.com/azure/aks/use-ultra-disks) for more information. Changing this property requires specifying `temporary_name_for_rotation`.
-        :param pulumi.Input[Union['KubernetesClusterNodePoolUpgradeSettingsArgs', 'KubernetesClusterNodePoolUpgradeSettingsArgsDict', 'outputs.KubernetesClusterNodePoolUpgradeSettings']] upgrade_settings: A `upgrade_settings` block as documented below.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolUpgradeSettingsArgs', 'KubernetesClusterNodePoolUpgradeSettingsArgsDict']] upgrade_settings: A `upgrade_settings` block as defined below.
         :param pulumi.Input[_builtins.str] vm_size: The SKU which should be used for the Virtual Machines used in this Node Pool. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] vnet_subnet_id: The ID of the Subnet where this Node Pool should exist. Changing this property requires specifying `temporary_name_for_rotation`.
                
                > **NOTE:** A route table must be configured on this Subnet.
-        :param pulumi.Input[Union['KubernetesClusterNodePoolWindowsProfileArgs', 'KubernetesClusterNodePoolWindowsProfileArgsDict', 'outputs.KubernetesClusterNodePoolWindowsProfile']] windows_profile: A `windows_profile` block as documented below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolWindowsProfileArgs', 'KubernetesClusterNodePoolWindowsProfileArgsDict']] windows_profile: A `windows_profile` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] workload_runtime: Used to specify the workload runtime. Allowed values are `KataVmIsolation`, `OCIContainer` and `WasmWasi`.
                
                > **Note:** `KataVmIsolation` requires `os_sku` to be set to `AzureLinux` and the selected VM size must support nested virtualization.
@@ -1737,7 +1781,7 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
         <!-- This section is generated, changes will be overwritten -->
         This resource uses the following Azure API Providers:
 
-        * `Microsoft.ContainerService` - 2026-05-01
+        * `Microsoft.ContainerService` - 2026-07-01
 
         ## Import
 
@@ -1771,10 +1815,10 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                  gpu_instance: pulumi.Input[Optional[_builtins.str]] = None,
                  host_encryption_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  host_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 kubelet_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolKubeletConfigArgs', 'KubernetesClusterNodePoolKubeletConfigArgsDict', 'outputs.KubernetesClusterNodePoolKubeletConfig']]] = None,
+                 kubelet_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolKubeletConfigArgs', 'KubernetesClusterNodePoolKubeletConfigArgsDict']]] = None,
                  kubelet_disk_type: pulumi.Input[Optional[_builtins.str]] = None,
                  kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 linux_os_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolLinuxOsConfigArgs', 'KubernetesClusterNodePoolLinuxOsConfigArgsDict', 'outputs.KubernetesClusterNodePoolLinuxOsConfig']]] = None,
+                 linux_os_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolLinuxOsConfigArgs', 'KubernetesClusterNodePoolLinuxOsConfigArgsDict']]] = None,
                  max_count: pulumi.Input[Optional[_builtins.int]] = None,
                  max_pods: pulumi.Input[Optional[_builtins.int]] = None,
                  min_count: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1782,7 +1826,7 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  node_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 node_network_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolNodeNetworkProfileArgs', 'KubernetesClusterNodePoolNodeNetworkProfileArgsDict', 'outputs.KubernetesClusterNodePoolNodeNetworkProfile']]] = None,
+                 node_network_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolNodeNetworkProfileArgs', 'KubernetesClusterNodePoolNodeNetworkProfileArgsDict']]] = None,
                  node_public_ip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  node_public_ip_prefix_id: pulumi.Input[Optional[_builtins.str]] = None,
                  node_taints: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1795,15 +1839,16 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                  priority: pulumi.Input[Optional[_builtins.str]] = None,
                  proximity_placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  scale_down_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 security: pulumi.Input[Optional[Union['KubernetesClusterNodePoolSecurityArgs', 'KubernetesClusterNodePoolSecurityArgsDict']]] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                  spot_max_price: pulumi.Input[Optional[_builtins.float]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  temporary_name_for_rotation: pulumi.Input[Optional[_builtins.str]] = None,
                  ultra_ssd_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 upgrade_settings: pulumi.Input[Optional[Union['KubernetesClusterNodePoolUpgradeSettingsArgs', 'KubernetesClusterNodePoolUpgradeSettingsArgsDict', 'outputs.KubernetesClusterNodePoolUpgradeSettings']]] = None,
+                 upgrade_settings: pulumi.Input[Optional[Union['KubernetesClusterNodePoolUpgradeSettingsArgs', 'KubernetesClusterNodePoolUpgradeSettingsArgsDict']]] = None,
                  vm_size: pulumi.Input[Optional[_builtins.str]] = None,
                  vnet_subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 windows_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolWindowsProfileArgs', 'KubernetesClusterNodePoolWindowsProfileArgsDict', 'outputs.KubernetesClusterNodePoolWindowsProfile']]] = None,
+                 windows_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolWindowsProfileArgs', 'KubernetesClusterNodePoolWindowsProfileArgsDict']]] = None,
                  workload_runtime: pulumi.Input[Optional[_builtins.str]] = None,
                  zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -1849,6 +1894,7 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
             __props__.__dict__["priority"] = priority
             __props__.__dict__["proximity_placement_group_id"] = proximity_placement_group_id
             __props__.__dict__["scale_down_mode"] = scale_down_mode
+            __props__.__dict__["security"] = security
             __props__.__dict__["snapshot_id"] = snapshot_id
             __props__.__dict__["spot_max_price"] = spot_max_price
             __props__.__dict__["tags"] = tags
@@ -1879,10 +1925,10 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
             gpu_instance: pulumi.Input[Optional[_builtins.str]] = None,
             host_encryption_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             host_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-            kubelet_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolKubeletConfigArgs', 'KubernetesClusterNodePoolKubeletConfigArgsDict', 'outputs.KubernetesClusterNodePoolKubeletConfig']]] = None,
+            kubelet_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolKubeletConfigArgs', 'KubernetesClusterNodePoolKubeletConfigArgsDict']]] = None,
             kubelet_disk_type: pulumi.Input[Optional[_builtins.str]] = None,
             kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-            linux_os_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolLinuxOsConfigArgs', 'KubernetesClusterNodePoolLinuxOsConfigArgsDict', 'outputs.KubernetesClusterNodePoolLinuxOsConfig']]] = None,
+            linux_os_config: pulumi.Input[Optional[Union['KubernetesClusterNodePoolLinuxOsConfigArgs', 'KubernetesClusterNodePoolLinuxOsConfigArgsDict']]] = None,
             max_count: pulumi.Input[Optional[_builtins.int]] = None,
             max_pods: pulumi.Input[Optional[_builtins.int]] = None,
             min_count: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1891,7 +1937,7 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
             node_count: pulumi.Input[Optional[_builtins.int]] = None,
             node_image_version: pulumi.Input[Optional[_builtins.str]] = None,
             node_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            node_network_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolNodeNetworkProfileArgs', 'KubernetesClusterNodePoolNodeNetworkProfileArgsDict', 'outputs.KubernetesClusterNodePoolNodeNetworkProfile']]] = None,
+            node_network_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolNodeNetworkProfileArgs', 'KubernetesClusterNodePoolNodeNetworkProfileArgsDict']]] = None,
             node_public_ip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             node_public_ip_prefix_id: pulumi.Input[Optional[_builtins.str]] = None,
             node_taints: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1904,15 +1950,16 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
             priority: pulumi.Input[Optional[_builtins.str]] = None,
             proximity_placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             scale_down_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            security: pulumi.Input[Optional[Union['KubernetesClusterNodePoolSecurityArgs', 'KubernetesClusterNodePoolSecurityArgsDict']]] = None,
             snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
             spot_max_price: pulumi.Input[Optional[_builtins.float]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             temporary_name_for_rotation: pulumi.Input[Optional[_builtins.str]] = None,
             ultra_ssd_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            upgrade_settings: pulumi.Input[Optional[Union['KubernetesClusterNodePoolUpgradeSettingsArgs', 'KubernetesClusterNodePoolUpgradeSettingsArgsDict', 'outputs.KubernetesClusterNodePoolUpgradeSettings']]] = None,
+            upgrade_settings: pulumi.Input[Optional[Union['KubernetesClusterNodePoolUpgradeSettingsArgs', 'KubernetesClusterNodePoolUpgradeSettingsArgsDict']]] = None,
             vm_size: pulumi.Input[Optional[_builtins.str]] = None,
             vnet_subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
-            windows_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolWindowsProfileArgs', 'KubernetesClusterNodePoolWindowsProfileArgsDict', 'outputs.KubernetesClusterNodePoolWindowsProfile']]] = None,
+            windows_profile: pulumi.Input[Optional[Union['KubernetesClusterNodePoolWindowsProfileArgs', 'KubernetesClusterNodePoolWindowsProfileArgsDict']]] = None,
             workload_runtime: pulumi.Input[Optional[_builtins.str]] = None,
             zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'KubernetesClusterNodePool':
         """
@@ -1936,12 +1983,12 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                
                > **NOTE:** Additional fields must be configured depending on the value of this field - see below.
         :param pulumi.Input[_builtins.str] host_group_id: The fully qualified resource ID of the Dedicated Host Group to provision virtual machines from. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['KubernetesClusterNodePoolKubeletConfigArgs', 'KubernetesClusterNodePoolKubeletConfigArgsDict', 'outputs.KubernetesClusterNodePoolKubeletConfig']] kubelet_config: A `kubelet_config` block as defined below. Changing this requires specifying `temporary_name_for_rotation`.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolKubeletConfigArgs', 'KubernetesClusterNodePoolKubeletConfigArgsDict']] kubelet_config: A `kubelet_config` block as defined below. Changing this requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] kubelet_disk_type: The type of disk used by kubelet. Possible values are `OS` and `Temporary`. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes Cluster where this Node Pool should exist. Changing this forces a new resource to be created.
                
                > **NOTE:** The type of Default Node Pool for the Kubernetes Cluster must be `VirtualMachineScaleSets` to attach multiple node pools.
-        :param pulumi.Input[Union['KubernetesClusterNodePoolLinuxOsConfigArgs', 'KubernetesClusterNodePoolLinuxOsConfigArgsDict', 'outputs.KubernetesClusterNodePoolLinuxOsConfig']] linux_os_config: A `linux_os_config` block as defined below. Changing this requires specifying `temporary_name_for_rotation`.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolLinuxOsConfigArgs', 'KubernetesClusterNodePoolLinuxOsConfigArgsDict']] linux_os_config: A `linux_os_config` block as defined below. Changing this requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.int] max_pods: The maximum number of pods that can run on each agent. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] mode: Should this Node Pool be used for System or User resources? Possible values are `System` and `User`. Defaults to `User`.
         :param pulumi.Input[_builtins.str] name: The name of the Node Pool which should be created within the Kubernetes Cluster. Changing this forces a new resource to be created.
@@ -1949,7 +1996,7 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                > **NOTE:** A Windows Node Pool cannot have a `name` longer than 6 characters.
         :param pulumi.Input[_builtins.str] node_image_version: The current node image version running on this Node Pool.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] node_labels: A map of Kubernetes labels which should be applied to nodes in this Node Pool.
-        :param pulumi.Input[Union['KubernetesClusterNodePoolNodeNetworkProfileArgs', 'KubernetesClusterNodePoolNodeNetworkProfileArgsDict', 'outputs.KubernetesClusterNodePoolNodeNetworkProfile']] node_network_profile: A `node_network_profile` block as documented below.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolNodeNetworkProfileArgs', 'KubernetesClusterNodePoolNodeNetworkProfileArgsDict']] node_network_profile: A `node_network_profile` block as defined below.
         :param pulumi.Input[_builtins.bool] node_public_ip_enabled: Should each node have a Public IP Address? Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] node_public_ip_prefix_id: Resource ID for the Public IP Addresses Prefix for the nodes in this Node Pool. `node_public_ip_enabled` should be `true`. Changing this forces a new resource to be created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] node_taints: A list of Kubernetes taints which should be applied to nodes in the agent pool (e.g `key=value:NoSchedule`).
@@ -1968,6 +2015,9 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                
                > **Note:** When setting `priority` to Spot - you must configure an `eviction_policy`, `spot_max_price` and add the applicable `node_labels` and `node_taints` [as per the Azure Documentation](https://docs.microsoft.com/azure/aks/spot-node-pool).
         :param pulumi.Input[_builtins.str] scale_down_mode: Specifies how the node pool should deal with scaled-down nodes. Allowed values are `Delete` and `Deallocate`. Defaults to `Delete`.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolSecurityArgs', 'KubernetesClusterNodePoolSecurityArgsDict']] security: A `security` block as documented below.
+               
+               > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the Snapshot which should be used to create this Node Pool. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.float] spot_max_price: The maximum price you're willing to pay in USD per Virtual Machine. Valid values are `-1` (the current on-demand price for a Virtual Machine) or a positive value with up to five decimal places. Changing this forces a new resource to be created.
                
@@ -1977,12 +2027,12 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
                > At this time there's a bug in the AKS API where Tags for a Node Pool are not stored in the correct case - you may wish to use [`ignoreChanges`](https://www.pulumi.com/docs/intro/concepts/programming-model/#ignorechanges) functionality to ignore changes to the casing until this is fixed in the AKS API.
         :param pulumi.Input[_builtins.str] temporary_name_for_rotation: Specifies the name of the temporary node pool used to cycle the node pool when one of the relevant properties are updated.
         :param pulumi.Input[_builtins.bool] ultra_ssd_enabled: Used to specify whether the UltraSSD is enabled in the Node Pool. Defaults to `false`. See [the documentation](https://docs.microsoft.com/azure/aks/use-ultra-disks) for more information. Changing this property requires specifying `temporary_name_for_rotation`.
-        :param pulumi.Input[Union['KubernetesClusterNodePoolUpgradeSettingsArgs', 'KubernetesClusterNodePoolUpgradeSettingsArgsDict', 'outputs.KubernetesClusterNodePoolUpgradeSettings']] upgrade_settings: A `upgrade_settings` block as documented below.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolUpgradeSettingsArgs', 'KubernetesClusterNodePoolUpgradeSettingsArgsDict']] upgrade_settings: A `upgrade_settings` block as defined below.
         :param pulumi.Input[_builtins.str] vm_size: The SKU which should be used for the Virtual Machines used in this Node Pool. Changing this property requires specifying `temporary_name_for_rotation`.
         :param pulumi.Input[_builtins.str] vnet_subnet_id: The ID of the Subnet where this Node Pool should exist. Changing this property requires specifying `temporary_name_for_rotation`.
                
                > **NOTE:** A route table must be configured on this Subnet.
-        :param pulumi.Input[Union['KubernetesClusterNodePoolWindowsProfileArgs', 'KubernetesClusterNodePoolWindowsProfileArgsDict', 'outputs.KubernetesClusterNodePoolWindowsProfile']] windows_profile: A `windows_profile` block as documented below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['KubernetesClusterNodePoolWindowsProfileArgs', 'KubernetesClusterNodePoolWindowsProfileArgsDict']] windows_profile: A `windows_profile` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] workload_runtime: Used to specify the workload runtime. Allowed values are `KataVmIsolation`, `OCIContainer` and `WasmWasi`.
                
                > **Note:** `KataVmIsolation` requires `os_sku` to be set to `AzureLinux` and the selected VM size must support nested virtualization.
@@ -2027,6 +2077,7 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
         __props__.__dict__["priority"] = priority
         __props__.__dict__["proximity_placement_group_id"] = proximity_placement_group_id
         __props__.__dict__["scale_down_mode"] = scale_down_mode
+        __props__.__dict__["security"] = security
         __props__.__dict__["snapshot_id"] = snapshot_id
         __props__.__dict__["spot_max_price"] = spot_max_price
         __props__.__dict__["tags"] = tags
@@ -2205,7 +2256,7 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
     @pulumi.getter(name="nodeNetworkProfile")
     def node_network_profile(self) -> pulumi.Output[Optional['outputs.KubernetesClusterNodePoolNodeNetworkProfile']]:
         """
-        A `node_network_profile` block as documented below.
+        A `node_network_profile` block as defined below.
         """
         return pulumi.get(self, "node_network_profile")
 
@@ -2312,6 +2363,16 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
         return pulumi.get(self, "scale_down_mode")
 
     @_builtins.property
+    @pulumi.getter
+    def security(self) -> pulumi.Output[Optional['outputs.KubernetesClusterNodePoolSecurity']]:
+        """
+        A `security` block as documented below.
+
+        > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
+        """
+        return pulumi.get(self, "security")
+
+    @_builtins.property
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
@@ -2359,7 +2420,7 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
     @pulumi.getter(name="upgradeSettings")
     def upgrade_settings(self) -> pulumi.Output[Optional['outputs.KubernetesClusterNodePoolUpgradeSettings']]:
         """
-        A `upgrade_settings` block as documented below.
+        A `upgrade_settings` block as defined below.
         """
         return pulumi.get(self, "upgrade_settings")
 
@@ -2385,7 +2446,7 @@ class KubernetesClusterNodePool(pulumi.CustomResource):
     @pulumi.getter(name="windowsProfile")
     def windows_profile(self) -> pulumi.Output[Optional['outputs.KubernetesClusterNodePoolWindowsProfile']]:
         """
-        A `windows_profile` block as documented below. Changing this forces a new resource to be created.
+        A `windows_profile` block as defined below. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "windows_profile")
 

@@ -4,6 +4,7 @@
 package com.pulumi.azure.compute;
 
 import com.pulumi.azure.compute.inputs.SharedImageVersionTargetRegionArgs;
+import com.pulumi.azure.compute.inputs.SharedImageVersionUefiArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -136,7 +137,7 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
     /**
      * The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
      * 
-     * &gt; **NOTE:** The ID can be sourced from the `azure.compute.Image` data source or resource
+     * &gt; **Note:** The ID can be sourced from the `azure.compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
      * 
      * &gt; **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
      * 
@@ -147,7 +148,7 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
     /**
      * @return The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
      * 
-     * &gt; **NOTE:** The ID can be sourced from the `azure.compute.Image` data source or resource
+     * &gt; **Note:** The ID can be sourced from the `azure.compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
      * 
      * &gt; **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
      * 
@@ -240,14 +241,14 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * A collection of tags which should be applied to this resource.
+     * A mapping of tags which should be applied to this resource.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A collection of tags which should be applied to this resource.
+     * @return A mapping of tags which should be applied to this resource.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -255,18 +256,33 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * One or more `targetRegion` blocks as documented below.
+     * One or more `targetRegion` blocks as defined below.
      * 
      */
     @Import(name="targetRegions", required=true)
     private Output<List<SharedImageVersionTargetRegionArgs>> targetRegions;
 
     /**
-     * @return One or more `targetRegion` blocks as documented below.
+     * @return One or more `targetRegion` blocks as defined below.
      * 
      */
     public Output<List<SharedImageVersionTargetRegionArgs>> targetRegions() {
         return this.targetRegions;
+    }
+
+    /**
+     * A `uefi` block as defined below. Changing this forces a new resource to be created.
+     * 
+     */
+    @Import(name="uefi")
+    private @Nullable Output<SharedImageVersionUefiArgs> uefi;
+
+    /**
+     * @return A `uefi` block as defined below. Changing this forces a new resource to be created.
+     * 
+     */
+    public Optional<Output<SharedImageVersionUefiArgs>> uefi() {
+        return Optional.ofNullable(this.uefi);
     }
 
     private SharedImageVersionArgs() {}
@@ -287,6 +303,7 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
         this.storageAccountId = $.storageAccountId;
         this.tags = $.tags;
         this.targetRegions = $.targetRegions;
+        this.uefi = $.uefi;
     }
 
     public static Builder builder() {
@@ -465,7 +482,7 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
         /**
          * @param managedImageId The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
          * 
-         * &gt; **NOTE:** The ID can be sourced from the `azure.compute.Image` data source or resource
+         * &gt; **Note:** The ID can be sourced from the `azure.compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
          * 
          * &gt; **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
          * 
@@ -480,7 +497,7 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
         /**
          * @param managedImageId The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
          * 
-         * &gt; **NOTE:** The ID can be sourced from the `azure.compute.Image` data source or resource
+         * &gt; **Note:** The ID can be sourced from the `azure.compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
          * 
          * &gt; **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
          * 
@@ -605,7 +622,7 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param tags A collection of tags which should be applied to this resource.
+         * @param tags A mapping of tags which should be applied to this resource.
          * 
          * @return builder
          * 
@@ -616,7 +633,7 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param tags A collection of tags which should be applied to this resource.
+         * @param tags A mapping of tags which should be applied to this resource.
          * 
          * @return builder
          * 
@@ -626,7 +643,7 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param targetRegions One or more `targetRegion` blocks as documented below.
+         * @param targetRegions One or more `targetRegion` blocks as defined below.
          * 
          * @return builder
          * 
@@ -637,7 +654,7 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param targetRegions One or more `targetRegion` blocks as documented below.
+         * @param targetRegions One or more `targetRegion` blocks as defined below.
          * 
          * @return builder
          * 
@@ -647,13 +664,34 @@ public final class SharedImageVersionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param targetRegions One or more `targetRegion` blocks as documented below.
+         * @param targetRegions One or more `targetRegion` blocks as defined below.
          * 
          * @return builder
          * 
          */
         public Builder targetRegions(SharedImageVersionTargetRegionArgs... targetRegions) {
             return targetRegions(List.of(targetRegions));
+        }
+
+        /**
+         * @param uefi A `uefi` block as defined below. Changing this forces a new resource to be created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder uefi(@Nullable Output<SharedImageVersionUefiArgs> uefi) {
+            $.uefi = uefi;
+            return this;
+        }
+
+        /**
+         * @param uefi A `uefi` block as defined below. Changing this forces a new resource to be created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder uefi(SharedImageVersionUefiArgs uefi) {
+            return uefi(Output.of(uefi));
         }
 
         public SharedImageVersionArgs build() {

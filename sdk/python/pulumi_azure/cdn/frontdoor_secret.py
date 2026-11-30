@@ -154,7 +154,7 @@ class FrontdoorSecret(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  cdn_frontdoor_profile_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 secret: pulumi.Input[Optional[Union['FrontdoorSecretSecretArgs', 'FrontdoorSecretSecretArgsDict', 'outputs.FrontdoorSecretSecret']]] = None,
+                 secret: pulumi.Input[Optional[Union['FrontdoorSecretSecretArgs', 'FrontdoorSecretSecretArgsDict']]] = None,
                  __props__=None):
         """
         Manages a Front Door (standard/premium) Secret.
@@ -175,6 +175,77 @@ class FrontdoorSecret(pulumi.CustomResource):
 
         -> **Note:** You only need to add the `Access Policy` for your personal AAD Object ID if you are planning to view the `secrets` via the Azure Portal.
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_azure as azure
+        import pulumi_azuread as azuread
+        import pulumi_std as std
+
+        current = azure.core.get_client_config()
+        frontdoor = azuread.service_principal(display_name="Microsoft.AzurefrontDoor-Cdn")
+        example = azure.core.ResourceGroup("example",
+            name="example-cdn-frontdoor",
+            location="West Europe")
+        example_key_vault = azure.keyvault.KeyVault("example",
+            name="example-keyvault",
+            location=example.location,
+            resource_group_name=example.name,
+            rbac_authorization_enabled=False,
+            tenant_id=current.tenant_id,
+            sku_name="premium",
+            soft_delete_retention_days=7,
+            network_acls={
+                "default_action": "Deny",
+                "bypass": "AzureServices",
+                "ip_rules": ["10.0.0.0/24"],
+            },
+            access_policies=[
+                {
+                    "tenant_id": current.tenant_id,
+                    "object_id": frontdoor["objectId"],
+                    "secret_permissions": ["Get"],
+                },
+                {
+                    "tenant_id": current.tenant_id,
+                    "object_id": current.object_id,
+                    "certificate_permissions": [
+                        "Get",
+                        "Import",
+                        "Delete",
+                        "Purge",
+                    ],
+                    "secret_permissions": ["Get"],
+                },
+            ])
+        example_certificate = azure.keyvault.Certificate("example",
+            name="example-cert",
+            key_vault_id=example_key_vault.id,
+            certificate={
+                "contents": std.filebase64(input="my-certificate.pfx")["result"],
+            })
+        example_frontdoor_profile = azure.cdn.FrontdoorProfile("example",
+            name="example-cdn-profile",
+            resource_group_name=example.name,
+            sku_name="Standard_AzureFrontDoor")
+        example_frontdoor_secret = azure.cdn.FrontdoorSecret("example",
+            name="example-customer-managed-secret",
+            cdn_frontdoor_profile_id=example_frontdoor_profile.id,
+            secret={
+                "customer_certificates": [{
+                    "key_vault_certificate_id": example_certificate.id,
+                }],
+            })
+        ```
+
+        ## API Providers
+
+        <!-- This section is generated, changes will be overwritten -->
+        This resource uses the following Azure API Providers:
+
+        * `Microsoft.Cdn` - 2026-10-01
+
         ## Import
 
         Front Door Secrets can be imported using the `resource id`, e.g.
@@ -188,7 +259,7 @@ class FrontdoorSecret(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cdn_frontdoor_profile_id: The Resource ID of the Front Door Profile. Changing this forces a new Front Door Secret to be created.
         :param pulumi.Input[_builtins.str] name: The name which should be used for this Front Door Secret. Possible values must start with a letter or a number, only contain letters, numbers and hyphens and have a length of between 2 and 260 characters. Changing this forces a new Front Door Secret to be created.
-        :param pulumi.Input[Union['FrontdoorSecretSecretArgs', 'FrontdoorSecretSecretArgsDict', 'outputs.FrontdoorSecretSecret']] secret: A `secret` block as defined below. Changing this forces a new Front Door Secret to be created.
+        :param pulumi.Input[Union['FrontdoorSecretSecretArgs', 'FrontdoorSecretSecretArgsDict']] secret: A `secret` block as defined below. Changing this forces a new Front Door Secret to be created.
         """
         ...
     @overload
@@ -214,6 +285,77 @@ class FrontdoorSecret(pulumi.CustomResource):
         | Terraform Service Principal              | -               | **Get**              | **Get**, **Import**, **Delete** and **Purge** |
 
         -> **Note:** You only need to add the `Access Policy` for your personal AAD Object ID if you are planning to view the `secrets` via the Azure Portal.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_azure as azure
+        import pulumi_azuread as azuread
+        import pulumi_std as std
+
+        current = azure.core.get_client_config()
+        frontdoor = azuread.service_principal(display_name="Microsoft.AzurefrontDoor-Cdn")
+        example = azure.core.ResourceGroup("example",
+            name="example-cdn-frontdoor",
+            location="West Europe")
+        example_key_vault = azure.keyvault.KeyVault("example",
+            name="example-keyvault",
+            location=example.location,
+            resource_group_name=example.name,
+            rbac_authorization_enabled=False,
+            tenant_id=current.tenant_id,
+            sku_name="premium",
+            soft_delete_retention_days=7,
+            network_acls={
+                "default_action": "Deny",
+                "bypass": "AzureServices",
+                "ip_rules": ["10.0.0.0/24"],
+            },
+            access_policies=[
+                {
+                    "tenant_id": current.tenant_id,
+                    "object_id": frontdoor["objectId"],
+                    "secret_permissions": ["Get"],
+                },
+                {
+                    "tenant_id": current.tenant_id,
+                    "object_id": current.object_id,
+                    "certificate_permissions": [
+                        "Get",
+                        "Import",
+                        "Delete",
+                        "Purge",
+                    ],
+                    "secret_permissions": ["Get"],
+                },
+            ])
+        example_certificate = azure.keyvault.Certificate("example",
+            name="example-cert",
+            key_vault_id=example_key_vault.id,
+            certificate={
+                "contents": std.filebase64(input="my-certificate.pfx")["result"],
+            })
+        example_frontdoor_profile = azure.cdn.FrontdoorProfile("example",
+            name="example-cdn-profile",
+            resource_group_name=example.name,
+            sku_name="Standard_AzureFrontDoor")
+        example_frontdoor_secret = azure.cdn.FrontdoorSecret("example",
+            name="example-customer-managed-secret",
+            cdn_frontdoor_profile_id=example_frontdoor_profile.id,
+            secret={
+                "customer_certificates": [{
+                    "key_vault_certificate_id": example_certificate.id,
+                }],
+            })
+        ```
+
+        ## API Providers
+
+        <!-- This section is generated, changes will be overwritten -->
+        This resource uses the following Azure API Providers:
+
+        * `Microsoft.Cdn` - 2026-10-01
 
         ## Import
 
@@ -241,7 +383,7 @@ class FrontdoorSecret(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  cdn_frontdoor_profile_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 secret: pulumi.Input[Optional[Union['FrontdoorSecretSecretArgs', 'FrontdoorSecretSecretArgsDict', 'outputs.FrontdoorSecretSecret']]] = None,
+                 secret: pulumi.Input[Optional[Union['FrontdoorSecretSecretArgs', 'FrontdoorSecretSecretArgsDict']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -272,7 +414,7 @@ class FrontdoorSecret(pulumi.CustomResource):
             cdn_frontdoor_profile_id: pulumi.Input[Optional[_builtins.str]] = None,
             cdn_frontdoor_profile_name: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            secret: pulumi.Input[Optional[Union['FrontdoorSecretSecretArgs', 'FrontdoorSecretSecretArgsDict', 'outputs.FrontdoorSecretSecret']]] = None) -> 'FrontdoorSecret':
+            secret: pulumi.Input[Optional[Union['FrontdoorSecretSecretArgs', 'FrontdoorSecretSecretArgsDict']]] = None) -> 'FrontdoorSecret':
         """
         Get an existing FrontdoorSecret resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -283,7 +425,7 @@ class FrontdoorSecret(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cdn_frontdoor_profile_id: The Resource ID of the Front Door Profile. Changing this forces a new Front Door Secret to be created.
         :param pulumi.Input[_builtins.str] cdn_frontdoor_profile_name: The name of the Front Door Profile containing this Front Door Secret.
         :param pulumi.Input[_builtins.str] name: The name which should be used for this Front Door Secret. Possible values must start with a letter or a number, only contain letters, numbers and hyphens and have a length of between 2 and 260 characters. Changing this forces a new Front Door Secret to be created.
-        :param pulumi.Input[Union['FrontdoorSecretSecretArgs', 'FrontdoorSecretSecretArgsDict', 'outputs.FrontdoorSecretSecret']] secret: A `secret` block as defined below. Changing this forces a new Front Door Secret to be created.
+        :param pulumi.Input[Union['FrontdoorSecretSecretArgs', 'FrontdoorSecretSecretArgsDict']] secret: A `secret` block as defined below. Changing this forces a new Front Door Secret to be created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 

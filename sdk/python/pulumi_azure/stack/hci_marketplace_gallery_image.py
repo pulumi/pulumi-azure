@@ -358,7 +358,7 @@ class HciMarketplaceGalleryImage(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  custom_location_id: pulumi.Input[Optional[_builtins.str]] = None,
                  hyperv_generation: pulumi.Input[Optional[_builtins.str]] = None,
-                 identifier: pulumi.Input[Optional[Union['HciMarketplaceGalleryImageIdentifierArgs', 'HciMarketplaceGalleryImageIdentifierArgsDict', 'outputs.HciMarketplaceGalleryImageIdentifier']]] = None,
+                 identifier: pulumi.Input[Optional[Union['HciMarketplaceGalleryImageIdentifierArgs', 'HciMarketplaceGalleryImageIdentifierArgsDict']]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  os_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -369,6 +369,49 @@ class HciMarketplaceGalleryImage(pulumi.CustomResource):
                  __props__=None):
         """
         Manages an Azure Stack HCI Marketplace Gallery Image.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_azure as azure
+        import pulumi_azuread as azuread
+
+        example_resource_group = azure.core.ResourceGroup("example",
+            name="examples",
+            location="West Europe")
+        example = azure.core.get_client_config()
+        # service principal of 'Microsoft.AzureStackHCI Resource Provider'
+        hci_rp = azuread.service_principal(client_id="1412d89f-b8a8-4111-b4fd-e82905cbd85d")
+        example_assignment = azure.authorization.Assignment("example",
+            scope=example_resource_group.id,
+            role_definition_name="Azure Connected Machine Resource Manager",
+            principal_id=hci_rp["objectId"])
+        example_hci_marketplace_gallery_image = azure.stack.HciMarketplaceGalleryImage("example",
+            name="example-mgi",
+            resource_group_name=example_resource_group.name,
+            location=example_resource_group.location,
+            custom_location_id="/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/cl1",
+            hyperv_generation="V2",
+            os_type="Windows",
+            version="20348.2655.240905",
+            identifier={
+                "publisher": "MicrosoftWindowsServer",
+                "offer": "WindowsServer",
+                "sku": "2022-datacenter-azure-edition-core",
+            },
+            tags={
+                "foo": "bar",
+                "env": "example",
+            })
+        ```
+
+        ## API Providers
+
+        <!-- This section is generated, changes will be overwritten -->
+        This resource uses the following Azure API Providers:
+
+        * `Microsoft.AzureStackHCI` - 2024-01-01
 
         ## Import
 
@@ -383,7 +426,7 @@ class HciMarketplaceGalleryImage(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] custom_location_id: The ID of the Custom Location where the Azure Stack HCI Marketplace Gallery Image should exist. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] hyperv_generation: The hypervisor generation of the Azure Stack HCI Marketplace Gallery Image. Possible values are `V1` and `V2`. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.
-        :param pulumi.Input[Union['HciMarketplaceGalleryImageIdentifierArgs', 'HciMarketplaceGalleryImageIdentifierArgsDict', 'outputs.HciMarketplaceGalleryImageIdentifier']] identifier: An `identifier` block as defined below. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.
+        :param pulumi.Input[Union['HciMarketplaceGalleryImageIdentifierArgs', 'HciMarketplaceGalleryImageIdentifierArgsDict']] identifier: An `identifier` block as defined below. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.
         :param pulumi.Input[_builtins.str] location: The Azure Region where the Azure Stack HCI Marketplace Gallery Image should exist. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.
         :param pulumi.Input[_builtins.str] name: The name which should be used for this Azure Stack HCI Marketplace Gallery Image. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.
         :param pulumi.Input[_builtins.str] os_type: The Operating System type of the Azure Stack HCI Marketplace Gallery Image. Possible values are `Windows` and `Linux`. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.
@@ -400,6 +443,49 @@ class HciMarketplaceGalleryImage(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Manages an Azure Stack HCI Marketplace Gallery Image.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_azure as azure
+        import pulumi_azuread as azuread
+
+        example_resource_group = azure.core.ResourceGroup("example",
+            name="examples",
+            location="West Europe")
+        example = azure.core.get_client_config()
+        # service principal of 'Microsoft.AzureStackHCI Resource Provider'
+        hci_rp = azuread.service_principal(client_id="1412d89f-b8a8-4111-b4fd-e82905cbd85d")
+        example_assignment = azure.authorization.Assignment("example",
+            scope=example_resource_group.id,
+            role_definition_name="Azure Connected Machine Resource Manager",
+            principal_id=hci_rp["objectId"])
+        example_hci_marketplace_gallery_image = azure.stack.HciMarketplaceGalleryImage("example",
+            name="example-mgi",
+            resource_group_name=example_resource_group.name,
+            location=example_resource_group.location,
+            custom_location_id="/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/cl1",
+            hyperv_generation="V2",
+            os_type="Windows",
+            version="20348.2655.240905",
+            identifier={
+                "publisher": "MicrosoftWindowsServer",
+                "offer": "WindowsServer",
+                "sku": "2022-datacenter-azure-edition-core",
+            },
+            tags={
+                "foo": "bar",
+                "env": "example",
+            })
+        ```
+
+        ## API Providers
+
+        <!-- This section is generated, changes will be overwritten -->
+        This resource uses the following Azure API Providers:
+
+        * `Microsoft.AzureStackHCI` - 2024-01-01
 
         ## Import
 
@@ -427,7 +513,7 @@ class HciMarketplaceGalleryImage(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  custom_location_id: pulumi.Input[Optional[_builtins.str]] = None,
                  hyperv_generation: pulumi.Input[Optional[_builtins.str]] = None,
-                 identifier: pulumi.Input[Optional[Union['HciMarketplaceGalleryImageIdentifierArgs', 'HciMarketplaceGalleryImageIdentifierArgsDict', 'outputs.HciMarketplaceGalleryImageIdentifier']]] = None,
+                 identifier: pulumi.Input[Optional[Union['HciMarketplaceGalleryImageIdentifierArgs', 'HciMarketplaceGalleryImageIdentifierArgsDict']]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  os_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -478,7 +564,7 @@ class HciMarketplaceGalleryImage(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             custom_location_id: pulumi.Input[Optional[_builtins.str]] = None,
             hyperv_generation: pulumi.Input[Optional[_builtins.str]] = None,
-            identifier: pulumi.Input[Optional[Union['HciMarketplaceGalleryImageIdentifierArgs', 'HciMarketplaceGalleryImageIdentifierArgsDict', 'outputs.HciMarketplaceGalleryImageIdentifier']]] = None,
+            identifier: pulumi.Input[Optional[Union['HciMarketplaceGalleryImageIdentifierArgs', 'HciMarketplaceGalleryImageIdentifierArgsDict']]] = None,
             location: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             os_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -495,7 +581,7 @@ class HciMarketplaceGalleryImage(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] custom_location_id: The ID of the Custom Location where the Azure Stack HCI Marketplace Gallery Image should exist. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] hyperv_generation: The hypervisor generation of the Azure Stack HCI Marketplace Gallery Image. Possible values are `V1` and `V2`. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.
-        :param pulumi.Input[Union['HciMarketplaceGalleryImageIdentifierArgs', 'HciMarketplaceGalleryImageIdentifierArgsDict', 'outputs.HciMarketplaceGalleryImageIdentifier']] identifier: An `identifier` block as defined below. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.
+        :param pulumi.Input[Union['HciMarketplaceGalleryImageIdentifierArgs', 'HciMarketplaceGalleryImageIdentifierArgsDict']] identifier: An `identifier` block as defined below. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.
         :param pulumi.Input[_builtins.str] location: The Azure Region where the Azure Stack HCI Marketplace Gallery Image should exist. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.
         :param pulumi.Input[_builtins.str] name: The name which should be used for this Azure Stack HCI Marketplace Gallery Image. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.
         :param pulumi.Input[_builtins.str] os_type: The Operating System type of the Azure Stack HCI Marketplace Gallery Image. Possible values are `Windows` and `Linux`. Changing this forces a new Azure Stack HCI Marketplace Gallery Image to be created.

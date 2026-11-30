@@ -954,9 +954,9 @@ public final class AutomationFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AutomationFunctions.getRunbook(GetRunbookArgs.builder()
-     *             .name("existing-runbook")
-     *             .resourceGroupName("existing")
-     *             .automationAccountName("existing-automation")
+     *             .name("example-runbook")
+     *             .resourceGroupName("example-resources")
+     *             .automationAccountName("example-automation")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1004,9 +1004,9 @@ public final class AutomationFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AutomationFunctions.getRunbook(GetRunbookArgs.builder()
-     *             .name("existing-runbook")
-     *             .resourceGroupName("existing")
-     *             .automationAccountName("existing-automation")
+     *             .name("example-runbook")
+     *             .resourceGroupName("example-resources")
+     *             .automationAccountName("example-automation")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1054,9 +1054,9 @@ public final class AutomationFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AutomationFunctions.getRunbook(GetRunbookArgs.builder()
-     *             .name("existing-runbook")
-     *             .resourceGroupName("existing")
-     *             .automationAccountName("existing-automation")
+     *             .name("example-runbook")
+     *             .resourceGroupName("example-resources")
+     *             .automationAccountName("example-automation")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1104,9 +1104,9 @@ public final class AutomationFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AutomationFunctions.getRunbook(GetRunbookArgs.builder()
-     *             .name("existing-runbook")
-     *             .resourceGroupName("existing")
-     *             .automationAccountName("existing-automation")
+     *             .name("example-runbook")
+     *             .resourceGroupName("example-resources")
+     *             .automationAccountName("example-automation")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1154,9 +1154,9 @@ public final class AutomationFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AutomationFunctions.getRunbook(GetRunbookArgs.builder()
-     *             .name("existing-runbook")
-     *             .resourceGroupName("existing")
-     *             .automationAccountName("existing-automation")
+     *             .name("example-runbook")
+     *             .resourceGroupName("example-resources")
+     *             .automationAccountName("example-automation")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1406,7 +1406,6 @@ public final class AutomationFunctions {
      * import com.pulumi.azure.automation.AutomationFunctions;
      * import com.pulumi.azure.automation.inputs.GetVariableObjectArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1426,9 +1425,7 @@ public final class AutomationFunctions {
      *             .automationAccountName("tfex-example-account")
      *             .build());
      * 
-     *         ctx.export("variable", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.value())
-     *             .build()).result());
+     *         ctx.export("variable", StdFunctions.jsondecode(Map.of("input", example.value())).get("result"));
      *     }
      * }
      * }
@@ -1453,7 +1450,6 @@ public final class AutomationFunctions {
      * import com.pulumi.azure.automation.AutomationFunctions;
      * import com.pulumi.azure.automation.inputs.GetVariableObjectArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1473,9 +1469,7 @@ public final class AutomationFunctions {
      *             .automationAccountName("tfex-example-account")
      *             .build());
      * 
-     *         ctx.export("variable", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.value())
-     *             .build()).result());
+     *         ctx.export("variable", StdFunctions.jsondecode(Map.of("input", example.value())).get("result"));
      *     }
      * }
      * }
@@ -1500,7 +1494,6 @@ public final class AutomationFunctions {
      * import com.pulumi.azure.automation.AutomationFunctions;
      * import com.pulumi.azure.automation.inputs.GetVariableObjectArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1520,9 +1513,7 @@ public final class AutomationFunctions {
      *             .automationAccountName("tfex-example-account")
      *             .build());
      * 
-     *         ctx.export("variable", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.value())
-     *             .build()).result());
+     *         ctx.export("variable", StdFunctions.jsondecode(Map.of("input", example.value())).get("result"));
      *     }
      * }
      * }
@@ -1547,7 +1538,6 @@ public final class AutomationFunctions {
      * import com.pulumi.azure.automation.AutomationFunctions;
      * import com.pulumi.azure.automation.inputs.GetVariableObjectArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1567,9 +1557,7 @@ public final class AutomationFunctions {
      *             .automationAccountName("tfex-example-account")
      *             .build());
      * 
-     *         ctx.export("variable", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.value())
-     *             .build()).result());
+     *         ctx.export("variable", StdFunctions.jsondecode(Map.of("input", example.value())).get("result"));
      *     }
      * }
      * }
@@ -1594,7 +1582,6 @@ public final class AutomationFunctions {
      * import com.pulumi.azure.automation.AutomationFunctions;
      * import com.pulumi.azure.automation.inputs.GetVariableObjectArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1614,9 +1601,7 @@ public final class AutomationFunctions {
      *             .automationAccountName("tfex-example-account")
      *             .build());
      * 
-     *         ctx.export("variable", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.value())
-     *             .build()).result());
+     *         ctx.export("variable", StdFunctions.jsondecode(Map.of("input", example.value())).get("result"));
      *     }
      * }
      * }

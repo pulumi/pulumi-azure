@@ -225,6 +225,13 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			invokeJoin, err := std.Join(ctx, map[string]interface{}{
+//				"separator": ",",
+//				"input":     exampleNetworkManagerAdminRule.SourcePortRanges,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
 //			_, err = network.NewNetworkManagerDeployment(ctx, "example", &network.NetworkManagerDeploymentArgs{
 //				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
 //				Location:         pulumi.String("eastus"),
@@ -233,10 +240,7 @@ import (
 //					exampleNetworkManagerSecurityAdminConfiguration.ID().ToIDOutput().ToStringOutput(),
 //				},
 //				Triggers: pulumi.StringMap{
-//					"source_port_ranges": std.JoinOutput(ctx, std.JoinOutputArgs{
-//						Separator: pulumi.String(","),
-//						Input:     exampleNetworkManagerAdminRule.SourcePortRanges,
-//					}, nil).Result(),
+//					"source_port_ranges": invokeJoin.Result.(pulumi.String),
 //				},
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleNetworkManagerAdminRule,

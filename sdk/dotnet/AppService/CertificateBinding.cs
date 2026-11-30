@@ -89,7 +89,7 @@ namespace Pulumi.Azure.AppService
     ///         {
     ///             Input = exampleCNameRecord.Fqdn,
     ///             Cutset = ".",
-    ///         }).Apply(invoke =&gt; invoke.Result),
+    ///         }).Result,
     ///         AppServiceName = exampleAppService.Name,
     ///         ResourceGroupName = exampleResourceGroup.Name,
     ///     }, new CustomResourceOptions

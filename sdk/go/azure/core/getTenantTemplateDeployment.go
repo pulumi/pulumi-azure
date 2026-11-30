@@ -29,15 +29,15 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := core.LookupTenantTemplateDeployment(ctx, &core.LookupTenantTemplateDeploymentArgs{
-//				Name: "existing",
+//				Name: "example-deployment",
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			ctx.Export("id", example.Id)
-//			ctx.Export("exampleOutput", pulumi.Any(std.Jsondecode(ctx, &std.JsondecodeArgs{
-//				Input: example.OutputContent,
-//			}, nil).Result.ExampleOutput.Value))
+//			ctx.Export("exampleOutput", std.Jsondecode(ctx, map[string]interface{}{
+//				"input": example.OutputContent,
+//			}, nil).Result.ExampleOutput.Value.(pulumi.AnyOutput))
 //			return nil
 //		})
 //	}

@@ -41,7 +41,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.logicapps.inputs.IntegrationAccountAgreementHostIdentityArgs;
  * import com.pulumi.azure.logicapps.inputs.IntegrationAccountAgreementGuestIdentityArgs;
  * import com.pulumi.std.StdFunctions;
- * import com.pulumi.std.inputs.FileArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -94,9 +93,7 @@ import javax.annotation.Nullable;
  *             .agreementType("AS2")
  *             .hostPartnerName(host.name())
  *             .guestPartnerName(guest.name())
- *             .content(StdFunctions.file(FileArgs.builder()
- *                 .input("testdata/integration_account_agreement_content_as2.json")
- *                 .build()).result())
+ *             .content(StdFunctions.file(Map.of("input", "testdata/integration_account_agreement_content_as2.json")).get("result"))
  *             .hostIdentity(IntegrationAccountAgreementHostIdentityArgs.builder()
  *                 .qualifier("AS2Identity")
  *                 .value("FabrikamNY")
@@ -159,14 +156,14 @@ public class IntegrationAccountAgreement extends com.pulumi.resources.CustomReso
         return this.content;
     }
     /**
-     * A `guestIdentity` block as documented below.
+     * A `guestIdentity` block as defined below.
      * 
      */
     @Export(name="guestIdentity", refs={IntegrationAccountAgreementGuestIdentity.class}, tree="[0]")
     private Output<IntegrationAccountAgreementGuestIdentity> guestIdentity;
 
     /**
-     * @return A `guestIdentity` block as documented below.
+     * @return A `guestIdentity` block as defined below.
      * 
      */
     public Output<IntegrationAccountAgreementGuestIdentity> guestIdentity() {
@@ -187,14 +184,14 @@ public class IntegrationAccountAgreement extends com.pulumi.resources.CustomReso
         return this.guestPartnerName;
     }
     /**
-     * A `hostIdentity` block as documented below.
+     * A `hostIdentity` block as defined below.
      * 
      */
     @Export(name="hostIdentity", refs={IntegrationAccountAgreementHostIdentity.class}, tree="[0]")
     private Output<IntegrationAccountAgreementHostIdentity> hostIdentity;
 
     /**
-     * @return A `hostIdentity` block as documented below.
+     * @return A `hostIdentity` block as defined below.
      * 
      */
     public Output<IntegrationAccountAgreementHostIdentity> hostIdentity() {

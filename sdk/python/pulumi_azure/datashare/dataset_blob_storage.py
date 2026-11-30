@@ -252,10 +252,66 @@ class DatasetBlobStorage(pulumi.CustomResource):
                  file_path: pulumi.Input[Optional[_builtins.str]] = None,
                  folder_path: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 storage_account: pulumi.Input[Optional[Union['DatasetBlobStorageStorageAccountArgs', 'DatasetBlobStorageStorageAccountArgsDict', 'outputs.DatasetBlobStorageStorageAccount']]] = None,
+                 storage_account: pulumi.Input[Optional[Union['DatasetBlobStorageStorageAccountArgs', 'DatasetBlobStorageStorageAccountArgsDict']]] = None,
                  __props__=None):
         """
         Manages a Data Share Blob Storage Dataset.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_azure as azure
+        import pulumi_azuread as azuread
+
+        example_resource_group = azure.core.ResourceGroup("example",
+            name="example-resources",
+            location="West Europe")
+        example_account = azure.datashare.Account("example",
+            name="example-dsa",
+            location=example_resource_group.location,
+            resource_group_name=example_resource_group.name,
+            identity={
+                "type": "SystemAssigned",
+            })
+        example_share = azure.datashare.Share("example",
+            name="example_ds",
+            account_id=example_account.id,
+            kind="CopyBased")
+        example_account2 = azure.storage.Account("example",
+            name="examplestr",
+            resource_group_name=example_resource_group.name,
+            location=example_resource_group.location,
+            account_tier="Standard",
+            account_replication_type="RAGRS")
+        example_container = azure.storage.Container("example",
+            name="example-sc",
+            storage_account_name=example_account2.name,
+            container_access_type="container")
+        example = azuread.service_principal(display_name=example_account.name)
+        example_assignment = azure.authorization.Assignment("example",
+            scope=example_account2.id,
+            role_definition_name="Storage Blob Data Reader",
+            principal_id=example["objectId"])
+        example_dataset_blob_storage = azure.datashare.DatasetBlobStorage("example",
+            name="example-dsbsds-file",
+            data_share_id=example_share.id,
+            container_name=example_container.name,
+            storage_account={
+                "name": example_account2.name,
+                "resource_group_name": example_account2.resource_group_name,
+                "subscription_id": "00000000-0000-0000-0000-000000000000",
+            },
+            file_path="myfile.txt",
+            opts = pulumi.ResourceOptions(depends_on=[example_assignment]))
+        ```
+
+        ## API Providers
+
+        <!-- This section is generated, changes will be overwritten -->
+        This resource uses the following Azure API Providers:
+
+        * `Microsoft.DataShare` - 2019-11-01
 
         ## Import
 
@@ -273,7 +329,7 @@ class DatasetBlobStorage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] file_path: The path of the file in the storage container to be shared with the receiver. Changing this forces a new Data Share Blob Storage Dataset to be created.
         :param pulumi.Input[_builtins.str] folder_path: The path of the folder in the storage container to be shared with the receiver. Changing this forces a new Data Share Blob Storage Dataset to be created.
         :param pulumi.Input[_builtins.str] name: The name which should be used for this Data Share Blob Storage Dataset. Changing this forces a new Data Share Blob Storage Dataset to be created.
-        :param pulumi.Input[Union['DatasetBlobStorageStorageAccountArgs', 'DatasetBlobStorageStorageAccountArgsDict', 'outputs.DatasetBlobStorageStorageAccount']] storage_account: A `storage_account` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['DatasetBlobStorageStorageAccountArgs', 'DatasetBlobStorageStorageAccountArgsDict']] storage_account: A `storage_account` block as defined below. Changing this forces a new resource to be created.
         """
         ...
     @overload
@@ -283,6 +339,62 @@ class DatasetBlobStorage(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Manages a Data Share Blob Storage Dataset.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_azure as azure
+        import pulumi_azuread as azuread
+
+        example_resource_group = azure.core.ResourceGroup("example",
+            name="example-resources",
+            location="West Europe")
+        example_account = azure.datashare.Account("example",
+            name="example-dsa",
+            location=example_resource_group.location,
+            resource_group_name=example_resource_group.name,
+            identity={
+                "type": "SystemAssigned",
+            })
+        example_share = azure.datashare.Share("example",
+            name="example_ds",
+            account_id=example_account.id,
+            kind="CopyBased")
+        example_account2 = azure.storage.Account("example",
+            name="examplestr",
+            resource_group_name=example_resource_group.name,
+            location=example_resource_group.location,
+            account_tier="Standard",
+            account_replication_type="RAGRS")
+        example_container = azure.storage.Container("example",
+            name="example-sc",
+            storage_account_name=example_account2.name,
+            container_access_type="container")
+        example = azuread.service_principal(display_name=example_account.name)
+        example_assignment = azure.authorization.Assignment("example",
+            scope=example_account2.id,
+            role_definition_name="Storage Blob Data Reader",
+            principal_id=example["objectId"])
+        example_dataset_blob_storage = azure.datashare.DatasetBlobStorage("example",
+            name="example-dsbsds-file",
+            data_share_id=example_share.id,
+            container_name=example_container.name,
+            storage_account={
+                "name": example_account2.name,
+                "resource_group_name": example_account2.resource_group_name,
+                "subscription_id": "00000000-0000-0000-0000-000000000000",
+            },
+            file_path="myfile.txt",
+            opts = pulumi.ResourceOptions(depends_on=[example_assignment]))
+        ```
+
+        ## API Providers
+
+        <!-- This section is generated, changes will be overwritten -->
+        This resource uses the following Azure API Providers:
+
+        * `Microsoft.DataShare` - 2019-11-01
 
         ## Import
 
@@ -313,7 +425,7 @@ class DatasetBlobStorage(pulumi.CustomResource):
                  file_path: pulumi.Input[Optional[_builtins.str]] = None,
                  folder_path: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 storage_account: pulumi.Input[Optional[Union['DatasetBlobStorageStorageAccountArgs', 'DatasetBlobStorageStorageAccountArgsDict', 'outputs.DatasetBlobStorageStorageAccount']]] = None,
+                 storage_account: pulumi.Input[Optional[Union['DatasetBlobStorageStorageAccountArgs', 'DatasetBlobStorageStorageAccountArgsDict']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -352,7 +464,7 @@ class DatasetBlobStorage(pulumi.CustomResource):
             file_path: pulumi.Input[Optional[_builtins.str]] = None,
             folder_path: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            storage_account: pulumi.Input[Optional[Union['DatasetBlobStorageStorageAccountArgs', 'DatasetBlobStorageStorageAccountArgsDict', 'outputs.DatasetBlobStorageStorageAccount']]] = None) -> 'DatasetBlobStorage':
+            storage_account: pulumi.Input[Optional[Union['DatasetBlobStorageStorageAccountArgs', 'DatasetBlobStorageStorageAccountArgsDict']]] = None) -> 'DatasetBlobStorage':
         """
         Get an existing DatasetBlobStorage resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -366,7 +478,7 @@ class DatasetBlobStorage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] file_path: The path of the file in the storage container to be shared with the receiver. Changing this forces a new Data Share Blob Storage Dataset to be created.
         :param pulumi.Input[_builtins.str] folder_path: The path of the folder in the storage container to be shared with the receiver. Changing this forces a new Data Share Blob Storage Dataset to be created.
         :param pulumi.Input[_builtins.str] name: The name which should be used for this Data Share Blob Storage Dataset. Changing this forces a new Data Share Blob Storage Dataset to be created.
-        :param pulumi.Input[Union['DatasetBlobStorageStorageAccountArgs', 'DatasetBlobStorageStorageAccountArgsDict', 'outputs.DatasetBlobStorageStorageAccount']] storage_account: A `storage_account` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['DatasetBlobStorageStorageAccountArgs', 'DatasetBlobStorageStorageAccountArgsDict']] storage_account: A `storage_account` block as defined below. Changing this forces a new resource to be created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 

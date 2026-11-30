@@ -212,23 +212,16 @@ namespace Pulumi.Azure.Authorization
     ///         PrincipalType = "ServicePrincipal",
     ///         Description = "Role Based Access Control Administrator role assignment with ABAC Condition.",
     ///         ConditionVersion = "2.0",
-    ///         Condition = Output.Tuple(Std.Basename.Invoke(new()
-    ///         {
-    ///             Input = builtin.Apply(getRoleDefinitionResult =&gt; getRoleDefinitionResult.RoleDefinitionId),
-    ///         }), Std.Basename.Invoke(new()
-    ///         {
-    ///             Input = builtin.Apply(getRoleDefinitionResult =&gt; getRoleDefinitionResult.RoleDefinitionId),
-    ///         })).Apply(values =&gt;
-    ///         {
-    ///             var invoke = values.Item1;
-    ///             var invoke1 = values.Item2;
-    ///             return @$"(
+    ///         Condition = @$"(
     ///  (
     ///   !(ActionMatches{{'Microsoft.Authorization/roleAssignments/write'}})
     ///  )
     ///  OR
     ///  (
-    ///   @Request[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {{{invoke.Result}}}
+    ///   @Request[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {{{Std.Basename.Invoke(new()
+    ///         {
+    ///             Input = builtin.Apply(getRoleDefinitionResult =&gt; getRoleDefinitionResult.RoleDefinitionId),
+    ///         }).Result}}}
     ///  )
     /// )
     /// AND
@@ -238,11 +231,13 @@ namespace Pulumi.Azure.Authorization
     ///  )
     ///  OR
     ///  (
-    ///   @Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {{{invoke1.Result}}}
+    ///   @Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {{{Std.Basename.Invoke(new()
+    ///         {
+    ///             Input = builtin.Apply(getRoleDefinitionResult =&gt; getRoleDefinitionResult.RoleDefinitionId),
+    ///         }).Result}}}
     ///  )
     /// )
-    /// ";
-    ///         }),
+    /// ",
     ///     });
     /// 
     /// });
@@ -304,7 +299,9 @@ namespace Pulumi.Azure.Authorization
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+        /// The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+        /// 
+        /// &gt; **Note:** When `Name` is omitted, a deterministic UUIDv5 is generated from the `Scope`, `PrincipalId`, and `RoleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -430,7 +427,9 @@ namespace Pulumi.Azure.Authorization
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+        /// The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+        /// 
+        /// &gt; **Note:** When `Name` is omitted, a deterministic UUIDv5 is generated from the `Scope`, `PrincipalId`, and `RoleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -514,7 +513,9 @@ namespace Pulumi.Azure.Authorization
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+        /// The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+        /// 
+        /// &gt; **Note:** When `Name` is omitted, a deterministic UUIDv5 is generated from the `Scope`, `PrincipalId`, and `RoleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

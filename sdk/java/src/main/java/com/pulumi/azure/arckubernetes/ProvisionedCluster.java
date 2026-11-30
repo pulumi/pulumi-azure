@@ -62,7 +62,7 @@ import javax.annotation.Nullable;
  * 
  *         var exampleGroup = new Group("exampleGroup", GroupArgs.builder()
  *             .displayName("example-adg")
- *             .owners(current.objectId())
+ *             .owners(Arrays.asList(current.objectId()))
  *             .securityEnabled(true)
  *             .build());
  * 
@@ -72,7 +72,7 @@ import javax.annotation.Nullable;
  *             .location(example.location())
  *             .azureActiveDirectory(ProvisionedClusterAzureActiveDirectoryArgs.builder()
  *                 .azureRbacEnabled(true)
- *                 .adminGroupObjectIds(exampleGroup.id())
+ *                 .adminGroupObjectIds(exampleGroup.get("id"))
  *                 .tenantId(current.tenantId())
  *                 .build())
  *             .identity(ProvisionedClusterIdentityArgs.builder()

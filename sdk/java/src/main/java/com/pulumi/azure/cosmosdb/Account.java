@@ -41,8 +41,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.azure.core.ResourceGroup;
  * import com.pulumi.azure.core.ResourceGroupArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.azure.cosmosdb.Account;
  * import com.pulumi.azure.cosmosdb.AccountArgs;
  * import com.pulumi.azure.cosmosdb.inputs.AccountCapabilityArgs;
@@ -66,13 +66,13 @@ import javax.annotation.Nullable;
  *             .location("westus")
  *             .build());
  * 
- *         var ri = new Integer("ri", IntegerArgs.builder()
+ *         var ri = new RandomInteger("ri", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var db = new Account("db", AccountArgs.builder()
- *             .name(String.format("tfex-cosmos-db-%s", ri.get("result")))
+ *             .name(ri.result().applyValue(_result -> String.format("tfex-cosmos-db-%s", _result)))
  *             .location(example.get("location"))
  *             .resourceGroupName(example.get("name"))
  *             .offerType("Standard")
@@ -130,7 +130,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.cosmosdb.inputs.AccountGeoLocationArgs;
  * import com.pulumi.azure.cosmosdb.inputs.AccountIdentityArgs;
  * import com.pulumi.std.StdFunctions;
- * import com.pulumi.std.inputs.JoinArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -154,12 +153,12 @@ import javax.annotation.Nullable;
  *             .name("example-resource")
  *             .location(exampleAzurermResourceGroup.get("location"))
  *             .resourceGroupName(exampleAzurermResourceGroup.get("name"))
- *             .defaultIdentityType(StdFunctions.join(JoinArgs.builder()
- *                 .separator("=")
- *                 .input(                
+ *             .defaultIdentityType(StdFunctions.join(Map.ofEntries(
+ *                 Map.entry("separator", "="),
+ *                 Map.entry("input", Arrays.asList(                
  *                     "UserAssignedIdentity",
- *                     example.id())
- *                 .build()).applyValue(_invoke -> _invoke.result()))
+ *                     example.id()))
+ *             )).get("result"))
  *             .offerType("Standard")
  *             .kind("MongoDB")
  *             .capabilities(AccountCapabilityArgs.builder()

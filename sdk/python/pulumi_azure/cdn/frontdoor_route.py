@@ -518,7 +518,7 @@ class FrontdoorRoute(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cache: pulumi.Input[Optional[Union['FrontdoorRouteCacheArgs', 'FrontdoorRouteCacheArgsDict', 'outputs.FrontdoorRouteCache']]] = None,
+                 cache: pulumi.Input[Optional[Union['FrontdoorRouteCacheArgs', 'FrontdoorRouteCacheArgsDict']]] = None,
                  cdn_frontdoor_custom_domain_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  cdn_frontdoor_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cdn_frontdoor_origin_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -584,11 +584,11 @@ class FrontdoorRoute(pulumi.CustomResource):
             name="contoso-custom-domain",
             cdn_frontdoor_profile_id=example_frontdoor_profile.id,
             dns_zone_id=example_zone.id,
-            host_name=std.join_output(separator=".",
+            host_name=std.join(separator=".",
                 input=[
                     "contoso",
                     example_zone.name,
-                ]).result,
+                ])["result"],
             tls={
                 "certificate_type": "ManagedCertificate",
                 "minimum_tls_version": "TLS12",
@@ -597,11 +597,11 @@ class FrontdoorRoute(pulumi.CustomResource):
             name="fabrikam-custom-domain",
             cdn_frontdoor_profile_id=example_frontdoor_profile.id,
             dns_zone_id=example_zone.id,
-            host_name=std.join_output(separator=".",
+            host_name=std.join(separator=".",
                 input=[
                     "fabrikam",
                     example_zone.name,
-                ]).result,
+                ])["result"],
             tls={
                 "certificate_type": "ManagedCertificate",
                 "minimum_tls_version": "TLS12",
@@ -651,7 +651,7 @@ class FrontdoorRoute(pulumi.CustomResource):
         <!-- This section is generated, changes will be overwritten -->
         This resource uses the following Azure API Providers:
 
-        * `Microsoft.Cdn` - 2025-12-01
+        * `Microsoft.Cdn` - 2026-10-01
 
         ## Import
 
@@ -664,7 +664,7 @@ class FrontdoorRoute(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['FrontdoorRouteCacheArgs', 'FrontdoorRouteCacheArgsDict', 'outputs.FrontdoorRouteCache']] cache: A `cache` block as defined below.
+        :param pulumi.Input[Union['FrontdoorRouteCacheArgs', 'FrontdoorRouteCacheArgsDict']] cache: A `cache` block as defined below.
                
                > **Note:** To disable caching, do not provide the `cache` block in the configuration file.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cdn_frontdoor_custom_domain_ids: The IDs of the Front Door Custom Domains which are associated with this Front Door Route.
@@ -744,11 +744,11 @@ class FrontdoorRoute(pulumi.CustomResource):
             name="contoso-custom-domain",
             cdn_frontdoor_profile_id=example_frontdoor_profile.id,
             dns_zone_id=example_zone.id,
-            host_name=std.join_output(separator=".",
+            host_name=std.join(separator=".",
                 input=[
                     "contoso",
                     example_zone.name,
-                ]).result,
+                ])["result"],
             tls={
                 "certificate_type": "ManagedCertificate",
                 "minimum_tls_version": "TLS12",
@@ -757,11 +757,11 @@ class FrontdoorRoute(pulumi.CustomResource):
             name="fabrikam-custom-domain",
             cdn_frontdoor_profile_id=example_frontdoor_profile.id,
             dns_zone_id=example_zone.id,
-            host_name=std.join_output(separator=".",
+            host_name=std.join(separator=".",
                 input=[
                     "fabrikam",
                     example_zone.name,
-                ]).result,
+                ])["result"],
             tls={
                 "certificate_type": "ManagedCertificate",
                 "minimum_tls_version": "TLS12",
@@ -811,7 +811,7 @@ class FrontdoorRoute(pulumi.CustomResource):
         <!-- This section is generated, changes will be overwritten -->
         This resource uses the following Azure API Providers:
 
-        * `Microsoft.Cdn` - 2025-12-01
+        * `Microsoft.Cdn` - 2026-10-01
 
         ## Import
 
@@ -837,7 +837,7 @@ class FrontdoorRoute(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cache: pulumi.Input[Optional[Union['FrontdoorRouteCacheArgs', 'FrontdoorRouteCacheArgsDict', 'outputs.FrontdoorRouteCache']]] = None,
+                 cache: pulumi.Input[Optional[Union['FrontdoorRouteCacheArgs', 'FrontdoorRouteCacheArgsDict']]] = None,
                  cdn_frontdoor_custom_domain_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  cdn_frontdoor_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cdn_frontdoor_origin_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -892,7 +892,7 @@ class FrontdoorRoute(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            cache: pulumi.Input[Optional[Union['FrontdoorRouteCacheArgs', 'FrontdoorRouteCacheArgsDict', 'outputs.FrontdoorRouteCache']]] = None,
+            cache: pulumi.Input[Optional[Union['FrontdoorRouteCacheArgs', 'FrontdoorRouteCacheArgsDict']]] = None,
             cdn_frontdoor_custom_domain_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             cdn_frontdoor_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
             cdn_frontdoor_origin_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -913,7 +913,7 @@ class FrontdoorRoute(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['FrontdoorRouteCacheArgs', 'FrontdoorRouteCacheArgsDict', 'outputs.FrontdoorRouteCache']] cache: A `cache` block as defined below.
+        :param pulumi.Input[Union['FrontdoorRouteCacheArgs', 'FrontdoorRouteCacheArgsDict']] cache: A `cache` block as defined below.
                
                > **Note:** To disable caching, do not provide the `cache` block in the configuration file.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cdn_frontdoor_custom_domain_ids: The IDs of the Front Door Custom Domains which are associated with this Front Door Route.

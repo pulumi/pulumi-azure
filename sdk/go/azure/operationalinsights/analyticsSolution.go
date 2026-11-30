@@ -21,6 +21,8 @@ import (
 //
 // import (
 //
+//	"fmt"
+//
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/operationalinsights"
 //	"github.com/pulumi/pulumi-random/sdk/v4/go/random"
@@ -37,17 +39,19 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			workspace, err := random.NewId(ctx, "workspace", &random.IdArgs{
-//				Keepers: map[string]pulumi.String{
-//					"groupName": example.Name,
+//			workspace, err := random.NewRandomId(ctx, "workspace", &random.RandomIdArgs{
+//				Keepers: pulumi.StringMap{
+//					"group_name": example.Name,
 //				},
-//				ByteLength: 8,
+//				ByteLength: pulumi.Int(8),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleAnalyticsWorkspace, err := operationalinsights.NewAnalyticsWorkspace(ctx, "example", &operationalinsights.AnalyticsWorkspaceArgs{
-//				Name:              pulumi.Sprintf("k8s-workspace-%v", workspace.Hex),
+//				Name: workspace.Hex.ApplyT(func(hex string) (string, error) {
+//					return fmt.Sprintf("k8s-workspace-%v", hex), nil
+//				}).(pulumi.StringOutput),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				Sku:               pulumi.String("PerGB2018"),
@@ -94,7 +98,7 @@ type AnalyticsSolution struct {
 
 	// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
 	Location pulumi.StringOutput `pulumi:"location"`
-	// A `plan` block as documented below.
+	// A `plan` block as defined below.
 	Plan AnalyticsSolutionPlanOutput `pulumi:"plan"`
 	// The name of the resource group in which the Log Analytics solution is created. Changing this forces a new resource to be created. Note: The solution and its related workspace can only exist in the same resource group.
 	ResourceGroupName pulumi.StringOutput `pulumi:"resourceGroupName"`
@@ -155,7 +159,7 @@ func GetAnalyticsSolution(ctx *pulumi.Context,
 type analyticsSolutionState struct {
 	// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
 	Location *string `pulumi:"location"`
-	// A `plan` block as documented below.
+	// A `plan` block as defined below.
 	Plan *AnalyticsSolutionPlan `pulumi:"plan"`
 	// The name of the resource group in which the Log Analytics solution is created. Changing this forces a new resource to be created. Note: The solution and its related workspace can only exist in the same resource group.
 	ResourceGroupName *string `pulumi:"resourceGroupName"`
@@ -172,7 +176,7 @@ type analyticsSolutionState struct {
 type AnalyticsSolutionState struct {
 	// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
 	Location pulumi.StringPtrInput
-	// A `plan` block as documented below.
+	// A `plan` block as defined below.
 	Plan AnalyticsSolutionPlanPtrInput
 	// The name of the resource group in which the Log Analytics solution is created. Changing this forces a new resource to be created. Note: The solution and its related workspace can only exist in the same resource group.
 	ResourceGroupName pulumi.StringPtrInput
@@ -193,7 +197,7 @@ func (AnalyticsSolutionState) ElementType() reflect.Type {
 type analyticsSolutionArgs struct {
 	// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
 	Location *string `pulumi:"location"`
-	// A `plan` block as documented below.
+	// A `plan` block as defined below.
 	Plan AnalyticsSolutionPlan `pulumi:"plan"`
 	// The name of the resource group in which the Log Analytics solution is created. Changing this forces a new resource to be created. Note: The solution and its related workspace can only exist in the same resource group.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
@@ -211,7 +215,7 @@ type analyticsSolutionArgs struct {
 type AnalyticsSolutionArgs struct {
 	// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
 	Location pulumi.StringPtrInput
-	// A `plan` block as documented below.
+	// A `plan` block as defined below.
 	Plan AnalyticsSolutionPlanInput
 	// The name of the resource group in which the Log Analytics solution is created. Changing this forces a new resource to be created. Note: The solution and its related workspace can only exist in the same resource group.
 	ResourceGroupName pulumi.StringInput
@@ -317,7 +321,7 @@ func (o AnalyticsSolutionOutput) Location() pulumi.StringOutput {
 	return o.ApplyT(func(v *AnalyticsSolution) pulumi.StringOutput { return v.Location }).(pulumi.StringOutput)
 }
 
-// A `plan` block as documented below.
+// A `plan` block as defined below.
 func (o AnalyticsSolutionOutput) Plan() AnalyticsSolutionPlanOutput {
 	return o.ApplyT(func(v *AnalyticsSolution) AnalyticsSolutionPlanOutput { return v.Plan }).(AnalyticsSolutionPlanOutput)
 }

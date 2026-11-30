@@ -379,9 +379,9 @@ class Profile(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 dns_config: pulumi.Input[Optional[Union['ProfileDnsConfigArgs', 'ProfileDnsConfigArgsDict', 'outputs.ProfileDnsConfig']]] = None,
+                 dns_config: pulumi.Input[Optional[Union['ProfileDnsConfigArgs', 'ProfileDnsConfigArgsDict']]] = None,
                  max_return: pulumi.Input[Optional[_builtins.int]] = None,
-                 monitor_config: pulumi.Input[Optional[Union['ProfileMonitorConfigArgs', 'ProfileMonitorConfigArgsDict', 'outputs.ProfileMonitorConfig']]] = None,
+                 monitor_config: pulumi.Input[Optional[Union['ProfileMonitorConfigArgs', 'ProfileMonitorConfigArgsDict']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  profile_status: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -399,20 +399,20 @@ class Profile(pulumi.CustomResource):
         import pulumi_azure as azure
         import pulumi_random as random
 
-        server = random.Id("server",
+        server = random.RandomId("server",
             keepers={
-                aziId: 1,
+                "azi_id": "1",
             },
             byte_length=8)
         example = azure.core.ResourceGroup("example",
             name="trafficmanagerProfile",
             location="West Europe")
         example_traffic_manager_profile = azure.network.TrafficManagerProfile("example",
-            name=server["hex"],
+            name=server.hex,
             resource_group_name=example.name,
             traffic_routing_method="Weighted",
             dns_config={
-                "relative_name": server["hex"],
+                "relative_name": server.hex,
                 "ttl": 100,
             },
             monitor_config={
@@ -446,11 +446,11 @@ class Profile(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ProfileDnsConfigArgs', 'ProfileDnsConfigArgsDict', 'outputs.ProfileDnsConfig']] dns_config: This block specifies the DNS configuration of the Profile. One `dns_config` block as defined below.
+        :param pulumi.Input[Union['ProfileDnsConfigArgs', 'ProfileDnsConfigArgsDict']] dns_config: This block specifies the DNS configuration of the Profile. One `dns_config` block as defined below.
         :param pulumi.Input[_builtins.int] max_return: The amount of endpoints to return for DNS queries to this Profile. Possible values range from `1` to `8`.
                
                > **Note:** `max_return` must be set when the `traffic_routing_method` is `MultiValue`.
-        :param pulumi.Input[Union['ProfileMonitorConfigArgs', 'ProfileMonitorConfigArgsDict', 'outputs.ProfileMonitorConfig']] monitor_config: This block specifies the Endpoint monitoring configuration for the Profile. One `monitor_config` block as defined below.
+        :param pulumi.Input[Union['ProfileMonitorConfigArgs', 'ProfileMonitorConfigArgsDict']] monitor_config: This block specifies the Endpoint monitoring configuration for the Profile. One `monitor_config` block as defined below.
         :param pulumi.Input[_builtins.str] name: The name of the Traffic Manager profile. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] profile_status: The status of the profile, can be set to either `Enabled` or `Disabled`. Defaults to `Enabled`.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group in which to create the Traffic Manager profile. Changing this forces a new resource to be created.
@@ -480,20 +480,20 @@ class Profile(pulumi.CustomResource):
         import pulumi_azure as azure
         import pulumi_random as random
 
-        server = random.Id("server",
+        server = random.RandomId("server",
             keepers={
-                aziId: 1,
+                "azi_id": "1",
             },
             byte_length=8)
         example = azure.core.ResourceGroup("example",
             name="trafficmanagerProfile",
             location="West Europe")
         example_traffic_manager_profile = azure.network.TrafficManagerProfile("example",
-            name=server["hex"],
+            name=server.hex,
             resource_group_name=example.name,
             traffic_routing_method="Weighted",
             dns_config={
-                "relative_name": server["hex"],
+                "relative_name": server.hex,
                 "ttl": 100,
             },
             monitor_config={
@@ -540,9 +540,9 @@ class Profile(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 dns_config: pulumi.Input[Optional[Union['ProfileDnsConfigArgs', 'ProfileDnsConfigArgsDict', 'outputs.ProfileDnsConfig']]] = None,
+                 dns_config: pulumi.Input[Optional[Union['ProfileDnsConfigArgs', 'ProfileDnsConfigArgsDict']]] = None,
                  max_return: pulumi.Input[Optional[_builtins.int]] = None,
-                 monitor_config: pulumi.Input[Optional[Union['ProfileMonitorConfigArgs', 'ProfileMonitorConfigArgsDict', 'outputs.ProfileMonitorConfig']]] = None,
+                 monitor_config: pulumi.Input[Optional[Union['ProfileMonitorConfigArgs', 'ProfileMonitorConfigArgsDict']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  profile_status: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -587,10 +587,10 @@ class Profile(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            dns_config: pulumi.Input[Optional[Union['ProfileDnsConfigArgs', 'ProfileDnsConfigArgsDict', 'outputs.ProfileDnsConfig']]] = None,
+            dns_config: pulumi.Input[Optional[Union['ProfileDnsConfigArgs', 'ProfileDnsConfigArgsDict']]] = None,
             fqdn: pulumi.Input[Optional[_builtins.str]] = None,
             max_return: pulumi.Input[Optional[_builtins.int]] = None,
-            monitor_config: pulumi.Input[Optional[Union['ProfileMonitorConfigArgs', 'ProfileMonitorConfigArgsDict', 'outputs.ProfileMonitorConfig']]] = None,
+            monitor_config: pulumi.Input[Optional[Union['ProfileMonitorConfigArgs', 'ProfileMonitorConfigArgsDict']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             profile_status: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -604,12 +604,12 @@ class Profile(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ProfileDnsConfigArgs', 'ProfileDnsConfigArgsDict', 'outputs.ProfileDnsConfig']] dns_config: This block specifies the DNS configuration of the Profile. One `dns_config` block as defined below.
+        :param pulumi.Input[Union['ProfileDnsConfigArgs', 'ProfileDnsConfigArgsDict']] dns_config: This block specifies the DNS configuration of the Profile. One `dns_config` block as defined below.
         :param pulumi.Input[_builtins.str] fqdn: The FQDN of the created Profile.
         :param pulumi.Input[_builtins.int] max_return: The amount of endpoints to return for DNS queries to this Profile. Possible values range from `1` to `8`.
                
                > **Note:** `max_return` must be set when the `traffic_routing_method` is `MultiValue`.
-        :param pulumi.Input[Union['ProfileMonitorConfigArgs', 'ProfileMonitorConfigArgsDict', 'outputs.ProfileMonitorConfig']] monitor_config: This block specifies the Endpoint monitoring configuration for the Profile. One `monitor_config` block as defined below.
+        :param pulumi.Input[Union['ProfileMonitorConfigArgs', 'ProfileMonitorConfigArgsDict']] monitor_config: This block specifies the Endpoint monitoring configuration for the Profile. One `monitor_config` block as defined below.
         :param pulumi.Input[_builtins.str] name: The name of the Traffic Manager profile. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] profile_status: The status of the profile, can be set to either `Enabled` or `Disabled`. Defaults to `Enabled`.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group in which to create the Traffic Manager profile. Changing this forces a new resource to be created.

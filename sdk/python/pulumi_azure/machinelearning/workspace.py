@@ -872,21 +872,21 @@ class Workspace(pulumi.CustomResource):
                  application_insights_id: pulumi.Input[Optional[_builtins.str]] = None,
                  container_registry_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 encryption: pulumi.Input[Optional[Union['WorkspaceEncryptionArgs', 'WorkspaceEncryptionArgsDict', 'outputs.WorkspaceEncryption']]] = None,
-                 feature_store: pulumi.Input[Optional[Union['WorkspaceFeatureStoreArgs', 'WorkspaceFeatureStoreArgsDict', 'outputs.WorkspaceFeatureStore']]] = None,
+                 encryption: pulumi.Input[Optional[Union['WorkspaceEncryptionArgs', 'WorkspaceEncryptionArgsDict']]] = None,
+                 feature_store: pulumi.Input[Optional[Union['WorkspaceFeatureStoreArgs', 'WorkspaceFeatureStoreArgsDict']]] = None,
                  friendly_name: pulumi.Input[Optional[_builtins.str]] = None,
                  high_business_impact: pulumi.Input[Optional[_builtins.bool]] = None,
-                 identity: pulumi.Input[Optional[Union['WorkspaceIdentityArgs', 'WorkspaceIdentityArgsDict', 'outputs.WorkspaceIdentity']]] = None,
+                 identity: pulumi.Input[Optional[Union['WorkspaceIdentityArgs', 'WorkspaceIdentityArgsDict']]] = None,
                  image_build_compute_name: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
-                 managed_network: pulumi.Input[Optional[Union['WorkspaceManagedNetworkArgs', 'WorkspaceManagedNetworkArgsDict', 'outputs.WorkspaceManagedNetwork']]] = None,
+                 managed_network: pulumi.Input[Optional[Union['WorkspaceManagedNetworkArgs', 'WorkspaceManagedNetworkArgsDict']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  primary_user_assigned_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  public_network_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 serverless_compute: pulumi.Input[Optional[Union['WorkspaceServerlessComputeArgs', 'WorkspaceServerlessComputeArgsDict', 'outputs.WorkspaceServerlessCompute']]] = None,
+                 serverless_compute: pulumi.Input[Optional[Union['WorkspaceServerlessComputeArgs', 'WorkspaceServerlessComputeArgsDict']]] = None,
                  service_side_encryption_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  sku_name: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_account_access_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1014,6 +1014,155 @@ class Workspace(pulumi.CustomResource):
             })
         ```
 
+        ### With User Assigned Identity And Data Encryption
+
+        > **Note:** The Key Vault must enable purge protection.
+
+        ```python
+        import pulumi
+        import pulumi_azure as azure
+        import pulumi_azuread as azuread
+
+        current = azure.core.get_client_config()
+        example = azure.core.ResourceGroup("example",
+            name="example-resources",
+            location="West Europe")
+        example_insights = azure.appinsights.Insights("example",
+            name="example-ai",
+            location=example.location,
+            resource_group_name=example.name,
+            application_type="web")
+        example_account = azure.storage.Account("example",
+            name="examplestorageaccount",
+            location=example.location,
+            resource_group_name=example.name,
+            account_tier="Standard",
+            account_replication_type="GRS")
+        example_key_vault = azure.keyvault.KeyVault("example",
+            name="example-keyvalut",
+            location=example.location,
+            resource_group_name=example.name,
+            rbac_authorization_enabled=False,
+            tenant_id=current.tenant_id,
+            sku_name="premium",
+            purge_protection_enabled=True)
+        example_user_assigned_identity = azure.authorization.UserAssignedIdentity("example",
+            name="example-identity",
+            location=example.location,
+            resource_group_name=example.name)
+        example_identity = azure.keyvault.AccessPolicy("example-identity",
+            key_vault_id=example_key_vault.id,
+            tenant_id=current.tenant_id,
+            object_id=example_user_assigned_identity.principal_id,
+            key_permissions=[
+                "WrapKey",
+                "UnwrapKey",
+                "Get",
+                "Recover",
+            ],
+            secret_permissions=[
+                "Get",
+                "List",
+                "Set",
+                "Delete",
+                "Recover",
+                "Backup",
+                "Restore",
+            ])
+        example_sp = azure.keyvault.AccessPolicy("example-sp",
+            key_vault_id=example_key_vault.id,
+            tenant_id=current.tenant_id,
+            object_id=current.object_id,
+            key_permissions=[
+                "Get",
+                "Create",
+                "Recover",
+                "Delete",
+                "Purge",
+                "GetRotationPolicy",
+            ])
+        test = azuread.service_principal(display_name="Azure Cosmos DB")
+        example_cosmosdb = azure.keyvault.AccessPolicy("example-cosmosdb",
+            key_vault_id=example_key_vault.id,
+            tenant_id=current.tenant_id,
+            object_id=test["objectId"],
+            key_permissions=[
+                "Get",
+                "Recover",
+                "UnwrapKey",
+                "WrapKey",
+            ],
+            opts = pulumi.ResourceOptions(depends_on=[
+                    test,
+                    current,
+                ]))
+        example_key = azure.keyvault.Key("example",
+            name="example-keyvaultkey",
+            key_vault_id=example_key_vault.id,
+            key_type="RSA",
+            key_size=2048,
+            key_opts=[
+                "decrypt",
+                "encrypt",
+                "sign",
+                "unwrapKey",
+                "verify",
+                "wrapKey",
+            ],
+            opts = pulumi.ResourceOptions(depends_on=[
+                    example_key_vault,
+                    example_sp,
+                ]))
+        example_role1 = azure.authorization.Assignment("example-role1",
+            scope=example_key_vault.id,
+            role_definition_name="Contributor",
+            principal_id=example_user_assigned_identity.principal_id)
+        example_role2 = azure.authorization.Assignment("example-role2",
+            scope=example_account.id,
+            role_definition_name="Storage Blob Data Contributor",
+            principal_id=example_user_assigned_identity.principal_id)
+        example_role3 = azure.authorization.Assignment("example-role3",
+            scope=example_account.id,
+            role_definition_name="Contributor",
+            principal_id=example_user_assigned_identity.principal_id)
+        example_role4 = azure.authorization.Assignment("example-role4",
+            scope=example_insights.id,
+            role_definition_name="Contributor",
+            principal_id=example_user_assigned_identity.principal_id)
+        example_workspace = azure.machinelearning.Workspace("example",
+            name="example-workspace",
+            location=example.location,
+            resource_group_name=example.name,
+            application_insights_id=example_insights.id,
+            key_vault_id=example_key_vault.id,
+            storage_account_id=example_account.id,
+            high_business_impact=True,
+            primary_user_assigned_identity=example_user_assigned_identity.id,
+            identity={
+                "type": "UserAssigned",
+                "identity_ids": [example_user_assigned_identity.id],
+            },
+            encryption={
+                "user_assigned_identity_id": example_user_assigned_identity.id,
+                "key_vault_id": example_key_vault.id,
+                "key_id": example_key.id,
+            },
+            opts = pulumi.ResourceOptions(depends_on=[
+                    example_role1,
+                    example_role2,
+                    example_role3,
+                    example_role4,
+                    example_cosmosdb,
+                ]))
+        ```
+
+        ## API Providers
+
+        <!-- This section is generated, changes will be overwritten -->
+        This resource uses the following Azure API Providers:
+
+        * `Microsoft.MachineLearningServices` - 2025-06-01
+
         ## Import
 
         Machine Learning Workspace can be imported using the `resource id`, e.g.
@@ -1030,23 +1179,23 @@ class Workspace(pulumi.CustomResource):
                
                > **Note:** The `admin_enabled` should be `true` in order to associate the Container Registry to this Machine Learning Workspace.
         :param pulumi.Input[_builtins.str] description: The description of this Machine Learning Workspace.
-        :param pulumi.Input[Union['WorkspaceEncryptionArgs', 'WorkspaceEncryptionArgsDict', 'outputs.WorkspaceEncryption']] encryption: An `encryption` block as defined below. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['WorkspaceFeatureStoreArgs', 'WorkspaceFeatureStoreArgsDict', 'outputs.WorkspaceFeatureStore']] feature_store: A `feature_store` block as defined below.
+        :param pulumi.Input[Union['WorkspaceEncryptionArgs', 'WorkspaceEncryptionArgsDict']] encryption: An `encryption` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['WorkspaceFeatureStoreArgs', 'WorkspaceFeatureStoreArgsDict']] feature_store: A `feature_store` block as defined below.
         :param pulumi.Input[_builtins.str] friendly_name: Display name for this Machine Learning Workspace.
         :param pulumi.Input[_builtins.bool] high_business_impact: Flag to signal High Business Impact (HBI) data in the workspace and reduce diagnostic data collected by the service. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['WorkspaceIdentityArgs', 'WorkspaceIdentityArgsDict', 'outputs.WorkspaceIdentity']] identity: An `identity` block as defined below.
+        :param pulumi.Input[Union['WorkspaceIdentityArgs', 'WorkspaceIdentityArgsDict']] identity: An `identity` block as defined below.
         :param pulumi.Input[_builtins.str] image_build_compute_name: The compute name for image build of the Machine Learning Workspace.
         :param pulumi.Input[_builtins.str] key_vault_id: The ID of key vault associated with this Machine Learning Workspace. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] kind: The type of the Workspace. Possible values are `Default`, `FeatureStore`. Defaults to `Default`
         :param pulumi.Input[_builtins.str] location: Specifies the supported Azure location where the Machine Learning Workspace should exist. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['WorkspaceManagedNetworkArgs', 'WorkspaceManagedNetworkArgsDict', 'outputs.WorkspaceManagedNetwork']] managed_network: A `managed_network` block as defined below.
+        :param pulumi.Input[Union['WorkspaceManagedNetworkArgs', 'WorkspaceManagedNetworkArgsDict']] managed_network: A `managed_network` block as defined below.
         :param pulumi.Input[_builtins.str] name: Specifies the name of the Machine Learning Workspace. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] primary_user_assigned_identity: The user assigned identity id that represents the workspace identity.
         :param pulumi.Input[_builtins.bool] public_network_access_enabled: Enable public access when this Machine Learning Workspace is behind VNet. Defaults to `true`.
                
                > **Note:** `public_access_behind_virtual_network_enabled` is deprecated and will be removed in favour of the property `public_network_access_enabled`.
         :param pulumi.Input[_builtins.str] resource_group_name: Specifies the name of the Resource Group in which the Machine Learning Workspace should exist. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['WorkspaceServerlessComputeArgs', 'WorkspaceServerlessComputeArgsDict', 'outputs.WorkspaceServerlessCompute']] serverless_compute: A `serverless_compute` block as defined below.
+        :param pulumi.Input[Union['WorkspaceServerlessComputeArgs', 'WorkspaceServerlessComputeArgsDict']] serverless_compute: A `serverless_compute` block as defined below.
         :param pulumi.Input[_builtins.bool] service_side_encryption_enabled: Whether to enable service-side encryption with customer-managed keys (CMK). Default to `false`. Changing this forces a new resource to be created.
                
                > **Note:** Setting `service_side_encryption_enabled` requires the `encryption` block to be set. When you use service-side encryption, Azure charges will continue to accrue during the soft delete retention period.
@@ -1184,6 +1333,155 @@ class Workspace(pulumi.CustomResource):
             })
         ```
 
+        ### With User Assigned Identity And Data Encryption
+
+        > **Note:** The Key Vault must enable purge protection.
+
+        ```python
+        import pulumi
+        import pulumi_azure as azure
+        import pulumi_azuread as azuread
+
+        current = azure.core.get_client_config()
+        example = azure.core.ResourceGroup("example",
+            name="example-resources",
+            location="West Europe")
+        example_insights = azure.appinsights.Insights("example",
+            name="example-ai",
+            location=example.location,
+            resource_group_name=example.name,
+            application_type="web")
+        example_account = azure.storage.Account("example",
+            name="examplestorageaccount",
+            location=example.location,
+            resource_group_name=example.name,
+            account_tier="Standard",
+            account_replication_type="GRS")
+        example_key_vault = azure.keyvault.KeyVault("example",
+            name="example-keyvalut",
+            location=example.location,
+            resource_group_name=example.name,
+            rbac_authorization_enabled=False,
+            tenant_id=current.tenant_id,
+            sku_name="premium",
+            purge_protection_enabled=True)
+        example_user_assigned_identity = azure.authorization.UserAssignedIdentity("example",
+            name="example-identity",
+            location=example.location,
+            resource_group_name=example.name)
+        example_identity = azure.keyvault.AccessPolicy("example-identity",
+            key_vault_id=example_key_vault.id,
+            tenant_id=current.tenant_id,
+            object_id=example_user_assigned_identity.principal_id,
+            key_permissions=[
+                "WrapKey",
+                "UnwrapKey",
+                "Get",
+                "Recover",
+            ],
+            secret_permissions=[
+                "Get",
+                "List",
+                "Set",
+                "Delete",
+                "Recover",
+                "Backup",
+                "Restore",
+            ])
+        example_sp = azure.keyvault.AccessPolicy("example-sp",
+            key_vault_id=example_key_vault.id,
+            tenant_id=current.tenant_id,
+            object_id=current.object_id,
+            key_permissions=[
+                "Get",
+                "Create",
+                "Recover",
+                "Delete",
+                "Purge",
+                "GetRotationPolicy",
+            ])
+        test = azuread.service_principal(display_name="Azure Cosmos DB")
+        example_cosmosdb = azure.keyvault.AccessPolicy("example-cosmosdb",
+            key_vault_id=example_key_vault.id,
+            tenant_id=current.tenant_id,
+            object_id=test["objectId"],
+            key_permissions=[
+                "Get",
+                "Recover",
+                "UnwrapKey",
+                "WrapKey",
+            ],
+            opts = pulumi.ResourceOptions(depends_on=[
+                    test,
+                    current,
+                ]))
+        example_key = azure.keyvault.Key("example",
+            name="example-keyvaultkey",
+            key_vault_id=example_key_vault.id,
+            key_type="RSA",
+            key_size=2048,
+            key_opts=[
+                "decrypt",
+                "encrypt",
+                "sign",
+                "unwrapKey",
+                "verify",
+                "wrapKey",
+            ],
+            opts = pulumi.ResourceOptions(depends_on=[
+                    example_key_vault,
+                    example_sp,
+                ]))
+        example_role1 = azure.authorization.Assignment("example-role1",
+            scope=example_key_vault.id,
+            role_definition_name="Contributor",
+            principal_id=example_user_assigned_identity.principal_id)
+        example_role2 = azure.authorization.Assignment("example-role2",
+            scope=example_account.id,
+            role_definition_name="Storage Blob Data Contributor",
+            principal_id=example_user_assigned_identity.principal_id)
+        example_role3 = azure.authorization.Assignment("example-role3",
+            scope=example_account.id,
+            role_definition_name="Contributor",
+            principal_id=example_user_assigned_identity.principal_id)
+        example_role4 = azure.authorization.Assignment("example-role4",
+            scope=example_insights.id,
+            role_definition_name="Contributor",
+            principal_id=example_user_assigned_identity.principal_id)
+        example_workspace = azure.machinelearning.Workspace("example",
+            name="example-workspace",
+            location=example.location,
+            resource_group_name=example.name,
+            application_insights_id=example_insights.id,
+            key_vault_id=example_key_vault.id,
+            storage_account_id=example_account.id,
+            high_business_impact=True,
+            primary_user_assigned_identity=example_user_assigned_identity.id,
+            identity={
+                "type": "UserAssigned",
+                "identity_ids": [example_user_assigned_identity.id],
+            },
+            encryption={
+                "user_assigned_identity_id": example_user_assigned_identity.id,
+                "key_vault_id": example_key_vault.id,
+                "key_id": example_key.id,
+            },
+            opts = pulumi.ResourceOptions(depends_on=[
+                    example_role1,
+                    example_role2,
+                    example_role3,
+                    example_role4,
+                    example_cosmosdb,
+                ]))
+        ```
+
+        ## API Providers
+
+        <!-- This section is generated, changes will be overwritten -->
+        This resource uses the following Azure API Providers:
+
+        * `Microsoft.MachineLearningServices` - 2025-06-01
+
         ## Import
 
         Machine Learning Workspace can be imported using the `resource id`, e.g.
@@ -1211,21 +1509,21 @@ class Workspace(pulumi.CustomResource):
                  application_insights_id: pulumi.Input[Optional[_builtins.str]] = None,
                  container_registry_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 encryption: pulumi.Input[Optional[Union['WorkspaceEncryptionArgs', 'WorkspaceEncryptionArgsDict', 'outputs.WorkspaceEncryption']]] = None,
-                 feature_store: pulumi.Input[Optional[Union['WorkspaceFeatureStoreArgs', 'WorkspaceFeatureStoreArgsDict', 'outputs.WorkspaceFeatureStore']]] = None,
+                 encryption: pulumi.Input[Optional[Union['WorkspaceEncryptionArgs', 'WorkspaceEncryptionArgsDict']]] = None,
+                 feature_store: pulumi.Input[Optional[Union['WorkspaceFeatureStoreArgs', 'WorkspaceFeatureStoreArgsDict']]] = None,
                  friendly_name: pulumi.Input[Optional[_builtins.str]] = None,
                  high_business_impact: pulumi.Input[Optional[_builtins.bool]] = None,
-                 identity: pulumi.Input[Optional[Union['WorkspaceIdentityArgs', 'WorkspaceIdentityArgsDict', 'outputs.WorkspaceIdentity']]] = None,
+                 identity: pulumi.Input[Optional[Union['WorkspaceIdentityArgs', 'WorkspaceIdentityArgsDict']]] = None,
                  image_build_compute_name: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
-                 managed_network: pulumi.Input[Optional[Union['WorkspaceManagedNetworkArgs', 'WorkspaceManagedNetworkArgsDict', 'outputs.WorkspaceManagedNetwork']]] = None,
+                 managed_network: pulumi.Input[Optional[Union['WorkspaceManagedNetworkArgs', 'WorkspaceManagedNetworkArgsDict']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  primary_user_assigned_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  public_network_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 serverless_compute: pulumi.Input[Optional[Union['WorkspaceServerlessComputeArgs', 'WorkspaceServerlessComputeArgsDict', 'outputs.WorkspaceServerlessCompute']]] = None,
+                 serverless_compute: pulumi.Input[Optional[Union['WorkspaceServerlessComputeArgs', 'WorkspaceServerlessComputeArgsDict']]] = None,
                  service_side_encryption_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  sku_name: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_account_access_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1291,21 +1589,21 @@ class Workspace(pulumi.CustomResource):
             container_registry_id: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             discovery_url: pulumi.Input[Optional[_builtins.str]] = None,
-            encryption: pulumi.Input[Optional[Union['WorkspaceEncryptionArgs', 'WorkspaceEncryptionArgsDict', 'outputs.WorkspaceEncryption']]] = None,
-            feature_store: pulumi.Input[Optional[Union['WorkspaceFeatureStoreArgs', 'WorkspaceFeatureStoreArgsDict', 'outputs.WorkspaceFeatureStore']]] = None,
+            encryption: pulumi.Input[Optional[Union['WorkspaceEncryptionArgs', 'WorkspaceEncryptionArgsDict']]] = None,
+            feature_store: pulumi.Input[Optional[Union['WorkspaceFeatureStoreArgs', 'WorkspaceFeatureStoreArgsDict']]] = None,
             friendly_name: pulumi.Input[Optional[_builtins.str]] = None,
             high_business_impact: pulumi.Input[Optional[_builtins.bool]] = None,
-            identity: pulumi.Input[Optional[Union['WorkspaceIdentityArgs', 'WorkspaceIdentityArgsDict', 'outputs.WorkspaceIdentity']]] = None,
+            identity: pulumi.Input[Optional[Union['WorkspaceIdentityArgs', 'WorkspaceIdentityArgsDict']]] = None,
             image_build_compute_name: pulumi.Input[Optional[_builtins.str]] = None,
             key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
             kind: pulumi.Input[Optional[_builtins.str]] = None,
             location: pulumi.Input[Optional[_builtins.str]] = None,
-            managed_network: pulumi.Input[Optional[Union['WorkspaceManagedNetworkArgs', 'WorkspaceManagedNetworkArgsDict', 'outputs.WorkspaceManagedNetwork']]] = None,
+            managed_network: pulumi.Input[Optional[Union['WorkspaceManagedNetworkArgs', 'WorkspaceManagedNetworkArgsDict']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             primary_user_assigned_identity: pulumi.Input[Optional[_builtins.str]] = None,
             public_network_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-            serverless_compute: pulumi.Input[Optional[Union['WorkspaceServerlessComputeArgs', 'WorkspaceServerlessComputeArgsDict', 'outputs.WorkspaceServerlessCompute']]] = None,
+            serverless_compute: pulumi.Input[Optional[Union['WorkspaceServerlessComputeArgs', 'WorkspaceServerlessComputeArgsDict']]] = None,
             service_side_encryption_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             sku_name: pulumi.Input[Optional[_builtins.str]] = None,
             storage_account_access_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1326,23 +1624,23 @@ class Workspace(pulumi.CustomResource):
                > **Note:** The `admin_enabled` should be `true` in order to associate the Container Registry to this Machine Learning Workspace.
         :param pulumi.Input[_builtins.str] description: The description of this Machine Learning Workspace.
         :param pulumi.Input[_builtins.str] discovery_url: The url for the discovery service to identify regional endpoints for machine learning experimentation services.
-        :param pulumi.Input[Union['WorkspaceEncryptionArgs', 'WorkspaceEncryptionArgsDict', 'outputs.WorkspaceEncryption']] encryption: An `encryption` block as defined below. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['WorkspaceFeatureStoreArgs', 'WorkspaceFeatureStoreArgsDict', 'outputs.WorkspaceFeatureStore']] feature_store: A `feature_store` block as defined below.
+        :param pulumi.Input[Union['WorkspaceEncryptionArgs', 'WorkspaceEncryptionArgsDict']] encryption: An `encryption` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['WorkspaceFeatureStoreArgs', 'WorkspaceFeatureStoreArgsDict']] feature_store: A `feature_store` block as defined below.
         :param pulumi.Input[_builtins.str] friendly_name: Display name for this Machine Learning Workspace.
         :param pulumi.Input[_builtins.bool] high_business_impact: Flag to signal High Business Impact (HBI) data in the workspace and reduce diagnostic data collected by the service. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['WorkspaceIdentityArgs', 'WorkspaceIdentityArgsDict', 'outputs.WorkspaceIdentity']] identity: An `identity` block as defined below.
+        :param pulumi.Input[Union['WorkspaceIdentityArgs', 'WorkspaceIdentityArgsDict']] identity: An `identity` block as defined below.
         :param pulumi.Input[_builtins.str] image_build_compute_name: The compute name for image build of the Machine Learning Workspace.
         :param pulumi.Input[_builtins.str] key_vault_id: The ID of key vault associated with this Machine Learning Workspace. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] kind: The type of the Workspace. Possible values are `Default`, `FeatureStore`. Defaults to `Default`
         :param pulumi.Input[_builtins.str] location: Specifies the supported Azure location where the Machine Learning Workspace should exist. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['WorkspaceManagedNetworkArgs', 'WorkspaceManagedNetworkArgsDict', 'outputs.WorkspaceManagedNetwork']] managed_network: A `managed_network` block as defined below.
+        :param pulumi.Input[Union['WorkspaceManagedNetworkArgs', 'WorkspaceManagedNetworkArgsDict']] managed_network: A `managed_network` block as defined below.
         :param pulumi.Input[_builtins.str] name: Specifies the name of the Machine Learning Workspace. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] primary_user_assigned_identity: The user assigned identity id that represents the workspace identity.
         :param pulumi.Input[_builtins.bool] public_network_access_enabled: Enable public access when this Machine Learning Workspace is behind VNet. Defaults to `true`.
                
                > **Note:** `public_access_behind_virtual_network_enabled` is deprecated and will be removed in favour of the property `public_network_access_enabled`.
         :param pulumi.Input[_builtins.str] resource_group_name: Specifies the name of the Resource Group in which the Machine Learning Workspace should exist. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['WorkspaceServerlessComputeArgs', 'WorkspaceServerlessComputeArgsDict', 'outputs.WorkspaceServerlessCompute']] serverless_compute: A `serverless_compute` block as defined below.
+        :param pulumi.Input[Union['WorkspaceServerlessComputeArgs', 'WorkspaceServerlessComputeArgsDict']] serverless_compute: A `serverless_compute` block as defined below.
         :param pulumi.Input[_builtins.bool] service_side_encryption_enabled: Whether to enable service-side encryption with customer-managed keys (CMK). Default to `false`. Changing this forces a new resource to be created.
                
                > **Note:** Setting `service_side_encryption_enabled` requires the `encryption` block to be set. When you use service-side encryption, Azure charges will continue to accrue during the soft delete retention period.

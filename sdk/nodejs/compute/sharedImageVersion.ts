@@ -117,7 +117,7 @@ export class SharedImageVersion extends pulumi.CustomResource {
     /**
      * The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
      *
-     * > **NOTE:** The ID can be sourced from the `azure.compute.Image` data source or resource
+     * > **Note:** The ID can be sourced from the `azure.compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
      *
      * > **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
      */
@@ -147,13 +147,17 @@ export class SharedImageVersion extends pulumi.CustomResource {
      */
     declare public readonly storageAccountId: pulumi.Output<string | undefined>;
     /**
-     * A collection of tags which should be applied to this resource.
+     * A mapping of tags which should be applied to this resource.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * One or more `targetRegion` blocks as documented below.
+     * One or more `targetRegion` blocks as defined below.
      */
     declare public readonly targetRegions: pulumi.Output<outputs.compute.SharedImageVersionTargetRegion[]>;
+    /**
+     * A `uefi` block as defined below. Changing this forces a new resource to be created.
+     */
+    declare public readonly uefi: pulumi.Output<outputs.compute.SharedImageVersionUefi | undefined>;
 
     /**
      * Create a SharedImageVersion resource with the given unique name, arguments, and options.
@@ -183,6 +187,7 @@ export class SharedImageVersion extends pulumi.CustomResource {
             resourceInputs["storageAccountId"] = state?.storageAccountId;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["targetRegions"] = state?.targetRegions;
+            resourceInputs["uefi"] = state?.uefi;
         } else {
             const args = argsOrState as SharedImageVersionArgs | undefined;
             if (args?.galleryName === undefined && !opts.urn) {
@@ -212,6 +217,7 @@ export class SharedImageVersion extends pulumi.CustomResource {
             resourceInputs["storageAccountId"] = args?.storageAccountId;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["targetRegions"] = args?.targetRegions;
+            resourceInputs["uefi"] = args?.uefi;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(SharedImageVersion.__pulumiType, name, resourceInputs, opts);
@@ -257,7 +263,7 @@ export interface SharedImageVersionState {
     /**
      * The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
      *
-     * > **NOTE:** The ID can be sourced from the `azure.compute.Image` data source or resource
+     * > **Note:** The ID can be sourced from the `azure.compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
      *
      * > **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
      */
@@ -287,13 +293,17 @@ export interface SharedImageVersionState {
      */
     storageAccountId?: pulumi.Input<string | undefined>;
     /**
-     * A collection of tags which should be applied to this resource.
+     * A mapping of tags which should be applied to this resource.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * One or more `targetRegion` blocks as documented below.
+     * One or more `targetRegion` blocks as defined below.
      */
     targetRegions?: pulumi.Input<pulumi.Input<inputs.compute.SharedImageVersionTargetRegion>[] | undefined>;
+    /**
+     * A `uefi` block as defined below. Changing this forces a new resource to be created.
+     */
+    uefi?: pulumi.Input<inputs.compute.SharedImageVersionUefi | undefined>;
 }
 
 /**
@@ -335,7 +345,7 @@ export interface SharedImageVersionArgs {
     /**
      * The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
      *
-     * > **NOTE:** The ID can be sourced from the `azure.compute.Image` data source or resource
+     * > **Note:** The ID can be sourced from the `azure.compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
      *
      * > **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
      */
@@ -365,11 +375,15 @@ export interface SharedImageVersionArgs {
      */
     storageAccountId?: pulumi.Input<string | undefined>;
     /**
-     * A collection of tags which should be applied to this resource.
+     * A mapping of tags which should be applied to this resource.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * One or more `targetRegion` blocks as documented below.
+     * One or more `targetRegion` blocks as defined below.
      */
     targetRegions: pulumi.Input<pulumi.Input<inputs.compute.SharedImageVersionTargetRegion>[]>;
+    /**
+     * A `uefi` block as defined below. Changing this forces a new resource to be created.
+     */
+    uefi?: pulumi.Input<inputs.compute.SharedImageVersionUefi | undefined>;
 }

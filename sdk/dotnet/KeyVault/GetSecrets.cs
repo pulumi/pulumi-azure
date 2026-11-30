@@ -27,13 +27,20 @@ namespace Pulumi.Azure.KeyVault
         /// {
         ///     var example = Azure.KeyVault.GetSecrets.Invoke(new()
         ///     {
-        ///         KeyVaultId = existing.Id,
+        ///         KeyVaultId = exampleAzurermKeyVault.Id,
         ///     });
         /// 
-        ///     var exampleGetSecret = Std.Toset.Invoke(new()
-        ///     {
-        ///         Input = example.Apply(getSecretsResult =&gt; getSecretsResult.Names),
-        ///     }).Apply(invoke =&gt; );
+        ///     var exampleGetSecret = .ToDictionary(item =&gt; {
+        ///         var __key = item.Key;
+        ///         return __key.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        ///     }, item =&gt; {
+        ///         var __key = item.Key;
+        ///         return Azure.KeyVault.GetSecret.Invoke(new()
+        ///         {
+        ///             Name = __key,
+        ///             KeyVaultId = exampleAzurermKeyVault.Id,
+        ///         });
+        ///     });
         /// 
         /// });
         /// ```
@@ -57,13 +64,20 @@ namespace Pulumi.Azure.KeyVault
         /// {
         ///     var example = Azure.KeyVault.GetSecrets.Invoke(new()
         ///     {
-        ///         KeyVaultId = existing.Id,
+        ///         KeyVaultId = exampleAzurermKeyVault.Id,
         ///     });
         /// 
-        ///     var exampleGetSecret = Std.Toset.Invoke(new()
-        ///     {
-        ///         Input = example.Apply(getSecretsResult =&gt; getSecretsResult.Names),
-        ///     }).Apply(invoke =&gt; );
+        ///     var exampleGetSecret = .ToDictionary(item =&gt; {
+        ///         var __key = item.Key;
+        ///         return __key.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        ///     }, item =&gt; {
+        ///         var __key = item.Key;
+        ///         return Azure.KeyVault.GetSecret.Invoke(new()
+        ///         {
+        ///             Name = __key,
+        ///             KeyVaultId = exampleAzurermKeyVault.Id,
+        ///         });
+        ///     });
         /// 
         /// });
         /// ```
@@ -87,13 +101,20 @@ namespace Pulumi.Azure.KeyVault
         /// {
         ///     var example = Azure.KeyVault.GetSecrets.Invoke(new()
         ///     {
-        ///         KeyVaultId = existing.Id,
+        ///         KeyVaultId = exampleAzurermKeyVault.Id,
         ///     });
         /// 
-        ///     var exampleGetSecret = Std.Toset.Invoke(new()
-        ///     {
-        ///         Input = example.Apply(getSecretsResult =&gt; getSecretsResult.Names),
-        ///     }).Apply(invoke =&gt; );
+        ///     var exampleGetSecret = .ToDictionary(item =&gt; {
+        ///         var __key = item.Key;
+        ///         return __key.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        ///     }, item =&gt; {
+        ///         var __key = item.Key;
+        ///         return Azure.KeyVault.GetSecret.Invoke(new()
+        ///         {
+        ///             Name = __key,
+        ///             KeyVaultId = exampleAzurermKeyVault.Id,
+        ///         });
+        ///     });
         /// 
         /// });
         /// ```

@@ -21,6 +21,8 @@ import (
 //
 // import (
 //
+//	"fmt"
+//
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/cosmosdb"
 //	"github.com/pulumi/pulumi-random/sdk/v4/go/random"
@@ -37,15 +39,17 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			ri, err := random.NewInteger(ctx, "ri", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			ri, err := random.NewRandomInteger(ctx, "ri", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = cosmosdb.NewAccount(ctx, "db", &cosmosdb.AccountArgs{
-//				Name:                     pulumi.Sprintf("tfex-cosmos-db-%v", ri.Result),
+//				Name: ri.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("tfex-cosmos-db-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Location:                 pulumi.Any(example.Location),
 //				ResourceGroupName:        pulumi.Any(example.Name),
 //				OfferType:                pulumi.String("Standard"),
@@ -114,19 +118,23 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			invokeJoin, err := std.Join(ctx, map[string]interface{}{
+//				"separator": "=",
+//				"input": []interface{}{
+//					"UserAssignedIdentity",
+//					example.ID(),
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
 //			_, err = cosmosdb.NewAccount(ctx, "example", &cosmosdb.AccountArgs{
-//				Name:              pulumi.String("example-resource"),
-//				Location:          pulumi.Any(exampleAzurermResourceGroup.Location),
-//				ResourceGroupName: pulumi.Any(exampleAzurermResourceGroup.Name),
-//				DefaultIdentityType: std.JoinOutput(ctx, std.JoinOutputArgs{
-//					Separator: pulumi.String("="),
-//					Input: pulumi.StringArray{
-//						pulumi.String("UserAssignedIdentity"),
-//						example.ID().ToIDOutput().ToStringOutput(),
-//					},
-//				}, nil).Result(),
-//				OfferType: pulumi.String("Standard"),
-//				Kind:      pulumi.String("MongoDB"),
+//				Name:                pulumi.String("example-resource"),
+//				Location:            pulumi.Any(exampleAzurermResourceGroup.Location),
+//				ResourceGroupName:   pulumi.Any(exampleAzurermResourceGroup.Name),
+//				DefaultIdentityType: invokeJoin.Result.(pulumi.String),
+//				OfferType:           pulumi.String("Standard"),
+//				Kind:                pulumi.String("MongoDB"),
 //				Capabilities: cosmosdb.AccountCapabilityArray{
 //					&cosmosdb.AccountCapabilityArgs{
 //						Name: pulumi.String("EnableMongo"),

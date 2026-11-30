@@ -124,17 +124,15 @@ import * as utilities from "../utilities";
  *     principalType: "ServicePrincipal",
  *     description: "Role Based Access Control Administrator role assignment with ABAC Condition.",
  *     conditionVersion: "2.0",
- *     condition: Promise.all([builtin.then(builtin => std.basename({
- *         input: builtin.roleDefinitionId,
- *     })), builtin.then(builtin => std.basename({
- *         input: builtin.roleDefinitionId,
- *     }))]).then(([invoke, invoke1]) => `(
+ *     condition: `(
  *  (
  *   !(ActionMatches{'Microsoft.Authorization/roleAssignments/write'})
  *  )
  *  OR
  *  (
- *   @Request[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {${invoke.result}}
+ *   @Request[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {${std.basename({
+ *         input: builtin.then(builtin => builtin.roleDefinitionId),
+ *     }).result}}
  *  )
  * )
  * AND
@@ -144,10 +142,12 @@ import * as utilities from "../utilities";
  *  )
  *  OR
  *  (
- *   @Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {${invoke1.result}}
+ *   @Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {${std.basename({
+ *         input: builtin.then(builtin => builtin.roleDefinitionId),
+ *     }).result}}
  *  )
  * )
- * `),
+ * `,
  * });
  * ```
  *
@@ -224,7 +224,9 @@ export class Assignment extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+     * The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+     *
+     * > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -334,7 +336,9 @@ export interface AssignmentState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+     * The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+     *
+     * > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -394,7 +398,9 @@ export interface AssignmentArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+     * The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+     *
+     * > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
      */
     name?: pulumi.Input<string | undefined>;
     /**

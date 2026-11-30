@@ -246,9 +246,9 @@ class CustomHostnameBinding(pulumi.CustomResource):
         import pulumi_azurerm as azurerm
         import pulumi_random as random
 
-        server = random.Id("server",
+        server = random.RandomId("server",
             keepers={
-                aziId: 1,
+                "azi_id": "1",
             },
             byte_length=8)
         example = azure.core.ResourceGroup("example",
@@ -318,9 +318,9 @@ class CustomHostnameBinding(pulumi.CustomResource):
         import pulumi_azurerm as azurerm
         import pulumi_random as random
 
-        server = random.Id("server",
+        server = random.RandomId("server",
             keepers={
-                aziId: 1,
+                "azi_id": "1",
             },
             byte_length=8)
         example = azure.core.ResourceGroup("example",

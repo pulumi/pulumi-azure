@@ -27,8 +27,8 @@ namespace Pulumi.Azure.Core
         /// {
         ///     var example = Azure.Core.GetResourceGroupTemplateDeployment.Invoke(new()
         ///     {
-        ///         Name = "existing",
-        ///         ResourceGroupName = "existing",
+        ///         Name = "example-deployment",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -37,7 +37,7 @@ namespace Pulumi.Azure.Core
         ///         ["exampleOutput"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = example.Apply(getResourceGroupTemplateDeploymentResult =&gt; getResourceGroupTemplateDeploymentResult.OutputContent),
-        ///         }).Apply(invoke =&gt; invoke.Result?.ExampleOutput?.Value),
+        ///         }).Result.ExampleOutput.Value,
         ///     };
         /// });
         /// ```
@@ -61,8 +61,8 @@ namespace Pulumi.Azure.Core
         /// {
         ///     var example = Azure.Core.GetResourceGroupTemplateDeployment.Invoke(new()
         ///     {
-        ///         Name = "existing",
-        ///         ResourceGroupName = "existing",
+        ///         Name = "example-deployment",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -71,7 +71,7 @@ namespace Pulumi.Azure.Core
         ///         ["exampleOutput"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = example.Apply(getResourceGroupTemplateDeploymentResult =&gt; getResourceGroupTemplateDeploymentResult.OutputContent),
-        ///         }).Apply(invoke =&gt; invoke.Result?.ExampleOutput?.Value),
+        ///         }).Result.ExampleOutput.Value,
         ///     };
         /// });
         /// ```
@@ -95,8 +95,8 @@ namespace Pulumi.Azure.Core
         /// {
         ///     var example = Azure.Core.GetResourceGroupTemplateDeployment.Invoke(new()
         ///     {
-        ///         Name = "existing",
-        ///         ResourceGroupName = "existing",
+        ///         Name = "example-deployment",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -105,7 +105,7 @@ namespace Pulumi.Azure.Core
         ///         ["exampleOutput"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = example.Apply(getResourceGroupTemplateDeploymentResult =&gt; getResourceGroupTemplateDeploymentResult.OutputContent),
-        ///         }).Apply(invoke =&gt; invoke.Result?.ExampleOutput?.Value),
+        ///         }).Result.ExampleOutput.Value,
         ///     };
         /// });
         /// ```

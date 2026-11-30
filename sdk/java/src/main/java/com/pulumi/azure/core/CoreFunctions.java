@@ -741,7 +741,7 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getResourceGroup(GetResourceGroupArgs.builder()
-     *             .name("existing")
+     *             .name("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -782,7 +782,7 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getResourceGroup(GetResourceGroupArgs.builder()
-     *             .name("existing")
+     *             .name("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -823,7 +823,7 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getResourceGroup(GetResourceGroupArgs.builder()
-     *             .name("existing")
+     *             .name("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -864,7 +864,7 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getResourceGroup(GetResourceGroupArgs.builder()
-     *             .name("existing")
+     *             .name("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -905,7 +905,7 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getResourceGroup(GetResourceGroupArgs.builder()
-     *             .name("existing")
+     *             .name("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -933,7 +933,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetResourceGroupTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -948,14 +947,12 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getResourceGroupTemplateDeployment(GetResourceGroupTemplateDeploymentArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-deployment")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -980,7 +977,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetResourceGroupTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -995,14 +991,12 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getResourceGroupTemplateDeployment(GetResourceGroupTemplateDeploymentArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-deployment")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -1027,7 +1021,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetResourceGroupTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1042,14 +1035,12 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getResourceGroupTemplateDeployment(GetResourceGroupTemplateDeploymentArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-deployment")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -1074,7 +1065,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetResourceGroupTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1089,14 +1079,12 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getResourceGroupTemplateDeployment(GetResourceGroupTemplateDeploymentArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-deployment")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -1121,7 +1109,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetResourceGroupTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1136,14 +1123,12 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getResourceGroupTemplateDeployment(GetResourceGroupTemplateDeploymentArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-deployment")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -1497,7 +1482,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetSubscriptionTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1512,13 +1496,11 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getSubscriptionTemplateDeployment(GetSubscriptionTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -1543,7 +1525,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetSubscriptionTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1558,13 +1539,11 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getSubscriptionTemplateDeployment(GetSubscriptionTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -1589,7 +1568,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetSubscriptionTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1604,13 +1582,11 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getSubscriptionTemplateDeployment(GetSubscriptionTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -1635,7 +1611,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetSubscriptionTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1650,13 +1625,11 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getSubscriptionTemplateDeployment(GetSubscriptionTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -1681,7 +1654,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetSubscriptionTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1696,13 +1668,11 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getSubscriptionTemplateDeployment(GetSubscriptionTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -2264,7 +2234,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetTenantTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -2279,13 +2248,11 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getTenantTemplateDeployment(GetTenantTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -2310,7 +2277,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetTenantTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -2325,13 +2291,11 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getTenantTemplateDeployment(GetTenantTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -2356,7 +2320,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetTenantTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -2371,13 +2334,11 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getTenantTemplateDeployment(GetTenantTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -2402,7 +2363,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetTenantTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -2417,13 +2377,11 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getTenantTemplateDeployment(GetTenantTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -2448,7 +2406,6 @@ public final class CoreFunctions {
      * import com.pulumi.azure.core.CoreFunctions;
      * import com.pulumi.azure.core.inputs.GetTenantTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -2463,13 +2420,11 @@ public final class CoreFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = CoreFunctions.getTenantTemplateDeployment(GetTenantTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }

@@ -712,12 +712,12 @@ class SystemTopicEventSubscription(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 advanced_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAdvancedFilterArgs', 'SystemTopicEventSubscriptionAdvancedFilterArgsDict', 'outputs.SystemTopicEventSubscriptionAdvancedFilter']]] = None,
+                 advanced_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAdvancedFilterArgs', 'SystemTopicEventSubscriptionAdvancedFilterArgsDict']]] = None,
                  advanced_filtering_on_arrays_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 azure_function_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAzureFunctionEndpointArgs', 'SystemTopicEventSubscriptionAzureFunctionEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionAzureFunctionEndpoint']]] = None,
-                 dead_letter_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeadLetterIdentityArgs', 'SystemTopicEventSubscriptionDeadLetterIdentityArgsDict', 'outputs.SystemTopicEventSubscriptionDeadLetterIdentity']]] = None,
-                 delivery_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeliveryIdentityArgs', 'SystemTopicEventSubscriptionDeliveryIdentityArgsDict', 'outputs.SystemTopicEventSubscriptionDeliveryIdentity']]] = None,
-                 delivery_properties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SystemTopicEventSubscriptionDeliveryPropertyArgs', 'SystemTopicEventSubscriptionDeliveryPropertyArgsDict', 'outputs.SystemTopicEventSubscriptionDeliveryProperty']]]]] = None,
+                 azure_function_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAzureFunctionEndpointArgs', 'SystemTopicEventSubscriptionAzureFunctionEndpointArgsDict']]] = None,
+                 dead_letter_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeadLetterIdentityArgs', 'SystemTopicEventSubscriptionDeadLetterIdentityArgsDict']]] = None,
+                 delivery_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeliveryIdentityArgs', 'SystemTopicEventSubscriptionDeliveryIdentityArgsDict']]] = None,
+                 delivery_properties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SystemTopicEventSubscriptionDeliveryPropertyArgs', 'SystemTopicEventSubscriptionDeliveryPropertyArgsDict']]]]] = None,
                  event_delivery_schema: pulumi.Input[Optional[_builtins.str]] = None,
                  eventhub_id: pulumi.Input[Optional[_builtins.str]] = None,
                  expiration_time_utc: pulumi.Input[Optional[_builtins.str]] = None,
@@ -726,14 +726,14 @@ class SystemTopicEventSubscription(pulumi.CustomResource):
                  labels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 retry_policy: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionRetryPolicyArgs', 'SystemTopicEventSubscriptionRetryPolicyArgsDict', 'outputs.SystemTopicEventSubscriptionRetryPolicy']]] = None,
+                 retry_policy: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionRetryPolicyArgs', 'SystemTopicEventSubscriptionRetryPolicyArgsDict']]] = None,
                  service_bus_queue_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_bus_topic_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 storage_blob_dead_letter_destination: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgs', 'SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgsDict', 'outputs.SystemTopicEventSubscriptionStorageBlobDeadLetterDestination']]] = None,
-                 storage_queue_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageQueueEndpointArgs', 'SystemTopicEventSubscriptionStorageQueueEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionStorageQueueEndpoint']]] = None,
-                 subject_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionSubjectFilterArgs', 'SystemTopicEventSubscriptionSubjectFilterArgsDict', 'outputs.SystemTopicEventSubscriptionSubjectFilter']]] = None,
+                 storage_blob_dead_letter_destination: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgs', 'SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgsDict']]] = None,
+                 storage_queue_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageQueueEndpointArgs', 'SystemTopicEventSubscriptionStorageQueueEndpointArgsDict']]] = None,
+                 subject_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionSubjectFilterArgs', 'SystemTopicEventSubscriptionSubjectFilterArgsDict']]] = None,
                  system_topic: pulumi.Input[Optional[_builtins.str]] = None,
-                 webhook_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionWebhookEndpointArgs', 'SystemTopicEventSubscriptionWebhookEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionWebhookEndpoint']]] = None,
+                 webhook_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionWebhookEndpointArgs', 'SystemTopicEventSubscriptionWebhookEndpointArgsDict']]] = None,
                  __props__=None):
         """
         Manages an EventGrid System Topic Event Subscription.
@@ -793,9 +793,9 @@ class SystemTopicEventSubscription(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionAdvancedFilterArgs', 'SystemTopicEventSubscriptionAdvancedFilterArgsDict', 'outputs.SystemTopicEventSubscriptionAdvancedFilter']] advanced_filter: A `advanced_filter` block as defined below.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionAzureFunctionEndpointArgs', 'SystemTopicEventSubscriptionAzureFunctionEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionAzureFunctionEndpoint']] azure_function_endpoint: An `azure_function_endpoint` block as defined below.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionDeliveryIdentityArgs', 'SystemTopicEventSubscriptionDeliveryIdentityArgsDict', 'outputs.SystemTopicEventSubscriptionDeliveryIdentity']] delivery_identity: A `delivery_identity` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionAdvancedFilterArgs', 'SystemTopicEventSubscriptionAdvancedFilterArgsDict']] advanced_filter: A `advanced_filter` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionAzureFunctionEndpointArgs', 'SystemTopicEventSubscriptionAzureFunctionEndpointArgsDict']] azure_function_endpoint: An `azure_function_endpoint` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionDeliveryIdentityArgs', 'SystemTopicEventSubscriptionDeliveryIdentityArgsDict']] delivery_identity: A `delivery_identity` block as defined below.
         :param pulumi.Input[_builtins.str] event_delivery_schema: Specifies the event delivery schema for the event subscription. Possible values include: `EventGridSchema`, `CloudEventSchemaV1_0`, `CustomInputSchema`. Defaults to `EventGridSchema`. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] eventhub_id: Specifies the id where the Event Hub is located.
         :param pulumi.Input[_builtins.str] expiration_time_utc: Specifies the expiration time of the event subscription (Datetime Format `RFC 3339`).
@@ -807,10 +807,10 @@ class SystemTopicEventSubscription(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group where the System Topic exists. Changing this forces a new Event Subscription to be created.
         :param pulumi.Input[_builtins.str] service_bus_queue_id: Specifies the id where the Service Bus Queue is located.
         :param pulumi.Input[_builtins.str] service_bus_topic_id: Specifies the id where the Service Bus Topic is located.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionStorageQueueEndpointArgs', 'SystemTopicEventSubscriptionStorageQueueEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionStorageQueueEndpoint']] storage_queue_endpoint: A `storage_queue_endpoint` block as defined below.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionSubjectFilterArgs', 'SystemTopicEventSubscriptionSubjectFilterArgsDict', 'outputs.SystemTopicEventSubscriptionSubjectFilter']] subject_filter: A `subject_filter` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionStorageQueueEndpointArgs', 'SystemTopicEventSubscriptionStorageQueueEndpointArgsDict']] storage_queue_endpoint: A `storage_queue_endpoint` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionSubjectFilterArgs', 'SystemTopicEventSubscriptionSubjectFilterArgsDict']] subject_filter: A `subject_filter` block as defined below.
         :param pulumi.Input[_builtins.str] system_topic: The System Topic where the Event Subscription should be created in. Changing this forces a new Event Subscription to be created.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionWebhookEndpointArgs', 'SystemTopicEventSubscriptionWebhookEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionWebhookEndpoint']] webhook_endpoint: A `webhook_endpoint` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionWebhookEndpointArgs', 'SystemTopicEventSubscriptionWebhookEndpointArgsDict']] webhook_endpoint: A `webhook_endpoint` block as defined below.
                
                > **Note:** One of `azure_function_endpoint`, `eventhub_id`, `hybrid_connection_endpoint`, `hybrid_connection_id`, `service_bus_queue_id`, `service_bus_topic_id`, `storage_queue_endpoint` or `webhook_endpoint` must be specified.
         """
@@ -891,12 +891,12 @@ class SystemTopicEventSubscription(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 advanced_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAdvancedFilterArgs', 'SystemTopicEventSubscriptionAdvancedFilterArgsDict', 'outputs.SystemTopicEventSubscriptionAdvancedFilter']]] = None,
+                 advanced_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAdvancedFilterArgs', 'SystemTopicEventSubscriptionAdvancedFilterArgsDict']]] = None,
                  advanced_filtering_on_arrays_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 azure_function_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAzureFunctionEndpointArgs', 'SystemTopicEventSubscriptionAzureFunctionEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionAzureFunctionEndpoint']]] = None,
-                 dead_letter_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeadLetterIdentityArgs', 'SystemTopicEventSubscriptionDeadLetterIdentityArgsDict', 'outputs.SystemTopicEventSubscriptionDeadLetterIdentity']]] = None,
-                 delivery_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeliveryIdentityArgs', 'SystemTopicEventSubscriptionDeliveryIdentityArgsDict', 'outputs.SystemTopicEventSubscriptionDeliveryIdentity']]] = None,
-                 delivery_properties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SystemTopicEventSubscriptionDeliveryPropertyArgs', 'SystemTopicEventSubscriptionDeliveryPropertyArgsDict', 'outputs.SystemTopicEventSubscriptionDeliveryProperty']]]]] = None,
+                 azure_function_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAzureFunctionEndpointArgs', 'SystemTopicEventSubscriptionAzureFunctionEndpointArgsDict']]] = None,
+                 dead_letter_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeadLetterIdentityArgs', 'SystemTopicEventSubscriptionDeadLetterIdentityArgsDict']]] = None,
+                 delivery_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeliveryIdentityArgs', 'SystemTopicEventSubscriptionDeliveryIdentityArgsDict']]] = None,
+                 delivery_properties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SystemTopicEventSubscriptionDeliveryPropertyArgs', 'SystemTopicEventSubscriptionDeliveryPropertyArgsDict']]]]] = None,
                  event_delivery_schema: pulumi.Input[Optional[_builtins.str]] = None,
                  eventhub_id: pulumi.Input[Optional[_builtins.str]] = None,
                  expiration_time_utc: pulumi.Input[Optional[_builtins.str]] = None,
@@ -905,14 +905,14 @@ class SystemTopicEventSubscription(pulumi.CustomResource):
                  labels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 retry_policy: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionRetryPolicyArgs', 'SystemTopicEventSubscriptionRetryPolicyArgsDict', 'outputs.SystemTopicEventSubscriptionRetryPolicy']]] = None,
+                 retry_policy: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionRetryPolicyArgs', 'SystemTopicEventSubscriptionRetryPolicyArgsDict']]] = None,
                  service_bus_queue_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_bus_topic_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 storage_blob_dead_letter_destination: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgs', 'SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgsDict', 'outputs.SystemTopicEventSubscriptionStorageBlobDeadLetterDestination']]] = None,
-                 storage_queue_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageQueueEndpointArgs', 'SystemTopicEventSubscriptionStorageQueueEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionStorageQueueEndpoint']]] = None,
-                 subject_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionSubjectFilterArgs', 'SystemTopicEventSubscriptionSubjectFilterArgsDict', 'outputs.SystemTopicEventSubscriptionSubjectFilter']]] = None,
+                 storage_blob_dead_letter_destination: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgs', 'SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgsDict']]] = None,
+                 storage_queue_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageQueueEndpointArgs', 'SystemTopicEventSubscriptionStorageQueueEndpointArgsDict']]] = None,
+                 subject_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionSubjectFilterArgs', 'SystemTopicEventSubscriptionSubjectFilterArgsDict']]] = None,
                  system_topic: pulumi.Input[Optional[_builtins.str]] = None,
-                 webhook_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionWebhookEndpointArgs', 'SystemTopicEventSubscriptionWebhookEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionWebhookEndpoint']]] = None,
+                 webhook_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionWebhookEndpointArgs', 'SystemTopicEventSubscriptionWebhookEndpointArgsDict']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -958,12 +958,12 @@ class SystemTopicEventSubscription(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            advanced_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAdvancedFilterArgs', 'SystemTopicEventSubscriptionAdvancedFilterArgsDict', 'outputs.SystemTopicEventSubscriptionAdvancedFilter']]] = None,
+            advanced_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAdvancedFilterArgs', 'SystemTopicEventSubscriptionAdvancedFilterArgsDict']]] = None,
             advanced_filtering_on_arrays_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            azure_function_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAzureFunctionEndpointArgs', 'SystemTopicEventSubscriptionAzureFunctionEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionAzureFunctionEndpoint']]] = None,
-            dead_letter_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeadLetterIdentityArgs', 'SystemTopicEventSubscriptionDeadLetterIdentityArgsDict', 'outputs.SystemTopicEventSubscriptionDeadLetterIdentity']]] = None,
-            delivery_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeliveryIdentityArgs', 'SystemTopicEventSubscriptionDeliveryIdentityArgsDict', 'outputs.SystemTopicEventSubscriptionDeliveryIdentity']]] = None,
-            delivery_properties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SystemTopicEventSubscriptionDeliveryPropertyArgs', 'SystemTopicEventSubscriptionDeliveryPropertyArgsDict', 'outputs.SystemTopicEventSubscriptionDeliveryProperty']]]]] = None,
+            azure_function_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionAzureFunctionEndpointArgs', 'SystemTopicEventSubscriptionAzureFunctionEndpointArgsDict']]] = None,
+            dead_letter_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeadLetterIdentityArgs', 'SystemTopicEventSubscriptionDeadLetterIdentityArgsDict']]] = None,
+            delivery_identity: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionDeliveryIdentityArgs', 'SystemTopicEventSubscriptionDeliveryIdentityArgsDict']]] = None,
+            delivery_properties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SystemTopicEventSubscriptionDeliveryPropertyArgs', 'SystemTopicEventSubscriptionDeliveryPropertyArgsDict']]]]] = None,
             event_delivery_schema: pulumi.Input[Optional[_builtins.str]] = None,
             eventhub_id: pulumi.Input[Optional[_builtins.str]] = None,
             expiration_time_utc: pulumi.Input[Optional[_builtins.str]] = None,
@@ -972,14 +972,14 @@ class SystemTopicEventSubscription(pulumi.CustomResource):
             labels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-            retry_policy: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionRetryPolicyArgs', 'SystemTopicEventSubscriptionRetryPolicyArgsDict', 'outputs.SystemTopicEventSubscriptionRetryPolicy']]] = None,
+            retry_policy: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionRetryPolicyArgs', 'SystemTopicEventSubscriptionRetryPolicyArgsDict']]] = None,
             service_bus_queue_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_bus_topic_id: pulumi.Input[Optional[_builtins.str]] = None,
-            storage_blob_dead_letter_destination: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgs', 'SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgsDict', 'outputs.SystemTopicEventSubscriptionStorageBlobDeadLetterDestination']]] = None,
-            storage_queue_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageQueueEndpointArgs', 'SystemTopicEventSubscriptionStorageQueueEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionStorageQueueEndpoint']]] = None,
-            subject_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionSubjectFilterArgs', 'SystemTopicEventSubscriptionSubjectFilterArgsDict', 'outputs.SystemTopicEventSubscriptionSubjectFilter']]] = None,
+            storage_blob_dead_letter_destination: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgs', 'SystemTopicEventSubscriptionStorageBlobDeadLetterDestinationArgsDict']]] = None,
+            storage_queue_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionStorageQueueEndpointArgs', 'SystemTopicEventSubscriptionStorageQueueEndpointArgsDict']]] = None,
+            subject_filter: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionSubjectFilterArgs', 'SystemTopicEventSubscriptionSubjectFilterArgsDict']]] = None,
             system_topic: pulumi.Input[Optional[_builtins.str]] = None,
-            webhook_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionWebhookEndpointArgs', 'SystemTopicEventSubscriptionWebhookEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionWebhookEndpoint']]] = None) -> 'SystemTopicEventSubscription':
+            webhook_endpoint: pulumi.Input[Optional[Union['SystemTopicEventSubscriptionWebhookEndpointArgs', 'SystemTopicEventSubscriptionWebhookEndpointArgsDict']]] = None) -> 'SystemTopicEventSubscription':
         """
         Get an existing SystemTopicEventSubscription resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -987,9 +987,9 @@ class SystemTopicEventSubscription(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionAdvancedFilterArgs', 'SystemTopicEventSubscriptionAdvancedFilterArgsDict', 'outputs.SystemTopicEventSubscriptionAdvancedFilter']] advanced_filter: A `advanced_filter` block as defined below.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionAzureFunctionEndpointArgs', 'SystemTopicEventSubscriptionAzureFunctionEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionAzureFunctionEndpoint']] azure_function_endpoint: An `azure_function_endpoint` block as defined below.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionDeliveryIdentityArgs', 'SystemTopicEventSubscriptionDeliveryIdentityArgsDict', 'outputs.SystemTopicEventSubscriptionDeliveryIdentity']] delivery_identity: A `delivery_identity` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionAdvancedFilterArgs', 'SystemTopicEventSubscriptionAdvancedFilterArgsDict']] advanced_filter: A `advanced_filter` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionAzureFunctionEndpointArgs', 'SystemTopicEventSubscriptionAzureFunctionEndpointArgsDict']] azure_function_endpoint: An `azure_function_endpoint` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionDeliveryIdentityArgs', 'SystemTopicEventSubscriptionDeliveryIdentityArgsDict']] delivery_identity: A `delivery_identity` block as defined below.
         :param pulumi.Input[_builtins.str] event_delivery_schema: Specifies the event delivery schema for the event subscription. Possible values include: `EventGridSchema`, `CloudEventSchemaV1_0`, `CustomInputSchema`. Defaults to `EventGridSchema`. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] eventhub_id: Specifies the id where the Event Hub is located.
         :param pulumi.Input[_builtins.str] expiration_time_utc: Specifies the expiration time of the event subscription (Datetime Format `RFC 3339`).
@@ -1001,10 +1001,10 @@ class SystemTopicEventSubscription(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group where the System Topic exists. Changing this forces a new Event Subscription to be created.
         :param pulumi.Input[_builtins.str] service_bus_queue_id: Specifies the id where the Service Bus Queue is located.
         :param pulumi.Input[_builtins.str] service_bus_topic_id: Specifies the id where the Service Bus Topic is located.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionStorageQueueEndpointArgs', 'SystemTopicEventSubscriptionStorageQueueEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionStorageQueueEndpoint']] storage_queue_endpoint: A `storage_queue_endpoint` block as defined below.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionSubjectFilterArgs', 'SystemTopicEventSubscriptionSubjectFilterArgsDict', 'outputs.SystemTopicEventSubscriptionSubjectFilter']] subject_filter: A `subject_filter` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionStorageQueueEndpointArgs', 'SystemTopicEventSubscriptionStorageQueueEndpointArgsDict']] storage_queue_endpoint: A `storage_queue_endpoint` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionSubjectFilterArgs', 'SystemTopicEventSubscriptionSubjectFilterArgsDict']] subject_filter: A `subject_filter` block as defined below.
         :param pulumi.Input[_builtins.str] system_topic: The System Topic where the Event Subscription should be created in. Changing this forces a new Event Subscription to be created.
-        :param pulumi.Input[Union['SystemTopicEventSubscriptionWebhookEndpointArgs', 'SystemTopicEventSubscriptionWebhookEndpointArgsDict', 'outputs.SystemTopicEventSubscriptionWebhookEndpoint']] webhook_endpoint: A `webhook_endpoint` block as defined below.
+        :param pulumi.Input[Union['SystemTopicEventSubscriptionWebhookEndpointArgs', 'SystemTopicEventSubscriptionWebhookEndpointArgsDict']] webhook_endpoint: A `webhook_endpoint` block as defined below.
                
                > **Note:** One of `azure_function_endpoint`, `eventhub_id`, `hybrid_connection_endpoint`, `hybrid_connection_id`, `service_bus_queue_id`, `service_bus_topic_id`, `storage_queue_endpoint` or `webhook_endpoint` must be specified.
         """

@@ -62,8 +62,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeFilebase64, err := std.Filebase64(ctx, &std.Filebase64Args{
-//				Input: "example.pfx",
+//			invokeFilebase64, err := std.Filebase64(ctx, map[string]string{
+//				"input": "example.pfx",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -72,7 +72,7 @@ import (
 //				Name:              pulumi.String("example-cert"),
 //				ApiManagementName: exampleService.Name,
 //				ResourceGroupName: example.Name,
-//				Data:              pulumi.String(invokeFilebase64.Result),
+//				Data:              invokeFilebase64.Result.(pulumi.String),
 //			})
 //			if err != nil {
 //				return err

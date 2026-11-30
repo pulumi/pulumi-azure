@@ -54,6 +54,7 @@ class VolumeArgs:
                  snapshot_directory_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  throughput_in_mibps: pulumi.Input[Optional[_builtins.float]] = None,
+                 unix_permissions: pulumi.Input[Optional[_builtins.str]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Volume resource.
@@ -109,6 +110,7 @@ class VolumeArgs:
                
                > **Note:** It is highly recommended to use the **lifecycle** property as noted in the example since it will prevent an accidental deletion of the volume if the `protocols` argument changes to a different protocol type.
         :param pulumi.Input[_builtins.float] throughput_in_mibps: Throughput of this volume in Mibps.
+        :param pulumi.Input[_builtins.str] unix_permissions: The unix permissions for an NFS volume are accepted in a four-digit octal format. The first digit selects the set user ID (4), set group ID (2), and sticky bit (1) attributes. The second digit selects the permissions for the owner of the file: read (4), write (2), and execute (1). The third digit selects the permissions for users in the same group. The fourth digit selects the permissions for users not in the group.
         :param pulumi.Input[_builtins.str] zone: Specifies the Availability Zone in which the Volume should be located. Possible values are `1`, `2` and `3`. Changing this forces a new resource to be created. This feature is currently in preview, for more information on how to enable it, please refer to [Manage availability zone volume placement for Azure NetApp Files](https://learn.microsoft.com/azure/azure-netapp-files/manage-availability-zone-volume-placement#register-the-feature).
         """
         pulumi.set(__self__, "account_name", account_name)
@@ -170,6 +172,8 @@ class VolumeArgs:
             pulumi.set(__self__, "tags", tags)
         if throughput_in_mibps is not None:
             pulumi.set(__self__, "throughput_in_mibps", throughput_in_mibps)
+        if unix_permissions is not None:
+            pulumi.set(__self__, "unix_permissions", unix_permissions)
         if zone is not None:
             pulumi.set(__self__, "zone", zone)
 
@@ -588,6 +592,18 @@ class VolumeArgs:
         pulumi.set(self, "throughput_in_mibps", value)
 
     @_builtins.property
+    @pulumi.getter(name="unixPermissions")
+    def unix_permissions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The unix permissions for an NFS volume are accepted in a four-digit octal format. The first digit selects the set user ID (4), set group ID (2), and sticky bit (1) attributes. The second digit selects the permissions for the owner of the file: read (4), write (2), and execute (1). The third digit selects the permissions for users in the same group. The fourth digit selects the permissions for users not in the group.
+        """
+        return pulumi.get(self, "unix_permissions")
+
+    @unix_permissions.setter
+    def unix_permissions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "unix_permissions", value)
+
+    @_builtins.property
     @pulumi.getter
     def zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -636,6 +652,7 @@ class _VolumeState:
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  throughput_in_mibps: pulumi.Input[Optional[_builtins.float]] = None,
+                 unix_permissions: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_path: pulumi.Input[Optional[_builtins.str]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -692,6 +709,7 @@ class _VolumeState:
                
                > **Note:** It is highly recommended to use the **lifecycle** property as noted in the example since it will prevent an accidental deletion of the volume if the `protocols` argument changes to a different protocol type.
         :param pulumi.Input[_builtins.float] throughput_in_mibps: Throughput of this volume in Mibps.
+        :param pulumi.Input[_builtins.str] unix_permissions: The unix permissions for an NFS volume are accepted in a four-digit octal format. The first digit selects the set user ID (4), set group ID (2), and sticky bit (1) attributes. The second digit selects the permissions for the owner of the file: read (4), write (2), and execute (1). The third digit selects the permissions for users in the same group. The fourth digit selects the permissions for users not in the group.
         :param pulumi.Input[_builtins.str] volume_path: A unique file path for the volume. Used when creating mount targets. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] zone: Specifies the Availability Zone in which the Volume should be located. Possible values are `1`, `2` and `3`. Changing this forces a new resource to be created. This feature is currently in preview, for more information on how to enable it, please refer to [Manage availability zone volume placement for Azure NetApp Files](https://learn.microsoft.com/azure/azure-netapp-files/manage-availability-zone-volume-placement#register-the-feature).
         """
@@ -761,6 +779,8 @@ class _VolumeState:
             pulumi.set(__self__, "tags", tags)
         if throughput_in_mibps is not None:
             pulumi.set(__self__, "throughput_in_mibps", throughput_in_mibps)
+        if unix_permissions is not None:
+            pulumi.set(__self__, "unix_permissions", unix_permissions)
         if volume_path is not None:
             pulumi.set(__self__, "volume_path", volume_path)
         if zone is not None:
@@ -1181,6 +1201,18 @@ class _VolumeState:
         pulumi.set(self, "throughput_in_mibps", value)
 
     @_builtins.property
+    @pulumi.getter(name="unixPermissions")
+    def unix_permissions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The unix permissions for an NFS volume are accepted in a four-digit octal format. The first digit selects the set user ID (4), set group ID (2), and sticky bit (1) attributes. The second digit selects the permissions for the owner of the file: read (4), write (2), and execute (1). The third digit selects the permissions for users in the same group. The fourth digit selects the permissions for users not in the group.
+        """
+        return pulumi.get(self, "unix_permissions")
+
+    @unix_permissions.setter
+    def unix_permissions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "unix_permissions", value)
+
+    @_builtins.property
     @pulumi.getter(name="volumePath")
     def volume_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1215,14 +1247,14 @@ class Volume(pulumi.CustomResource):
                  account_name: pulumi.Input[Optional[_builtins.str]] = None,
                  azure_vmware_data_store_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  breakthrough_mode_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 cool_access: pulumi.Input[Optional[Union['VolumeCoolAccessArgs', 'VolumeCoolAccessArgsDict', 'outputs.VolumeCoolAccess']]] = None,
+                 cool_access: pulumi.Input[Optional[Union['VolumeCoolAccessArgs', 'VolumeCoolAccessArgsDict']]] = None,
                  create_from_snapshot_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 data_protection_advanced_ransomware: pulumi.Input[Optional[Union['VolumeDataProtectionAdvancedRansomwareArgs', 'VolumeDataProtectionAdvancedRansomwareArgsDict', 'outputs.VolumeDataProtectionAdvancedRansomware']]] = None,
-                 data_protection_backup_policy: pulumi.Input[Optional[Union['VolumeDataProtectionBackupPolicyArgs', 'VolumeDataProtectionBackupPolicyArgsDict', 'outputs.VolumeDataProtectionBackupPolicy']]] = None,
-                 data_protection_replication: pulumi.Input[Optional[Union['VolumeDataProtectionReplicationArgs', 'VolumeDataProtectionReplicationArgsDict', 'outputs.VolumeDataProtectionReplication']]] = None,
-                 data_protection_snapshot_policy: pulumi.Input[Optional[Union['VolumeDataProtectionSnapshotPolicyArgs', 'VolumeDataProtectionSnapshotPolicyArgsDict', 'outputs.VolumeDataProtectionSnapshotPolicy']]] = None,
+                 data_protection_advanced_ransomware: pulumi.Input[Optional[Union['VolumeDataProtectionAdvancedRansomwareArgs', 'VolumeDataProtectionAdvancedRansomwareArgsDict']]] = None,
+                 data_protection_backup_policy: pulumi.Input[Optional[Union['VolumeDataProtectionBackupPolicyArgs', 'VolumeDataProtectionBackupPolicyArgsDict']]] = None,
+                 data_protection_replication: pulumi.Input[Optional[Union['VolumeDataProtectionReplicationArgs', 'VolumeDataProtectionReplicationArgsDict']]] = None,
+                 data_protection_snapshot_policy: pulumi.Input[Optional[Union['VolumeDataProtectionSnapshotPolicyArgs', 'VolumeDataProtectionSnapshotPolicyArgsDict']]] = None,
                  encryption_key_source: pulumi.Input[Optional[_builtins.str]] = None,
-                 export_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VolumeExportPolicyRuleArgs', 'VolumeExportPolicyRuleArgsDict', 'outputs.VolumeExportPolicyRule']]]]] = None,
+                 export_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VolumeExportPolicyRuleArgs', 'VolumeExportPolicyRuleArgsDict']]]]] = None,
                  kerberos_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  key_vault_private_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  large_volume_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1243,6 +1275,7 @@ class Volume(pulumi.CustomResource):
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  throughput_in_mibps: pulumi.Input[Optional[_builtins.float]] = None,
+                 unix_permissions: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_path: pulumi.Input[Optional[_builtins.str]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -1272,14 +1305,14 @@ class Volume(pulumi.CustomResource):
                > **Note:** `breakthrough_mode_enabled` can only be set to `true` when `large_volume_enabled` is also `true`, and requires the `ANFBreakthroughMode` and `ANFLargeVolumes` features to be registered on the subscription. Volumes using Breakthrough Mode must be sized between 2,400 GB (2,400 GiB) and 2,457,600 GB (2,400 TiB).
                
                > **Note:** `cool_access` cannot be configured at the same time the volume is created with `breakthrough_mode_enabled` set to `true`. Cool access can be enabled on a subsequent update of the volume.
-        :param pulumi.Input[Union['VolumeCoolAccessArgs', 'VolumeCoolAccessArgsDict', 'outputs.VolumeCoolAccess']] cool_access: A `cool_access` block as defined below.
+        :param pulumi.Input[Union['VolumeCoolAccessArgs', 'VolumeCoolAccessArgsDict']] cool_access: A `cool_access` block as defined below.
         :param pulumi.Input[_builtins.str] create_from_snapshot_resource_id: Creates volume from snapshot. Following properties must be the same as the original volume where the snapshot was taken from: `protocols`, `subnet_id`, `location`, `service_level`, `resource_group_name` and `account_name`. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['VolumeDataProtectionAdvancedRansomwareArgs', 'VolumeDataProtectionAdvancedRansomwareArgsDict', 'outputs.VolumeDataProtectionAdvancedRansomware']] data_protection_advanced_ransomware: A `data_protection_advanced_ransomware` block as defined below.
-        :param pulumi.Input[Union['VolumeDataProtectionBackupPolicyArgs', 'VolumeDataProtectionBackupPolicyArgsDict', 'outputs.VolumeDataProtectionBackupPolicy']] data_protection_backup_policy: A `data_protection_backup_policy` block as defined below.
-        :param pulumi.Input[Union['VolumeDataProtectionReplicationArgs', 'VolumeDataProtectionReplicationArgsDict', 'outputs.VolumeDataProtectionReplication']] data_protection_replication: A `data_protection_replication` block as defined below. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['VolumeDataProtectionSnapshotPolicyArgs', 'VolumeDataProtectionSnapshotPolicyArgsDict', 'outputs.VolumeDataProtectionSnapshotPolicy']] data_protection_snapshot_policy: A `data_protection_snapshot_policy` block as defined below.
+        :param pulumi.Input[Union['VolumeDataProtectionAdvancedRansomwareArgs', 'VolumeDataProtectionAdvancedRansomwareArgsDict']] data_protection_advanced_ransomware: A `data_protection_advanced_ransomware` block as defined below.
+        :param pulumi.Input[Union['VolumeDataProtectionBackupPolicyArgs', 'VolumeDataProtectionBackupPolicyArgsDict']] data_protection_backup_policy: A `data_protection_backup_policy` block as defined below.
+        :param pulumi.Input[Union['VolumeDataProtectionReplicationArgs', 'VolumeDataProtectionReplicationArgsDict']] data_protection_replication: A `data_protection_replication` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['VolumeDataProtectionSnapshotPolicyArgs', 'VolumeDataProtectionSnapshotPolicyArgsDict']] data_protection_snapshot_policy: A `data_protection_snapshot_policy` block as defined below.
         :param pulumi.Input[_builtins.str] encryption_key_source: The encryption key source, it can be `Microsoft.NetApp` for platform managed keys or `Microsoft.KeyVault` for customer-managed keys. This is required with `key_vault_private_endpoint_id`. Changing this forces a new resource to be created.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['VolumeExportPolicyRuleArgs', 'VolumeExportPolicyRuleArgsDict', 'outputs.VolumeExportPolicyRule']]]] export_policy_rules: One or more `export_policy_rule` block defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['VolumeExportPolicyRuleArgs', 'VolumeExportPolicyRuleArgsDict']]]] export_policy_rules: One or more `export_policy_rule` block defined below.
         :param pulumi.Input[_builtins.bool] kerberos_enabled: Enable to allow Kerberos secured volumes. Requires appropriate export rules. Changing this forces a new resource to be created.
                
                > **Note:** `kerberos_enabled` requires that the parent `netapp.Account` has a *valid* AD connection defined. If the configuration is invalid, the volume will still be created but in a failed state. This requires manually deleting the volume and recreating it again via Terraform once the AD configuration has been corrected.
@@ -1312,6 +1345,7 @@ class Volume(pulumi.CustomResource):
                
                > **Note:** It is highly recommended to use the **lifecycle** property as noted in the example since it will prevent an accidental deletion of the volume if the `protocols` argument changes to a different protocol type.
         :param pulumi.Input[_builtins.float] throughput_in_mibps: Throughput of this volume in Mibps.
+        :param pulumi.Input[_builtins.str] unix_permissions: The unix permissions for an NFS volume are accepted in a four-digit octal format. The first digit selects the set user ID (4), set group ID (2), and sticky bit (1) attributes. The second digit selects the permissions for the owner of the file: read (4), write (2), and execute (1). The third digit selects the permissions for users in the same group. The fourth digit selects the permissions for users not in the group.
         :param pulumi.Input[_builtins.str] volume_path: A unique file path for the volume. Used when creating mount targets. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] zone: Specifies the Availability Zone in which the Volume should be located. Possible values are `1`, `2` and `3`. Changing this forces a new resource to be created. This feature is currently in preview, for more information on how to enable it, please refer to [Manage availability zone volume placement for Azure NetApp Files](https://learn.microsoft.com/azure/azure-netapp-files/manage-availability-zone-volume-placement#register-the-feature).
         """
@@ -1354,14 +1388,14 @@ class Volume(pulumi.CustomResource):
                  account_name: pulumi.Input[Optional[_builtins.str]] = None,
                  azure_vmware_data_store_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  breakthrough_mode_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 cool_access: pulumi.Input[Optional[Union['VolumeCoolAccessArgs', 'VolumeCoolAccessArgsDict', 'outputs.VolumeCoolAccess']]] = None,
+                 cool_access: pulumi.Input[Optional[Union['VolumeCoolAccessArgs', 'VolumeCoolAccessArgsDict']]] = None,
                  create_from_snapshot_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 data_protection_advanced_ransomware: pulumi.Input[Optional[Union['VolumeDataProtectionAdvancedRansomwareArgs', 'VolumeDataProtectionAdvancedRansomwareArgsDict', 'outputs.VolumeDataProtectionAdvancedRansomware']]] = None,
-                 data_protection_backup_policy: pulumi.Input[Optional[Union['VolumeDataProtectionBackupPolicyArgs', 'VolumeDataProtectionBackupPolicyArgsDict', 'outputs.VolumeDataProtectionBackupPolicy']]] = None,
-                 data_protection_replication: pulumi.Input[Optional[Union['VolumeDataProtectionReplicationArgs', 'VolumeDataProtectionReplicationArgsDict', 'outputs.VolumeDataProtectionReplication']]] = None,
-                 data_protection_snapshot_policy: pulumi.Input[Optional[Union['VolumeDataProtectionSnapshotPolicyArgs', 'VolumeDataProtectionSnapshotPolicyArgsDict', 'outputs.VolumeDataProtectionSnapshotPolicy']]] = None,
+                 data_protection_advanced_ransomware: pulumi.Input[Optional[Union['VolumeDataProtectionAdvancedRansomwareArgs', 'VolumeDataProtectionAdvancedRansomwareArgsDict']]] = None,
+                 data_protection_backup_policy: pulumi.Input[Optional[Union['VolumeDataProtectionBackupPolicyArgs', 'VolumeDataProtectionBackupPolicyArgsDict']]] = None,
+                 data_protection_replication: pulumi.Input[Optional[Union['VolumeDataProtectionReplicationArgs', 'VolumeDataProtectionReplicationArgsDict']]] = None,
+                 data_protection_snapshot_policy: pulumi.Input[Optional[Union['VolumeDataProtectionSnapshotPolicyArgs', 'VolumeDataProtectionSnapshotPolicyArgsDict']]] = None,
                  encryption_key_source: pulumi.Input[Optional[_builtins.str]] = None,
-                 export_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VolumeExportPolicyRuleArgs', 'VolumeExportPolicyRuleArgsDict', 'outputs.VolumeExportPolicyRule']]]]] = None,
+                 export_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VolumeExportPolicyRuleArgs', 'VolumeExportPolicyRuleArgsDict']]]]] = None,
                  kerberos_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  key_vault_private_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  large_volume_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1382,6 +1416,7 @@ class Volume(pulumi.CustomResource):
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  throughput_in_mibps: pulumi.Input[Optional[_builtins.float]] = None,
+                 unix_permissions: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_path: pulumi.Input[Optional[_builtins.str]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -1437,6 +1472,7 @@ class Volume(pulumi.CustomResource):
             __props__.__dict__["subnet_id"] = subnet_id
             __props__.__dict__["tags"] = tags
             __props__.__dict__["throughput_in_mibps"] = throughput_in_mibps
+            __props__.__dict__["unix_permissions"] = unix_permissions
             if volume_path is None and not opts.urn:
                 raise TypeError("Missing required property 'volume_path'")
             __props__.__dict__["volume_path"] = volume_path
@@ -1456,19 +1492,19 @@ class Volume(pulumi.CustomResource):
             account_name: pulumi.Input[Optional[_builtins.str]] = None,
             azure_vmware_data_store_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             breakthrough_mode_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            cool_access: pulumi.Input[Optional[Union['VolumeCoolAccessArgs', 'VolumeCoolAccessArgsDict', 'outputs.VolumeCoolAccess']]] = None,
+            cool_access: pulumi.Input[Optional[Union['VolumeCoolAccessArgs', 'VolumeCoolAccessArgsDict']]] = None,
             create_from_snapshot_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
-            data_protection_advanced_ransomware: pulumi.Input[Optional[Union['VolumeDataProtectionAdvancedRansomwareArgs', 'VolumeDataProtectionAdvancedRansomwareArgsDict', 'outputs.VolumeDataProtectionAdvancedRansomware']]] = None,
-            data_protection_backup_policy: pulumi.Input[Optional[Union['VolumeDataProtectionBackupPolicyArgs', 'VolumeDataProtectionBackupPolicyArgsDict', 'outputs.VolumeDataProtectionBackupPolicy']]] = None,
-            data_protection_replication: pulumi.Input[Optional[Union['VolumeDataProtectionReplicationArgs', 'VolumeDataProtectionReplicationArgsDict', 'outputs.VolumeDataProtectionReplication']]] = None,
-            data_protection_snapshot_policy: pulumi.Input[Optional[Union['VolumeDataProtectionSnapshotPolicyArgs', 'VolumeDataProtectionSnapshotPolicyArgsDict', 'outputs.VolumeDataProtectionSnapshotPolicy']]] = None,
+            data_protection_advanced_ransomware: pulumi.Input[Optional[Union['VolumeDataProtectionAdvancedRansomwareArgs', 'VolumeDataProtectionAdvancedRansomwareArgsDict']]] = None,
+            data_protection_backup_policy: pulumi.Input[Optional[Union['VolumeDataProtectionBackupPolicyArgs', 'VolumeDataProtectionBackupPolicyArgsDict']]] = None,
+            data_protection_replication: pulumi.Input[Optional[Union['VolumeDataProtectionReplicationArgs', 'VolumeDataProtectionReplicationArgsDict']]] = None,
+            data_protection_snapshot_policy: pulumi.Input[Optional[Union['VolumeDataProtectionSnapshotPolicyArgs', 'VolumeDataProtectionSnapshotPolicyArgsDict']]] = None,
             encryption_key_source: pulumi.Input[Optional[_builtins.str]] = None,
-            export_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VolumeExportPolicyRuleArgs', 'VolumeExportPolicyRuleArgsDict', 'outputs.VolumeExportPolicyRule']]]]] = None,
+            export_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VolumeExportPolicyRuleArgs', 'VolumeExportPolicyRuleArgsDict']]]]] = None,
             kerberos_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             key_vault_private_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
             large_volume_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             location: pulumi.Input[Optional[_builtins.str]] = None,
-            mount_targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VolumeMountTargetArgs', 'VolumeMountTargetArgsDict', 'outputs.VolumeMountTarget']]]]] = None,
+            mount_targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VolumeMountTargetArgs', 'VolumeMountTargetArgsDict']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             network_features: pulumi.Input[Optional[_builtins.str]] = None,
             pool_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1485,6 +1521,7 @@ class Volume(pulumi.CustomResource):
             subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             throughput_in_mibps: pulumi.Input[Optional[_builtins.float]] = None,
+            unix_permissions: pulumi.Input[Optional[_builtins.str]] = None,
             volume_path: pulumi.Input[Optional[_builtins.str]] = None,
             zone: pulumi.Input[Optional[_builtins.str]] = None) -> 'Volume':
         """
@@ -1504,14 +1541,14 @@ class Volume(pulumi.CustomResource):
                > **Note:** `breakthrough_mode_enabled` can only be set to `true` when `large_volume_enabled` is also `true`, and requires the `ANFBreakthroughMode` and `ANFLargeVolumes` features to be registered on the subscription. Volumes using Breakthrough Mode must be sized between 2,400 GB (2,400 GiB) and 2,457,600 GB (2,400 TiB).
                
                > **Note:** `cool_access` cannot be configured at the same time the volume is created with `breakthrough_mode_enabled` set to `true`. Cool access can be enabled on a subsequent update of the volume.
-        :param pulumi.Input[Union['VolumeCoolAccessArgs', 'VolumeCoolAccessArgsDict', 'outputs.VolumeCoolAccess']] cool_access: A `cool_access` block as defined below.
+        :param pulumi.Input[Union['VolumeCoolAccessArgs', 'VolumeCoolAccessArgsDict']] cool_access: A `cool_access` block as defined below.
         :param pulumi.Input[_builtins.str] create_from_snapshot_resource_id: Creates volume from snapshot. Following properties must be the same as the original volume where the snapshot was taken from: `protocols`, `subnet_id`, `location`, `service_level`, `resource_group_name` and `account_name`. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['VolumeDataProtectionAdvancedRansomwareArgs', 'VolumeDataProtectionAdvancedRansomwareArgsDict', 'outputs.VolumeDataProtectionAdvancedRansomware']] data_protection_advanced_ransomware: A `data_protection_advanced_ransomware` block as defined below.
-        :param pulumi.Input[Union['VolumeDataProtectionBackupPolicyArgs', 'VolumeDataProtectionBackupPolicyArgsDict', 'outputs.VolumeDataProtectionBackupPolicy']] data_protection_backup_policy: A `data_protection_backup_policy` block as defined below.
-        :param pulumi.Input[Union['VolumeDataProtectionReplicationArgs', 'VolumeDataProtectionReplicationArgsDict', 'outputs.VolumeDataProtectionReplication']] data_protection_replication: A `data_protection_replication` block as defined below. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['VolumeDataProtectionSnapshotPolicyArgs', 'VolumeDataProtectionSnapshotPolicyArgsDict', 'outputs.VolumeDataProtectionSnapshotPolicy']] data_protection_snapshot_policy: A `data_protection_snapshot_policy` block as defined below.
+        :param pulumi.Input[Union['VolumeDataProtectionAdvancedRansomwareArgs', 'VolumeDataProtectionAdvancedRansomwareArgsDict']] data_protection_advanced_ransomware: A `data_protection_advanced_ransomware` block as defined below.
+        :param pulumi.Input[Union['VolumeDataProtectionBackupPolicyArgs', 'VolumeDataProtectionBackupPolicyArgsDict']] data_protection_backup_policy: A `data_protection_backup_policy` block as defined below.
+        :param pulumi.Input[Union['VolumeDataProtectionReplicationArgs', 'VolumeDataProtectionReplicationArgsDict']] data_protection_replication: A `data_protection_replication` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['VolumeDataProtectionSnapshotPolicyArgs', 'VolumeDataProtectionSnapshotPolicyArgsDict']] data_protection_snapshot_policy: A `data_protection_snapshot_policy` block as defined below.
         :param pulumi.Input[_builtins.str] encryption_key_source: The encryption key source, it can be `Microsoft.NetApp` for platform managed keys or `Microsoft.KeyVault` for customer-managed keys. This is required with `key_vault_private_endpoint_id`. Changing this forces a new resource to be created.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['VolumeExportPolicyRuleArgs', 'VolumeExportPolicyRuleArgsDict', 'outputs.VolumeExportPolicyRule']]]] export_policy_rules: One or more `export_policy_rule` block defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['VolumeExportPolicyRuleArgs', 'VolumeExportPolicyRuleArgsDict']]]] export_policy_rules: One or more `export_policy_rule` block defined below.
         :param pulumi.Input[_builtins.bool] kerberos_enabled: Enable to allow Kerberos secured volumes. Requires appropriate export rules. Changing this forces a new resource to be created.
                
                > **Note:** `kerberos_enabled` requires that the parent `netapp.Account` has a *valid* AD connection defined. If the configuration is invalid, the volume will still be created but in a failed state. This requires manually deleting the volume and recreating it again via Terraform once the AD configuration has been corrected.
@@ -1520,7 +1557,7 @@ class Volume(pulumi.CustomResource):
                
                > **Note:** Large volumes must be at least 50 TiB in size and can be up to 1,024 TiB (1 PiB). For more information, please refer to [Requirements and considerations for large volumes](https://learn.microsoft.com/azure/azure-netapp-files/large-volumes-requirements-considerations)
         :param pulumi.Input[_builtins.str] location: Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['VolumeMountTargetArgs', 'VolumeMountTargetArgsDict', 'outputs.VolumeMountTarget']]]] mount_targets: One or more `mount_target` blocks as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['VolumeMountTargetArgs', 'VolumeMountTargetArgsDict']]]] mount_targets: One or more `mount_target` blocks as defined below.
         :param pulumi.Input[_builtins.str] name: The name of the NetApp Volume. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] network_features: Indicates which network feature to use, accepted values are `Basic` or `Standard`, it defaults to `Basic` if not defined. This is a feature in public preview and for more information about it and how to register, please refer to [Configure network features for an Azure NetApp Files volume](https://docs.microsoft.com/azure/azure-netapp-files/configure-network-features).
         :param pulumi.Input[_builtins.str] pool_name: The name of the NetApp pool in which the NetApp Volume should be created.
@@ -1545,6 +1582,7 @@ class Volume(pulumi.CustomResource):
                
                > **Note:** It is highly recommended to use the **lifecycle** property as noted in the example since it will prevent an accidental deletion of the volume if the `protocols` argument changes to a different protocol type.
         :param pulumi.Input[_builtins.float] throughput_in_mibps: Throughput of this volume in Mibps.
+        :param pulumi.Input[_builtins.str] unix_permissions: The unix permissions for an NFS volume are accepted in a four-digit octal format. The first digit selects the set user ID (4), set group ID (2), and sticky bit (1) attributes. The second digit selects the permissions for the owner of the file: read (4), write (2), and execute (1). The third digit selects the permissions for users in the same group. The fourth digit selects the permissions for users not in the group.
         :param pulumi.Input[_builtins.str] volume_path: A unique file path for the volume. Used when creating mount targets. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] zone: Specifies the Availability Zone in which the Volume should be located. Possible values are `1`, `2` and `3`. Changing this forces a new resource to be created. This feature is currently in preview, for more information on how to enable it, please refer to [Manage availability zone volume placement for Azure NetApp Files](https://learn.microsoft.com/azure/azure-netapp-files/manage-availability-zone-volume-placement#register-the-feature).
         """
@@ -1585,6 +1623,7 @@ class Volume(pulumi.CustomResource):
         __props__.__dict__["subnet_id"] = subnet_id
         __props__.__dict__["tags"] = tags
         __props__.__dict__["throughput_in_mibps"] = throughput_in_mibps
+        __props__.__dict__["unix_permissions"] = unix_permissions
         __props__.__dict__["volume_path"] = volume_path
         __props__.__dict__["zone"] = zone
         return Volume(resource_name, opts=opts, __props__=__props__)
@@ -1870,6 +1909,14 @@ class Volume(pulumi.CustomResource):
         Throughput of this volume in Mibps.
         """
         return pulumi.get(self, "throughput_in_mibps")
+
+    @_builtins.property
+    @pulumi.getter(name="unixPermissions")
+    def unix_permissions(self) -> pulumi.Output[_builtins.str]:
+        """
+        The unix permissions for an NFS volume are accepted in a four-digit octal format. The first digit selects the set user ID (4), set group ID (2), and sticky bit (1) attributes. The second digit selects the permissions for the owner of the file: read (4), write (2), and execute (1). The third digit selects the permissions for users in the same group. The fourth digit selects the permissions for users not in the group.
+        """
+        return pulumi.get(self, "unix_permissions")
 
     @_builtins.property
     @pulumi.getter(name="volumePath")

@@ -29,18 +29,18 @@ namespace Pulumi.Azure.OperationalInsights
     ///         Location = "West Europe",
     ///     });
     /// 
-    ///     var workspace = new Random.Id("workspace", new()
+    ///     var workspace = new Random.RandomId("workspace", new()
     ///     {
     ///         Keepers = 
     ///         {
-    ///             { "groupName", example.Name },
+    ///             { "group_name", example.Name },
     ///         },
     ///         ByteLength = 8,
     ///     });
     /// 
     ///     var exampleAnalyticsWorkspace = new Azure.OperationalInsights.AnalyticsWorkspace("example", new()
     ///     {
-    ///         Name = $"k8s-workspace-{workspace.Hex}",
+    ///         Name = workspace.Hex.Apply(hex =&gt; $"k8s-workspace-{hex}"),
     ///         Location = example.Location,
     ///         ResourceGroupName = example.Name,
     ///         Sku = "PerGB2018",
@@ -88,7 +88,7 @@ namespace Pulumi.Azure.OperationalInsights
         public Output<string> Location { get; private set; } = null!;
 
         /// <summary>
-        /// A `Plan` block as documented below.
+        /// A `Plan` block as defined below.
         /// </summary>
         [Output("plan")]
         public Output<Outputs.AnalyticsSolutionPlan> Plan { get; private set; } = null!;
@@ -176,7 +176,7 @@ namespace Pulumi.Azure.OperationalInsights
         public Input<string>? Location { get; set; }
 
         /// <summary>
-        /// A `Plan` block as documented below.
+        /// A `Plan` block as defined below.
         /// </summary>
         [Input("plan", required: true)]
         public Input<Inputs.AnalyticsSolutionPlanArgs> Plan { get; set; } = null!;
@@ -232,7 +232,7 @@ namespace Pulumi.Azure.OperationalInsights
         public Input<string>? Location { get; set; }
 
         /// <summary>
-        /// A `Plan` block as documented below.
+        /// A `Plan` block as defined below.
         /// </summary>
         [Input("plan")]
         public Input<Inputs.AnalyticsSolutionPlanGetArgs>? Plan { get; set; }

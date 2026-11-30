@@ -82,9 +82,9 @@ def get_subscription_template_deployment(name: Optional[_builtins.str] = None,
     import pulumi_azure as azure
     import pulumi_std as std
 
-    example = azure.core.get_subscription_template_deployment(name="existing")
+    example = azure.core.get_subscription_template_deployment(name="example-deployment")
     pulumi.export("id", example.id)
-    pulumi.export("exampleOutput", std.jsondecode(input=example.output_content).result["exampleOutput"]["value"])
+    pulumi.export("exampleOutput", std.jsondecode(input=example.output_content)["result"]["exampleOutput"]["value"])
     ```
 
 
@@ -111,9 +111,9 @@ def get_subscription_template_deployment_output(name: pulumi.Input[Optional[_bui
     import pulumi_azure as azure
     import pulumi_std as std
 
-    example = azure.core.get_subscription_template_deployment(name="existing")
+    example = azure.core.get_subscription_template_deployment(name="example-deployment")
     pulumi.export("id", example.id)
-    pulumi.export("exampleOutput", std.jsondecode(input=example.output_content).result["exampleOutput"]["value"])
+    pulumi.export("exampleOutput", std.jsondecode(input=example.output_content)["result"]["exampleOutput"]["value"])
     ```
 
 

@@ -17,14 +17,12 @@ import * as utilities from "../utilities";
  * import * as std from "@pulumi/std";
  *
  * const example = azure.keyvault.getCertificates({
- *     keyVaultId: existing.id,
+ *     keyVaultId: exampleAzurermKeyVault.id,
  * });
- * const exampleGetCertificate = example.then(example => std.toset({
- *     input: example.names,
- * })).then(invoke => .reduce((__obj, [__key, __value]) => ({ ...__obj, [String(__key)]: azure.keyvault.getCertificate({
- *     name: String(__key),
- *     keyVaultId: existing.id,
- * }) }), {}));
+ * const exampleGetCertificate = .reduce((__obj, [__key, __value]) => ({ ...__obj, [String(__key)]: azure.keyvault.getCertificate({
+ *     name: __key,
+ *     keyVaultId: exampleAzurermKeyVault.id,
+ * }) }), {});
  * ```
  */
 export function getCertificates(args: GetCertificatesArgs, opts?: pulumi.InvokeOptions): Promise<GetCertificatesResult> {
@@ -84,14 +82,12 @@ export interface GetCertificatesResult {
  * import * as std from "@pulumi/std";
  *
  * const example = azure.keyvault.getCertificates({
- *     keyVaultId: existing.id,
+ *     keyVaultId: exampleAzurermKeyVault.id,
  * });
- * const exampleGetCertificate = example.then(example => std.toset({
- *     input: example.names,
- * })).then(invoke => .reduce((__obj, [__key, __value]) => ({ ...__obj, [String(__key)]: azure.keyvault.getCertificate({
- *     name: String(__key),
- *     keyVaultId: existing.id,
- * }) }), {}));
+ * const exampleGetCertificate = .reduce((__obj, [__key, __value]) => ({ ...__obj, [String(__key)]: azure.keyvault.getCertificate({
+ *     name: __key,
+ *     keyVaultId: exampleAzurermKeyVault.id,
+ * }) }), {});
  * ```
  */
 export function getCertificatesOutput(args: GetCertificatesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetCertificatesResult> {

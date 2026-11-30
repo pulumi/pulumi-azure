@@ -27,7 +27,7 @@ namespace Pulumi.Azure.Core
         /// {
         ///     var example = Azure.Core.GetSubscriptionTemplateDeployment.Invoke(new()
         ///     {
-        ///         Name = "existing",
+        ///         Name = "example-deployment",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -36,7 +36,7 @@ namespace Pulumi.Azure.Core
         ///         ["exampleOutput"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = example.Apply(getSubscriptionTemplateDeploymentResult =&gt; getSubscriptionTemplateDeploymentResult.OutputContent),
-        ///         }).Apply(invoke =&gt; invoke.Result?.ExampleOutput?.Value),
+        ///         }).Result.ExampleOutput.Value,
         ///     };
         /// });
         /// ```
@@ -60,7 +60,7 @@ namespace Pulumi.Azure.Core
         /// {
         ///     var example = Azure.Core.GetSubscriptionTemplateDeployment.Invoke(new()
         ///     {
-        ///         Name = "existing",
+        ///         Name = "example-deployment",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -69,7 +69,7 @@ namespace Pulumi.Azure.Core
         ///         ["exampleOutput"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = example.Apply(getSubscriptionTemplateDeploymentResult =&gt; getSubscriptionTemplateDeploymentResult.OutputContent),
-        ///         }).Apply(invoke =&gt; invoke.Result?.ExampleOutput?.Value),
+        ///         }).Result.ExampleOutput.Value,
         ///     };
         /// });
         /// ```
@@ -93,7 +93,7 @@ namespace Pulumi.Azure.Core
         /// {
         ///     var example = Azure.Core.GetSubscriptionTemplateDeployment.Invoke(new()
         ///     {
-        ///         Name = "existing",
+        ///         Name = "example-deployment",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -102,7 +102,7 @@ namespace Pulumi.Azure.Core
         ///         ["exampleOutput"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = example.Apply(getSubscriptionTemplateDeploymentResult =&gt; getSubscriptionTemplateDeploymentResult.OutputContent),
-        ///         }).Apply(invoke =&gt; invoke.Result?.ExampleOutput?.Value),
+        ///         }).Result.ExampleOutput.Value,
         ///     };
         /// });
         /// ```

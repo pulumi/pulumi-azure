@@ -369,7 +369,6 @@ public final class ManagementFunctions {
      * import com.pulumi.azure.management.ManagementFunctions;
      * import com.pulumi.azure.management.inputs.GetGroupTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -384,14 +383,12 @@ public final class ManagementFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = ManagementFunctions.getGroupTemplateDeployment(GetGroupTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .managementGroupId("00000000-0000-0000-000000000000")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -416,7 +413,6 @@ public final class ManagementFunctions {
      * import com.pulumi.azure.management.ManagementFunctions;
      * import com.pulumi.azure.management.inputs.GetGroupTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -431,14 +427,12 @@ public final class ManagementFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = ManagementFunctions.getGroupTemplateDeployment(GetGroupTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .managementGroupId("00000000-0000-0000-000000000000")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -463,7 +457,6 @@ public final class ManagementFunctions {
      * import com.pulumi.azure.management.ManagementFunctions;
      * import com.pulumi.azure.management.inputs.GetGroupTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -478,14 +471,12 @@ public final class ManagementFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = ManagementFunctions.getGroupTemplateDeployment(GetGroupTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .managementGroupId("00000000-0000-0000-000000000000")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -510,7 +501,6 @@ public final class ManagementFunctions {
      * import com.pulumi.azure.management.ManagementFunctions;
      * import com.pulumi.azure.management.inputs.GetGroupTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -525,14 +515,12 @@ public final class ManagementFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = ManagementFunctions.getGroupTemplateDeployment(GetGroupTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .managementGroupId("00000000-0000-0000-000000000000")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
@@ -557,7 +545,6 @@ public final class ManagementFunctions {
      * import com.pulumi.azure.management.ManagementFunctions;
      * import com.pulumi.azure.management.inputs.GetGroupTemplateDeploymentArgs;
      * import com.pulumi.std.StdFunctions;
-     * import com.pulumi.std.inputs.JsondecodeArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -572,14 +559,12 @@ public final class ManagementFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = ManagementFunctions.getGroupTemplateDeployment(GetGroupTemplateDeploymentArgs.builder()
-     *             .name("existing")
+     *             .name("example-deployment")
      *             .managementGroupId("00000000-0000-0000-000000000000")
      *             .build());
      * 
      *         ctx.export("id", example.id());
-     *         ctx.export("exampleOutput", StdFunctions.jsondecode(JsondecodeArgs.builder()
-     *             .input(example.outputContent())
-     *             .build()).result().exampleOutput().value());
+     *         ctx.export("exampleOutput", StdFunctions.jsondecode(Map.of("input", example.outputContent())).get("result").get("exampleOutput").get("value"));
      *     }
      * }
      * }
