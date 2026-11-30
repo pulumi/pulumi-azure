@@ -47,7 +47,7 @@ import (
 //			}
 //			_, err = containerservice.NewRegistryTask(ctx, "example", &containerservice.RegistryTaskArgs{
 //				Name:                pulumi.String("example-task"),
-//				ContainerRegistryId: exampleRegistry.ID().ToIDOutput().ToStringOutput(),
+//				ContainerRegistryId: exampleRegistry.ID(),
 //				Platform: &containerservice.RegistryTaskPlatformArgs{
 //					Os: pulumi.String("Linux"),
 //				},
@@ -242,6 +242,12 @@ type RegistryTaskState struct {
 
 func (RegistryTaskState) ElementType() reflect.Type {
 	return reflect.TypeOf((*registryTaskState)(nil)).Elem()
+}
+
+// RegistryTaskExists checks whether an existing RegistryTask resource with the given ID exists.
+func RegistryTaskExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RegistryTaskState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/registryTask:RegistryTask", id, state, "", opts...)
 }
 
 type registryTaskArgs struct {

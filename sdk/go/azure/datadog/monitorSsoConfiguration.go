@@ -58,7 +58,7 @@ import (
 //				return err
 //			}
 //			_, err = datadog.NewMonitorSsoConfiguration(ctx, "example", &datadog.MonitorSsoConfigurationArgs{
-//				DatadogMonitorId:        exampleMonitor.ID().ToIDOutput().ToStringOutput(),
+//				DatadogMonitorId:        exampleMonitor.ID(),
 //				SingleSignOn:            pulumi.String("Enable"),
 //				EnterpriseApplicationId: pulumi.String("00000000-0000-0000-0000-000000000000"),
 //			})
@@ -166,6 +166,12 @@ type MonitorSsoConfigurationState struct {
 
 func (MonitorSsoConfigurationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*monitorSsoConfigurationState)(nil)).Elem()
+}
+
+// MonitorSsoConfigurationExists checks whether an existing MonitorSsoConfiguration resource with the given ID exists.
+func MonitorSsoConfigurationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MonitorSsoConfigurationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datadog/monitorSsoConfiguration:MonitorSsoConfiguration", id, state, "", opts...)
 }
 
 type monitorSsoConfigurationArgs struct {

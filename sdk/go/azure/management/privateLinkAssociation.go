@@ -62,7 +62,7 @@ import (
 //			_, err = management.NewPrivateLinkAssociation(ctx, "example", &management.PrivateLinkAssociationArgs{
 //				Name:                            exampleRandomUuid.Result,
 //				ManagementGroupId:               pulumi.Any(exampleAzurermManagementGroup.Id),
-//				ResourceManagementPrivateLinkId: examplePrivateLink.ID().ToIDOutput().ToStringOutput(),
+//				ResourceManagementPrivateLinkId: examplePrivateLink.ID(),
 //				PublicNetworkAccessEnabled:      pulumi.Bool(true),
 //			})
 //			if err != nil {
@@ -175,6 +175,12 @@ type PrivateLinkAssociationState struct {
 
 func (PrivateLinkAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*privateLinkAssociationState)(nil)).Elem()
+}
+
+// PrivateLinkAssociationExists checks whether an existing PrivateLinkAssociation resource with the given ID exists.
+func PrivateLinkAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PrivateLinkAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:management/privateLinkAssociation:PrivateLinkAssociation", id, state, "", opts...)
 }
 
 type privateLinkAssociationArgs struct {

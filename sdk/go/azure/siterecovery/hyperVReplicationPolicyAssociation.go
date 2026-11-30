@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleHyperVSite, err := siterecovery.NewHyperVSite(ctx, "example", &siterecovery.HyperVSiteArgs{
-//				RecoveryVaultId: exampleVault.ID().ToIDOutput().ToStringOutput(),
+//				RecoveryVaultId: exampleVault.ID(),
 //				Name:            pulumi.String("example-site"),
 //			})
 //			if err != nil {
@@ -55,7 +55,7 @@ import (
 //			}
 //			exampleHyperVReplicationPolicy, err := siterecovery.NewHyperVReplicationPolicy(ctx, "example", &siterecovery.HyperVReplicationPolicyArgs{
 //				Name:                          pulumi.String("policy"),
-//				RecoveryVaultId:               exampleVault.ID().ToIDOutput().ToStringOutput(),
+//				RecoveryVaultId:               exampleVault.ID(),
 //				RecoveryPointRetentionInHours: pulumi.Int(2),
 //				ApplicationConsistentSnapshotFrequencyInHours: pulumi.Int(1),
 //				ReplicationIntervalInSeconds:                  pulumi.Int(300),
@@ -65,8 +65,8 @@ import (
 //			}
 //			_, err = siterecovery.NewHyperVReplicationPolicyAssociation(ctx, "example", &siterecovery.HyperVReplicationPolicyAssociationArgs{
 //				Name:         pulumi.String("example-association"),
-//				HypervSiteId: exampleHyperVSite.ID().ToIDOutput().ToStringOutput(),
-//				PolicyId:     exampleHyperVReplicationPolicy.ID().ToIDOutput().ToStringOutput(),
+//				HypervSiteId: exampleHyperVSite.ID(),
+//				PolicyId:     exampleHyperVReplicationPolicy.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -157,6 +157,12 @@ type HyperVReplicationPolicyAssociationState struct {
 
 func (HyperVReplicationPolicyAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*hyperVReplicationPolicyAssociationState)(nil)).Elem()
+}
+
+// HyperVReplicationPolicyAssociationExists checks whether an existing HyperVReplicationPolicyAssociation resource with the given ID exists.
+func HyperVReplicationPolicyAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *HyperVReplicationPolicyAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:siterecovery/hyperVReplicationPolicyAssociation:HyperVReplicationPolicyAssociation", id, state, "", opts...)
 }
 
 type hyperVReplicationPolicyAssociationArgs struct {

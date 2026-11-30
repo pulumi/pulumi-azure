@@ -47,7 +47,7 @@ import (
 //			}
 //			_, err = automation.NewPowershell72Module(ctx, "example", &automation.Powershell72ModuleArgs{
 //				Name:                pulumi.String("xActiveDirectory"),
-//				AutomationAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				AutomationAccountId: exampleAccount.ID(),
 //				ModuleLink: &automation.Powershell72ModuleModuleLinkArgs{
 //					Uri: pulumi.String("https://devopsgallerystorage.blob.core.windows.net/packages/xactivedirectory.2.19.0.nupkg"),
 //				},
@@ -147,6 +147,12 @@ type Powershell72ModuleState struct {
 
 func (Powershell72ModuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*powershell72ModuleState)(nil)).Elem()
+}
+
+// Powershell72ModuleExists checks whether an existing Powershell72Module resource with the given ID exists.
+func Powershell72ModuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *Powershell72ModuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:automation/powershell72Module:Powershell72Module", id, state, "", opts...)
 }
 
 type powershell72ModuleArgs struct {

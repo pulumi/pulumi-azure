@@ -57,7 +57,7 @@ import (
 //				return err
 //			}
 //			_, err = network.NewVirtualNetworkDnsServers(ctx, "example", &network.VirtualNetworkDnsServersArgs{
-//				VirtualNetworkId: exampleVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				VirtualNetworkId: exampleVirtualNetwork.ID(),
 //				DnsServers: pulumi.StringArray{
 //					pulumi.String("10.7.7.2"),
 //					pulumi.String("10.7.7.7"),
@@ -144,6 +144,12 @@ type VirtualNetworkDnsServersState struct {
 
 func (VirtualNetworkDnsServersState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualNetworkDnsServersState)(nil)).Elem()
+}
+
+// VirtualNetworkDnsServersExists checks whether an existing VirtualNetworkDnsServers resource with the given ID exists.
+func VirtualNetworkDnsServersExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualNetworkDnsServersState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/virtualNetworkDnsServers:VirtualNetworkDnsServers", id, state, "", opts...)
 }
 
 type virtualNetworkDnsServersArgs struct {

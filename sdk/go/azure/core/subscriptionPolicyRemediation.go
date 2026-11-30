@@ -65,7 +65,7 @@ import (
 //			_, err = core.NewSubscriptionPolicyRemediation(ctx, "example", &core.SubscriptionPolicyRemediationArgs{
 //				Name:               pulumi.String("example"),
 //				SubscriptionId:     pulumi.String(example.Id),
-//				PolicyAssignmentId: exampleSubscriptionPolicyAssignment.ID().ToIDOutput().ToStringOutput(),
+//				PolicyAssignmentId: exampleSubscriptionPolicyAssignment.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -192,6 +192,12 @@ type SubscriptionPolicyRemediationState struct {
 
 func (SubscriptionPolicyRemediationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*subscriptionPolicyRemediationState)(nil)).Elem()
+}
+
+// SubscriptionPolicyRemediationExists checks whether an existing SubscriptionPolicyRemediation resource with the given ID exists.
+func SubscriptionPolicyRemediationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SubscriptionPolicyRemediationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:core/subscriptionPolicyRemediation:SubscriptionPolicyRemediation", id, state, "", opts...)
 }
 
 type subscriptionPolicyRemediationArgs struct {

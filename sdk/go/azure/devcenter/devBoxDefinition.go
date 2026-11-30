@@ -52,7 +52,7 @@ import (
 //			_, err = devcenter.NewDevBoxDefinition(ctx, "example", &devcenter.DevBoxDefinitionArgs{
 //				Name:        pulumi.String("example-dcet"),
 //				Location:    example.Location,
-//				DevCenterId: exampleDevCenter.ID().ToIDOutput().ToStringOutput(),
+//				DevCenterId: exampleDevCenter.ID(),
 //				ImageReferenceId: exampleDevCenter.ID().ApplyT(func(id pulumi.ID) (string, error) {
 //					return fmt.Sprintf("%v/galleries/default/images/microsoftvisualstudio_visualstudioplustools_vs-2022-ent-general-win10-m365-gen2", id), nil
 //				}).(pulumi.StringOutput),
@@ -180,6 +180,12 @@ type DevBoxDefinitionState struct {
 
 func (DevBoxDefinitionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*devBoxDefinitionState)(nil)).Elem()
+}
+
+// DevBoxDefinitionExists checks whether an existing DevBoxDefinition resource with the given ID exists.
+func DevBoxDefinitionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DevBoxDefinitionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:devcenter/devBoxDefinition:DevBoxDefinition", id, state, "", opts...)
 }
 
 type devBoxDefinitionArgs struct {

@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = dataprotection.NewBackupPolicyDisk(ctx, "example", &dataprotection.BackupPolicyDiskArgs{
 //				Name:    pulumi.String("example-backup-policy"),
-//				VaultId: exampleBackupVault.ID().ToIDOutput().ToStringOutput(),
+//				VaultId: exampleBackupVault.ID(),
 //				BackupRepeatingTimeIntervals: pulumi.StringArray{
 //					pulumi.String("R/2021-05-19T06:33:16+00:00/PT4H"),
 //				},
@@ -183,6 +183,12 @@ type BackupPolicyDiskState struct {
 
 func (BackupPolicyDiskState) ElementType() reflect.Type {
 	return reflect.TypeOf((*backupPolicyDiskState)(nil)).Elem()
+}
+
+// BackupPolicyDiskExists checks whether an existing BackupPolicyDisk resource with the given ID exists.
+func BackupPolicyDiskExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BackupPolicyDiskState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:dataprotection/backupPolicyDisk:BackupPolicyDisk", id, state, "", opts...)
 }
 
 type backupPolicyDiskArgs struct {

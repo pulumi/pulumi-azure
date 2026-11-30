@@ -46,7 +46,7 @@ import (
 //			}
 //			exampleLinkedServiceWeb, err := datafactory.NewLinkedServiceWeb(ctx, "example", &datafactory.LinkedServiceWebArgs{
 //				Name:               pulumi.String("example"),
-//				DataFactoryId:      exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:      exampleFactory.ID(),
 //				AuthenticationType: pulumi.String("Anonymous"),
 //				Url:                pulumi.String("https://www.bing.com"),
 //			})
@@ -55,7 +55,7 @@ import (
 //			}
 //			_, err = datafactory.NewDatasetHttp(ctx, "example", &datafactory.DatasetHttpArgs{
 //				Name:              pulumi.String("example"),
-//				DataFactoryId:     exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:     exampleFactory.ID(),
 //				LinkedServiceName: exampleLinkedServiceWeb.Name,
 //				RelativeUrl:       pulumi.String("http://www.bing.com"),
 //				RequestBody:       pulumi.String("foo=bar"),
@@ -203,6 +203,12 @@ type DatasetHttpState struct {
 
 func (DatasetHttpState) ElementType() reflect.Type {
 	return reflect.TypeOf((*datasetHttpState)(nil)).Elem()
+}
+
+// DatasetHttpExists checks whether an existing DatasetHttp resource with the given ID exists.
+func DatasetHttpExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatasetHttpState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/datasetHttp:DatasetHttp", id, state, "", opts...)
 }
 
 type datasetHttpArgs struct {

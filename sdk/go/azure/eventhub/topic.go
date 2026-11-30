@@ -52,7 +52,7 @@ import (
 //			}
 //			_, err = servicebus.NewTopic(ctx, "example", &servicebus.TopicArgs{
 //				Name:                pulumi.String("tfex_servicebus_topic"),
-//				NamespaceId:         exampleNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:         exampleNamespace.ID(),
 //				PartitioningEnabled: pulumi.Bool(true),
 //			})
 //			if err != nil {
@@ -215,6 +215,12 @@ type TopicState struct {
 
 func (TopicState) ElementType() reflect.Type {
 	return reflect.TypeOf((*topicState)(nil)).Elem()
+}
+
+// TopicExists checks whether an existing Topic resource with the given ID exists.
+func TopicExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TopicState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:eventhub/topic:Topic", id, state, "", opts...)
 }
 
 type topicArgs struct {

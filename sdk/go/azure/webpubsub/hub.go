@@ -57,7 +57,7 @@ import (
 //			}
 //			_, err = webpubsub.NewHub(ctx, "example", &webpubsub.HubArgs{
 //				Name:        pulumi.String("tfex_wpsh"),
-//				WebPubsubId: exampleService.ID().ToIDOutput().ToStringOutput(),
+//				WebPubsubId: exampleService.ID(),
 //				EventHandlers: webpubsub.HubEventHandlerArray{
 //					&webpubsub.HubEventHandlerArgs{
 //						UrlTemplate:      pulumi.String("https://test.com/api/{hub}/{event}"),
@@ -74,7 +74,7 @@ import (
 //							pulumi.String("connected"),
 //						},
 //						Auth: &webpubsub.HubEventHandlerAuthArgs{
-//							ManagedIdentityId: exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//							ManagedIdentityId: exampleUserAssignedIdentity.ID(),
 //						},
 //					},
 //				},
@@ -228,6 +228,12 @@ type HubState struct {
 
 func (HubState) ElementType() reflect.Type {
 	return reflect.TypeOf((*hubState)(nil)).Elem()
+}
+
+// HubExists checks whether an existing Hub resource with the given ID exists.
+func HubExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *HubState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:webpubsub/hub:Hub", id, state, "", opts...)
 }
 
 type hubArgs struct {

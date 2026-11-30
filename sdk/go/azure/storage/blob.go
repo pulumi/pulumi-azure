@@ -48,7 +48,7 @@ import (
 //			}
 //			exampleContainer, err := storage.NewContainer(ctx, "example", &storage.ContainerArgs{
 //				Name:                pulumi.String("content"),
-//				StorageAccountId:    exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId:    exampleAccount.ID(),
 //				ContainerAccessType: pulumi.String("private"),
 //			})
 //			if err != nil {
@@ -56,7 +56,7 @@ import (
 //			}
 //			_, err = storage.NewBlob(ctx, "example", &storage.BlobArgs{
 //				Name:               pulumi.String("my-awesome-content.zip"),
-//				StorageContainerId: exampleContainer.ID().ToIDOutput().ToStringOutput(),
+//				StorageContainerId: exampleContainer.ID(),
 //				Type:               pulumi.String("Block"),
 //				Source:             pulumi.NewFileAsset("some-local-file.zip"),
 //			})
@@ -226,6 +226,12 @@ type BlobState struct {
 
 func (BlobState) ElementType() reflect.Type {
 	return reflect.TypeOf((*blobState)(nil)).Elem()
+}
+
+// BlobExists checks whether an existing Blob resource with the given ID exists.
+func BlobExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BlobState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/blob:Blob", id, state, "", opts...)
 }
 
 type blobArgs struct {

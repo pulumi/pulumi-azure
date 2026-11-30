@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServicePostgresql(ctx, "example", &datafactory.LinkedServicePostgresqlArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("Host=example;Port=5432;Database=example;UID=example;EncryptionMethod=0;Password=example"),
 //			})
 //			if err != nil {
@@ -161,6 +161,12 @@ type LinkedServicePostgresqlState struct {
 
 func (LinkedServicePostgresqlState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServicePostgresqlState)(nil)).Elem()
+}
+
+// LinkedServicePostgresqlExists checks whether an existing LinkedServicePostgresql resource with the given ID exists.
+func LinkedServicePostgresqlExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServicePostgresqlState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServicePostgresql:LinkedServicePostgresql", id, state, "", opts...)
 }
 
 type linkedServicePostgresqlArgs struct {

@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceAzureSqlDatabase(ctx, "example", &datafactory.LinkedServiceAzureSqlDatabaseArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("data source=serverhostname;initial catalog=master;user id=testUser;Password=test;integrated security=False;encrypt=True;connection timeout=30"),
 //			})
 //			if err != nil {
@@ -200,6 +200,12 @@ type LinkedServiceAzureSqlDatabaseState struct {
 
 func (LinkedServiceAzureSqlDatabaseState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceAzureSqlDatabaseState)(nil)).Elem()
+}
+
+// LinkedServiceAzureSqlDatabaseExists checks whether an existing LinkedServiceAzureSqlDatabase resource with the given ID exists.
+func LinkedServiceAzureSqlDatabaseExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceAzureSqlDatabaseState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceAzureSqlDatabase:LinkedServiceAzureSqlDatabase", id, state, "", opts...)
 }
 
 type linkedServiceAzureSqlDatabaseArgs struct {

@@ -58,9 +58,9 @@ import (
 //			}
 //			_, err = search.NewSharedPrivateLinkService(ctx, "test", &search.SharedPrivateLinkServiceArgs{
 //				Name:             pulumi.String("example-spl"),
-//				SearchServiceId:  testService.ID().ToIDOutput().ToStringOutput(),
+//				SearchServiceId:  testService.ID(),
 //				SubresourceName:  pulumi.String("blob"),
-//				TargetResourceId: testAccount.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId: testAccount.ID(),
 //				RequestMessage:   pulumi.String("please approve"),
 //			})
 //			if err != nil {
@@ -179,6 +179,12 @@ type SharedPrivateLinkServiceState struct {
 
 func (SharedPrivateLinkServiceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sharedPrivateLinkServiceState)(nil)).Elem()
+}
+
+// SharedPrivateLinkServiceExists checks whether an existing SharedPrivateLinkService resource with the given ID exists.
+func SharedPrivateLinkServiceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SharedPrivateLinkServiceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:search/sharedPrivateLinkService:SharedPrivateLinkService", id, state, "", opts...)
 }
 
 type sharedPrivateLinkServiceArgs struct {

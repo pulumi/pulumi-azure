@@ -40,7 +40,7 @@ import (
 //				DisplayName:     pulumi.String("Cost View per Month"),
 //				ChartType:       pulumi.String("StackedColumn"),
 //				Accumulated:     pulumi.Bool(false),
-//				ResourceGroupId: example.ID().ToIDOutput().ToStringOutput(),
+//				ResourceGroupId: example.ID(),
 //				ReportType:      pulumi.String("Usage"),
 //				Timeframe:       pulumi.String("MonthToDate"),
 //				Dataset: &core.ResourceGroupCostManagementViewDatasetArgs{
@@ -213,6 +213,12 @@ type ResourceGroupCostManagementViewState struct {
 
 func (ResourceGroupCostManagementViewState) ElementType() reflect.Type {
 	return reflect.TypeOf((*resourceGroupCostManagementViewState)(nil)).Elem()
+}
+
+// ResourceGroupCostManagementViewExists checks whether an existing ResourceGroupCostManagementView resource with the given ID exists.
+func ResourceGroupCostManagementViewExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ResourceGroupCostManagementViewState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:core/resourceGroupCostManagementView:ResourceGroupCostManagementView", id, state, "", opts...)
 }
 
 type resourceGroupCostManagementViewArgs struct {

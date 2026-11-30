@@ -53,7 +53,7 @@ import (
 //			}
 //			_, err = postgresql.NewFlexibleServerConfiguration(ctx, "example", &postgresql.FlexibleServerConfigurationArgs{
 //				Name:     pulumi.String("backslash_quote"),
-//				ServerId: exampleFlexibleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId: exampleFlexibleServer.ID(),
 //				Value:    pulumi.String("on"),
 //			})
 //			if err != nil {
@@ -102,7 +102,7 @@ import (
 //			}
 //			_, err = postgresql.NewFlexibleServerConfiguration(ctx, "example", &postgresql.FlexibleServerConfigurationArgs{
 //				Name:     pulumi.String("azure.extensions"),
-//				ServerId: exampleFlexibleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId: exampleFlexibleServer.ID(),
 //				Value:    pulumi.String("CUBE,CITEXT,BTREE_GIST"),
 //			})
 //			if err != nil {
@@ -200,6 +200,12 @@ type FlexibleServerConfigurationState struct {
 
 func (FlexibleServerConfigurationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*flexibleServerConfigurationState)(nil)).Elem()
+}
+
+// FlexibleServerConfigurationExists checks whether an existing FlexibleServerConfiguration resource with the given ID exists.
+func FlexibleServerConfigurationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FlexibleServerConfigurationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:postgresql/flexibleServerConfiguration:FlexibleServerConfiguration", id, state, "", opts...)
 }
 
 type flexibleServerConfigurationArgs struct {

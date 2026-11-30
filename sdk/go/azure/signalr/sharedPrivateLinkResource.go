@@ -84,7 +84,7 @@ import (
 //				Name:             pulumi.String("tfex-signalr-splr"),
 //				SignalrServiceId: pulumi.Any(exampleAzurermSignalrService.Id),
 //				SubResourceName:  pulumi.String("vault"),
-//				TargetResourceId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId: exampleKeyVault.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -202,6 +202,12 @@ type SharedPrivateLinkResourceState struct {
 
 func (SharedPrivateLinkResourceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sharedPrivateLinkResourceState)(nil)).Elem()
+}
+
+// SharedPrivateLinkResourceExists checks whether an existing SharedPrivateLinkResource resource with the given ID exists.
+func SharedPrivateLinkResourceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SharedPrivateLinkResourceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:signalr/sharedPrivateLinkResource:SharedPrivateLinkResource", id, state, "", opts...)
 }
 
 type sharedPrivateLinkResourceArgs struct {

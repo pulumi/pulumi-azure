@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = network.NewFirewallPolicyRuleCollectionGroup(ctx, "example", &network.FirewallPolicyRuleCollectionGroupArgs{
 //				Name:             pulumi.String("example-fwpolicy-rcg"),
-//				FirewallPolicyId: exampleFirewallPolicy.ID().ToIDOutput().ToStringOutput(),
+//				FirewallPolicyId: exampleFirewallPolicy.ID(),
 //				Priority:         pulumi.Int(500),
 //				ApplicationRuleCollections: network.FirewallPolicyRuleCollectionGroupApplicationRuleCollectionArray{
 //					&network.FirewallPolicyRuleCollectionGroupApplicationRuleCollectionArgs{
@@ -235,6 +235,12 @@ type FirewallPolicyRuleCollectionGroupState struct {
 
 func (FirewallPolicyRuleCollectionGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*firewallPolicyRuleCollectionGroupState)(nil)).Elem()
+}
+
+// FirewallPolicyRuleCollectionGroupExists checks whether an existing FirewallPolicyRuleCollectionGroup resource with the given ID exists.
+func FirewallPolicyRuleCollectionGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FirewallPolicyRuleCollectionGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/firewallPolicyRuleCollectionGroup:FirewallPolicyRuleCollectionGroup", id, state, "", opts...)
 }
 
 type firewallPolicyRuleCollectionGroupArgs struct {

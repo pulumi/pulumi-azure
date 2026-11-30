@@ -129,7 +129,7 @@ import (
 //				Name:                    pulumi.String("example-logic-app"),
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
-//				AppServicePlanId:        exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				AppServicePlanId:        exampleServicePlan.ID(),
 //				StorageAccountName:      exampleAccount.Name,
 //				StorageAccountAccessKey: exampleAccount.PrimaryAccessKey,
 //				SiteConfig: &logicapps.StandardSiteConfigArgs{
@@ -465,6 +465,12 @@ type StandardState struct {
 
 func (StandardState) ElementType() reflect.Type {
 	return reflect.TypeOf((*standardState)(nil)).Elem()
+}
+
+// StandardExists checks whether an existing Standard resource with the given ID exists.
+func StandardExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StandardState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:logicapps/standard:Standard", id, state, "", opts...)
 }
 
 type standardArgs struct {

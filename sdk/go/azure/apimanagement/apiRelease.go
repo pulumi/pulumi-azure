@@ -67,7 +67,7 @@ import (
 //			}
 //			_, err = apimanagement.NewApiRelease(ctx, "example", &apimanagement.ApiReleaseArgs{
 //				Name:  pulumi.String("example-Api-Release"),
-//				ApiId: exampleApi.ID().ToIDOutput().ToStringOutput(),
+//				ApiId: exampleApi.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -155,6 +155,12 @@ type ApiReleaseState struct {
 
 func (ApiReleaseState) ElementType() reflect.Type {
 	return reflect.TypeOf((*apiReleaseState)(nil)).Elem()
+}
+
+// ApiReleaseExists checks whether an existing ApiRelease resource with the given ID exists.
+func ApiReleaseExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApiReleaseState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/apiRelease:ApiRelease", id, state, "", opts...)
 }
 
 type apiReleaseArgs struct {

@@ -52,7 +52,7 @@ import (
 //				return err
 //			}
 //			exampleAccessPolicy, err := keyvault.NewAccessPolicy(ctx, "example", &keyvault.AccessPolicyArgs{
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				TenantId:   pulumi.String(current.TenantId),
 //				ObjectId:   pulumi.String(current.ObjectId),
 //				CertificatePermissions: pulumi.StringArray{
@@ -69,7 +69,7 @@ import (
 //				return err
 //			}
 //			_, err = keyvault.NewCertificateContacts(ctx, "example", &keyvault.CertificateContactsArgs{
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				Contacts: keyvault.CertificateContactsContactArray{
 //					&keyvault.CertificateContactsContactArgs{
 //						Email: pulumi.String("example@example.com"),
@@ -159,6 +159,12 @@ type CertificateContactsState struct {
 
 func (CertificateContactsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*certificateContactsState)(nil)).Elem()
+}
+
+// CertificateContactsExists checks whether an existing CertificateContacts resource with the given ID exists.
+func CertificateContactsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CertificateContactsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:keyvault/certificateContacts:CertificateContacts", id, state, "", opts...)
 }
 
 type certificateContactsArgs struct {

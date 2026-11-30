@@ -57,7 +57,7 @@ import (
 //				return err
 //			}
 //			_, err = apimanagement.NewApiTag(ctx, "example", &apimanagement.ApiTagArgs{
-//				ApiId: exampleApi.ID().ToIDOutput().ToStringOutput(),
+//				ApiId: exampleApi.ID(),
 //				Name:  exampleTag.Name,
 //			})
 //			if err != nil {
@@ -140,6 +140,12 @@ type ApiTagState struct {
 
 func (ApiTagState) ElementType() reflect.Type {
 	return reflect.TypeOf((*apiTagState)(nil)).Elem()
+}
+
+// ApiTagExists checks whether an existing ApiTag resource with the given ID exists.
+func ApiTagExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApiTagState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/apiTag:ApiTag", id, state, "", opts...)
 }
 
 type apiTagArgs struct {

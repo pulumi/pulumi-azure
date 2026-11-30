@@ -49,7 +49,7 @@ import (
 //			}
 //			_, err = devcenter.NewEnvironmentType(ctx, "example", &devcenter.EnvironmentTypeArgs{
 //				Name:        pulumi.String("example-dcet"),
-//				DevCenterId: exampleDevCenter.ID().ToIDOutput().ToStringOutput(),
+//				DevCenterId: exampleDevCenter.ID(),
 //				Tags: pulumi.StringMap{
 //					"Env": pulumi.String("Test"),
 //				},
@@ -140,6 +140,12 @@ type EnvironmentTypeState struct {
 
 func (EnvironmentTypeState) ElementType() reflect.Type {
 	return reflect.TypeOf((*environmentTypeState)(nil)).Elem()
+}
+
+// EnvironmentTypeExists checks whether an existing EnvironmentType resource with the given ID exists.
+func EnvironmentTypeExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnvironmentTypeState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:devcenter/environmentType:EnvironmentType", id, state, "", opts...)
 }
 
 type environmentTypeArgs struct {

@@ -67,8 +67,8 @@ import (
 //				return err
 //			}
 //			_, err = containerservice.NewFleetMember(ctx, "example", &containerservice.FleetMemberArgs{
-//				KubernetesClusterId: example.ID().ToIDOutput().ToStringOutput(),
-//				KubernetesFleetId:   exampleKubernetesFleetManager.ID().ToIDOutput().ToStringOutput(),
+//				KubernetesClusterId: example.ID(),
+//				KubernetesFleetId:   exampleKubernetesFleetManager.ID(),
 //				Name:                pulumi.String("example"),
 //			})
 //			if err != nil {
@@ -171,6 +171,12 @@ type FleetMemberState struct {
 
 func (FleetMemberState) ElementType() reflect.Type {
 	return reflect.TypeOf((*fleetMemberState)(nil)).Elem()
+}
+
+// FleetMemberExists checks whether an existing FleetMember resource with the given ID exists.
+func FleetMemberExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FleetMemberState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/fleetMember:FleetMember", id, state, "", opts...)
 }
 
 type fleetMemberArgs struct {

@@ -46,14 +46,14 @@ import (
 //			}
 //			exampleLocalRulestackCertificate, err := paloalto.NewLocalRulestackCertificate(ctx, "example", &paloalto.LocalRulestackCertificateArgs{
 //				Name:        pulumi.String("example"),
-//				RulestackId: exampleLocalRulestack.ID().ToIDOutput().ToStringOutput(),
+//				RulestackId: exampleLocalRulestack.ID(),
 //				SelfSigned:  pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = paloalto.NewLocalRulestackOutboundUntrustCertificateAssociation(ctx, "example", &paloalto.LocalRulestackOutboundUntrustCertificateAssociationArgs{
-//				CertificateId: exampleLocalRulestackCertificate.ID().ToIDOutput().ToStringOutput(),
+//				CertificateId: exampleLocalRulestackCertificate.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -121,6 +121,12 @@ type LocalRulestackOutboundUntrustCertificateAssociationState struct {
 
 func (LocalRulestackOutboundUntrustCertificateAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*localRulestackOutboundUntrustCertificateAssociationState)(nil)).Elem()
+}
+
+// LocalRulestackOutboundUntrustCertificateAssociationExists checks whether an existing LocalRulestackOutboundUntrustCertificateAssociation resource with the given ID exists.
+func LocalRulestackOutboundUntrustCertificateAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LocalRulestackOutboundUntrustCertificateAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:paloalto/localRulestackOutboundUntrustCertificateAssociation:LocalRulestackOutboundUntrustCertificateAssociation", id, state, "", opts...)
 }
 
 type localRulestackOutboundUntrustCertificateAssociationArgs struct {

@@ -69,7 +69,7 @@ import (
 //				IpConfigurations: network.NetworkInterfaceIpConfigurationArray{
 //					&network.NetworkInterfaceIpConfigurationArgs{
 //						Name:                       pulumi.String("testconfiguration1"),
-//						SubnetId:                   exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:                   exampleSubnet.ID(),
 //						PrivateIpAddressAllocation: pulumi.String("Dynamic"),
 //					},
 //				},
@@ -82,7 +82,7 @@ import (
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				NetworkInterfaceIds: pulumi.StringArray{
-//					exampleNetworkInterface.ID().ToIDOutput().ToStringOutput(),
+//					exampleNetworkInterface.ID(),
 //				},
 //				Size: pulumi.String("Standard_B2s"),
 //				SourceImageReference: &compute.LinuxVirtualMachineSourceImageReferenceArgs{
@@ -104,7 +104,7 @@ import (
 //				return err
 //			}
 //			_, err = devtest.NewGlobalVMShutdownSchedule(ctx, "example", &devtest.GlobalVMShutdownScheduleArgs{
-//				VirtualMachineId:    exampleLinuxVirtualMachine.ID().ToIDOutput().ToStringOutput(),
+//				VirtualMachineId:    exampleLinuxVirtualMachine.ID(),
 //				Location:            example.Location,
 //				Enabled:             pulumi.Bool(true),
 //				DailyRecurrenceTime: pulumi.String("1100"),
@@ -236,6 +236,12 @@ type GlobalVMShutdownScheduleState struct {
 
 func (GlobalVMShutdownScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*globalVMShutdownScheduleState)(nil)).Elem()
+}
+
+// GlobalVMShutdownScheduleExists checks whether an existing GlobalVMShutdownSchedule resource with the given ID exists.
+func GlobalVMShutdownScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GlobalVMShutdownScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:devtest/globalVMShutdownSchedule:GlobalVMShutdownSchedule", id, state, "", opts...)
 }
 
 type globalVMShutdownScheduleArgs struct {

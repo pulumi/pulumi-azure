@@ -119,8 +119,8 @@ import (
 //				return err
 //			}
 //			deploySubnetNetworkSecurityGroupAssociation, err := network.NewSubnetNetworkSecurityGroupAssociation(ctx, "deploy", &network.SubnetNetworkSecurityGroupAssociationArgs{
-//				SubnetId:               deploySubnet.ID().ToIDOutput().ToStringOutput(),
-//				NetworkSecurityGroupId: deployNetworkSecurityGroup.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:               deploySubnet.ID(),
+//				NetworkSecurityGroupId: deployNetworkSecurityGroup.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -168,7 +168,7 @@ import (
 //				Sku:                 pulumi.String("Enterprise"),
 //				FilteredSyncEnabled: pulumi.Bool(false),
 //				InitialReplicaSet: &domainservices.ServiceInitialReplicaSetArgs{
-//					SubnetId: deploySubnet.ID().ToIDOutput().ToStringOutput(),
+//					SubnetId: deploySubnet.ID(),
 //				},
 //				Notifications: &domainservices.ServiceNotificationsArgs{
 //					AdditionalRecipients: pulumi.StringArray{
@@ -360,6 +360,12 @@ type ServiceState struct {
 
 func (ServiceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serviceState)(nil)).Elem()
+}
+
+// ServiceExists checks whether an existing Service resource with the given ID exists.
+func ServiceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServiceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:domainservices/service:Service", id, state, "", opts...)
 }
 
 type serviceArgs struct {

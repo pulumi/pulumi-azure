@@ -52,7 +52,7 @@ import (
 //				return err
 //			}
 //			_, err = authorization.NewAssignment(ctx, "appconf_dataowner", &authorization.AssignmentArgs{
-//				Scope:              appconf.ID().ToIDOutput().ToStringOutput(),
+//				Scope:              appconf.ID(),
 //				RoleDefinitionName: pulumi.String("App Configuration Data Owner"),
 //				PrincipalId:        pulumi.String(current.ObjectId),
 //			})
@@ -60,7 +60,7 @@ import (
 //				return err
 //			}
 //			_, err = appconfiguration.NewConfigurationFeature(ctx, "test", &appconfiguration.ConfigurationFeatureArgs{
-//				ConfigurationStoreId: appconf.ID().ToIDOutput().ToStringOutput(),
+//				ConfigurationStoreId: appconf.ID(),
 //				Description:          pulumi.String("test description"),
 //				Name:                 pulumi.String("test-ackey"),
 //				Label:                pulumi.String("test-ackeylabel"),
@@ -208,6 +208,12 @@ type ConfigurationFeatureState struct {
 
 func (ConfigurationFeatureState) ElementType() reflect.Type {
 	return reflect.TypeOf((*configurationFeatureState)(nil)).Elem()
+}
+
+// ConfigurationFeatureExists checks whether an existing ConfigurationFeature resource with the given ID exists.
+func ConfigurationFeatureExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ConfigurationFeatureState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appconfiguration/configurationFeature:ConfigurationFeature", id, state, "", opts...)
 }
 
 type configurationFeatureArgs struct {

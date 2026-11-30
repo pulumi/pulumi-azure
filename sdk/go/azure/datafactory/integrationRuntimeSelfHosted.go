@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = datafactory.NewIntegrationRuntimeSelfHosted(ctx, "example", &datafactory.IntegrationRuntimeSelfHostedArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -158,6 +158,12 @@ type IntegrationRuntimeSelfHostedState struct {
 
 func (IntegrationRuntimeSelfHostedState) ElementType() reflect.Type {
 	return reflect.TypeOf((*integrationRuntimeSelfHostedState)(nil)).Elem()
+}
+
+// IntegrationRuntimeSelfHostedExists checks whether an existing IntegrationRuntimeSelfHosted resource with the given ID exists.
+func IntegrationRuntimeSelfHostedExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IntegrationRuntimeSelfHostedState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/integrationRuntimeSelfHosted:IntegrationRuntimeSelfHosted", id, state, "", opts...)
 }
 
 type integrationRuntimeSelfHostedArgs struct {

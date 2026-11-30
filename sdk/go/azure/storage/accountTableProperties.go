@@ -50,7 +50,7 @@ import (
 //				return err
 //			}
 //			_, err = storage.NewAccountTableProperties(ctx, "example", &storage.AccountTablePropertiesArgs{
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //				CorsRules: storage.AccountTablePropertiesCorsRuleArray{
 //					&storage.AccountTablePropertiesCorsRuleArgs{
 //						AllowedOrigins: pulumi.StringArray{
@@ -182,6 +182,12 @@ type AccountTablePropertiesState struct {
 
 func (AccountTablePropertiesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accountTablePropertiesState)(nil)).Elem()
+}
+
+// AccountTablePropertiesExists checks whether an existing AccountTableProperties resource with the given ID exists.
+func AccountTablePropertiesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccountTablePropertiesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/accountTableProperties:AccountTableProperties", id, state, "", opts...)
 }
 
 type accountTablePropertiesArgs struct {

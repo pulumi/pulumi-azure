@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceOdbc(ctx, "anonymous", &datafactory.LinkedServiceOdbcArgs{
 //				Name:             pulumi.String("anonymous"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("Driver={SQL Server};Server=test;Database=test;Uid=test;Pwd=test;"),
 //			})
 //			if err != nil {
@@ -56,7 +56,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceOdbc(ctx, "basic_auth", &datafactory.LinkedServiceOdbcArgs{
 //				Name:             pulumi.String("basic_auth"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("Driver={SQL Server};Server=test;Database=test;Uid=test;Pwd=test;"),
 //				BasicAuthentication: &datafactory.LinkedServiceOdbcBasicAuthenticationArgs{
 //					Username: pulumi.String("onrylmz"),
@@ -181,6 +181,12 @@ type LinkedServiceOdbcState struct {
 
 func (LinkedServiceOdbcState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceOdbcState)(nil)).Elem()
+}
+
+// LinkedServiceOdbcExists checks whether an existing LinkedServiceOdbc resource with the given ID exists.
+func LinkedServiceOdbcExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceOdbcState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceOdbc:LinkedServiceOdbc", id, state, "", opts...)
 }
 
 type linkedServiceOdbcArgs struct {

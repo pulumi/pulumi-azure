@@ -74,16 +74,16 @@ import (
 //				Name:              pulumi.String("example-resolver"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualNetworkId:  exampleVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				VirtualNetworkId:  exampleVirtualNetwork.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = privatedns.NewResolverOutboundEndpoint(ctx, "example", &privatedns.ResolverOutboundEndpointArgs{
 //				Name:                 pulumi.String("example-endpoint"),
-//				PrivateDnsResolverId: exampleResolver.ID().ToIDOutput().ToStringOutput(),
+//				PrivateDnsResolverId: exampleResolver.ID(),
 //				Location:             exampleResolver.Location,
-//				SubnetId:             exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:             exampleSubnet.ID(),
 //				Tags: pulumi.StringMap{
 //					"key": pulumi.String("value"),
 //				},
@@ -189,6 +189,12 @@ type ResolverOutboundEndpointState struct {
 
 func (ResolverOutboundEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*resolverOutboundEndpointState)(nil)).Elem()
+}
+
+// ResolverOutboundEndpointExists checks whether an existing ResolverOutboundEndpoint resource with the given ID exists.
+func ResolverOutboundEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ResolverOutboundEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:privatedns/resolverOutboundEndpoint:ResolverOutboundEndpoint", id, state, "", opts...)
 }
 
 type resolverOutboundEndpointArgs struct {

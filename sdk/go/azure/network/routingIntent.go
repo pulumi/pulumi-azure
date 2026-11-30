@@ -48,7 +48,7 @@ import (
 //				Name:              pulumi.String("example-vhub"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualWanId:      exampleVirtualWan.ID().ToIDOutput().ToStringOutput(),
+//				VirtualWanId:      exampleVirtualWan.ID(),
 //				AddressPrefix:     pulumi.String("10.0.1.0/24"),
 //			})
 //			if err != nil {
@@ -61,7 +61,7 @@ import (
 //				SkuName:           pulumi.String("AZFW_Hub"),
 //				SkuTier:           pulumi.String("Standard"),
 //				VirtualHub: &network.FirewallVirtualHubArgs{
-//					VirtualHubId:  exampleVirtualHub.ID().ToIDOutput().ToStringOutput(),
+//					VirtualHubId:  exampleVirtualHub.ID(),
 //					PublicIpCount: pulumi.Int(1),
 //				},
 //			})
@@ -70,14 +70,14 @@ import (
 //			}
 //			_, err = network.NewRoutingIntent(ctx, "example", &network.RoutingIntentArgs{
 //				Name:         pulumi.String("example-routingintent"),
-//				VirtualHubId: exampleVirtualHub.ID().ToIDOutput().ToStringOutput(),
+//				VirtualHubId: exampleVirtualHub.ID(),
 //				RoutingPolicies: network.RoutingIntentRoutingPolicyArray{
 //					&network.RoutingIntentRoutingPolicyArgs{
 //						Name: pulumi.String("InternetTrafficPolicy"),
 //						Destinations: pulumi.StringArray{
 //							pulumi.String("Internet"),
 //						},
-//						NextHop: exampleFirewall.ID().ToIDOutput().ToStringOutput(),
+//						NextHop: exampleFirewall.ID(),
 //					},
 //				},
 //			})
@@ -170,6 +170,12 @@ type RoutingIntentState struct {
 
 func (RoutingIntentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*routingIntentState)(nil)).Elem()
+}
+
+// RoutingIntentExists checks whether an existing RoutingIntent resource with the given ID exists.
+func RoutingIntentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RoutingIntentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/routingIntent:RoutingIntent", id, state, "", opts...)
 }
 
 type routingIntentArgs struct {

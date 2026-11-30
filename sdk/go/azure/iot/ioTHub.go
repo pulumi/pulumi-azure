@@ -77,7 +77,7 @@ import (
 //			}
 //			exampleEventHub, err := eventhub.NewEventHub(ctx, "example", &eventhub.EventHubArgs{
 //				Name:             pulumi.String("example-eventhub"),
-//				NamespaceId:      exampleEventHubNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:      exampleEventHubNamespace.ID(),
 //				PartitionCount:   pulumi.Int(2),
 //				MessageRetention: pulumi.Int(1),
 //			})
@@ -370,6 +370,12 @@ type IoTHubState struct {
 
 func (IoTHubState) ElementType() reflect.Type {
 	return reflect.TypeOf((*ioTHubState)(nil)).Elem()
+}
+
+// IoTHubExists checks whether an existing IoTHub resource with the given ID exists.
+func IoTHubExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IoTHubState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:iot/ioTHub:IoTHub", id, state, "", opts...)
 }
 
 type ioTHubArgs struct {

@@ -98,7 +98,7 @@ import (
 //				PoolName:          examplePool.Name,
 //				VolumePath:        pulumi.String("my-unique-file-path"),
 //				ServiceLevel:      pulumi.String("Premium"),
-//				SubnetId:          exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:          exampleSubnet.ID(),
 //				StorageQuotaInGb:  pulumi.Int(100),
 //			})
 //			if err != nil {
@@ -225,6 +225,12 @@ type SnapshotState struct {
 
 func (SnapshotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*snapshotState)(nil)).Elem()
+}
+
+// SnapshotExists checks whether an existing Snapshot resource with the given ID exists.
+func SnapshotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SnapshotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:netapp/snapshot:Snapshot", id, state, "", opts...)
 }
 
 type snapshotArgs struct {

@@ -55,7 +55,7 @@ import (
 //			}
 //			exampleNetworkManagerIpamPool, err := network.NewNetworkManagerIpamPool(ctx, "example", &network.NetworkManagerIpamPoolArgs{
 //				Name:             pulumi.String("example-ipampool"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //				Location:         example.Location,
 //				DisplayName:      pulumi.String("ipampool1"),
 //				AddressPrefixes: pulumi.StringArray{
@@ -67,7 +67,7 @@ import (
 //			}
 //			_, err = network.NewNetworkManagerIpamPoolStaticCidr(ctx, "example", &network.NetworkManagerIpamPoolStaticCidrArgs{
 //				Name:       pulumi.String("example-ipsc"),
-//				IpamPoolId: exampleNetworkManagerIpamPool.ID().ToIDOutput().ToStringOutput(),
+//				IpamPoolId: exampleNetworkManagerIpamPool.ID(),
 //				AddressPrefixes: pulumi.StringArray{
 //					pulumi.String("10.0.0.0/26"),
 //					pulumi.String("10.0.0.128/27"),
@@ -177,6 +177,12 @@ type NetworkManagerIpamPoolStaticCidrState struct {
 
 func (NetworkManagerIpamPoolStaticCidrState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkManagerIpamPoolStaticCidrState)(nil)).Elem()
+}
+
+// NetworkManagerIpamPoolStaticCidrExists checks whether an existing NetworkManagerIpamPoolStaticCidr resource with the given ID exists.
+func NetworkManagerIpamPoolStaticCidrExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkManagerIpamPoolStaticCidrState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkManagerIpamPoolStaticCidr:NetworkManagerIpamPoolStaticCidr", id, state, "", opts...)
 }
 
 type networkManagerIpamPoolStaticCidrArgs struct {

@@ -59,7 +59,7 @@ import (
 //			_, err = network.NewNetworkManagerSubscriptionConnection(ctx, "example", &network.NetworkManagerSubscriptionConnectionArgs{
 //				Name:             pulumi.String("example-nsnmc"),
 //				SubscriptionId:   pulumi.String(current.Id),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //				Description:      pulumi.String("example"),
 //			})
 //			if err != nil {
@@ -163,6 +163,12 @@ type NetworkManagerSubscriptionConnectionState struct {
 
 func (NetworkManagerSubscriptionConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkManagerSubscriptionConnectionState)(nil)).Elem()
+}
+
+// NetworkManagerSubscriptionConnectionExists checks whether an existing NetworkManagerSubscriptionConnection resource with the given ID exists.
+func NetworkManagerSubscriptionConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkManagerSubscriptionConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkManagerSubscriptionConnection:NetworkManagerSubscriptionConnection", id, state, "", opts...)
 }
 
 type networkManagerSubscriptionConnectionArgs struct {

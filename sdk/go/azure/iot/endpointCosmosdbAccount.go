@@ -94,7 +94,7 @@ import (
 //			_, err = iot.NewEndpointCosmosdbAccount(ctx, "example", &iot.EndpointCosmosdbAccountArgs{
 //				Name:              pulumi.String("example"),
 //				ResourceGroupName: example.Name,
-//				IothubId:          exampleIoTHub.ID().ToIDOutput().ToStringOutput(),
+//				IothubId:          exampleIoTHub.ID(),
 //				ContainerName:     exampleSqlContainer.Name,
 //				DatabaseName:      exampleSqlDatabase.Name,
 //				EndpointUri:       exampleAccount.Endpoint,
@@ -287,6 +287,12 @@ type EndpointCosmosdbAccountState struct {
 
 func (EndpointCosmosdbAccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*endpointCosmosdbAccountState)(nil)).Elem()
+}
+
+// EndpointCosmosdbAccountExists checks whether an existing EndpointCosmosdbAccount resource with the given ID exists.
+func EndpointCosmosdbAccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EndpointCosmosdbAccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:iot/endpointCosmosdbAccount:EndpointCosmosdbAccount", id, state, "", opts...)
 }
 
 type endpointCosmosdbAccountArgs struct {

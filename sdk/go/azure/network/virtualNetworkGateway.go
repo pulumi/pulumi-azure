@@ -81,9 +81,9 @@ import (
 //				IpConfigurations: network.VirtualNetworkGatewayIpConfigurationArray{
 //					&network.VirtualNetworkGatewayIpConfigurationArgs{
 //						Name:                       pulumi.String("vnetGatewayConfig"),
-//						PublicIpAddressId:          examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//						PublicIpAddressId:          examplePublicIp.ID(),
 //						PrivateIpAddressAllocation: pulumi.String("Dynamic"),
-//						SubnetId:                   exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:                   exampleSubnet.ID(),
 //					},
 //				},
 //				VpnClientConfiguration: &network.VirtualNetworkGatewayVpnClientConfigurationArgs{
@@ -395,6 +395,12 @@ type VirtualNetworkGatewayState struct {
 
 func (VirtualNetworkGatewayState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualNetworkGatewayState)(nil)).Elem()
+}
+
+// VirtualNetworkGatewayExists checks whether an existing VirtualNetworkGateway resource with the given ID exists.
+func VirtualNetworkGatewayExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualNetworkGatewayState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/virtualNetworkGateway:VirtualNetworkGateway", id, state, "", opts...)
 }
 
 type virtualNetworkGatewayArgs struct {

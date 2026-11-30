@@ -48,7 +48,7 @@ import (
 //			}
 //			exampleVMWareReplicationPolicy, err := siterecovery.NewVMWareReplicationPolicy(ctx, "example", &siterecovery.VMWareReplicationPolicyArgs{
 //				Name:                            pulumi.String("example-policy"),
-//				RecoveryVaultId:                 exampleVault.ID().ToIDOutput().ToStringOutput(),
+//				RecoveryVaultId:                 exampleVault.ID(),
 //				RecoveryPointRetentionInMinutes: pulumi.Int(1440),
 //				ApplicationConsistentSnapshotFrequencyInMinutes: pulumi.Int(240),
 //			})
@@ -57,8 +57,8 @@ import (
 //			}
 //			_, err = siterecovery.NewVmwareReplicationPolicyAssociation(ctx, "example", &siterecovery.VmwareReplicationPolicyAssociationArgs{
 //				Name:            pulumi.String("example-association"),
-//				RecoveryVaultId: exampleVault.ID().ToIDOutput().ToStringOutput(),
-//				PolicyId:        exampleVMWareReplicationPolicy.ID().ToIDOutput().ToStringOutput(),
+//				RecoveryVaultId: exampleVault.ID(),
+//				PolicyId:        exampleVMWareReplicationPolicy.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -152,6 +152,12 @@ type VmwareReplicationPolicyAssociationState struct {
 
 func (VmwareReplicationPolicyAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*vmwareReplicationPolicyAssociationState)(nil)).Elem()
+}
+
+// VmwareReplicationPolicyAssociationExists checks whether an existing VmwareReplicationPolicyAssociation resource with the given ID exists.
+func VmwareReplicationPolicyAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VmwareReplicationPolicyAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:siterecovery/vmwareReplicationPolicyAssociation:VmwareReplicationPolicyAssociation", id, state, "", opts...)
 }
 
 type vmwareReplicationPolicyAssociationArgs struct {

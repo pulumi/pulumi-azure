@@ -47,7 +47,7 @@ import (
 //			}
 //			_, err = operationalinsights.NewQueryPackQuery(ctx, "example", &operationalinsights.QueryPackQueryArgs{
 //				Name:        pulumi.String("19952bc3-0bf9-49eb-b713-6b80e7a41847"),
-//				QueryPackId: exampleQueryPack.ID().ToIDOutput().ToStringOutput(),
+//				QueryPackId: exampleQueryPack.ID(),
 //				Body: pulumi.String(`let newExceptionsTimeRange = 1d;
 //
 // let timeRangeToCheckBefore = 7d;
@@ -199,6 +199,12 @@ type QueryPackQueryState struct {
 
 func (QueryPackQueryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*queryPackQueryState)(nil)).Elem()
+}
+
+// QueryPackQueryExists checks whether an existing QueryPackQuery resource with the given ID exists.
+func QueryPackQueryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *QueryPackQueryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:operationalinsights/queryPackQuery:QueryPackQuery", id, state, "", opts...)
 }
 
 type queryPackQueryArgs struct {

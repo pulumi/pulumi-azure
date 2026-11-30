@@ -79,7 +79,7 @@ import (
 //				IpConfigurations: network.NetworkInterfaceIpConfigurationArray{
 //					&network.NetworkInterfaceIpConfigurationArgs{
 //						Name:                       pulumi.String("internal"),
-//						SubnetId:                   internal.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:                   internal.ID(),
 //						PrivateIpAddressAllocation: pulumi.String("Dynamic"),
 //					},
 //				},
@@ -92,7 +92,7 @@ import (
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				NetworkInterfaceIds: pulumi.StringArray{
-//					mainNetworkInterface.ID().ToIDOutput().ToStringOutput(),
+//					mainNetworkInterface.ID(),
 //				},
 //				VmSize: pulumi.String("Standard_D4_v5"),
 //				StorageImageReference: &compute.VirtualMachineStorageImageReferenceArgs{
@@ -131,8 +131,8 @@ import (
 //				return err
 //			}
 //			_, err = compute.NewDataDiskAttachment(ctx, "example", &compute.DataDiskAttachmentArgs{
-//				ManagedDiskId:    exampleManagedDisk.ID().ToIDOutput().ToStringOutput(),
-//				VirtualMachineId: exampleVirtualMachine.ID().ToIDOutput().ToStringOutput(),
+//				ManagedDiskId:    exampleManagedDisk.ID(),
+//				VirtualMachineId: exampleVirtualMachine.ID(),
 //				Lun:              pulumi.Int(10),
 //				Caching:          pulumi.String("ReadWrite"),
 //			})
@@ -251,6 +251,12 @@ type DataDiskAttachmentState struct {
 
 func (DataDiskAttachmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataDiskAttachmentState)(nil)).Elem()
+}
+
+// DataDiskAttachmentExists checks whether an existing DataDiskAttachment resource with the given ID exists.
+func DataDiskAttachmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataDiskAttachmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/dataDiskAttachment:DataDiskAttachment", id, state, "", opts...)
 }
 
 type dataDiskAttachmentArgs struct {

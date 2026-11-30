@@ -58,7 +58,7 @@ import (
 //				return err
 //			}
 //			_, err = storage.NewContainerImmutabilityPolicy(ctx, "example", &storage.ContainerImmutabilityPolicyArgs{
-//				StorageContainerResourceManagerId: exampleContainer.ID().ToIDOutput().ToStringOutput(),
+//				StorageContainerResourceManagerId: exampleContainer.ID(),
 //				ImmutabilityPeriodInDays:          pulumi.Int(14),
 //				ProtectedAppendWritesAllEnabled:   pulumi.Bool(false),
 //				ProtectedAppendWritesEnabled:      pulumi.Bool(true),
@@ -170,6 +170,12 @@ type ContainerImmutabilityPolicyState struct {
 
 func (ContainerImmutabilityPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*containerImmutabilityPolicyState)(nil)).Elem()
+}
+
+// ContainerImmutabilityPolicyExists checks whether an existing ContainerImmutabilityPolicy resource with the given ID exists.
+func ContainerImmutabilityPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ContainerImmutabilityPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/containerImmutabilityPolicy:ContainerImmutabilityPolicy", id, state, "", opts...)
 }
 
 type containerImmutabilityPolicyArgs struct {

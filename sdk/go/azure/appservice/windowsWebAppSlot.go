@@ -50,7 +50,7 @@ import (
 //				Name:              pulumi.String("example-windows-web-app"),
 //				ResourceGroupName: example.Name,
 //				Location:          exampleServicePlan.Location,
-//				ServicePlanId:     exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:     exampleServicePlan.ID(),
 //				SiteConfig:        &appservice.WindowsWebAppSiteConfigArgs{},
 //			})
 //			if err != nil {
@@ -58,7 +58,7 @@ import (
 //			}
 //			_, err = appservice.NewWindowsWebAppSlot(ctx, "example", &appservice.WindowsWebAppSlotArgs{
 //				Name:         pulumi.String("example-slot"),
-//				AppServiceId: exampleWindowsWebApp.ID().ToIDOutput().ToStringOutput(),
+//				AppServiceId: exampleWindowsWebApp.ID(),
 //				SiteConfig:   &appservice.WindowsWebAppSlotSiteConfigArgs{},
 //			})
 //			if err != nil {
@@ -407,6 +407,12 @@ type WindowsWebAppSlotState struct {
 
 func (WindowsWebAppSlotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*windowsWebAppSlotState)(nil)).Elem()
+}
+
+// WindowsWebAppSlotExists checks whether an existing WindowsWebAppSlot resource with the given ID exists.
+func WindowsWebAppSlotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WindowsWebAppSlotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/windowsWebAppSlot:WindowsWebAppSlot", id, state, "", opts...)
 }
 
 type windowsWebAppSlotArgs struct {

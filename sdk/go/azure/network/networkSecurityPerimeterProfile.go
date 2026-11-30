@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = network.NewNetworkSecurityPerimeterProfile(ctx, "example", &network.NetworkSecurityPerimeterProfileArgs{
 //				Name:                       pulumi.String("example"),
-//				NetworkSecurityPerimeterId: exampleNetworkSecurityPerimeter.ID().ToIDOutput().ToStringOutput(),
+//				NetworkSecurityPerimeterId: exampleNetworkSecurityPerimeter.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -128,6 +128,12 @@ type NetworkSecurityPerimeterProfileState struct {
 
 func (NetworkSecurityPerimeterProfileState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkSecurityPerimeterProfileState)(nil)).Elem()
+}
+
+// NetworkSecurityPerimeterProfileExists checks whether an existing NetworkSecurityPerimeterProfile resource with the given ID exists.
+func NetworkSecurityPerimeterProfileExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkSecurityPerimeterProfileState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkSecurityPerimeterProfile:NetworkSecurityPerimeterProfile", id, state, "", opts...)
 }
 
 type networkSecurityPerimeterProfileArgs struct {

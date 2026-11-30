@@ -82,7 +82,7 @@ import (
 //				IpConfigurations: network.NetworkInterfaceIpConfigurationArray{
 //					&network.NetworkInterfaceIpConfigurationArgs{
 //						Name:                       pulumi.String("testconfiguration1"),
-//						SubnetId:                   internal.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:                   internal.ID(),
 //						PrivateIpAddressAllocation: pulumi.String("Dynamic"),
 //					},
 //				},
@@ -95,7 +95,7 @@ import (
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				NetworkInterfaceIds: pulumi.StringArray{
-//					mainNetworkInterface.ID().ToIDOutput().ToStringOutput(),
+//					mainNetworkInterface.ID(),
 //				},
 //				VmSize: pulumi.String("Standard_DS1_v2"),
 //				StorageImageReference: &compute.VirtualMachineStorageImageReferenceArgs{
@@ -375,6 +375,12 @@ type VirtualMachineState struct {
 
 func (VirtualMachineState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualMachineState)(nil)).Elem()
+}
+
+// VirtualMachineExists checks whether an existing VirtualMachine resource with the given ID exists.
+func VirtualMachineExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualMachineState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/virtualMachine:VirtualMachine", id, state, "", opts...)
 }
 
 type virtualMachineArgs struct {

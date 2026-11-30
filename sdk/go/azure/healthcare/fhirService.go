@@ -52,7 +52,7 @@ import (
 //				Name:              pulumi.String("tfexfhir"),
 //				Location:          pulumi.String("east us"),
 //				ResourceGroupName: pulumi.String("tfex-resource_group"),
-//				WorkspaceId:       exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:       exampleWorkspace.ID(),
 //				Kind:              pulumi.String("fhir-R4"),
 //				Authentication: &healthcare.FhirServiceAuthenticationArgs{
 //					Authority: pulumi.String("https://login.microsoftonline.com/tenantId"),
@@ -243,6 +243,12 @@ type FhirServiceState struct {
 
 func (FhirServiceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*fhirServiceState)(nil)).Elem()
+}
+
+// FhirServiceExists checks whether an existing FhirService resource with the given ID exists.
+func FhirServiceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FhirServiceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:healthcare/fhirService:FhirService", id, state, "", opts...)
 }
 
 type fhirServiceArgs struct {

@@ -75,8 +75,8 @@ import (
 //				return err
 //			}
 //			_, err = network.NewSubnetRouteTableAssociation(ctx, "example", &network.SubnetRouteTableAssociationArgs{
-//				SubnetId:     exampleSubnet.ID().ToIDOutput().ToStringOutput(),
-//				RouteTableId: exampleRouteTable.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:     exampleSubnet.ID(),
+//				RouteTableId: exampleRouteTable.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -167,6 +167,12 @@ type SubnetRouteTableAssociationState struct {
 
 func (SubnetRouteTableAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*subnetRouteTableAssociationState)(nil)).Elem()
+}
+
+// SubnetRouteTableAssociationExists checks whether an existing SubnetRouteTableAssociation resource with the given ID exists.
+func SubnetRouteTableAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SubnetRouteTableAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/subnetRouteTableAssociation:SubnetRouteTableAssociation", id, state, "", opts...)
 }
 
 type subnetRouteTableAssociationArgs struct {

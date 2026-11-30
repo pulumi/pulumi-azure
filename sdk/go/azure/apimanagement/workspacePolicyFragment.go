@@ -50,7 +50,7 @@ import (
 //			}
 //			exampleWorkspace, err := apimanagement.NewWorkspace(ctx, "example", &apimanagement.WorkspaceArgs{
 //				Name:            pulumi.String("example-workspace"),
-//				ApiManagementId: exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId: exampleService.ID(),
 //				DisplayName:     pulumi.String("Example Workspace"),
 //				Description:     pulumi.String("Example API Management Workspace"),
 //			})
@@ -65,7 +65,7 @@ import (
 //			}
 //			_, err = apimanagement.NewWorkspacePolicyFragment(ctx, "example", &apimanagement.WorkspacePolicyFragmentArgs{
 //				Name:                     pulumi.String("example-policy-fragment"),
-//				ApiManagementWorkspaceId: exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementWorkspaceId: exampleWorkspace.ID(),
 //				XmlFormat:                pulumi.String("xml"),
 //				XmlContent:               invokeFile.Result.(pulumi.String),
 //			})
@@ -172,6 +172,12 @@ type WorkspacePolicyFragmentState struct {
 
 func (WorkspacePolicyFragmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workspacePolicyFragmentState)(nil)).Elem()
+}
+
+// WorkspacePolicyFragmentExists checks whether an existing WorkspacePolicyFragment resource with the given ID exists.
+func WorkspacePolicyFragmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkspacePolicyFragmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/workspacePolicyFragment:WorkspacePolicyFragment", id, state, "", opts...)
 }
 
 type workspacePolicyFragmentArgs struct {

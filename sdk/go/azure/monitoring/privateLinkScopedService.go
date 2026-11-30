@@ -57,7 +57,7 @@ import (
 //				Name:              pulumi.String("example-amplsservice"),
 //				ResourceGroupName: example.Name,
 //				ScopeName:         examplePrivateLinkScope.Name,
-//				LinkedResourceId:  exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				LinkedResourceId:  exampleInsights.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -157,6 +157,12 @@ type PrivateLinkScopedServiceState struct {
 
 func (PrivateLinkScopedServiceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*privateLinkScopedServiceState)(nil)).Elem()
+}
+
+// PrivateLinkScopedServiceExists checks whether an existing PrivateLinkScopedService resource with the given ID exists.
+func PrivateLinkScopedServiceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PrivateLinkScopedServiceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:monitoring/privateLinkScopedService:PrivateLinkScopedService", id, state, "", opts...)
 }
 
 type privateLinkScopedServiceArgs struct {

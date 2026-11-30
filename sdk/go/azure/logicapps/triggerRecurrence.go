@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = logicapps.NewTriggerRecurrence(ctx, "example", &logicapps.TriggerRecurrenceArgs{
 //				Name:       pulumi.String("run-every-day"),
-//				LogicAppId: exampleWorkflow.ID().ToIDOutput().ToStringOutput(),
+//				LogicAppId: exampleWorkflow.ID(),
 //				Frequency:  pulumi.String("Day"),
 //				Interval:   pulumi.Int(1),
 //			})
@@ -167,6 +167,12 @@ type TriggerRecurrenceState struct {
 
 func (TriggerRecurrenceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*triggerRecurrenceState)(nil)).Elem()
+}
+
+// TriggerRecurrenceExists checks whether an existing TriggerRecurrence resource with the given ID exists.
+func TriggerRecurrenceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TriggerRecurrenceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:logicapps/triggerRecurrence:TriggerRecurrence", id, state, "", opts...)
 }
 
 type triggerRecurrenceArgs struct {

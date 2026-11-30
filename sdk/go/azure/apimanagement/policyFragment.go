@@ -55,7 +55,7 @@ import (
 //				return err
 //			}
 //			_, err = apimanagement.NewPolicyFragment(ctx, "example", &apimanagement.PolicyFragmentArgs{
-//				ApiManagementId: exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId: exampleService.ID(),
 //				Name:            pulumi.String("example-policy-fragment"),
 //				Format:          pulumi.String("xml"),
 //				Value:           invokeFile.Result.(pulumi.String),
@@ -175,6 +175,12 @@ type PolicyFragmentState struct {
 
 func (PolicyFragmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyFragmentState)(nil)).Elem()
+}
+
+// PolicyFragmentExists checks whether an existing PolicyFragment resource with the given ID exists.
+func PolicyFragmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyFragmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/policyFragment:PolicyFragment", id, state, "", opts...)
 }
 
 type policyFragmentArgs struct {

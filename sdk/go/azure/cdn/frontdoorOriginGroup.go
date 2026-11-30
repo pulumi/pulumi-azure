@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = cdn.NewFrontdoorOriginGroup(ctx, "example", &cdn.FrontdoorOriginGroupArgs{
 //				Name:                   pulumi.String("example-origin-group"),
-//				CdnFrontdoorProfileId:  exampleFrontdoorProfile.ID().ToIDOutput().ToStringOutput(),
+//				CdnFrontdoorProfileId:  exampleFrontdoorProfile.ID(),
 //				SessionAffinityEnabled: pulumi.Bool(true),
 //				RestoreTrafficTimeToHealedOrNewEndpointInMinutes: pulumi.Int(10),
 //				HealthProbe: &cdn.FrontdoorOriginGroupHealthProbeArgs{
@@ -174,6 +174,12 @@ type FrontdoorOriginGroupState struct {
 
 func (FrontdoorOriginGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*frontdoorOriginGroupState)(nil)).Elem()
+}
+
+// FrontdoorOriginGroupExists checks whether an existing FrontdoorOriginGroup resource with the given ID exists.
+func FrontdoorOriginGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FrontdoorOriginGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cdn/frontdoorOriginGroup:FrontdoorOriginGroup", id, state, "", opts...)
 }
 
 type frontdoorOriginGroupArgs struct {

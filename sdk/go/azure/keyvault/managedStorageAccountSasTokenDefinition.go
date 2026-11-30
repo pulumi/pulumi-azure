@@ -113,8 +113,8 @@ import (
 //			}
 //			exampleManagedStorageAccount, err := keyvault.NewManagedStorageAccount(ctx, "example", &keyvault.ManagedStorageAccountArgs{
 //				Name:                       pulumi.String("examplemanagedstorage"),
-//				KeyVaultId:                 exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
-//				StorageAccountId:           exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId:                 exampleKeyVault.ID(),
+//				StorageAccountId:           exampleAccount.ID(),
 //				StorageAccountKey:          pulumi.String("key1"),
 //				RegenerateKeyAutomatically: pulumi.Bool(false),
 //				RegenerationPeriod:         pulumi.String("P1D"),
@@ -125,7 +125,7 @@ import (
 //			_, err = keyvault.NewManagedStorageAccountSasTokenDefinition(ctx, "example", &keyvault.ManagedStorageAccountSasTokenDefinitionArgs{
 //				Name:                    pulumi.String("examplesasdefinition"),
 //				ValidityPeriod:          pulumi.String("P1D"),
-//				ManagedStorageAccountId: exampleManagedStorageAccount.ID().ToIDOutput().ToStringOutput(),
+//				ManagedStorageAccountId: exampleManagedStorageAccount.ID(),
 //				SasTemplateUri:          exampleGetAccountSAS.Sas(),
 //				SasType:                 pulumi.String("account"),
 //			})
@@ -241,6 +241,12 @@ type ManagedStorageAccountSasTokenDefinitionState struct {
 
 func (ManagedStorageAccountSasTokenDefinitionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedStorageAccountSasTokenDefinitionState)(nil)).Elem()
+}
+
+// ManagedStorageAccountSasTokenDefinitionExists checks whether an existing ManagedStorageAccountSasTokenDefinition resource with the given ID exists.
+func ManagedStorageAccountSasTokenDefinitionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedStorageAccountSasTokenDefinitionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:keyvault/managedStorageAccountSasTokenDefinition:ManagedStorageAccountSasTokenDefinition", id, state, "", opts...)
 }
 
 type managedStorageAccountSasTokenDefinitionArgs struct {

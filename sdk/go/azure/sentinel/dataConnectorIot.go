@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -142,6 +142,12 @@ type DataConnectorIotState struct {
 
 func (DataConnectorIotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataConnectorIotState)(nil)).Elem()
+}
+
+// DataConnectorIotExists checks whether an existing DataConnectorIot resource with the given ID exists.
+func DataConnectorIotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataConnectorIotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/dataConnectorIot:DataConnectorIot", id, state, "", opts...)
 }
 
 type dataConnectorIotArgs struct {

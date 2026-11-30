@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = dataprotection.NewBackupPolicyBlobStorage(ctx, "example", &dataprotection.BackupPolicyBlobStorageArgs{
 //				Name:                                pulumi.String("example-backup-policy"),
-//				VaultId:                             exampleBackupVault.ID().ToIDOutput().ToStringOutput(),
+//				VaultId:                             exampleBackupVault.ID(),
 //				OperationalDefaultRetentionDuration: pulumi.String("P30D"),
 //				VaultDefaultRetentionDuration:       pulumi.String("P7D"),
 //				RetentionRules: dataprotection.BackupPolicyBlobStorageRetentionRuleArray{
@@ -218,6 +218,12 @@ type BackupPolicyBlobStorageState struct {
 
 func (BackupPolicyBlobStorageState) ElementType() reflect.Type {
 	return reflect.TypeOf((*backupPolicyBlobStorageState)(nil)).Elem()
+}
+
+// BackupPolicyBlobStorageExists checks whether an existing BackupPolicyBlobStorage resource with the given ID exists.
+func BackupPolicyBlobStorageExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BackupPolicyBlobStorageState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:dataprotection/backupPolicyBlobStorage:BackupPolicyBlobStorage", id, state, "", opts...)
 }
 
 type backupPolicyBlobStorageArgs struct {

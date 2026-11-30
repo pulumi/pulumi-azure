@@ -48,7 +48,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -314,6 +314,12 @@ type ThreatIntelligenceIndicatorState struct {
 
 func (ThreatIntelligenceIndicatorState) ElementType() reflect.Type {
 	return reflect.TypeOf((*threatIntelligenceIndicatorState)(nil)).Elem()
+}
+
+// ThreatIntelligenceIndicatorExists checks whether an existing ThreatIntelligenceIndicator resource with the given ID exists.
+func ThreatIntelligenceIndicatorExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ThreatIntelligenceIndicatorState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/threatIntelligenceIndicator:ThreatIntelligenceIndicator", id, state, "", opts...)
 }
 
 type threatIntelligenceIndicatorArgs struct {

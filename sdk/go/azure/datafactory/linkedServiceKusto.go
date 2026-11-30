@@ -71,7 +71,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceKusto(ctx, "example", &datafactory.LinkedServiceKustoArgs{
 //				Name:               pulumi.String("example"),
-//				DataFactoryId:      exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:      exampleFactory.ID(),
 //				KustoEndpoint:      exampleCluster.Uri,
 //				KustoDatabaseName:  exampleDatabase.Name,
 //				UseManagedIdentity: pulumi.Bool(true),
@@ -259,6 +259,12 @@ type LinkedServiceKustoState struct {
 
 func (LinkedServiceKustoState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceKustoState)(nil)).Elem()
+}
+
+// LinkedServiceKustoExists checks whether an existing LinkedServiceKusto resource with the given ID exists.
+func LinkedServiceKustoExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceKustoState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceKusto:LinkedServiceKusto", id, state, "", opts...)
 }
 
 type linkedServiceKustoArgs struct {

@@ -65,7 +65,7 @@ import (
 //				RecurrencePeriodEndDate:   pulumi.String("2020-09-18T00:00:00Z"),
 //				FileFormat:                pulumi.String("Csv"),
 //				ExportDataStorageLocation: &core.SubscriptionCostManagementExportExportDataStorageLocationArgs{
-//					ContainerId:    exampleContainer.ID().ToIDOutput().ToStringOutput(),
+//					ContainerId:    exampleContainer.ID(),
 //					RootFolderPath: pulumi.String("/root/updated"),
 //				},
 //				ExportDataOptions: &core.SubscriptionCostManagementExportExportDataOptionsArgs{
@@ -210,6 +210,12 @@ type SubscriptionCostManagementExportState struct {
 
 func (SubscriptionCostManagementExportState) ElementType() reflect.Type {
 	return reflect.TypeOf((*subscriptionCostManagementExportState)(nil)).Elem()
+}
+
+// SubscriptionCostManagementExportExists checks whether an existing SubscriptionCostManagementExport resource with the given ID exists.
+func SubscriptionCostManagementExportExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SubscriptionCostManagementExportState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:core/subscriptionCostManagementExport:SubscriptionCostManagementExport", id, state, "", opts...)
 }
 
 type subscriptionCostManagementExportArgs struct {

@@ -58,7 +58,7 @@ import (
 //				return err
 //			}
 //			_, err = storage.NewBlobInventoryPolicy(ctx, "example", &storage.BlobInventoryPolicyArgs{
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //				Rules: storage.BlobInventoryPolicyRuleArray{
 //					&storage.BlobInventoryPolicyRuleArgs{
 //						Name:                 pulumi.String("rule1"),
@@ -156,6 +156,12 @@ type BlobInventoryPolicyState struct {
 
 func (BlobInventoryPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*blobInventoryPolicyState)(nil)).Elem()
+}
+
+// BlobInventoryPolicyExists checks whether an existing BlobInventoryPolicy resource with the given ID exists.
+func BlobInventoryPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BlobInventoryPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/blobInventoryPolicy:BlobInventoryPolicy", id, state, "", opts...)
 }
 
 type blobInventoryPolicyArgs struct {

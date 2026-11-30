@@ -90,7 +90,7 @@ import (
 //				Name:              pulumi.String("tf-test-appinsights"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				WorkspaceId:       exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:       exampleAnalyticsWorkspace.ID(),
 //				ApplicationType:   pulumi.String("web"),
 //			})
 //			if err != nil {
@@ -287,6 +287,12 @@ type InsightsState struct {
 
 func (InsightsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*insightsState)(nil)).Elem()
+}
+
+// InsightsExists checks whether an existing Insights resource with the given ID exists.
+func InsightsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *InsightsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appinsights/insights:Insights", id, state, "", opts...)
 }
 
 type insightsArgs struct {

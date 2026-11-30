@@ -49,7 +49,7 @@ import (
 //				Name:                  pulumi.String("example-test"),
 //				ResourceGroupName:     example.Name,
 //				Location:              pulumi.String("West Europe"),
-//				ApplicationInsightsId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationInsightsId: exampleInsights.ID(),
 //				GeoLocations: pulumi.StringArray{
 //					pulumi.String("example"),
 //				},
@@ -224,6 +224,12 @@ type StandardWebTestState struct {
 
 func (StandardWebTestState) ElementType() reflect.Type {
 	return reflect.TypeOf((*standardWebTestState)(nil)).Elem()
+}
+
+// StandardWebTestExists checks whether an existing StandardWebTest resource with the given ID exists.
+func StandardWebTestExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StandardWebTestState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appinsights/standardWebTest:StandardWebTest", id, state, "", opts...)
 }
 
 type standardWebTestArgs struct {

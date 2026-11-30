@@ -60,7 +60,7 @@ import (
 //				return err
 //			}
 //			_, err = apimanagement.NewNotificationRecipientUser(ctx, "example", &apimanagement.NotificationRecipientUserArgs{
-//				ApiManagementId:  exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId:  exampleService.ID(),
 //				NotificationType: pulumi.String("AccountClosedPublisher"),
 //				UserId:           exampleUser.UserId,
 //			})
@@ -156,6 +156,12 @@ type NotificationRecipientUserState struct {
 
 func (NotificationRecipientUserState) ElementType() reflect.Type {
 	return reflect.TypeOf((*notificationRecipientUserState)(nil)).Elem()
+}
+
+// NotificationRecipientUserExists checks whether an existing NotificationRecipientUser resource with the given ID exists.
+func NotificationRecipientUserExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NotificationRecipientUserState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/notificationRecipientUser:NotificationRecipientUser", id, state, "", opts...)
 }
 
 type notificationRecipientUserArgs struct {

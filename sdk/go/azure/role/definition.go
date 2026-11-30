@@ -88,7 +88,7 @@ import (
 //			}
 //			_, err = authorization.NewRoleDefinition(ctx, "example", &authorization.RoleDefinitionArgs{
 //				Name:        pulumi.String("example-mg-role"),
-//				Scope:       example.ID().ToIDOutput().ToStringOutput(),
+//				Scope:       example.ID(),
 //				Description: pulumi.String("Example custom role scoped to a management group."),
 //				Permissions: authorization.RoleDefinitionPermissionArray{
 //					&authorization.RoleDefinitionPermissionArgs{
@@ -99,7 +99,7 @@ import (
 //					},
 //				},
 //				AssignableScopes: pulumi.StringArray{
-//					example.ID().ToIDOutput().ToStringOutput(),
+//					example.ID(),
 //				},
 //			})
 //			if err != nil {
@@ -222,6 +222,12 @@ type DefinitionState struct {
 
 func (DefinitionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*definitionState)(nil)).Elem()
+}
+
+// DefinitionExists checks whether an existing Definition resource with the given ID exists.
+func DefinitionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DefinitionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:role/definition:Definition", id, state, "", opts...)
 }
 
 type definitionArgs struct {

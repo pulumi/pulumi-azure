@@ -65,8 +65,8 @@ import (
 //			}
 //			_, err = storage.NewMoverTargetEndpoint(ctx, "example", &storage.MoverTargetEndpointArgs{
 //				Name:                 pulumi.String("example-se"),
-//				StorageMoverId:       exampleMover.ID().ToIDOutput().ToStringOutput(),
-//				StorageAccountId:     exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageMoverId:       exampleMover.ID(),
+//				StorageAccountId:     exampleAccount.ID(),
 //				StorageContainerName: exampleContainer.Name,
 //				Description:          pulumi.String("Example Storage Container Endpoint Description"),
 //			})
@@ -174,6 +174,12 @@ type MoverTargetEndpointState struct {
 
 func (MoverTargetEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*moverTargetEndpointState)(nil)).Elem()
+}
+
+// MoverTargetEndpointExists checks whether an existing MoverTargetEndpoint resource with the given ID exists.
+func MoverTargetEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MoverTargetEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/moverTargetEndpoint:MoverTargetEndpoint", id, state, "", opts...)
 }
 
 type moverTargetEndpointArgs struct {

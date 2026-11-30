@@ -80,8 +80,8 @@ import (
 //				return err
 //			}
 //			_, err = network.NewSubnetNetworkSecurityGroupAssociation(ctx, "example", &network.SubnetNetworkSecurityGroupAssociationArgs{
-//				SubnetId:               exampleSubnet.ID().ToIDOutput().ToStringOutput(),
-//				NetworkSecurityGroupId: exampleNetworkSecurityGroup.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:               exampleSubnet.ID(),
+//				NetworkSecurityGroupId: exampleNetworkSecurityGroup.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -166,6 +166,12 @@ type SubnetNetworkSecurityGroupAssociationState struct {
 
 func (SubnetNetworkSecurityGroupAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*subnetNetworkSecurityGroupAssociationState)(nil)).Elem()
+}
+
+// SubnetNetworkSecurityGroupAssociationExists checks whether an existing SubnetNetworkSecurityGroupAssociation resource with the given ID exists.
+func SubnetNetworkSecurityGroupAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SubnetNetworkSecurityGroupAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/subnetNetworkSecurityGroupAssociation:SubnetNetworkSecurityGroupAssociation", id, state, "", opts...)
 }
 
 type subnetNetworkSecurityGroupAssociationArgs struct {

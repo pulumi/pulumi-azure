@@ -115,7 +115,7 @@ import (
 //				return err
 //			}
 //			_, err = pim.NewEligibleRoleAssignment(ctx, "example", &pim.EligibleRoleAssignmentArgs{
-//				Scope:            exampleGroup.ID().ToIDOutput().ToStringOutput(),
+//				Scope:            exampleGroup.ID(),
 //				RoleDefinitionId: pulumi.String(exampleGetRoleDefinition.Id),
 //				PrincipalId:      pulumi.String(example.ObjectId),
 //				Schedule: &pim.EligibleRoleAssignmentScheduleArgs{
@@ -266,6 +266,12 @@ type EligibleRoleAssignmentState struct {
 
 func (EligibleRoleAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*eligibleRoleAssignmentState)(nil)).Elem()
+}
+
+// EligibleRoleAssignmentExists checks whether an existing EligibleRoleAssignment resource with the given ID exists.
+func EligibleRoleAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EligibleRoleAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:pim/eligibleRoleAssignment:EligibleRoleAssignment", id, state, "", opts...)
 }
 
 type eligibleRoleAssignmentArgs struct {

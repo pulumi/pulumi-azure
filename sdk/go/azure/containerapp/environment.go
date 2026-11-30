@@ -52,7 +52,7 @@ import (
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
 //				LogsDestination:         pulumi.String("log-analytics"),
-//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -293,6 +293,12 @@ type EnvironmentState struct {
 
 func (EnvironmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*environmentState)(nil)).Elem()
+}
+
+// EnvironmentExists checks whether an existing Environment resource with the given ID exists.
+func EnvironmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnvironmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerapp/environment:Environment", id, state, "", opts...)
 }
 
 type environmentArgs struct {

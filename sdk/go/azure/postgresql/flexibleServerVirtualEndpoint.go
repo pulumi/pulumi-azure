@@ -57,7 +57,7 @@ import (
 //				ResourceGroupName:          exampleFlexibleServer.ResourceGroupName,
 //				Location:                   exampleFlexibleServer.Location,
 //				CreateMode:                 pulumi.String("Replica"),
-//				SourceServerId:             exampleFlexibleServer.ID().ToIDOutput().ToStringOutput(),
+//				SourceServerId:             exampleFlexibleServer.ID(),
 //				Version:                    pulumi.String("16"),
 //				PublicNetworkAccessEnabled: pulumi.Bool(false),
 //				Zone:                       pulumi.String("1"),
@@ -70,8 +70,8 @@ import (
 //			}
 //			_, err = postgresql.NewFlexibleServerVirtualEndpoint(ctx, "example", &postgresql.FlexibleServerVirtualEndpointArgs{
 //				Name:            pulumi.String("example-endpoint-1"),
-//				SourceServerId:  exampleFlexibleServer.ID().ToIDOutput().ToStringOutput(),
-//				ReplicaServerId: exampleReplica.ID().ToIDOutput().ToStringOutput(),
+//				SourceServerId:  exampleFlexibleServer.ID(),
+//				ReplicaServerId: exampleReplica.ID(),
 //				Type:            pulumi.String("ReadWrite"),
 //			})
 //			if err != nil {
@@ -179,6 +179,12 @@ type FlexibleServerVirtualEndpointState struct {
 
 func (FlexibleServerVirtualEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*flexibleServerVirtualEndpointState)(nil)).Elem()
+}
+
+// FlexibleServerVirtualEndpointExists checks whether an existing FlexibleServerVirtualEndpoint resource with the given ID exists.
+func FlexibleServerVirtualEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FlexibleServerVirtualEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:postgresql/flexibleServerVirtualEndpoint:FlexibleServerVirtualEndpoint", id, state, "", opts...)
 }
 
 type flexibleServerVirtualEndpointArgs struct {

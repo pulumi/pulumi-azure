@@ -80,7 +80,7 @@ import (
 //			_, err = redis.NewLinkedServer(ctx, "example-link", &redis.LinkedServerArgs{
 //				TargetRedisCacheName:     example_primaryCache.Name,
 //				ResourceGroupName:        example_primaryCache.ResourceGroupName,
-//				LinkedRedisCacheId:       example_secondaryCache.ID().ToIDOutput().ToStringOutput(),
+//				LinkedRedisCacheId:       example_secondaryCache.ID(),
 //				LinkedRedisCacheLocation: example_secondaryCache.Location,
 //				ServerRole:               pulumi.String("Secondary"),
 //			})
@@ -206,6 +206,12 @@ type LinkedServerState struct {
 
 func (LinkedServerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServerState)(nil)).Elem()
+}
+
+// LinkedServerExists checks whether an existing LinkedServer resource with the given ID exists.
+func LinkedServerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:redis/linkedServer:LinkedServer", id, state, "", opts...)
 }
 
 type linkedServerArgs struct {

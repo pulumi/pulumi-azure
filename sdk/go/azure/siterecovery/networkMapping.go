@@ -102,8 +102,8 @@ import (
 //				RecoveryVaultName:        vault.Name,
 //				SourceRecoveryFabricName: pulumi.String("primary-fabric"),
 //				TargetRecoveryFabricName: pulumi.String("secondary-fabric"),
-//				SourceNetworkId:          primaryVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
-//				TargetNetworkId:          secondaryVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				SourceNetworkId:          primaryVirtualNetwork.ID(),
+//				TargetNetworkId:          secondaryVirtualNetwork.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -230,6 +230,12 @@ type NetworkMappingState struct {
 
 func (NetworkMappingState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkMappingState)(nil)).Elem()
+}
+
+// NetworkMappingExists checks whether an existing NetworkMapping resource with the given ID exists.
+func NetworkMappingExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkMappingState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:siterecovery/networkMapping:NetworkMapping", id, state, "", opts...)
 }
 
 type networkMappingArgs struct {

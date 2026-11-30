@@ -55,7 +55,7 @@ import (
 //			}
 //			exampleEventHub, err := eventhub.NewEventHub(ctx, "example", &eventhub.EventHubArgs{
 //				Name:             pulumi.String("example-eventhub"),
-//				NamespaceId:      exampleEventHubNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:      exampleEventHubNamespace.ID(),
 //				PartitionCount:   pulumi.Int(2),
 //				MessageRetention: pulumi.Int(1),
 //			})
@@ -228,6 +228,12 @@ type StreamInputEventHubV2State struct {
 
 func (StreamInputEventHubV2State) ElementType() reflect.Type {
 	return reflect.TypeOf((*streamInputEventHubV2State)(nil)).Elem()
+}
+
+// StreamInputEventHubV2Exists checks whether an existing StreamInputEventHubV2 resource with the given ID exists.
+func StreamInputEventHubV2Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StreamInputEventHubV2State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:streamanalytics/streamInputEventHubV2:StreamInputEventHubV2", id, state, "", opts...)
 }
 
 type streamInputEventHubV2Args struct {

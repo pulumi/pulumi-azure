@@ -45,7 +45,7 @@ import (
 //			}
 //			_, err = consumption.NewBudgetManagementGroup(ctx, "example", &consumption.BudgetManagementGroupArgs{
 //				Name:              pulumi.String("example"),
-//				ManagementGroupId: example.ID().ToIDOutput().ToStringOutput(),
+//				ManagementGroupId: example.ID(),
 //				Amount:            pulumi.Float64(1000),
 //				TimeGrain:         pulumi.String("Monthly"),
 //				TimePeriod: &consumption.BudgetManagementGroupTimePeriodArgs{
@@ -218,6 +218,12 @@ type BudgetManagementGroupState struct {
 
 func (BudgetManagementGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*budgetManagementGroupState)(nil)).Elem()
+}
+
+// BudgetManagementGroupExists checks whether an existing BudgetManagementGroup resource with the given ID exists.
+func BudgetManagementGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BudgetManagementGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:consumption/budgetManagementGroup:BudgetManagementGroup", id, state, "", opts...)
 }
 
 type budgetManagementGroupArgs struct {

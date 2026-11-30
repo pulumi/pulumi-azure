@@ -58,7 +58,7 @@ import (
 //			}
 //			_, err = network.NewNetworkManagerRoutingConfiguration(ctx, "example", &network.NetworkManagerRoutingConfigurationArgs{
 //				Name:             pulumi.String("example-routing-configuration"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //				Description:      pulumi.String("example routing configuration"),
 //			})
 //			if err != nil {
@@ -153,6 +153,12 @@ type NetworkManagerRoutingConfigurationState struct {
 
 func (NetworkManagerRoutingConfigurationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkManagerRoutingConfigurationState)(nil)).Elem()
+}
+
+// NetworkManagerRoutingConfigurationExists checks whether an existing NetworkManagerRoutingConfiguration resource with the given ID exists.
+func NetworkManagerRoutingConfigurationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkManagerRoutingConfigurationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkManagerRoutingConfiguration:NetworkManagerRoutingConfiguration", id, state, "", opts...)
 }
 
 type networkManagerRoutingConfigurationArgs struct {

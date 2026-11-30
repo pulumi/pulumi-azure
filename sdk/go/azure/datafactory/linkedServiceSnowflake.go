@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceSnowflake(ctx, "example", &datafactory.LinkedServiceSnowflakeArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("jdbc:snowflake://account.region.snowflakecomputing.com/?user=user&db=db&warehouse=wh"),
 //			})
 //			if err != nil {
@@ -106,15 +106,15 @@ import (
 //			}
 //			exampleLinkedServiceKeyVault, err := datafactory.NewLinkedServiceKeyVault(ctx, "example", &datafactory.LinkedServiceKeyVaultArgs{
 //				Name:          pulumi.String("kvlink"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
-//				KeyVaultId:    exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
+//				KeyVaultId:    exampleKeyVault.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = datafactory.NewLinkedServiceSnowflake(ctx, "example", &datafactory.LinkedServiceSnowflakeArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("jdbc:snowflake://account.region.snowflakecomputing.com/?user=user&db=db&warehouse=wh"),
 //				KeyVaultPassword: &datafactory.LinkedServiceSnowflakeKeyVaultPasswordArgs{
 //					LinkedServiceName: exampleLinkedServiceKeyVault.Name,
@@ -239,6 +239,12 @@ type LinkedServiceSnowflakeState struct {
 
 func (LinkedServiceSnowflakeState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceSnowflakeState)(nil)).Elem()
+}
+
+// LinkedServiceSnowflakeExists checks whether an existing LinkedServiceSnowflake resource with the given ID exists.
+func LinkedServiceSnowflakeExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceSnowflakeState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceSnowflake:LinkedServiceSnowflake", id, state, "", opts...)
 }
 
 type linkedServiceSnowflakeArgs struct {

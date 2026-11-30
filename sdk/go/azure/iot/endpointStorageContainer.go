@@ -71,7 +71,7 @@ import (
 //			}
 //			_, err = iot.NewEndpointStorageContainer(ctx, "example", &iot.EndpointStorageContainerArgs{
 //				ResourceGroupName:       example.Name,
-//				IothubId:                exampleIoTHub.ID().ToIDOutput().ToStringOutput(),
+//				IothubId:                exampleIoTHub.ID(),
 //				Name:                    pulumi.String("acctest"),
 //				ContainerName:           pulumi.String("acctestcont"),
 //				ConnectionString:        exampleAccount.PrimaryBlobConnectionString,
@@ -244,6 +244,12 @@ type EndpointStorageContainerState struct {
 
 func (EndpointStorageContainerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*endpointStorageContainerState)(nil)).Elem()
+}
+
+// EndpointStorageContainerExists checks whether an existing EndpointStorageContainer resource with the given ID exists.
+func EndpointStorageContainerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EndpointStorageContainerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:iot/endpointStorageContainer:EndpointStorageContainer", id, state, "", opts...)
 }
 
 type endpointStorageContainerArgs struct {

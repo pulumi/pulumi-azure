@@ -45,7 +45,7 @@ import (
 //				return err
 //			}
 //			exampleProject, err := devcenter.NewProject(ctx, "example", &devcenter.ProjectArgs{
-//				DevCenterId:       exampleDevCenter.ID().ToIDOutput().ToStringOutput(),
+//				DevCenterId:       exampleDevCenter.ID(),
 //				Location:          example.Location,
 //				Name:              pulumi.String("example"),
 //				ResourceGroupName: example.Name,
@@ -57,7 +57,7 @@ import (
 //				Name:               pulumi.String("example-manageddevopspools"),
 //				ResourceGroupName:  example.Name,
 //				Location:           example.Location,
-//				DevCenterProjectId: exampleProject.ID().ToIDOutput().ToStringOutput(),
+//				DevCenterProjectId: exampleProject.ID(),
 //				MaximumConcurrency: pulumi.Int(1),
 //				AzureDevopsOrganization: &devcenter.ManagedDevOpsPoolAzureDevopsOrganizationArgs{
 //					Organizations: devcenter.ManagedDevOpsPoolAzureDevopsOrganizationOrganizationArray{
@@ -235,6 +235,12 @@ type ManagedDevOpsPoolState struct {
 
 func (ManagedDevOpsPoolState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedDevOpsPoolState)(nil)).Elem()
+}
+
+// ManagedDevOpsPoolExists checks whether an existing ManagedDevOpsPool resource with the given ID exists.
+func ManagedDevOpsPoolExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedDevOpsPoolState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:devcenter/managedDevOpsPool:ManagedDevOpsPool", id, state, "", opts...)
 }
 
 type managedDevOpsPoolArgs struct {

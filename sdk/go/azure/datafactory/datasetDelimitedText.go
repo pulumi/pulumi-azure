@@ -46,7 +46,7 @@ import (
 //			}
 //			exampleLinkedServiceWeb, err := datafactory.NewLinkedServiceWeb(ctx, "example", &datafactory.LinkedServiceWebArgs{
 //				Name:               pulumi.String("example"),
-//				DataFactoryId:      exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:      exampleFactory.ID(),
 //				AuthenticationType: pulumi.String("Anonymous"),
 //				Url:                pulumi.String("https://www.bing.com"),
 //			})
@@ -55,7 +55,7 @@ import (
 //			}
 //			_, err = datafactory.NewDatasetDelimitedText(ctx, "example", &datafactory.DatasetDelimitedTextArgs{
 //				Name:              pulumi.String("example"),
-//				DataFactoryId:     exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:     exampleFactory.ID(),
 //				LinkedServiceName: exampleLinkedServiceWeb.Name,
 //				HttpServerLocation: &datafactory.DatasetDelimitedTextHttpServerLocationArgs{
 //					RelativeUrl: pulumi.String("http://www.bing.com"),
@@ -272,6 +272,12 @@ type DatasetDelimitedTextState struct {
 
 func (DatasetDelimitedTextState) ElementType() reflect.Type {
 	return reflect.TypeOf((*datasetDelimitedTextState)(nil)).Elem()
+}
+
+// DatasetDelimitedTextExists checks whether an existing DatasetDelimitedText resource with the given ID exists.
+func DatasetDelimitedTextExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatasetDelimitedTextState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/datasetDelimitedText:DatasetDelimitedText", id, state, "", opts...)
 }
 
 type datasetDelimitedTextArgs struct {

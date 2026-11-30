@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = logicapps.NewActionHttp(ctx, "example", &logicapps.ActionHttpArgs{
 //				Name:       pulumi.String("webhook"),
-//				LogicAppId: exampleWorkflow.ID().ToIDOutput().ToStringOutput(),
+//				LogicAppId: exampleWorkflow.ID(),
 //				Method:     pulumi.String("GET"),
 //				Uri:        pulumi.String("http://example.com/some-webhook"),
 //			})
@@ -173,6 +173,12 @@ type ActionHttpState struct {
 
 func (ActionHttpState) ElementType() reflect.Type {
 	return reflect.TypeOf((*actionHttpState)(nil)).Elem()
+}
+
+// ActionHttpExists checks whether an existing ActionHttp resource with the given ID exists.
+func ActionHttpExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ActionHttpState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:logicapps/actionHttp:ActionHttp", id, state, "", opts...)
 }
 
 type actionHttpArgs struct {

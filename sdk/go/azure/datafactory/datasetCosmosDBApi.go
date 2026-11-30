@@ -54,7 +54,7 @@ import (
 //			}
 //			exampleLinkedServiceCosmosDb, err := datafactory.NewLinkedServiceCosmosDb(ctx, "example", &datafactory.LinkedServiceCosmosDbArgs{
 //				Name:            pulumi.String("example"),
-//				DataFactoryId:   exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:   exampleFactory.ID(),
 //				AccountEndpoint: pulumi.String(example.Endpoint),
 //				Database:        pulumi.String("foo"),
 //			})
@@ -63,7 +63,7 @@ import (
 //			}
 //			_, err = datafactory.NewDatasetCosmosDBApi(ctx, "example", &datafactory.DatasetCosmosDBApiArgs{
 //				Name:              pulumi.String("example"),
-//				DataFactoryId:     exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:     exampleFactory.ID(),
 //				LinkedServiceName: exampleLinkedServiceCosmosDb.Name,
 //				CollectionName:    pulumi.String("bar"),
 //			})
@@ -197,6 +197,12 @@ type DatasetCosmosDBApiState struct {
 
 func (DatasetCosmosDBApiState) ElementType() reflect.Type {
 	return reflect.TypeOf((*datasetCosmosDBApiState)(nil)).Elem()
+}
+
+// DatasetCosmosDBApiExists checks whether an existing DatasetCosmosDBApi resource with the given ID exists.
+func DatasetCosmosDBApiExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatasetCosmosDBApiState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/datasetCosmosDBApi:DatasetCosmosDBApi", id, state, "", opts...)
 }
 
 type datasetCosmosDBApiArgs struct {

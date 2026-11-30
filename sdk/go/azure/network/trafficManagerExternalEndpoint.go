@@ -61,7 +61,7 @@ import (
 //			}
 //			_, err = network.NewTrafficManagerExternalEndpoint(ctx, "example", &network.TrafficManagerExternalEndpointArgs{
 //				Name:               pulumi.String("example-endpoint"),
-//				ProfileId:          exampleTrafficManagerProfile.ID().ToIDOutput().ToStringOutput(),
+//				ProfileId:          exampleTrafficManagerProfile.ID(),
 //				AlwaysServeEnabled: pulumi.Bool(true),
 //				Weight:             pulumi.Int(100),
 //				Target:             pulumi.String("www.example.com"),
@@ -203,6 +203,12 @@ type TrafficManagerExternalEndpointState struct {
 
 func (TrafficManagerExternalEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*trafficManagerExternalEndpointState)(nil)).Elem()
+}
+
+// TrafficManagerExternalEndpointExists checks whether an existing TrafficManagerExternalEndpoint resource with the given ID exists.
+func TrafficManagerExternalEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TrafficManagerExternalEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/trafficManagerExternalEndpoint:TrafficManagerExternalEndpoint", id, state, "", opts...)
 }
 
 type trafficManagerExternalEndpointArgs struct {

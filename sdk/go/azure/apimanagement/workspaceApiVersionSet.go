@@ -49,7 +49,7 @@ import (
 //			}
 //			exampleWorkspace, err := apimanagement.NewWorkspace(ctx, "example", &apimanagement.WorkspaceArgs{
 //				Name:            pulumi.String("example-workspace"),
-//				ApiManagementId: exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId: exampleService.ID(),
 //				DisplayName:     pulumi.String("Example Workspace"),
 //				Description:     pulumi.String("Example workspace for development"),
 //			})
@@ -58,7 +58,7 @@ import (
 //			}
 //			_, err = apimanagement.NewWorkspaceApiVersionSet(ctx, "example", &apimanagement.WorkspaceApiVersionSetArgs{
 //				Name:                     pulumi.String("example-version-set"),
-//				ApiManagementWorkspaceId: exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementWorkspaceId: exampleWorkspace.ID(),
 //				DisplayName:              pulumi.String("Example API Version Set"),
 //				VersioningScheme:         pulumi.String("Segment"),
 //			})
@@ -178,6 +178,12 @@ type WorkspaceApiVersionSetState struct {
 
 func (WorkspaceApiVersionSetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workspaceApiVersionSetState)(nil)).Elem()
+}
+
+// WorkspaceApiVersionSetExists checks whether an existing WorkspaceApiVersionSet resource with the given ID exists.
+func WorkspaceApiVersionSetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkspaceApiVersionSetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/workspaceApiVersionSet:WorkspaceApiVersionSet", id, state, "", opts...)
 }
 
 type workspaceApiVersionSetArgs struct {

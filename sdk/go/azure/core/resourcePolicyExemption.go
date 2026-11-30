@@ -56,7 +56,7 @@ import (
 //			}
 //			exampleResourcePolicyAssignment, err := core.NewResourcePolicyAssignment(ctx, "example", &core.ResourcePolicyAssignmentArgs{
 //				Name:               pulumi.String("assignment1"),
-//				ResourceId:         exampleVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				ResourceId:         exampleVirtualNetwork.ID(),
 //				PolicyDefinitionId: pulumi.String(example.Id),
 //				Location:           exampleResourceGroup.Location,
 //				Identity: &core.ResourcePolicyAssignmentIdentityArgs{
@@ -69,7 +69,7 @@ import (
 //			_, err = core.NewResourcePolicyExemption(ctx, "example", &core.ResourcePolicyExemptionArgs{
 //				Name:               pulumi.String("exemption1"),
 //				ResourceId:         exampleResourcePolicyAssignment.ResourceId,
-//				PolicyAssignmentId: exampleResourcePolicyAssignment.ID().ToIDOutput().ToStringOutput(),
+//				PolicyAssignmentId: exampleResourcePolicyAssignment.ID(),
 //				ExemptionCategory:  pulumi.String("Mitigated"),
 //			})
 //			if err != nil {
@@ -193,6 +193,12 @@ type ResourcePolicyExemptionState struct {
 
 func (ResourcePolicyExemptionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*resourcePolicyExemptionState)(nil)).Elem()
+}
+
+// ResourcePolicyExemptionExists checks whether an existing ResourcePolicyExemption resource with the given ID exists.
+func ResourcePolicyExemptionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ResourcePolicyExemptionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:core/resourcePolicyExemption:ResourcePolicyExemption", id, state, "", opts...)
 }
 
 type resourcePolicyExemptionArgs struct {

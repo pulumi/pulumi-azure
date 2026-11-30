@@ -52,7 +52,7 @@ import (
 //				ResourceGroupName:                example.Name,
 //				Location:                         example.Location,
 //				PoolAllocationMode:               pulumi.String("BatchService"),
-//				StorageAccountId:                 exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId:                 exampleAccount.ID(),
 //				StorageAccountAuthenticationMode: pulumi.String("StorageKeys"),
 //				Tags: pulumi.StringMap{
 //					"env": pulumi.String("test"),
@@ -263,6 +263,12 @@ type AccountState struct {
 
 func (AccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accountState)(nil)).Elem()
+}
+
+// AccountExists checks whether an existing Account resource with the given ID exists.
+func AccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:batch/account:Account", id, state, "", opts...)
 }
 
 type accountArgs struct {

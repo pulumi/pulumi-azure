@@ -49,7 +49,7 @@ import (
 //				return err
 //			}
 //			_, err = network.NewIPGroupCIDR(ctx, "example", &network.IPGroupCIDRArgs{
-//				IpGroupId: exampleIPGroup.ID().ToIDOutput().ToStringOutput(),
+//				IpGroupId: exampleIPGroup.ID(),
 //				Cidr:      pulumi.String("10.10.10.0/24"),
 //			})
 //			if err != nil {
@@ -148,6 +148,12 @@ type IPGroupCIDRState struct {
 
 func (IPGroupCIDRState) ElementType() reflect.Type {
 	return reflect.TypeOf((*ipgroupCIDRState)(nil)).Elem()
+}
+
+// IPGroupCIDRExists checks whether an existing IPGroupCIDR resource with the given ID exists.
+func IPGroupCIDRExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IPGroupCIDRState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/iPGroupCIDR:IPGroupCIDR", id, state, "", opts...)
 }
 
 type ipgroupCIDRArgs struct {

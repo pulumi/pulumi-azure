@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -148,6 +148,12 @@ type DataConnectorAzureActiveDirectoryState struct {
 
 func (DataConnectorAzureActiveDirectoryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataConnectorAzureActiveDirectoryState)(nil)).Elem()
+}
+
+// DataConnectorAzureActiveDirectoryExists checks whether an existing DataConnectorAzureActiveDirectory resource with the given ID exists.
+func DataConnectorAzureActiveDirectoryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataConnectorAzureActiveDirectoryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/dataConnectorAzureActiveDirectory:DataConnectorAzureActiveDirectory", id, state, "", opts...)
 }
 
 type dataConnectorAzureActiveDirectoryArgs struct {

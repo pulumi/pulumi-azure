@@ -58,7 +58,7 @@ import (
 //				return err
 //			}
 //			_, err = containerservice.NewClusterDeploymentSafeguard(ctx, "example", &containerservice.ClusterDeploymentSafeguardArgs{
-//				KubernetesClusterId: exampleKubernetesCluster.ID().ToIDOutput().ToStringOutput(),
+//				KubernetesClusterId: exampleKubernetesCluster.ID(),
 //				Level:               pulumi.String("Enforce"),
 //				ExcludedNamespaces: pulumi.StringArray{
 //					pulumi.String("my-app-namespace"),
@@ -161,6 +161,12 @@ type ClusterDeploymentSafeguardState struct {
 
 func (ClusterDeploymentSafeguardState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clusterDeploymentSafeguardState)(nil)).Elem()
+}
+
+// ClusterDeploymentSafeguardExists checks whether an existing ClusterDeploymentSafeguard resource with the given ID exists.
+func ClusterDeploymentSafeguardExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClusterDeploymentSafeguardState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/clusterDeploymentSafeguard:ClusterDeploymentSafeguard", id, state, "", opts...)
 }
 
 type clusterDeploymentSafeguardArgs struct {

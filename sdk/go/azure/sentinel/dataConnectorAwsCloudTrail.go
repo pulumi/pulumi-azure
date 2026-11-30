@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -146,6 +146,12 @@ type DataConnectorAwsCloudTrailState struct {
 
 func (DataConnectorAwsCloudTrailState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataConnectorAwsCloudTrailState)(nil)).Elem()
+}
+
+// DataConnectorAwsCloudTrailExists checks whether an existing DataConnectorAwsCloudTrail resource with the given ID exists.
+func DataConnectorAwsCloudTrailExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataConnectorAwsCloudTrailState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/dataConnectorAwsCloudTrail:DataConnectorAwsCloudTrail", id, state, "", opts...)
 }
 
 type dataConnectorAwsCloudTrailArgs struct {

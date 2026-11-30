@@ -60,7 +60,7 @@ import (
 //			_, err = backup.NewContainerStorageAccount(ctx, "container", &backup.ContainerStorageAccountArgs{
 //				ResourceGroupName: example.Name,
 //				RecoveryVaultName: vault.Name,
-//				StorageAccountId:  sa.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId:  sa.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -155,6 +155,12 @@ type ContainerStorageAccountState struct {
 
 func (ContainerStorageAccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*containerStorageAccountState)(nil)).Elem()
+}
+
+// ContainerStorageAccountExists checks whether an existing ContainerStorageAccount resource with the given ID exists.
+func ContainerStorageAccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ContainerStorageAccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:backup/containerStorageAccount:ContainerStorageAccount", id, state, "", opts...)
 }
 
 type containerStorageAccountArgs struct {

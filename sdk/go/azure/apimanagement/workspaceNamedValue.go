@@ -49,7 +49,7 @@ import (
 //			}
 //			exampleWorkspace, err := apimanagement.NewWorkspace(ctx, "example", &apimanagement.WorkspaceArgs{
 //				Name:            pulumi.String("example-workspace"),
-//				ApiManagementId: exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId: exampleService.ID(),
 //				DisplayName:     pulumi.String("ExampleWorkspace"),
 //			})
 //			if err != nil {
@@ -57,7 +57,7 @@ import (
 //			}
 //			_, err = apimanagement.NewWorkspaceNamedValue(ctx, "example", &apimanagement.WorkspaceNamedValueArgs{
 //				Name:                     pulumi.String("example-named-value"),
-//				ApiManagementWorkspaceId: exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementWorkspaceId: exampleWorkspace.ID(),
 //				DisplayName:              pulumi.String("ExampleProperty"),
 //				Value:                    pulumi.String("Example Value"),
 //				Tags: pulumi.StringArray{
@@ -204,6 +204,12 @@ type WorkspaceNamedValueState struct {
 
 func (WorkspaceNamedValueState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workspaceNamedValueState)(nil)).Elem()
+}
+
+// WorkspaceNamedValueExists checks whether an existing WorkspaceNamedValue resource with the given ID exists.
+func WorkspaceNamedValueExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkspaceNamedValueState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/workspaceNamedValue:WorkspaceNamedValue", id, state, "", opts...)
 }
 
 type workspaceNamedValueArgs struct {

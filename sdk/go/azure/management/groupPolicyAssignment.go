@@ -40,7 +40,7 @@ import (
 //				PolicyType:        pulumi.String("Custom"),
 //				Mode:              pulumi.String("All"),
 //				DisplayName:       pulumi.String("my-policy-definition"),
-//				ManagementGroupId: example.ID().ToIDOutput().ToStringOutput(),
+//				ManagementGroupId: example.ID(),
 //				PolicyRule: pulumi.String(` {
 //	    "if": {
 //	      "not": {
@@ -61,8 +61,8 @@ import (
 //			}
 //			_, err = management.NewGroupPolicyAssignment(ctx, "example", &management.GroupPolicyAssignmentArgs{
 //				Name:               pulumi.String("example-policy"),
-//				PolicyDefinitionId: exampleDefinition.ID().ToIDOutput().ToStringOutput(),
-//				ManagementGroupId:  example.ID().ToIDOutput().ToStringOutput(),
+//				PolicyDefinitionId: exampleDefinition.ID(),
+//				ManagementGroupId:  example.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -225,6 +225,12 @@ type GroupPolicyAssignmentState struct {
 
 func (GroupPolicyAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*groupPolicyAssignmentState)(nil)).Elem()
+}
+
+// GroupPolicyAssignmentExists checks whether an existing GroupPolicyAssignment resource with the given ID exists.
+func GroupPolicyAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GroupPolicyAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:management/groupPolicyAssignment:GroupPolicyAssignment", id, state, "", opts...)
 }
 
 type groupPolicyAssignmentArgs struct {

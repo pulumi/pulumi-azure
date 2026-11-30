@@ -51,7 +51,7 @@ import (
 //			}
 //			exampleDataLakeGen2Filesystem, err := storage.NewDataLakeGen2Filesystem(ctx, "example", &storage.DataLakeGen2FilesystemArgs{
 //				Name:             pulumi.String("example"),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -60,7 +60,7 @@ import (
 //				Name:                            pulumi.String("example"),
 //				ResourceGroupName:               example.Name,
 //				Location:                        example.Location,
-//				StorageDataLakeGen2FilesystemId: exampleDataLakeGen2Filesystem.ID().ToIDOutput().ToStringOutput(),
+//				StorageDataLakeGen2FilesystemId: exampleDataLakeGen2Filesystem.ID(),
 //				SqlAdministratorLogin:           pulumi.String("sqladminuser"),
 //				SqlAdministratorLoginPassword:   pulumi.String("H@Sh1CoR3!"),
 //				Identity: &synapse.WorkspaceIdentityArgs{
@@ -72,7 +72,7 @@ import (
 //			}
 //			_, err = synapse.NewFirewallRule(ctx, "example", &synapse.FirewallRuleArgs{
 //				Name:               pulumi.String("AllowAll"),
-//				SynapseWorkspaceId: exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				SynapseWorkspaceId: exampleWorkspace.ID(),
 //				StartIpAddress:     pulumi.String("0.0.0.0"),
 //				EndIpAddress:       pulumi.String("255.255.255.255"),
 //			})
@@ -179,6 +179,12 @@ type FirewallRuleState struct {
 
 func (FirewallRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*firewallRuleState)(nil)).Elem()
+}
+
+// FirewallRuleExists checks whether an existing FirewallRule resource with the given ID exists.
+func FirewallRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FirewallRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:synapse/firewallRule:FirewallRule", id, state, "", opts...)
 }
 
 type firewallRuleArgs struct {

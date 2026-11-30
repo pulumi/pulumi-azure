@@ -60,9 +60,9 @@ import (
 //			_, err = loganalytics.NewLinkedStorageAccount(ctx, "example", &loganalytics.LinkedStorageAccountArgs{
 //				DataSourceType:    pulumi.String("CustomLogs"),
 //				ResourceGroupName: example.Name,
-//				WorkspaceId:       exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:       exampleAnalyticsWorkspace.ID(),
 //				StorageAccountIds: pulumi.StringArray{
-//					exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//					exampleAccount.ID(),
 //				},
 //			})
 //			if err != nil {
@@ -166,6 +166,12 @@ type LinkedStorageAccountState struct {
 
 func (LinkedStorageAccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedStorageAccountState)(nil)).Elem()
+}
+
+// LinkedStorageAccountExists checks whether an existing LinkedStorageAccount resource with the given ID exists.
+func LinkedStorageAccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedStorageAccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:loganalytics/linkedStorageAccount:LinkedStorageAccount", id, state, "", opts...)
 }
 
 type linkedStorageAccountArgs struct {

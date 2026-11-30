@@ -61,7 +61,7 @@ import (
 //			}
 //			_, err = chaosstudio.NewTarget(ctx, "example", &chaosstudio.TargetArgs{
 //				Location:         exampleResourceGroup.Location,
-//				TargetResourceId: example.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId: example.ID(),
 //				TargetType:       pulumi.String("example-value"),
 //			})
 //			if err != nil {
@@ -149,6 +149,12 @@ type TargetState struct {
 
 func (TargetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*targetState)(nil)).Elem()
+}
+
+// TargetExists checks whether an existing Target resource with the given ID exists.
+func TargetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TargetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:chaosstudio/target:Target", id, state, "", opts...)
 }
 
 type targetArgs struct {

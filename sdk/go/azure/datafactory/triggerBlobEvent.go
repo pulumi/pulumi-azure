@@ -47,7 +47,7 @@ import (
 //			}
 //			examplePipeline, err := datafactory.NewPipeline(ctx, "example", &datafactory.PipelineArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -64,8 +64,8 @@ import (
 //			}
 //			_, err = datafactory.NewTriggerBlobEvent(ctx, "example", &datafactory.TriggerBlobEventArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
+//				StorageAccountId: exampleAccount.ID(),
 //				Events: pulumi.StringArray{
 //					pulumi.String("Microsoft.Storage.BlobCreated"),
 //					pulumi.String("Microsoft.Storage.BlobDeleted"),
@@ -240,6 +240,12 @@ type TriggerBlobEventState struct {
 
 func (TriggerBlobEventState) ElementType() reflect.Type {
 	return reflect.TypeOf((*triggerBlobEventState)(nil)).Elem()
+}
+
+// TriggerBlobEventExists checks whether an existing TriggerBlobEvent resource with the given ID exists.
+func TriggerBlobEventExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TriggerBlobEventState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/triggerBlobEvent:TriggerBlobEvent", id, state, "", opts...)
 }
 
 type triggerBlobEventArgs struct {

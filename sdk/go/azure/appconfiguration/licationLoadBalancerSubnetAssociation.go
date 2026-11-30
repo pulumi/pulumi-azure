@@ -80,8 +80,8 @@ import (
 //			}
 //			_, err = appconfiguration.NewLicationLoadBalancerSubnetAssociation(ctx, "example", &appconfiguration.LicationLoadBalancerSubnetAssociationArgs{
 //				Name:                      pulumi.String("example"),
-//				ApplicationLoadBalancerId: exampleLicationLoadBalancer.ID().ToIDOutput().ToStringOutput(),
-//				SubnetId:                  exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationLoadBalancerId: exampleLicationLoadBalancer.ID(),
+//				SubnetId:                  exampleSubnet.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -184,6 +184,12 @@ type LicationLoadBalancerSubnetAssociationState struct {
 
 func (LicationLoadBalancerSubnetAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*licationLoadBalancerSubnetAssociationState)(nil)).Elem()
+}
+
+// LicationLoadBalancerSubnetAssociationExists checks whether an existing LicationLoadBalancerSubnetAssociation resource with the given ID exists.
+func LicationLoadBalancerSubnetAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LicationLoadBalancerSubnetAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appconfiguration/licationLoadBalancerSubnetAssociation:LicationLoadBalancerSubnetAssociation", id, state, "", opts...)
 }
 
 type licationLoadBalancerSubnetAssociationArgs struct {

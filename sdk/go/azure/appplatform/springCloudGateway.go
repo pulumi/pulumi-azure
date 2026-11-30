@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudGateway(ctx, "example", &appplatform.SpringCloudGatewayArgs{
 //				Name:                       pulumi.String("default"),
-//				SpringCloudServiceId:       exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId:       exampleSpringCloudService.ID(),
 //				HttpsOnly:                  pulumi.Bool(false),
 //				PublicNetworkAccessEnabled: pulumi.Bool(true),
 //				InstanceCount:              pulumi.Int(2),
@@ -272,6 +272,12 @@ type SpringCloudGatewayState struct {
 
 func (SpringCloudGatewayState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudGatewayState)(nil)).Elem()
+}
+
+// SpringCloudGatewayExists checks whether an existing SpringCloudGateway resource with the given ID exists.
+func SpringCloudGatewayExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudGatewayState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudGateway:SpringCloudGateway", id, state, "", opts...)
 }
 
 type springCloudGatewayArgs struct {

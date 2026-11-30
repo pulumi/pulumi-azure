@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = compute.NewCapacityReservation(ctx, "example", &compute.CapacityReservationArgs{
 //				Name:                       pulumi.String("example-capacity-reservation"),
-//				CapacityReservationGroupId: exampleCapacityReservationGroup.ID().ToIDOutput().ToStringOutput(),
+//				CapacityReservationGroupId: exampleCapacityReservationGroup.ID(),
 //				Sku: &compute.CapacityReservationSkuArgs{
 //					Name:     pulumi.String("Standard_D2s_v3"),
 //					Capacity: pulumi.Int(1),
@@ -153,6 +153,12 @@ type CapacityReservationState struct {
 
 func (CapacityReservationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*capacityReservationState)(nil)).Elem()
+}
+
+// CapacityReservationExists checks whether an existing CapacityReservation resource with the given ID exists.
+func CapacityReservationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CapacityReservationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/capacityReservation:CapacityReservation", id, state, "", opts...)
 }
 
 type capacityReservationArgs struct {

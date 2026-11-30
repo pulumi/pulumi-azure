@@ -60,23 +60,23 @@ import (
 //			}
 //			exampleNetworkManagerNetworkGroup, err := network.NewNetworkManagerNetworkGroup(ctx, "example", &network.NetworkManagerNetworkGroupArgs{
 //				Name:             pulumi.String("example-network-group"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleNetworkManagerSecurityAdminConfiguration, err := network.NewNetworkManagerSecurityAdminConfiguration(ctx, "example", &network.NetworkManagerSecurityAdminConfigurationArgs{
 //				Name:             pulumi.String("example-admin-conf"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = network.NewNetworkManagerAdminRuleCollection(ctx, "example", &network.NetworkManagerAdminRuleCollectionArgs{
 //				Name:                         pulumi.String("example-admin-rule-collection"),
-//				SecurityAdminConfigurationId: exampleNetworkManagerSecurityAdminConfiguration.ID().ToIDOutput().ToStringOutput(),
+//				SecurityAdminConfigurationId: exampleNetworkManagerSecurityAdminConfiguration.ID(),
 //				NetworkGroupIds: pulumi.StringArray{
-//					exampleNetworkManagerNetworkGroup.ID().ToIDOutput().ToStringOutput(),
+//					exampleNetworkManagerNetworkGroup.ID(),
 //				},
 //			})
 //			if err != nil {
@@ -174,6 +174,12 @@ type NetworkManagerAdminRuleCollectionState struct {
 
 func (NetworkManagerAdminRuleCollectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkManagerAdminRuleCollectionState)(nil)).Elem()
+}
+
+// NetworkManagerAdminRuleCollectionExists checks whether an existing NetworkManagerAdminRuleCollection resource with the given ID exists.
+func NetworkManagerAdminRuleCollectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkManagerAdminRuleCollectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkManagerAdminRuleCollection:NetworkManagerAdminRuleCollection", id, state, "", opts...)
 }
 
 type networkManagerAdminRuleCollectionArgs struct {

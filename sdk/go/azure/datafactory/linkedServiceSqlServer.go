@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceSqlServer(ctx, "example", &datafactory.LinkedServiceSqlServerArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("Integrated Security=False;Data Source=test;Initial Catalog=test;User ID=test;Password=test"),
 //			})
 //			if err != nil {
@@ -106,15 +106,15 @@ import (
 //			}
 //			exampleLinkedServiceKeyVault, err := datafactory.NewLinkedServiceKeyVault(ctx, "example", &datafactory.LinkedServiceKeyVaultArgs{
 //				Name:          pulumi.String("kvlink"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
-//				KeyVaultId:    exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
+//				KeyVaultId:    exampleKeyVault.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = datafactory.NewLinkedServiceSqlServer(ctx, "example", &datafactory.LinkedServiceSqlServerArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("Integrated Security=False;Data Source=test;Initial Catalog=test;User ID=test;"),
 //				KeyVaultPassword: &datafactory.LinkedServiceSqlServerKeyVaultPasswordArgs{
 //					LinkedServiceName: exampleLinkedServiceKeyVault.Name,
@@ -248,6 +248,12 @@ type LinkedServiceSqlServerState struct {
 
 func (LinkedServiceSqlServerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceSqlServerState)(nil)).Elem()
+}
+
+// LinkedServiceSqlServerExists checks whether an existing LinkedServiceSqlServer resource with the given ID exists.
+func LinkedServiceSqlServerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceSqlServerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceSqlServer:LinkedServiceSqlServer", id, state, "", opts...)
 }
 
 type linkedServiceSqlServerArgs struct {

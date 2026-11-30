@@ -68,7 +68,7 @@ import (
 //			protection_container, err := backup.NewContainerStorageAccount(ctx, "protection-container", &backup.ContainerStorageAccountArgs{
 //				ResourceGroupName: example.Name,
 //				RecoveryVaultName: vault.Name,
-//				StorageAccountId:  sa.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId:  sa.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -93,7 +93,7 @@ import (
 //				RecoveryVaultName:      vault.Name,
 //				SourceStorageAccountId: protection_container.StorageAccountId,
 //				SourceFileShareName:    exampleShare.Name,
-//				BackupPolicyId:         examplePolicyFileShare.ID().ToIDOutput().ToStringOutput(),
+//				BackupPolicyId:         examplePolicyFileShare.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -206,6 +206,12 @@ type ProtectedFileShareState struct {
 
 func (ProtectedFileShareState) ElementType() reflect.Type {
 	return reflect.TypeOf((*protectedFileShareState)(nil)).Elem()
+}
+
+// ProtectedFileShareExists checks whether an existing ProtectedFileShare resource with the given ID exists.
+func ProtectedFileShareExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProtectedFileShareState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:backup/protectedFileShare:ProtectedFileShare", id, state, "", opts...)
 }
 
 type protectedFileShareArgs struct {

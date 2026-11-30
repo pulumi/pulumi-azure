@@ -52,7 +52,7 @@ import (
 //			}
 //			_, err = containerservice.NewRegistryCacheRule(ctx, "cache_rule", &containerservice.RegistryCacheRuleArgs{
 //				Name:                pulumi.String("cacherule"),
-//				ContainerRegistryId: acr.ID().ToIDOutput().ToStringOutput(),
+//				ContainerRegistryId: acr.ID(),
 //				TargetRepo:          pulumi.String("target"),
 //				SourceRepo:          pulumi.String("docker.io/hello-world"),
 //				CredentialSetId: acr.ID().ApplyT(func(id pulumi.ID) (string, error) {
@@ -163,6 +163,12 @@ type RegistryCacheRuleState struct {
 
 func (RegistryCacheRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*registryCacheRuleState)(nil)).Elem()
+}
+
+// RegistryCacheRuleExists checks whether an existing RegistryCacheRule resource with the given ID exists.
+func RegistryCacheRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RegistryCacheRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/registryCacheRule:RegistryCacheRule", id, state, "", opts...)
 }
 
 type registryCacheRuleArgs struct {

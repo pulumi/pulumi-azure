@@ -51,16 +51,16 @@ import (
 //			}
 //			exampleSpringCloudGateway, err := appplatform.NewSpringCloudGateway(ctx, "example", &appplatform.SpringCloudGatewayArgs{
 //				Name:                 pulumi.String("default"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleSpringCloudApiPortal, err := appplatform.NewSpringCloudApiPortal(ctx, "example", &appplatform.SpringCloudApiPortalArgs{
 //				Name:                 pulumi.String("default"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //				GatewayIds: pulumi.StringArray{
-//					exampleSpringCloudGateway.ID().ToIDOutput().ToStringOutput(),
+//					exampleSpringCloudGateway.ID(),
 //				},
 //			})
 //			if err != nil {
@@ -68,7 +68,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudApiPortalCustomDomain(ctx, "example", &appplatform.SpringCloudApiPortalCustomDomainArgs{
 //				Name:                   pulumi.String("example.com"),
-//				SpringCloudApiPortalId: exampleSpringCloudApiPortal.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudApiPortalId: exampleSpringCloudApiPortal.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -149,6 +149,12 @@ type SpringCloudApiPortalCustomDomainState struct {
 
 func (SpringCloudApiPortalCustomDomainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudApiPortalCustomDomainState)(nil)).Elem()
+}
+
+// SpringCloudApiPortalCustomDomainExists checks whether an existing SpringCloudApiPortalCustomDomain resource with the given ID exists.
+func SpringCloudApiPortalCustomDomainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudApiPortalCustomDomainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudApiPortalCustomDomain:SpringCloudApiPortalCustomDomain", id, state, "", opts...)
 }
 
 type springCloudApiPortalCustomDomainArgs struct {

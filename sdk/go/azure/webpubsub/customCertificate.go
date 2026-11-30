@@ -109,7 +109,7 @@ import (
 //			}
 //			exampleCertificate, err := keyvault.NewCertificate(ctx, "example", &keyvault.CertificateArgs{
 //				Name:       pulumi.String("imported-cert"),
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				Certificate: &keyvault.CertificateCertificateArgs{
 //					Contents: invokeFilebase64.Result.(pulumi.String),
 //					Password: pulumi.String(""),
@@ -121,7 +121,7 @@ import (
 //			_, err = webpubsub.NewCustomCertificate(ctx, "test", &webpubsub.CustomCertificateArgs{
 //				Name:                pulumi.String("example-cert"),
 //				WebPubsubId:         exampleWebPubsubService.Id,
-//				CustomCertificateId: exampleCertificate.ID().ToIDOutput().ToStringOutput(),
+//				CustomCertificateId: exampleCertificate.ID(),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleAzurermKeyVaultAccessPolicy,
 //			}))
@@ -232,6 +232,12 @@ type CustomCertificateState struct {
 
 func (CustomCertificateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*customCertificateState)(nil)).Elem()
+}
+
+// CustomCertificateExists checks whether an existing CustomCertificate resource with the given ID exists.
+func CustomCertificateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CustomCertificateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:webpubsub/customCertificate:CustomCertificate", id, state, "", opts...)
 }
 
 type customCertificateArgs struct {

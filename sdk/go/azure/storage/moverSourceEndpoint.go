@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = storage.NewMoverSourceEndpoint(ctx, "example", &storage.MoverSourceEndpointArgs{
 //				Name:           pulumi.String("example-se"),
-//				StorageMoverId: exampleMover.ID().ToIDOutput().ToStringOutput(),
+//				StorageMoverId: exampleMover.ID(),
 //				Export:         pulumi.String("/"),
 //				Host:           pulumi.String("192.168.0.1"),
 //				NfsVersion:     pulumi.String("NFSv3"),
@@ -158,6 +158,12 @@ type MoverSourceEndpointState struct {
 
 func (MoverSourceEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*moverSourceEndpointState)(nil)).Elem()
+}
+
+// MoverSourceEndpointExists checks whether an existing MoverSourceEndpoint resource with the given ID exists.
+func MoverSourceEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MoverSourceEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/moverSourceEndpoint:MoverSourceEndpoint", id, state, "", opts...)
 }
 
 type moverSourceEndpointArgs struct {

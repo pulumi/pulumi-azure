@@ -73,7 +73,7 @@ import (
 //				return err
 //			}
 //			_, err = streamanalytics.NewJobStorageAccount(ctx, "example", &streamanalytics.JobStorageAccountArgs{
-//				StreamAnalyticsJobId: exampleJob.ID().ToIDOutput().ToStringOutput(),
+//				StreamAnalyticsJobId: exampleJob.ID(),
 //				StorageAccountName:   exampleAccount.Name,
 //				AuthenticationMode:   pulumi.String("Msi"),
 //			})
@@ -176,6 +176,12 @@ type JobStorageAccountState struct {
 
 func (JobStorageAccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*jobStorageAccountState)(nil)).Elem()
+}
+
+// JobStorageAccountExists checks whether an existing JobStorageAccount resource with the given ID exists.
+func JobStorageAccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *JobStorageAccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:streamanalytics/jobStorageAccount:JobStorageAccount", id, state, "", opts...)
 }
 
 type jobStorageAccountArgs struct {

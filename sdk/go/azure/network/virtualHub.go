@@ -48,7 +48,7 @@ import (
 //				Name:              pulumi.String("example-virtualhub"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualWanId:      exampleVirtualWan.ID().ToIDOutput().ToStringOutput(),
+//				VirtualWanId:      exampleVirtualWan.ID(),
 //				AddressPrefix:     pulumi.String("10.0.0.0/23"),
 //			})
 //			if err != nil {
@@ -203,6 +203,12 @@ type VirtualHubState struct {
 
 func (VirtualHubState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualHubState)(nil)).Elem()
+}
+
+// VirtualHubExists checks whether an existing VirtualHub resource with the given ID exists.
+func VirtualHubExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualHubState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/virtualHub:VirtualHub", id, state, "", opts...)
 }
 
 type virtualHubArgs struct {

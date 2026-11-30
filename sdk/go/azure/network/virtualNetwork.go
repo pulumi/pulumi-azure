@@ -74,7 +74,7 @@ import (
 //						AddressPrefixes: pulumi.StringArray{
 //							pulumi.String("10.0.2.0/24"),
 //						},
-//						SecurityGroup: exampleNetworkSecurityGroup.ID().ToIDOutput().ToStringOutput(),
+//						SecurityGroup: exampleNetworkSecurityGroup.ID(),
 //					},
 //				},
 //				Tags: pulumi.StringMap{
@@ -281,6 +281,12 @@ type VirtualNetworkState struct {
 
 func (VirtualNetworkState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualNetworkState)(nil)).Elem()
+}
+
+// VirtualNetworkExists checks whether an existing VirtualNetwork resource with the given ID exists.
+func VirtualNetworkExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualNetworkState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/virtualNetwork:VirtualNetwork", id, state, "", opts...)
 }
 
 type virtualNetworkArgs struct {

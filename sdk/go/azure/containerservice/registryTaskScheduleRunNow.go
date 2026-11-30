@@ -47,7 +47,7 @@ import (
 //			}
 //			exampleRegistryTask, err := containerservice.NewRegistryTask(ctx, "example", &containerservice.RegistryTaskArgs{
 //				Name:                pulumi.String("example-task"),
-//				ContainerRegistryId: exampleRegistry.ID().ToIDOutput().ToStringOutput(),
+//				ContainerRegistryId: exampleRegistry.ID(),
 //				Platform: &containerservice.RegistryTaskPlatformArgs{
 //					Os: pulumi.String("Linux"),
 //				},
@@ -64,7 +64,7 @@ import (
 //				return err
 //			}
 //			_, err = containerservice.NewRegistryTaskScheduleRunNow(ctx, "example", &containerservice.RegistryTaskScheduleRunNowArgs{
-//				ContainerRegistryTaskId: exampleRegistryTask.ID().ToIDOutput().ToStringOutput(),
+//				ContainerRegistryTaskId: exampleRegistryTask.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -132,6 +132,12 @@ type RegistryTaskScheduleRunNowState struct {
 
 func (RegistryTaskScheduleRunNowState) ElementType() reflect.Type {
 	return reflect.TypeOf((*registryTaskScheduleRunNowState)(nil)).Elem()
+}
+
+// RegistryTaskScheduleRunNowExists checks whether an existing RegistryTaskScheduleRunNow resource with the given ID exists.
+func RegistryTaskScheduleRunNowExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RegistryTaskScheduleRunNowState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/registryTaskScheduleRunNow:RegistryTaskScheduleRunNow", id, state, "", opts...)
 }
 
 type registryTaskScheduleRunNowArgs struct {

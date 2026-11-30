@@ -85,7 +85,7 @@ import (
 //				Name:                  pulumi.String("output-to-cosmosdb"),
 //				StreamAnalyticsJobId:  example.Id(),
 //				CosmosdbAccountKey:    exampleAccount.PrimaryKey,
-//				CosmosdbSqlDatabaseId: exampleSqlDatabase.ID().ToIDOutput().ToStringOutput(),
+//				CosmosdbSqlDatabaseId: exampleSqlDatabase.ID(),
 //				ContainerName:         exampleSqlContainer.Name,
 //				DocumentId:            pulumi.String("exampledocumentid"),
 //			})
@@ -221,6 +221,12 @@ type OutputCosmosdbState struct {
 
 func (OutputCosmosdbState) ElementType() reflect.Type {
 	return reflect.TypeOf((*outputCosmosdbState)(nil)).Elem()
+}
+
+// OutputCosmosdbExists checks whether an existing OutputCosmosdb resource with the given ID exists.
+func OutputCosmosdbExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OutputCosmosdbState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:streamanalytics/outputCosmosdb:OutputCosmosdb", id, state, "", opts...)
 }
 
 type outputCosmosdbArgs struct {

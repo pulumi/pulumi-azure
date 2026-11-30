@@ -71,10 +71,10 @@ import (
 //			}
 //			_, err = network.NewTrafficManagerAzureEndpoint(ctx, "example", &network.TrafficManagerAzureEndpointArgs{
 //				Name:               pulumi.String("example-endpoint"),
-//				ProfileId:          exampleTrafficManagerProfile.ID().ToIDOutput().ToStringOutput(),
+//				ProfileId:          exampleTrafficManagerProfile.ID(),
 //				AlwaysServeEnabled: pulumi.Bool(true),
 //				Weight:             pulumi.Int(100),
-//				TargetResourceId:   examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId:   examplePublicIp.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -207,6 +207,12 @@ type TrafficManagerAzureEndpointState struct {
 
 func (TrafficManagerAzureEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*trafficManagerAzureEndpointState)(nil)).Elem()
+}
+
+// TrafficManagerAzureEndpointExists checks whether an existing TrafficManagerAzureEndpoint resource with the given ID exists.
+func TrafficManagerAzureEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TrafficManagerAzureEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/trafficManagerAzureEndpoint:TrafficManagerAzureEndpoint", id, state, "", opts...)
 }
 
 type trafficManagerAzureEndpointArgs struct {

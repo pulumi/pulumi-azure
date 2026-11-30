@@ -60,7 +60,7 @@ import (
 //			}
 //			exampleNetworkManagerNetworkGroup, err := network.NewNetworkManagerNetworkGroup(ctx, "example", &network.NetworkManagerNetworkGroupArgs{
 //				Name:             pulumi.String("example-group"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //				Description:      pulumi.String("example network group"),
 //			})
 //			if err != nil {
@@ -79,8 +79,8 @@ import (
 //			}
 //			_, err = network.NewNetworkManagerStaticMember(ctx, "example", &network.NetworkManagerStaticMemberArgs{
 //				Name:                   pulumi.String("example-nmsm"),
-//				NetworkGroupId:         exampleNetworkManagerNetworkGroup.ID().ToIDOutput().ToStringOutput(),
-//				TargetVirtualNetworkId: exampleVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				NetworkGroupId:         exampleNetworkManagerNetworkGroup.ID(),
+//				TargetVirtualNetworkId: exampleVirtualNetwork.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -183,6 +183,12 @@ type NetworkManagerStaticMemberState struct {
 
 func (NetworkManagerStaticMemberState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkManagerStaticMemberState)(nil)).Elem()
+}
+
+// NetworkManagerStaticMemberExists checks whether an existing NetworkManagerStaticMember resource with the given ID exists.
+func NetworkManagerStaticMemberExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkManagerStaticMemberState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkManagerStaticMember:NetworkManagerStaticMember", id, state, "", opts...)
 }
 
 type networkManagerStaticMemberArgs struct {

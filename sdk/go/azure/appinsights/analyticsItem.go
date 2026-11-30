@@ -47,7 +47,7 @@ import (
 //			}
 //			_, err = appinsights.NewAnalyticsItem(ctx, "example", &appinsights.AnalyticsItemArgs{
 //				Name:                  pulumi.String("testquery"),
-//				ApplicationInsightsId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationInsightsId: exampleInsights.ID(),
 //				Content:               pulumi.String("requests //simple example query"),
 //				Scope:                 pulumi.String("shared"),
 //				Type:                  pulumi.String("query"),
@@ -191,6 +191,12 @@ type AnalyticsItemState struct {
 
 func (AnalyticsItemState) ElementType() reflect.Type {
 	return reflect.TypeOf((*analyticsItemState)(nil)).Elem()
+}
+
+// AnalyticsItemExists checks whether an existing AnalyticsItem resource with the given ID exists.
+func AnalyticsItemExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AnalyticsItemState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appinsights/analyticsItem:AnalyticsItem", id, state, "", opts...)
 }
 
 type analyticsItemArgs struct {

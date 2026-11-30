@@ -73,7 +73,7 @@ import (
 //			json0 := string(tmpJSON0)
 //			_, err = healthcare.NewMedtechService(ctx, "example", &healthcare.MedtechServiceArgs{
 //				Name:        pulumi.String("examplemed"),
-//				WorkspaceId: exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleWorkspace.ID(),
 //				Location:    pulumi.String("east us"),
 //				Identity: &healthcare.MedtechServiceIdentityArgs{
 //					Type: pulumi.String("SystemAssigned"),
@@ -217,6 +217,12 @@ type MedtechServiceState struct {
 
 func (MedtechServiceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*medtechServiceState)(nil)).Elem()
+}
+
+// MedtechServiceExists checks whether an existing MedtechService resource with the given ID exists.
+func MedtechServiceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MedtechServiceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:healthcare/medtechService:MedtechService", id, state, "", opts...)
 }
 
 type medtechServiceArgs struct {

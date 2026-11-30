@@ -72,7 +72,7 @@ import (
 //				Name:                  pulumi.String("exampletoken"),
 //				ContainerRegistryName: exampleRegistry.Name,
 //				ResourceGroupName:     example.Name,
-//				ScopeMapId:            exampleRegistryScopeMap.ID().ToIDOutput().ToStringOutput(),
+//				ScopeMapId:            exampleRegistryScopeMap.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -178,6 +178,12 @@ type RegistryTokenState struct {
 
 func (RegistryTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*registryTokenState)(nil)).Elem()
+}
+
+// RegistryTokenExists checks whether an existing RegistryToken resource with the given ID exists.
+func RegistryTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RegistryTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/registryToken:RegistryToken", id, state, "", opts...)
 }
 
 type registryTokenArgs struct {

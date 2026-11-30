@@ -52,7 +52,7 @@ import (
 //			}
 //			_, err = cosmosdb.NewPostgresqlNodeConfiguration(ctx, "example", &cosmosdb.PostgresqlNodeConfigurationArgs{
 //				Name:      pulumi.String("array_nulls"),
-//				ClusterId: examplePostgresqlCluster.ID().ToIDOutput().ToStringOutput(),
+//				ClusterId: examplePostgresqlCluster.ID(),
 //				Value:     pulumi.String("on"),
 //			})
 //			if err != nil {
@@ -144,6 +144,12 @@ type PostgresqlNodeConfigurationState struct {
 
 func (PostgresqlNodeConfigurationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*postgresqlNodeConfigurationState)(nil)).Elem()
+}
+
+// PostgresqlNodeConfigurationExists checks whether an existing PostgresqlNodeConfiguration resource with the given ID exists.
+func PostgresqlNodeConfigurationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PostgresqlNodeConfigurationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/postgresqlNodeConfiguration:PostgresqlNodeConfiguration", id, state, "", opts...)
 }
 
 type postgresqlNodeConfigurationArgs struct {

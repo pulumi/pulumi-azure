@@ -219,8 +219,8 @@ import (
 //				return err
 //			}
 //			exampleSubnetNetworkSecurityGroupAssociation, err := network.NewSubnetNetworkSecurityGroupAssociation(ctx, "example", &network.SubnetNetworkSecurityGroupAssociationArgs{
-//				SubnetId:               exampleSubnet.ID().ToIDOutput().ToStringOutput(),
-//				NetworkSecurityGroupId: exampleNetworkSecurityGroup.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:               exampleSubnet.ID(),
+//				NetworkSecurityGroupId: exampleNetworkSecurityGroup.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -237,8 +237,8 @@ import (
 //				return err
 //			}
 //			exampleSubnetRouteTableAssociation, err := network.NewSubnetRouteTableAssociation(ctx, "example", &network.SubnetRouteTableAssociationArgs{
-//				SubnetId:     exampleSubnet.ID().ToIDOutput().ToStringOutput(),
-//				RouteTableId: exampleRouteTable.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:     exampleSubnet.ID(),
+//				RouteTableId: exampleRouteTable.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -250,7 +250,7 @@ import (
 //				LicenseType:                pulumi.String("BasePrice"),
 //				SkuName:                    pulumi.String("GP_Gen5"),
 //				StorageSizeInGb:            pulumi.Int(32),
-//				SubnetId:                   exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:                   exampleSubnet.ID(),
 //				Vcores:                     pulumi.Int(4),
 //				AdministratorLogin:         pulumi.String("mradministrator"),
 //				AdministratorLoginPassword: pulumi.String("thisIsDog11"),
@@ -411,6 +411,12 @@ type ManagedInstanceSecurityAlertPolicyState struct {
 
 func (ManagedInstanceSecurityAlertPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedInstanceSecurityAlertPolicyState)(nil)).Elem()
+}
+
+// ManagedInstanceSecurityAlertPolicyExists checks whether an existing ManagedInstanceSecurityAlertPolicy resource with the given ID exists.
+func ManagedInstanceSecurityAlertPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedInstanceSecurityAlertPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/managedInstanceSecurityAlertPolicy:ManagedInstanceSecurityAlertPolicy", id, state, "", opts...)
 }
 
 type managedInstanceSecurityAlertPolicyArgs struct {

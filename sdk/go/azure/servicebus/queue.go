@@ -50,7 +50,7 @@ import (
 //			}
 //			_, err = servicebus.NewQueue(ctx, "example", &servicebus.QueueArgs{
 //				Name:                pulumi.String("tfex_servicebus_queue"),
-//				NamespaceId:         exampleNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:         exampleNamespace.ID(),
 //				PartitioningEnabled: pulumi.Bool(true),
 //			})
 //			if err != nil {
@@ -253,6 +253,12 @@ type QueueState struct {
 
 func (QueueState) ElementType() reflect.Type {
 	return reflect.TypeOf((*queueState)(nil)).Elem()
+}
+
+// QueueExists checks whether an existing Queue resource with the given ID exists.
+func QueueExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *QueueState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:servicebus/queue:Queue", id, state, "", opts...)
 }
 
 type queueArgs struct {

@@ -75,7 +75,7 @@ import (
 //				ResourceGroupName:  example.Name,
 //				Location:           example.Location,
 //				VirtualNetworkType: pulumi.String("External"),
-//				BackendSubnetId:    exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				BackendSubnetId:    exampleSubnet.ID(),
 //				Sku: &apimanagement.StandaloneGatewaySkuArgs{
 //					Capacity: pulumi.Int(1),
 //					Name:     pulumi.String("WorkspaceGatewayPremium"),
@@ -197,6 +197,12 @@ type StandaloneGatewayState struct {
 
 func (StandaloneGatewayState) ElementType() reflect.Type {
 	return reflect.TypeOf((*standaloneGatewayState)(nil)).Elem()
+}
+
+// StandaloneGatewayExists checks whether an existing StandaloneGateway resource with the given ID exists.
+func StandaloneGatewayExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StandaloneGatewayState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/standaloneGateway:StandaloneGateway", id, state, "", opts...)
 }
 
 type standaloneGatewayArgs struct {

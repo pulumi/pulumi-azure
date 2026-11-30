@@ -65,7 +65,7 @@ import (
 //				Name:              pulumi.String("example-dms"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				SubnetId:          exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:          exampleSubnet.ID(),
 //				SkuName:           pulumi.String("Standard_1vCores"),
 //			})
 //			if err != nil {
@@ -184,6 +184,12 @@ type ServiceState struct {
 
 func (ServiceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serviceState)(nil)).Elem()
+}
+
+// ServiceExists checks whether an existing Service resource with the given ID exists.
+func ServiceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServiceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:databasemigration/service:Service", id, state, "", opts...)
 }
 
 type serviceArgs struct {

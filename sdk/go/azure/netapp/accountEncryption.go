@@ -93,7 +93,7 @@ import (
 //			}
 //			exampleKey, err := keyvault.NewKey(ctx, "example", &keyvault.KeyArgs{
 //				Name:       pulumi.String("anfencryptionkey"),
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				KeyType:    pulumi.String("RSA"),
 //				KeySize:    pulumi.Int(2048),
 //				KeyOpts: pulumi.StringArray{
@@ -115,7 +115,7 @@ import (
 //				Identity: &netapp.AccountIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						exampleUserAssignedIdentity.ID(),
 //					},
 //				},
 //			})
@@ -123,8 +123,8 @@ import (
 //				return err
 //			}
 //			_, err = netapp.NewAccountEncryption(ctx, "example", &netapp.AccountEncryptionArgs{
-//				NetappAccountId:        exampleAccount.ID().ToIDOutput().ToStringOutput(),
-//				UserAssignedIdentityId: exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//				NetappAccountId:        exampleAccount.ID(),
+//				UserAssignedIdentityId: exampleUserAssignedIdentity.ID(),
 //				EncryptionKey:          exampleKey.VersionlessId,
 //				FederatedClientId:      exampleUserAssignedIdentity.ClientId,
 //			})
@@ -267,6 +267,12 @@ type AccountEncryptionState struct {
 
 func (AccountEncryptionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accountEncryptionState)(nil)).Elem()
+}
+
+// AccountEncryptionExists checks whether an existing AccountEncryption resource with the given ID exists.
+func AccountEncryptionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccountEncryptionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:netapp/accountEncryption:AccountEncryption", id, state, "", opts...)
 }
 
 type accountEncryptionArgs struct {

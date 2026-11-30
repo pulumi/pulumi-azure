@@ -56,7 +56,7 @@ import (
 //				PublicNetworkAccessEnabled: pulumi.Bool(false),
 //				AzureMonitorWorkspaceIntegrations: dashboard.GrafanaAzureMonitorWorkspaceIntegrationArray{
 //					&dashboard.GrafanaAzureMonitorWorkspaceIntegrationArgs{
-//						ResourceId: exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//						ResourceId: exampleWorkspace.ID(),
 //					},
 //				},
 //			})
@@ -64,10 +64,10 @@ import (
 //				return err
 //			}
 //			_, err = dashboard.NewGrafanaManagedPrivateEndpoint(ctx, "example", &dashboard.GrafanaManagedPrivateEndpointArgs{
-//				GrafanaId:             exampleGrafana.ID().ToIDOutput().ToStringOutput(),
+//				GrafanaId:             exampleGrafana.ID(),
 //				Name:                  pulumi.String("example-mpe"),
 //				Location:              exampleGrafana.Location,
-//				PrivateLinkResourceId: exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				PrivateLinkResourceId: exampleWorkspace.ID(),
 //				GroupIds: pulumi.StringArray{
 //					pulumi.String("prometheusMetrics"),
 //				},
@@ -198,6 +198,12 @@ type GrafanaManagedPrivateEndpointState struct {
 
 func (GrafanaManagedPrivateEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*grafanaManagedPrivateEndpointState)(nil)).Elem()
+}
+
+// GrafanaManagedPrivateEndpointExists checks whether an existing GrafanaManagedPrivateEndpoint resource with the given ID exists.
+func GrafanaManagedPrivateEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GrafanaManagedPrivateEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:dashboard/grafanaManagedPrivateEndpoint:GrafanaManagedPrivateEndpoint", id, state, "", opts...)
 }
 
 type grafanaManagedPrivateEndpointArgs struct {

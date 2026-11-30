@@ -54,7 +54,7 @@ import (
 //			}
 //			_, err = keyvault.NewManagedHardwareSecurityModuleRoleDefinition(ctx, "example", &keyvault.ManagedHardwareSecurityModuleRoleDefinitionArgs{
 //				Name:         pulumi.String("7d206142-bf01-11ed-80bc-00155d61ee9e"),
-//				ManagedHsmId: example.ID().ToIDOutput().ToStringOutput(),
+//				ManagedHsmId: example.ID(),
 //				Description:  pulumi.String("desc foo"),
 //				Permissions: keyvault.ManagedHardwareSecurityModuleRoleDefinitionPermissionArray{
 //					&keyvault.ManagedHardwareSecurityModuleRoleDefinitionPermissionArgs{
@@ -167,6 +167,12 @@ type ManagedHardwareSecurityModuleRoleDefinitionState struct {
 
 func (ManagedHardwareSecurityModuleRoleDefinitionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedHardwareSecurityModuleRoleDefinitionState)(nil)).Elem()
+}
+
+// ManagedHardwareSecurityModuleRoleDefinitionExists checks whether an existing ManagedHardwareSecurityModuleRoleDefinition resource with the given ID exists.
+func ManagedHardwareSecurityModuleRoleDefinitionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedHardwareSecurityModuleRoleDefinitionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:keyvault/managedHardwareSecurityModuleRoleDefinition:ManagedHardwareSecurityModuleRoleDefinition", id, state, "", opts...)
 }
 
 type managedHardwareSecurityModuleRoleDefinitionArgs struct {

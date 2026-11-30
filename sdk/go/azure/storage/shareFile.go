@@ -50,7 +50,7 @@ import (
 //			}
 //			exampleShare, err := storage.NewShare(ctx, "example", &storage.ShareArgs{
 //				Name:             pulumi.String("sharename"),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //				Quota:            pulumi.Int(50),
 //			})
 //			if err != nil {
@@ -212,6 +212,12 @@ type ShareFileState struct {
 
 func (ShareFileState) ElementType() reflect.Type {
 	return reflect.TypeOf((*shareFileState)(nil)).Elem()
+}
+
+// ShareFileExists checks whether an existing ShareFile resource with the given ID exists.
+func ShareFileExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ShareFileState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/shareFile:ShareFile", id, state, "", opts...)
 }
 
 type shareFileArgs struct {

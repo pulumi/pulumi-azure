@@ -50,7 +50,7 @@ import (
 //			}
 //			exampleTopic, err := servicebus.NewTopic(ctx, "example", &servicebus.TopicArgs{
 //				Name:                pulumi.String("tfex_servicebus_topic"),
-//				NamespaceId:         exampleNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:         exampleNamespace.ID(),
 //				PartitioningEnabled: pulumi.Bool(true),
 //			})
 //			if err != nil {
@@ -58,7 +58,7 @@ import (
 //			}
 //			_, err = servicebus.NewSubscription(ctx, "example", &servicebus.SubscriptionArgs{
 //				Name:             pulumi.String("tfex_servicebus_subscription"),
-//				TopicId:          exampleTopic.ID().ToIDOutput().ToStringOutput(),
+//				TopicId:          exampleTopic.ID(),
 //				MaxDeliveryCount: pulumi.Int(1),
 //			})
 //			if err != nil {
@@ -230,6 +230,12 @@ type SubscriptionState struct {
 
 func (SubscriptionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*subscriptionState)(nil)).Elem()
+}
+
+// SubscriptionExists checks whether an existing Subscription resource with the given ID exists.
+func SubscriptionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SubscriptionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:eventhub/subscription:Subscription", id, state, "", opts...)
 }
 
 type subscriptionArgs struct {

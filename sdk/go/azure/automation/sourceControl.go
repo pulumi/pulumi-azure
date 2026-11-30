@@ -47,7 +47,7 @@ import (
 //			}
 //			_, err = automation.NewSourceControl(ctx, "example", &automation.SourceControlArgs{
 //				Name:                pulumi.String("example"),
-//				AutomationAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				AutomationAccountId: exampleAccount.ID(),
 //				FolderPath:          pulumi.String("runbook"),
 //				Security: &automation.SourceControlSecurityArgs{
 //					Token:     pulumi.String("ghp_xxx"),
@@ -197,6 +197,12 @@ type SourceControlState struct {
 
 func (SourceControlState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sourceControlState)(nil)).Elem()
+}
+
+// SourceControlExists checks whether an existing SourceControl resource with the given ID exists.
+func SourceControlExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SourceControlState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:automation/sourceControl:SourceControl", id, state, "", opts...)
 }
 
 type sourceControlArgs struct {

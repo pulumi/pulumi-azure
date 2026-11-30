@@ -59,13 +59,13 @@ import (
 //				ResourceGroupName: example.Name,
 //				Severity:          pulumi.String("Sev0"),
 //				ScopeResourceIds: pulumi.StringArray{
-//					exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//					exampleInsights.ID(),
 //				},
 //				Frequency:    pulumi.String("PT1M"),
 //				DetectorType: pulumi.String("FailureAnomaliesDetector"),
 //				ActionGroup: &monitoring.SmartDetectorAlertRuleActionGroupArgs{
 //					Ids: pulumi.StringArray{
-//						exampleActionGroup.ID().ToIDOutput().ToStringOutput(),
+//						exampleActionGroup.ID(),
 //					},
 //				},
 //			})
@@ -218,6 +218,12 @@ type SmartDetectorAlertRuleState struct {
 
 func (SmartDetectorAlertRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*smartDetectorAlertRuleState)(nil)).Elem()
+}
+
+// SmartDetectorAlertRuleExists checks whether an existing SmartDetectorAlertRule resource with the given ID exists.
+func SmartDetectorAlertRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SmartDetectorAlertRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:monitoring/smartDetectorAlertRule:SmartDetectorAlertRule", id, state, "", opts...)
 }
 
 type smartDetectorAlertRuleArgs struct {

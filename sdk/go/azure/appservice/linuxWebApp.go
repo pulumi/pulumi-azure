@@ -50,7 +50,7 @@ import (
 //				Name:              pulumi.String("example"),
 //				ResourceGroupName: example.Name,
 //				Location:          exampleServicePlan.Location,
-//				ServicePlanId:     exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:     exampleServicePlan.ID(),
 //				SiteConfig:        &appservice.LinuxWebAppSiteConfigArgs{},
 //			})
 //			if err != nil {
@@ -408,6 +408,12 @@ type LinuxWebAppState struct {
 
 func (LinuxWebAppState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linuxWebAppState)(nil)).Elem()
+}
+
+// LinuxWebAppExists checks whether an existing LinuxWebApp resource with the given ID exists.
+func LinuxWebAppExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinuxWebAppState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/linuxWebApp:LinuxWebApp", id, state, "", opts...)
 }
 
 type linuxWebAppArgs struct {

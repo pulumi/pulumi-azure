@@ -50,7 +50,7 @@ import (
 //			}
 //			example := systemcenter.GetVirtualMachineManagerInventoryItemsOutput(ctx, systemcenter.GetVirtualMachineManagerInventoryItemsOutputArgs{
 //				InventoryType: pulumi.String("VirtualNetwork"),
-//				SystemCenterVirtualMachineManagerServerId: exampleVirtualMachineManagerServer.ID().ToIDOutput().ToStringOutput(),
+//				SystemCenterVirtualMachineManagerServerId: exampleVirtualMachineManagerServer.ID(),
 //			}, nil)
 //			_, err = systemcenter.NewVirtualMachineManagerVirtualNetwork(ctx, "example", &systemcenter.VirtualMachineManagerVirtualNetworkArgs{
 //				Name:              pulumi.String("example-scvmmvnet"),
@@ -171,6 +171,12 @@ type VirtualMachineManagerVirtualNetworkState struct {
 
 func (VirtualMachineManagerVirtualNetworkState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualMachineManagerVirtualNetworkState)(nil)).Elem()
+}
+
+// VirtualMachineManagerVirtualNetworkExists checks whether an existing VirtualMachineManagerVirtualNetwork resource with the given ID exists.
+func VirtualMachineManagerVirtualNetworkExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualMachineManagerVirtualNetworkState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:systemcenter/virtualMachineManagerVirtualNetwork:VirtualMachineManagerVirtualNetwork", id, state, "", opts...)
 }
 
 type virtualMachineManagerVirtualNetworkArgs struct {

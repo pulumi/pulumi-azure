@@ -69,12 +69,12 @@ import (
 //			}
 //			_, err = iot.NewIotHubDeviceUpdateInstance(ctx, "example", &iot.IotHubDeviceUpdateInstanceArgs{
 //				Name:                  pulumi.String("example"),
-//				DeviceUpdateAccountId: exampleIotHubDeviceUpdateAccount.ID().ToIDOutput().ToStringOutput(),
-//				IothubId:              exampleIoTHub.ID().ToIDOutput().ToStringOutput(),
+//				DeviceUpdateAccountId: exampleIotHubDeviceUpdateAccount.ID(),
+//				IothubId:              exampleIoTHub.ID(),
 //				DiagnosticEnabled:     pulumi.Bool(true),
 //				DiagnosticStorageAccount: &iot.IotHubDeviceUpdateInstanceDiagnosticStorageAccountArgs{
 //					ConnectionString: exampleAccount.PrimaryConnectionString,
-//					Id:               exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//					Id:               exampleAccount.ID(),
 //				},
 //				Tags: pulumi.StringMap{
 //					"key": pulumi.String("value"),
@@ -187,6 +187,12 @@ type IotHubDeviceUpdateInstanceState struct {
 
 func (IotHubDeviceUpdateInstanceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*iotHubDeviceUpdateInstanceState)(nil)).Elem()
+}
+
+// IotHubDeviceUpdateInstanceExists checks whether an existing IotHubDeviceUpdateInstance resource with the given ID exists.
+func IotHubDeviceUpdateInstanceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IotHubDeviceUpdateInstanceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:iot/iotHubDeviceUpdateInstance:IotHubDeviceUpdateInstance", id, state, "", opts...)
 }
 
 type iotHubDeviceUpdateInstanceArgs struct {

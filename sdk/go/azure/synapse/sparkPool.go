@@ -51,7 +51,7 @@ import (
 //			}
 //			exampleDataLakeGen2Filesystem, err := storage.NewDataLakeGen2Filesystem(ctx, "example", &storage.DataLakeGen2FilesystemArgs{
 //				Name:             pulumi.String("example"),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -60,7 +60,7 @@ import (
 //				Name:                            pulumi.String("example"),
 //				ResourceGroupName:               example.Name,
 //				Location:                        example.Location,
-//				StorageDataLakeGen2FilesystemId: exampleDataLakeGen2Filesystem.ID().ToIDOutput().ToStringOutput(),
+//				StorageDataLakeGen2FilesystemId: exampleDataLakeGen2Filesystem.ID(),
 //				SqlAdministratorLogin:           pulumi.String("sqladminuser"),
 //				SqlAdministratorLoginPassword:   pulumi.String("H@Sh1CoR3!"),
 //				Identity: &synapse.WorkspaceIdentityArgs{
@@ -72,7 +72,7 @@ import (
 //			}
 //			_, err = synapse.NewSparkPool(ctx, "example", &synapse.SparkPoolArgs{
 //				Name:               pulumi.String("example"),
-//				SynapseWorkspaceId: exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				SynapseWorkspaceId: exampleWorkspace.ID(),
 //				NodeSizeFamily:     pulumi.String("MemoryOptimized"),
 //				NodeSize:           pulumi.String("Small"),
 //				CacheSize:          pulumi.Int(100),
@@ -260,6 +260,12 @@ type SparkPoolState struct {
 
 func (SparkPoolState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sparkPoolState)(nil)).Elem()
+}
+
+// SparkPoolExists checks whether an existing SparkPool resource with the given ID exists.
+func SparkPoolExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SparkPoolState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:synapse/sparkPool:SparkPool", id, state, "", opts...)
 }
 
 type sparkPoolArgs struct {

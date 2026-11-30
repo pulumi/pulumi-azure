@@ -60,7 +60,7 @@ import (
 //			}
 //			exampleDatabase, err := mssql.NewDatabase(ctx, "example", &mssql.DatabaseArgs{
 //				Name:      pulumi.String("exampledb"),
-//				ServerId:  primary.ID().ToIDOutput().ToStringOutput(),
+//				ServerId:  primary.ID(),
 //				SkuName:   pulumi.String("S1"),
 //				Collation: pulumi.String("SQL_Latin1_General_CP1_CI_AS"),
 //				MaxSizeGb: pulumi.Float64(200),
@@ -70,13 +70,13 @@ import (
 //			}
 //			_, err = mssql.NewFailoverGroup(ctx, "example", &mssql.FailoverGroupArgs{
 //				Name:     pulumi.String("example"),
-//				ServerId: primary.ID().ToIDOutput().ToStringOutput(),
+//				ServerId: primary.ID(),
 //				Databases: pulumi.StringArray{
-//					exampleDatabase.ID().ToIDOutput().ToStringOutput(),
+//					exampleDatabase.ID(),
 //				},
 //				PartnerServers: mssql.FailoverGroupPartnerServerArray{
 //					&mssql.FailoverGroupPartnerServerArgs{
-//						Id: secondary.ID().ToIDOutput().ToStringOutput(),
+//						Id: secondary.ID(),
 //					},
 //				},
 //				ReadWriteEndpointFailoverPolicy: &mssql.FailoverGroupReadWriteEndpointFailoverPolicyArgs{
@@ -210,6 +210,12 @@ type FailoverGroupState struct {
 
 func (FailoverGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*failoverGroupState)(nil)).Elem()
+}
+
+// FailoverGroupExists checks whether an existing FailoverGroup resource with the given ID exists.
+func FailoverGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FailoverGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/failoverGroup:FailoverGroup", id, state, "", opts...)
 }
 
 type failoverGroupArgs struct {

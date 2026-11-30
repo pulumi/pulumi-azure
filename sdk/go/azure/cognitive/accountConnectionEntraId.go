@@ -68,12 +68,12 @@ import (
 //			}
 //			_, err = cognitive.NewAccountConnectionEntraId(ctx, "example", &cognitive.AccountConnectionEntraIdArgs{
 //				Name:               pulumi.String("example-connection"),
-//				CognitiveAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				CognitiveAccountId: exampleAccount.ID(),
 //				Category:           pulumi.String("AzureOpenAI"),
 //				Target:             openai.Endpoint,
 //				Metadata: pulumi.StringMap{
 //					"ApiType":    pulumi.String("Azure"),
-//					"ResourceId": openai.ID().ToIDOutput().ToStringOutput(),
+//					"ResourceId": openai.ID(),
 //					"Location":   openai.Location,
 //				},
 //			})
@@ -193,6 +193,12 @@ type AccountConnectionEntraIdState struct {
 
 func (AccountConnectionEntraIdState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accountConnectionEntraIdState)(nil)).Elem()
+}
+
+// AccountConnectionEntraIdExists checks whether an existing AccountConnectionEntraId resource with the given ID exists.
+func AccountConnectionEntraIdExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccountConnectionEntraIdState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cognitive/accountConnectionEntraId:AccountConnectionEntraId", id, state, "", opts...)
 }
 
 type accountConnectionEntraIdArgs struct {

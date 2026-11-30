@@ -69,8 +69,8 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudAppRedisAssociation(ctx, "example", &appplatform.SpringCloudAppRedisAssociationArgs{
 //				Name:             pulumi.String("example-bind"),
-//				SpringCloudAppId: exampleSpringCloudApp.ID().ToIDOutput().ToStringOutput(),
-//				RedisCacheId:     exampleCache.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudAppId: exampleSpringCloudApp.ID(),
+//				RedisCacheId:     exampleCache.ID(),
 //				RedisAccessKey:   exampleCache.PrimaryAccessKey,
 //				SslEnabled:       pulumi.Bool(true),
 //			})
@@ -171,6 +171,12 @@ type SpringCloudAppRedisAssociationState struct {
 
 func (SpringCloudAppRedisAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudAppRedisAssociationState)(nil)).Elem()
+}
+
+// SpringCloudAppRedisAssociationExists checks whether an existing SpringCloudAppRedisAssociation resource with the given ID exists.
+func SpringCloudAppRedisAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudAppRedisAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudAppRedisAssociation:SpringCloudAppRedisAssociation", id, state, "", opts...)
 }
 
 type springCloudAppRedisAssociationArgs struct {

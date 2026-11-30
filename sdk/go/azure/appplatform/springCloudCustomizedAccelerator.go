@@ -49,14 +49,14 @@ import (
 //			}
 //			exampleSpringCloudAccelerator, err := appplatform.NewSpringCloudAccelerator(ctx, "example", &appplatform.SpringCloudAcceleratorArgs{
 //				Name:                 pulumi.String("default"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = appplatform.NewSpringCloudCustomizedAccelerator(ctx, "example", &appplatform.SpringCloudCustomizedAcceleratorArgs{
 //				Name:                     pulumi.String("example"),
-//				SpringCloudAcceleratorId: exampleSpringCloudAccelerator.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudAcceleratorId: exampleSpringCloudAccelerator.ID(),
 //				GitRepository: &appplatform.SpringCloudCustomizedAcceleratorGitRepositoryArgs{
 //					Url:               pulumi.String("https://github.com/Azure-Samples/piggymetrics"),
 //					GitTag:            pulumi.String("spring.version.2.0.3"),
@@ -189,6 +189,12 @@ type SpringCloudCustomizedAcceleratorState struct {
 
 func (SpringCloudCustomizedAcceleratorState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudCustomizedAcceleratorState)(nil)).Elem()
+}
+
+// SpringCloudCustomizedAcceleratorExists checks whether an existing SpringCloudCustomizedAccelerator resource with the given ID exists.
+func SpringCloudCustomizedAcceleratorExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudCustomizedAcceleratorState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudCustomizedAccelerator:SpringCloudCustomizedAccelerator", id, state, "", opts...)
 }
 
 type springCloudCustomizedAcceleratorArgs struct {

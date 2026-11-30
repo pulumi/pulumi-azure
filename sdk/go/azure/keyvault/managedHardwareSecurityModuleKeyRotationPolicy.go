@@ -41,7 +41,7 @@ import (
 //				return err
 //			}
 //			_, err = keyvault.NewManagedHardwareSecurityModuleKeyRotationPolicy(ctx, "example", &keyvault.ManagedHardwareSecurityModuleKeyRotationPolicyArgs{
-//				ManagedHsmKeyId:  example.ID().ToIDOutput().ToStringOutput(),
+//				ManagedHsmKeyId:  example.ID(),
 //				ExpireAfter:      pulumi.String("P60D"),
 //				TimeBeforeExpiry: pulumi.String("P30D"),
 //			})
@@ -133,6 +133,12 @@ type ManagedHardwareSecurityModuleKeyRotationPolicyState struct {
 
 func (ManagedHardwareSecurityModuleKeyRotationPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedHardwareSecurityModuleKeyRotationPolicyState)(nil)).Elem()
+}
+
+// ManagedHardwareSecurityModuleKeyRotationPolicyExists checks whether an existing ManagedHardwareSecurityModuleKeyRotationPolicy resource with the given ID exists.
+func ManagedHardwareSecurityModuleKeyRotationPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedHardwareSecurityModuleKeyRotationPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:keyvault/managedHardwareSecurityModuleKeyRotationPolicy:ManagedHardwareSecurityModuleKeyRotationPolicy", id, state, "", opts...)
 }
 
 type managedHardwareSecurityModuleKeyRotationPolicyArgs struct {

@@ -50,7 +50,7 @@ import (
 //				return err
 //			}
 //			_, err = storage.NewAccountStaticWebsite(ctx, "example", &storage.AccountStaticWebsiteArgs{
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //				Error404Document: pulumi.String("custom_not_found.html"),
 //				IndexDocument:    pulumi.String("custom_index.html"),
 //			})
@@ -133,6 +133,12 @@ type AccountStaticWebsiteState struct {
 
 func (AccountStaticWebsiteState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accountStaticWebsiteState)(nil)).Elem()
+}
+
+// AccountStaticWebsiteExists checks whether an existing AccountStaticWebsite resource with the given ID exists.
+func AccountStaticWebsiteExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccountStaticWebsiteState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/accountStaticWebsite:AccountStaticWebsite", id, state, "", opts...)
 }
 
 type accountStaticWebsiteArgs struct {

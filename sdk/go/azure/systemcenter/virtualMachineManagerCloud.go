@@ -50,7 +50,7 @@ import (
 //			}
 //			example := systemcenter.GetVirtualMachineManagerInventoryItemsOutput(ctx, systemcenter.GetVirtualMachineManagerInventoryItemsOutputArgs{
 //				InventoryType: pulumi.String("Cloud"),
-//				SystemCenterVirtualMachineManagerServerId: exampleVirtualMachineManagerServer.ID().ToIDOutput().ToStringOutput(),
+//				SystemCenterVirtualMachineManagerServerId: exampleVirtualMachineManagerServer.ID(),
 //			}, nil)
 //			_, err = systemcenter.NewVirtualMachineManagerCloud(ctx, "example", &systemcenter.VirtualMachineManagerCloudArgs{
 //				Name:              pulumi.String("example-scvmmcloud"),
@@ -171,6 +171,12 @@ type VirtualMachineManagerCloudState struct {
 
 func (VirtualMachineManagerCloudState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualMachineManagerCloudState)(nil)).Elem()
+}
+
+// VirtualMachineManagerCloudExists checks whether an existing VirtualMachineManagerCloud resource with the given ID exists.
+func VirtualMachineManagerCloudExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualMachineManagerCloudState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:systemcenter/virtualMachineManagerCloud:VirtualMachineManagerCloud", id, state, "", opts...)
 }
 
 type virtualMachineManagerCloudArgs struct {

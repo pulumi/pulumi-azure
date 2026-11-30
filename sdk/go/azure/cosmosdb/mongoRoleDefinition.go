@@ -72,7 +72,7 @@ import (
 //				return err
 //			}
 //			_, err = cosmosdb.NewMongoRoleDefinition(ctx, "example", &cosmosdb.MongoRoleDefinitionArgs{
-//				CosmosMongoDatabaseId: exampleMongoDatabase.ID().ToIDOutput().ToStringOutput(),
+//				CosmosMongoDatabaseId: exampleMongoDatabase.ID(),
 //				RoleName:              pulumi.String("example-roledefinition"),
 //			})
 //			if err != nil {
@@ -176,6 +176,12 @@ type MongoRoleDefinitionState struct {
 
 func (MongoRoleDefinitionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*mongoRoleDefinitionState)(nil)).Elem()
+}
+
+// MongoRoleDefinitionExists checks whether an existing MongoRoleDefinition resource with the given ID exists.
+func MongoRoleDefinitionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MongoRoleDefinitionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/mongoRoleDefinition:MongoRoleDefinition", id, state, "", opts...)
 }
 
 type mongoRoleDefinitionArgs struct {

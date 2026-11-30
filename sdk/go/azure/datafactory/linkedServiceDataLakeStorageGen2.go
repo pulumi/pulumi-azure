@@ -50,7 +50,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceDataLakeStorageGen2(ctx, "example", &datafactory.LinkedServiceDataLakeStorageGen2Args{
 //				Name:                pulumi.String("example"),
-//				DataFactoryId:       exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:       exampleFactory.ID(),
 //				ServicePrincipalId:  pulumi.String(current.ClientId),
 //				ServicePrincipalKey: pulumi.String("exampleKey"),
 //				Tenant:              pulumi.String("11111111-1111-1111-1111-111111111111"),
@@ -227,6 +227,12 @@ type LinkedServiceDataLakeStorageGen2State struct {
 
 func (LinkedServiceDataLakeStorageGen2State) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceDataLakeStorageGen2State)(nil)).Elem()
+}
+
+// LinkedServiceDataLakeStorageGen2Exists checks whether an existing LinkedServiceDataLakeStorageGen2 resource with the given ID exists.
+func LinkedServiceDataLakeStorageGen2Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceDataLakeStorageGen2State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceDataLakeStorageGen2:LinkedServiceDataLakeStorageGen2", id, state, "", opts...)
 }
 
 type linkedServiceDataLakeStorageGen2Args struct {

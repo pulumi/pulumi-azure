@@ -47,7 +47,7 @@ import (
 //			}
 //			_, err = storage.NewMoverAgent(ctx, "example", &storage.MoverAgentArgs{
 //				Name:           pulumi.String("example-sa"),
-//				StorageMoverId: exampleMover.ID().ToIDOutput().ToStringOutput(),
+//				StorageMoverId: exampleMover.ID(),
 //				ArcVirtualMachineId: example.ID().ApplyT(func(id pulumi.ID) (string, error) {
 //					return fmt.Sprintf("%v/providers/Microsoft.HybridCompute/machines/examples-hybridComputeName", id), nil
 //				}).(pulumi.StringOutput),
@@ -158,6 +158,12 @@ type MoverAgentState struct {
 
 func (MoverAgentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*moverAgentState)(nil)).Elem()
+}
+
+// MoverAgentExists checks whether an existing MoverAgent resource with the given ID exists.
+func MoverAgentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MoverAgentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/moverAgent:MoverAgent", id, state, "", opts...)
 }
 
 type moverAgentArgs struct {

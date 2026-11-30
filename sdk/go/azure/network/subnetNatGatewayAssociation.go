@@ -67,8 +67,8 @@ import (
 //				return err
 //			}
 //			_, err = network.NewSubnetNatGatewayAssociation(ctx, "example", &network.SubnetNatGatewayAssociationArgs{
-//				SubnetId:     exampleSubnet.ID().ToIDOutput().ToStringOutput(),
-//				NatGatewayId: exampleNatGateway.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:     exampleSubnet.ID(),
+//				NatGatewayId: exampleNatGateway.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -153,6 +153,12 @@ type SubnetNatGatewayAssociationState struct {
 
 func (SubnetNatGatewayAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*subnetNatGatewayAssociationState)(nil)).Elem()
+}
+
+// SubnetNatGatewayAssociationExists checks whether an existing SubnetNatGatewayAssociation resource with the given ID exists.
+func SubnetNatGatewayAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SubnetNatGatewayAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/subnetNatGatewayAssociation:SubnetNatGatewayAssociation", id, state, "", opts...)
 }
 
 type subnetNatGatewayAssociationArgs struct {

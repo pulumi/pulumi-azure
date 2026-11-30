@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = cognitive.NewDeployment(ctx, "example", &cognitive.DeploymentArgs{
 //				Name:               pulumi.String("example-cd"),
-//				CognitiveAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				CognitiveAccountId: exampleAccount.ID(),
 //				Model: &cognitive.DeploymentModelArgs{
 //					Format:  pulumi.String("OpenAI"),
 //					Name:    pulumi.String("text-curie-001"),
@@ -186,6 +186,12 @@ type DeploymentState struct {
 
 func (DeploymentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*deploymentState)(nil)).Elem()
+}
+
+// DeploymentExists checks whether an existing Deployment resource with the given ID exists.
+func DeploymentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DeploymentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cognitive/deployment:Deployment", id, state, "", opts...)
 }
 
 type deploymentArgs struct {

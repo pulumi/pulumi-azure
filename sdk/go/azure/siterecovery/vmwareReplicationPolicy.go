@@ -50,7 +50,7 @@ import (
 //			}
 //			_, err = siterecovery.NewVMWareReplicationPolicy(ctx, "example", &siterecovery.VMWareReplicationPolicyArgs{
 //				Name:                            pulumi.String("example-policy"),
-//				RecoveryVaultId:                 exampleVault.ID().ToIDOutput().ToStringOutput(),
+//				RecoveryVaultId:                 exampleVault.ID(),
 //				RecoveryPointRetentionInMinutes: pulumi.Int(1440),
 //				ApplicationConsistentSnapshotFrequencyInMinutes: pulumi.Int(240),
 //			})
@@ -152,6 +152,12 @@ type VMWareReplicationPolicyState struct {
 
 func (VMWareReplicationPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*vmwareReplicationPolicyState)(nil)).Elem()
+}
+
+// VMWareReplicationPolicyExists checks whether an existing VMWareReplicationPolicy resource with the given ID exists.
+func VMWareReplicationPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VMWareReplicationPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:siterecovery/vMWareReplicationPolicy:VMWareReplicationPolicy", id, state, "", opts...)
 }
 
 type vmwareReplicationPolicyArgs struct {

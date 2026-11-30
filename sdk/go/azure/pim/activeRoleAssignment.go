@@ -115,7 +115,7 @@ import (
 //				return err
 //			}
 //			_, err = pim.NewActiveRoleAssignment(ctx, "example", &pim.ActiveRoleAssignmentArgs{
-//				Scope:            exampleGroup.ID().ToIDOutput().ToStringOutput(),
+//				Scope:            exampleGroup.ID(),
 //				RoleDefinitionId: pulumi.String(exampleGetRoleDefinition.Id),
 //				PrincipalId:      pulumi.String(example.ObjectId),
 //				Schedule: &pim.ActiveRoleAssignmentScheduleArgs{
@@ -248,6 +248,12 @@ type ActiveRoleAssignmentState struct {
 
 func (ActiveRoleAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*activeRoleAssignmentState)(nil)).Elem()
+}
+
+// ActiveRoleAssignmentExists checks whether an existing ActiveRoleAssignment resource with the given ID exists.
+func ActiveRoleAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ActiveRoleAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:pim/activeRoleAssignment:ActiveRoleAssignment", id, state, "", opts...)
 }
 
 type activeRoleAssignmentArgs struct {

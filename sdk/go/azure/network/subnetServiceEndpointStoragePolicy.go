@@ -57,8 +57,8 @@ import (
 //						Description: pulumi.String("definition1"),
 //						Service:     pulumi.String("Microsoft.Storage"),
 //						ServiceResources: pulumi.StringArray{
-//							example.ID().ToIDOutput().ToStringOutput(),
-//							exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//							example.ID(),
+//							exampleAccount.ID(),
 //						},
 //					},
 //					&network.SubnetServiceEndpointStoragePolicyDefinitionArgs{
@@ -175,6 +175,12 @@ type SubnetServiceEndpointStoragePolicyState struct {
 
 func (SubnetServiceEndpointStoragePolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*subnetServiceEndpointStoragePolicyState)(nil)).Elem()
+}
+
+// SubnetServiceEndpointStoragePolicyExists checks whether an existing SubnetServiceEndpointStoragePolicy resource with the given ID exists.
+func SubnetServiceEndpointStoragePolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SubnetServiceEndpointStoragePolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/subnetServiceEndpointStoragePolicy:SubnetServiceEndpointStoragePolicy", id, state, "", opts...)
 }
 
 type subnetServiceEndpointStoragePolicyArgs struct {

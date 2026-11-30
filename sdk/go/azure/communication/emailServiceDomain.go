@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = communication.NewEmailServiceDomain(ctx, "example", &communication.EmailServiceDomainArgs{
 //				Name:             pulumi.String("AzureManagedDomain"),
-//				EmailServiceId:   exampleEmailService.ID().ToIDOutput().ToStringOutput(),
+//				EmailServiceId:   exampleEmailService.ID(),
 //				DomainManagement: pulumi.String("AzureManaged"),
 //			})
 //			if err != nil {
@@ -168,6 +168,12 @@ type EmailServiceDomainState struct {
 
 func (EmailServiceDomainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*emailServiceDomainState)(nil)).Elem()
+}
+
+// EmailServiceDomainExists checks whether an existing EmailServiceDomain resource with the given ID exists.
+func EmailServiceDomainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EmailServiceDomainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:communication/emailServiceDomain:EmailServiceDomain", id, state, "", opts...)
 }
 
 type emailServiceDomainArgs struct {

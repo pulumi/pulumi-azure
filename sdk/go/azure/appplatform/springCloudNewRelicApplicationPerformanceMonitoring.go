@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudNewRelicApplicationPerformanceMonitoring(ctx, "example", &appplatform.SpringCloudNewRelicApplicationPerformanceMonitoringArgs{
 //				Name:                 pulumi.String("example"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //				AppName:              pulumi.String("example-app-name"),
 //				LicenseKey:           pulumi.String("example-license-key"),
 //				AppServerPort:        pulumi.Int(8080),
@@ -214,6 +214,12 @@ type SpringCloudNewRelicApplicationPerformanceMonitoringState struct {
 
 func (SpringCloudNewRelicApplicationPerformanceMonitoringState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudNewRelicApplicationPerformanceMonitoringState)(nil)).Elem()
+}
+
+// SpringCloudNewRelicApplicationPerformanceMonitoringExists checks whether an existing SpringCloudNewRelicApplicationPerformanceMonitoring resource with the given ID exists.
+func SpringCloudNewRelicApplicationPerformanceMonitoringExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudNewRelicApplicationPerformanceMonitoringState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudNewRelicApplicationPerformanceMonitoring:SpringCloudNewRelicApplicationPerformanceMonitoring", id, state, "", opts...)
 }
 
 type springCloudNewRelicApplicationPerformanceMonitoringArgs struct {

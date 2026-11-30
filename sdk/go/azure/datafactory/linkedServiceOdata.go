@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceOdata(ctx, "anonymous", &datafactory.LinkedServiceOdataArgs{
 //				Name:          pulumi.String("anonymous"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Url:           pulumi.String("https://services.odata.org/v4/TripPinServiceRW/People"),
 //			})
 //			if err != nil {
@@ -56,7 +56,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceOdata(ctx, "basic_auth", &datafactory.LinkedServiceOdataArgs{
 //				Name:          pulumi.String("basic_auth"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Url:           pulumi.String("https://services.odata.org/v4/TripPinServiceRW/People"),
 //				BasicAuthentication: &datafactory.LinkedServiceOdataBasicAuthenticationArgs{
 //					Username: pulumi.String("emma"),
@@ -181,6 +181,12 @@ type LinkedServiceOdataState struct {
 
 func (LinkedServiceOdataState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceOdataState)(nil)).Elem()
+}
+
+// LinkedServiceOdataExists checks whether an existing LinkedServiceOdata resource with the given ID exists.
+func LinkedServiceOdataExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceOdataState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceOdata:LinkedServiceOdata", id, state, "", opts...)
 }
 
 type linkedServiceOdataArgs struct {

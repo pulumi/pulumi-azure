@@ -68,13 +68,13 @@ import (
 //			}
 //			_, err = cognitive.NewAccountConnectionApiKey(ctx, "example", &cognitive.AccountConnectionApiKeyArgs{
 //				Name:               pulumi.String("example-connection"),
-//				CognitiveAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				CognitiveAccountId: exampleAccount.ID(),
 //				Category:           pulumi.String("AzureOpenAI"),
 //				Target:             openai.Endpoint,
 //				ApiKey:             openai.PrimaryAccessKey,
 //				Metadata: pulumi.StringMap{
 //					"ApiType":    pulumi.String("Azure"),
-//					"ResourceId": openai.ID().ToIDOutput().ToStringOutput(),
+//					"ResourceId": openai.ID(),
 //					"Location":   openai.Location,
 //				},
 //			})
@@ -207,6 +207,12 @@ type AccountConnectionApiKeyState struct {
 
 func (AccountConnectionApiKeyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accountConnectionApiKeyState)(nil)).Elem()
+}
+
+// AccountConnectionApiKeyExists checks whether an existing AccountConnectionApiKey resource with the given ID exists.
+func AccountConnectionApiKeyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccountConnectionApiKeyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cognitive/accountConnectionApiKey:AccountConnectionApiKey", id, state, "", opts...)
 }
 
 type accountConnectionApiKeyArgs struct {

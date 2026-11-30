@@ -50,14 +50,14 @@ import (
 //			}
 //			exampleTopic, err := servicebus.NewTopic(ctx, "example", &servicebus.TopicArgs{
 //				Name:        pulumi.String("tfex_servicebus_topic"),
-//				NamespaceId: exampleNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId: exampleNamespace.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = servicebus.NewTopicAuthorizationRule(ctx, "example", &servicebus.TopicAuthorizationRuleArgs{
 //				Name:    pulumi.String("tfex_servicebus_topic_sasPolicy"),
-//				TopicId: exampleTopic.ID().ToIDOutput().ToStringOutput(),
+//				TopicId: exampleTopic.ID(),
 //				Listen:  pulumi.Bool(true),
 //				Send:    pulumi.Bool(false),
 //				Manage:  pulumi.Bool(false),
@@ -213,6 +213,12 @@ type TopicAuthorizationRuleState struct {
 
 func (TopicAuthorizationRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*topicAuthorizationRuleState)(nil)).Elem()
+}
+
+// TopicAuthorizationRuleExists checks whether an existing TopicAuthorizationRule resource with the given ID exists.
+func TopicAuthorizationRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TopicAuthorizationRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:eventhub/topicAuthorizationRule:TopicAuthorizationRule", id, state, "", opts...)
 }
 
 type topicAuthorizationRuleArgs struct {

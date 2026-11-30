@@ -79,9 +79,9 @@ import (
 //				Name:                  pulumi.String("example-workspace"),
 //				Location:              example.Location,
 //				ResourceGroupName:     example.Name,
-//				ApplicationInsightsId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
-//				KeyVaultId:            exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
-//				StorageAccountId:      exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationInsightsId: exampleInsights.ID(),
+//				KeyVaultId:            exampleKeyVault.ID(),
+//				StorageAccountId:      exampleAccount.ID(),
 //				Identity: &machinelearning.WorkspaceIdentityArgs{
 //					Type: pulumi.String("SystemAssigned"),
 //				},
@@ -99,8 +99,8 @@ import (
 //			}
 //			_, err = machinelearning.NewDatastoreBlobstorage(ctx, "example", &machinelearning.DatastoreBlobstorageArgs{
 //				Name:               pulumi.String("example-datastore"),
-//				WorkspaceId:        exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
-//				StorageContainerId: exampleContainer.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:        exampleWorkspace.ID(),
+//				StorageContainerId: exampleContainer.ID(),
 //				AccountKey:         exampleAccount.PrimaryAccessKey,
 //			})
 //			if err != nil {
@@ -251,6 +251,12 @@ type DatastoreBlobstorageState struct {
 
 func (DatastoreBlobstorageState) ElementType() reflect.Type {
 	return reflect.TypeOf((*datastoreBlobstorageState)(nil)).Elem()
+}
+
+// DatastoreBlobstorageExists checks whether an existing DatastoreBlobstorage resource with the given ID exists.
+func DatastoreBlobstorageExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatastoreBlobstorageState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:machinelearning/datastoreBlobstorage:DatastoreBlobstorage", id, state, "", opts...)
 }
 
 type datastoreBlobstorageArgs struct {

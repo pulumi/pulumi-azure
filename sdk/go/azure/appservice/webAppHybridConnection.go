@@ -68,15 +68,15 @@ import (
 //				Name:              pulumi.String("example-web-app"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				ServicePlanId:     exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:     exampleServicePlan.ID(),
 //				SiteConfig:        &appservice.WindowsWebAppSiteConfigArgs{},
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = appservice.NewWebAppHybridConnection(ctx, "example", &appservice.WebAppHybridConnectionArgs{
-//				WebAppId: exampleWindowsWebApp.ID().ToIDOutput().ToStringOutput(),
-//				RelayId:  exampleHybridConnection.ID().ToIDOutput().ToStringOutput(),
+//				WebAppId: exampleWindowsWebApp.ID(),
+//				RelayId:  exampleHybridConnection.ID(),
 //				Hostname: pulumi.String("myhostname.example"),
 //				Port:     pulumi.Int(8081),
 //			})
@@ -223,6 +223,12 @@ type WebAppHybridConnectionState struct {
 
 func (WebAppHybridConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*webAppHybridConnectionState)(nil)).Elem()
+}
+
+// WebAppHybridConnectionExists checks whether an existing WebAppHybridConnection resource with the given ID exists.
+func WebAppHybridConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WebAppHybridConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/webAppHybridConnection:WebAppHybridConnection", id, state, "", opts...)
 }
 
 type webAppHybridConnectionArgs struct {

@@ -57,7 +57,7 @@ import (
 //			}
 //			_, err = storage.NewLocalUser(ctx, "example", &storage.LocalUserArgs{
 //				Name:               pulumi.String("user1"),
-//				StorageAccountId:   exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId:   exampleAccount.ID(),
 //				SshKeyEnabled:      pulumi.Bool(true),
 //				SshPasswordEnabled: pulumi.Bool(true),
 //				HomeDirectory:      pulumi.String("example_path"),
@@ -209,6 +209,12 @@ type LocalUserState struct {
 
 func (LocalUserState) ElementType() reflect.Type {
 	return reflect.TypeOf((*localUserState)(nil)).Elem()
+}
+
+// LocalUserExists checks whether an existing LocalUser resource with the given ID exists.
+func LocalUserExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LocalUserState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/localUser:LocalUser", id, state, "", opts...)
 }
 
 type localUserArgs struct {

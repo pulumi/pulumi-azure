@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -218,6 +218,12 @@ type AuthomationRuleState struct {
 
 func (AuthomationRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*authomationRuleState)(nil)).Elem()
+}
+
+// AuthomationRuleExists checks whether an existing AuthomationRule resource with the given ID exists.
+func AuthomationRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AuthomationRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/authomationRule:AuthomationRule", id, state, "", opts...)
 }
 
 type authomationRuleArgs struct {

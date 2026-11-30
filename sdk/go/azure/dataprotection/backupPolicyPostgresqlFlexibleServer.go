@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = dataprotection.NewBackupPolicyPostgresqlFlexibleServer(ctx, "example", &dataprotection.BackupPolicyPostgresqlFlexibleServerArgs{
 //				Name:    pulumi.String("example-backup-policy"),
-//				VaultId: exampleBackupVault.ID().ToIDOutput().ToStringOutput(),
+//				VaultId: exampleBackupVault.ID(),
 //				BackupRepeatingTimeIntervals: pulumi.StringArray{
 //					pulumi.String("R/2021-05-23T02:30:00+00:00/P1W"),
 //				},
@@ -230,6 +230,12 @@ type BackupPolicyPostgresqlFlexibleServerState struct {
 
 func (BackupPolicyPostgresqlFlexibleServerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*backupPolicyPostgresqlFlexibleServerState)(nil)).Elem()
+}
+
+// BackupPolicyPostgresqlFlexibleServerExists checks whether an existing BackupPolicyPostgresqlFlexibleServer resource with the given ID exists.
+func BackupPolicyPostgresqlFlexibleServerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BackupPolicyPostgresqlFlexibleServerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:dataprotection/backupPolicyPostgresqlFlexibleServer:BackupPolicyPostgresqlFlexibleServer", id, state, "", opts...)
 }
 
 type backupPolicyPostgresqlFlexibleServerArgs struct {

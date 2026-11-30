@@ -104,7 +104,7 @@ import (
 //			}
 //			exampleCertificate, err := keyvault.NewCertificate(ctx, "example", &keyvault.CertificateArgs{
 //				Name:       pulumi.String("imported-cert"),
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				Certificate: &keyvault.CertificateCertificateArgs{
 //					Contents: invokeFilebase64.Result.(pulumi.String),
 //					Password: pulumi.String(""),
@@ -115,8 +115,8 @@ import (
 //			}
 //			test, err := signalr.NewServiceCustomCertificate(ctx, "test", &signalr.ServiceCustomCertificateArgs{
 //				Name:                pulumi.String("example-cert"),
-//				SignalrServiceId:    exampleService.ID().ToIDOutput().ToStringOutput(),
-//				CustomCertificateId: exampleCertificate.ID().ToIDOutput().ToStringOutput(),
+//				SignalrServiceId:    exampleService.ID(),
+//				CustomCertificateId: exampleCertificate.ID(),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleAzurermKeyVaultAccessPolicy,
 //			}))
@@ -127,7 +127,7 @@ import (
 //				Name:                       pulumi.String("example-domain"),
 //				SignalrServiceId:           pulumi.Any(testAzurermSignalrService.Id),
 //				DomainName:                 pulumi.String("tftest.com"),
-//				SignalrCustomCertificateId: test.ID().ToIDOutput().ToStringOutput(),
+//				SignalrCustomCertificateId: test.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -233,6 +233,12 @@ type ServiceCustomDomainState struct {
 
 func (ServiceCustomDomainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serviceCustomDomainState)(nil)).Elem()
+}
+
+// ServiceCustomDomainExists checks whether an existing ServiceCustomDomain resource with the given ID exists.
+func ServiceCustomDomainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServiceCustomDomainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:signalr/serviceCustomDomain:ServiceCustomDomain", id, state, "", opts...)
 }
 
 type serviceCustomDomainArgs struct {

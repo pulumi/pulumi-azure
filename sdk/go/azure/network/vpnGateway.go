@@ -59,7 +59,7 @@ import (
 //				Name:              pulumi.String("example-hub"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualWanId:      exampleVirtualWan.ID().ToIDOutput().ToStringOutput(),
+//				VirtualWanId:      exampleVirtualWan.ID(),
 //				AddressPrefix:     pulumi.String("10.0.1.0/24"),
 //			})
 //			if err != nil {
@@ -69,7 +69,7 @@ import (
 //				Name:              pulumi.String("example-vpng"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				VirtualHubId:      exampleVirtualHub.ID().ToIDOutput().ToStringOutput(),
+//				VirtualHubId:      exampleVirtualHub.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -202,6 +202,12 @@ type VpnGatewayState struct {
 
 func (VpnGatewayState) ElementType() reflect.Type {
 	return reflect.TypeOf((*vpnGatewayState)(nil)).Elem()
+}
+
+// VpnGatewayExists checks whether an existing VpnGateway resource with the given ID exists.
+func VpnGatewayExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VpnGatewayState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/vpnGateway:VpnGateway", id, state, "", opts...)
 }
 
 type vpnGatewayArgs struct {

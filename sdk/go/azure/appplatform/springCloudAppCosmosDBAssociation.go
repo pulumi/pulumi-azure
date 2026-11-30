@@ -76,8 +76,8 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudAppCosmosDBAssociation(ctx, "example", &appplatform.SpringCloudAppCosmosDBAssociationArgs{
 //				Name:              pulumi.String("example-bind"),
-//				SpringCloudAppId:  exampleSpringCloudApp.ID().ToIDOutput().ToStringOutput(),
-//				CosmosdbAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudAppId:  exampleSpringCloudApp.ID(),
+//				CosmosdbAccountId: exampleAccount.ID(),
 //				ApiType:           pulumi.String("table"),
 //				CosmosdbAccessKey: exampleAccount.PrimaryKey,
 //			})
@@ -211,6 +211,12 @@ type SpringCloudAppCosmosDBAssociationState struct {
 
 func (SpringCloudAppCosmosDBAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudAppCosmosDBAssociationState)(nil)).Elem()
+}
+
+// SpringCloudAppCosmosDBAssociationExists checks whether an existing SpringCloudAppCosmosDBAssociation resource with the given ID exists.
+func SpringCloudAppCosmosDBAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudAppCosmosDBAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudAppCosmosDBAssociation:SpringCloudAppCosmosDBAssociation", id, state, "", opts...)
 }
 
 type springCloudAppCosmosDBAssociationArgs struct {

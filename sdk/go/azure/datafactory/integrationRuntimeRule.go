@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = datafactory.NewIntegrationRuntimeRule(ctx, "example", &datafactory.IntegrationRuntimeRuleArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Location:      example.Location,
 //			})
 //			if err != nil {
@@ -183,6 +183,12 @@ type IntegrationRuntimeRuleState struct {
 
 func (IntegrationRuntimeRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*integrationRuntimeRuleState)(nil)).Elem()
+}
+
+// IntegrationRuntimeRuleExists checks whether an existing IntegrationRuntimeRule resource with the given ID exists.
+func IntegrationRuntimeRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IntegrationRuntimeRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/integrationRuntimeRule:IntegrationRuntimeRule", id, state, "", opts...)
 }
 
 type integrationRuntimeRuleArgs struct {

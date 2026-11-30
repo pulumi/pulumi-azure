@@ -96,7 +96,7 @@ import (
 //				Location:               example.Location,
 //				ClusterName:            exampleCluster.Name,
 //				DatabaseName:           exampleDatabase.Name,
-//				IothubId:               exampleIoTHub.ID().ToIDOutput().ToStringOutput(),
+//				IothubId:               exampleIoTHub.ID(),
 //				ConsumerGroup:          exampleConsumerGroup.Name,
 //				SharedAccessPolicyName: exampleSharedAccessPolicy.Name,
 //				EventSystemProperties: pulumi.StringArray{
@@ -276,6 +276,12 @@ type IotHubDataConnectionState struct {
 
 func (IotHubDataConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*iotHubDataConnectionState)(nil)).Elem()
+}
+
+// IotHubDataConnectionExists checks whether an existing IotHubDataConnection resource with the given ID exists.
+func IotHubDataConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IotHubDataConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:kusto/iotHubDataConnection:IotHubDataConnection", id, state, "", opts...)
 }
 
 type iotHubDataConnectionArgs struct {

@@ -47,14 +47,14 @@ import (
 //				return err
 //			}
 //			_, err = sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = sentinel.NewAlertRuleMachineLearningBehaviorAnalytics(ctx, "example", &sentinel.AlertRuleMachineLearningBehaviorAnalyticsArgs{
 //				Name:                    pulumi.String("example-ml-alert-rule"),
-//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID(),
 //				AlertRuleTemplateGuid:   pulumi.String("737a2ce1-70a3-4968-9e90-3e6aca836abf"),
 //			})
 //			if err != nil {
@@ -152,6 +152,12 @@ type AlertRuleMachineLearningBehaviorAnalyticsState struct {
 
 func (AlertRuleMachineLearningBehaviorAnalyticsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertRuleMachineLearningBehaviorAnalyticsState)(nil)).Elem()
+}
+
+// AlertRuleMachineLearningBehaviorAnalyticsExists checks whether an existing AlertRuleMachineLearningBehaviorAnalytics resource with the given ID exists.
+func AlertRuleMachineLearningBehaviorAnalyticsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertRuleMachineLearningBehaviorAnalyticsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/alertRuleMachineLearningBehaviorAnalytics:AlertRuleMachineLearningBehaviorAnalytics", id, state, "", opts...)
 }
 
 type alertRuleMachineLearningBehaviorAnalyticsArgs struct {

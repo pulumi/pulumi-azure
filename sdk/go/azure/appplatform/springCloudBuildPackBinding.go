@@ -51,7 +51,7 @@ import (
 //			}
 //			exampleSpringCloudBuilder, err := appplatform.NewSpringCloudBuilder(ctx, "example", &appplatform.SpringCloudBuilderArgs{
 //				Name:                 pulumi.String("example"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //				BuildPackGroups: appplatform.SpringCloudBuilderBuildPackGroupArray{
 //					&appplatform.SpringCloudBuilderBuildPackGroupArgs{
 //						Name: pulumi.String("mix"),
@@ -70,7 +70,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudBuildPackBinding(ctx, "example", &appplatform.SpringCloudBuildPackBindingArgs{
 //				Name:                 pulumi.String("example"),
-//				SpringCloudBuilderId: exampleSpringCloudBuilder.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudBuilderId: exampleSpringCloudBuilder.ID(),
 //				BindingType:          pulumi.String("ApplicationInsights"),
 //				Launch: &appplatform.SpringCloudBuildPackBindingLaunchArgs{
 //					Properties: pulumi.StringMap{
@@ -168,6 +168,12 @@ type SpringCloudBuildPackBindingState struct {
 
 func (SpringCloudBuildPackBindingState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudBuildPackBindingState)(nil)).Elem()
+}
+
+// SpringCloudBuildPackBindingExists checks whether an existing SpringCloudBuildPackBinding resource with the given ID exists.
+func SpringCloudBuildPackBindingExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudBuildPackBindingState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudBuildPackBinding:SpringCloudBuildPackBinding", id, state, "", opts...)
 }
 
 type springCloudBuildPackBindingArgs struct {

@@ -55,7 +55,7 @@ import (
 //				FrontendIpConfigurations: lb.LoadBalancerFrontendIpConfigurationArray{
 //					&lb.LoadBalancerFrontendIpConfigurationArgs{
 //						Name:              pulumi.String("PublicIPAddress"),
-//						PublicIpAddressId: examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//						PublicIpAddressId: examplePublicIp.ID(),
 //					},
 //				},
 //			})
@@ -63,7 +63,7 @@ import (
 //				return err
 //			}
 //			_, err = lb.NewProbe(ctx, "example", &lb.ProbeArgs{
-//				LoadbalancerId: exampleLoadBalancer.ID().ToIDOutput().ToStringOutput(),
+//				LoadbalancerId: exampleLoadBalancer.ID(),
 //				Name:           pulumi.String("ssh-running-probe"),
 //				Port:           pulumi.Int(22),
 //			})
@@ -195,6 +195,12 @@ type ProbeState struct {
 
 func (ProbeState) ElementType() reflect.Type {
 	return reflect.TypeOf((*probeState)(nil)).Elem()
+}
+
+// ProbeExists checks whether an existing Probe resource with the given ID exists.
+func ProbeExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProbeState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:lb/probe:Probe", id, state, "", opts...)
 }
 
 type probeArgs struct {

@@ -112,7 +112,7 @@ import (
 //				PoolName:          examplePool.Name,
 //				VolumePath:        pulumi.String("example-vol"),
 //				ServiceLevel:      pulumi.String("Standard"),
-//				SubnetId:          exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:          exampleSubnet.ID(),
 //				StorageQuotaInGb:  pulumi.Int(100),
 //				Protocols: pulumi.StringArray{
 //					pulumi.String("NFSv3"),
@@ -157,7 +157,7 @@ import (
 //			// First bucket - establishes the shared bucket server.
 //			first, err := netapp.NewVolumeBucketWithServer(ctx, "first", &netapp.VolumeBucketWithServerArgs{
 //				Name:     pulumi.String("example-bucket-first"),
-//				VolumeId: exampleVolume.ID().ToIDOutput().ToStringOutput(),
+//				VolumeId: exampleVolume.ID(),
 //				FileSystemNfsUser: &netapp.VolumeBucketWithServerFileSystemNfsUserArgs{
 //					GroupId: pulumi.Int(1000),
 //					UserId:  pulumi.Int(1000),
@@ -173,7 +173,7 @@ import (
 //			// Subsequent bucket - reuses the server configured by the first bucket.
 //			_, err = netapp.NewVolumeBucket(ctx, "example", &netapp.VolumeBucketArgs{
 //				Name:     pulumi.String("example-bucket-second"),
-//				VolumeId: exampleVolume.ID().ToIDOutput().ToStringOutput(),
+//				VolumeId: exampleVolume.ID(),
 //				FileSystemNfsUser: &netapp.VolumeBucketFileSystemNfsUserArgs{
 //					GroupId: pulumi.Int(2000),
 //					UserId:  pulumi.Int(2000),
@@ -315,6 +315,12 @@ type VolumeBucketState struct {
 
 func (VolumeBucketState) ElementType() reflect.Type {
 	return reflect.TypeOf((*volumeBucketState)(nil)).Elem()
+}
+
+// VolumeBucketExists checks whether an existing VolumeBucket resource with the given ID exists.
+func VolumeBucketExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VolumeBucketState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:netapp/volumeBucket:VolumeBucket", id, state, "", opts...)
 }
 
 type volumeBucketArgs struct {

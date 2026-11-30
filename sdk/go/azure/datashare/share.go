@@ -52,7 +52,7 @@ import (
 //			}
 //			_, err = datashare.NewShare(ctx, "example", &datashare.ShareArgs{
 //				Name:        pulumi.String("example_dss"),
-//				AccountId:   exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				AccountId:   exampleAccount.ID(),
 //				Kind:        pulumi.String("CopyBased"),
 //				Description: pulumi.String("example desc"),
 //				Terms:       pulumi.String("example terms"),
@@ -169,6 +169,12 @@ type ShareState struct {
 
 func (ShareState) ElementType() reflect.Type {
 	return reflect.TypeOf((*shareState)(nil)).Elem()
+}
+
+// ShareExists checks whether an existing Share resource with the given ID exists.
+func ShareExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ShareState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datashare/share:Share", id, state, "", opts...)
 }
 
 type shareArgs struct {

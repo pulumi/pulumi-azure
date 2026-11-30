@@ -64,7 +64,7 @@ import (
 //			}
 //			_, err = apimanagement.NewApiOperationTag(ctx, "example", &apimanagement.ApiOperationTagArgs{
 //				Name:           pulumi.String("example-Tag"),
-//				ApiOperationId: exampleApiOperation.ID().ToIDOutput().ToStringOutput(),
+//				ApiOperationId: exampleApiOperation.ID(),
 //				DisplayName:    pulumi.String("example-Tag"),
 //			})
 //			if err != nil {
@@ -156,6 +156,12 @@ type ApiOperationTagState struct {
 
 func (ApiOperationTagState) ElementType() reflect.Type {
 	return reflect.TypeOf((*apiOperationTagState)(nil)).Elem()
+}
+
+// ApiOperationTagExists checks whether an existing ApiOperationTag resource with the given ID exists.
+func ApiOperationTagExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApiOperationTagState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/apiOperationTag:ApiOperationTag", id, state, "", opts...)
 }
 
 type apiOperationTagArgs struct {

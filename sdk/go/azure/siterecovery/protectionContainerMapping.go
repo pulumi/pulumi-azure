@@ -105,8 +105,8 @@ import (
 //				RecoveryVaultName:                     vault.Name,
 //				RecoveryFabricName:                    primaryFabric.Name,
 //				RecoverySourceProtectionContainerName: primaryProtectionContainer.Name,
-//				RecoveryTargetProtectionContainerId:   secondaryProtectionContainer.ID().ToIDOutput().ToStringOutput(),
-//				RecoveryReplicationPolicyId:           policy.ID().ToIDOutput().ToStringOutput(),
+//				RecoveryTargetProtectionContainerId:   secondaryProtectionContainer.ID(),
+//				RecoveryReplicationPolicyId:           policy.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -239,6 +239,12 @@ type ProtectionContainerMappingState struct {
 
 func (ProtectionContainerMappingState) ElementType() reflect.Type {
 	return reflect.TypeOf((*protectionContainerMappingState)(nil)).Elem()
+}
+
+// ProtectionContainerMappingExists checks whether an existing ProtectionContainerMapping resource with the given ID exists.
+func ProtectionContainerMappingExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProtectionContainerMappingState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:siterecovery/protectionContainerMapping:ProtectionContainerMapping", id, state, "", opts...)
 }
 
 type protectionContainerMappingArgs struct {

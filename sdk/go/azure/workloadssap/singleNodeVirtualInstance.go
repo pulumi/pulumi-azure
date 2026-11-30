@@ -116,7 +116,7 @@ import (
 //				SapFqdn:                  pulumi.String("sap.bpaas.com"),
 //				SingleServerConfiguration: &workloadssap.SingleNodeVirtualInstanceSingleServerConfigurationArgs{
 //					AppResourceGroupName: app.Name,
-//					SubnetId:             exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//					SubnetId:             exampleSubnet.ID(),
 //					DatabaseType:         pulumi.String("HANA"),
 //					SecondaryIpEnabled:   pulumi.Bool(true),
 //					VirtualMachineConfiguration: &workloadssap.SingleNodeVirtualInstanceSingleServerConfigurationVirtualMachineConfigurationArgs{
@@ -191,7 +191,7 @@ import (
 //				Identity: &workloadssap.SingleNodeVirtualInstanceIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						exampleUserAssignedIdentity.ID(),
 //					},
 //				},
 //			}, pulumi.DependsOn([]pulumi.Resource{
@@ -352,6 +352,12 @@ type SingleNodeVirtualInstanceState struct {
 
 func (SingleNodeVirtualInstanceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*singleNodeVirtualInstanceState)(nil)).Elem()
+}
+
+// SingleNodeVirtualInstanceExists checks whether an existing SingleNodeVirtualInstance resource with the given ID exists.
+func SingleNodeVirtualInstanceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SingleNodeVirtualInstanceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:workloadssap/singleNodeVirtualInstance:SingleNodeVirtualInstance", id, state, "", opts...)
 }
 
 type singleNodeVirtualInstanceArgs struct {

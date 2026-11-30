@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = postgresql.NewFlexibleServerBackup(ctx, "example", &postgresql.FlexibleServerBackupArgs{
 //				Name:     pulumi.String("example-pfsb"),
-//				ServerId: exampleFlexibleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId: exampleFlexibleServer.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -139,6 +139,12 @@ type FlexibleServerBackupState struct {
 
 func (FlexibleServerBackupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*flexibleServerBackupState)(nil)).Elem()
+}
+
+// FlexibleServerBackupExists checks whether an existing FlexibleServerBackup resource with the given ID exists.
+func FlexibleServerBackupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FlexibleServerBackupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:postgresql/flexibleServerBackup:FlexibleServerBackup", id, state, "", opts...)
 }
 
 type flexibleServerBackupArgs struct {

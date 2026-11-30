@@ -79,7 +79,7 @@ import (
 //			}
 //			_, err = keyvault.NewKey(ctx, "generated", &keyvault.KeyArgs{
 //				Name:       pulumi.String("generated-certificate"),
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				KeyType:    pulumi.String("RSA"),
 //				KeySize:    pulumi.Int(2048),
 //				KeyOpts: pulumi.StringArray{
@@ -309,6 +309,12 @@ type KeyState struct {
 
 func (KeyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*keyState)(nil)).Elem()
+}
+
+// KeyExists checks whether an existing Key resource with the given ID exists.
+func KeyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *KeyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:keyvault/key:Key", id, state, "", opts...)
 }
 
 type keyArgs struct {

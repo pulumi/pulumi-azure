@@ -38,7 +38,7 @@ import (
 //			}
 //			_, err = appconfiguration.NewLicationLoadBalancerFrontend(ctx, "example", &appconfiguration.LicationLoadBalancerFrontendArgs{
 //				Name:                      pulumi.String("example"),
-//				ApplicationLoadBalancerId: example.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationLoadBalancerId: example.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -132,6 +132,12 @@ type LicationLoadBalancerFrontendState struct {
 
 func (LicationLoadBalancerFrontendState) ElementType() reflect.Type {
 	return reflect.TypeOf((*licationLoadBalancerFrontendState)(nil)).Elem()
+}
+
+// LicationLoadBalancerFrontendExists checks whether an existing LicationLoadBalancerFrontend resource with the given ID exists.
+func LicationLoadBalancerFrontendExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LicationLoadBalancerFrontendState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appconfiguration/licationLoadBalancerFrontend:LicationLoadBalancerFrontend", id, state, "", opts...)
 }
 
 type licationLoadBalancerFrontendArgs struct {

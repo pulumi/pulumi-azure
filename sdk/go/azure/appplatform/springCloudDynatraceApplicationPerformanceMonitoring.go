@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudDynatraceApplicationPerformanceMonitoring(ctx, "example", &appplatform.SpringCloudDynatraceApplicationPerformanceMonitoringArgs{
 //				Name:                 pulumi.String("example"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //				GloballyEnabled:      pulumi.Bool(true),
 //				ApiUrl:               pulumi.String("https://example-api-url.com"),
 //				ApiToken:             pulumi.String("dt0s01.AAAAAAAAAAAAAAAAAAAAAAAA.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"),
@@ -206,6 +206,12 @@ type SpringCloudDynatraceApplicationPerformanceMonitoringState struct {
 
 func (SpringCloudDynatraceApplicationPerformanceMonitoringState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudDynatraceApplicationPerformanceMonitoringState)(nil)).Elem()
+}
+
+// SpringCloudDynatraceApplicationPerformanceMonitoringExists checks whether an existing SpringCloudDynatraceApplicationPerformanceMonitoring resource with the given ID exists.
+func SpringCloudDynatraceApplicationPerformanceMonitoringExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudDynatraceApplicationPerformanceMonitoringState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudDynatraceApplicationPerformanceMonitoring:SpringCloudDynatraceApplicationPerformanceMonitoring", id, state, "", opts...)
 }
 
 type springCloudDynatraceApplicationPerformanceMonitoringArgs struct {

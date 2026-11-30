@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = loganalytics.NewWorkspaceTableMicrosoft(ctx, "example", &loganalytics.WorkspaceTableMicrosoftArgs{
 //				Name:        pulumi.String("AppCenterError"),
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -184,6 +184,12 @@ type WorkspaceTableMicrosoftState struct {
 
 func (WorkspaceTableMicrosoftState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workspaceTableMicrosoftState)(nil)).Elem()
+}
+
+// WorkspaceTableMicrosoftExists checks whether an existing WorkspaceTableMicrosoft resource with the given ID exists.
+func WorkspaceTableMicrosoftExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkspaceTableMicrosoftState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:loganalytics/workspaceTableMicrosoft:WorkspaceTableMicrosoft", id, state, "", opts...)
 }
 
 type workspaceTableMicrosoftArgs struct {

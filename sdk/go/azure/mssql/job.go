@@ -49,7 +49,7 @@ import (
 //			}
 //			exampleDatabase, err := mssql.NewDatabase(ctx, "example", &mssql.DatabaseArgs{
 //				Name:      pulumi.String("example-db"),
-//				ServerId:  exampleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId:  exampleServer.ID(),
 //				Collation: pulumi.String("SQL_Latin1_General_CP1_CI_AS"),
 //				SkuName:   pulumi.String("S1"),
 //			})
@@ -59,14 +59,14 @@ import (
 //			exampleJobAgent, err := mssql.NewJobAgent(ctx, "example", &mssql.JobAgentArgs{
 //				Name:       pulumi.String("example-job-agent"),
 //				Location:   example.Location,
-//				DatabaseId: exampleDatabase.ID().ToIDOutput().ToStringOutput(),
+//				DatabaseId: exampleDatabase.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = mssql.NewJobCredential(ctx, "example", &mssql.JobCredentialArgs{
 //				Name:       pulumi.String("example-job-credential"),
-//				JobAgentId: exampleJobAgent.ID().ToIDOutput().ToStringOutput(),
+//				JobAgentId: exampleJobAgent.ID(),
 //				Username:   pulumi.String("my-username"),
 //				Password:   pulumi.String("MyP4ssw0rd!!!"),
 //			})
@@ -75,7 +75,7 @@ import (
 //			}
 //			_, err = mssql.NewJob(ctx, "example", &mssql.JobArgs{
 //				Name:        pulumi.String("example-job"),
-//				JobAgentId:  exampleJobAgent.ID().ToIDOutput().ToStringOutput(),
+//				JobAgentId:  exampleJobAgent.ID(),
 //				Description: pulumi.String("example description"),
 //			})
 //			if err != nil {
@@ -164,6 +164,12 @@ type JobState struct {
 
 func (JobState) ElementType() reflect.Type {
 	return reflect.TypeOf((*jobState)(nil)).Elem()
+}
+
+// JobExists checks whether an existing Job resource with the given ID exists.
+func JobExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *JobState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/job:Job", id, state, "", opts...)
 }
 
 type jobArgs struct {

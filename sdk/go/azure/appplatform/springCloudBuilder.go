@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudBuilder(ctx, "example", &appplatform.SpringCloudBuilderArgs{
 //				Name:                 pulumi.String("example"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //				BuildPackGroups: appplatform.SpringCloudBuilderBuildPackGroupArray{
 //					&appplatform.SpringCloudBuilderBuildPackGroupArgs{
 //						Name: pulumi.String("mix"),
@@ -156,6 +156,12 @@ type SpringCloudBuilderState struct {
 
 func (SpringCloudBuilderState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudBuilderState)(nil)).Elem()
+}
+
+// SpringCloudBuilderExists checks whether an existing SpringCloudBuilder resource with the given ID exists.
+func SpringCloudBuilderExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudBuilderState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudBuilder:SpringCloudBuilder", id, state, "", opts...)
 }
 
 type springCloudBuilderArgs struct {

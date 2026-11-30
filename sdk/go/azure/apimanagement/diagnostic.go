@@ -72,7 +72,7 @@ import (
 //				Identifier:              pulumi.String("applicationinsights"),
 //				ResourceGroupName:       example.Name,
 //				ApiManagementName:       exampleService.Name,
-//				ApiManagementLoggerId:   exampleLogger.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementLoggerId:   exampleLogger.ID(),
 //				SamplingPercentage:      pulumi.Float64(5),
 //				AlwaysLogErrors:         pulumi.Bool(true),
 //				LogClientIp:             pulumi.Bool(true),
@@ -284,6 +284,12 @@ type DiagnosticState struct {
 
 func (DiagnosticState) ElementType() reflect.Type {
 	return reflect.TypeOf((*diagnosticState)(nil)).Elem()
+}
+
+// DiagnosticExists checks whether an existing Diagnostic resource with the given ID exists.
+func DiagnosticExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DiagnosticState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/diagnostic:Diagnostic", id, state, "", opts...)
 }
 
 type diagnosticArgs struct {

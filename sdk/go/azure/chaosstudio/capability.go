@@ -56,7 +56,7 @@ import (
 //			}
 //			exampleTarget, err := chaosstudio.NewTarget(ctx, "example", &chaosstudio.TargetArgs{
 //				Location:         exampleResourceGroup.Location,
-//				TargetResourceId: example.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId: example.ID(),
 //				TargetType:       pulumi.String("example-value"),
 //			})
 //			if err != nil {
@@ -64,7 +64,7 @@ import (
 //			}
 //			_, err = chaosstudio.NewCapability(ctx, "example", &chaosstudio.CapabilityArgs{
 //				CapabilityType:      pulumi.String("example-value"),
-//				ChaosStudioTargetId: exampleTarget.ID().ToIDOutput().ToStringOutput(),
+//				ChaosStudioTargetId: exampleTarget.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -159,6 +159,12 @@ type CapabilityState struct {
 
 func (CapabilityState) ElementType() reflect.Type {
 	return reflect.TypeOf((*capabilityState)(nil)).Elem()
+}
+
+// CapabilityExists checks whether an existing Capability resource with the given ID exists.
+func CapabilityExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CapabilityState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:chaosstudio/capability:Capability", id, state, "", opts...)
 }
 
 type capabilityArgs struct {

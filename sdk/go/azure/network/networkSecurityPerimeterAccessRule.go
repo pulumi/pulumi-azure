@@ -46,14 +46,14 @@ import (
 //			}
 //			exampleNetworkSecurityPerimeterProfile, err := network.NewNetworkSecurityPerimeterProfile(ctx, "example", &network.NetworkSecurityPerimeterProfileArgs{
 //				Name:                       pulumi.String("example"),
-//				NetworkSecurityPerimeterId: exampleNetworkSecurityPerimeter.ID().ToIDOutput().ToStringOutput(),
+//				NetworkSecurityPerimeterId: exampleNetworkSecurityPerimeter.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = network.NewNetworkSecurityPerimeterAccessRule(ctx, "example", &network.NetworkSecurityPerimeterAccessRuleArgs{
 //				Name:                              pulumi.String("example"),
-//				NetworkSecurityPerimeterProfileId: exampleNetworkSecurityPerimeterProfile.ID().ToIDOutput().ToStringOutput(),
+//				NetworkSecurityPerimeterProfileId: exampleNetworkSecurityPerimeterProfile.ID(),
 //				Direction:                         pulumi.String("Inbound"),
 //				AddressPrefixes: pulumi.StringArray{
 //					pulumi.String("8.8.8.8/32"),
@@ -172,6 +172,12 @@ type NetworkSecurityPerimeterAccessRuleState struct {
 
 func (NetworkSecurityPerimeterAccessRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkSecurityPerimeterAccessRuleState)(nil)).Elem()
+}
+
+// NetworkSecurityPerimeterAccessRuleExists checks whether an existing NetworkSecurityPerimeterAccessRule resource with the given ID exists.
+func NetworkSecurityPerimeterAccessRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkSecurityPerimeterAccessRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkSecurityPerimeterAccessRule:NetworkSecurityPerimeterAccessRule", id, state, "", opts...)
 }
 
 type networkSecurityPerimeterAccessRuleArgs struct {

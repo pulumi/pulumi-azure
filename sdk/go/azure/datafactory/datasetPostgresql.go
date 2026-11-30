@@ -46,7 +46,7 @@ import (
 //			}
 //			exampleLinkedServicePostgresql, err := datafactory.NewLinkedServicePostgresql(ctx, "example", &datafactory.LinkedServicePostgresqlArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("Host=example;Port=5432;Database=example;UID=example;EncryptionMethod=0;Password=example"),
 //			})
 //			if err != nil {
@@ -54,7 +54,7 @@ import (
 //			}
 //			_, err = datafactory.NewDatasetPostgresql(ctx, "example", &datafactory.DatasetPostgresqlArgs{
 //				Name:              pulumi.String("example"),
-//				DataFactoryId:     exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:     exampleFactory.ID(),
 //				LinkedServiceName: exampleLinkedServicePostgresql.Name,
 //			})
 //			if err != nil {
@@ -181,6 +181,12 @@ type DatasetPostgresqlState struct {
 
 func (DatasetPostgresqlState) ElementType() reflect.Type {
 	return reflect.TypeOf((*datasetPostgresqlState)(nil)).Elem()
+}
+
+// DatasetPostgresqlExists checks whether an existing DatasetPostgresql resource with the given ID exists.
+func DatasetPostgresqlExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatasetPostgresqlState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/datasetPostgresql:DatasetPostgresql", id, state, "", opts...)
 }
 
 type datasetPostgresqlArgs struct {

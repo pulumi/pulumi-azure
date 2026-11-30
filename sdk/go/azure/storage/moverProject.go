@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = storage.NewMoverProject(ctx, "example", &storage.MoverProjectArgs{
 //				Name:           pulumi.String("example-sp"),
-//				StorageMoverId: exampleMover.ID().ToIDOutput().ToStringOutput(),
+//				StorageMoverId: exampleMover.ID(),
 //				Description:    pulumi.String("Example Project Description"),
 //			})
 //			if err != nil {
@@ -135,6 +135,12 @@ type MoverProjectState struct {
 
 func (MoverProjectState) ElementType() reflect.Type {
 	return reflect.TypeOf((*moverProjectState)(nil)).Elem()
+}
+
+// MoverProjectExists checks whether an existing MoverProject resource with the given ID exists.
+func MoverProjectExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MoverProjectState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/moverProject:MoverProject", id, state, "", opts...)
 }
 
 type moverProjectArgs struct {

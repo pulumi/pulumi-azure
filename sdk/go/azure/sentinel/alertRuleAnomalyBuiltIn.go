@@ -51,7 +51,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId:               exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:               exampleAnalyticsWorkspace.ID(),
 //				CustomerManagedKeyEnabled: pulumi.Bool(false),
 //			})
 //			if err != nil {
@@ -63,7 +63,7 @@ import (
 //			}, nil)
 //			_, err = sentinel.NewAlertRuleAnomalyBuiltIn(ctx, "example", &sentinel.AlertRuleAnomalyBuiltInArgs{
 //				DisplayName:             pulumi.String("Potential data staging"),
-//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID(),
 //				Mode:                    pulumi.String("Production"),
 //				Enabled:                 pulumi.Bool(false),
 //			})
@@ -251,6 +251,12 @@ type AlertRuleAnomalyBuiltInState struct {
 
 func (AlertRuleAnomalyBuiltInState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertRuleAnomalyBuiltInState)(nil)).Elem()
+}
+
+// AlertRuleAnomalyBuiltInExists checks whether an existing AlertRuleAnomalyBuiltIn resource with the given ID exists.
+func AlertRuleAnomalyBuiltInExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertRuleAnomalyBuiltInState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/alertRuleAnomalyBuiltIn:AlertRuleAnomalyBuiltIn", id, state, "", opts...)
 }
 
 type alertRuleAnomalyBuiltInArgs struct {

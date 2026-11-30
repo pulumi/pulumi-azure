@@ -69,15 +69,15 @@ import (
 //				Name:                  pulumi.String("exampletoken"),
 //				ContainerRegistryName: exampleRegistry.Name,
 //				ResourceGroupName:     exampleRegistry.ResourceGroupName,
-//				ScopeMapId:            exampleRegistryScopeMap.ID().ToIDOutput().ToStringOutput(),
+//				ScopeMapId:            exampleRegistryScopeMap.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = containerservice.NewConnectedRegistry(ctx, "example", &containerservice.ConnectedRegistryArgs{
 //				Name:                pulumi.String("examplecr"),
-//				ContainerRegistryId: exampleRegistry.ID().ToIDOutput().ToStringOutput(),
-//				SyncTokenId:         exampleRegistryToken.ID().ToIDOutput().ToStringOutput(),
+//				ContainerRegistryId: exampleRegistry.ID(),
+//				SyncTokenId:         exampleRegistryToken.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -228,6 +228,12 @@ type ConnectedRegistryState struct {
 
 func (ConnectedRegistryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*connectedRegistryState)(nil)).Elem()
+}
+
+// ConnectedRegistryExists checks whether an existing ConnectedRegistry resource with the given ID exists.
+func ConnectedRegistryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ConnectedRegistryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/connectedRegistry:ConnectedRegistry", id, state, "", opts...)
 }
 
 type connectedRegistryArgs struct {

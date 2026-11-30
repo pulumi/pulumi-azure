@@ -60,9 +60,9 @@ import (
 //			exampleVirtualNetworkPeering, err := databricks.NewVirtualNetworkPeering(ctx, "example", &databricks.VirtualNetworkPeeringArgs{
 //				Name:                       pulumi.String("databricks-vnet-peer"),
 //				ResourceGroupName:          example.Name,
-//				WorkspaceId:                exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:                exampleWorkspace.ID(),
 //				RemoteAddressSpacePrefixes: remote.AddressSpaces,
-//				RemoteVirtualNetworkId:     remote.ID().ToIDOutput().ToStringOutput(),
+//				RemoteVirtualNetworkId:     remote.ID(),
 //				AllowVirtualNetworkAccess:  pulumi.Bool(true),
 //			})
 //			if err != nil {
@@ -236,6 +236,12 @@ type VirtualNetworkPeeringState struct {
 
 func (VirtualNetworkPeeringState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualNetworkPeeringState)(nil)).Elem()
+}
+
+// VirtualNetworkPeeringExists checks whether an existing VirtualNetworkPeering resource with the given ID exists.
+func VirtualNetworkPeeringExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualNetworkPeeringState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:databricks/virtualNetworkPeering:VirtualNetworkPeering", id, state, "", opts...)
 }
 
 type virtualNetworkPeeringArgs struct {

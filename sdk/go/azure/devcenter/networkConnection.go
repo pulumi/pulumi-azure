@@ -64,7 +64,7 @@ import (
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
 //				DomainJoinType:    pulumi.String("AzureADJoin"),
-//				SubnetId:          exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:          exampleSubnet.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -207,6 +207,12 @@ type NetworkConnectionState struct {
 
 func (NetworkConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkConnectionState)(nil)).Elem()
+}
+
+// NetworkConnectionExists checks whether an existing NetworkConnection resource with the given ID exists.
+func NetworkConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:devcenter/networkConnection:NetworkConnection", id, state, "", opts...)
 }
 
 type networkConnectionArgs struct {

@@ -139,7 +139,7 @@ import (
 //			}
 //			exampleKey, err := keyvault.NewKey(ctx, "example", &keyvault.KeyArgs{
 //				Name:       pulumi.String("example-key"),
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				KeyType:    pulumi.String("RSA"),
 //				KeySize:    pulumi.Int(2048),
 //				KeyOpts: pulumi.StringArray{
@@ -167,11 +167,11 @@ import (
 //				Identity: &mssql.ServerIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						exampleUserAssignedIdentity.ID(),
 //					},
 //				},
-//				PrimaryUserAssignedIdentityId:          exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
-//				TransparentDataEncryptionKeyVaultKeyId: exampleKey.ID().ToIDOutput().ToStringOutput(),
+//				PrimaryUserAssignedIdentityId:          exampleUserAssignedIdentity.ID(),
+//				TransparentDataEncryptionKeyVaultKeyId: exampleKey.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -401,6 +401,12 @@ type ServerState struct {
 
 func (ServerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serverState)(nil)).Elem()
+}
+
+// ServerExists checks whether an existing Server resource with the given ID exists.
+func ServerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/server:Server", id, state, "", opts...)
 }
 
 type serverArgs struct {

@@ -125,10 +125,10 @@ import (
 //			}
 //			mgContributor := authorization.LookupRoleDefinitionOutput(ctx, authorization.GetRoleDefinitionOutputArgs{
 //				Name:  pulumi.String("Contributor"),
-//				Scope: example.ID().ToIDOutput().ToStringOutput(),
+//				Scope: example.ID(),
 //			}, nil)
 //			_, err = pim.NewRoleManagementPolicy(ctx, "example", &pim.RoleManagementPolicyArgs{
-//				Scope:            example.ID().ToIDOutput().ToStringOutput(),
+//				Scope:            example.ID(),
 //				RoleDefinitionId: mgContributor.Id(),
 //				EligibleAssignmentRules: &pim.RoleManagementPolicyEligibleAssignmentRulesArgs{
 //					ExpirationRequired: pulumi.Bool(false),
@@ -271,6 +271,12 @@ type RoleManagementPolicyState struct {
 
 func (RoleManagementPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*roleManagementPolicyState)(nil)).Elem()
+}
+
+// RoleManagementPolicyExists checks whether an existing RoleManagementPolicy resource with the given ID exists.
+func RoleManagementPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RoleManagementPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:pim/roleManagementPolicy:RoleManagementPolicy", id, state, "", opts...)
 }
 
 type roleManagementPolicyArgs struct {

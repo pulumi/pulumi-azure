@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceSftp(ctx, "example", &datafactory.LinkedServiceSftpArgs{
 //				Name:               pulumi.String("example"),
-//				DataFactoryId:      exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:      exampleFactory.ID(),
 //				AuthenticationType: pulumi.String("Basic"),
 //				Host:               pulumi.String("http://www.bing.com"),
 //				Port:               pulumi.Int(22),
@@ -285,6 +285,12 @@ type LinkedServiceSftpState struct {
 
 func (LinkedServiceSftpState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceSftpState)(nil)).Elem()
+}
+
+// LinkedServiceSftpExists checks whether an existing LinkedServiceSftp resource with the given ID exists.
+func LinkedServiceSftpExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceSftpState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceSftp:LinkedServiceSftp", id, state, "", opts...)
 }
 
 type linkedServiceSftpArgs struct {

@@ -60,14 +60,14 @@ import (
 //			}
 //			_, err = network.NewNetworkManagerNetworkGroup(ctx, "example", &network.NetworkManagerNetworkGroupArgs{
 //				Name:             pulumi.String("example-network-group"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = network.NewNetworkManagerSecurityAdminConfiguration(ctx, "example", &network.NetworkManagerSecurityAdminConfigurationArgs{
 //				Name:                                    pulumi.String("example-admin-conf"),
-//				NetworkManagerId:                        exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId:                        exampleNetworkManager.ID(),
 //				Description:                             pulumi.String("example admin conf"),
 //				ApplyOnNetworkIntentPolicyBasedServices: pulumi.String("None"),
 //			})
@@ -163,6 +163,12 @@ type NetworkManagerSecurityAdminConfigurationState struct {
 
 func (NetworkManagerSecurityAdminConfigurationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkManagerSecurityAdminConfigurationState)(nil)).Elem()
+}
+
+// NetworkManagerSecurityAdminConfigurationExists checks whether an existing NetworkManagerSecurityAdminConfiguration resource with the given ID exists.
+func NetworkManagerSecurityAdminConfigurationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkManagerSecurityAdminConfigurationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkManagerSecurityAdminConfiguration:NetworkManagerSecurityAdminConfiguration", id, state, "", opts...)
 }
 
 type networkManagerSecurityAdminConfigurationArgs struct {

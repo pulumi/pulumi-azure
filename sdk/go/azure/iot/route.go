@@ -74,7 +74,7 @@ import (
 //			}
 //			exampleEndpointStorageContainer, err := iot.NewEndpointStorageContainer(ctx, "example", &iot.EndpointStorageContainerArgs{
 //				ResourceGroupName:       example.Name,
-//				IothubId:                exampleIoTHub.ID().ToIDOutput().ToStringOutput(),
+//				IothubId:                exampleIoTHub.ID(),
 //				Name:                    pulumi.String("example"),
 //				ConnectionString:        exampleAccount.PrimaryBlobConnectionString,
 //				BatchFrequencyInSeconds: pulumi.Int(60),
@@ -210,6 +210,12 @@ type RouteState struct {
 
 func (RouteState) ElementType() reflect.Type {
 	return reflect.TypeOf((*routeState)(nil)).Elem()
+}
+
+// RouteExists checks whether an existing Route resource with the given ID exists.
+func RouteExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RouteState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:iot/route:Route", id, state, "", opts...)
 }
 
 type routeArgs struct {

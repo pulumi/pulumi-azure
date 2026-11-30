@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = paloalto.NewLocalRulestackPrefixList(ctx, "example", &paloalto.LocalRulestackPrefixListArgs{
 //				Name:        pulumi.String("example"),
-//				RulestackId: exampleLocalRulestack.ID().ToIDOutput().ToStringOutput(),
+//				RulestackId: exampleLocalRulestack.ID(),
 //				PrefixLists: pulumi.StringArray{
 //					pulumi.String("10.0.1.0/24"),
 //				},
@@ -152,6 +152,12 @@ type LocalRulestackPrefixListState struct {
 
 func (LocalRulestackPrefixListState) ElementType() reflect.Type {
 	return reflect.TypeOf((*localRulestackPrefixListState)(nil)).Elem()
+}
+
+// LocalRulestackPrefixListExists checks whether an existing LocalRulestackPrefixList resource with the given ID exists.
+func LocalRulestackPrefixListExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LocalRulestackPrefixListState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:paloalto/localRulestackPrefixList:LocalRulestackPrefixList", id, state, "", opts...)
 }
 
 type localRulestackPrefixListArgs struct {

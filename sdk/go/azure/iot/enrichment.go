@@ -74,7 +74,7 @@ import (
 //			}
 //			exampleEndpointStorageContainer, err := iot.NewEndpointStorageContainer(ctx, "example", &iot.EndpointStorageContainerArgs{
 //				ResourceGroupName:       example.Name,
-//				IothubId:                exampleIoTHub.ID().ToIDOutput().ToStringOutput(),
+//				IothubId:                exampleIoTHub.ID(),
 //				Name:                    pulumi.String("example"),
 //				ConnectionString:        exampleAccount.PrimaryBlobConnectionString,
 //				BatchFrequencyInSeconds: pulumi.Int(60),
@@ -210,6 +210,12 @@ type EnrichmentState struct {
 
 func (EnrichmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*enrichmentState)(nil)).Elem()
+}
+
+// EnrichmentExists checks whether an existing Enrichment resource with the given ID exists.
+func EnrichmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnrichmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:iot/enrichment:Enrichment", id, state, "", opts...)
 }
 
 type enrichmentArgs struct {

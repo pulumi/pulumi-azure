@@ -79,8 +79,8 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudAppMysqlAssociation(ctx, "example", &appplatform.SpringCloudAppMysqlAssociationArgs{
 //				Name:             pulumi.String("example-bind"),
-//				SpringCloudAppId: exampleSpringCloudApp.ID().ToIDOutput().ToStringOutput(),
-//				MysqlServerId:    exampleFlexibleServer.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudAppId: exampleSpringCloudApp.ID(),
+//				MysqlServerId:    exampleFlexibleServer.ID(),
 //				DatabaseName:     exampleFlexibleDatabase.Name,
 //				Username:         exampleFlexibleServer.AdministratorLogin,
 //				Password:         exampleFlexibleServer.AdministratorLoginPassword,
@@ -201,6 +201,12 @@ type SpringCloudAppMysqlAssociationState struct {
 
 func (SpringCloudAppMysqlAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudAppMysqlAssociationState)(nil)).Elem()
+}
+
+// SpringCloudAppMysqlAssociationExists checks whether an existing SpringCloudAppMysqlAssociation resource with the given ID exists.
+func SpringCloudAppMysqlAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudAppMysqlAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudAppMysqlAssociation:SpringCloudAppMysqlAssociation", id, state, "", opts...)
 }
 
 type springCloudAppMysqlAssociationArgs struct {

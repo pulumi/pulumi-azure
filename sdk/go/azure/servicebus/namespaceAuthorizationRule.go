@@ -50,7 +50,7 @@ import (
 //			}
 //			_, err = servicebus.NewNamespaceAuthorizationRule(ctx, "example", &servicebus.NamespaceAuthorizationRuleArgs{
 //				Name:        pulumi.String("examplerule"),
-//				NamespaceId: exampleNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId: exampleNamespace.ID(),
 //				Listen:      pulumi.Bool(true),
 //				Send:        pulumi.Bool(true),
 //				Manage:      pulumi.Bool(false),
@@ -210,6 +210,12 @@ type NamespaceAuthorizationRuleState struct {
 
 func (NamespaceAuthorizationRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*namespaceAuthorizationRuleState)(nil)).Elem()
+}
+
+// NamespaceAuthorizationRuleExists checks whether an existing NamespaceAuthorizationRule resource with the given ID exists.
+func NamespaceAuthorizationRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NamespaceAuthorizationRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:servicebus/namespaceAuthorizationRule:NamespaceAuthorizationRule", id, state, "", opts...)
 }
 
 type namespaceAuthorizationRuleArgs struct {

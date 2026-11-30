@@ -48,7 +48,7 @@ import (
 //				Name:              pulumi.String("example-vhub"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualWanId:      exampleVirtualWan.ID().ToIDOutput().ToStringOutput(),
+//				VirtualWanId:      exampleVirtualWan.ID(),
 //				AddressPrefix:     pulumi.String("10.0.1.0/24"),
 //			})
 //			if err != nil {
@@ -56,7 +56,7 @@ import (
 //			}
 //			_, err = network.NewRouteMapResource(ctx, "example", &network.RouteMapResourceArgs{
 //				Name:         pulumi.String("example-rm"),
-//				VirtualHubId: exampleVirtualHub.ID().ToIDOutput().ToStringOutput(),
+//				VirtualHubId: exampleVirtualHub.ID(),
 //				Rules: network.RouteMapRuleArray{
 //					&network.RouteMapRuleArgs{
 //						Name:              pulumi.String("rule1"),
@@ -170,6 +170,12 @@ type RouteMapResourceState struct {
 
 func (RouteMapResourceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*routeMapResourceState)(nil)).Elem()
+}
+
+// RouteMapResourceExists checks whether an existing RouteMapResource resource with the given ID exists.
+func RouteMapResourceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RouteMapResourceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/routeMap:RouteMap", id, state, "", opts...)
 }
 
 type routeMapResourceArgs struct {

@@ -48,7 +48,7 @@ import (
 //				return err
 //			}
 //			_, err = devcenter.NewProject(ctx, "example", &devcenter.ProjectArgs{
-//				DevCenterId:       example.ID().ToIDOutput().ToStringOutput(),
+//				DevCenterId:       example.ID(),
 //				Location:          exampleResourceGroup.Location,
 //				Name:              pulumi.String("example"),
 //				ResourceGroupName: exampleResourceGroup.Name,
@@ -182,6 +182,12 @@ type ProjectState struct {
 
 func (ProjectState) ElementType() reflect.Type {
 	return reflect.TypeOf((*projectState)(nil)).Elem()
+}
+
+// ProjectExists checks whether an existing Project resource with the given ID exists.
+func ProjectExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProjectState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:devcenter/project:Project", id, state, "", opts...)
 }
 
 type projectArgs struct {

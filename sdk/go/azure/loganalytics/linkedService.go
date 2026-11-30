@@ -62,8 +62,8 @@ import (
 //			}
 //			_, err = loganalytics.NewLinkedService(ctx, "example", &loganalytics.LinkedServiceArgs{
 //				ResourceGroupName: example.Name,
-//				WorkspaceId:       exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
-//				ReadAccessId:      exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:       exampleAnalyticsWorkspace.ID(),
+//				ReadAccessId:      exampleAccount.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -177,6 +177,12 @@ type LinkedServiceState struct {
 
 func (LinkedServiceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceState)(nil)).Elem()
+}
+
+// LinkedServiceExists checks whether an existing LinkedService resource with the given ID exists.
+func LinkedServiceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:loganalytics/linkedService:LinkedService", id, state, "", opts...)
 }
 
 type linkedServiceArgs struct {

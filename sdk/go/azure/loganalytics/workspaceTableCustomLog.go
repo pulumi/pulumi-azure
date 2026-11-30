@@ -49,7 +49,7 @@ import (
 //			}
 //			_, err = loganalytics.NewWorkspaceTableCustomLog(ctx, "example", &loganalytics.WorkspaceTableCustomLogArgs{
 //				Name:        pulumi.String("example_CL"),
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //				Columns: loganalytics.WorkspaceTableCustomLogColumnArray{
 //					&loganalytics.WorkspaceTableCustomLogColumnArgs{
 //						Name: pulumi.String("TimeGenerated"),
@@ -206,6 +206,12 @@ type WorkspaceTableCustomLogState struct {
 
 func (WorkspaceTableCustomLogState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workspaceTableCustomLogState)(nil)).Elem()
+}
+
+// WorkspaceTableCustomLogExists checks whether an existing WorkspaceTableCustomLog resource with the given ID exists.
+func WorkspaceTableCustomLogExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkspaceTableCustomLogState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:loganalytics/workspaceTableCustomLog:WorkspaceTableCustomLog", id, state, "", opts...)
 }
 
 type workspaceTableCustomLogArgs struct {

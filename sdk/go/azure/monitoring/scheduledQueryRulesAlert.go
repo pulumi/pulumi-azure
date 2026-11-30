@@ -68,7 +68,7 @@ import (
 //					EmailSubject:         pulumi.String("Email Header"),
 //					CustomWebhookPayload: pulumi.String("{}"),
 //				},
-//				DataSourceId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				DataSourceId: exampleInsights.ID(),
 //				Description:  pulumi.String("Alert when total results cross threshold"),
 //				Enabled:      pulumi.Bool(true),
 //				Query:        pulumi.String("requests\n  | where tolong(resultCode) >= 500\n  | summarize count() by bin(timestamp, 5m)\n"),
@@ -108,14 +108,14 @@ import (
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				AuthorizedResourceIds: pulumi.StringArray{
-//					example2.ID().ToIDOutput().ToStringOutput(),
+//					example2.ID(),
 //				},
 //				Action: &monitoring.ScheduledQueryRulesAlertActionArgs{
 //					ActionGroups:         pulumi.StringArray{},
 //					EmailSubject:         pulumi.String("Email Header"),
 //					CustomWebhookPayload: pulumi.String("{}"),
 //				},
-//				DataSourceId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				DataSourceId: exampleInsights.ID(),
 //				Description:  pulumi.String("Query may access data within multiple resources"),
 //				Enabled:      pulumi.Bool(true),
 //				Query:        invokeFormat.Result.(pulumi.String),
@@ -321,6 +321,12 @@ type ScheduledQueryRulesAlertState struct {
 
 func (ScheduledQueryRulesAlertState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduledQueryRulesAlertState)(nil)).Elem()
+}
+
+// ScheduledQueryRulesAlertExists checks whether an existing ScheduledQueryRulesAlert resource with the given ID exists.
+func ScheduledQueryRulesAlertExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduledQueryRulesAlertState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:monitoring/scheduledQueryRulesAlert:ScheduledQueryRulesAlert", id, state, "", opts...)
 }
 
 type scheduledQueryRulesAlertArgs struct {

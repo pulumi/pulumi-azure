@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = containerservice.NewFleetUpdateStrategy(ctx, "example", &containerservice.FleetUpdateStrategyArgs{
 //				Name:                     pulumi.String("example"),
-//				KubernetesFleetManagerId: exampleKubernetesFleetManager.ID().ToIDOutput().ToStringOutput(),
+//				KubernetesFleetManagerId: exampleKubernetesFleetManager.ID(),
 //				Stages: containerservice.FleetUpdateStrategyStageArray{
 //					&containerservice.FleetUpdateStrategyStageArgs{
 //						Name: pulumi.String("example-stage-1"),
@@ -148,6 +148,12 @@ type FleetUpdateStrategyState struct {
 
 func (FleetUpdateStrategyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*fleetUpdateStrategyState)(nil)).Elem()
+}
+
+// FleetUpdateStrategyExists checks whether an existing FleetUpdateStrategy resource with the given ID exists.
+func FleetUpdateStrategyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FleetUpdateStrategyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/fleetUpdateStrategy:FleetUpdateStrategy", id, state, "", opts...)
 }
 
 type fleetUpdateStrategyArgs struct {

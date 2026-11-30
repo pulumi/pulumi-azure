@@ -54,7 +54,7 @@ import (
 //				return err
 //			}
 //			_, err = storage.NewTableEntity(ctx, "example", &storage.TableEntityArgs{
-//				StorageTableId: exampleTable.ID().ToIDOutput().ToStringOutput(),
+//				StorageTableId: exampleTable.ID(),
 //				PartitionKey:   pulumi.String("examplepartition"),
 //				RowKey:         pulumi.String("examplerow"),
 //				Entity: pulumi.StringMap{
@@ -155,6 +155,12 @@ type TableEntityState struct {
 
 func (TableEntityState) ElementType() reflect.Type {
 	return reflect.TypeOf((*tableEntityState)(nil)).Elem()
+}
+
+// TableEntityExists checks whether an existing TableEntity resource with the given ID exists.
+func TableEntityExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TableEntityState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/tableEntity:TableEntity", id, state, "", opts...)
 }
 
 type tableEntityArgs struct {

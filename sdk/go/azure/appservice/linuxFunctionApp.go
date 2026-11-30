@@ -65,7 +65,7 @@ import (
 //				Location:                example.Location,
 //				StorageAccountName:      exampleAccount.Name,
 //				StorageAccountAccessKey: exampleAccount.PrimaryAccessKey,
-//				ServicePlanId:           exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:           exampleServicePlan.ID(),
 //				SiteConfig:              &appservice.LinuxFunctionAppSiteConfigArgs{},
 //			})
 //			if err != nil {
@@ -511,6 +511,12 @@ type LinuxFunctionAppState struct {
 
 func (LinuxFunctionAppState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linuxFunctionAppState)(nil)).Elem()
+}
+
+// LinuxFunctionAppExists checks whether an existing LinuxFunctionApp resource with the given ID exists.
+func LinuxFunctionAppExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinuxFunctionAppState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/linuxFunctionApp:LinuxFunctionApp", id, state, "", opts...)
 }
 
 type linuxFunctionAppArgs struct {

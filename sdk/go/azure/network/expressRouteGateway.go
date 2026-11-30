@@ -48,7 +48,7 @@ import (
 //				Name:              pulumi.String("example-virtualhub"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualWanId:      exampleVirtualWan.ID().ToIDOutput().ToStringOutput(),
+//				VirtualWanId:      exampleVirtualWan.ID(),
 //				AddressPrefix:     pulumi.String("10.0.1.0/24"),
 //			})
 //			if err != nil {
@@ -58,7 +58,7 @@ import (
 //				Name:              pulumi.String("expressRoute1"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualHubId:      exampleVirtualHub.ID().ToIDOutput().ToStringOutput(),
+//				VirtualHubId:      exampleVirtualHub.ID(),
 //				ScaleUnits:        pulumi.Int(1),
 //				Tags: pulumi.StringMap{
 //					"environment": pulumi.String("Production"),
@@ -180,6 +180,12 @@ type ExpressRouteGatewayState struct {
 
 func (ExpressRouteGatewayState) ElementType() reflect.Type {
 	return reflect.TypeOf((*expressRouteGatewayState)(nil)).Elem()
+}
+
+// ExpressRouteGatewayExists checks whether an existing ExpressRouteGateway resource with the given ID exists.
+func ExpressRouteGatewayExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ExpressRouteGatewayState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/expressRouteGateway:ExpressRouteGateway", id, state, "", opts...)
 }
 
 type expressRouteGatewayArgs struct {

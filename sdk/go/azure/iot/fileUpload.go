@@ -70,7 +70,7 @@ import (
 //				return err
 //			}
 //			_, err = iot.NewFileUpload(ctx, "example", &iot.FileUploadArgs{
-//				IothubId:         exampleIoTHub.ID().ToIDOutput().ToStringOutput(),
+//				IothubId:         exampleIoTHub.ID(),
 //				ConnectionString: exampleAccount.PrimaryBlobConnectionString,
 //				ContainerName:    exampleContainer.Name,
 //			})
@@ -214,6 +214,12 @@ type FileUploadState struct {
 
 func (FileUploadState) ElementType() reflect.Type {
 	return reflect.TypeOf((*fileUploadState)(nil)).Elem()
+}
+
+// FileUploadExists checks whether an existing FileUpload resource with the given ID exists.
+func FileUploadExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FileUploadState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:iot/fileUpload:FileUpload", id, state, "", opts...)
 }
 
 type fileUploadArgs struct {

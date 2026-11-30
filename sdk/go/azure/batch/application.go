@@ -52,7 +52,7 @@ import (
 //				ResourceGroupName:                example.Name,
 //				Location:                         example.Location,
 //				PoolAllocationMode:               pulumi.String("BatchService"),
-//				StorageAccountId:                 exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId:                 exampleAccount.ID(),
 //				StorageAccountAuthenticationMode: pulumi.String("StorageKeys"),
 //			})
 //			if err != nil {
@@ -170,6 +170,12 @@ type ApplicationState struct {
 
 func (ApplicationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationState)(nil)).Elem()
+}
+
+// ApplicationExists checks whether an existing Application resource with the given ID exists.
+func ApplicationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:batch/application:Application", id, state, "", opts...)
 }
 
 type applicationArgs struct {

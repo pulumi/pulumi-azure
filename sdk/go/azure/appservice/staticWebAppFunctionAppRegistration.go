@@ -71,7 +71,7 @@ import (
 //				Name:                    pulumi.String("example-function-app"),
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
-//				ServicePlanId:           exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:           exampleServicePlan.ID(),
 //				StorageAccountName:      exampleAccount.Name,
 //				StorageAccountAccessKey: exampleAccount.PrimaryAccessKey,
 //				SiteConfig:              &appservice.LinuxFunctionAppSiteConfigArgs{},
@@ -80,8 +80,8 @@ import (
 //				return err
 //			}
 //			_, err = appservice.NewStaticWebAppFunctionAppRegistration(ctx, "example", &appservice.StaticWebAppFunctionAppRegistrationArgs{
-//				StaticWebAppId: exampleStaticWebApp.ID().ToIDOutput().ToStringOutput(),
-//				FunctionAppId:  exampleLinuxFunctionApp.ID().ToIDOutput().ToStringOutput(),
+//				StaticWebAppId: exampleStaticWebApp.ID(),
+//				FunctionAppId:  exampleLinuxFunctionApp.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -178,6 +178,12 @@ type StaticWebAppFunctionAppRegistrationState struct {
 
 func (StaticWebAppFunctionAppRegistrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*staticWebAppFunctionAppRegistrationState)(nil)).Elem()
+}
+
+// StaticWebAppFunctionAppRegistrationExists checks whether an existing StaticWebAppFunctionAppRegistration resource with the given ID exists.
+func StaticWebAppFunctionAppRegistrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StaticWebAppFunctionAppRegistrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/staticWebAppFunctionAppRegistration:StaticWebAppFunctionAppRegistration", id, state, "", opts...)
 }
 
 type staticWebAppFunctionAppRegistrationArgs struct {

@@ -55,7 +55,7 @@ import (
 //				FrontendIpConfigurations: lb.LoadBalancerFrontendIpConfigurationArray{
 //					&lb.LoadBalancerFrontendIpConfigurationArgs{
 //						Name:              pulumi.String("PublicIPAddress"),
-//						PublicIpAddressId: examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//						PublicIpAddressId: examplePublicIp.ID(),
 //					},
 //				},
 //			})
@@ -63,7 +63,7 @@ import (
 //				return err
 //			}
 //			_, err = lb.NewBackendAddressPool(ctx, "example", &lb.BackendAddressPoolArgs{
-//				LoadbalancerId: exampleLoadBalancer.ID().ToIDOutput().ToStringOutput(),
+//				LoadbalancerId: exampleLoadBalancer.ID(),
 //				Name:           pulumi.String("BackEndAddressPool"),
 //			})
 //			if err != nil {
@@ -194,6 +194,12 @@ type BackendAddressPoolState struct {
 
 func (BackendAddressPoolState) ElementType() reflect.Type {
 	return reflect.TypeOf((*backendAddressPoolState)(nil)).Elem()
+}
+
+// BackendAddressPoolExists checks whether an existing BackendAddressPool resource with the given ID exists.
+func BackendAddressPoolExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BackendAddressPoolState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:lb/backendAddressPool:BackendAddressPool", id, state, "", opts...)
 }
 
 type backendAddressPoolArgs struct {

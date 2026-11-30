@@ -51,7 +51,7 @@ import (
 //				Name:                  pulumi.String("tf-test-appinsights-webtest"),
 //				Location:              exampleInsights.Location,
 //				ResourceGroupName:     example.Name,
-//				ApplicationInsightsId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationInsightsId: exampleInsights.ID(),
 //				Kind:                  pulumi.String("ping"),
 //				Frequency:             pulumi.Int(300),
 //				Timeout:               pulumi.Int(60),
@@ -238,6 +238,12 @@ type WebTestState struct {
 
 func (WebTestState) ElementType() reflect.Type {
 	return reflect.TypeOf((*webTestState)(nil)).Elem()
+}
+
+// WebTestExists checks whether an existing WebTest resource with the given ID exists.
+func WebTestExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WebTestState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appinsights/webTest:WebTest", id, state, "", opts...)
 }
 
 type webTestArgs struct {

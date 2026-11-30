@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = postgresql.NewFlexibleServerFirewallRule(ctx, "example", &postgresql.FlexibleServerFirewallRuleArgs{
 //				Name:           pulumi.String("example-fw"),
-//				ServerId:       exampleFlexibleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId:       exampleFlexibleServer.ID(),
 //				StartIpAddress: pulumi.String("122.122.0.0"),
 //				EndIpAddress:   pulumi.String("122.122.0.0"),
 //			})
@@ -153,6 +153,12 @@ type FlexibleServerFirewallRuleState struct {
 
 func (FlexibleServerFirewallRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*flexibleServerFirewallRuleState)(nil)).Elem()
+}
+
+// FlexibleServerFirewallRuleExists checks whether an existing FlexibleServerFirewallRule resource with the given ID exists.
+func FlexibleServerFirewallRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FlexibleServerFirewallRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:postgresql/flexibleServerFirewallRule:FlexibleServerFirewallRule", id, state, "", opts...)
 }
 
 type flexibleServerFirewallRuleArgs struct {

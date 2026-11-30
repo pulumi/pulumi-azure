@@ -65,7 +65,7 @@ import (
 //				Name:              pulumi.String("example-metricalert"),
 //				ResourceGroupName: example.Name,
 //				Scopes: pulumi.StringArray{
-//					toMonitor.ID().ToIDOutput().ToStringOutput(),
+//					toMonitor.ID(),
 //				},
 //				Description: pulumi.String("Action will be triggered when Transactions count is greater than 50."),
 //				Criterias: monitoring.MetricAlertCriteriaArray{
@@ -88,7 +88,7 @@ import (
 //				},
 //				Actions: monitoring.MetricAlertActionArray{
 //					&monitoring.MetricAlertActionArgs{
-//						ActionGroupId: main.ID().ToIDOutput().ToStringOutput(),
+//						ActionGroupId: main.ID(),
 //					},
 //				},
 //			})
@@ -289,6 +289,12 @@ type MetricAlertState struct {
 
 func (MetricAlertState) ElementType() reflect.Type {
 	return reflect.TypeOf((*metricAlertState)(nil)).Elem()
+}
+
+// MetricAlertExists checks whether an existing MetricAlert resource with the given ID exists.
+func MetricAlertExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MetricAlertState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:monitoring/metricAlert:MetricAlert", id, state, "", opts...)
 }
 
 type metricAlertArgs struct {

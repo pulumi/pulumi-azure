@@ -81,11 +81,11 @@ import (
 //			}
 //			_, err = network.NewVirtualHubIp(ctx, "example", &network.VirtualHubIpArgs{
 //				Name:                      pulumi.String("example-vhubipconfig"),
-//				VirtualHubId:              exampleVirtualHub.ID().ToIDOutput().ToStringOutput(),
+//				VirtualHubId:              exampleVirtualHub.ID(),
 //				PrivateIpAddress:          pulumi.String("10.5.1.18"),
 //				PrivateIpAllocationMethod: pulumi.String("Static"),
-//				PublicIpAddressId:         examplePublicIp.ID().ToIDOutput().ToStringOutput(),
-//				SubnetId:                  exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				PublicIpAddressId:         examplePublicIp.ID(),
+//				SubnetId:                  exampleSubnet.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -197,6 +197,12 @@ type VirtualHubIpState struct {
 
 func (VirtualHubIpState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualHubIpState)(nil)).Elem()
+}
+
+// VirtualHubIpExists checks whether an existing VirtualHubIp resource with the given ID exists.
+func VirtualHubIpExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualHubIpState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/virtualHubIp:VirtualHubIp", id, state, "", opts...)
 }
 
 type virtualHubIpArgs struct {

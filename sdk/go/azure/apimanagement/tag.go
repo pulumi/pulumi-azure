@@ -48,7 +48,7 @@ import (
 //				return err
 //			}
 //			_, err = apimanagement.NewTag(ctx, "example", &apimanagement.TagArgs{
-//				ApiManagementId: exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId: exampleService.ID(),
 //				Name:            pulumi.String("example-Tag"),
 //			})
 //			if err != nil {
@@ -137,6 +137,12 @@ type TagState struct {
 
 func (TagState) ElementType() reflect.Type {
 	return reflect.TypeOf((*tagState)(nil)).Elem()
+}
+
+// TagExists checks whether an existing Tag resource with the given ID exists.
+func TagExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TagState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/tag:Tag", id, state, "", opts...)
 }
 
 type tagArgs struct {

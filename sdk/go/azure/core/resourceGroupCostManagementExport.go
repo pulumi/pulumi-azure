@@ -55,13 +55,13 @@ import (
 //			}
 //			_, err = core.NewResourceGroupCostManagementExport(ctx, "example", &core.ResourceGroupCostManagementExportArgs{
 //				Name:                      pulumi.String("example"),
-//				ResourceGroupId:           example.ID().ToIDOutput().ToStringOutput(),
+//				ResourceGroupId:           example.ID(),
 //				RecurrenceType:            pulumi.String("Monthly"),
 //				RecurrencePeriodStartDate: pulumi.String("2020-08-18T00:00:00Z"),
 //				RecurrencePeriodEndDate:   pulumi.String("2020-09-18T00:00:00Z"),
 //				FileFormat:                pulumi.String("Csv"),
 //				ExportDataStorageLocation: &core.ResourceGroupCostManagementExportExportDataStorageLocationArgs{
-//					ContainerId:    exampleContainer.ID().ToIDOutput().ToStringOutput(),
+//					ContainerId:    exampleContainer.ID(),
 //					RootFolderPath: pulumi.String("/root/updated"),
 //				},
 //				ExportDataOptions: &core.ResourceGroupCostManagementExportExportDataOptionsArgs{
@@ -206,6 +206,12 @@ type ResourceGroupCostManagementExportState struct {
 
 func (ResourceGroupCostManagementExportState) ElementType() reflect.Type {
 	return reflect.TypeOf((*resourceGroupCostManagementExportState)(nil)).Elem()
+}
+
+// ResourceGroupCostManagementExportExists checks whether an existing ResourceGroupCostManagementExport resource with the given ID exists.
+func ResourceGroupCostManagementExportExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ResourceGroupCostManagementExportState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:core/resourceGroupCostManagementExport:ResourceGroupCostManagementExport", id, state, "", opts...)
 }
 
 type resourceGroupCostManagementExportArgs struct {

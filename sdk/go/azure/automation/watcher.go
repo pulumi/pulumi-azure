@@ -71,7 +71,7 @@ import (
 //			}
 //			_, err = automation.NewWatcher(ctx, "example", &automation.WatcherArgs{
 //				Name:                        pulumi.String("example"),
-//				AutomationAccountId:         exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				AutomationAccountId:         exampleAccount.ID(),
 //				Location:                    pulumi.String("West Europe"),
 //				ScriptName:                  exampleRunBook.Name,
 //				ScriptRunOn:                 exampleHybridRunbookWorkerGroup.Name,
@@ -227,6 +227,12 @@ type WatcherState struct {
 
 func (WatcherState) ElementType() reflect.Type {
 	return reflect.TypeOf((*watcherState)(nil)).Elem()
+}
+
+// WatcherExists checks whether an existing Watcher resource with the given ID exists.
+func WatcherExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WatcherState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:automation/watcher:Watcher", id, state, "", opts...)
 }
 
 type watcherArgs struct {

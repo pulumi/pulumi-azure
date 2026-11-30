@@ -49,7 +49,7 @@ import (
 //			}
 //			_, err = mssql.NewFirewallRule(ctx, "example", &mssql.FirewallRuleArgs{
 //				Name:           pulumi.String("FirewallRule1"),
-//				ServerId:       exampleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId:       exampleServer.ID(),
 //				StartIpAddress: pulumi.String("10.0.17.62"),
 //				EndIpAddress:   pulumi.String("10.0.17.62"),
 //			})
@@ -163,6 +163,12 @@ type FirewallRuleState struct {
 
 func (FirewallRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*firewallRuleState)(nil)).Elem()
+}
+
+// FirewallRuleExists checks whether an existing FirewallRule resource with the given ID exists.
+func FirewallRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FirewallRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/firewallRule:FirewallRule", id, state, "", opts...)
 }
 
 type firewallRuleArgs struct {

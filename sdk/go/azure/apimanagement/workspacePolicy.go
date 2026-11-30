@@ -49,14 +49,14 @@ import (
 //			}
 //			exampleWorkspace, err := apimanagement.NewWorkspace(ctx, "example", &apimanagement.WorkspaceArgs{
 //				Name:            pulumi.String("example-workspace"),
-//				ApiManagementId: exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId: exampleService.ID(),
 //				DisplayName:     pulumi.String("my workspace"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = apimanagement.NewWorkspacePolicy(ctx, "example", &apimanagement.WorkspacePolicyArgs{
-//				ApiManagementWorkspaceId: exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementWorkspaceId: exampleWorkspace.ID(),
 //				XmlContent: pulumi.String(`<policies>
 //	  <inbound>
 //	    <find-and-replace from=\"abc\" to=\"xyz\" />
@@ -158,6 +158,12 @@ type WorkspacePolicyState struct {
 
 func (WorkspacePolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workspacePolicyState)(nil)).Elem()
+}
+
+// WorkspacePolicyExists checks whether an existing WorkspacePolicy resource with the given ID exists.
+func WorkspacePolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkspacePolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/workspacePolicy:WorkspacePolicy", id, state, "", opts...)
 }
 
 type workspacePolicyArgs struct {

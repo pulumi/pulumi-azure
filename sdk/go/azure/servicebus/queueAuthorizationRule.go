@@ -50,7 +50,7 @@ import (
 //			}
 //			exampleQueue, err := servicebus.NewQueue(ctx, "example", &servicebus.QueueArgs{
 //				Name:               pulumi.String("tfex_servicebus_queue"),
-//				NamespaceId:        exampleNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:        exampleNamespace.ID(),
 //				EnablePartitioning: true,
 //			})
 //			if err != nil {
@@ -58,7 +58,7 @@ import (
 //			}
 //			_, err = servicebus.NewQueueAuthorizationRule(ctx, "example", &servicebus.QueueAuthorizationRuleArgs{
 //				Name:    pulumi.String("examplerule"),
-//				QueueId: exampleQueue.ID().ToIDOutput().ToStringOutput(),
+//				QueueId: exampleQueue.ID(),
 //				Listen:  pulumi.Bool(true),
 //				Send:    pulumi.Bool(true),
 //				Manage:  pulumi.Bool(false),
@@ -218,6 +218,12 @@ type QueueAuthorizationRuleState struct {
 
 func (QueueAuthorizationRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*queueAuthorizationRuleState)(nil)).Elem()
+}
+
+// QueueAuthorizationRuleExists checks whether an existing QueueAuthorizationRule resource with the given ID exists.
+func QueueAuthorizationRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *QueueAuthorizationRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:servicebus/queueAuthorizationRule:QueueAuthorizationRule", id, state, "", opts...)
 }
 
 type queueAuthorizationRuleArgs struct {

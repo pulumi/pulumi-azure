@@ -72,7 +72,7 @@ import (
 //				return err
 //			}
 //			_, err = cosmosdb.NewMongoUserDefinition(ctx, "example", &cosmosdb.MongoUserDefinitionArgs{
-//				CosmosMongoDatabaseId: exampleMongoDatabase.ID().ToIDOutput().ToStringOutput(),
+//				CosmosMongoDatabaseId: exampleMongoDatabase.ID(),
 //				Username:              pulumi.String("myUserName"),
 //				Password:              pulumi.String("myPassword"),
 //			})
@@ -187,6 +187,12 @@ type MongoUserDefinitionState struct {
 
 func (MongoUserDefinitionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*mongoUserDefinitionState)(nil)).Elem()
+}
+
+// MongoUserDefinitionExists checks whether an existing MongoUserDefinition resource with the given ID exists.
+func MongoUserDefinitionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MongoUserDefinitionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/mongoUserDefinition:MongoUserDefinition", id, state, "", opts...)
 }
 
 type mongoUserDefinitionArgs struct {

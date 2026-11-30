@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -148,6 +148,12 @@ type DataConnectorMicrosoftThreatProtectionState struct {
 
 func (DataConnectorMicrosoftThreatProtectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataConnectorMicrosoftThreatProtectionState)(nil)).Elem()
+}
+
+// DataConnectorMicrosoftThreatProtectionExists checks whether an existing DataConnectorMicrosoftThreatProtection resource with the given ID exists.
+func DataConnectorMicrosoftThreatProtectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataConnectorMicrosoftThreatProtectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/dataConnectorMicrosoftThreatProtection:DataConnectorMicrosoftThreatProtection", id, state, "", opts...)
 }
 
 type dataConnectorMicrosoftThreatProtectionArgs struct {

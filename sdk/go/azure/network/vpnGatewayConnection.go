@@ -48,7 +48,7 @@ import (
 //				Name:              pulumi.String("example-hub"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualWanId:      exampleVirtualWan.ID().ToIDOutput().ToStringOutput(),
+//				VirtualWanId:      exampleVirtualWan.ID(),
 //				AddressPrefix:     pulumi.String("10.0.0.0/24"),
 //			})
 //			if err != nil {
@@ -58,7 +58,7 @@ import (
 //				Name:              pulumi.String("example-vpng"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				VirtualHubId:      exampleVirtualHub.ID().ToIDOutput().ToStringOutput(),
+//				VirtualHubId:      exampleVirtualHub.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -67,7 +67,7 @@ import (
 //				Name:              pulumi.String("example-vpn-site"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				VirtualWanId:      exampleVirtualWan.ID().ToIDOutput().ToStringOutput(),
+//				VirtualWanId:      exampleVirtualWan.ID(),
 //				Links: network.VpnSiteLinkArray{
 //					&network.VpnSiteLinkArgs{
 //						Name:      pulumi.String("link1"),
@@ -84,8 +84,8 @@ import (
 //			}
 //			_, err = network.NewVpnGatewayConnection(ctx, "example", &network.VpnGatewayConnectionArgs{
 //				Name:            pulumi.String("example"),
-//				VpnGatewayId:    exampleVpnGateway.ID().ToIDOutput().ToStringOutput(),
-//				RemoteVpnSiteId: exampleVpnSite.ID().ToIDOutput().ToStringOutput(),
+//				VpnGatewayId:    exampleVpnGateway.ID(),
+//				RemoteVpnSiteId: exampleVpnSite.ID(),
 //				VpnLinks: network.VpnGatewayConnectionVpnLinkArray{
 //					&network.VpnGatewayConnectionVpnLinkArgs{
 //						Name: pulumi.String("link1"),
@@ -217,6 +217,12 @@ type VpnGatewayConnectionState struct {
 
 func (VpnGatewayConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*vpnGatewayConnectionState)(nil)).Elem()
+}
+
+// VpnGatewayConnectionExists checks whether an existing VpnGatewayConnection resource with the given ID exists.
+func VpnGatewayConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VpnGatewayConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/vpnGatewayConnection:VpnGatewayConnection", id, state, "", opts...)
 }
 
 type vpnGatewayConnectionArgs struct {

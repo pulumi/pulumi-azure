@@ -52,7 +52,7 @@ import (
 //				ResourceGroupName:                example.Name,
 //				Location:                         example.Location,
 //				PoolAllocationMode:               pulumi.String("BatchService"),
-//				StorageAccountId:                 exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId:                 exampleAccount.ID(),
 //				StorageAccountAuthenticationMode: pulumi.String("StorageKeys"),
 //				Tags: pulumi.StringMap{
 //					"env": pulumi.String("test"),
@@ -370,6 +370,12 @@ type PoolState struct {
 
 func (PoolState) ElementType() reflect.Type {
 	return reflect.TypeOf((*poolState)(nil)).Elem()
+}
+
+// PoolExists checks whether an existing Pool resource with the given ID exists.
+func PoolExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PoolState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:batch/pool:Pool", id, state, "", opts...)
 }
 
 type poolArgs struct {

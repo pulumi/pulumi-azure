@@ -38,7 +38,7 @@ import (
 //			}
 //			_, err = healthcare.NewDicomService(ctx, "test", &healthcare.DicomServiceArgs{
 //				Name:        pulumi.String("tfexDicom"),
-//				WorkspaceId: test.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: test.ID(),
 //				Location:    pulumi.String("east us"),
 //				Identity: &healthcare.DicomServiceIdentityArgs{
 //					Type: pulumi.String("SystemAssigned"),
@@ -190,6 +190,12 @@ type DicomServiceState struct {
 
 func (DicomServiceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dicomServiceState)(nil)).Elem()
+}
+
+// DicomServiceExists checks whether an existing DicomService resource with the given ID exists.
+func DicomServiceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DicomServiceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:healthcare/dicomService:DicomService", id, state, "", opts...)
 }
 
 type dicomServiceArgs struct {

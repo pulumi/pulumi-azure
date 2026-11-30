@@ -50,7 +50,7 @@ import (
 //				Name:              pulumi.String("example"),
 //				ResourceGroupName: example.Name,
 //				Location:          exampleServicePlan.Location,
-//				ServicePlanId:     exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:     exampleServicePlan.ID(),
 //				SiteConfig:        &appservice.WindowsWebAppSiteConfigArgs{},
 //			})
 //			if err != nil {
@@ -408,6 +408,12 @@ type WindowsWebAppState struct {
 
 func (WindowsWebAppState) ElementType() reflect.Type {
 	return reflect.TypeOf((*windowsWebAppState)(nil)).Elem()
+}
+
+// WindowsWebAppExists checks whether an existing WindowsWebApp resource with the given ID exists.
+func WindowsWebAppExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WindowsWebAppState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/windowsWebApp:WindowsWebApp", id, state, "", opts...)
 }
 
 type windowsWebAppArgs struct {

@@ -45,7 +45,7 @@ import (
 //			}
 //			_, err = eventhub.NewNamespaceSchemaGroup(ctx, "test", &eventhub.NamespaceSchemaGroupArgs{
 //				Name:                pulumi.String("example-schemaGroup"),
-//				NamespaceId:         test.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:         test.ID(),
 //				SchemaCompatibility: pulumi.String("Forward"),
 //				SchemaType:          pulumi.String("Avro"),
 //			})
@@ -153,6 +153,12 @@ type NamespaceSchemaGroupState struct {
 
 func (NamespaceSchemaGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*namespaceSchemaGroupState)(nil)).Elem()
+}
+
+// NamespaceSchemaGroupExists checks whether an existing NamespaceSchemaGroup resource with the given ID exists.
+func NamespaceSchemaGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NamespaceSchemaGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:eventhub/namespaceSchemaGroup:NamespaceSchemaGroup", id, state, "", opts...)
 }
 
 type namespaceSchemaGroupArgs struct {

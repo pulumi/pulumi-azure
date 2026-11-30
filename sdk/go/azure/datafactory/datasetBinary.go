@@ -46,7 +46,7 @@ import (
 //			}
 //			exampleLinkedServiceSftp, err := datafactory.NewLinkedServiceSftp(ctx, "example", &datafactory.LinkedServiceSftpArgs{
 //				Name:               pulumi.String("example"),
-//				DataFactoryId:      exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:      exampleFactory.ID(),
 //				AuthenticationType: pulumi.String("Basic"),
 //				Host:               pulumi.String("http://www.bing.com"),
 //				Port:               pulumi.Int(22),
@@ -58,7 +58,7 @@ import (
 //			}
 //			_, err = datafactory.NewDatasetBinary(ctx, "example", &datafactory.DatasetBinaryArgs{
 //				Name:              pulumi.String("example"),
-//				DataFactoryId:     exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:     exampleFactory.ID(),
 //				LinkedServiceName: exampleLinkedServiceSftp.Name,
 //				SftpServerLocation: &datafactory.DatasetBinarySftpServerLocationArgs{
 //					Path:     pulumi.String("/test/"),
@@ -207,6 +207,12 @@ type DatasetBinaryState struct {
 
 func (DatasetBinaryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*datasetBinaryState)(nil)).Elem()
+}
+
+// DatasetBinaryExists checks whether an existing DatasetBinary resource with the given ID exists.
+func DatasetBinaryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatasetBinaryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/datasetBinary:DatasetBinary", id, state, "", opts...)
 }
 
 type datasetBinaryArgs struct {

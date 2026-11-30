@@ -61,7 +61,7 @@ import (
 //				Name:               pulumi.String("example-linux-function-app"),
 //				ResourceGroupName:  example.Name,
 //				Location:           example.Location,
-//				ServicePlanId:      exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:      exampleServicePlan.ID(),
 //				StorageAccountName: exampleAccount.Name,
 //				SiteConfig:         &appservice.LinuxFunctionAppSiteConfigArgs{},
 //			})
@@ -70,7 +70,7 @@ import (
 //			}
 //			_, err = appservice.NewLinuxFunctionAppSlot(ctx, "example", &appservice.LinuxFunctionAppSlotArgs{
 //				Name:               pulumi.String("example-linux-function-app-slot"),
-//				FunctionAppId:      exampleLinuxFunctionApp.ID().ToIDOutput().ToStringOutput(),
+//				FunctionAppId:      exampleLinuxFunctionApp.ID(),
 //				StorageAccountName: exampleAccount.Name,
 //				SiteConfig:         &appservice.LinuxFunctionAppSlotSiteConfigArgs{},
 //			})
@@ -448,6 +448,12 @@ type LinuxFunctionAppSlotState struct {
 
 func (LinuxFunctionAppSlotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linuxFunctionAppSlotState)(nil)).Elem()
+}
+
+// LinuxFunctionAppSlotExists checks whether an existing LinuxFunctionAppSlot resource with the given ID exists.
+func LinuxFunctionAppSlotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinuxFunctionAppSlotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/linuxFunctionAppSlot:LinuxFunctionAppSlot", id, state, "", opts...)
 }
 
 type linuxFunctionAppSlotArgs struct {

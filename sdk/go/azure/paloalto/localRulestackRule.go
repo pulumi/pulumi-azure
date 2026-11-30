@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = paloalto.NewLocalRulestackRule(ctx, "example", &paloalto.LocalRulestackRuleArgs{
 //				Name:        pulumi.String("example-rule"),
-//				RulestackId: exampleLocalRulestack.ID().ToIDOutput().ToStringOutput(),
+//				RulestackId: exampleLocalRulestack.ID(),
 //				Priority:    pulumi.Int(1000),
 //				Action:      pulumi.String("Allow"),
 //				Protocol:    pulumi.String("application-default"),
@@ -273,6 +273,12 @@ type LocalRulestackRuleState struct {
 
 func (LocalRulestackRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*localRulestackRuleState)(nil)).Elem()
+}
+
+// LocalRulestackRuleExists checks whether an existing LocalRulestackRule resource with the given ID exists.
+func LocalRulestackRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LocalRulestackRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:paloalto/localRulestackRule:LocalRulestackRule", id, state, "", opts...)
 }
 
 type localRulestackRuleArgs struct {

@@ -62,8 +62,8 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceKeyVault(ctx, "example", &datafactory.LinkedServiceKeyVaultArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
-//				KeyVaultId:    exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
+//				KeyVaultId:    exampleKeyVault.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -177,6 +177,12 @@ type LinkedServiceKeyVaultState struct {
 
 func (LinkedServiceKeyVaultState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceKeyVaultState)(nil)).Elem()
+}
+
+// LinkedServiceKeyVaultExists checks whether an existing LinkedServiceKeyVault resource with the given ID exists.
+func LinkedServiceKeyVaultExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceKeyVaultState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceKeyVault:LinkedServiceKeyVault", id, state, "", opts...)
 }
 
 type linkedServiceKeyVaultArgs struct {

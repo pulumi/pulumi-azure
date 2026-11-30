@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceSqlManagedInstance(ctx, "example", &datafactory.LinkedServiceSqlManagedInstanceArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("Server=myserver.database.windows.net;Database=mydatabase;User ID=myuser;Password=mypassword;"),
 //			})
 //			if err != nil {
@@ -208,6 +208,12 @@ type LinkedServiceSqlManagedInstanceState struct {
 
 func (LinkedServiceSqlManagedInstanceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceSqlManagedInstanceState)(nil)).Elem()
+}
+
+// LinkedServiceSqlManagedInstanceExists checks whether an existing LinkedServiceSqlManagedInstance resource with the given ID exists.
+func LinkedServiceSqlManagedInstanceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceSqlManagedInstanceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceSqlManagedInstance:LinkedServiceSqlManagedInstance", id, state, "", opts...)
 }
 
 type linkedServiceSqlManagedInstanceArgs struct {

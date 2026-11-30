@@ -55,7 +55,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudDevToolPortal(ctx, "example", &appplatform.SpringCloudDevToolPortalArgs{
 //				Name:                       pulumi.String("default"),
-//				SpringCloudServiceId:       exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId:       exampleSpringCloudService.ID(),
 //				PublicNetworkAccessEnabled: pulumi.Bool(true),
 //				Sso: &appplatform.SpringCloudDevToolPortalSsoArgs{
 //					ClientId:     pulumi.String("example id"),
@@ -167,6 +167,12 @@ type SpringCloudDevToolPortalState struct {
 
 func (SpringCloudDevToolPortalState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudDevToolPortalState)(nil)).Elem()
+}
+
+// SpringCloudDevToolPortalExists checks whether an existing SpringCloudDevToolPortal resource with the given ID exists.
+func SpringCloudDevToolPortalExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudDevToolPortalState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudDevToolPortal:SpringCloudDevToolPortal", id, state, "", opts...)
 }
 
 type springCloudDevToolPortalArgs struct {

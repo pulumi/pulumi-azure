@@ -58,7 +58,7 @@ import (
 //				Name:               pulumi.String("replicate-eventhub"),
 //				ResourceGroupName:  example.Name,
 //				NamespaceName:      primary.Name,
-//				PartnerNamespaceId: secondary.ID().ToIDOutput().ToStringOutput(),
+//				PartnerNamespaceId: secondary.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -158,6 +158,12 @@ type EventhubNamespaceDisasterRecoveryConfigState struct {
 
 func (EventhubNamespaceDisasterRecoveryConfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*eventhubNamespaceDisasterRecoveryConfigState)(nil)).Elem()
+}
+
+// EventhubNamespaceDisasterRecoveryConfigExists checks whether an existing EventhubNamespaceDisasterRecoveryConfig resource with the given ID exists.
+func EventhubNamespaceDisasterRecoveryConfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EventhubNamespaceDisasterRecoveryConfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:eventhub/eventhubNamespaceDisasterRecoveryConfig:EventhubNamespaceDisasterRecoveryConfig", id, state, "", opts...)
 }
 
 type eventhubNamespaceDisasterRecoveryConfigArgs struct {

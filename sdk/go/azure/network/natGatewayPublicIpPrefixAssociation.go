@@ -58,8 +58,8 @@ import (
 //				return err
 //			}
 //			_, err = network.NewNatGatewayPublicIpPrefixAssociation(ctx, "example", &network.NatGatewayPublicIpPrefixAssociationArgs{
-//				NatGatewayId:     exampleNatGateway.ID().ToIDOutput().ToStringOutput(),
-//				PublicIpPrefixId: examplePublicIpPrefix.ID().ToIDOutput().ToStringOutput(),
+//				NatGatewayId:     exampleNatGateway.ID(),
+//				PublicIpPrefixId: examplePublicIpPrefix.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -113,8 +113,8 @@ import (
 //				return err
 //			}
 //			_, err = network.NewNatGatewayPublicIpPrefixAssociation(ctx, "example", &network.NatGatewayPublicIpPrefixAssociationArgs{
-//				NatGatewayId:     exampleNatGateway.ID().ToIDOutput().ToStringOutput(),
-//				PublicIpPrefixId: examplePublicIpPrefix.ID().ToIDOutput().ToStringOutput(),
+//				NatGatewayId:     exampleNatGateway.ID(),
+//				PublicIpPrefixId: examplePublicIpPrefix.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -213,6 +213,12 @@ type NatGatewayPublicIpPrefixAssociationState struct {
 
 func (NatGatewayPublicIpPrefixAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*natGatewayPublicIpPrefixAssociationState)(nil)).Elem()
+}
+
+// NatGatewayPublicIpPrefixAssociationExists checks whether an existing NatGatewayPublicIpPrefixAssociation resource with the given ID exists.
+func NatGatewayPublicIpPrefixAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NatGatewayPublicIpPrefixAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/natGatewayPublicIpPrefixAssociation:NatGatewayPublicIpPrefixAssociation", id, state, "", opts...)
 }
 
 type natGatewayPublicIpPrefixAssociationArgs struct {

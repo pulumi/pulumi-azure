@@ -62,7 +62,7 @@ import (
 //				Name:                       pulumi.String("exampleprivateendpoint"),
 //				ResourceGroupName:          example.Name,
 //				StreamAnalyticsClusterName: exampleCluster.Name,
-//				TargetResourceId:           exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId:           exampleAccount.ID(),
 //				SubresourceName:            pulumi.String("blob"),
 //			})
 //			if err != nil {
@@ -172,6 +172,12 @@ type ManagedPrivateEndpointState struct {
 
 func (ManagedPrivateEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedPrivateEndpointState)(nil)).Elem()
+}
+
+// ManagedPrivateEndpointExists checks whether an existing ManagedPrivateEndpoint resource with the given ID exists.
+func ManagedPrivateEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedPrivateEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:streamanalytics/managedPrivateEndpoint:ManagedPrivateEndpoint", id, state, "", opts...)
 }
 
 type managedPrivateEndpointArgs struct {

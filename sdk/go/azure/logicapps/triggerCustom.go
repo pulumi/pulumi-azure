@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = logicapps.NewTriggerCustom(ctx, "example", &logicapps.TriggerCustomArgs{
 //				Name:       pulumi.String("example-trigger"),
-//				LogicAppId: exampleWorkflow.ID().ToIDOutput().ToStringOutput(),
+//				LogicAppId: exampleWorkflow.ID(),
 //				Body: pulumi.String(`{
 //	  \"recurrence\": {
 //	    \"frequency\": \"Day\",
@@ -154,6 +154,12 @@ type TriggerCustomState struct {
 
 func (TriggerCustomState) ElementType() reflect.Type {
 	return reflect.TypeOf((*triggerCustomState)(nil)).Elem()
+}
+
+// TriggerCustomExists checks whether an existing TriggerCustom resource with the given ID exists.
+func TriggerCustomExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TriggerCustomState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:logicapps/triggerCustom:TriggerCustom", id, state, "", opts...)
 }
 
 type triggerCustomArgs struct {

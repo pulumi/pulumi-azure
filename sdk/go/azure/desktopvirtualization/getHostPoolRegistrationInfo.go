@@ -48,7 +48,7 @@ import (
 //				return err
 //			}
 //			_, err = desktopvirtualization.NewGetHostPoolRegistrationInfo(ctx, "example", &desktopvirtualization.GetHostPoolRegistrationInfoArgs{
-//				HostpoolId:     exampleHostPool.ID().ToIDOutput().ToStringOutput(),
+//				HostpoolId:     exampleHostPool.ID(),
 //				ExpirationDate: pulumi.String("2022-01-01T23:40:52Z"),
 //			})
 //			if err != nil {
@@ -144,6 +144,12 @@ type GetHostPoolRegistrationInfoState struct {
 
 func (GetHostPoolRegistrationInfoState) ElementType() reflect.Type {
 	return reflect.TypeOf((*getHostPoolRegistrationInfoState)(nil)).Elem()
+}
+
+// GetHostPoolRegistrationInfoExists checks whether an existing GetHostPoolRegistrationInfo resource with the given ID exists.
+func GetHostPoolRegistrationInfoExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GetHostPoolRegistrationInfoState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:desktopvirtualization/getHostPoolRegistrationInfo:getHostPoolRegistrationInfo", id, state, "", opts...)
 }
 
 type getHostPoolRegistrationInfoArgs struct {

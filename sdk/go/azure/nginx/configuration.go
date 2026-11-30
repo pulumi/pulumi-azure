@@ -91,12 +91,12 @@ import (
 //				Location:          example.Location,
 //				FrontendPublic: &nginx.DeploymentFrontendPublicArgs{
 //					IpAddresses: pulumi.StringArray{
-//						examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//						examplePublicIp.ID(),
 //					},
 //				},
 //				NetworkInterfaces: nginx.DeploymentNetworkInterfaceArray{
 //					&nginx.DeploymentNetworkInterfaceArgs{
-//						SubnetId: exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId: exampleSubnet.ID(),
 //					},
 //				},
 //			})
@@ -140,7 +140,7 @@ import (
 //				return err
 //			}
 //			_, err = nginx.NewConfiguration(ctx, "example", &nginx.ConfigurationArgs{
-//				NginxDeploymentId: exampleDeployment.ID().ToIDOutput().ToStringOutput(),
+//				NginxDeploymentId: exampleDeployment.ID(),
 //				RootFile:          pulumi.String("/etc/nginx/nginx.conf"),
 //				ConfigFiles: nginx.ConfigurationConfigFileArray{
 //					&nginx.ConfigurationConfigFileArgs{
@@ -254,6 +254,12 @@ type ConfigurationState struct {
 
 func (ConfigurationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*configurationState)(nil)).Elem()
+}
+
+// ConfigurationExists checks whether an existing Configuration resource with the given ID exists.
+func ConfigurationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ConfigurationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:nginx/configuration:Configuration", id, state, "", opts...)
 }
 
 type configurationArgs struct {

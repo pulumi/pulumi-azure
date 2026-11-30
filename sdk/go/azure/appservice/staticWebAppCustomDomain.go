@@ -62,7 +62,7 @@ import (
 //				return err
 //			}
 //			_, err = appservice.NewStaticWebAppCustomDomain(ctx, "example", &appservice.StaticWebAppCustomDomainArgs{
-//				StaticWebAppId: exampleStaticWebApp.ID().ToIDOutput().ToStringOutput(),
+//				StaticWebAppId: exampleStaticWebApp.ID(),
 //				DomainName: pulumi.All(exampleCNameRecord.Name, exampleCNameRecord.ZoneName).ApplyT(func(_args []interface{}) (string, error) {
 //					name := _args[0].(string)
 //					zoneName := _args[1].(string)
@@ -111,7 +111,7 @@ import (
 //				return err
 //			}
 //			exampleStaticWebAppCustomDomain, err := appservice.NewStaticWebAppCustomDomain(ctx, "example", &appservice.StaticWebAppCustomDomainArgs{
-//				StaticWebAppId: exampleStaticWebApp.ID().ToIDOutput().ToStringOutput(),
+//				StaticWebAppId: exampleStaticWebApp.ID(),
 //				DomainName:     pulumi.String("my-domain.contoso.com"),
 //				ValidationType: pulumi.String("dns-txt-token"),
 //			})
@@ -243,6 +243,12 @@ type StaticWebAppCustomDomainState struct {
 
 func (StaticWebAppCustomDomainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*staticWebAppCustomDomainState)(nil)).Elem()
+}
+
+// StaticWebAppCustomDomainExists checks whether an existing StaticWebAppCustomDomain resource with the given ID exists.
+func StaticWebAppCustomDomainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StaticWebAppCustomDomainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/staticWebAppCustomDomain:StaticWebAppCustomDomain", id, state, "", opts...)
 }
 
 type staticWebAppCustomDomainArgs struct {

@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = paloalto.NewLocalRulestackFqdnList(ctx, "example", &paloalto.LocalRulestackFqdnListArgs{
 //				Name:        pulumi.String("example"),
-//				RulestackId: exampleLocalRulestack.ID().ToIDOutput().ToStringOutput(),
+//				RulestackId: exampleLocalRulestack.ID(),
 //				FullyQualifiedDomainNames: pulumi.StringArray{
 //					pulumi.String("contoso.com"),
 //				},
@@ -152,6 +152,12 @@ type LocalRulestackFqdnListState struct {
 
 func (LocalRulestackFqdnListState) ElementType() reflect.Type {
 	return reflect.TypeOf((*localRulestackFqdnListState)(nil)).Elem()
+}
+
+// LocalRulestackFqdnListExists checks whether an existing LocalRulestackFqdnList resource with the given ID exists.
+func LocalRulestackFqdnListExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LocalRulestackFqdnListState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:paloalto/localRulestackFqdnList:LocalRulestackFqdnList", id, state, "", opts...)
 }
 
 type localRulestackFqdnListArgs struct {

@@ -55,7 +55,7 @@ import (
 //			}
 //			_, err = redis.NewCacheAccessPolicy(ctx, "example", &redis.CacheAccessPolicyArgs{
 //				Name:         pulumi.String("example"),
-//				RedisCacheId: exampleCache.ID().ToIDOutput().ToStringOutput(),
+//				RedisCacheId: exampleCache.ID(),
 //				Permissions:  pulumi.String("+@read +@connection +cluster|info"),
 //			})
 //			if err != nil {
@@ -147,6 +147,12 @@ type CacheAccessPolicyState struct {
 
 func (CacheAccessPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*cacheAccessPolicyState)(nil)).Elem()
+}
+
+// CacheAccessPolicyExists checks whether an existing CacheAccessPolicy resource with the given ID exists.
+func CacheAccessPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CacheAccessPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:redis/cacheAccessPolicy:CacheAccessPolicy", id, state, "", opts...)
 }
 
 type cacheAccessPolicyArgs struct {

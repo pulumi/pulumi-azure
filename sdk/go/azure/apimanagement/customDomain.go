@@ -109,7 +109,7 @@ import (
 //				return err
 //			}
 //			_, err = apimanagement.NewCustomDomain(ctx, "example", &apimanagement.CustomDomainArgs{
-//				ApiManagementId: exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId: exampleService.ID(),
 //				Gateways: apimanagement.CustomDomainGatewayArray{
 //					&apimanagement.CustomDomainGatewayArgs{
 //						HostName:   pulumi.String("api.example.com"),
@@ -227,6 +227,12 @@ type CustomDomainState struct {
 
 func (CustomDomainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*customDomainState)(nil)).Elem()
+}
+
+// CustomDomainExists checks whether an existing CustomDomain resource with the given ID exists.
+func CustomDomainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CustomDomainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/customDomain:CustomDomain", id, state, "", opts...)
 }
 
 type customDomainArgs struct {

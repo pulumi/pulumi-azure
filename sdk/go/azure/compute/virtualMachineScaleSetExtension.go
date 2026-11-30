@@ -80,7 +80,7 @@ import (
 //			json0 := string(tmpJSON0)
 //			_, err = compute.NewVirtualMachineScaleSetExtension(ctx, "example", &compute.VirtualMachineScaleSetExtensionArgs{
 //				Name:                     pulumi.String("example"),
-//				VirtualMachineScaleSetId: exampleLinuxVirtualMachineScaleSet.ID().ToIDOutput().ToStringOutput(),
+//				VirtualMachineScaleSetId: exampleLinuxVirtualMachineScaleSet.ID(),
 //				Publisher:                pulumi.String("Microsoft.Azure.Extensions"),
 //				Type:                     pulumi.String("CustomScript"),
 //				TypeHandlerVersion:       pulumi.String("2.0"),
@@ -284,6 +284,12 @@ type VirtualMachineScaleSetExtensionState struct {
 
 func (VirtualMachineScaleSetExtensionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualMachineScaleSetExtensionState)(nil)).Elem()
+}
+
+// VirtualMachineScaleSetExtensionExists checks whether an existing VirtualMachineScaleSetExtension resource with the given ID exists.
+func VirtualMachineScaleSetExtensionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualMachineScaleSetExtensionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/virtualMachineScaleSetExtension:VirtualMachineScaleSetExtension", id, state, "", opts...)
 }
 
 type virtualMachineScaleSetExtensionArgs struct {

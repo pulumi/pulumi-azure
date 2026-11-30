@@ -46,7 +46,7 @@ import (
 //			}
 //			exampleLinkedServiceAzureSqlDatabase, err := datafactory.NewLinkedServiceAzureSqlDatabase(ctx, "example", &datafactory.LinkedServiceAzureSqlDatabaseArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("Integrated Security=False;Data Source=test;Initial Catalog=test;Initial Catalog=test;User ID=test;Password=test"),
 //			})
 //			if err != nil {
@@ -54,8 +54,8 @@ import (
 //			}
 //			_, err = datafactory.NewDatasetAzureSqlTable(ctx, "example", &datafactory.DatasetAzureSqlTableArgs{
 //				Name:            pulumi.String("example"),
-//				DataFactoryId:   exampleFactory.ID().ToIDOutput().ToStringOutput(),
-//				LinkedServiceId: exampleLinkedServiceAzureSqlDatabase.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:   exampleFactory.ID(),
+//				LinkedServiceId: exampleLinkedServiceAzureSqlDatabase.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -187,6 +187,12 @@ type DatasetAzureSqlTableState struct {
 
 func (DatasetAzureSqlTableState) ElementType() reflect.Type {
 	return reflect.TypeOf((*datasetAzureSqlTableState)(nil)).Elem()
+}
+
+// DatasetAzureSqlTableExists checks whether an existing DatasetAzureSqlTable resource with the given ID exists.
+func DatasetAzureSqlTableExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatasetAzureSqlTableState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/datasetAzureSqlTable:DatasetAzureSqlTable", id, state, "", opts...)
 }
 
 type datasetAzureSqlTableArgs struct {

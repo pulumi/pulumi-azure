@@ -59,7 +59,7 @@ import (
 //				return err
 //			}
 //			_, err = mssql.NewServerMicrosoftSupportAuditingPolicy(ctx, "example", &mssql.ServerMicrosoftSupportAuditingPolicyArgs{
-//				ServerId:                exampleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId:                exampleServer.ID(),
 //				BlobStorageEndpoint:     exampleAccount.PrimaryBlobEndpoint,
 //				StorageAccountAccessKey: exampleAccount.PrimaryAccessKey,
 //			})
@@ -192,7 +192,7 @@ import (
 //						pulumi.String("127.0.0.1"),
 //					},
 //					VirtualNetworkSubnetIds: pulumi.StringArray{
-//						exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						exampleSubnet.ID(),
 //					},
 //					Bypasses: pulumi.StringArray{
 //						pulumi.String("AzureServices"),
@@ -207,7 +207,7 @@ import (
 //			}
 //			_, err = mssql.NewServerMicrosoftSupportAuditingPolicy(ctx, "example", &mssql.ServerMicrosoftSupportAuditingPolicyArgs{
 //				BlobStorageEndpoint:          exampleAccount.PrimaryBlobEndpoint,
-//				ServerId:                     exampleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId:                     exampleServer.ID(),
 //				LogMonitoringEnabled:         pulumi.Bool(false),
 //				StorageAccountSubscriptionId: pulumi.Any(primaryAzurermSubscription.SubscriptionId),
 //			}, pulumi.DependsOn([]pulumi.Resource{
@@ -335,6 +335,12 @@ type ServerMicrosoftSupportAuditingPolicyState struct {
 
 func (ServerMicrosoftSupportAuditingPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serverMicrosoftSupportAuditingPolicyState)(nil)).Elem()
+}
+
+// ServerMicrosoftSupportAuditingPolicyExists checks whether an existing ServerMicrosoftSupportAuditingPolicy resource with the given ID exists.
+func ServerMicrosoftSupportAuditingPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServerMicrosoftSupportAuditingPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/serverMicrosoftSupportAuditingPolicy:ServerMicrosoftSupportAuditingPolicy", id, state, "", opts...)
 }
 
 type serverMicrosoftSupportAuditingPolicyArgs struct {

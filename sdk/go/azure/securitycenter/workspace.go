@@ -50,7 +50,7 @@ import (
 //			}
 //			_, err = securitycenter.NewWorkspace(ctx, "example", &securitycenter.WorkspaceArgs{
 //				Scope:       pulumi.String("/subscriptions/00000000-0000-0000-0000-000000000000"),
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -128,6 +128,12 @@ type WorkspaceState struct {
 
 func (WorkspaceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workspaceState)(nil)).Elem()
+}
+
+// WorkspaceExists checks whether an existing Workspace resource with the given ID exists.
+func WorkspaceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkspaceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:securitycenter/workspace:Workspace", id, state, "", opts...)
 }
 
 type workspaceArgs struct {

@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -142,6 +142,12 @@ type DataConnectorAzureSecurityCenterState struct {
 
 func (DataConnectorAzureSecurityCenterState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataConnectorAzureSecurityCenterState)(nil)).Elem()
+}
+
+// DataConnectorAzureSecurityCenterExists checks whether an existing DataConnectorAzureSecurityCenter resource with the given ID exists.
+func DataConnectorAzureSecurityCenterExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataConnectorAzureSecurityCenterState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/dataConnectorAzureSecurityCenter:DataConnectorAzureSecurityCenter", id, state, "", opts...)
 }
 
 type dataConnectorAzureSecurityCenterArgs struct {

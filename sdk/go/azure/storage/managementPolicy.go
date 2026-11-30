@@ -48,7 +48,7 @@ import (
 //				return err
 //			}
 //			_, err = storage.NewManagementPolicy(ctx, "example", &storage.ManagementPolicyArgs{
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //				Rules: storage.ManagementPolicyRuleArray{
 //					&storage.ManagementPolicyRuleArgs{
 //						Name:    pulumi.String("rule1"),
@@ -191,6 +191,12 @@ type ManagementPolicyState struct {
 
 func (ManagementPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managementPolicyState)(nil)).Elem()
+}
+
+// ManagementPolicyExists checks whether an existing ManagementPolicy resource with the given ID exists.
+func ManagementPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagementPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/managementPolicy:ManagementPolicy", id, state, "", opts...)
 }
 
 type managementPolicyArgs struct {

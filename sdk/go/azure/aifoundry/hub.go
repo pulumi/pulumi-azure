@@ -58,7 +58,7 @@ import (
 //				return err
 //			}
 //			_, err = keyvault.NewAccessPolicy(ctx, "test", &keyvault.AccessPolicyArgs{
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				TenantId:   pulumi.String(current.TenantId),
 //				ObjectId:   pulumi.String(current.ObjectId),
 //				KeyPermissions: pulumi.StringArray{
@@ -86,8 +86,8 @@ import (
 //				Name:              pulumi.String("exampleaihub"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				StorageAccountId:  exampleAccount.ID().ToIDOutput().ToStringOutput(),
-//				KeyVaultId:        exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId:  exampleAccount.ID(),
+//				KeyVaultId:        exampleKeyVault.ID(),
 //				Identity: &aifoundry.HubIdentityArgs{
 //					Type: pulumi.String("SystemAssigned"),
 //				},
@@ -283,6 +283,12 @@ type HubState struct {
 
 func (HubState) ElementType() reflect.Type {
 	return reflect.TypeOf((*hubState)(nil)).Elem()
+}
+
+// HubExists checks whether an existing Hub resource with the given ID exists.
+func HubExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *HubState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:aifoundry/hub:Hub", id, state, "", opts...)
 }
 
 type hubArgs struct {

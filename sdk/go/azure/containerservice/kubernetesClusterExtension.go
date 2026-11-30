@@ -55,7 +55,7 @@ import (
 //			}
 //			_, err = containerservice.NewKubernetesClusterExtension(ctx, "example", &containerservice.KubernetesClusterExtensionArgs{
 //				Name:          pulumi.String("example-ext"),
-//				ClusterId:     exampleKubernetesCluster.ID().ToIDOutput().ToStringOutput(),
+//				ClusterId:     exampleKubernetesCluster.ID(),
 //				ExtensionType: pulumi.String("microsoft.flux"),
 //			})
 //			if err != nil {
@@ -201,6 +201,12 @@ type KubernetesClusterExtensionState struct {
 
 func (KubernetesClusterExtensionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*kubernetesClusterExtensionState)(nil)).Elem()
+}
+
+// KubernetesClusterExtensionExists checks whether an existing KubernetesClusterExtension resource with the given ID exists.
+func KubernetesClusterExtensionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *KubernetesClusterExtensionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/kubernetesClusterExtension:KubernetesClusterExtension", id, state, "", opts...)
 }
 
 type kubernetesClusterExtensionArgs struct {

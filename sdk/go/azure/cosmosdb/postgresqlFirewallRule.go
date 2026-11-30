@@ -50,7 +50,7 @@ import (
 //			}
 //			_, err = cosmosdb.NewPostgresqlFirewallRule(ctx, "example", &cosmosdb.PostgresqlFirewallRuleArgs{
 //				Name:           pulumi.String("example-firewallrule"),
-//				ClusterId:      examplePostgresqlCluster.ID().ToIDOutput().ToStringOutput(),
+//				ClusterId:      examplePostgresqlCluster.ID(),
 //				StartIpAddress: pulumi.String("10.0.17.62"),
 //				EndIpAddress:   pulumi.String("10.0.17.64"),
 //			})
@@ -152,6 +152,12 @@ type PostgresqlFirewallRuleState struct {
 
 func (PostgresqlFirewallRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*postgresqlFirewallRuleState)(nil)).Elem()
+}
+
+// PostgresqlFirewallRuleExists checks whether an existing PostgresqlFirewallRule resource with the given ID exists.
+func PostgresqlFirewallRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PostgresqlFirewallRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/postgresqlFirewallRule:PostgresqlFirewallRule", id, state, "", opts...)
 }
 
 type postgresqlFirewallRuleArgs struct {

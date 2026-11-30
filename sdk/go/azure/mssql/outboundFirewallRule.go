@@ -50,7 +50,7 @@ import (
 //			}
 //			_, err = mssql.NewOutboundFirewallRule(ctx, "example", &mssql.OutboundFirewallRuleArgs{
 //				Name:     pulumi.String("sqlexamplefdqn.database.windows.net"),
-//				ServerId: exampleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId: exampleServer.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -132,6 +132,12 @@ type OutboundFirewallRuleState struct {
 
 func (OutboundFirewallRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*outboundFirewallRuleState)(nil)).Elem()
+}
+
+// OutboundFirewallRuleExists checks whether an existing OutboundFirewallRule resource with the given ID exists.
+func OutboundFirewallRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OutboundFirewallRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/outboundFirewallRule:OutboundFirewallRule", id, state, "", opts...)
 }
 
 type outboundFirewallRuleArgs struct {

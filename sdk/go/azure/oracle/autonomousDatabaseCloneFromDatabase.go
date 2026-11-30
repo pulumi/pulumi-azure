@@ -63,7 +63,7 @@ import (
 //				Name:                         pulumi.String("example"),
 //				ResourceGroupName:            exampleAutonomousDatabase.ResourceGroupName,
 //				Location:                     exampleAutonomousDatabase.Location,
-//				SourceAutonomousDatabaseId:   exampleAutonomousDatabase.ID().ToIDOutput().ToStringOutput(),
+//				SourceAutonomousDatabaseId:   exampleAutonomousDatabase.ID(),
 //				CloneType:                    pulumi.String("Full"),
 //				AdminPassword:                pulumi.String("BEstrO0ng_#11"),
 //				BackupRetentionPeriodInDays:  pulumi.Int(7),
@@ -378,6 +378,12 @@ type AutonomousDatabaseCloneFromDatabaseState struct {
 
 func (AutonomousDatabaseCloneFromDatabaseState) ElementType() reflect.Type {
 	return reflect.TypeOf((*autonomousDatabaseCloneFromDatabaseState)(nil)).Elem()
+}
+
+// AutonomousDatabaseCloneFromDatabaseExists checks whether an existing AutonomousDatabaseCloneFromDatabase resource with the given ID exists.
+func AutonomousDatabaseCloneFromDatabaseExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AutonomousDatabaseCloneFromDatabaseState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:oracle/autonomousDatabaseCloneFromDatabase:AutonomousDatabaseCloneFromDatabase", id, state, "", opts...)
 }
 
 type autonomousDatabaseCloneFromDatabaseArgs struct {

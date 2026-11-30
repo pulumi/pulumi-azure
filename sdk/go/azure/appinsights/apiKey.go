@@ -47,7 +47,7 @@ import (
 //			}
 //			readTelemetry, err := appinsights.NewApiKey(ctx, "read_telemetry", &appinsights.ApiKeyArgs{
 //				Name:                  pulumi.String("tf-test-appinsights-read-telemetry-api-key"),
-//				ApplicationInsightsId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationInsightsId: exampleInsights.ID(),
 //				ReadPermissions: pulumi.StringArray{
 //					pulumi.String("aggregate"),
 //					pulumi.String("api"),
@@ -61,7 +61,7 @@ import (
 //			}
 //			writeAnnotations, err := appinsights.NewApiKey(ctx, "write_annotations", &appinsights.ApiKeyArgs{
 //				Name:                  pulumi.String("tf-test-appinsights-write-annotations-api-key"),
-//				ApplicationInsightsId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationInsightsId: exampleInsights.ID(),
 //				WritePermissions: pulumi.StringArray{
 //					pulumi.String("annotations"),
 //				},
@@ -71,7 +71,7 @@ import (
 //			}
 //			authenticateSdkControlChannel, err := appinsights.NewApiKey(ctx, "authenticate_sdk_control_channel", &appinsights.ApiKeyArgs{
 //				Name:                  pulumi.String("tf-test-appinsights-authenticate-sdk-control-channel-api-key"),
-//				ApplicationInsightsId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationInsightsId: exampleInsights.ID(),
 //				ReadPermissions: pulumi.StringArray{
 //					pulumi.String("agentconfig"),
 //				},
@@ -81,7 +81,7 @@ import (
 //			}
 //			fullPermissions, err := appinsights.NewApiKey(ctx, "full_permissions", &appinsights.ApiKeyArgs{
 //				Name:                  pulumi.String("tf-test-appinsights-full-permissions-api-key"),
-//				ApplicationInsightsId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationInsightsId: exampleInsights.ID(),
 //				ReadPermissions: pulumi.StringArray{
 //					pulumi.String("agentconfig"),
 //					pulumi.String("aggregate"),
@@ -208,6 +208,12 @@ type ApiKeyState struct {
 
 func (ApiKeyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*apiKeyState)(nil)).Elem()
+}
+
+// ApiKeyExists checks whether an existing ApiKey resource with the given ID exists.
+func ApiKeyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApiKeyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appinsights/apiKey:ApiKey", id, state, "", opts...)
 }
 
 type apiKeyArgs struct {

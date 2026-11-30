@@ -50,7 +50,7 @@ import (
 //				return err
 //			}
 //			_, err = storage.NewAccountQueueProperties(ctx, "example", &storage.AccountQueuePropertiesArgs{
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //				CorsRules: storage.AccountQueuePropertiesCorsRuleArray{
 //					&storage.AccountQueuePropertiesCorsRuleArgs{
 //						AllowedOrigins: pulumi.StringArray{
@@ -182,6 +182,12 @@ type AccountQueuePropertiesState struct {
 
 func (AccountQueuePropertiesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accountQueuePropertiesState)(nil)).Elem()
+}
+
+// AccountQueuePropertiesExists checks whether an existing AccountQueueProperties resource with the given ID exists.
+func AccountQueuePropertiesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccountQueuePropertiesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/accountQueueProperties:AccountQueueProperties", id, state, "", opts...)
 }
 
 type accountQueuePropertiesArgs struct {

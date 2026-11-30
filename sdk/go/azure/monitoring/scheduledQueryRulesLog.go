@@ -66,7 +66,7 @@ import (
 //				Name:              pulumi.String("example-metricalert"),
 //				ResourceGroupName: example.Name,
 //				Scopes: pulumi.StringArray{
-//					exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//					exampleAnalyticsWorkspace.ID(),
 //				},
 //				Description: pulumi.String("Action will be triggered when Average_% Idle Time metric is less than 10."),
 //				Frequency:   pulumi.String("PT1M"),
@@ -82,7 +82,7 @@ import (
 //				},
 //				Actions: monitoring.MetricAlertActionArray{
 //					&monitoring.MetricAlertActionArgs{
-//						ActionGroupId: exampleActionGroup.ID().ToIDOutput().ToStringOutput(),
+//						ActionGroupId: exampleActionGroup.ID(),
 //					},
 //				},
 //			})
@@ -106,7 +106,7 @@ import (
 //						},
 //					},
 //				},
-//				DataSourceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				DataSourceId: exampleAnalyticsWorkspace.ID(),
 //				Description:  pulumi.String("Scheduled query rule LogToMetric example"),
 //				Enabled:      pulumi.Bool(true),
 //				Tags: pulumi.StringMap{
@@ -241,6 +241,12 @@ type ScheduledQueryRulesLogState struct {
 
 func (ScheduledQueryRulesLogState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduledQueryRulesLogState)(nil)).Elem()
+}
+
+// ScheduledQueryRulesLogExists checks whether an existing ScheduledQueryRulesLog resource with the given ID exists.
+func ScheduledQueryRulesLogExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduledQueryRulesLogState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:monitoring/scheduledQueryRulesLog:ScheduledQueryRulesLog", id, state, "", opts...)
 }
 
 type scheduledQueryRulesLogArgs struct {

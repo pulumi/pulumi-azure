@@ -88,8 +88,8 @@ import (
 //				return err
 //			}
 //			_, err = storage.NewObjectReplication(ctx, "example", &storage.ObjectReplicationArgs{
-//				SourceStorageAccountId:      srcAccount.ID().ToIDOutput().ToStringOutput(),
-//				DestinationStorageAccountId: dstAccount.ID().ToIDOutput().ToStringOutput(),
+//				SourceStorageAccountId:      srcAccount.ID(),
+//				DestinationStorageAccountId: dstAccount.ID(),
 //				Rules: storage.ObjectReplicationRuleArray{
 //					&storage.ObjectReplicationRuleArgs{
 //						SourceContainerName:      srcContainer.Name,
@@ -207,6 +207,12 @@ type ObjectReplicationState struct {
 
 func (ObjectReplicationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*objectReplicationState)(nil)).Elem()
+}
+
+// ObjectReplicationExists checks whether an existing ObjectReplication resource with the given ID exists.
+func ObjectReplicationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ObjectReplicationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/objectReplication:ObjectReplication", id, state, "", opts...)
 }
 
 type objectReplicationArgs struct {

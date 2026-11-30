@@ -50,7 +50,7 @@ import (
 //			}
 //			exampleShare, err := storage.NewShare(ctx, "example", &storage.ShareArgs{
 //				Name:             pulumi.String("sharename"),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //				Quota:            pulumi.Int(50),
 //			})
 //			if err != nil {
@@ -139,6 +139,12 @@ type ShareDirectoryState struct {
 
 func (ShareDirectoryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*shareDirectoryState)(nil)).Elem()
+}
+
+// ShareDirectoryExists checks whether an existing ShareDirectory resource with the given ID exists.
+func ShareDirectoryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ShareDirectoryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/shareDirectory:ShareDirectory", id, state, "", opts...)
 }
 
 type shareDirectoryArgs struct {

@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudApplicationLiveView(ctx, "example", &appplatform.SpringCloudApplicationLiveViewArgs{
 //				Name:                 pulumi.String("default"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -122,6 +122,12 @@ type SpringCloudApplicationLiveViewState struct {
 
 func (SpringCloudApplicationLiveViewState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudApplicationLiveViewState)(nil)).Elem()
+}
+
+// SpringCloudApplicationLiveViewExists checks whether an existing SpringCloudApplicationLiveView resource with the given ID exists.
+func SpringCloudApplicationLiveViewExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudApplicationLiveViewState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudApplicationLiveView:SpringCloudApplicationLiveView", id, state, "", opts...)
 }
 
 type springCloudApplicationLiveViewArgs struct {

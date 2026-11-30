@@ -58,7 +58,7 @@ import (
 //			}
 //			_, err = core.NewSubscriptionPolicyAssignment(ctx, "example", &core.SubscriptionPolicyAssignmentArgs{
 //				Name:               pulumi.String("example"),
-//				PolicyDefinitionId: example.ID().ToIDOutput().ToStringOutput(),
+//				PolicyDefinitionId: example.ID(),
 //				SubscriptionId:     pulumi.String(current.Id),
 //			})
 //			if err != nil {
@@ -222,6 +222,12 @@ type SubscriptionPolicyAssignmentState struct {
 
 func (SubscriptionPolicyAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*subscriptionPolicyAssignmentState)(nil)).Elem()
+}
+
+// SubscriptionPolicyAssignmentExists checks whether an existing SubscriptionPolicyAssignment resource with the given ID exists.
+func SubscriptionPolicyAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SubscriptionPolicyAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:core/subscriptionPolicyAssignment:SubscriptionPolicyAssignment", id, state, "", opts...)
 }
 
 type subscriptionPolicyAssignmentArgs struct {

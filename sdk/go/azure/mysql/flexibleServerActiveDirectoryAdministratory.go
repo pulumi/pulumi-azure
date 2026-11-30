@@ -60,7 +60,7 @@ import (
 //				Identity: &mysql.FlexibleServerIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						exampleUserAssignedIdentity.ID(),
 //					},
 //				},
 //			})
@@ -68,8 +68,8 @@ import (
 //				return err
 //			}
 //			_, err = mysql.NewFlexibleServerActiveDirectoryAdministratory(ctx, "example", &mysql.FlexibleServerActiveDirectoryAdministratoryArgs{
-//				ServerId:   exampleFlexibleServer.ID().ToIDOutput().ToStringOutput(),
-//				IdentityId: exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//				ServerId:   exampleFlexibleServer.ID(),
+//				IdentityId: exampleUserAssignedIdentity.ID(),
 //				Login:      pulumi.String("sqladmin"),
 //				ObjectId:   pulumi.String(current.ClientId),
 //				TenantId:   pulumi.String(current.TenantId),
@@ -190,6 +190,12 @@ type FlexibleServerActiveDirectoryAdministratoryState struct {
 
 func (FlexibleServerActiveDirectoryAdministratoryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*flexibleServerActiveDirectoryAdministratoryState)(nil)).Elem()
+}
+
+// FlexibleServerActiveDirectoryAdministratoryExists checks whether an existing FlexibleServerActiveDirectoryAdministratory resource with the given ID exists.
+func FlexibleServerActiveDirectoryAdministratoryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FlexibleServerActiveDirectoryAdministratoryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mysql/flexibleServerActiveDirectoryAdministratory:FlexibleServerActiveDirectoryAdministratory", id, state, "", opts...)
 }
 
 type flexibleServerActiveDirectoryAdministratoryArgs struct {

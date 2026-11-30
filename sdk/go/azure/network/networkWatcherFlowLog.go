@@ -81,8 +81,8 @@ import (
 //				NetworkWatcherName: testNetworkWatcher.Name,
 //				ResourceGroupName:  example.Name,
 //				Name:               pulumi.String("example-log"),
-//				TargetResourceId:   test.ID().ToIDOutput().ToStringOutput(),
-//				StorageAccountId:   testAccount.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId:   test.ID(),
+//				StorageAccountId:   testAccount.ID(),
 //				Enabled:            pulumi.Bool(true),
 //				RetentionPolicy: &network.NetworkWatcherFlowLogRetentionPolicyArgs{
 //					Enabled: pulumi.Bool(true),
@@ -92,7 +92,7 @@ import (
 //					Enabled:             pulumi.Bool(true),
 //					WorkspaceId:         testAnalyticsWorkspace.WorkspaceId,
 //					WorkspaceRegion:     testAnalyticsWorkspace.Location,
-//					WorkspaceResourceId: testAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//					WorkspaceResourceId: testAnalyticsWorkspace.ID(),
 //					IntervalInMinutes:   pulumi.Int(10),
 //				},
 //			})
@@ -251,6 +251,12 @@ type NetworkWatcherFlowLogState struct {
 
 func (NetworkWatcherFlowLogState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkWatcherFlowLogState)(nil)).Elem()
+}
+
+// NetworkWatcherFlowLogExists checks whether an existing NetworkWatcherFlowLog resource with the given ID exists.
+func NetworkWatcherFlowLogExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkWatcherFlowLogState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkWatcherFlowLog:NetworkWatcherFlowLog", id, state, "", opts...)
 }
 
 type networkWatcherFlowLogArgs struct {

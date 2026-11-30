@@ -103,8 +103,8 @@ import (
 //			}, nil)
 //			_, err = kusto.NewScript(ctx, "example", &kusto.ScriptArgs{
 //				Name:                          pulumi.String("example"),
-//				DatabaseId:                    exampleDatabase.ID().ToIDOutput().ToStringOutput(),
-//				Url:                           exampleBlob.ID().ToIDOutput().ToStringOutput(),
+//				DatabaseId:                    exampleDatabase.ID(),
+//				Url:                           exampleBlob.ID(),
 //				SasToken:                      example.Sas(),
 //				ContinueOnErrorsEnabled:       pulumi.Bool(true),
 //				ForceAnUpdateWhenValueChanged: pulumi.String("first"),
@@ -244,6 +244,12 @@ type ScriptState struct {
 
 func (ScriptState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scriptState)(nil)).Elem()
+}
+
+// ScriptExists checks whether an existing Script resource with the given ID exists.
+func ScriptExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScriptState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:kusto/script:Script", id, state, "", opts...)
 }
 
 type scriptArgs struct {

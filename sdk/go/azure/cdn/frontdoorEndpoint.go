@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = cdn.NewFrontdoorEndpoint(ctx, "example", &cdn.FrontdoorEndpointArgs{
 //				Name:                  pulumi.String("example-endpoint"),
-//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID().ToIDOutput().ToStringOutput(),
+//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID(),
 //				Tags: pulumi.StringMap{
 //					"ENV": pulumi.String("example"),
 //				},
@@ -149,6 +149,12 @@ type FrontdoorEndpointState struct {
 
 func (FrontdoorEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*frontdoorEndpointState)(nil)).Elem()
+}
+
+// FrontdoorEndpointExists checks whether an existing FrontdoorEndpoint resource with the given ID exists.
+func FrontdoorEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FrontdoorEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cdn/frontdoorEndpoint:FrontdoorEndpoint", id, state, "", opts...)
 }
 
 type frontdoorEndpointArgs struct {

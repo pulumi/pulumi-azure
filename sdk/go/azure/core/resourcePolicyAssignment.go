@@ -63,7 +63,7 @@ import (
 //			_, err = core.NewResourcePolicyAssignment(ctx, "example", &core.ResourcePolicyAssignmentArgs{
 //				Name:               pulumi.String("example-policy-assignment"),
 //				ResourceId:         pulumi.String(example.Id),
-//				PolicyDefinitionId: exampleDefinition.ID().ToIDOutput().ToStringOutput(),
+//				PolicyDefinitionId: exampleDefinition.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -234,6 +234,12 @@ type ResourcePolicyAssignmentState struct {
 
 func (ResourcePolicyAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*resourcePolicyAssignmentState)(nil)).Elem()
+}
+
+// ResourcePolicyAssignmentExists checks whether an existing ResourcePolicyAssignment resource with the given ID exists.
+func ResourcePolicyAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ResourcePolicyAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:core/resourcePolicyAssignment:ResourcePolicyAssignment", id, state, "", opts...)
 }
 
 type resourcePolicyAssignmentArgs struct {

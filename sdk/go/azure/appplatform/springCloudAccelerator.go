@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudAccelerator(ctx, "example", &appplatform.SpringCloudAcceleratorArgs{
 //				Name:                 pulumi.String("default"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -126,6 +126,12 @@ type SpringCloudAcceleratorState struct {
 
 func (SpringCloudAcceleratorState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudAcceleratorState)(nil)).Elem()
+}
+
+// SpringCloudAcceleratorExists checks whether an existing SpringCloudAccelerator resource with the given ID exists.
+func SpringCloudAcceleratorExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudAcceleratorState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudAccelerator:SpringCloudAccelerator", id, state, "", opts...)
 }
 
 type springCloudAcceleratorArgs struct {

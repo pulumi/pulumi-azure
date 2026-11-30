@@ -63,8 +63,8 @@ import (
 //			}
 //			_, err = containerservice.NewFleetMember(ctx, "example", &containerservice.FleetMemberArgs{
 //				Name:                pulumi.String("example"),
-//				KubernetesFleetId:   exampleKubernetesFleetManager.ID().ToIDOutput().ToStringOutput(),
-//				KubernetesClusterId: exampleKubernetesCluster.ID().ToIDOutput().ToStringOutput(),
+//				KubernetesFleetId:   exampleKubernetesFleetManager.ID(),
+//				KubernetesClusterId: exampleKubernetesCluster.ID(),
 //				Group:               pulumi.String("example-group"),
 //			})
 //			if err != nil {
@@ -72,7 +72,7 @@ import (
 //			}
 //			_, err = containerservice.NewFleetUpdateRun(ctx, "example", &containerservice.FleetUpdateRunArgs{
 //				Name:                     pulumi.String("example"),
-//				KubernetesFleetManagerId: exampleKubernetesFleetManager.ID().ToIDOutput().ToStringOutput(),
+//				KubernetesFleetManagerId: exampleKubernetesFleetManager.ID(),
 //				ManagedClusterUpdate: &containerservice.FleetUpdateRunManagedClusterUpdateArgs{
 //					Upgrade: &containerservice.FleetUpdateRunManagedClusterUpdateUpgradeArgs{
 //						Type:              pulumi.String("Full"),
@@ -195,6 +195,12 @@ type FleetUpdateRunState struct {
 
 func (FleetUpdateRunState) ElementType() reflect.Type {
 	return reflect.TypeOf((*fleetUpdateRunState)(nil)).Elem()
+}
+
+// FleetUpdateRunExists checks whether an existing FleetUpdateRun resource with the given ID exists.
+func FleetUpdateRunExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FleetUpdateRunState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/fleetUpdateRun:FleetUpdateRun", id, state, "", opts...)
 }
 
 type fleetUpdateRunArgs struct {

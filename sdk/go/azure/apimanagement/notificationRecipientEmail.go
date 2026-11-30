@@ -48,7 +48,7 @@ import (
 //				return err
 //			}
 //			_, err = apimanagement.NewNotificationRecipientEmail(ctx, "example", &apimanagement.NotificationRecipientEmailArgs{
-//				ApiManagementId:  exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId:  exampleService.ID(),
 //				NotificationType: pulumi.String("AccountClosedPublisher"),
 //				Email:            pulumi.String("foo@bar.com"),
 //			})
@@ -144,6 +144,12 @@ type NotificationRecipientEmailState struct {
 
 func (NotificationRecipientEmailState) ElementType() reflect.Type {
 	return reflect.TypeOf((*notificationRecipientEmailState)(nil)).Elem()
+}
+
+// NotificationRecipientEmailExists checks whether an existing NotificationRecipientEmail resource with the given ID exists.
+func NotificationRecipientEmailExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NotificationRecipientEmailState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/notificationRecipientEmail:NotificationRecipientEmail", id, state, "", opts...)
 }
 
 type notificationRecipientEmailArgs struct {

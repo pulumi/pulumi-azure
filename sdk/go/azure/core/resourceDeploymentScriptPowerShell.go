@@ -65,7 +65,7 @@ import (
 //				Identity: &core.ResourceDeploymentScriptPowerShellIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						exampleUserAssignedIdentity.ID(),
 //					},
 //				},
 //				Tags: pulumi.StringMap{
@@ -254,6 +254,12 @@ type ResourceDeploymentScriptPowerShellState struct {
 
 func (ResourceDeploymentScriptPowerShellState) ElementType() reflect.Type {
 	return reflect.TypeOf((*resourceDeploymentScriptPowerShellState)(nil)).Elem()
+}
+
+// ResourceDeploymentScriptPowerShellExists checks whether an existing ResourceDeploymentScriptPowerShell resource with the given ID exists.
+func ResourceDeploymentScriptPowerShellExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ResourceDeploymentScriptPowerShellState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:core/resourceDeploymentScriptPowerShell:ResourceDeploymentScriptPowerShell", id, state, "", opts...)
 }
 
 type resourceDeploymentScriptPowerShellArgs struct {

@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceAzureBlobStorage(ctx, "example", &datafactory.LinkedServiceAzureBlobStorageArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: example.PrimaryConnectionString(),
 //			})
 //			if err != nil {
@@ -229,6 +229,12 @@ type LinkedServiceAzureBlobStorageState struct {
 
 func (LinkedServiceAzureBlobStorageState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceAzureBlobStorageState)(nil)).Elem()
+}
+
+// LinkedServiceAzureBlobStorageExists checks whether an existing LinkedServiceAzureBlobStorage resource with the given ID exists.
+func LinkedServiceAzureBlobStorageExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceAzureBlobStorageState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceAzureBlobStorage:LinkedServiceAzureBlobStorage", id, state, "", opts...)
 }
 
 type linkedServiceAzureBlobStorageArgs struct {

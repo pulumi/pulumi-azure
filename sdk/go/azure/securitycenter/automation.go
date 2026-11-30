@@ -53,7 +53,7 @@ import (
 //			}
 //			exampleEventHub, err := eventhub.NewEventHub(ctx, "example", &eventhub.EventHubArgs{
 //				Name:             pulumi.String("acceptanceTestEventHub"),
-//				NamespaceId:      exampleEventHubNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:      exampleEventHubNamespace.ID(),
 //				PartitionCount:   pulumi.Int(2),
 //				MessageRetention: pulumi.Int(2),
 //			})
@@ -79,7 +79,7 @@ import (
 //				Actions: securitycenter.AutomationActionArray{
 //					&securitycenter.AutomationActionArgs{
 //						Type:             pulumi.String("EventHub"),
-//						ResourceId:       exampleEventHub.ID().ToIDOutput().ToStringOutput(),
+//						ResourceId:       exampleEventHub.ID(),
 //						ConnectionString: exampleAuthorizationRule.PrimaryConnectionString,
 //					},
 //				},
@@ -241,6 +241,12 @@ type AutomationState struct {
 
 func (AutomationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*automationState)(nil)).Elem()
+}
+
+// AutomationExists checks whether an existing Automation resource with the given ID exists.
+func AutomationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AutomationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:securitycenter/automation:Automation", id, state, "", opts...)
 }
 
 type automationArgs struct {

@@ -68,12 +68,12 @@ import (
 //			}
 //			_, err = cognitive.NewAccountConnectionCustomKeys(ctx, "example", &cognitive.AccountConnectionCustomKeysArgs{
 //				Name:               pulumi.String("example-connection"),
-//				CognitiveAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				CognitiveAccountId: exampleAccount.ID(),
 //				Category:           pulumi.String("CustomKeys"),
 //				Target:             openai.Endpoint,
 //				Metadata: pulumi.StringMap{
 //					"ApiType":    pulumi.String("Azure"),
-//					"ResourceId": openai.ID().ToIDOutput().ToStringOutput(),
+//					"ResourceId": openai.ID(),
 //					"Location":   openai.Location,
 //				},
 //				CustomKeys: pulumi.StringMap{
@@ -207,6 +207,12 @@ type AccountConnectionCustomKeysState struct {
 
 func (AccountConnectionCustomKeysState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accountConnectionCustomKeysState)(nil)).Elem()
+}
+
+// AccountConnectionCustomKeysExists checks whether an existing AccountConnectionCustomKeys resource with the given ID exists.
+func AccountConnectionCustomKeysExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccountConnectionCustomKeysState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cognitive/accountConnectionCustomKeys:AccountConnectionCustomKeys", id, state, "", opts...)
 }
 
 type accountConnectionCustomKeysArgs struct {

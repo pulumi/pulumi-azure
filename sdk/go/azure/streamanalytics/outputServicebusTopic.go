@@ -52,7 +52,7 @@ import (
 //			}
 //			exampleTopic, err := servicebus.NewTopic(ctx, "example", &servicebus.TopicArgs{
 //				Name:               pulumi.String("example-topic"),
-//				NamespaceId:        exampleNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:        exampleNamespace.ID(),
 //				EnablePartitioning: true,
 //			})
 //			if err != nil {
@@ -234,6 +234,12 @@ type OutputServicebusTopicState struct {
 
 func (OutputServicebusTopicState) ElementType() reflect.Type {
 	return reflect.TypeOf((*outputServicebusTopicState)(nil)).Elem()
+}
+
+// OutputServicebusTopicExists checks whether an existing OutputServicebusTopic resource with the given ID exists.
+func OutputServicebusTopicExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OutputServicebusTopicState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:streamanalytics/outputServicebusTopic:OutputServicebusTopic", id, state, "", opts...)
 }
 
 type outputServicebusTopicArgs struct {

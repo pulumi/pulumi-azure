@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = logicapps.NewActionCustom(ctx, "example", &logicapps.ActionCustomArgs{
 //				Name:       pulumi.String("example-action"),
-//				LogicAppId: exampleWorkflow.ID().ToIDOutput().ToStringOutput(),
+//				LogicAppId: exampleWorkflow.ID(),
 //				Body: pulumi.String(`{
 //	    \"description\": \"A variable to configure the auto expiration age in days. Configured in negative number. Default is -30 (30 days old).\",
 //	    \"inputs\": {
@@ -155,6 +155,12 @@ type ActionCustomState struct {
 
 func (ActionCustomState) ElementType() reflect.Type {
 	return reflect.TypeOf((*actionCustomState)(nil)).Elem()
+}
+
+// ActionCustomExists checks whether an existing ActionCustom resource with the given ID exists.
+func ActionCustomExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ActionCustomState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:logicapps/actionCustom:ActionCustom", id, state, "", opts...)
 }
 
 type actionCustomArgs struct {

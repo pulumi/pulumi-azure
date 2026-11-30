@@ -48,7 +48,7 @@ import (
 //				Name:              pulumi.String("example-virtualhub"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualWanId:      exampleVirtualWan.ID().ToIDOutput().ToStringOutput(),
+//				VirtualWanId:      exampleVirtualWan.ID(),
 //				AddressPrefix:     pulumi.String("10.0.0.0/23"),
 //			})
 //			if err != nil {
@@ -97,8 +97,8 @@ import (
 //				Name:                     pulumi.String("example-vpn-gateway"),
 //				Location:                 example.Location,
 //				ResourceGroupName:        example.Name,
-//				VirtualHubId:             exampleVirtualHub.ID().ToIDOutput().ToStringOutput(),
-//				VpnServerConfigurationId: exampleVpnServerConfiguration.ID().ToIDOutput().ToStringOutput(),
+//				VirtualHubId:             exampleVirtualHub.ID(),
+//				VpnServerConfigurationId: exampleVpnServerConfiguration.ID(),
 //				ScaleUnit:                pulumi.Int(1),
 //				ConnectionConfigurations: network.PointToPointVpnGatewayConnectionConfigurationArray{
 //					&network.PointToPointVpnGatewayConnectionConfigurationArgs{
@@ -251,6 +251,12 @@ type PointToPointVpnGatewayState struct {
 
 func (PointToPointVpnGatewayState) ElementType() reflect.Type {
 	return reflect.TypeOf((*pointToPointVpnGatewayState)(nil)).Elem()
+}
+
+// PointToPointVpnGatewayExists checks whether an existing PointToPointVpnGateway resource with the given ID exists.
+func PointToPointVpnGatewayExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PointToPointVpnGatewayState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/pointToPointVpnGateway:PointToPointVpnGateway", id, state, "", opts...)
 }
 
 type pointToPointVpnGatewayArgs struct {

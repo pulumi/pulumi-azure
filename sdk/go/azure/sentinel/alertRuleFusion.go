@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -151,6 +151,12 @@ type AlertRuleFusionState struct {
 
 func (AlertRuleFusionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertRuleFusionState)(nil)).Elem()
+}
+
+// AlertRuleFusionExists checks whether an existing AlertRuleFusion resource with the given ID exists.
+func AlertRuleFusionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertRuleFusionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/alertRuleFusion:AlertRuleFusion", id, state, "", opts...)
 }
 
 type alertRuleFusionArgs struct {

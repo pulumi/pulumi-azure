@@ -47,7 +47,7 @@ import (
 //			}
 //			exampleRuntimeEnvironment, err := automation.NewRuntimeEnvironment(ctx, "example", &automation.RuntimeEnvironmentArgs{
 //				Name:                pulumi.String("example-runtime-env"),
-//				AutomationAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				AutomationAccountId: exampleAccount.ID(),
 //				RuntimeLanguage:     pulumi.String("PowerShell"),
 //				RuntimeVersion:      pulumi.String("7.2"),
 //				Location:            example.Location,
@@ -57,7 +57,7 @@ import (
 //			}
 //			_, err = automation.NewRuntimeEnvironmentPackage(ctx, "example", &automation.RuntimeEnvironmentPackageArgs{
 //				Name:                           pulumi.String("example-package"),
-//				AutomationRuntimeEnvironmentId: exampleRuntimeEnvironment.ID().ToIDOutput().ToStringOutput(),
+//				AutomationRuntimeEnvironmentId: exampleRuntimeEnvironment.ID(),
 //				ContentUri:                     pulumi.String("https://www.powershellgallery.com/api/v2/package/example-package/1.0.0"),
 //			})
 //			if err != nil {
@@ -203,6 +203,12 @@ type RuntimeEnvironmentPackageState struct {
 
 func (RuntimeEnvironmentPackageState) ElementType() reflect.Type {
 	return reflect.TypeOf((*runtimeEnvironmentPackageState)(nil)).Elem()
+}
+
+// RuntimeEnvironmentPackageExists checks whether an existing RuntimeEnvironmentPackage resource with the given ID exists.
+func RuntimeEnvironmentPackageExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RuntimeEnvironmentPackageState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:automation/runtimeEnvironmentPackage:RuntimeEnvironmentPackage", id, state, "", opts...)
 }
 
 type runtimeEnvironmentPackageArgs struct {

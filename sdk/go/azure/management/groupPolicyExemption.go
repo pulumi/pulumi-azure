@@ -43,7 +43,7 @@ import (
 //			}
 //			exampleGroupPolicyAssignment, err := management.NewGroupPolicyAssignment(ctx, "example", &management.GroupPolicyAssignmentArgs{
 //				Name:               pulumi.String("assignment1"),
-//				ManagementGroupId:  exampleGroup.ID().ToIDOutput().ToStringOutput(),
+//				ManagementGroupId:  exampleGroup.ID(),
 //				PolicyDefinitionId: pulumi.String(example.Id),
 //				Location:           pulumi.String("westus"),
 //				Identity: &management.GroupPolicyAssignmentIdentityArgs{
@@ -55,8 +55,8 @@ import (
 //			}
 //			_, err = management.NewGroupPolicyExemption(ctx, "example", &management.GroupPolicyExemptionArgs{
 //				Name:               pulumi.String("exemption1"),
-//				ManagementGroupId:  exampleGroup.ID().ToIDOutput().ToStringOutput(),
-//				PolicyAssignmentId: exampleGroupPolicyAssignment.ID().ToIDOutput().ToStringOutput(),
+//				ManagementGroupId:  exampleGroup.ID(),
+//				PolicyAssignmentId: exampleGroupPolicyAssignment.ID(),
 //				ExemptionCategory:  pulumi.String("Mitigated"),
 //			})
 //			if err != nil {
@@ -180,6 +180,12 @@ type GroupPolicyExemptionState struct {
 
 func (GroupPolicyExemptionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*groupPolicyExemptionState)(nil)).Elem()
+}
+
+// GroupPolicyExemptionExists checks whether an existing GroupPolicyExemption resource with the given ID exists.
+func GroupPolicyExemptionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GroupPolicyExemptionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:management/groupPolicyExemption:GroupPolicyExemption", id, state, "", opts...)
 }
 
 type groupPolicyExemptionArgs struct {

@@ -100,7 +100,7 @@ import (
 //				ResourceGroupName:  example.Name,
 //				StorageAccountType: pulumi.String("Standard_LRS"),
 //				CreateOption:       pulumi.String("Copy"),
-//				SourceResourceId:   source.ID().ToIDOutput().ToStringOutput(),
+//				SourceResourceId:   source.ID(),
 //				DiskSizeGb:         pulumi.Int(1),
 //				Tags: pulumi.StringMap{
 //					"environment": pulumi.String("staging"),
@@ -537,6 +537,12 @@ type ManagedDiskState struct {
 
 func (ManagedDiskState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedDiskState)(nil)).Elem()
+}
+
+// ManagedDiskExists checks whether an existing ManagedDisk resource with the given ID exists.
+func ManagedDiskExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedDiskState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/managedDisk:ManagedDisk", id, state, "", opts...)
 }
 
 type managedDiskArgs struct {

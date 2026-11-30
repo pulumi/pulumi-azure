@@ -48,7 +48,7 @@ import (
 //			}
 //			exampleSyncGroup, err := storage.NewSyncGroup(ctx, "example", &storage.SyncGroupArgs{
 //				Name:          pulumi.String("example-storage-sync-group"),
-//				StorageSyncId: exampleSync.ID().ToIDOutput().ToStringOutput(),
+//				StorageSyncId: exampleSync.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -83,16 +83,16 @@ import (
 //			}
 //			exampleSyncCloudEndpoint, err := storage.NewSyncCloudEndpoint(ctx, "example", &storage.SyncCloudEndpointArgs{
 //				Name:               pulumi.String("example-ss-ce"),
-//				StorageSyncGroupId: exampleSyncGroup.ID().ToIDOutput().ToStringOutput(),
+//				StorageSyncGroupId: exampleSyncGroup.ID(),
 //				FileShareName:      exampleShare.Name,
-//				StorageAccountId:   exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId:   exampleAccount.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = storage.NewSyncServerEndpoint(ctx, "example", &storage.SyncServerEndpointArgs{
 //				Name:               pulumi.String("example-storage-sync-server-endpoint"),
-//				StorageSyncGroupId: exampleSyncGroup.ID().ToIDOutput().ToStringOutput(),
+//				StorageSyncGroupId: exampleSyncGroup.ID(),
 //				RegisteredServerId: exampleSync.RegisteredServers.ApplyT(func(registeredServers []string) (string, error) {
 //					return registeredServers[0], nil
 //				}).(pulumi.StringOutput),
@@ -233,6 +233,12 @@ type SyncServerEndpointState struct {
 
 func (SyncServerEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*syncServerEndpointState)(nil)).Elem()
+}
+
+// SyncServerEndpointExists checks whether an existing SyncServerEndpoint resource with the given ID exists.
+func SyncServerEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SyncServerEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/syncServerEndpoint:SyncServerEndpoint", id, state, "", opts...)
 }
 
 type syncServerEndpointArgs struct {

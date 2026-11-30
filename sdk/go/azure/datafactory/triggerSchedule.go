@@ -46,14 +46,14 @@ import (
 //			}
 //			examplePipeline, err := datafactory.NewPipeline(ctx, "example", &datafactory.PipelineArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = datafactory.NewTriggerSchedule(ctx, "example", &datafactory.TriggerScheduleArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				PipelineName:  examplePipeline.Name,
 //				Interval:      pulumi.Int(5),
 //				Frequency:     pulumi.String("Day"),
@@ -203,6 +203,12 @@ type TriggerScheduleState struct {
 
 func (TriggerScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*triggerScheduleState)(nil)).Elem()
+}
+
+// TriggerScheduleExists checks whether an existing TriggerSchedule resource with the given ID exists.
+func TriggerScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TriggerScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/triggerSchedule:TriggerSchedule", id, state, "", opts...)
 }
 
 type triggerScheduleArgs struct {

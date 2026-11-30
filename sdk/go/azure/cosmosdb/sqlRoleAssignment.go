@@ -65,7 +65,7 @@ import (
 //				AccountName:       exampleAccount.Name,
 //				Type:              pulumi.String("CustomRole"),
 //				AssignableScopes: pulumi.StringArray{
-//					exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//					exampleAccount.ID(),
 //				},
 //				Permissions: cosmosdb.SqlRoleDefinitionPermissionArray{
 //					&cosmosdb.SqlRoleDefinitionPermissionArgs{
@@ -82,9 +82,9 @@ import (
 //				Name:              pulumi.String("736180af-7fbc-4c7f-9004-22735173c1c3"),
 //				ResourceGroupName: example.Name,
 //				AccountName:       exampleAccount.Name,
-//				RoleDefinitionId:  exampleSqlRoleDefinition.ID().ToIDOutput().ToStringOutput(),
+//				RoleDefinitionId:  exampleSqlRoleDefinition.ID(),
 //				PrincipalId:       pulumi.String(current.ObjectId),
-//				Scope:             exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				Scope:             exampleAccount.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -202,6 +202,12 @@ type SqlRoleAssignmentState struct {
 
 func (SqlRoleAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sqlRoleAssignmentState)(nil)).Elem()
+}
+
+// SqlRoleAssignmentExists checks whether an existing SqlRoleAssignment resource with the given ID exists.
+func SqlRoleAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SqlRoleAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/sqlRoleAssignment:SqlRoleAssignment", id, state, "", opts...)
 }
 
 type sqlRoleAssignmentArgs struct {

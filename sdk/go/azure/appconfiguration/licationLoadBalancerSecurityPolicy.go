@@ -67,9 +67,9 @@ import (
 //			}
 //			_, err = appconfiguration.NewLicationLoadBalancerSecurityPolicy(ctx, "example", &appconfiguration.LicationLoadBalancerSecurityPolicyArgs{
 //				Name:                           pulumi.String("example-albsp"),
-//				ApplicationLoadBalancerId:      exampleLicationLoadBalancer.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationLoadBalancerId:      exampleLicationLoadBalancer.ID(),
 //				Location:                       example.Location,
-//				WebApplicationFirewallPolicyId: examplePolicy.ID().ToIDOutput().ToStringOutput(),
+//				WebApplicationFirewallPolicyId: examplePolicy.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -172,6 +172,12 @@ type LicationLoadBalancerSecurityPolicyState struct {
 
 func (LicationLoadBalancerSecurityPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*licationLoadBalancerSecurityPolicyState)(nil)).Elem()
+}
+
+// LicationLoadBalancerSecurityPolicyExists checks whether an existing LicationLoadBalancerSecurityPolicy resource with the given ID exists.
+func LicationLoadBalancerSecurityPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LicationLoadBalancerSecurityPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appconfiguration/licationLoadBalancerSecurityPolicy:LicationLoadBalancerSecurityPolicy", id, state, "", opts...)
 }
 
 type licationLoadBalancerSecurityPolicyArgs struct {

@@ -63,7 +63,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedCustomService(ctx, "example", &datafactory.LinkedCustomServiceArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Type:          pulumi.String("AzureBlobStorage"),
 //				Description:   pulumi.String("test description"),
 //				TypePropertiesJson: exampleAccount.PrimaryConnectionString.ApplyT(func(primaryConnectionString string) (string, error) {
@@ -203,6 +203,12 @@ type LinkedCustomServiceState struct {
 
 func (LinkedCustomServiceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedCustomServiceState)(nil)).Elem()
+}
+
+// LinkedCustomServiceExists checks whether an existing LinkedCustomService resource with the given ID exists.
+func LinkedCustomServiceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedCustomServiceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedCustomService:LinkedCustomService", id, state, "", opts...)
 }
 
 type linkedCustomServiceArgs struct {

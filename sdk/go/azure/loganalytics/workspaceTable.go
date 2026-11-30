@@ -50,7 +50,7 @@ import (
 //				return err
 //			}
 //			_, err = loganalytics.NewWorkspaceTable(ctx, "example", &loganalytics.WorkspaceTableArgs{
-//				WorkspaceId:          exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:          exampleAnalyticsWorkspace.ID(),
 //				Name:                 pulumi.String("AppMetrics"),
 //				RetentionInDays:      pulumi.Int(60),
 //				TotalRetentionInDays: pulumi.Int(180),
@@ -169,6 +169,12 @@ type WorkspaceTableState struct {
 
 func (WorkspaceTableState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workspaceTableState)(nil)).Elem()
+}
+
+// WorkspaceTableExists checks whether an existing WorkspaceTable resource with the given ID exists.
+func WorkspaceTableExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkspaceTableState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:loganalytics/workspaceTable:WorkspaceTable", id, state, "", opts...)
 }
 
 type workspaceTableArgs struct {

@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId:               exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:               exampleAnalyticsWorkspace.ID(),
 //				CustomerManagedKeyEnabled: pulumi.Bool(false),
 //			})
 //			if err != nil {
@@ -59,7 +59,7 @@ import (
 //			}, nil)
 //			_, err = sentinel.NewAlertRuleAnomalyDuplicate(ctx, "example", &sentinel.AlertRuleAnomalyDuplicateArgs{
 //				DisplayName:             pulumi.String("example duplicated UEBA Anomalous Sign In"),
-//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID(),
 //				BuiltInRuleId:           example.Id(),
 //				Enabled:                 pulumi.Bool(true),
 //				Mode:                    pulumi.String("Flighting"),
@@ -269,6 +269,12 @@ type AlertRuleAnomalyDuplicateState struct {
 
 func (AlertRuleAnomalyDuplicateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertRuleAnomalyDuplicateState)(nil)).Elem()
+}
+
+// AlertRuleAnomalyDuplicateExists checks whether an existing AlertRuleAnomalyDuplicate resource with the given ID exists.
+func AlertRuleAnomalyDuplicateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertRuleAnomalyDuplicateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/alertRuleAnomalyDuplicate:AlertRuleAnomalyDuplicate", id, state, "", opts...)
 }
 
 type alertRuleAnomalyDuplicateArgs struct {

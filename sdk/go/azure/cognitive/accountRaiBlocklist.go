@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = cognitive.NewAccountRaiBlocklist(ctx, "example", &cognitive.AccountRaiBlocklistArgs{
 //				Name:               pulumi.String("example-crb"),
-//				CognitiveAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				CognitiveAccountId: exampleAccount.ID(),
 //				Description:        pulumi.String("Azure OpenAI Rai Blocklist"),
 //			})
 //			if err != nil {
@@ -143,6 +143,12 @@ type AccountRaiBlocklistState struct {
 
 func (AccountRaiBlocklistState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accountRaiBlocklistState)(nil)).Elem()
+}
+
+// AccountRaiBlocklistExists checks whether an existing AccountRaiBlocklist resource with the given ID exists.
+func AccountRaiBlocklistExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccountRaiBlocklistState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cognitive/accountRaiBlocklist:AccountRaiBlocklist", id, state, "", opts...)
 }
 
 type accountRaiBlocklistArgs struct {

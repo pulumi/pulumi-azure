@@ -49,7 +49,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -150,6 +150,12 @@ type DataConnectorAzureAdvancedThreadProtectionState struct {
 
 func (DataConnectorAzureAdvancedThreadProtectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataConnectorAzureAdvancedThreadProtectionState)(nil)).Elem()
+}
+
+// DataConnectorAzureAdvancedThreadProtectionExists checks whether an existing DataConnectorAzureAdvancedThreadProtection resource with the given ID exists.
+func DataConnectorAzureAdvancedThreadProtectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataConnectorAzureAdvancedThreadProtectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/dataConnectorAzureAdvancedThreadProtection:DataConnectorAzureAdvancedThreadProtection", id, state, "", opts...)
 }
 
 type dataConnectorAzureAdvancedThreadProtectionArgs struct {

@@ -67,7 +67,7 @@ import (
 //				Size:                pulumi.String("Standard_DS2"),
 //				Username:            pulumi.String("exampleuser99"),
 //				Password:            pulumi.String("Pa$w0rd1234!"),
-//				LabVirtualNetworkId: exampleVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				LabVirtualNetworkId: exampleVirtualNetwork.ID(),
 //				LabSubnetName:       exampleVirtualNetwork.Subnet.Name(),
 //				StorageType:         pulumi.String("Premium"),
 //				Notes:               pulumi.String("Some notes about this Virtual Machine."),
@@ -297,6 +297,12 @@ type WindowsVirtualMachineState struct {
 
 func (WindowsVirtualMachineState) ElementType() reflect.Type {
 	return reflect.TypeOf((*windowsVirtualMachineState)(nil)).Elem()
+}
+
+// WindowsVirtualMachineExists checks whether an existing WindowsVirtualMachine resource with the given ID exists.
+func WindowsVirtualMachineExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WindowsVirtualMachineState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:devtest/windowsVirtualMachine:WindowsVirtualMachine", id, state, "", opts...)
 }
 
 type windowsVirtualMachineArgs struct {

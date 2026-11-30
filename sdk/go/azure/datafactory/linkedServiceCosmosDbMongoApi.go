@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceCosmosDbMongoApi(ctx, "example", &datafactory.LinkedServiceCosmosDbMongoApiArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("mongodb://testinstance:testkey@testinstance.documents.azure.com:10255/?ssl=true"),
 //				Database:         pulumi.String("foo"),
 //			})
@@ -186,6 +186,12 @@ type LinkedServiceCosmosDbMongoApiState struct {
 
 func (LinkedServiceCosmosDbMongoApiState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceCosmosDbMongoApiState)(nil)).Elem()
+}
+
+// LinkedServiceCosmosDbMongoApiExists checks whether an existing LinkedServiceCosmosDbMongoApi resource with the given ID exists.
+func LinkedServiceCosmosDbMongoApiExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceCosmosDbMongoApiState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceCosmosDbMongoApi:LinkedServiceCosmosDbMongoApi", id, state, "", opts...)
 }
 
 type linkedServiceCosmosDbMongoApiArgs struct {

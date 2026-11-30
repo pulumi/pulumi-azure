@@ -87,7 +87,7 @@ import (
 //							pulumi.String("bar@example.com"),
 //						},
 //						ContactGroups: pulumi.StringArray{
-//							exampleActionGroup.ID().ToIDOutput().ToStringOutput(),
+//							exampleActionGroup.ID(),
 //						},
 //						ContactRoles: pulumi.StringArray{
 //							pulumi.String("Owner"),
@@ -236,6 +236,12 @@ type BudgetSubscriptionState struct {
 
 func (BudgetSubscriptionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*budgetSubscriptionState)(nil)).Elem()
+}
+
+// BudgetSubscriptionExists checks whether an existing BudgetSubscription resource with the given ID exists.
+func BudgetSubscriptionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BudgetSubscriptionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:consumption/budgetSubscription:BudgetSubscription", id, state, "", opts...)
 }
 
 type budgetSubscriptionArgs struct {

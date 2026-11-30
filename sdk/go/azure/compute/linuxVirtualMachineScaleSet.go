@@ -97,7 +97,7 @@ import (
 //							&compute.LinuxVirtualMachineScaleSetNetworkInterfaceIpConfigurationArgs{
 //								Name:     pulumi.String("internal"),
 //								Primary:  pulumi.Bool(true),
-//								SubnetId: internal.ID().ToIDOutput().ToStringOutput(),
+//								SubnetId: internal.ID(),
 //							},
 //						},
 //					},
@@ -674,6 +674,12 @@ type LinuxVirtualMachineScaleSetState struct {
 
 func (LinuxVirtualMachineScaleSetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linuxVirtualMachineScaleSetState)(nil)).Elem()
+}
+
+// LinuxVirtualMachineScaleSetExists checks whether an existing LinuxVirtualMachineScaleSet resource with the given ID exists.
+func LinuxVirtualMachineScaleSetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinuxVirtualMachineScaleSetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/linuxVirtualMachineScaleSet:LinuxVirtualMachineScaleSet", id, state, "", opts...)
 }
 
 type linuxVirtualMachineScaleSetArgs struct {

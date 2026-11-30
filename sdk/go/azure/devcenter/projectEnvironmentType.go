@@ -53,7 +53,7 @@ import (
 //			}
 //			exampleEnvironmentType, err := devcenter.NewEnvironmentType(ctx, "example", &devcenter.EnvironmentTypeArgs{
 //				Name:        pulumi.String("example-et"),
-//				DevCenterId: exampleDevCenter.ID().ToIDOutput().ToStringOutput(),
+//				DevCenterId: exampleDevCenter.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -62,7 +62,7 @@ import (
 //				Name:              pulumi.String("example-dcp"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				DevCenterId:       exampleDevCenter.ID().ToIDOutput().ToStringOutput(),
+//				DevCenterId:       exampleDevCenter.ID(),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleEnvironmentType,
 //			}))
@@ -72,7 +72,7 @@ import (
 //			_, err = devcenter.NewProjectEnvironmentType(ctx, "example", &devcenter.ProjectEnvironmentTypeArgs{
 //				Name:               pulumi.String("example-et"),
 //				Location:           example.Location,
-//				DevCenterProjectId: exampleProject.ID().ToIDOutput().ToStringOutput(),
+//				DevCenterProjectId: exampleProject.ID(),
 //				DeploymentTargetId: pulumi.Sprintf("/subscriptions/%v", current.SubscriptionId),
 //				Identity: &devcenter.ProjectEnvironmentTypeIdentityArgs{
 //					Type: pulumi.String("SystemAssigned"),
@@ -200,6 +200,12 @@ type ProjectEnvironmentTypeState struct {
 
 func (ProjectEnvironmentTypeState) ElementType() reflect.Type {
 	return reflect.TypeOf((*projectEnvironmentTypeState)(nil)).Elem()
+}
+
+// ProjectEnvironmentTypeExists checks whether an existing ProjectEnvironmentType resource with the given ID exists.
+func ProjectEnvironmentTypeExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProjectEnvironmentTypeState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:devcenter/projectEnvironmentType:ProjectEnvironmentType", id, state, "", opts...)
 }
 
 type projectEnvironmentTypeArgs struct {

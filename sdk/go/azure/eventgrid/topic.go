@@ -223,6 +223,12 @@ func (TopicState) ElementType() reflect.Type {
 	return reflect.TypeOf((*topicState)(nil)).Elem()
 }
 
+// TopicExists checks whether an existing Topic resource with the given ID exists.
+func TopicExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TopicState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:eventgrid/topic:Topic", id, state, "", opts...)
+}
+
 type topicArgs struct {
 	// Specifies the data residency boundary. Possible values are `WithinGeopair`, `WithinRegion`.
 	DataResidencyBoundary *string `pulumi:"dataResidencyBoundary"`

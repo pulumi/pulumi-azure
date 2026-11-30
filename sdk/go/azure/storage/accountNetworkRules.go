@@ -84,13 +84,13 @@ import (
 //				return err
 //			}
 //			_, err = storage.NewAccountNetworkRules(ctx, "example", &storage.AccountNetworkRulesArgs{
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //				DefaultAction:    pulumi.String("Allow"),
 //				IpRules: pulumi.StringArray{
 //					pulumi.String("127.0.0.1"),
 //				},
 //				VirtualNetworkSubnetIds: pulumi.StringArray{
-//					exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//					exampleSubnet.ID(),
 //				},
 //				Bypasses: pulumi.StringArray{
 //					pulumi.String("Metrics"),
@@ -233,6 +233,12 @@ type AccountNetworkRulesState struct {
 
 func (AccountNetworkRulesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accountNetworkRulesState)(nil)).Elem()
+}
+
+// AccountNetworkRulesExists checks whether an existing AccountNetworkRules resource with the given ID exists.
+func AccountNetworkRulesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccountNetworkRulesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/accountNetworkRules:AccountNetworkRules", id, state, "", opts...)
 }
 
 type accountNetworkRulesArgs struct {

@@ -98,7 +98,7 @@ import (
 //							&compute.LinuxVirtualMachineScaleSetNetworkInterfaceIpConfigurationArgs{
 //								Name:     pulumi.String("internal"),
 //								Primary:  pulumi.Bool(true),
-//								SubnetId: internal.ID().ToIDOutput().ToStringOutput(),
+//								SubnetId: internal.ID(),
 //							},
 //						},
 //					},
@@ -116,8 +116,8 @@ import (
 //				return err
 //			}
 //			_, err = securitycenter.NewAssessment(ctx, "example", &securitycenter.AssessmentArgs{
-//				AssessmentPolicyId: exampleAssessmentPolicy.ID().ToIDOutput().ToStringOutput(),
-//				TargetResourceId:   exampleLinuxVirtualMachineScaleSet.ID().ToIDOutput().ToStringOutput(),
+//				AssessmentPolicyId: exampleAssessmentPolicy.ID(),
+//				TargetResourceId:   exampleLinuxVirtualMachineScaleSet.ID(),
 //				Status: &securitycenter.AssessmentStatusArgs{
 //					Code: pulumi.String("Healthy"),
 //				},
@@ -213,6 +213,12 @@ type AssessmentState struct {
 
 func (AssessmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*assessmentState)(nil)).Elem()
+}
+
+// AssessmentExists checks whether an existing Assessment resource with the given ID exists.
+func AssessmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AssessmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:securitycenter/assessment:Assessment", id, state, "", opts...)
 }
 
 type assessmentArgs struct {

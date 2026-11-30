@@ -53,7 +53,7 @@ import (
 //			}
 //			_, err = mongocluster.NewFirewallRule(ctx, "example", &mongocluster.FirewallRuleArgs{
 //				Name:           pulumi.String("example-firewall-rule"),
-//				MongoClusterId: exampleMongoCluster.ID().ToIDOutput().ToStringOutput(),
+//				MongoClusterId: exampleMongoCluster.ID(),
 //				StartIpAddress: pulumi.String("10.0.0.1"),
 //				EndIpAddress:   pulumi.String("10.0.0.255"),
 //			})
@@ -155,6 +155,12 @@ type FirewallRuleState struct {
 
 func (FirewallRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*firewallRuleState)(nil)).Elem()
+}
+
+// FirewallRuleExists checks whether an existing FirewallRule resource with the given ID exists.
+func FirewallRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FirewallRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mongocluster/firewallRule:FirewallRule", id, state, "", opts...)
 }
 
 type firewallRuleArgs struct {

@@ -14,13 +14,13 @@ The Azure Classic provider for Pulumi can be used to provision many of the cloud
 
 Azure Classic must be configured with credentials to deploy and update resources in Azure; see [Installation & Configuration](./installation-configuration) for instructions.
 
-If you're upgrading from v6 to v7, please refer to the [v7 migration guide](./v7-migration/).
+If you're upgrading from v6 to v7, please refer to the [v7 migration guide](./guides/v7-migration/).
 
-If you're upgrading from v5 to v6, please refer to the [v6 migration guide](./v6-migration/).
+If you're upgrading from v5 to v6, please refer to the [v6 migration guide](./guides/v6-migration/).
 
 ## Example
 
-{{< chooser language "typescript,yaml" >}}
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
 
 {{% choosable language typescript %}}
 
@@ -30,6 +30,81 @@ const azure = require("@pulumi/azure")
 const resourceGroupName = new azure.core.ResourceGroup("my-group", {
     location: "westus2",
 });
+```
+
+{{% /choosable %}}
+
+{{% choosable language python %}}
+
+```python
+import pulumi_azure as azure
+
+my_group = azure.core.ResourceGroup("my-group", location="westus2")
+```
+
+{{% /choosable %}}
+
+{{% choosable language go %}}
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := core.NewResourceGroup(ctx, "my-group", &core.ResourceGroupArgs{
+			Location: pulumi.String("westus2"),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+
+{{% /choosable %}}
+
+{{% choosable language csharp %}}
+
+```csharp
+using Pulumi;
+using Azure = Pulumi.Azure;
+
+return await Deployment.RunAsync(() =>
+{
+    var myGroup = new Azure.Core.ResourceGroup("my-group", new()
+    {
+        Location = "westus2",
+    });
+});
+```
+
+{{% /choosable %}}
+
+{{% choosable language java %}}
+
+```java
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.azure.core.ResourceGroup;
+import com.pulumi.azure.core.ResourceGroupArgs;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    private static void stack(Context ctx) {
+        final var myGroup = new ResourceGroup("my-group", ResourceGroupArgs.builder()
+            .location("westus2")
+            .build());
+    }
+}
 ```
 
 {{% /choosable %}}
@@ -46,6 +121,24 @@ resources:
 
 {{% /choosable %}}
 
+{{% choosable language hcl %}}
+
+```hcl
+terraform {
+  required_providers {
+    azure = {
+      source = "pulumi/azure"
+    }
+  }
+}
+
+resource "azure_core_resource_group" "my-group" {
+  location = "westus2"
+}
+```
+
+{{% /choosable %}}
+
 {{% /chooser %}}
 
-Visit the [How-to Guides](./how-to-guides) to find step-by-step guides for specific scenarios like running an app in Azure App Service or setting up a serverless Azure Function.
+Visit the [Guides](./guides/) for the v6 and v7 migration guides.

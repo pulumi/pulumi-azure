@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -168,6 +168,12 @@ type DataConnectorAwsS3State struct {
 
 func (DataConnectorAwsS3State) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataConnectorAwsS3State)(nil)).Elem()
+}
+
+// DataConnectorAwsS3Exists checks whether an existing DataConnectorAwsS3 resource with the given ID exists.
+func DataConnectorAwsS3Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataConnectorAwsS3State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/dataConnectorAwsS3:DataConnectorAwsS3", id, state, "", opts...)
 }
 
 type dataConnectorAwsS3Args struct {

@@ -49,7 +49,7 @@ import (
 //			}
 //			_, err = siterecovery.NewHyperVSite(ctx, "example", &siterecovery.HyperVSiteArgs{
 //				Name:            pulumi.String("example-site"),
-//				RecoveryVaultId: exampleVault.ID().ToIDOutput().ToStringOutput(),
+//				RecoveryVaultId: exampleVault.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -131,6 +131,12 @@ type HyperVSiteState struct {
 
 func (HyperVSiteState) ElementType() reflect.Type {
 	return reflect.TypeOf((*hyperVSiteState)(nil)).Elem()
+}
+
+// HyperVSiteExists checks whether an existing HyperVSite resource with the given ID exists.
+func HyperVSiteExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *HyperVSiteState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:siterecovery/hyperVSite:HyperVSite", id, state, "", opts...)
 }
 
 type hyperVSiteArgs struct {

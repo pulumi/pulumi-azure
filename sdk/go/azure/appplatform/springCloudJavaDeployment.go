@@ -61,7 +61,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudJavaDeployment(ctx, "example", &appplatform.SpringCloudJavaDeploymentArgs{
 //				Name:             pulumi.String("deploy1"),
-//				SpringCloudAppId: exampleSpringCloudApp.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudAppId: exampleSpringCloudApp.ID(),
 //				InstanceCount:    pulumi.Int(2),
 //				JvmOptions:       pulumi.String("-XX:+PrintGC"),
 //				Quota: &appplatform.SpringCloudJavaDeploymentQuotaArgs{
@@ -177,6 +177,12 @@ type SpringCloudJavaDeploymentState struct {
 
 func (SpringCloudJavaDeploymentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudJavaDeploymentState)(nil)).Elem()
+}
+
+// SpringCloudJavaDeploymentExists checks whether an existing SpringCloudJavaDeployment resource with the given ID exists.
+func SpringCloudJavaDeploymentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudJavaDeploymentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudJavaDeployment:SpringCloudJavaDeployment", id, state, "", opts...)
 }
 
 type springCloudJavaDeploymentArgs struct {

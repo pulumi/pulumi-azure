@@ -78,7 +78,7 @@ import (
 //			}
 //			exampleEndpointStorageContainer, err := iot.NewEndpointStorageContainer(ctx, "example", &iot.EndpointStorageContainerArgs{
 //				ResourceGroupName:       example.Name,
-//				IothubId:                exampleIoTHub.ID().ToIDOutput().ToStringOutput(),
+//				IothubId:                exampleIoTHub.ID(),
 //				Name:                    pulumi.String("example"),
 //				ConnectionString:        exampleAccount.PrimaryBlobConnectionString,
 //				BatchFrequencyInSeconds: pulumi.Int(60),
@@ -205,6 +205,12 @@ type FallbackRouteState struct {
 
 func (FallbackRouteState) ElementType() reflect.Type {
 	return reflect.TypeOf((*fallbackRouteState)(nil)).Elem()
+}
+
+// FallbackRouteExists checks whether an existing FallbackRoute resource with the given ID exists.
+func FallbackRouteExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FallbackRouteState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:iot/fallbackRoute:FallbackRoute", id, state, "", opts...)
 }
 
 type fallbackRouteArgs struct {

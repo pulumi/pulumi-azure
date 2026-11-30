@@ -62,7 +62,7 @@ import (
 //			}
 //			_, err = containerservice.NewKubernetesClusterNodePool(ctx, "example", &containerservice.KubernetesClusterNodePoolArgs{
 //				Name:                pulumi.String("internal"),
-//				KubernetesClusterId: exampleKubernetesCluster.ID().ToIDOutput().ToStringOutput(),
+//				KubernetesClusterId: exampleKubernetesCluster.ID(),
 //				VmSize:              pulumi.String("Standard_DS2_v2"),
 //				NodeCount:           pulumi.Int(1),
 //				Tags: pulumi.StringMap{
@@ -482,6 +482,12 @@ type KubernetesClusterNodePoolState struct {
 
 func (KubernetesClusterNodePoolState) ElementType() reflect.Type {
 	return reflect.TypeOf((*kubernetesClusterNodePoolState)(nil)).Elem()
+}
+
+// KubernetesClusterNodePoolExists checks whether an existing KubernetesClusterNodePool resource with the given ID exists.
+func KubernetesClusterNodePoolExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *KubernetesClusterNodePoolState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/kubernetesClusterNodePool:KubernetesClusterNodePool", id, state, "", opts...)
 }
 
 type kubernetesClusterNodePoolArgs struct {

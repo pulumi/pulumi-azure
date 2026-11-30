@@ -70,7 +70,7 @@ import (
 //			}
 //			_, err = cosmosdb.NewCassandraTable(ctx, "example", &cosmosdb.CassandraTableArgs{
 //				Name:                pulumi.String("testtable"),
-//				CassandraKeyspaceId: exampleCassandraKeyspace.ID().ToIDOutput().ToStringOutput(),
+//				CassandraKeyspaceId: exampleCassandraKeyspace.ID(),
 //				Schema: &cosmosdb.CassandraTableSchemaArgs{
 //					Columns: cosmosdb.CassandraTableSchemaColumnArray{
 //						&cosmosdb.CassandraTableSchemaColumnArgs{
@@ -214,6 +214,12 @@ type CassandraTableState struct {
 
 func (CassandraTableState) ElementType() reflect.Type {
 	return reflect.TypeOf((*cassandraTableState)(nil)).Elem()
+}
+
+// CassandraTableExists checks whether an existing CassandraTable resource with the given ID exists.
+func CassandraTableExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CassandraTableState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/cassandraTable:CassandraTable", id, state, "", opts...)
 }
 
 type cassandraTableArgs struct {

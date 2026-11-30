@@ -58,7 +58,7 @@ import (
 //			}
 //			_, err = network.NewNetworkManagerVerifierWorkspace(ctx, "example", &network.NetworkManagerVerifierWorkspaceArgs{
 //				Name:             pulumi.String("example"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //				Location:         example.Location,
 //				Description:      pulumi.String("This is an example verifier workspace"),
 //				Tags: pulumi.StringMap{
@@ -164,6 +164,12 @@ type NetworkManagerVerifierWorkspaceState struct {
 
 func (NetworkManagerVerifierWorkspaceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkManagerVerifierWorkspaceState)(nil)).Elem()
+}
+
+// NetworkManagerVerifierWorkspaceExists checks whether an existing NetworkManagerVerifierWorkspace resource with the given ID exists.
+func NetworkManagerVerifierWorkspaceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkManagerVerifierWorkspaceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkManagerVerifierWorkspace:NetworkManagerVerifierWorkspace", id, state, "", opts...)
 }
 
 type networkManagerVerifierWorkspaceArgs struct {

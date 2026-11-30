@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudConfigurationService(ctx, "example", &appplatform.SpringCloudConfigurationServiceArgs{
 //				Name:                 pulumi.String("default"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //				Repositories: appplatform.SpringCloudConfigurationServiceRepositoryArray{
 //					&appplatform.SpringCloudConfigurationServiceRepositoryArgs{
 //						Name:  pulumi.String("fake"),
@@ -168,6 +168,12 @@ type SpringCloudConfigurationServiceState struct {
 
 func (SpringCloudConfigurationServiceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudConfigurationServiceState)(nil)).Elem()
+}
+
+// SpringCloudConfigurationServiceExists checks whether an existing SpringCloudConfigurationService resource with the given ID exists.
+func SpringCloudConfigurationServiceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudConfigurationServiceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudConfigurationService:SpringCloudConfigurationService", id, state, "", opts...)
 }
 
 type springCloudConfigurationServiceArgs struct {

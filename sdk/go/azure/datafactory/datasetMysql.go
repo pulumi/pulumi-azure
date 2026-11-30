@@ -46,7 +46,7 @@ import (
 //			}
 //			exampleLinkedServiceMysql, err := datafactory.NewLinkedServiceMysql(ctx, "example", &datafactory.LinkedServiceMysqlArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("Server=test;Port=3306;Database=test;User=test;SSLMode=1;UseSystemTrustStore=0;Password=test"),
 //			})
 //			if err != nil {
@@ -54,7 +54,7 @@ import (
 //			}
 //			_, err = datafactory.NewDatasetMysql(ctx, "example", &datafactory.DatasetMysqlArgs{
 //				Name:              pulumi.String("example"),
-//				DataFactoryId:     exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:     exampleFactory.ID(),
 //				LinkedServiceName: exampleLinkedServiceMysql.Name,
 //			})
 //			if err != nil {
@@ -187,6 +187,12 @@ type DatasetMysqlState struct {
 
 func (DatasetMysqlState) ElementType() reflect.Type {
 	return reflect.TypeOf((*datasetMysqlState)(nil)).Elem()
+}
+
+// DatasetMysqlExists checks whether an existing DatasetMysql resource with the given ID exists.
+func DatasetMysqlExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatasetMysqlState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/datasetMysql:DatasetMysql", id, state, "", opts...)
 }
 
 type datasetMysqlArgs struct {

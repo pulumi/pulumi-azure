@@ -59,7 +59,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudStorage(ctx, "example", &appplatform.SpringCloudStorageArgs{
 //				Name:                 pulumi.String("example"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //				StorageAccountName:   exampleAccount.Name,
 //				StorageAccountKey:    exampleAccount.PrimaryAccessKey,
 //			})
@@ -154,6 +154,12 @@ type SpringCloudStorageState struct {
 
 func (SpringCloudStorageState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudStorageState)(nil)).Elem()
+}
+
+// SpringCloudStorageExists checks whether an existing SpringCloudStorage resource with the given ID exists.
+func SpringCloudStorageExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudStorageState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudStorage:SpringCloudStorage", id, state, "", opts...)
 }
 
 type springCloudStorageArgs struct {

@@ -77,7 +77,7 @@ import (
 //				IpConfigurations: network.NetworkInterfaceIpConfigurationArray{
 //					&network.NetworkInterfaceIpConfigurationArgs{
 //						Name:                       pulumi.String("internal"),
-//						SubnetId:                   internal.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:                   internal.ID(),
 //						PrivateIpAddressAllocation: pulumi.String("Dynamic"),
 //					},
 //				},
@@ -90,7 +90,7 @@ import (
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				NetworkInterfaceIds: pulumi.StringArray{
-//					mainNetworkInterface.ID().ToIDOutput().ToStringOutput(),
+//					mainNetworkInterface.ID(),
 //				},
 //				VmSize: pulumi.String("Standard_D4_v5"),
 //				StorageImageReference: &compute.VirtualMachineStorageImageReferenceArgs{
@@ -133,7 +133,7 @@ import (
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				CreateOption:      pulumi.String("Copy"),
-//				SourceUri:         exampleManagedDisk.ID().ToIDOutput().ToStringOutput(),
+//				SourceUri:         exampleManagedDisk.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -301,6 +301,12 @@ type ImplicitDataDiskFromSourceState struct {
 
 func (ImplicitDataDiskFromSourceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*implicitDataDiskFromSourceState)(nil)).Elem()
+}
+
+// ImplicitDataDiskFromSourceExists checks whether an existing ImplicitDataDiskFromSource resource with the given ID exists.
+func ImplicitDataDiskFromSourceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ImplicitDataDiskFromSourceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/implicitDataDiskFromSource:ImplicitDataDiskFromSource", id, state, "", opts...)
 }
 
 type implicitDataDiskFromSourceArgs struct {

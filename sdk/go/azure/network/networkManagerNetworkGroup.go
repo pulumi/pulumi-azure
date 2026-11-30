@@ -60,7 +60,7 @@ import (
 //			}
 //			_, err = network.NewNetworkManagerNetworkGroup(ctx, "example", &network.NetworkManagerNetworkGroupArgs{
 //				Name:             pulumi.String("example-group"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -160,6 +160,12 @@ type NetworkManagerNetworkGroupState struct {
 
 func (NetworkManagerNetworkGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkManagerNetworkGroupState)(nil)).Elem()
+}
+
+// NetworkManagerNetworkGroupExists checks whether an existing NetworkManagerNetworkGroup resource with the given ID exists.
+func NetworkManagerNetworkGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkManagerNetworkGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkManagerNetworkGroup:NetworkManagerNetworkGroup", id, state, "", opts...)
 }
 
 type networkManagerNetworkGroupArgs struct {

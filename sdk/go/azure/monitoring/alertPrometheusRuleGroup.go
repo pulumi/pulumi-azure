@@ -80,7 +80,7 @@ import (
 //				RuleGroupEnabled:  pulumi.Bool(false),
 //				Interval:          pulumi.String("PT1M"),
 //				Scopes: pulumi.StringArray{
-//					exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//					exampleWorkspace.ID(),
 //				},
 //				Rules: monitoring.AlertPrometheusRuleGroupRuleArray{
 //					&monitoring.AlertPrometheusRuleGroupRuleArgs{
@@ -99,7 +99,7 @@ import (
 //						Severity:   pulumi.Int(2),
 //						Actions: monitoring.AlertPrometheusRuleGroupRuleActionArray{
 //							&monitoring.AlertPrometheusRuleGroupRuleActionArgs{
-//								ActionGroupId: exampleActionGroup.ID().ToIDOutput().ToStringOutput(),
+//								ActionGroupId: exampleActionGroup.ID(),
 //							},
 //						},
 //						AlertResolution: &monitoring.AlertPrometheusRuleGroupRuleAlertResolutionArgs{
@@ -252,6 +252,12 @@ type AlertPrometheusRuleGroupState struct {
 
 func (AlertPrometheusRuleGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertPrometheusRuleGroupState)(nil)).Elem()
+}
+
+// AlertPrometheusRuleGroupExists checks whether an existing AlertPrometheusRuleGroup resource with the given ID exists.
+func AlertPrometheusRuleGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertPrometheusRuleGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:monitoring/alertPrometheusRuleGroup:AlertPrometheusRuleGroup", id, state, "", opts...)
 }
 
 type alertPrometheusRuleGroupArgs struct {

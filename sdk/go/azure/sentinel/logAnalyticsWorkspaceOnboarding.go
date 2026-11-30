@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			_, err = sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId:               exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:               exampleAnalyticsWorkspace.ID(),
 //				CustomerManagedKeyEnabled: pulumi.Bool(false),
 //			})
 //			if err != nil {
@@ -142,6 +142,12 @@ type LogAnalyticsWorkspaceOnboardingState struct {
 
 func (LogAnalyticsWorkspaceOnboardingState) ElementType() reflect.Type {
 	return reflect.TypeOf((*logAnalyticsWorkspaceOnboardingState)(nil)).Elem()
+}
+
+// LogAnalyticsWorkspaceOnboardingExists checks whether an existing LogAnalyticsWorkspaceOnboarding resource with the given ID exists.
+func LogAnalyticsWorkspaceOnboardingExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LogAnalyticsWorkspaceOnboardingState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/logAnalyticsWorkspaceOnboarding:LogAnalyticsWorkspaceOnboarding", id, state, "", opts...)
 }
 
 type logAnalyticsWorkspaceOnboardingArgs struct {

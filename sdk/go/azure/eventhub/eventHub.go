@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = eventhub.NewEventHub(ctx, "example", &eventhub.EventHubArgs{
 //				Name:             pulumi.String("acceptanceTestEventHub"),
-//				NamespaceId:      exampleEventHubNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:      exampleEventHubNamespace.ID(),
 //				PartitionCount:   pulumi.Int(2),
 //				MessageRetention: pulumi.Int(1),
 //			})
@@ -198,6 +198,12 @@ type EventHubState struct {
 
 func (EventHubState) ElementType() reflect.Type {
 	return reflect.TypeOf((*eventHubState)(nil)).Elem()
+}
+
+// EventHubExists checks whether an existing EventHub resource with the given ID exists.
+func EventHubExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EventHubState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:eventhub/eventHub:EventHub", id, state, "", opts...)
 }
 
 type eventHubArgs struct {

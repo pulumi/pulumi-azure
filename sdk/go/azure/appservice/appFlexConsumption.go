@@ -51,7 +51,7 @@ import (
 //			}
 //			exampleContainer, err := storage.NewContainer(ctx, "example", &storage.ContainerArgs{
 //				Name:                pulumi.String("example-flexcontainer"),
-//				StorageAccountId:    exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId:    exampleAccount.ID(),
 //				ContainerAccessType: pulumi.String("private"),
 //			})
 //			if err != nil {
@@ -71,7 +71,7 @@ import (
 //				Name:                 pulumi.String("example-linux-function-app"),
 //				ResourceGroupName:    example.Name,
 //				Location:             example.Location,
-//				ServicePlanId:        exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:        exampleServicePlan.ID(),
 //				StorageContainerType: pulumi.String("blobContainer"),
 //				StorageContainerEndpoint: pulumi.All(exampleAccount.PrimaryBlobEndpoint, exampleContainer.Name).ApplyT(func(_args []interface{}) (string, error) {
 //					primaryBlobEndpoint := _args[0].(string)
@@ -498,6 +498,12 @@ type AppFlexConsumptionState struct {
 
 func (AppFlexConsumptionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*appFlexConsumptionState)(nil)).Elem()
+}
+
+// AppFlexConsumptionExists checks whether an existing AppFlexConsumption resource with the given ID exists.
+func AppFlexConsumptionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AppFlexConsumptionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/appFlexConsumption:AppFlexConsumption", id, state, "", opts...)
 }
 
 type appFlexConsumptionArgs struct {

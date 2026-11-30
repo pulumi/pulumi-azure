@@ -130,7 +130,7 @@ import (
 //			}
 //			exampleKey, err := keyvault.NewKey(ctx, "example", &keyvault.KeyArgs{
 //				Name:       pulumi.String("managedrediscmk"),
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				KeyType:    pulumi.String("RSA"),
 //				KeySize:    pulumi.Int(2048),
 //				KeyOpts: pulumi.StringArray{
@@ -149,12 +149,12 @@ import (
 //				Identity: &managedredis.ManagedRedisIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						exampleUserAssignedIdentity.ID(),
 //					},
 //				},
 //				CustomerManagedKey: &managedredis.ManagedRedisCustomerManagedKeyArgs{
-//					KeyVaultKeyId:          exampleKey.ID().ToIDOutput().ToStringOutput(),
-//					UserAssignedIdentityId: exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//					KeyVaultKeyId:          exampleKey.ID(),
+//					UserAssignedIdentityId: exampleUserAssignedIdentity.ID(),
 //				},
 //				DefaultDatabase: &managedredis.ManagedRedisDefaultDatabaseArgs{
 //					GeoReplicationGroupName: pulumi.String("myGeoGroup"),
@@ -321,6 +321,12 @@ type ManagedRedisState struct {
 
 func (ManagedRedisState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedRedisState)(nil)).Elem()
+}
+
+// ManagedRedisExists checks whether an existing ManagedRedis resource with the given ID exists.
+func ManagedRedisExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedRedisState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:managedredis/managedRedis:ManagedRedis", id, state, "", opts...)
 }
 
 type managedRedisArgs struct {

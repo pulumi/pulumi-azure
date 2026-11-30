@@ -59,15 +59,15 @@ import (
 //			}
 //			exampleSpringCloudGateway, err := appplatform.NewSpringCloudGateway(ctx, "example", &appplatform.SpringCloudGatewayArgs{
 //				Name:                 pulumi.String("default"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = appplatform.NewSpringCloudGatewayRouteConfig(ctx, "example", &appplatform.SpringCloudGatewayRouteConfigArgs{
 //				Name:                 pulumi.String("example"),
-//				SpringCloudGatewayId: exampleSpringCloudGateway.ID().ToIDOutput().ToStringOutput(),
-//				SpringCloudAppId:     exampleSpringCloudApp.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudGatewayId: exampleSpringCloudGateway.ID(),
+//				SpringCloudAppId:     exampleSpringCloudApp.ID(),
 //				Protocol:             pulumi.String("HTTPS"),
 //				Routes: appplatform.SpringCloudGatewayRouteConfigRouteArray{
 //					&appplatform.SpringCloudGatewayRouteConfigRouteArgs{
@@ -215,6 +215,12 @@ type SpringCloudGatewayRouteConfigState struct {
 
 func (SpringCloudGatewayRouteConfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudGatewayRouteConfigState)(nil)).Elem()
+}
+
+// SpringCloudGatewayRouteConfigExists checks whether an existing SpringCloudGatewayRouteConfig resource with the given ID exists.
+func SpringCloudGatewayRouteConfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudGatewayRouteConfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudGatewayRouteConfig:SpringCloudGatewayRouteConfig", id, state, "", opts...)
 }
 
 type springCloudGatewayRouteConfigArgs struct {

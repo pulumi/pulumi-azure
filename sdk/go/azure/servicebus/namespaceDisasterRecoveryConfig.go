@@ -70,9 +70,9 @@ import (
 //			}
 //			_, err = servicebus.NewNamespaceDisasterRecoveryConfig(ctx, "example", &servicebus.NamespaceDisasterRecoveryConfigArgs{
 //				Name:                     pulumi.String("servicebus-alias-name"),
-//				PrimaryNamespaceId:       primary.ID().ToIDOutput().ToStringOutput(),
-//				PartnerNamespaceId:       secondary.ID().ToIDOutput().ToStringOutput(),
-//				AliasAuthorizationRuleId: exampleNamespaceAuthorizationRule.ID().ToIDOutput().ToStringOutput(),
+//				PrimaryNamespaceId:       primary.ID(),
+//				PartnerNamespaceId:       secondary.ID(),
+//				AliasAuthorizationRuleId: exampleNamespaceAuthorizationRule.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -200,6 +200,12 @@ type NamespaceDisasterRecoveryConfigState struct {
 
 func (NamespaceDisasterRecoveryConfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*namespaceDisasterRecoveryConfigState)(nil)).Elem()
+}
+
+// NamespaceDisasterRecoveryConfigExists checks whether an existing NamespaceDisasterRecoveryConfig resource with the given ID exists.
+func NamespaceDisasterRecoveryConfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NamespaceDisasterRecoveryConfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:servicebus/namespaceDisasterRecoveryConfig:NamespaceDisasterRecoveryConfig", id, state, "", opts...)
 }
 
 type namespaceDisasterRecoveryConfigArgs struct {

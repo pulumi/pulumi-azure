@@ -54,7 +54,7 @@ import (
 //				return err
 //			}
 //			_, err = newrelic.NewTagRule(ctx, "example", &newrelic.TagRuleArgs{
-//				MonitorId:                      exampleMonitor.ID().ToIDOutput().ToStringOutput(),
+//				MonitorId:                      exampleMonitor.ID(),
 //				AzureActiveDirectoryLogEnabled: pulumi.Bool(true),
 //				ActivityLogEnabled:             pulumi.Bool(true),
 //				MetricEnabled:                  pulumi.Bool(true),
@@ -184,6 +184,12 @@ type TagRuleState struct {
 
 func (TagRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*tagRuleState)(nil)).Elem()
+}
+
+// TagRuleExists checks whether an existing TagRule resource with the given ID exists.
+func TagRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TagRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:newrelic/tagRule:TagRule", id, state, "", opts...)
 }
 
 type tagRuleArgs struct {

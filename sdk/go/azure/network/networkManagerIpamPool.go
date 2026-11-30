@@ -60,7 +60,7 @@ import (
 //			_, err = network.NewNetworkManagerIpamPool(ctx, "example", &network.NetworkManagerIpamPoolArgs{
 //				Name:             pulumi.String("example-ipam-pool"),
 //				Location:         pulumi.String("West Europe"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //				DisplayName:      pulumi.String("example-pool"),
 //				AddressPrefixes: pulumi.StringArray{
 //					pulumi.String("10.0.0.0/24"),
@@ -185,6 +185,12 @@ type NetworkManagerIpamPoolState struct {
 
 func (NetworkManagerIpamPoolState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkManagerIpamPoolState)(nil)).Elem()
+}
+
+// NetworkManagerIpamPoolExists checks whether an existing NetworkManagerIpamPool resource with the given ID exists.
+func NetworkManagerIpamPoolExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkManagerIpamPoolState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkManagerIpamPool:NetworkManagerIpamPool", id, state, "", opts...)
 }
 
 type networkManagerIpamPoolArgs struct {

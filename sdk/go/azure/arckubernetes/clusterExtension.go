@@ -60,7 +60,7 @@ import (
 //			}
 //			_, err = arckubernetes.NewClusterExtension(ctx, "example", &arckubernetes.ClusterExtensionArgs{
 //				Name:          pulumi.String("example-ext"),
-//				ClusterId:     exampleCluster.ID().ToIDOutput().ToStringOutput(),
+//				ClusterId:     exampleCluster.ID(),
 //				ExtensionType: pulumi.String("microsoft.flux"),
 //			})
 //			if err != nil {
@@ -203,6 +203,12 @@ type ClusterExtensionState struct {
 
 func (ClusterExtensionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clusterExtensionState)(nil)).Elem()
+}
+
+// ClusterExtensionExists checks whether an existing ClusterExtension resource with the given ID exists.
+func ClusterExtensionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClusterExtensionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:arckubernetes/clusterExtension:ClusterExtension", id, state, "", opts...)
 }
 
 type clusterExtensionArgs struct {

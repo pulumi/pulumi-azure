@@ -58,7 +58,7 @@ import (
 //			}
 //			_, err = network.NewVpnServerConfigurationPolicyGroup(ctx, "example", &network.VpnServerConfigurationPolicyGroupArgs{
 //				Name:                     pulumi.String("example-VPNSCPG"),
-//				VpnServerConfigurationId: exampleVpnServerConfiguration.ID().ToIDOutput().ToStringOutput(),
+//				VpnServerConfigurationId: exampleVpnServerConfiguration.ID(),
 //				Policies: network.VpnServerConfigurationPolicyGroupPolicyArray{
 //					&network.VpnServerConfigurationPolicyGroupPolicyArgs{
 //						Name:  pulumi.String("policy1"),
@@ -168,6 +168,12 @@ type VpnServerConfigurationPolicyGroupState struct {
 
 func (VpnServerConfigurationPolicyGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*vpnServerConfigurationPolicyGroupState)(nil)).Elem()
+}
+
+// VpnServerConfigurationPolicyGroupExists checks whether an existing VpnServerConfigurationPolicyGroup resource with the given ID exists.
+func VpnServerConfigurationPolicyGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VpnServerConfigurationPolicyGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/vpnServerConfigurationPolicyGroup:VpnServerConfigurationPolicyGroup", id, state, "", opts...)
 }
 
 type vpnServerConfigurationPolicyGroupArgs struct {

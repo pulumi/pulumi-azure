@@ -48,10 +48,10 @@ import (
 //				Name:              pulumi.String("example"),
 //				ResourceGroupName: pulumi.String("example"),
 //				Scopes: pulumi.StringArray{
-//					example.ID().ToIDOutput().ToStringOutput(),
+//					example.ID(),
 //				},
 //				AddActionGroupIds: pulumi.StringArray{
-//					exampleActionGroup.ID().ToIDOutput().ToStringOutput(),
+//					exampleActionGroup.ID(),
 //				},
 //				Condition: &monitoring.AlertProcessingRuleActionGroupConditionArgs{
 //					TargetResourceType: &monitoring.AlertProcessingRuleActionGroupConditionTargetResourceTypeArgs{
@@ -228,6 +228,12 @@ type AlertProcessingRuleActionGroupState struct {
 
 func (AlertProcessingRuleActionGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertProcessingRuleActionGroupState)(nil)).Elem()
+}
+
+// AlertProcessingRuleActionGroupExists checks whether an existing AlertProcessingRuleActionGroup resource with the given ID exists.
+func AlertProcessingRuleActionGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertProcessingRuleActionGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:monitoring/alertProcessingRuleActionGroup:AlertProcessingRuleActionGroup", id, state, "", opts...)
 }
 
 type alertProcessingRuleActionGroupArgs struct {

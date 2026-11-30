@@ -99,7 +99,7 @@ import (
 //				PoolName:          examplePool.Name,
 //				VolumePath:        pulumi.String("my-unique-file-path"),
 //				ServiceLevel:      pulumi.String("Premium"),
-//				SubnetId:          exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:          exampleSubnet.ID(),
 //				NetworkFeatures:   pulumi.String("Basic"),
 //				Protocols: pulumi.StringArray{
 //					pulumi.String("NFSv4.1"),
@@ -114,7 +114,7 @@ import (
 //			_, err = netapp.NewVolumeQuotaRule(ctx, "quota1", &netapp.VolumeQuotaRuleArgs{
 //				Name:           pulumi.String("example-quota-rule-1"),
 //				Location:       example.Location,
-//				VolumeId:       exampleVolume.ID().ToIDOutput().ToStringOutput(),
+//				VolumeId:       exampleVolume.ID(),
 //				QuotaTarget:    pulumi.String("3001"),
 //				QuotaSizeInKib: pulumi.Int(1024),
 //				QuotaType:      pulumi.String("IndividualGroupQuota"),
@@ -125,7 +125,7 @@ import (
 //			_, err = netapp.NewVolumeQuotaRule(ctx, "quota2", &netapp.VolumeQuotaRuleArgs{
 //				Name:           pulumi.String("example-quota-rule-2"),
 //				Location:       example.Location,
-//				VolumeId:       exampleVolume.ID().ToIDOutput().ToStringOutput(),
+//				VolumeId:       exampleVolume.ID(),
 //				QuotaTarget:    pulumi.String("2001"),
 //				QuotaSizeInKib: pulumi.Int(1024),
 //				QuotaType:      pulumi.String("IndividualUserQuota"),
@@ -136,7 +136,7 @@ import (
 //			_, err = netapp.NewVolumeQuotaRule(ctx, "quota3", &netapp.VolumeQuotaRuleArgs{
 //				Name:           pulumi.String("example-quota-rule-3"),
 //				Location:       example.Location,
-//				VolumeId:       exampleVolume.ID().ToIDOutput().ToStringOutput(),
+//				VolumeId:       exampleVolume.ID(),
 //				QuotaSizeInKib: pulumi.Int(1024),
 //				QuotaType:      pulumi.String("DefaultUserQuota"),
 //			})
@@ -146,7 +146,7 @@ import (
 //			_, err = netapp.NewVolumeQuotaRule(ctx, "quota4", &netapp.VolumeQuotaRuleArgs{
 //				Name:           pulumi.String("example-quota-rule-4"),
 //				Location:       example.Location,
-//				VolumeId:       exampleVolume.ID().ToIDOutput().ToStringOutput(),
+//				VolumeId:       exampleVolume.ID(),
 //				QuotaSizeInKib: pulumi.Int(1024),
 //				QuotaType:      pulumi.String("DefaultGroupQuota"),
 //			})
@@ -272,6 +272,12 @@ type VolumeQuotaRuleState struct {
 
 func (VolumeQuotaRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*volumeQuotaRuleState)(nil)).Elem()
+}
+
+// VolumeQuotaRuleExists checks whether an existing VolumeQuotaRule resource with the given ID exists.
+func VolumeQuotaRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VolumeQuotaRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:netapp/volumeQuotaRule:VolumeQuotaRule", id, state, "", opts...)
 }
 
 type volumeQuotaRuleArgs struct {

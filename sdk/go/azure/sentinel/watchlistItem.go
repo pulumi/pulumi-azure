@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -63,7 +63,7 @@ import (
 //			}
 //			_, err = sentinel.NewWatchlistItem(ctx, "example", &sentinel.WatchlistItemArgs{
 //				Name:        pulumi.String("0aac6fa5-223e-49cf-9bfd-3554dc9d2b76"),
-//				WatchlistId: exampleWatchlist.ID().ToIDOutput().ToStringOutput(),
+//				WatchlistId: exampleWatchlist.ID(),
 //				Properties: pulumi.StringMap{
 //					"k1": pulumi.String("v1"),
 //					"k2": pulumi.String("v2"),
@@ -158,6 +158,12 @@ type WatchlistItemState struct {
 
 func (WatchlistItemState) ElementType() reflect.Type {
 	return reflect.TypeOf((*watchlistItemState)(nil)).Elem()
+}
+
+// WatchlistItemExists checks whether an existing WatchlistItem resource with the given ID exists.
+func WatchlistItemExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WatchlistItemState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/watchlistItem:WatchlistItem", id, state, "", opts...)
 }
 
 type watchlistItemArgs struct {

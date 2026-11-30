@@ -83,7 +83,7 @@ import (
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
 //				ClusterName:       followerCluster.Name,
-//				ClusterId:         followedCluster.ID().ToIDOutput().ToStringOutput(),
+//				ClusterId:         followedCluster.ID(),
 //				DatabaseName:      exampleDatabase.Name,
 //				Sharing: &kusto.AttachedDatabaseConfigurationSharingArgs{
 //					ExternalTablesToExcludes: pulumi.StringArray{
@@ -261,6 +261,12 @@ type AttachedDatabaseConfigurationState struct {
 
 func (AttachedDatabaseConfigurationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*attachedDatabaseConfigurationState)(nil)).Elem()
+}
+
+// AttachedDatabaseConfigurationExists checks whether an existing AttachedDatabaseConfiguration resource with the given ID exists.
+func AttachedDatabaseConfigurationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AttachedDatabaseConfigurationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:kusto/attachedDatabaseConfiguration:AttachedDatabaseConfiguration", id, state, "", opts...)
 }
 
 type attachedDatabaseConfigurationArgs struct {

@@ -63,7 +63,7 @@ import (
 //			}
 //			exampleLinkedCustomService, err := datafactory.NewLinkedCustomService(ctx, "example", &datafactory.LinkedCustomServiceArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Type:          pulumi.String("AzureBlobStorage"),
 //				TypePropertiesJson: exampleAccount.PrimaryConnectionString.ApplyT(func(primaryConnectionString string) (string, error) {
 //					return fmt.Sprintf("{\n  \\\"connectionString\\\":\\\"%v\\\"\n}\n", primaryConnectionString), nil
@@ -82,7 +82,7 @@ import (
 //			}
 //			_, err = datafactory.NewCustomDataset(ctx, "example", &datafactory.CustomDatasetArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Type:          pulumi.String("Json"),
 //				LinkedService: &datafactory.CustomDatasetLinkedServiceArgs{
 //					Name: exampleLinkedCustomService.Name,
@@ -281,6 +281,12 @@ type CustomDatasetState struct {
 
 func (CustomDatasetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*customDatasetState)(nil)).Elem()
+}
+
+// CustomDatasetExists checks whether an existing CustomDataset resource with the given ID exists.
+func CustomDatasetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CustomDatasetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/customDataset:CustomDataset", id, state, "", opts...)
 }
 
 type customDatasetArgs struct {

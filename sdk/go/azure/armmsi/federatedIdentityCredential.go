@@ -49,7 +49,7 @@ import (
 //				Name:                   pulumi.String("example"),
 //				Audience:               pulumi.String("foo"),
 //				Issuer:                 pulumi.String("https://foo"),
-//				UserAssignedIdentityId: exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//				UserAssignedIdentityId: exampleUserAssignedIdentity.ID(),
 //				Subject:                pulumi.String("foo"),
 //			})
 //			if err != nil {
@@ -159,6 +159,12 @@ type FederatedIdentityCredentialState struct {
 
 func (FederatedIdentityCredentialState) ElementType() reflect.Type {
 	return reflect.TypeOf((*federatedIdentityCredentialState)(nil)).Elem()
+}
+
+// FederatedIdentityCredentialExists checks whether an existing FederatedIdentityCredential resource with the given ID exists.
+func FederatedIdentityCredentialExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FederatedIdentityCredentialState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:armmsi/federatedIdentityCredential:FederatedIdentityCredential", id, state, "", opts...)
 }
 
 type federatedIdentityCredentialArgs struct {

@@ -46,7 +46,7 @@ import (
 //			}
 //			exampleEmailServiceDomain, err := communication.NewEmailServiceDomain(ctx, "example", &communication.EmailServiceDomainArgs{
 //				Name:             pulumi.String("AzureManagedDomain"),
-//				EmailServiceId:   exampleEmailService.ID().ToIDOutput().ToStringOutput(),
+//				EmailServiceId:   exampleEmailService.ID(),
 //				DomainManagement: pulumi.String("AzureManaged"),
 //			})
 //			if err != nil {
@@ -54,7 +54,7 @@ import (
 //			}
 //			_, err = communication.NewEmailServiceDomainSenderUsername(ctx, "example", &communication.EmailServiceDomainSenderUsernameArgs{
 //				Name:                 pulumi.String("example-su"),
-//				EmailServiceDomainId: exampleEmailServiceDomain.ID().ToIDOutput().ToStringOutput(),
+//				EmailServiceDomainId: exampleEmailServiceDomain.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -142,6 +142,12 @@ type EmailServiceDomainSenderUsernameState struct {
 
 func (EmailServiceDomainSenderUsernameState) ElementType() reflect.Type {
 	return reflect.TypeOf((*emailServiceDomainSenderUsernameState)(nil)).Elem()
+}
+
+// EmailServiceDomainSenderUsernameExists checks whether an existing EmailServiceDomainSenderUsername resource with the given ID exists.
+func EmailServiceDomainSenderUsernameExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EmailServiceDomainSenderUsernameState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:communication/emailServiceDomainSenderUsername:EmailServiceDomainSenderUsername", id, state, "", opts...)
 }
 
 type emailServiceDomainSenderUsernameArgs struct {

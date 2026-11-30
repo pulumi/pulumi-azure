@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = siterecovery.NewHyperVReplicationPolicy(ctx, "policy", &siterecovery.HyperVReplicationPolicyArgs{
 //				Name:                          pulumi.String("policy"),
-//				RecoveryVaultId:               vault.ID().ToIDOutput().ToStringOutput(),
+//				RecoveryVaultId:               vault.ID(),
 //				RecoveryPointRetentionInHours: pulumi.Int(2),
 //				ApplicationConsistentSnapshotFrequencyInHours: pulumi.Int(1),
 //				ReplicationIntervalInSeconds:                  pulumi.Int(300),
@@ -160,6 +160,12 @@ type HyperVReplicationPolicyState struct {
 
 func (HyperVReplicationPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*hyperVReplicationPolicyState)(nil)).Elem()
+}
+
+// HyperVReplicationPolicyExists checks whether an existing HyperVReplicationPolicy resource with the given ID exists.
+func HyperVReplicationPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *HyperVReplicationPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:siterecovery/hyperVReplicationPolicy:HyperVReplicationPolicy", id, state, "", opts...)
 }
 
 type hyperVReplicationPolicyArgs struct {

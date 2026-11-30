@@ -47,7 +47,7 @@ import (
 //			}
 //			exampleGalleryApplication, err := compute.NewGalleryApplication(ctx, "example", &compute.GalleryApplicationArgs{
 //				Name:            pulumi.String("example-app"),
-//				GalleryId:       exampleSharedImageGallery.ID().ToIDOutput().ToStringOutput(),
+//				GalleryId:       exampleSharedImageGallery.ID(),
 //				Location:        example.Location,
 //				SupportedOsType: pulumi.String("Linux"),
 //			})
@@ -84,14 +84,14 @@ import (
 //			}
 //			_, err = compute.NewGalleryApplicationVersion(ctx, "example", &compute.GalleryApplicationVersionArgs{
 //				Name:                 pulumi.String("0.0.1"),
-//				GalleryApplicationId: exampleGalleryApplication.ID().ToIDOutput().ToStringOutput(),
+//				GalleryApplicationId: exampleGalleryApplication.ID(),
 //				Location:             exampleGalleryApplication.Location,
 //				ManageAction: &compute.GalleryApplicationVersionManageActionArgs{
 //					Install: pulumi.String("[install command]"),
 //					Remove:  pulumi.String("[remove command]"),
 //				},
 //				Source: &compute.GalleryApplicationVersionSourceArgs{
-//					MediaLink: exampleBlob.ID().ToIDOutput().ToStringOutput(),
+//					MediaLink: exampleBlob.ID(),
 //				},
 //				TargetRegions: compute.GalleryApplicationVersionTargetRegionArray{
 //					&compute.GalleryApplicationVersionTargetRegionArgs{
@@ -249,6 +249,12 @@ type GalleryApplicationVersionState struct {
 
 func (GalleryApplicationVersionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*galleryApplicationVersionState)(nil)).Elem()
+}
+
+// GalleryApplicationVersionExists checks whether an existing GalleryApplicationVersion resource with the given ID exists.
+func GalleryApplicationVersionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GalleryApplicationVersionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/galleryApplicationVersion:GalleryApplicationVersion", id, state, "", opts...)
 }
 
 type galleryApplicationVersionArgs struct {

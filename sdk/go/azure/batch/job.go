@@ -65,7 +65,7 @@ import (
 //			}
 //			_, err = batch.NewJob(ctx, "example", &batch.JobArgs{
 //				Name:        pulumi.String("examplejob"),
-//				BatchPoolId: examplePool.ID().ToIDOutput().ToStringOutput(),
+//				BatchPoolId: examplePool.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -171,6 +171,12 @@ type JobState struct {
 
 func (JobState) ElementType() reflect.Type {
 	return reflect.TypeOf((*jobState)(nil)).Elem()
+}
+
+// JobExists checks whether an existing Job resource with the given ID exists.
+func JobExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *JobState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:batch/job:Job", id, state, "", opts...)
 }
 
 type jobArgs struct {

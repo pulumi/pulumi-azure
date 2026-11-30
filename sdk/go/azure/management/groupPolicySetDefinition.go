@@ -38,7 +38,7 @@ import (
 //				Name:              pulumi.String("example"),
 //				PolicyType:        pulumi.String("Custom"),
 //				DisplayName:       pulumi.String("Example"),
-//				ManagementGroupId: example.ID().ToIDOutput().ToStringOutput(),
+//				ManagementGroupId: example.ID(),
 //				Parameters: pulumi.String(`   {
 //	       \"allowedLocations\": {
 //	           \"type\": \"Array\",
@@ -191,6 +191,12 @@ type GroupPolicySetDefinitionState struct {
 
 func (GroupPolicySetDefinitionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*groupPolicySetDefinitionState)(nil)).Elem()
+}
+
+// GroupPolicySetDefinitionExists checks whether an existing GroupPolicySetDefinition resource with the given ID exists.
+func GroupPolicySetDefinitionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GroupPolicySetDefinitionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:management/groupPolicySetDefinition:GroupPolicySetDefinition", id, state, "", opts...)
 }
 
 type groupPolicySetDefinitionArgs struct {

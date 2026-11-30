@@ -54,15 +54,15 @@ import (
 //			}
 //			exampleEmailServiceDomain, err := communication.NewEmailServiceDomain(ctx, "example", &communication.EmailServiceDomainArgs{
 //				Name:             pulumi.String("AzureManagedDomain"),
-//				EmailServiceId:   exampleEmailService.ID().ToIDOutput().ToStringOutput(),
+//				EmailServiceId:   exampleEmailService.ID(),
 //				DomainManagement: pulumi.String("AzureManaged"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = communication.NewServiceEmailDomainAssociation(ctx, "example", &communication.ServiceEmailDomainAssociationArgs{
-//				CommunicationServiceId: exampleService.ID().ToIDOutput().ToStringOutput(),
-//				EmailServiceDomainId:   exampleEmailServiceDomain.ID().ToIDOutput().ToStringOutput(),
+//				CommunicationServiceId: exampleService.ID(),
+//				EmailServiceDomainId:   exampleEmailServiceDomain.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -147,6 +147,12 @@ type ServiceEmailDomainAssociationState struct {
 
 func (ServiceEmailDomainAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serviceEmailDomainAssociationState)(nil)).Elem()
+}
+
+// ServiceEmailDomainAssociationExists checks whether an existing ServiceEmailDomainAssociation resource with the given ID exists.
+func ServiceEmailDomainAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServiceEmailDomainAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:communication/serviceEmailDomainAssociation:ServiceEmailDomainAssociation", id, state, "", opts...)
 }
 
 type serviceEmailDomainAssociationArgs struct {

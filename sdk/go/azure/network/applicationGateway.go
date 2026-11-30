@@ -107,7 +107,7 @@ import (
 //				GatewayIpConfigurations: network.ApplicationGatewayGatewayIpConfigurationArray{
 //					&network.ApplicationGatewayGatewayIpConfigurationArgs{
 //						Name:     pulumi.String("my-gateway-ip-configuration"),
-//						SubnetId: exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId: exampleSubnet.ID(),
 //					},
 //				},
 //				FrontendPorts: network.ApplicationGatewayFrontendPortArray{
@@ -119,7 +119,7 @@ import (
 //				FrontendIpConfigurations: network.ApplicationGatewayFrontendIpConfigurationArray{
 //					&network.ApplicationGatewayFrontendIpConfigurationArgs{
 //						Name:              pulumi.String(frontendIpConfigurationName),
-//						PublicIpAddressId: examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//						PublicIpAddressId: examplePublicIp.ID(),
 //					},
 //				},
 //				BackendAddressPools: network.ApplicationGatewayBackendAddressPoolArray{
@@ -497,6 +497,12 @@ type ApplicationGatewayState struct {
 
 func (ApplicationGatewayState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationGatewayState)(nil)).Elem()
+}
+
+// ApplicationGatewayExists checks whether an existing ApplicationGateway resource with the given ID exists.
+func ApplicationGatewayExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationGatewayState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/applicationGateway:ApplicationGateway", id, state, "", opts...)
 }
 
 type applicationGatewayArgs struct {

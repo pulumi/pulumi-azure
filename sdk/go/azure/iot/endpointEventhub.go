@@ -50,7 +50,7 @@ import (
 //			}
 //			exampleEventHub, err := eventhub.NewEventHub(ctx, "example", &eventhub.EventHubArgs{
 //				Name:             pulumi.String("exampleEventHub"),
-//				NamespaceId:      exampleEventHubNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:      exampleEventHubNamespace.ID(),
 //				PartitionCount:   pulumi.Int(2),
 //				MessageRetention: pulumi.Int(1),
 //			})
@@ -86,7 +86,7 @@ import (
 //			}
 //			_, err = iot.NewEndpointEventhub(ctx, "example", &iot.EndpointEventhubArgs{
 //				ResourceGroupName: example.Name,
-//				IothubId:          exampleIoTHub.ID().ToIDOutput().ToStringOutput(),
+//				IothubId:          exampleIoTHub.ID(),
 //				Name:              pulumi.String("example"),
 //				ConnectionString:  exampleAuthorizationRule.PrimaryConnectionString,
 //			})
@@ -227,6 +227,12 @@ type EndpointEventhubState struct {
 
 func (EndpointEventhubState) ElementType() reflect.Type {
 	return reflect.TypeOf((*endpointEventhubState)(nil)).Elem()
+}
+
+// EndpointEventhubExists checks whether an existing EndpointEventhub resource with the given ID exists.
+func EndpointEventhubExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EndpointEventhubState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:iot/endpointEventhub:EndpointEventhub", id, state, "", opts...)
 }
 
 type endpointEventhubArgs struct {

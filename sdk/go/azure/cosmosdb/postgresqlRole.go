@@ -50,7 +50,7 @@ import (
 //			}
 //			_, err = cosmosdb.NewPostgresqlRole(ctx, "example", &cosmosdb.PostgresqlRoleArgs{
 //				Name:      pulumi.String("examplerole"),
-//				ClusterId: examplePostgresqlCluster.ID().ToIDOutput().ToStringOutput(),
+//				ClusterId: examplePostgresqlCluster.ID(),
 //				Password:  pulumi.String("H@Sh1CoR3!"),
 //			})
 //			if err != nil {
@@ -149,6 +149,12 @@ type PostgresqlRoleState struct {
 
 func (PostgresqlRoleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*postgresqlRoleState)(nil)).Elem()
+}
+
+// PostgresqlRoleExists checks whether an existing PostgresqlRole resource with the given ID exists.
+func PostgresqlRoleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PostgresqlRoleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/postgresqlRole:PostgresqlRole", id, state, "", opts...)
 }
 
 type postgresqlRoleArgs struct {

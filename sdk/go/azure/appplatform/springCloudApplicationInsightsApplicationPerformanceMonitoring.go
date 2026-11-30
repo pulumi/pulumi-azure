@@ -61,7 +61,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudApplicationInsightsApplicationPerformanceMonitoring(ctx, "example", &appplatform.SpringCloudApplicationInsightsApplicationPerformanceMonitoringArgs{
 //				Name:                      pulumi.String("example"),
-//				SpringCloudServiceId:      exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId:      exampleSpringCloudService.ID(),
 //				ConnectionString:          exampleInsights.InstrumentationKey,
 //				GloballyEnabled:           pulumi.Bool(true),
 //				RoleName:                  pulumi.String("test-role"),
@@ -185,6 +185,12 @@ type SpringCloudApplicationInsightsApplicationPerformanceMonitoringState struct 
 
 func (SpringCloudApplicationInsightsApplicationPerformanceMonitoringState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudApplicationInsightsApplicationPerformanceMonitoringState)(nil)).Elem()
+}
+
+// SpringCloudApplicationInsightsApplicationPerformanceMonitoringExists checks whether an existing SpringCloudApplicationInsightsApplicationPerformanceMonitoring resource with the given ID exists.
+func SpringCloudApplicationInsightsApplicationPerformanceMonitoringExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudApplicationInsightsApplicationPerformanceMonitoringState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudApplicationInsightsApplicationPerformanceMonitoring:SpringCloudApplicationInsightsApplicationPerformanceMonitoring", id, state, "", opts...)
 }
 
 type springCloudApplicationInsightsApplicationPerformanceMonitoringArgs struct {

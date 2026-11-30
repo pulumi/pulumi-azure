@@ -57,7 +57,7 @@ import (
 //				FrontendIpConfigurations: lb.LoadBalancerFrontendIpConfigurationArray{
 //					&lb.LoadBalancerFrontendIpConfigurationArgs{
 //						Name:              pulumi.String("PublicIPAddress"),
-//						PublicIpAddressId: examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//						PublicIpAddressId: examplePublicIp.ID(),
 //					},
 //				},
 //			})
@@ -66,7 +66,7 @@ import (
 //			}
 //			_, err = lb.NewNatPool(ctx, "example", &lb.NatPoolArgs{
 //				ResourceGroupName:           example.Name,
-//				LoadbalancerId:              exampleLoadBalancer.ID().ToIDOutput().ToStringOutput(),
+//				LoadbalancerId:              exampleLoadBalancer.ID(),
 //				Name:                        pulumi.String("SampleApplicationPool"),
 //				Protocol:                    pulumi.String("Tcp"),
 //				FrontendPortStart:           pulumi.Int(80),
@@ -229,6 +229,12 @@ type NatPoolState struct {
 
 func (NatPoolState) ElementType() reflect.Type {
 	return reflect.TypeOf((*natPoolState)(nil)).Elem()
+}
+
+// NatPoolExists checks whether an existing NatPool resource with the given ID exists.
+func NatPoolExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NatPoolState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:lb/natPool:NatPool", id, state, "", opts...)
 }
 
 type natPoolArgs struct {

@@ -74,16 +74,16 @@ import (
 //				Name:              pulumi.String("example-resolver"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualNetworkId:  exampleVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				VirtualNetworkId:  exampleVirtualNetwork.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleResolverOutboundEndpoint, err := privatedns.NewResolverOutboundEndpoint(ctx, "example", &privatedns.ResolverOutboundEndpointArgs{
 //				Name:                 pulumi.String("example-endpoint"),
-//				PrivateDnsResolverId: exampleResolver.ID().ToIDOutput().ToStringOutput(),
+//				PrivateDnsResolverId: exampleResolver.ID(),
 //				Location:             exampleResolver.Location,
-//				SubnetId:             exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:             exampleSubnet.ID(),
 //				Tags: pulumi.StringMap{
 //					"key": pulumi.String("value"),
 //				},
@@ -96,7 +96,7 @@ import (
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
 //				PrivateDnsResolverOutboundEndpointIds: pulumi.StringArray{
-//					exampleResolverOutboundEndpoint.ID().ToIDOutput().ToStringOutput(),
+//					exampleResolverOutboundEndpoint.ID(),
 //				},
 //				Tags: pulumi.StringMap{
 //					"key": pulumi.String("value"),
@@ -203,6 +203,12 @@ type ResolverDnsForwardingRulesetState struct {
 
 func (ResolverDnsForwardingRulesetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*resolverDnsForwardingRulesetState)(nil)).Elem()
+}
+
+// ResolverDnsForwardingRulesetExists checks whether an existing ResolverDnsForwardingRuleset resource with the given ID exists.
+func ResolverDnsForwardingRulesetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ResolverDnsForwardingRulesetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:privatedns/resolverDnsForwardingRuleset:ResolverDnsForwardingRuleset", id, state, "", opts...)
 }
 
 type resolverDnsForwardingRulesetArgs struct {

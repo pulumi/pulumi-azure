@@ -108,7 +108,7 @@ import (
 //				ZoneName:          exampleZone.Name,
 //				ResourceGroupName: example.Name,
 //				Ttl:               pulumi.Int(300),
-//				TargetResourceId:  examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId:  examplePublicIp.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -244,6 +244,12 @@ type ARecordState struct {
 
 func (ARecordState) ElementType() reflect.Type {
 	return reflect.TypeOf((*arecordState)(nil)).Elem()
+}
+
+// ARecordExists checks whether an existing ARecord resource with the given ID exists.
+func ARecordExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ARecordState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:dns/aRecord:ARecord", id, state, "", opts...)
 }
 
 type arecordArgs struct {

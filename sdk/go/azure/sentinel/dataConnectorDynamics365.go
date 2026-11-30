@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -148,6 +148,12 @@ type DataConnectorDynamics365State struct {
 
 func (DataConnectorDynamics365State) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataConnectorDynamics365State)(nil)).Elem()
+}
+
+// DataConnectorDynamics365Exists checks whether an existing DataConnectorDynamics365 resource with the given ID exists.
+func DataConnectorDynamics365Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataConnectorDynamics365State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/dataConnectorDynamics365:DataConnectorDynamics365", id, state, "", opts...)
 }
 
 type dataConnectorDynamics365Args struct {

@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceMysql(ctx, "example", &datafactory.LinkedServiceMysqlArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: pulumi.String("Server=test;Port=3306;Database=test;User=test;SSLMode=1;UseSystemTrustStore=0;Password=test"),
 //			})
 //			if err != nil {
@@ -173,6 +173,12 @@ type LinkedServiceMysqlState struct {
 
 func (LinkedServiceMysqlState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceMysqlState)(nil)).Elem()
+}
+
+// LinkedServiceMysqlExists checks whether an existing LinkedServiceMysql resource with the given ID exists.
+func LinkedServiceMysqlExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceMysqlState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceMysql:LinkedServiceMysql", id, state, "", opts...)
 }
 
 type linkedServiceMysqlArgs struct {

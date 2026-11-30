@@ -56,7 +56,7 @@ import (
 //				return err
 //			}
 //			_, err = cosmosdb.NewSqlDedicatedGateway(ctx, "example", &cosmosdb.SqlDedicatedGatewayArgs{
-//				CosmosdbAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				CosmosdbAccountId: exampleAccount.ID(),
 //				InstanceCount:     pulumi.Int(1),
 //				InstanceSize:      pulumi.String("Cosmos.D4s"),
 //			})
@@ -152,6 +152,12 @@ type SqlDedicatedGatewayState struct {
 
 func (SqlDedicatedGatewayState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sqlDedicatedGatewayState)(nil)).Elem()
+}
+
+// SqlDedicatedGatewayExists checks whether an existing SqlDedicatedGateway resource with the given ID exists.
+func SqlDedicatedGatewayExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SqlDedicatedGatewayState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/sqlDedicatedGateway:SqlDedicatedGateway", id, state, "", opts...)
 }
 
 type sqlDedicatedGatewayArgs struct {

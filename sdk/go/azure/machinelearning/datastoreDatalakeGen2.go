@@ -77,9 +77,9 @@ import (
 //				Name:                  pulumi.String("example-workspace"),
 //				Location:              example.Location,
 //				ResourceGroupName:     example.Name,
-//				ApplicationInsightsId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
-//				KeyVaultId:            exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
-//				StorageAccountId:      exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationInsightsId: exampleInsights.ID(),
+//				KeyVaultId:            exampleKeyVault.ID(),
+//				StorageAccountId:      exampleAccount.ID(),
 //				Identity: &machinelearning.WorkspaceIdentityArgs{
 //					Type: pulumi.String("SystemAssigned"),
 //				},
@@ -97,8 +97,8 @@ import (
 //			}
 //			_, err = machinelearning.NewDatastoreDatalakeGen2(ctx, "example", &machinelearning.DatastoreDatalakeGen2Args{
 //				Name:               pulumi.String("example-datastore"),
-//				WorkspaceId:        exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
-//				StorageContainerId: exampleContainer.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:        exampleWorkspace.ID(),
+//				StorageContainerId: exampleContainer.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -244,6 +244,12 @@ type DatastoreDatalakeGen2State struct {
 
 func (DatastoreDatalakeGen2State) ElementType() reflect.Type {
 	return reflect.TypeOf((*datastoreDatalakeGen2State)(nil)).Elem()
+}
+
+// DatastoreDatalakeGen2Exists checks whether an existing DatastoreDatalakeGen2 resource with the given ID exists.
+func DatastoreDatalakeGen2Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatastoreDatalakeGen2State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:machinelearning/datastoreDatalakeGen2:DatastoreDatalakeGen2", id, state, "", opts...)
 }
 
 type datastoreDatalakeGen2Args struct {

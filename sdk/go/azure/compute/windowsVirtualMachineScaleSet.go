@@ -98,7 +98,7 @@ import (
 //							&compute.WindowsVirtualMachineScaleSetNetworkInterfaceIpConfigurationArgs{
 //								Name:     pulumi.String("internal"),
 //								Primary:  pulumi.Bool(true),
-//								SubnetId: internal.ID().ToIDOutput().ToStringOutput(),
+//								SubnetId: internal.ID(),
 //							},
 //						},
 //					},
@@ -669,6 +669,12 @@ type WindowsVirtualMachineScaleSetState struct {
 
 func (WindowsVirtualMachineScaleSetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*windowsVirtualMachineScaleSetState)(nil)).Elem()
+}
+
+// WindowsVirtualMachineScaleSetExists checks whether an existing WindowsVirtualMachineScaleSet resource with the given ID exists.
+func WindowsVirtualMachineScaleSetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WindowsVirtualMachineScaleSetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/windowsVirtualMachineScaleSet:WindowsVirtualMachineScaleSet", id, state, "", opts...)
 }
 
 type windowsVirtualMachineScaleSetArgs struct {

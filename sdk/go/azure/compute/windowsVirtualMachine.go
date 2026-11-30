@@ -80,7 +80,7 @@ import (
 //				IpConfigurations: network.NetworkInterfaceIpConfigurationArray{
 //					&network.NetworkInterfaceIpConfigurationArgs{
 //						Name:                       pulumi.String("internal"),
-//						SubnetId:                   exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:                   exampleSubnet.ID(),
 //						PrivateIpAddressAllocation: pulumi.String("Dynamic"),
 //					},
 //				},
@@ -96,7 +96,7 @@ import (
 //				AdminUsername:     pulumi.String("adminuser"),
 //				AdminPassword:     pulumi.String("P@$$w0rd1234!"),
 //				NetworkInterfaceIds: pulumi.StringArray{
-//					exampleNetworkInterface.ID().ToIDOutput().ToStringOutput(),
+//					exampleNetworkInterface.ID(),
 //				},
 //				OsDisk: &compute.WindowsVirtualMachineOsDiskArgs{
 //					Caching:            pulumi.String("ReadWrite"),
@@ -659,6 +659,12 @@ type WindowsVirtualMachineState struct {
 
 func (WindowsVirtualMachineState) ElementType() reflect.Type {
 	return reflect.TypeOf((*windowsVirtualMachineState)(nil)).Elem()
+}
+
+// WindowsVirtualMachineExists checks whether an existing WindowsVirtualMachine resource with the given ID exists.
+func WindowsVirtualMachineExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WindowsVirtualMachineState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/windowsVirtualMachine:WindowsVirtualMachine", id, state, "", opts...)
 }
 
 type windowsVirtualMachineArgs struct {

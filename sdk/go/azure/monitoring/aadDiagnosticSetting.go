@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = monitoring.NewAadDiagnosticSetting(ctx, "example", &monitoring.AadDiagnosticSettingArgs{
 //				Name:             pulumi.String("setting1"),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //				EnabledLogs: monitoring.AadDiagnosticSettingEnabledLogArray{
 //					&monitoring.AadDiagnosticSettingEnabledLogArgs{
 //						Category: pulumi.String("SignInLogs"),
@@ -180,6 +180,12 @@ type AadDiagnosticSettingState struct {
 
 func (AadDiagnosticSettingState) ElementType() reflect.Type {
 	return reflect.TypeOf((*aadDiagnosticSettingState)(nil)).Elem()
+}
+
+// AadDiagnosticSettingExists checks whether an existing AadDiagnosticSetting resource with the given ID exists.
+func AadDiagnosticSettingExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AadDiagnosticSettingState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:monitoring/aadDiagnosticSetting:AadDiagnosticSetting", id, state, "", opts...)
 }
 
 type aadDiagnosticSettingArgs struct {

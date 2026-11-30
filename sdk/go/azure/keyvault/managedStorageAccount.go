@@ -84,8 +84,8 @@ import (
 //			}
 //			_, err = keyvault.NewManagedStorageAccount(ctx, "example", &keyvault.ManagedStorageAccountArgs{
 //				Name:                       pulumi.String("examplemanagedstorage"),
-//				KeyVaultId:                 exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
-//				StorageAccountId:           exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId:                 exampleKeyVault.ID(),
+//				StorageAccountId:           exampleAccount.ID(),
 //				StorageAccountKey:          pulumi.String("key1"),
 //				RegenerateKeyAutomatically: pulumi.Bool(false),
 //				RegenerationPeriod:         pulumi.String("P1D"),
@@ -308,6 +308,12 @@ type ManagedStorageAccountState struct {
 
 func (ManagedStorageAccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedStorageAccountState)(nil)).Elem()
+}
+
+// ManagedStorageAccountExists checks whether an existing ManagedStorageAccount resource with the given ID exists.
+func ManagedStorageAccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedStorageAccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:keyvault/managedStorageAccount:ManagedStorageAccount", id, state, "", opts...)
 }
 
 type managedStorageAccountArgs struct {

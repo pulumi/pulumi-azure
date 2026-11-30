@@ -48,7 +48,7 @@ import (
 //				return err
 //			}
 //			_, err = securitycenter.NewStorageDefender(ctx, "example", &securitycenter.StorageDefenderArgs{
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -154,6 +154,12 @@ type StorageDefenderState struct {
 
 func (StorageDefenderState) ElementType() reflect.Type {
 	return reflect.TypeOf((*storageDefenderState)(nil)).Elem()
+}
+
+// StorageDefenderExists checks whether an existing StorageDefender resource with the given ID exists.
+func StorageDefenderExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StorageDefenderState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:securitycenter/storageDefender:StorageDefender", id, state, "", opts...)
 }
 
 type storageDefenderArgs struct {

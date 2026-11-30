@@ -77,8 +77,8 @@ import (
 //			}
 //			_, err = mssql.NewVirtualNetworkRule(ctx, "example", &mssql.VirtualNetworkRuleArgs{
 //				Name:     pulumi.String("sql-vnet-rule"),
-//				ServerId: exampleServer.ID().ToIDOutput().ToStringOutput(),
-//				SubnetId: exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				ServerId: exampleServer.ID(),
+//				SubnetId: exampleSubnet.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -187,6 +187,12 @@ type VirtualNetworkRuleState struct {
 
 func (VirtualNetworkRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualNetworkRuleState)(nil)).Elem()
+}
+
+// VirtualNetworkRuleExists checks whether an existing VirtualNetworkRule resource with the given ID exists.
+func VirtualNetworkRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualNetworkRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/virtualNetworkRule:VirtualNetworkRule", id, state, "", opts...)
 }
 
 type virtualNetworkRuleArgs struct {

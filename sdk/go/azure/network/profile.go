@@ -78,7 +78,7 @@ import (
 //					IpConfigurations: network.ProfileContainerNetworkInterfaceIpConfigurationArray{
 //						&network.ProfileContainerNetworkInterfaceIpConfigurationArgs{
 //							Name:     pulumi.String("exampleipconfig"),
-//							SubnetId: exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//							SubnetId: exampleSubnet.ID(),
 //						},
 //					},
 //				},
@@ -190,6 +190,12 @@ type ProfileState struct {
 
 func (ProfileState) ElementType() reflect.Type {
 	return reflect.TypeOf((*profileState)(nil)).Elem()
+}
+
+// ProfileExists checks whether an existing Profile resource with the given ID exists.
+func ProfileExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProfileState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/profile:Profile", id, state, "", opts...)
 }
 
 type profileArgs struct {

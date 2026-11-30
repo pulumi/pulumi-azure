@@ -51,7 +51,7 @@ import (
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				Type:              pulumi.String("RemoteApp"),
-//				HostPoolId:        pooledbreadthfirst.ID().ToIDOutput().ToStringOutput(),
+//				HostPoolId:        pooledbreadthfirst.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -65,8 +65,8 @@ import (
 //				return err
 //			}
 //			_, err = desktopvirtualization.NewWorkspaceApplicationGroupAssociation(ctx, "workspaceremoteapp", &desktopvirtualization.WorkspaceApplicationGroupAssociationArgs{
-//				WorkspaceId:        workspace.ID().ToIDOutput().ToStringOutput(),
-//				ApplicationGroupId: remoteapp.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:        workspace.ID(),
+//				ApplicationGroupId: remoteapp.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -153,6 +153,12 @@ type WorkspaceApplicationGroupAssociationState struct {
 
 func (WorkspaceApplicationGroupAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workspaceApplicationGroupAssociationState)(nil)).Elem()
+}
+
+// WorkspaceApplicationGroupAssociationExists checks whether an existing WorkspaceApplicationGroupAssociation resource with the given ID exists.
+func WorkspaceApplicationGroupAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkspaceApplicationGroupAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:desktopvirtualization/workspaceApplicationGroupAssociation:WorkspaceApplicationGroupAssociation", id, state, "", opts...)
 }
 
 type workspaceApplicationGroupAssociationArgs struct {

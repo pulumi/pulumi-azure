@@ -73,7 +73,7 @@ import (
 //				IpConfigurations: network.NetworkInterfaceIpConfigurationArray{
 //					&network.NetworkInterfaceIpConfigurationArgs{
 //						Name:                       pulumi.String("testconfiguration1"),
-//						SubnetId:                   exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:                   exampleSubnet.ID(),
 //						PrivateIpAddressAllocation: pulumi.String("Dynamic"),
 //					},
 //				},
@@ -82,8 +82,8 @@ import (
 //				return err
 //			}
 //			_, err = network.NewNetworkInterfaceApplicationSecurityGroupAssociation(ctx, "example", &network.NetworkInterfaceApplicationSecurityGroupAssociationArgs{
-//				NetworkInterfaceId:         exampleNetworkInterface.ID().ToIDOutput().ToStringOutput(),
-//				ApplicationSecurityGroupId: exampleApplicationSecurityGroup.ID().ToIDOutput().ToStringOutput(),
+//				NetworkInterfaceId:         exampleNetworkInterface.ID(),
+//				ApplicationSecurityGroupId: exampleApplicationSecurityGroup.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -170,6 +170,12 @@ type NetworkInterfaceApplicationSecurityGroupAssociationState struct {
 
 func (NetworkInterfaceApplicationSecurityGroupAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkInterfaceApplicationSecurityGroupAssociationState)(nil)).Elem()
+}
+
+// NetworkInterfaceApplicationSecurityGroupAssociationExists checks whether an existing NetworkInterfaceApplicationSecurityGroupAssociation resource with the given ID exists.
+func NetworkInterfaceApplicationSecurityGroupAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkInterfaceApplicationSecurityGroupAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkInterfaceApplicationSecurityGroupAssociation:NetworkInterfaceApplicationSecurityGroupAssociation", id, state, "", opts...)
 }
 
 type networkInterfaceApplicationSecurityGroupAssociationArgs struct {

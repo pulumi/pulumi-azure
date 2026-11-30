@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = datafactory.NewIntegrationRuntimeSsis(ctx, "example", &datafactory.IntegrationRuntimeSsisArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Location:      example.Location,
 //				NodeSize:      pulumi.String("Standard_D8_v3"),
 //			})
@@ -247,6 +247,12 @@ type IntegrationRuntimeSsisState struct {
 
 func (IntegrationRuntimeSsisState) ElementType() reflect.Type {
 	return reflect.TypeOf((*integrationRuntimeSsisState)(nil)).Elem()
+}
+
+// IntegrationRuntimeSsisExists checks whether an existing IntegrationRuntimeSsis resource with the given ID exists.
+func IntegrationRuntimeSsisExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IntegrationRuntimeSsisState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/integrationRuntimeSsis:IntegrationRuntimeSsis", id, state, "", opts...)
 }
 
 type integrationRuntimeSsisArgs struct {

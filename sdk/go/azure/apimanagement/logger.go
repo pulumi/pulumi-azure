@@ -61,7 +61,7 @@ import (
 //				Name:              pulumi.String("example-logger"),
 //				ApiManagementName: exampleService.Name,
 //				ResourceGroupName: example.Name,
-//				ResourceId:        exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				ResourceId:        exampleInsights.ID(),
 //				ApplicationInsights: &apimanagement.LoggerApplicationInsightsArgs{
 //					InstrumentationKey: exampleInsights.InstrumentationKey,
 //				},
@@ -185,6 +185,12 @@ type LoggerState struct {
 
 func (LoggerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*loggerState)(nil)).Elem()
+}
+
+// LoggerExists checks whether an existing Logger resource with the given ID exists.
+func LoggerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LoggerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/logger:Logger", id, state, "", opts...)
 }
 
 type loggerArgs struct {

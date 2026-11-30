@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceWeb(ctx, "example", &datafactory.LinkedServiceWebArgs{
 //				Name:               pulumi.String("example"),
-//				DataFactoryId:      exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:      exampleFactory.ID(),
 //				AuthenticationType: pulumi.String("Anonymous"),
 //				Url:                pulumi.String("http://www.bing.com"),
 //			})
@@ -196,6 +196,12 @@ type LinkedServiceWebState struct {
 
 func (LinkedServiceWebState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceWebState)(nil)).Elem()
+}
+
+// LinkedServiceWebExists checks whether an existing LinkedServiceWeb resource with the given ID exists.
+func LinkedServiceWebExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceWebState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceWeb:LinkedServiceWeb", id, state, "", opts...)
 }
 
 type linkedServiceWebArgs struct {

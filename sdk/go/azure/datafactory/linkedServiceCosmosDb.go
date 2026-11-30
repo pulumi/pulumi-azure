@@ -54,7 +54,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceCosmosDb(ctx, "example", &datafactory.LinkedServiceCosmosDbArgs{
 //				Name:            pulumi.String("example"),
-//				DataFactoryId:   exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:   exampleFactory.ID(),
 //				AccountEndpoint: pulumi.String(example.Endpoint),
 //				AccountKey:      pulumi.String(example.PrimaryKey),
 //				Database:        pulumi.String("foo"),
@@ -203,6 +203,12 @@ type LinkedServiceCosmosDbState struct {
 
 func (LinkedServiceCosmosDbState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceCosmosDbState)(nil)).Elem()
+}
+
+// LinkedServiceCosmosDbExists checks whether an existing LinkedServiceCosmosDb resource with the given ID exists.
+func LinkedServiceCosmosDbExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceCosmosDbState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceCosmosDb:LinkedServiceCosmosDb", id, state, "", opts...)
 }
 
 type linkedServiceCosmosDbArgs struct {

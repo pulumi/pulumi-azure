@@ -50,7 +50,7 @@ import (
 //				SolutionName:        pulumi.String("SecurityInsights"),
 //				Location:            exampleResourceGroup.Location,
 //				ResourceGroupName:   exampleResourceGroup.Name,
-//				WorkspaceResourceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceResourceId: exampleAnalyticsWorkspace.ID(),
 //				WorkspaceName:       exampleAnalyticsWorkspace.Name,
 //				Plan: &operationalinsights.AnalyticsSolutionPlanArgs{
 //					Publisher: pulumi.String("Microsoft"),
@@ -164,6 +164,12 @@ type AlertRuleThreatIntelligenceState struct {
 
 func (AlertRuleThreatIntelligenceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertRuleThreatIntelligenceState)(nil)).Elem()
+}
+
+// AlertRuleThreatIntelligenceExists checks whether an existing AlertRuleThreatIntelligence resource with the given ID exists.
+func AlertRuleThreatIntelligenceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertRuleThreatIntelligenceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/alertRuleThreatIntelligence:AlertRuleThreatIntelligence", id, state, "", opts...)
 }
 
 type alertRuleThreatIntelligenceArgs struct {

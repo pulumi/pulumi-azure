@@ -53,7 +53,7 @@ import (
 //			}
 //			_, err = storage.NewEncryptionScope(ctx, "example", &storage.EncryptionScopeArgs{
 //				Name:             pulumi.String("microsoftmanaged"),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //				Source:           pulumi.String("Microsoft.Storage"),
 //			})
 //			if err != nil {
@@ -157,6 +157,12 @@ type EncryptionScopeState struct {
 
 func (EncryptionScopeState) ElementType() reflect.Type {
 	return reflect.TypeOf((*encryptionScopeState)(nil)).Elem()
+}
+
+// EncryptionScopeExists checks whether an existing EncryptionScope resource with the given ID exists.
+func EncryptionScopeExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EncryptionScopeState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/encryptionScope:EncryptionScope", id, state, "", opts...)
 }
 
 type encryptionScopeArgs struct {

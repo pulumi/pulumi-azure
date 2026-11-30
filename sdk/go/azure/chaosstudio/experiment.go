@@ -76,7 +76,7 @@ import (
 //				IpConfigurations: network.NetworkInterfaceIpConfigurationArray{
 //					&network.NetworkInterfaceIpConfigurationArgs{
 //						Name:                       pulumi.String("example"),
-//						SubnetId:                   exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:                   exampleSubnet.ID(),
 //						PrivateIpAddressAllocation: pulumi.String("Dynamic"),
 //					},
 //				},
@@ -93,7 +93,7 @@ import (
 //				AdminPassword:                 pulumi.String("example"),
 //				DisablePasswordAuthentication: pulumi.Bool(false),
 //				NetworkInterfaceIds: pulumi.StringArray{
-//					exampleNetworkInterface.ID().ToIDOutput().ToStringOutput(),
+//					exampleNetworkInterface.ID(),
 //				},
 //				OsDisk: &compute.LinuxVirtualMachineOsDiskArgs{
 //					Caching:            pulumi.String("ReadWrite"),
@@ -111,14 +111,14 @@ import (
 //			}
 //			exampleTarget, err := chaosstudio.NewTarget(ctx, "example", &chaosstudio.TargetArgs{
 //				Location:         example.Location,
-//				TargetResourceId: exampleLinuxVirtualMachine.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId: exampleLinuxVirtualMachine.ID(),
 //				TargetType:       pulumi.String("Microsoft-VirtualMachine"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleCapability, err := chaosstudio.NewCapability(ctx, "example", &chaosstudio.CapabilityArgs{
-//				ChaosStudioTargetId: exampleTarget.ID().ToIDOutput().ToStringOutput(),
+//				ChaosStudioTargetId: exampleTarget.ID(),
 //				CapabilityType:      pulumi.String("Shutdown-1.0"),
 //			})
 //			if err != nil {
@@ -135,7 +135,7 @@ import (
 //					&chaosstudio.ExperimentSelectorArgs{
 //						Name: pulumi.String("Selector1"),
 //						ChaosStudioTargetIds: pulumi.StringArray{
-//							exampleTarget.ID().ToIDOutput().ToStringOutput(),
+//							exampleTarget.ID(),
 //						},
 //					},
 //				},
@@ -271,6 +271,12 @@ type ExperimentState struct {
 
 func (ExperimentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*experimentState)(nil)).Elem()
+}
+
+// ExperimentExists checks whether an existing Experiment resource with the given ID exists.
+func ExperimentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ExperimentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:chaosstudio/experiment:Experiment", id, state, "", opts...)
 }
 
 type experimentArgs struct {

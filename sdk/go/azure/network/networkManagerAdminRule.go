@@ -60,23 +60,23 @@ import (
 //			}
 //			exampleNetworkManagerNetworkGroup, err := network.NewNetworkManagerNetworkGroup(ctx, "example", &network.NetworkManagerNetworkGroupArgs{
 //				Name:             pulumi.String("example-network-group"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleNetworkManagerSecurityAdminConfiguration, err := network.NewNetworkManagerSecurityAdminConfiguration(ctx, "example", &network.NetworkManagerSecurityAdminConfigurationArgs{
 //				Name:             pulumi.String("example-admin-conf"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleNetworkManagerAdminRuleCollection, err := network.NewNetworkManagerAdminRuleCollection(ctx, "example", &network.NetworkManagerAdminRuleCollectionArgs{
 //				Name:                         pulumi.String("example-admin-rule-collection"),
-//				SecurityAdminConfigurationId: exampleNetworkManagerSecurityAdminConfiguration.ID().ToIDOutput().ToStringOutput(),
+//				SecurityAdminConfigurationId: exampleNetworkManagerSecurityAdminConfiguration.ID(),
 //				NetworkGroupIds: pulumi.StringArray{
-//					exampleNetworkManagerNetworkGroup.ID().ToIDOutput().ToStringOutput(),
+//					exampleNetworkManagerNetworkGroup.ID(),
 //				},
 //			})
 //			if err != nil {
@@ -84,7 +84,7 @@ import (
 //			}
 //			_, err = network.NewNetworkManagerAdminRule(ctx, "example", &network.NetworkManagerAdminRuleArgs{
 //				Name:                  pulumi.String("example-admin-rule"),
-//				AdminRuleCollectionId: exampleNetworkManagerAdminRuleCollection.ID().ToIDOutput().ToStringOutput(),
+//				AdminRuleCollectionId: exampleNetworkManagerAdminRuleCollection.ID(),
 //				Action:                pulumi.String("Deny"),
 //				Direction:             pulumi.String("Outbound"),
 //				Priority:              pulumi.Int(1),
@@ -260,6 +260,12 @@ type NetworkManagerAdminRuleState struct {
 
 func (NetworkManagerAdminRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkManagerAdminRuleState)(nil)).Elem()
+}
+
+// NetworkManagerAdminRuleExists checks whether an existing NetworkManagerAdminRule resource with the given ID exists.
+func NetworkManagerAdminRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkManagerAdminRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkManagerAdminRule:NetworkManagerAdminRule", id, state, "", opts...)
 }
 
 type networkManagerAdminRuleArgs struct {

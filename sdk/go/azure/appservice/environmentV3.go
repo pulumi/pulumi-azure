@@ -75,7 +75,7 @@ import (
 //			exampleEnvironmentV3, err := appservice.NewEnvironmentV3(ctx, "example", &appservice.EnvironmentV3Args{
 //				Name:                      pulumi.String("example-asev3"),
 //				ResourceGroupName:         example.Name,
-//				SubnetId:                  exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:                  exampleSubnet.ID(),
 //				InternalLoadBalancingMode: pulumi.String("Web, Publishing"),
 //				ClusterSettings: appservice.EnvironmentV3ClusterSettingArray{
 //					&appservice.EnvironmentV3ClusterSettingArgs{
@@ -105,7 +105,7 @@ import (
 //				Location:                example.Location,
 //				OsType:                  pulumi.String("Linux"),
 //				SkuName:                 pulumi.String("I1v2"),
-//				AppServiceEnvironmentId: exampleEnvironmentV3.ID().ToIDOutput().ToStringOutput(),
+//				AppServiceEnvironmentId: exampleEnvironmentV3.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -318,6 +318,12 @@ type EnvironmentV3State struct {
 
 func (EnvironmentV3State) ElementType() reflect.Type {
 	return reflect.TypeOf((*environmentV3State)(nil)).Elem()
+}
+
+// EnvironmentV3Exists checks whether an existing EnvironmentV3 resource with the given ID exists.
+func EnvironmentV3Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnvironmentV3State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/environmentV3:EnvironmentV3", id, state, "", opts...)
 }
 
 type environmentV3Args struct {

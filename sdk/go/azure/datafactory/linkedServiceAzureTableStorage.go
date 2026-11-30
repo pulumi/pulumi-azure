@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceAzureTableStorage(ctx, "example", &datafactory.LinkedServiceAzureTableStorageArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: example.PrimaryConnectionString(),
 //			})
 //			if err != nil {
@@ -179,6 +179,12 @@ type LinkedServiceAzureTableStorageState struct {
 
 func (LinkedServiceAzureTableStorageState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceAzureTableStorageState)(nil)).Elem()
+}
+
+// LinkedServiceAzureTableStorageExists checks whether an existing LinkedServiceAzureTableStorage resource with the given ID exists.
+func LinkedServiceAzureTableStorageExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceAzureTableStorageState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceAzureTableStorage:LinkedServiceAzureTableStorage", id, state, "", opts...)
 }
 
 type linkedServiceAzureTableStorageArgs struct {

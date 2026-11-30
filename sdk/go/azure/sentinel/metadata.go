@@ -50,7 +50,7 @@ import (
 //				SolutionName:        pulumi.String("SecurityInsights"),
 //				Location:            example.Location,
 //				ResourceGroupName:   example.Name,
-//				WorkspaceResourceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceResourceId: exampleAnalyticsWorkspace.ID(),
 //				WorkspaceName:       exampleAnalyticsWorkspace.Name,
 //				Plan: &operationalinsights.AnalyticsSolutionPlanArgs{
 //					Publisher: pulumi.String("Microsoft"),
@@ -75,7 +75,7 @@ import (
 //				WorkspaceId: exampleAnalyticsSolution.WorkspaceResourceId,
 //				ContentId:   exampleAlertRuleNrt.Name,
 //				Kind:        pulumi.String("AnalyticsRule"),
-//				ParentId:    exampleAlertRuleNrt.ID().ToIDOutput().ToStringOutput(),
+//				ParentId:    exampleAlertRuleNrt.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -280,6 +280,12 @@ type MetadataState struct {
 
 func (MetadataState) ElementType() reflect.Type {
 	return reflect.TypeOf((*metadataState)(nil)).Elem()
+}
+
+// MetadataExists checks whether an existing Metadata resource with the given ID exists.
+func MetadataExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MetadataState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/metadata:Metadata", id, state, "", opts...)
 }
 
 type metadataArgs struct {

@@ -54,7 +54,7 @@ import (
 //				Name:              pulumi.String("example-topic"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				SourceResourceId:  exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				SourceResourceId:  exampleAccount.ID(),
 //				TopicType:         pulumi.String("Microsoft.Storage.StorageAccounts"),
 //			})
 //			if err != nil {
@@ -191,6 +191,12 @@ type SystemTopicState struct {
 
 func (SystemTopicState) ElementType() reflect.Type {
 	return reflect.TypeOf((*systemTopicState)(nil)).Elem()
+}
+
+// SystemTopicExists checks whether an existing SystemTopic resource with the given ID exists.
+func SystemTopicExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SystemTopicState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:eventgrid/systemTopic:SystemTopic", id, state, "", opts...)
 }
 
 type systemTopicArgs struct {

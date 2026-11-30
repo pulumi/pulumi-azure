@@ -69,7 +69,7 @@ import (
 //				IpConfigurations: network.NetworkInterfaceIpConfigurationArray{
 //					&network.NetworkInterfaceIpConfigurationArgs{
 //						Name:                       pulumi.String("internal"),
-//						SubnetId:                   exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:                   exampleSubnet.ID(),
 //						PrivateIpAddressAllocation: pulumi.String("Dynamic"),
 //					},
 //				},
@@ -85,7 +85,7 @@ import (
 //				AdminUsername:     pulumi.String("adminuser"),
 //				AdminPassword:     pulumi.String("P@$$w0rd1234!"),
 //				NetworkInterfaceIds: pulumi.StringArray{
-//					exampleNetworkInterface.ID().ToIDOutput().ToStringOutput(),
+//					exampleNetworkInterface.ID(),
 //				},
 //				Identity: &compute.WindowsVirtualMachineIdentityArgs{
 //					Type: pulumi.String("SystemAssigned"),
@@ -106,7 +106,7 @@ import (
 //			}
 //			_, err = compute.NewExtension(ctx, "example", &compute.ExtensionArgs{
 //				Name:                    pulumi.String("AzurePolicyforWindows"),
-//				VirtualMachineId:        exampleWindowsVirtualMachine.ID().ToIDOutput().ToStringOutput(),
+//				VirtualMachineId:        exampleWindowsVirtualMachine.ID(),
 //				Publisher:               pulumi.String("Microsoft.GuestConfiguration"),
 //				Type:                    pulumi.String("ConfigurationforWindows"),
 //				TypeHandlerVersion:      pulumi.String("1.29"),
@@ -118,7 +118,7 @@ import (
 //			_, err = policy.NewVirtualMachineConfigurationAssignment(ctx, "example", &policy.VirtualMachineConfigurationAssignmentArgs{
 //				Name:             pulumi.String("AzureWindowsBaseline"),
 //				Location:         exampleWindowsVirtualMachine.Location,
-//				VirtualMachineId: exampleWindowsVirtualMachine.ID().ToIDOutput().ToStringOutput(),
+//				VirtualMachineId: exampleWindowsVirtualMachine.ID(),
 //				Configuration: &policy.VirtualMachineConfigurationAssignmentConfigurationArgs{
 //					AssignmentType: pulumi.String("ApplyAndMonitor"),
 //					Version:        pulumi.String("1.*"),
@@ -241,6 +241,12 @@ type VirtualMachineConfigurationAssignmentState struct {
 
 func (VirtualMachineConfigurationAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualMachineConfigurationAssignmentState)(nil)).Elem()
+}
+
+// VirtualMachineConfigurationAssignmentExists checks whether an existing VirtualMachineConfigurationAssignment resource with the given ID exists.
+func VirtualMachineConfigurationAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualMachineConfigurationAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:policy/virtualMachineConfigurationAssignment:VirtualMachineConfigurationAssignment", id, state, "", opts...)
 }
 
 type virtualMachineConfigurationAssignmentArgs struct {

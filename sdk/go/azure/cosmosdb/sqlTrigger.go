@@ -56,7 +56,7 @@ import (
 //			}
 //			_, err = cosmosdb.NewSqlTrigger(ctx, "example", &cosmosdb.SqlTriggerArgs{
 //				Name:        pulumi.String("test-trigger"),
-//				ContainerId: exampleSqlContainer.ID().ToIDOutput().ToStringOutput(),
+//				ContainerId: exampleSqlContainer.ID(),
 //				Body:        pulumi.String("function trigger(){}"),
 //				Operation:   pulumi.String("Delete"),
 //				Type:        pulumi.String("Post"),
@@ -168,6 +168,12 @@ type SqlTriggerState struct {
 
 func (SqlTriggerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sqlTriggerState)(nil)).Elem()
+}
+
+// SqlTriggerExists checks whether an existing SqlTrigger resource with the given ID exists.
+func SqlTriggerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SqlTriggerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/sqlTrigger:SqlTrigger", id, state, "", opts...)
 }
 
 type sqlTriggerArgs struct {

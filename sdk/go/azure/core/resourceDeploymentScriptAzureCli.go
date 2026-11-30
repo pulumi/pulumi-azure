@@ -58,7 +58,7 @@ import (
 //				Identity: &core.ResourceDeploymentScriptAzureCliIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						exampleUserAssignedIdentity.ID(),
 //					},
 //				},
 //				Tags: pulumi.StringMap{
@@ -247,6 +247,12 @@ type ResourceDeploymentScriptAzureCliState struct {
 
 func (ResourceDeploymentScriptAzureCliState) ElementType() reflect.Type {
 	return reflect.TypeOf((*resourceDeploymentScriptAzureCliState)(nil)).Elem()
+}
+
+// ResourceDeploymentScriptAzureCliExists checks whether an existing ResourceDeploymentScriptAzureCli resource with the given ID exists.
+func ResourceDeploymentScriptAzureCliExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ResourceDeploymentScriptAzureCliState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:core/resourceDeploymentScriptAzureCli:ResourceDeploymentScriptAzureCli", id, state, "", opts...)
 }
 
 type resourceDeploymentScriptAzureCliArgs struct {

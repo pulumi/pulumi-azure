@@ -48,7 +48,7 @@ import (
 //				Name:              pulumi.String("site1"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualWanId:      exampleVirtualWan.ID().ToIDOutput().ToStringOutput(),
+//				VirtualWanId:      exampleVirtualWan.ID(),
 //				AddressCidrs: pulumi.StringArray{
 //					pulumi.String("10.0.0.0/24"),
 //				},
@@ -196,6 +196,12 @@ type VpnSiteState struct {
 
 func (VpnSiteState) ElementType() reflect.Type {
 	return reflect.TypeOf((*vpnSiteState)(nil)).Elem()
+}
+
+// VpnSiteExists checks whether an existing VpnSite resource with the given ID exists.
+func VpnSiteExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VpnSiteState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/vpnSite:VpnSite", id, state, "", opts...)
 }
 
 type vpnSiteArgs struct {

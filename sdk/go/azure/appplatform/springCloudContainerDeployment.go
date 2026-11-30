@@ -57,7 +57,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudContainerDeployment(ctx, "example", &appplatform.SpringCloudContainerDeploymentArgs{
 //				Name:             pulumi.String("example"),
-//				SpringCloudAppId: exampleSpringCloudApp.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudAppId: exampleSpringCloudApp.ID(),
 //				InstanceCount:    pulumi.Int(2),
 //				Arguments: pulumi.StringArray{
 //					pulumi.String("-cp"),
@@ -214,6 +214,12 @@ type SpringCloudContainerDeploymentState struct {
 
 func (SpringCloudContainerDeploymentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudContainerDeploymentState)(nil)).Elem()
+}
+
+// SpringCloudContainerDeploymentExists checks whether an existing SpringCloudContainerDeployment resource with the given ID exists.
+func SpringCloudContainerDeploymentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudContainerDeploymentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudContainerDeployment:SpringCloudContainerDeployment", id, state, "", opts...)
 }
 
 type springCloudContainerDeploymentArgs struct {

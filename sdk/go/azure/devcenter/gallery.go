@@ -53,7 +53,7 @@ import (
 //				Identity: &devcenter.DevCenterIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						testUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						testUserAssignedIdentity.ID(),
 //					},
 //				},
 //			})
@@ -70,7 +70,7 @@ import (
 //			}
 //			_, err = devcenter.NewGallery(ctx, "example", &devcenter.GalleryArgs{
 //				DevCenterId:     pulumi.Any(exampleAzurermDevCenter.Id),
-//				SharedGalleryId: exampleSharedImageGallery.ID().ToIDOutput().ToStringOutput(),
+//				SharedGalleryId: exampleSharedImageGallery.ID(),
 //				Name:            pulumi.String("example"),
 //			})
 //			if err != nil {
@@ -167,6 +167,12 @@ type GalleryState struct {
 
 func (GalleryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*galleryState)(nil)).Elem()
+}
+
+// GalleryExists checks whether an existing Gallery resource with the given ID exists.
+func GalleryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GalleryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:devcenter/gallery:Gallery", id, state, "", opts...)
 }
 
 type galleryArgs struct {

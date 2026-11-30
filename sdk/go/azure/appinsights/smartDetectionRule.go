@@ -47,7 +47,7 @@ import (
 //			}
 //			_, err = appinsights.NewSmartDetectionRule(ctx, "example", &appinsights.SmartDetectionRuleArgs{
 //				Name:                  pulumi.String("Slow server response time"),
-//				ApplicationInsightsId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationInsightsId: exampleInsights.ID(),
 //				Enabled:               pulumi.Bool(false),
 //			})
 //			if err != nil {
@@ -154,6 +154,12 @@ type SmartDetectionRuleState struct {
 
 func (SmartDetectionRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*smartDetectionRuleState)(nil)).Elem()
+}
+
+// SmartDetectionRuleExists checks whether an existing SmartDetectionRule resource with the given ID exists.
+func SmartDetectionRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SmartDetectionRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appinsights/smartDetectionRule:SmartDetectionRule", id, state, "", opts...)
 }
 
 type smartDetectionRuleArgs struct {

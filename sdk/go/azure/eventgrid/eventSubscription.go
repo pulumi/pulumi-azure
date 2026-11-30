@@ -59,9 +59,9 @@ import (
 //			}
 //			_, err = eventgrid.NewEventSubscription(ctx, "example", &eventgrid.EventSubscriptionArgs{
 //				Name:  pulumi.String("example-aees"),
-//				Scope: example.ID().ToIDOutput().ToStringOutput(),
+//				Scope: example.ID(),
 //				StorageQueueEndpoint: &eventgrid.EventSubscriptionStorageQueueEndpointArgs{
-//					StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//					StorageAccountId: exampleAccount.ID(),
 //					QueueName:        exampleQueue.Name,
 //				},
 //			})
@@ -277,6 +277,12 @@ type EventSubscriptionState struct {
 
 func (EventSubscriptionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*eventSubscriptionState)(nil)).Elem()
+}
+
+// EventSubscriptionExists checks whether an existing EventSubscription resource with the given ID exists.
+func EventSubscriptionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EventSubscriptionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:eventgrid/eventSubscription:EventSubscription", id, state, "", opts...)
 }
 
 type eventSubscriptionArgs struct {

@@ -47,7 +47,7 @@ import (
 //			}
 //			examplePipeline, err := datafactory.NewPipeline(ctx, "example", &datafactory.PipelineArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -62,8 +62,8 @@ import (
 //			}
 //			_, err = datafactory.NewTriggerCustomEvent(ctx, "example", &datafactory.TriggerCustomEventArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
-//				EventgridTopicId: exampleTopic.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
+//				EventgridTopicId: exampleTopic.ID(),
 //				Events: pulumi.StringArray{
 //					pulumi.String("event1"),
 //					pulumi.String("event2"),
@@ -225,6 +225,12 @@ type TriggerCustomEventState struct {
 
 func (TriggerCustomEventState) ElementType() reflect.Type {
 	return reflect.TypeOf((*triggerCustomEventState)(nil)).Elem()
+}
+
+// TriggerCustomEventExists checks whether an existing TriggerCustomEvent resource with the given ID exists.
+func TriggerCustomEventExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TriggerCustomEventState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/triggerCustomEvent:TriggerCustomEvent", id, state, "", opts...)
 }
 
 type triggerCustomEventArgs struct {

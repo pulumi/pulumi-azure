@@ -45,7 +45,7 @@ import (
 //			}
 //			_, err = management.NewGroup(ctx, "example_child", &management.GroupArgs{
 //				DisplayName:             pulumi.String("ChildGroup"),
-//				ParentManagementGroupId: exampleParent.ID().ToIDOutput().ToStringOutput(),
+//				ParentManagementGroupId: exampleParent.ID(),
 //				SubscriptionIds: pulumi.StringArray{
 //					pulumi.String(current.SubscriptionId),
 //				},
@@ -153,6 +153,12 @@ type ManagementGroupState struct {
 
 func (ManagementGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managementGroupState)(nil)).Elem()
+}
+
+// ManagementGroupExists checks whether an existing ManagementGroup resource with the given ID exists.
+func ManagementGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagementGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:managementgroups/managementGroup:ManagementGroup", id, state, "", opts...)
 }
 
 type managementGroupArgs struct {

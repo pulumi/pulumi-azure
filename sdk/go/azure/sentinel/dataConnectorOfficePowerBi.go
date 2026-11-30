@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -148,6 +148,12 @@ type DataConnectorOfficePowerBiState struct {
 
 func (DataConnectorOfficePowerBiState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataConnectorOfficePowerBiState)(nil)).Elem()
+}
+
+// DataConnectorOfficePowerBiExists checks whether an existing DataConnectorOfficePowerBi resource with the given ID exists.
+func DataConnectorOfficePowerBiExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataConnectorOfficePowerBiState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/dataConnectorOfficePowerBi:DataConnectorOfficePowerBi", id, state, "", opts...)
 }
 
 type dataConnectorOfficePowerBiArgs struct {

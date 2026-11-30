@@ -51,14 +51,14 @@ import (
 //			}
 //			exampleSpringCloudGateway, err := appplatform.NewSpringCloudGateway(ctx, "example", &appplatform.SpringCloudGatewayArgs{
 //				Name:                 pulumi.String("default"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = appplatform.NewSpringCloudGatewayCustomDomain(ctx, "example", &appplatform.SpringCloudGatewayCustomDomainArgs{
 //				Name:                 pulumi.String("example.com"),
-//				SpringCloudGatewayId: exampleSpringCloudGateway.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudGatewayId: exampleSpringCloudGateway.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -139,6 +139,12 @@ type SpringCloudGatewayCustomDomainState struct {
 
 func (SpringCloudGatewayCustomDomainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudGatewayCustomDomainState)(nil)).Elem()
+}
+
+// SpringCloudGatewayCustomDomainExists checks whether an existing SpringCloudGatewayCustomDomain resource with the given ID exists.
+func SpringCloudGatewayCustomDomainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudGatewayCustomDomainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudGatewayCustomDomain:SpringCloudGatewayCustomDomain", id, state, "", opts...)
 }
 
 type springCloudGatewayCustomDomainArgs struct {

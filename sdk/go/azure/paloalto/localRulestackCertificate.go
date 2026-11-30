@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = paloalto.NewLocalRulestackCertificate(ctx, "example", &paloalto.LocalRulestackCertificateArgs{
 //				Name:        pulumi.String("example"),
-//				RulestackId: exampleLocalRulestack.ID().ToIDOutput().ToStringOutput(),
+//				RulestackId: exampleLocalRulestack.ID(),
 //				SelfSigned:  pulumi.Bool(true),
 //			})
 //			if err != nil {
@@ -159,6 +159,12 @@ type LocalRulestackCertificateState struct {
 
 func (LocalRulestackCertificateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*localRulestackCertificateState)(nil)).Elem()
+}
+
+// LocalRulestackCertificateExists checks whether an existing LocalRulestackCertificate resource with the given ID exists.
+func LocalRulestackCertificateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LocalRulestackCertificateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:paloalto/localRulestackCertificate:LocalRulestackCertificate", id, state, "", opts...)
 }
 
 type localRulestackCertificateArgs struct {

@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = dataprotection.NewBackupPolicyDataLakeStorage(ctx, "example", &dataprotection.BackupPolicyDataLakeStorageArgs{
 //				Name:                        pulumi.String("example-backup-policy"),
-//				DataProtectionBackupVaultId: exampleBackupVault.ID().ToIDOutput().ToStringOutput(),
+//				DataProtectionBackupVaultId: exampleBackupVault.ID(),
 //				BackupSchedules: pulumi.StringArray{
 //					pulumi.String("R/2021-05-23T02:30:00+00:00/P1W"),
 //				},
@@ -199,6 +199,12 @@ type BackupPolicyDataLakeStorageState struct {
 
 func (BackupPolicyDataLakeStorageState) ElementType() reflect.Type {
 	return reflect.TypeOf((*backupPolicyDataLakeStorageState)(nil)).Elem()
+}
+
+// BackupPolicyDataLakeStorageExists checks whether an existing BackupPolicyDataLakeStorage resource with the given ID exists.
+func BackupPolicyDataLakeStorageExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BackupPolicyDataLakeStorageState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:dataprotection/backupPolicyDataLakeStorage:BackupPolicyDataLakeStorage", id, state, "", opts...)
 }
 
 type backupPolicyDataLakeStorageArgs struct {

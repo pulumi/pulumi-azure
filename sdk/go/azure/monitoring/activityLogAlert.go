@@ -66,17 +66,17 @@ import (
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
 //				Scopes: pulumi.StringArray{
-//					example.ID().ToIDOutput().ToStringOutput(),
+//					example.ID(),
 //				},
 //				Description: pulumi.String("This alert will monitor a specific storage account updates."),
 //				Criteria: &monitoring.ActivityLogAlertCriteriaArgs{
-//					ResourceId:    toMonitor.ID().ToIDOutput().ToStringOutput(),
+//					ResourceId:    toMonitor.ID(),
 //					OperationName: pulumi.String("Microsoft.Storage/storageAccounts/write"),
 //					Category:      pulumi.String("Recommendation"),
 //				},
 //				Actions: monitoring.ActivityLogAlertActionArray{
 //					&monitoring.ActivityLogAlertActionArgs{
-//						ActionGroupId: main.ID().ToIDOutput().ToStringOutput(),
+//						ActionGroupId: main.ID(),
 //						WebhookProperties: pulumi.StringMap{
 //							"from": pulumi.String("source"),
 //						},
@@ -211,6 +211,12 @@ type ActivityLogAlertState struct {
 
 func (ActivityLogAlertState) ElementType() reflect.Type {
 	return reflect.TypeOf((*activityLogAlertState)(nil)).Elem()
+}
+
+// ActivityLogAlertExists checks whether an existing ActivityLogAlert resource with the given ID exists.
+func ActivityLogAlertExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ActivityLogAlertState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:monitoring/activityLogAlert:ActivityLogAlert", id, state, "", opts...)
 }
 
 type activityLogAlertArgs struct {

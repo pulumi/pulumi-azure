@@ -61,8 +61,8 @@ import (
 //			_, err = loganalytics.NewDataExportRule(ctx, "example", &loganalytics.DataExportRuleArgs{
 //				Name:                  pulumi.String("dataExport1"),
 //				ResourceGroupName:     example.Name,
-//				WorkspaceResourceId:   exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
-//				DestinationResourceId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceResourceId:   exampleAnalyticsWorkspace.ID(),
+//				DestinationResourceId: exampleAccount.ID(),
 //				TableNames: pulumi.StringArray{
 //					pulumi.String("Heartbeat"),
 //				},
@@ -187,6 +187,12 @@ type DataExportRuleState struct {
 
 func (DataExportRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataExportRuleState)(nil)).Elem()
+}
+
+// DataExportRuleExists checks whether an existing DataExportRule resource with the given ID exists.
+func DataExportRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataExportRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:loganalytics/dataExportRule:DataExportRule", id, state, "", opts...)
 }
 
 type dataExportRuleArgs struct {

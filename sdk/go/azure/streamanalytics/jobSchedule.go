@@ -121,7 +121,7 @@ import (
 //				return err
 //			}
 //			_, err = streamanalytics.NewJobSchedule(ctx, "example", &streamanalytics.JobScheduleArgs{
-//				StreamAnalyticsJobId: exampleJob.ID().ToIDOutput().ToStringOutput(),
+//				StreamAnalyticsJobId: exampleJob.ID(),
 //				StartMode:            pulumi.String("CustomTime"),
 //				StartTime:            pulumi.String("2022-09-21T00:00:00Z"),
 //			}, pulumi.DependsOn([]pulumi.Resource{
@@ -230,6 +230,12 @@ type JobScheduleState struct {
 
 func (JobScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*jobScheduleState)(nil)).Elem()
+}
+
+// JobScheduleExists checks whether an existing JobSchedule resource with the given ID exists.
+func JobScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *JobScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:streamanalytics/jobSchedule:JobSchedule", id, state, "", opts...)
 }
 
 type jobScheduleArgs struct {

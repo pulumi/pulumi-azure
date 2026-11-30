@@ -104,7 +104,7 @@ import (
 //			}
 //			exampleCertificate, err := keyvault.NewCertificate(ctx, "example", &keyvault.CertificateArgs{
 //				Name:       pulumi.String("imported-cert"),
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				Certificate: &keyvault.CertificateCertificateArgs{
 //					Contents: invokeFilebase64.Result.(pulumi.String),
 //					Password: pulumi.String(""),
@@ -115,8 +115,8 @@ import (
 //			}
 //			_, err = signalr.NewServiceCustomCertificate(ctx, "test", &signalr.ServiceCustomCertificateArgs{
 //				Name:                pulumi.String("example-cert"),
-//				SignalrServiceId:    exampleService.ID().ToIDOutput().ToStringOutput(),
-//				CustomCertificateId: exampleCertificate.ID().ToIDOutput().ToStringOutput(),
+//				SignalrServiceId:    exampleService.ID(),
+//				CustomCertificateId: exampleCertificate.ID(),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleAzurermKeyVaultAccessPolicy,
 //			}))
@@ -227,6 +227,12 @@ type ServiceCustomCertificateState struct {
 
 func (ServiceCustomCertificateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serviceCustomCertificateState)(nil)).Elem()
+}
+
+// ServiceCustomCertificateExists checks whether an existing ServiceCustomCertificate resource with the given ID exists.
+func ServiceCustomCertificateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServiceCustomCertificateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:signalr/serviceCustomCertificate:ServiceCustomCertificate", id, state, "", opts...)
 }
 
 type serviceCustomCertificateArgs struct {

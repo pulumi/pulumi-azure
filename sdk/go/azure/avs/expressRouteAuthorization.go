@@ -54,7 +54,7 @@ import (
 //			}
 //			_, err = avs.NewExpressRouteAuthorization(ctx, "example", &avs.ExpressRouteAuthorizationArgs{
 //				Name:           pulumi.String("example-authorization"),
-//				PrivateCloudId: examplePrivateCloud.ID().ToIDOutput().ToStringOutput(),
+//				PrivateCloudId: examplePrivateCloud.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -152,6 +152,12 @@ type ExpressRouteAuthorizationState struct {
 
 func (ExpressRouteAuthorizationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*expressRouteAuthorizationState)(nil)).Elem()
+}
+
+// ExpressRouteAuthorizationExists checks whether an existing ExpressRouteAuthorization resource with the given ID exists.
+func ExpressRouteAuthorizationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ExpressRouteAuthorizationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:avs/expressRouteAuthorization:ExpressRouteAuthorization", id, state, "", opts...)
 }
 
 type expressRouteAuthorizationArgs struct {

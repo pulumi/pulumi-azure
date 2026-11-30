@@ -49,7 +49,7 @@ import (
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
 //				AddressPrefix:     pulumi.String("10.0.1.0/24"),
-//				VirtualWanId:      exampleVirtualWan.ID().ToIDOutput().ToStringOutput(),
+//				VirtualWanId:      exampleVirtualWan.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -58,14 +58,14 @@ import (
 //				Name:              pulumi.String("example-vpngateway"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				VirtualHubId:      exampleVirtualHub.ID().ToIDOutput().ToStringOutput(),
+//				VirtualHubId:      exampleVirtualHub.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = network.NewVnpGatewayNatRule(ctx, "example", &network.VnpGatewayNatRuleArgs{
 //				Name:         pulumi.String("example-vpngatewaynatrule"),
-//				VpnGatewayId: exampleVpnGateway.ID().ToIDOutput().ToStringOutput(),
+//				VpnGatewayId: exampleVpnGateway.ID(),
 //				ExternalMappings: network.VnpGatewayNatRuleExternalMappingArray{
 //					&network.VnpGatewayNatRuleExternalMappingArgs{
 //						AddressSpace: pulumi.String("192.168.21.0/26"),
@@ -187,6 +187,12 @@ type VnpGatewayNatRuleState struct {
 
 func (VnpGatewayNatRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*vnpGatewayNatRuleState)(nil)).Elem()
+}
+
+// VnpGatewayNatRuleExists checks whether an existing VnpGatewayNatRule resource with the given ID exists.
+func VnpGatewayNatRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VnpGatewayNatRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/vnpGatewayNatRule:VnpGatewayNatRule", id, state, "", opts...)
 }
 
 type vnpGatewayNatRuleArgs struct {

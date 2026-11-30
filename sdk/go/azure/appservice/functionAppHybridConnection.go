@@ -79,7 +79,7 @@ import (
 //				Name:              pulumi.String("example"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				ServicePlanId:     exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:     exampleServicePlan.ID(),
 //				SiteConfig:        &appservice.WindowsWebAppSiteConfigArgs{},
 //			})
 //			if err != nil {
@@ -89,7 +89,7 @@ import (
 //				Name:                    pulumi.String("example-function-app"),
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
-//				ServicePlanId:           exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:           exampleServicePlan.ID(),
 //				StorageAccountName:      exampleAccount.Name,
 //				StorageAccountAccessKey: exampleAccount.PrimaryAccessKey,
 //				SiteConfig:              &appservice.WindowsFunctionAppSiteConfigArgs{},
@@ -98,8 +98,8 @@ import (
 //				return err
 //			}
 //			_, err = appservice.NewFunctionAppHybridConnection(ctx, "example", &appservice.FunctionAppHybridConnectionArgs{
-//				FunctionAppId: exampleWindowsWebApp.ID().ToIDOutput().ToStringOutput(),
-//				RelayId:       exampleHybridConnection.ID().ToIDOutput().ToStringOutput(),
+//				FunctionAppId: exampleWindowsWebApp.ID(),
+//				RelayId:       exampleHybridConnection.ID(),
 //				Hostname:      pulumi.String("myhostname.example"),
 //				Port:          pulumi.Int(8081),
 //			})
@@ -246,6 +246,12 @@ type FunctionAppHybridConnectionState struct {
 
 func (FunctionAppHybridConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*functionAppHybridConnectionState)(nil)).Elem()
+}
+
+// FunctionAppHybridConnectionExists checks whether an existing FunctionAppHybridConnection resource with the given ID exists.
+func FunctionAppHybridConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FunctionAppHybridConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/functionAppHybridConnection:FunctionAppHybridConnection", id, state, "", opts...)
 }
 
 type functionAppHybridConnectionArgs struct {

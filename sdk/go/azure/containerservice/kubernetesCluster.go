@@ -261,7 +261,7 @@ type KubernetesCluster struct {
 	// 			return err
 	// 		}
 	// 		exampleAssignment, err := authorization.NewAssignment(ctx, "example", &authorization.AssignmentArgs{
-	// 			Scope:              exampleZone.ID().ToIDOutput().ToStringOutput(),
+	// 			Scope:              exampleZone.ID(),
 	// 			RoleDefinitionName: pulumi.String("Private DNS Zone Contributor"),
 	// 			PrincipalId:        exampleUserAssignedIdentity.PrincipalId,
 	// 		})
@@ -274,7 +274,7 @@ type KubernetesCluster struct {
 	// 			ResourceGroupName:     example.Name,
 	// 			DnsPrefix:             pulumi.String("aksexamplednsprefix1"),
 	// 			PrivateClusterEnabled: pulumi.Bool(true),
-	// 			PrivateDnsZoneId:      exampleZone.ID().ToIDOutput().ToStringOutput(),
+	// 			PrivateDnsZoneId:      exampleZone.ID(),
 	// 		}, pulumi.DependsOn([]pulumi.Resource{
 	// 			exampleAssignment,
 	// 		}))
@@ -548,7 +548,7 @@ type kubernetesClusterState struct {
 	// 			return err
 	// 		}
 	// 		exampleAssignment, err := authorization.NewAssignment(ctx, "example", &authorization.AssignmentArgs{
-	// 			Scope:              exampleZone.ID().ToIDOutput().ToStringOutput(),
+	// 			Scope:              exampleZone.ID(),
 	// 			RoleDefinitionName: pulumi.String("Private DNS Zone Contributor"),
 	// 			PrincipalId:        exampleUserAssignedIdentity.PrincipalId,
 	// 		})
@@ -561,7 +561,7 @@ type kubernetesClusterState struct {
 	// 			ResourceGroupName:     example.Name,
 	// 			DnsPrefix:             pulumi.String("aksexamplednsprefix1"),
 	// 			PrivateClusterEnabled: pulumi.Bool(true),
-	// 			PrivateDnsZoneId:      exampleZone.ID().ToIDOutput().ToStringOutput(),
+	// 			PrivateDnsZoneId:      exampleZone.ID(),
 	// 		}, pulumi.DependsOn([]pulumi.Resource{
 	// 			exampleAssignment,
 	// 		}))
@@ -790,7 +790,7 @@ type KubernetesClusterState struct {
 	// 			return err
 	// 		}
 	// 		exampleAssignment, err := authorization.NewAssignment(ctx, "example", &authorization.AssignmentArgs{
-	// 			Scope:              exampleZone.ID().ToIDOutput().ToStringOutput(),
+	// 			Scope:              exampleZone.ID(),
 	// 			RoleDefinitionName: pulumi.String("Private DNS Zone Contributor"),
 	// 			PrincipalId:        exampleUserAssignedIdentity.PrincipalId,
 	// 		})
@@ -803,7 +803,7 @@ type KubernetesClusterState struct {
 	// 			ResourceGroupName:     example.Name,
 	// 			DnsPrefix:             pulumi.String("aksexamplednsprefix1"),
 	// 			PrivateClusterEnabled: pulumi.Bool(true),
-	// 			PrivateDnsZoneId:      exampleZone.ID().ToIDOutput().ToStringOutput(),
+	// 			PrivateDnsZoneId:      exampleZone.ID(),
 	// 		}, pulumi.DependsOn([]pulumi.Resource{
 	// 			exampleAssignment,
 	// 		}))
@@ -859,6 +859,12 @@ type KubernetesClusterState struct {
 
 func (KubernetesClusterState) ElementType() reflect.Type {
 	return reflect.TypeOf((*kubernetesClusterState)(nil)).Elem()
+}
+
+// KubernetesClusterExists checks whether an existing KubernetesCluster resource with the given ID exists.
+func KubernetesClusterExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *KubernetesClusterState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerservice/kubernetesCluster:KubernetesCluster", id, state, "", opts...)
 }
 
 type kubernetesClusterArgs struct {
@@ -1016,7 +1022,7 @@ type kubernetesClusterArgs struct {
 	// 			return err
 	// 		}
 	// 		exampleAssignment, err := authorization.NewAssignment(ctx, "example", &authorization.AssignmentArgs{
-	// 			Scope:              exampleZone.ID().ToIDOutput().ToStringOutput(),
+	// 			Scope:              exampleZone.ID(),
 	// 			RoleDefinitionName: pulumi.String("Private DNS Zone Contributor"),
 	// 			PrincipalId:        exampleUserAssignedIdentity.PrincipalId,
 	// 		})
@@ -1029,7 +1035,7 @@ type kubernetesClusterArgs struct {
 	// 			ResourceGroupName:     example.Name,
 	// 			DnsPrefix:             pulumi.String("aksexamplednsprefix1"),
 	// 			PrivateClusterEnabled: pulumi.Bool(true),
-	// 			PrivateDnsZoneId:      exampleZone.ID().ToIDOutput().ToStringOutput(),
+	// 			PrivateDnsZoneId:      exampleZone.ID(),
 	// 		}, pulumi.DependsOn([]pulumi.Resource{
 	// 			exampleAssignment,
 	// 		}))
@@ -1237,7 +1243,7 @@ type KubernetesClusterArgs struct {
 	// 			return err
 	// 		}
 	// 		exampleAssignment, err := authorization.NewAssignment(ctx, "example", &authorization.AssignmentArgs{
-	// 			Scope:              exampleZone.ID().ToIDOutput().ToStringOutput(),
+	// 			Scope:              exampleZone.ID(),
 	// 			RoleDefinitionName: pulumi.String("Private DNS Zone Contributor"),
 	// 			PrincipalId:        exampleUserAssignedIdentity.PrincipalId,
 	// 		})
@@ -1250,7 +1256,7 @@ type KubernetesClusterArgs struct {
 	// 			ResourceGroupName:     example.Name,
 	// 			DnsPrefix:             pulumi.String("aksexamplednsprefix1"),
 	// 			PrivateClusterEnabled: pulumi.Bool(true),
-	// 			PrivateDnsZoneId:      exampleZone.ID().ToIDOutput().ToStringOutput(),
+	// 			PrivateDnsZoneId:      exampleZone.ID(),
 	// 		}, pulumi.DependsOn([]pulumi.Resource{
 	// 			exampleAssignment,
 	// 		}))
@@ -1742,7 +1748,7 @@ func (o KubernetesClusterOutput) PrivateClusterEnabled() pulumi.BoolPtrOutput {
 //				return err
 //			}
 //			exampleAssignment, err := authorization.NewAssignment(ctx, "example", &authorization.AssignmentArgs{
-//				Scope:              exampleZone.ID().ToIDOutput().ToStringOutput(),
+//				Scope:              exampleZone.ID(),
 //				RoleDefinitionName: pulumi.String("Private DNS Zone Contributor"),
 //				PrincipalId:        exampleUserAssignedIdentity.PrincipalId,
 //			})
@@ -1755,7 +1761,7 @@ func (o KubernetesClusterOutput) PrivateClusterEnabled() pulumi.BoolPtrOutput {
 //				ResourceGroupName:     example.Name,
 //				DnsPrefix:             pulumi.String("aksexamplednsprefix1"),
 //				PrivateClusterEnabled: pulumi.Bool(true),
-//				PrivateDnsZoneId:      exampleZone.ID().ToIDOutput().ToStringOutput(),
+//				PrivateDnsZoneId:      exampleZone.ID(),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleAssignment,
 //			}))

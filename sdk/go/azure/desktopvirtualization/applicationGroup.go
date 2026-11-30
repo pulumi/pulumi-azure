@@ -62,7 +62,7 @@ import (
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				Type:              pulumi.String("RemoteApp"),
-//				HostPoolId:        pooledbreadthfirst.ID().ToIDOutput().ToStringOutput(),
+//				HostPoolId:        pooledbreadthfirst.ID(),
 //				FriendlyName:      pulumi.String("TestAppGroup"),
 //				Description:       pulumi.String("Acceptance Test: An application group"),
 //			})
@@ -74,7 +74,7 @@ import (
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				Type:              pulumi.String("Desktop"),
-//				HostPoolId:        personalautomatic.ID().ToIDOutput().ToStringOutput(),
+//				HostPoolId:        personalautomatic.ID(),
 //				FriendlyName:      pulumi.String("TestAppGroup"),
 //				Description:       pulumi.String("Acceptance Test: An application group"),
 //			})
@@ -206,6 +206,12 @@ type ApplicationGroupState struct {
 
 func (ApplicationGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationGroupState)(nil)).Elem()
+}
+
+// ApplicationGroupExists checks whether an existing ApplicationGroup resource with the given ID exists.
+func ApplicationGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:desktopvirtualization/applicationGroup:ApplicationGroup", id, state, "", opts...)
 }
 
 type applicationGroupArgs struct {

@@ -51,7 +51,7 @@ import (
 //				return err
 //			}
 //			_, err = iotcentral.NewApplicationNetworkRuleSet(ctx, "example", &iotcentral.ApplicationNetworkRuleSetArgs{
-//				IotcentralApplicationId: exampleApplication.ID().ToIDOutput().ToStringOutput(),
+//				IotcentralApplicationId: exampleApplication.ID(),
 //				IpRules: iotcentral.ApplicationNetworkRuleSetIpRuleArray{
 //					&iotcentral.ApplicationNetworkRuleSetIpRuleArgs{
 //						Name:   pulumi.String("rule1"),
@@ -155,6 +155,12 @@ type ApplicationNetworkRuleSetState struct {
 
 func (ApplicationNetworkRuleSetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationNetworkRuleSetState)(nil)).Elem()
+}
+
+// ApplicationNetworkRuleSetExists checks whether an existing ApplicationNetworkRuleSet resource with the given ID exists.
+func ApplicationNetworkRuleSetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationNetworkRuleSetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:iotcentral/applicationNetworkRuleSet:ApplicationNetworkRuleSet", id, state, "", opts...)
 }
 
 type applicationNetworkRuleSetArgs struct {

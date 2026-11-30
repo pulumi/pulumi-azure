@@ -59,7 +59,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudBuildDeployment(ctx, "example", &appplatform.SpringCloudBuildDeploymentArgs{
 //				Name:             pulumi.String("example"),
-//				SpringCloudAppId: exampleSpringCloudApp.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudAppId: exampleSpringCloudApp.ID(),
 //				BuildResultId:    pulumi.String("<default>"),
 //				InstanceCount:    pulumi.Int(2),
 //				EnvironmentVariables: pulumi.StringMap{
@@ -183,6 +183,12 @@ type SpringCloudBuildDeploymentState struct {
 
 func (SpringCloudBuildDeploymentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudBuildDeploymentState)(nil)).Elem()
+}
+
+// SpringCloudBuildDeploymentExists checks whether an existing SpringCloudBuildDeployment resource with the given ID exists.
+func SpringCloudBuildDeploymentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudBuildDeploymentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudBuildDeployment:SpringCloudBuildDeployment", id, state, "", opts...)
 }
 
 type springCloudBuildDeploymentArgs struct {

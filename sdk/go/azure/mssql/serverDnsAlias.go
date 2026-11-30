@@ -49,7 +49,7 @@ import (
 //			}
 //			_, err = mssql.NewServerDnsAlias(ctx, "example", &mssql.ServerDnsAliasArgs{
 //				Name:          pulumi.String("example-dns-alias"),
-//				MssqlServerId: exampleServer.ID().ToIDOutput().ToStringOutput(),
+//				MssqlServerId: exampleServer.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -137,6 +137,12 @@ type ServerDnsAliasState struct {
 
 func (ServerDnsAliasState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serverDnsAliasState)(nil)).Elem()
+}
+
+// ServerDnsAliasExists checks whether an existing ServerDnsAlias resource with the given ID exists.
+func ServerDnsAliasExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServerDnsAliasState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/serverDnsAlias:ServerDnsAlias", id, state, "", opts...)
 }
 
 type serverDnsAliasArgs struct {

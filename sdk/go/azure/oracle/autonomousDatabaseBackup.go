@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = oracle.NewAutonomousDatabaseBackup(ctx, "example", &oracle.AutonomousDatabaseBackupArgs{
 //				Name:                  pulumi.String("example-backup"),
-//				AutonomousDatabaseId:  exampleAutonomousDatabase.ID().ToIDOutput().ToStringOutput(),
+//				AutonomousDatabaseId:  exampleAutonomousDatabase.ID(),
 //				RetentionPeriodInDays: pulumi.Int(120),
 //				BackupType:            "Full",
 //			})
@@ -145,6 +145,12 @@ type AutonomousDatabaseBackupState struct {
 
 func (AutonomousDatabaseBackupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*autonomousDatabaseBackupState)(nil)).Elem()
+}
+
+// AutonomousDatabaseBackupExists checks whether an existing AutonomousDatabaseBackup resource with the given ID exists.
+func AutonomousDatabaseBackupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AutonomousDatabaseBackupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:oracle/autonomousDatabaseBackup:AutonomousDatabaseBackup", id, state, "", opts...)
 }
 
 type autonomousDatabaseBackupArgs struct {

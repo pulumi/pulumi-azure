@@ -50,14 +50,14 @@ import (
 //				Name:              pulumi.String("example"),
 //				ResourceGroupName: example.Name,
 //				Location:          exampleServicePlan.Location,
-//				ServicePlanId:     exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:     exampleServicePlan.ID(),
 //				SiteConfig:        &appservice.LinuxWebAppSiteConfigArgs{},
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = appservice.NewSourceControl(ctx, "example", &appservice.SourceControlArgs{
-//				AppId:   exampleLinuxWebApp.ID().ToIDOutput().ToStringOutput(),
+//				AppId:   exampleLinuxWebApp.ID(),
 //				RepoUrl: pulumi.String("https://github.com/Azure-Samples/python-docs-hello-world"),
 //				Branch:  pulumi.String("master"),
 //			})
@@ -201,6 +201,12 @@ type SourceControlState struct {
 
 func (SourceControlState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sourceControlState)(nil)).Elem()
+}
+
+// SourceControlExists checks whether an existing SourceControl resource with the given ID exists.
+func SourceControlExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SourceControlState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/sourceControl:SourceControl", id, state, "", opts...)
 }
 
 type sourceControlArgs struct {

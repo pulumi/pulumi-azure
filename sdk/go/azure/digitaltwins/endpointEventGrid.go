@@ -55,7 +55,7 @@ import (
 //			}
 //			_, err = digitaltwins.NewEndpointEventGrid(ctx, "example", &digitaltwins.EndpointEventGridArgs{
 //				Name:                             pulumi.String("example-EG"),
-//				DigitalTwinsId:                   exampleInstance.ID().ToIDOutput().ToStringOutput(),
+//				DigitalTwinsId:                   exampleInstance.ID(),
 //				EventgridTopicEndpoint:           exampleTopic.Endpoint,
 //				EventgridTopicPrimaryAccessKey:   exampleTopic.PrimaryAccessKey,
 //				EventgridTopicSecondaryAccessKey: exampleTopic.SecondaryAccessKey,
@@ -173,6 +173,12 @@ type EndpointEventGridState struct {
 
 func (EndpointEventGridState) ElementType() reflect.Type {
 	return reflect.TypeOf((*endpointEventGridState)(nil)).Elem()
+}
+
+// EndpointEventGridExists checks whether an existing EndpointEventGrid resource with the given ID exists.
+func EndpointEventGridExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EndpointEventGridState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:digitaltwins/endpointEventGrid:EndpointEventGrid", id, state, "", opts...)
 }
 
 type endpointEventGridArgs struct {

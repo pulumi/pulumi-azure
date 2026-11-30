@@ -49,7 +49,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -168,6 +168,12 @@ type DataConnectorMicrosoftCloudAppSecurityState struct {
 
 func (DataConnectorMicrosoftCloudAppSecurityState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataConnectorMicrosoftCloudAppSecurityState)(nil)).Elem()
+}
+
+// DataConnectorMicrosoftCloudAppSecurityExists checks whether an existing DataConnectorMicrosoftCloudAppSecurity resource with the given ID exists.
+func DataConnectorMicrosoftCloudAppSecurityExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataConnectorMicrosoftCloudAppSecurityState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/dataConnectorMicrosoftCloudAppSecurity:DataConnectorMicrosoftCloudAppSecurity", id, state, "", opts...)
 }
 
 type dataConnectorMicrosoftCloudAppSecurityArgs struct {

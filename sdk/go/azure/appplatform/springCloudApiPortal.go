@@ -51,16 +51,16 @@ import (
 //			}
 //			exampleSpringCloudGateway, err := appplatform.NewSpringCloudGateway(ctx, "example", &appplatform.SpringCloudGatewayArgs{
 //				Name:                 pulumi.String("default"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = appplatform.NewSpringCloudApiPortal(ctx, "example", &appplatform.SpringCloudApiPortalArgs{
 //				Name:                 pulumi.String("default"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //				GatewayIds: pulumi.StringArray{
-//					exampleSpringCloudGateway.ID().ToIDOutput().ToStringOutput(),
+//					exampleSpringCloudGateway.ID(),
 //				},
 //				HttpsOnlyEnabled:           pulumi.Bool(false),
 //				PublicNetworkAccessEnabled: pulumi.Bool(true),
@@ -197,6 +197,12 @@ type SpringCloudApiPortalState struct {
 
 func (SpringCloudApiPortalState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudApiPortalState)(nil)).Elem()
+}
+
+// SpringCloudApiPortalExists checks whether an existing SpringCloudApiPortal resource with the given ID exists.
+func SpringCloudApiPortalExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudApiPortalState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudApiPortal:SpringCloudApiPortal", id, state, "", opts...)
 }
 
 type springCloudApiPortalArgs struct {

@@ -51,7 +51,7 @@ import (
 //			}
 //			exampleLinkedServiceAzureBlobStorage, err := datafactory.NewLinkedServiceAzureBlobStorage(ctx, "example", &datafactory.LinkedServiceAzureBlobStorageArgs{
 //				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:    exampleFactory.ID(),
 //				ConnectionString: example.PrimaryConnectionString(),
 //			})
 //			if err != nil {
@@ -59,7 +59,7 @@ import (
 //			}
 //			_, err = datafactory.NewDatasetAzureBlob(ctx, "example", &datafactory.DatasetAzureBlobArgs{
 //				Name:              pulumi.String("example"),
-//				DataFactoryId:     exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:     exampleFactory.ID(),
 //				LinkedServiceName: exampleLinkedServiceAzureBlobStorage.Name,
 //				Path:              pulumi.String("foo"),
 //				Filename:          pulumi.String("bar.png"),
@@ -212,6 +212,12 @@ type DatasetAzureBlobState struct {
 
 func (DatasetAzureBlobState) ElementType() reflect.Type {
 	return reflect.TypeOf((*datasetAzureBlobState)(nil)).Elem()
+}
+
+// DatasetAzureBlobExists checks whether an existing DatasetAzureBlob resource with the given ID exists.
+func DatasetAzureBlobExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatasetAzureBlobState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/datasetAzureBlob:DatasetAzureBlob", id, state, "", opts...)
 }
 
 type datasetAzureBlobArgs struct {

@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -204,6 +204,12 @@ type AlertRuleMsSecurityIncidentState struct {
 
 func (AlertRuleMsSecurityIncidentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertRuleMsSecurityIncidentState)(nil)).Elem()
+}
+
+// AlertRuleMsSecurityIncidentExists checks whether an existing AlertRuleMsSecurityIncident resource with the given ID exists.
+func AlertRuleMsSecurityIncidentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertRuleMsSecurityIncidentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/alertRuleMsSecurityIncident:AlertRuleMsSecurityIncident", id, state, "", opts...)
 }
 
 type alertRuleMsSecurityIncidentArgs struct {

@@ -67,7 +67,7 @@ import (
 //				Name:                      pulumi.String("examplempe"),
 //				ResourceGroupName:         example.Name,
 //				ClusterName:               exampleCluster.Name,
-//				PrivateLinkResourceId:     exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				PrivateLinkResourceId:     exampleAccount.ID(),
 //				PrivateLinkResourceRegion: exampleAccount.Location,
 //				GroupId:                   pulumi.String("blob"),
 //				RequestMessage:            pulumi.String("Please Approve"),
@@ -191,6 +191,12 @@ type ClusterManagedPrivateEndpointState struct {
 
 func (ClusterManagedPrivateEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clusterManagedPrivateEndpointState)(nil)).Elem()
+}
+
+// ClusterManagedPrivateEndpointExists checks whether an existing ClusterManagedPrivateEndpoint resource with the given ID exists.
+func ClusterManagedPrivateEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClusterManagedPrivateEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:kusto/clusterManagedPrivateEndpoint:ClusterManagedPrivateEndpoint", id, state, "", opts...)
 }
 
 type clusterManagedPrivateEndpointArgs struct {

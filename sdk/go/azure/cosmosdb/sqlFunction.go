@@ -56,7 +56,7 @@ import (
 //			}
 //			_, err = cosmosdb.NewSqlFunction(ctx, "example", &cosmosdb.SqlFunctionArgs{
 //				Name:        pulumi.String("test-function"),
-//				ContainerId: exampleSqlContainer.ID().ToIDOutput().ToStringOutput(),
+//				ContainerId: exampleSqlContainer.ID(),
 //				Body:        pulumi.String("function trigger(){}"),
 //			})
 //			if err != nil {
@@ -148,6 +148,12 @@ type SqlFunctionState struct {
 
 func (SqlFunctionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sqlFunctionState)(nil)).Elem()
+}
+
+// SqlFunctionExists checks whether an existing SqlFunction resource with the given ID exists.
+func SqlFunctionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SqlFunctionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/sqlFunction:SqlFunction", id, state, "", opts...)
 }
 
 type sqlFunctionArgs struct {

@@ -72,7 +72,7 @@ import (
 //			_, err = keyvault.NewSecret(ctx, "example", &keyvault.SecretArgs{
 //				Name:       pulumi.String("secret-sauce"),
 //				Value:      pulumi.String("szechuan"),
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -239,6 +239,12 @@ type SecretState struct {
 
 func (SecretState) ElementType() reflect.Type {
 	return reflect.TypeOf((*secretState)(nil)).Elem()
+}
+
+// SecretExists checks whether an existing Secret resource with the given ID exists.
+func SecretExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SecretState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:keyvault/secret:Secret", id, state, "", opts...)
 }
 
 type secretArgs struct {

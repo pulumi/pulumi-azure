@@ -52,7 +52,7 @@ import (
 //			}
 //			_, err = cosmosdb.NewPostgresqlCoordinatorConfiguration(ctx, "example", &cosmosdb.PostgresqlCoordinatorConfigurationArgs{
 //				Name:      pulumi.String("array_nulls"),
-//				ClusterId: example.ID().ToIDOutput().ToStringOutput(),
+//				ClusterId: example.ID(),
 //				Value:     pulumi.String("on"),
 //			})
 //			if err != nil {
@@ -144,6 +144,12 @@ type PostgresqlCoordinatorConfigurationState struct {
 
 func (PostgresqlCoordinatorConfigurationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*postgresqlCoordinatorConfigurationState)(nil)).Elem()
+}
+
+// PostgresqlCoordinatorConfigurationExists checks whether an existing PostgresqlCoordinatorConfiguration resource with the given ID exists.
+func PostgresqlCoordinatorConfigurationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PostgresqlCoordinatorConfigurationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/postgresqlCoordinatorConfiguration:PostgresqlCoordinatorConfiguration", id, state, "", opts...)
 }
 
 type postgresqlCoordinatorConfigurationArgs struct {

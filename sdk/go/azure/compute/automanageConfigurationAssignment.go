@@ -67,7 +67,7 @@ import (
 //				IpConfigurations: network.NetworkInterfaceIpConfigurationArray{
 //					&network.NetworkInterfaceIpConfigurationArgs{
 //						Name:                       pulumi.String("internal"),
-//						SubnetId:                   exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:                   exampleSubnet.ID(),
 //						PrivateIpAddressAllocation: pulumi.String("Dynamic"),
 //					},
 //				},
@@ -84,7 +84,7 @@ import (
 //				AdminPassword:                 pulumi.String("P@$$w0rd1234!"),
 //				DisablePasswordAuthentication: pulumi.Bool(false),
 //				NetworkInterfaceIds: pulumi.StringArray{
-//					exampleNetworkInterface.ID().ToIDOutput().ToStringOutput(),
+//					exampleNetworkInterface.ID(),
 //				},
 //				OsDisk: &compute.LinuxVirtualMachineOsDiskArgs{
 //					Caching:            pulumi.String("ReadWrite"),
@@ -109,8 +109,8 @@ import (
 //				return err
 //			}
 //			_, err = compute.NewAutomanageConfigurationAssignment(ctx, "example", &compute.AutomanageConfigurationAssignmentArgs{
-//				VirtualMachineId: exampleLinuxVirtualMachine.ID().ToIDOutput().ToStringOutput(),
-//				ConfigurationId:  exampleConfiguration.ID().ToIDOutput().ToStringOutput(),
+//				VirtualMachineId: exampleLinuxVirtualMachine.ID(),
+//				ConfigurationId:  exampleConfiguration.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -195,6 +195,12 @@ type AutomanageConfigurationAssignmentState struct {
 
 func (AutomanageConfigurationAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*automanageConfigurationAssignmentState)(nil)).Elem()
+}
+
+// AutomanageConfigurationAssignmentExists checks whether an existing AutomanageConfigurationAssignment resource with the given ID exists.
+func AutomanageConfigurationAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AutomanageConfigurationAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/automanageConfigurationAssignment:AutomanageConfigurationAssignment", id, state, "", opts...)
 }
 
 type automanageConfigurationAssignmentArgs struct {

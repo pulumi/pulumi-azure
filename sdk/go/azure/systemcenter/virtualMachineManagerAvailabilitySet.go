@@ -53,7 +53,7 @@ import (
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
 //				CustomLocationId:  exampleVirtualMachineManagerServer.CustomLocationId,
-//				SystemCenterVirtualMachineManagerServerId: exampleVirtualMachineManagerServer.ID().ToIDOutput().ToStringOutput(),
+//				SystemCenterVirtualMachineManagerServerId: exampleVirtualMachineManagerServer.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -165,6 +165,12 @@ type VirtualMachineManagerAvailabilitySetState struct {
 
 func (VirtualMachineManagerAvailabilitySetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualMachineManagerAvailabilitySetState)(nil)).Elem()
+}
+
+// VirtualMachineManagerAvailabilitySetExists checks whether an existing VirtualMachineManagerAvailabilitySet resource with the given ID exists.
+func VirtualMachineManagerAvailabilitySetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualMachineManagerAvailabilitySetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:systemcenter/virtualMachineManagerAvailabilitySet:VirtualMachineManagerAvailabilitySet", id, state, "", opts...)
 }
 
 type virtualMachineManagerAvailabilitySetArgs struct {

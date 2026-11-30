@@ -47,7 +47,7 @@ import (
 //			}
 //			_, err = automation.NewRuntimeEnvironment(ctx, "example", &automation.RuntimeEnvironmentArgs{
 //				Name:                pulumi.String("powershell_environment_custom_config"),
-//				AutomationAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				AutomationAccountId: exampleAccount.ID(),
 //				RuntimeLanguage:     pulumi.String("PowerShell"),
 //				RuntimeVersion:      pulumi.String("7.2"),
 //				Location:            example.Location,
@@ -181,6 +181,12 @@ type RuntimeEnvironmentState struct {
 
 func (RuntimeEnvironmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*runtimeEnvironmentState)(nil)).Elem()
+}
+
+// RuntimeEnvironmentExists checks whether an existing RuntimeEnvironment resource with the given ID exists.
+func RuntimeEnvironmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RuntimeEnvironmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:automation/runtimeEnvironment:RuntimeEnvironment", id, state, "", opts...)
 }
 
 type runtimeEnvironmentArgs struct {

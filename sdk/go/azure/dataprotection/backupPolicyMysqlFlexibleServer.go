@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = dataprotection.NewBackupPolicyMysqlFlexibleServer(ctx, "example", &dataprotection.BackupPolicyMysqlFlexibleServerArgs{
 //				Name:    pulumi.String("example-backup-policy"),
-//				VaultId: exampleBackupVault.ID().ToIDOutput().ToStringOutput(),
+//				VaultId: exampleBackupVault.ID(),
 //				BackupRepeatingTimeIntervals: pulumi.StringArray{
 //					pulumi.String("R/2021-05-23T02:30:00+00:00/P1W"),
 //				},
@@ -230,6 +230,12 @@ type BackupPolicyMysqlFlexibleServerState struct {
 
 func (BackupPolicyMysqlFlexibleServerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*backupPolicyMysqlFlexibleServerState)(nil)).Elem()
+}
+
+// BackupPolicyMysqlFlexibleServerExists checks whether an existing BackupPolicyMysqlFlexibleServer resource with the given ID exists.
+func BackupPolicyMysqlFlexibleServerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BackupPolicyMysqlFlexibleServerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:dataprotection/backupPolicyMysqlFlexibleServer:BackupPolicyMysqlFlexibleServer", id, state, "", opts...)
 }
 
 type backupPolicyMysqlFlexibleServerArgs struct {

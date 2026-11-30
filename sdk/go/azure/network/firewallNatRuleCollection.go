@@ -77,8 +77,8 @@ import (
 //				IpConfigurations: network.FirewallIpConfigurationArray{
 //					&network.FirewallIpConfigurationArgs{
 //						Name:              pulumi.String("configuration"),
-//						SubnetId:          exampleSubnet.ID().ToIDOutput().ToStringOutput(),
-//						PublicIpAddressId: examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:          exampleSubnet.ID(),
+//						PublicIpAddressId: examplePublicIp.ID(),
 //					},
 //				},
 //			})
@@ -228,6 +228,12 @@ type FirewallNatRuleCollectionState struct {
 
 func (FirewallNatRuleCollectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*firewallNatRuleCollectionState)(nil)).Elem()
+}
+
+// FirewallNatRuleCollectionExists checks whether an existing FirewallNatRuleCollection resource with the given ID exists.
+func FirewallNatRuleCollectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FirewallNatRuleCollectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/firewallNatRuleCollection:FirewallNatRuleCollection", id, state, "", opts...)
 }
 
 type firewallNatRuleCollectionArgs struct {

@@ -50,7 +50,7 @@ import (
 //			}
 //			exampleGateway, err := apimanagement.NewGateway(ctx, "example", &apimanagement.GatewayArgs{
 //				Name:            pulumi.String("example-gateway"),
-//				ApiManagementId: exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId: exampleService.ID(),
 //				Description:     pulumi.String("Example API Management gateway"),
 //				LocationData: &apimanagement.GatewayLocationDataArgs{
 //					Name:     pulumi.String("example name"),
@@ -79,9 +79,9 @@ import (
 //			}
 //			_, err = apimanagement.NewGatewayHostNameConfiguration(ctx, "example", &apimanagement.GatewayHostNameConfigurationArgs{
 //				Name:                            pulumi.String("example-host-name-configuration"),
-//				ApiManagementId:                 exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId:                 exampleService.ID(),
 //				GatewayName:                     exampleGateway.Name,
-//				CertificateId:                   exampleCertificate.ID().ToIDOutput().ToStringOutput(),
+//				CertificateId:                   exampleCertificate.ID(),
 //				HostName:                        pulumi.String("example-host-name"),
 //				RequestClientCertificateEnabled: pulumi.Bool(true),
 //				Http2Enabled:                    pulumi.Bool(true),
@@ -219,6 +219,12 @@ type GatewayHostNameConfigurationState struct {
 
 func (GatewayHostNameConfigurationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gatewayHostNameConfigurationState)(nil)).Elem()
+}
+
+// GatewayHostNameConfigurationExists checks whether an existing GatewayHostNameConfiguration resource with the given ID exists.
+func GatewayHostNameConfigurationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GatewayHostNameConfigurationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/gatewayHostNameConfiguration:GatewayHostNameConfiguration", id, state, "", opts...)
 }
 
 type gatewayHostNameConfigurationArgs struct {

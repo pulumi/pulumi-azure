@@ -51,7 +51,7 @@ import (
 //			}
 //			_, err = appplatform.NewSpringCloudElasticApplicationPerformanceMonitoring(ctx, "example", &appplatform.SpringCloudElasticApplicationPerformanceMonitoringArgs{
 //				Name:                 pulumi.String("example"),
-//				SpringCloudServiceId: exampleSpringCloudService.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudServiceId: exampleSpringCloudService.ID(),
 //				GloballyEnabled:      pulumi.Bool(true),
 //				ApplicationPackages: pulumi.StringArray{
 //					pulumi.String("org.example"),
@@ -173,6 +173,12 @@ type SpringCloudElasticApplicationPerformanceMonitoringState struct {
 
 func (SpringCloudElasticApplicationPerformanceMonitoringState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudElasticApplicationPerformanceMonitoringState)(nil)).Elem()
+}
+
+// SpringCloudElasticApplicationPerformanceMonitoringExists checks whether an existing SpringCloudElasticApplicationPerformanceMonitoring resource with the given ID exists.
+func SpringCloudElasticApplicationPerformanceMonitoringExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudElasticApplicationPerformanceMonitoringState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudElasticApplicationPerformanceMonitoring:SpringCloudElasticApplicationPerformanceMonitoring", id, state, "", opts...)
 }
 
 type springCloudElasticApplicationPerformanceMonitoringArgs struct {

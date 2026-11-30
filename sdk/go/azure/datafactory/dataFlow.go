@@ -59,7 +59,7 @@ import (
 //			}
 //			exampleLinkedCustomService, err := datafactory.NewLinkedCustomService(ctx, "example", &datafactory.LinkedCustomServiceArgs{
 //				Name:          pulumi.String("linked_service"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Type:          pulumi.String("AzureBlobStorage"),
 //				TypePropertiesJson: exampleAccount.PrimaryConnectionString.ApplyT(func(primaryConnectionString string) (string, error) {
 //					return fmt.Sprintf("{\n  \\\"connectionString\\\": \\\"%v\\\"\n}\n", primaryConnectionString), nil
@@ -70,7 +70,7 @@ import (
 //			}
 //			example1, err := datafactory.NewDatasetJson(ctx, "example1", &datafactory.DatasetJsonArgs{
 //				Name:              pulumi.String("dataset1"),
-//				DataFactoryId:     exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:     exampleFactory.ID(),
 //				LinkedServiceName: exampleLinkedCustomService.Name,
 //				AzureBlobStorageLocation: &datafactory.DatasetJsonAzureBlobStorageLocationArgs{
 //					Container: pulumi.String("container"),
@@ -84,7 +84,7 @@ import (
 //			}
 //			example2, err := datafactory.NewDatasetJson(ctx, "example2", &datafactory.DatasetJsonArgs{
 //				Name:              pulumi.String("dataset2"),
-//				DataFactoryId:     exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId:     exampleFactory.ID(),
 //				LinkedServiceName: exampleLinkedCustomService.Name,
 //				AzureBlobStorageLocation: &datafactory.DatasetJsonAzureBlobStorageLocationArgs{
 //					Container: pulumi.String("container"),
@@ -98,7 +98,7 @@ import (
 //			}
 //			example1FlowletDataFlow, err := datafactory.NewFlowletDataFlow(ctx, "example1", &datafactory.FlowletDataFlowArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Sources: datafactory.FlowletDataFlowSourceArray{
 //					&datafactory.FlowletDataFlowSourceArgs{
 //						Name: pulumi.String("source1"),
@@ -137,7 +137,7 @@ import (
 //			}
 //			example2FlowletDataFlow, err := datafactory.NewFlowletDataFlow(ctx, "example2", &datafactory.FlowletDataFlowArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Sources: datafactory.FlowletDataFlowSourceArray{
 //					&datafactory.FlowletDataFlowSourceArgs{
 //						Name: pulumi.String("source1"),
@@ -176,7 +176,7 @@ import (
 //			}
 //			_, err = datafactory.NewDataFlow(ctx, "example", &datafactory.DataFlowArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Sources: datafactory.DataFlowSourceArray{
 //					&datafactory.DataFlowSourceArgs{
 //						Name: pulumi.String("source1"),
@@ -356,6 +356,12 @@ type DataFlowState struct {
 
 func (DataFlowState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataFlowState)(nil)).Elem()
+}
+
+// DataFlowExists checks whether an existing DataFlow resource with the given ID exists.
+func DataFlowExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataFlowState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/dataFlow:DataFlow", id, state, "", opts...)
 }
 
 type dataFlowArgs struct {

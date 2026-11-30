@@ -59,7 +59,7 @@ import (
 //			}
 //			_, err = redis.NewCacheAccessPolicyAssignment(ctx, "example", &redis.CacheAccessPolicyAssignmentArgs{
 //				Name:             pulumi.String("example"),
-//				RedisCacheId:     exampleCache.ID().ToIDOutput().ToStringOutput(),
+//				RedisCacheId:     exampleCache.ID(),
 //				AccessPolicyName: pulumi.String("Data Contributor"),
 //				ObjectId:         pulumi.String(test.ObjectId),
 //				ObjectIdAlias:    pulumi.String("ServicePrincipal"),
@@ -171,6 +171,12 @@ type CacheAccessPolicyAssignmentState struct {
 
 func (CacheAccessPolicyAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*cacheAccessPolicyAssignmentState)(nil)).Elem()
+}
+
+// CacheAccessPolicyAssignmentExists checks whether an existing CacheAccessPolicyAssignment resource with the given ID exists.
+func CacheAccessPolicyAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CacheAccessPolicyAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:redis/cacheAccessPolicyAssignment:CacheAccessPolicyAssignment", id, state, "", opts...)
 }
 
 type cacheAccessPolicyAssignmentArgs struct {

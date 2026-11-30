@@ -49,7 +49,7 @@ import (
 //			}
 //			exampleDatabase, err := mssql.NewDatabase(ctx, "example", &mssql.DatabaseArgs{
 //				Name:      pulumi.String("example-db"),
-//				ServerId:  exampleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId:  exampleServer.ID(),
 //				Collation: pulumi.String("SQL_Latin1_General_CP1_CI_AS"),
 //				SkuName:   pulumi.String("S1"),
 //			})
@@ -59,7 +59,7 @@ import (
 //			_, err = mssql.NewJobAgent(ctx, "example", &mssql.JobAgentArgs{
 //				Name:       pulumi.String("example-job-agent"),
 //				Location:   example.Location,
-//				DatabaseId: exampleDatabase.ID().ToIDOutput().ToStringOutput(),
+//				DatabaseId: exampleDatabase.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -165,6 +165,12 @@ type JobAgentState struct {
 
 func (JobAgentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*jobAgentState)(nil)).Elem()
+}
+
+// JobAgentExists checks whether an existing JobAgent resource with the given ID exists.
+func JobAgentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *JobAgentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/jobAgent:JobAgent", id, state, "", opts...)
 }
 
 type jobAgentArgs struct {

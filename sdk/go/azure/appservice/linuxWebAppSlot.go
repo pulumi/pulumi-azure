@@ -50,7 +50,7 @@ import (
 //				Name:              pulumi.String("example-linux-web-app"),
 //				ResourceGroupName: example.Name,
 //				Location:          exampleServicePlan.Location,
-//				ServicePlanId:     exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:     exampleServicePlan.ID(),
 //				SiteConfig:        &appservice.LinuxWebAppSiteConfigArgs{},
 //			})
 //			if err != nil {
@@ -58,7 +58,7 @@ import (
 //			}
 //			_, err = appservice.NewLinuxWebAppSlot(ctx, "example", &appservice.LinuxWebAppSlotArgs{
 //				Name:         pulumi.String("example-slot"),
-//				AppServiceId: exampleLinuxWebApp.ID().ToIDOutput().ToStringOutput(),
+//				AppServiceId: exampleLinuxWebApp.ID(),
 //				SiteConfig:   &appservice.LinuxWebAppSlotSiteConfigArgs{},
 //			})
 //			if err != nil {
@@ -413,6 +413,12 @@ type LinuxWebAppSlotState struct {
 
 func (LinuxWebAppSlotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linuxWebAppSlotState)(nil)).Elem()
+}
+
+// LinuxWebAppSlotExists checks whether an existing LinuxWebAppSlot resource with the given ID exists.
+func LinuxWebAppSlotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinuxWebAppSlotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/linuxWebAppSlot:LinuxWebAppSlot", id, state, "", opts...)
 }
 
 type linuxWebAppSlotArgs struct {

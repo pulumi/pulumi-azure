@@ -67,8 +67,8 @@ import (
 //			}
 //			_, err = monitoring.NewDiagnosticSetting(ctx, "example", &monitoring.DiagnosticSettingArgs{
 //				Name:             pulumi.String("example"),
-//				TargetResourceId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId: exampleKeyVault.ID(),
+//				StorageAccountId: exampleAccount.ID(),
 //				EnabledLogs: monitoring.DiagnosticSettingEnabledLogArray{
 //					&monitoring.DiagnosticSettingEnabledLogArgs{
 //						Category: pulumi.String("AuditEvent"),
@@ -270,6 +270,12 @@ type DiagnosticSettingState struct {
 
 func (DiagnosticSettingState) ElementType() reflect.Type {
 	return reflect.TypeOf((*diagnosticSettingState)(nil)).Elem()
+}
+
+// DiagnosticSettingExists checks whether an existing DiagnosticSetting resource with the given ID exists.
+func DiagnosticSettingExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DiagnosticSettingState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:monitoring/diagnosticSetting:DiagnosticSetting", id, state, "", opts...)
 }
 
 type diagnosticSettingArgs struct {

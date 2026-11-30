@@ -48,7 +48,7 @@ import (
 //			_, err = compute.NewDedicatedHost(ctx, "example", &compute.DedicatedHostArgs{
 //				Name:                 pulumi.String("example-host"),
 //				Location:             example.Location,
-//				DedicatedHostGroupId: exampleDedicatedHostGroup.ID().ToIDOutput().ToStringOutput(),
+//				DedicatedHostGroupId: exampleDedicatedHostGroup.ID(),
 //				SkuName:              pulumi.String("DSv3-Type3"),
 //				PlatformFaultDomain:  pulumi.Int(1),
 //			})
@@ -174,6 +174,12 @@ type DedicatedHostState struct {
 
 func (DedicatedHostState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dedicatedHostState)(nil)).Elem()
+}
+
+// DedicatedHostExists checks whether an existing DedicatedHost resource with the given ID exists.
+func DedicatedHostExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DedicatedHostState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/dedicatedHost:DedicatedHost", id, state, "", opts...)
 }
 
 type dedicatedHostArgs struct {

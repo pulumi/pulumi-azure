@@ -79,9 +79,9 @@ import (
 //				Name:                  pulumi.String("example-workspace"),
 //				Location:              example.Location,
 //				ResourceGroupName:     example.Name,
-//				ApplicationInsightsId: exampleInsights.ID().ToIDOutput().ToStringOutput(),
-//				KeyVaultId:            exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
-//				StorageAccountId:      exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationInsightsId: exampleInsights.ID(),
+//				KeyVaultId:            exampleKeyVault.ID(),
+//				StorageAccountId:      exampleAccount.ID(),
 //				Identity: &machinelearning.WorkspaceIdentityArgs{
 //					Type: pulumi.String("SystemAssigned"),
 //				},
@@ -99,7 +99,7 @@ import (
 //			}
 //			_, err = machinelearning.NewDatastoreFileshare(ctx, "example", &machinelearning.DatastoreFileshareArgs{
 //				Name:               pulumi.String("example-datastore"),
-//				WorkspaceId:        exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId:        exampleWorkspace.ID(),
 //				StorageFileshareId: exampleShare.ResourceManagerId,
 //				AccountKey:         exampleAccount.PrimaryAccessKey,
 //			})
@@ -239,6 +239,12 @@ type DatastoreFileshareState struct {
 
 func (DatastoreFileshareState) ElementType() reflect.Type {
 	return reflect.TypeOf((*datastoreFileshareState)(nil)).Elem()
+}
+
+// DatastoreFileshareExists checks whether an existing DatastoreFileshare resource with the given ID exists.
+func DatastoreFileshareExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatastoreFileshareState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:machinelearning/datastoreFileshare:DatastoreFileshare", id, state, "", opts...)
 }
 
 type datastoreFileshareArgs struct {

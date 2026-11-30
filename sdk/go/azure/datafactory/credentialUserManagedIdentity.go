@@ -52,7 +52,7 @@ import (
 //				Identity: &datafactory.FactoryIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						exampleUserAssignedIdentity.ID(),
 //					},
 //				},
 //			})
@@ -62,8 +62,8 @@ import (
 //			_, err = datafactory.NewCredentialUserManagedIdentity(ctx, "test", &datafactory.CredentialUserManagedIdentityArgs{
 //				Name:          exampleUserAssignedIdentity.Name,
 //				Description:   pulumi.String("Short description of this credential"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
-//				IdentityId:    exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
+//				IdentityId:    exampleUserAssignedIdentity.ID(),
 //				Annotations: pulumi.StringArray{
 //					pulumi.String("example"),
 //					pulumi.String("example2"),
@@ -182,6 +182,12 @@ type CredentialUserManagedIdentityState struct {
 
 func (CredentialUserManagedIdentityState) ElementType() reflect.Type {
 	return reflect.TypeOf((*credentialUserManagedIdentityState)(nil)).Elem()
+}
+
+// CredentialUserManagedIdentityExists checks whether an existing CredentialUserManagedIdentity resource with the given ID exists.
+func CredentialUserManagedIdentityExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CredentialUserManagedIdentityState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/credentialUserManagedIdentity:CredentialUserManagedIdentity", id, state, "", opts...)
 }
 
 type credentialUserManagedIdentityArgs struct {

@@ -88,9 +88,9 @@ import (
 //			}
 //			_, err = network.NewTrafficManagerNestedEndpoint(ctx, "example", &network.TrafficManagerNestedEndpointArgs{
 //				Name:                  pulumi.String("example-endpoint"),
-//				TargetResourceId:      nested.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId:      nested.ID(),
 //				Priority:              pulumi.Int(1),
-//				ProfileId:             parent.ID().ToIDOutput().ToStringOutput(),
+//				ProfileId:             parent.ID(),
 //				MinimumChildEndpoints: pulumi.Int(9),
 //				Weight:                pulumi.Int(5),
 //			})
@@ -252,6 +252,12 @@ type TrafficManagerNestedEndpointState struct {
 
 func (TrafficManagerNestedEndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*trafficManagerNestedEndpointState)(nil)).Elem()
+}
+
+// TrafficManagerNestedEndpointExists checks whether an existing TrafficManagerNestedEndpoint resource with the given ID exists.
+func TrafficManagerNestedEndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TrafficManagerNestedEndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/trafficManagerNestedEndpoint:TrafficManagerNestedEndpoint", id, state, "", opts...)
 }
 
 type trafficManagerNestedEndpointArgs struct {

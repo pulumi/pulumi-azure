@@ -103,7 +103,7 @@ import (
 //				Identity: &blueprint.AssignmentIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						exampleUserAssignedIdentity.ID(),
 //					},
 //				},
 //				ResourceGroups: pulumi.String(`    {
@@ -293,6 +293,12 @@ type AssignmentState struct {
 
 func (AssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*assignmentState)(nil)).Elem()
+}
+
+// AssignmentExists checks whether an existing Assignment resource with the given ID exists.
+func AssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:blueprint/assignment:Assignment", id, state, "", opts...)
 }
 
 type assignmentArgs struct {

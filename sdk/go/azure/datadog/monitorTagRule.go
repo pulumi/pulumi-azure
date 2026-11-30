@@ -58,7 +58,7 @@ import (
 //				return err
 //			}
 //			_, err = datadog.NewMonitorTagRule(ctx, "example", &datadog.MonitorTagRuleArgs{
-//				DatadogMonitorId: exampleMonitor.ID().ToIDOutput().ToStringOutput(),
+//				DatadogMonitorId: exampleMonitor.ID(),
 //				Logs: datadog.MonitorTagRuleLogArray{
 //					&datadog.MonitorTagRuleLogArgs{
 //						SubscriptionLogEnabled: pulumi.Bool(true),
@@ -168,6 +168,12 @@ type MonitorTagRuleState struct {
 
 func (MonitorTagRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*monitorTagRuleState)(nil)).Elem()
+}
+
+// MonitorTagRuleExists checks whether an existing MonitorTagRule resource with the given ID exists.
+func MonitorTagRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MonitorTagRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datadog/monitorTagRule:MonitorTagRule", id, state, "", opts...)
 }
 
 type monitorTagRuleArgs struct {

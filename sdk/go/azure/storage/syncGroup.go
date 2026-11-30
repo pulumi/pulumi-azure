@@ -46,7 +46,7 @@ import (
 //			}
 //			_, err = storage.NewSyncGroup(ctx, "example", &storage.SyncGroupArgs{
 //				Name:          pulumi.String("example-ss-group"),
-//				StorageSyncId: exampleSync.ID().ToIDOutput().ToStringOutput(),
+//				StorageSyncId: exampleSync.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -128,6 +128,12 @@ type SyncGroupState struct {
 
 func (SyncGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*syncGroupState)(nil)).Elem()
+}
+
+// SyncGroupExists checks whether an existing SyncGroup resource with the given ID exists.
+func SyncGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SyncGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/syncGroup:SyncGroup", id, state, "", opts...)
 }
 
 type syncGroupArgs struct {

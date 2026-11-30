@@ -63,7 +63,7 @@ import (
 //				Location:                example.Location,
 //				StorageAccountName:      exampleAccount.Name,
 //				StorageAccountAccessKey: exampleAccount.PrimaryAccessKey,
-//				ServicePlanId:           exampleServicePlan.ID().ToIDOutput().ToStringOutput(),
+//				ServicePlanId:           exampleServicePlan.ID(),
 //				SiteConfig:              &appservice.WindowsFunctionAppSiteConfigArgs{},
 //			})
 //			if err != nil {
@@ -503,6 +503,12 @@ type WindowsFunctionAppState struct {
 
 func (WindowsFunctionAppState) ElementType() reflect.Type {
 	return reflect.TypeOf((*windowsFunctionAppState)(nil)).Elem()
+}
+
+// WindowsFunctionAppExists checks whether an existing WindowsFunctionApp resource with the given ID exists.
+func WindowsFunctionAppExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WindowsFunctionAppState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/windowsFunctionApp:WindowsFunctionApp", id, state, "", opts...)
 }
 
 type windowsFunctionAppArgs struct {

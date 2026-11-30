@@ -51,7 +51,7 @@ import (
 //			}
 //			exampleEventHub, err := eventhub.NewEventHub(ctx, "example", &eventhub.EventHubArgs{
 //				Name:             pulumi.String("acceptanceTestEventHub"),
-//				NamespaceId:      exampleEventHubNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:      exampleEventHubNamespace.ID(),
 //				PartitionCount:   pulumi.Int(2),
 //				MessageRetention: pulumi.Int(2),
 //			})
@@ -171,6 +171,12 @@ type EventHubConsumerGroupState struct {
 
 func (EventHubConsumerGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*eventHubConsumerGroupState)(nil)).Elem()
+}
+
+// EventHubConsumerGroupExists checks whether an existing EventHubConsumerGroup resource with the given ID exists.
+func EventHubConsumerGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EventHubConsumerGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:eventhub/eventHubConsumerGroup:EventHubConsumerGroup", id, state, "", opts...)
 }
 
 type eventHubConsumerGroupArgs struct {

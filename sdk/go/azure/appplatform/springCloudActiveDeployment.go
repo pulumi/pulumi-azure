@@ -59,7 +59,7 @@ import (
 //			}
 //			exampleSpringCloudJavaDeployment, err := appplatform.NewSpringCloudJavaDeployment(ctx, "example", &appplatform.SpringCloudJavaDeploymentArgs{
 //				Name:             pulumi.String("deploy1"),
-//				SpringCloudAppId: exampleSpringCloudApp.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudAppId: exampleSpringCloudApp.ID(),
 //				InstanceCount:    pulumi.Int(2),
 //				JvmOptions:       pulumi.String("-XX:+PrintGC"),
 //				RuntimeVersion:   pulumi.String("Java_11"),
@@ -75,7 +75,7 @@ import (
 //				return err
 //			}
 //			_, err = appplatform.NewSpringCloudActiveDeployment(ctx, "example", &appplatform.SpringCloudActiveDeploymentArgs{
-//				SpringCloudAppId: exampleSpringCloudApp.ID().ToIDOutput().ToStringOutput(),
+//				SpringCloudAppId: exampleSpringCloudApp.ID(),
 //				DeploymentName:   exampleSpringCloudJavaDeployment.Name,
 //			})
 //			if err != nil {
@@ -154,6 +154,12 @@ type SpringCloudActiveDeploymentState struct {
 
 func (SpringCloudActiveDeploymentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudActiveDeploymentState)(nil)).Elem()
+}
+
+// SpringCloudActiveDeploymentExists checks whether an existing SpringCloudActiveDeployment resource with the given ID exists.
+func SpringCloudActiveDeploymentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudActiveDeploymentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudActiveDeployment:SpringCloudActiveDeployment", id, state, "", opts...)
 }
 
 type springCloudActiveDeploymentArgs struct {

@@ -92,14 +92,14 @@ import (
 //				ZoneName:          pulumi.String(example.Name),
 //				ResourceGroupName: pulumi.String(example.ResourceGroupName),
 //				Ttl:               pulumi.Int(3600),
-//				TargetResourceId:  exampleEndpoint.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId:  exampleEndpoint.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = cdn.NewEndpointCustomDomain(ctx, "example", &cdn.EndpointCustomDomainArgs{
 //				Name:          pulumi.String("example-domain"),
-//				CdnEndpointId: exampleEndpoint.ID().ToIDOutput().ToStringOutput(),
+//				CdnEndpointId: exampleEndpoint.ID(),
 //				HostName: exampleCNameRecord.Name.ApplyT(func(name string) (string, error) {
 //					return fmt.Sprintf("%v.%v", name, example.Name), nil
 //				}).(pulumi.StringOutput),
@@ -204,6 +204,12 @@ type EndpointCustomDomainState struct {
 
 func (EndpointCustomDomainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*endpointCustomDomainState)(nil)).Elem()
+}
+
+// EndpointCustomDomainExists checks whether an existing EndpointCustomDomain resource with the given ID exists.
+func EndpointCustomDomainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EndpointCustomDomainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cdn/endpointCustomDomain:EndpointCustomDomain", id, state, "", opts...)
 }
 
 type endpointCustomDomainArgs struct {

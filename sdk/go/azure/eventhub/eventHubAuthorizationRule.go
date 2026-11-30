@@ -51,7 +51,7 @@ import (
 //			}
 //			exampleEventHub, err := eventhub.NewEventHub(ctx, "example", &eventhub.EventHubArgs{
 //				Name:             pulumi.String("acceptanceTestEventHub"),
-//				NamespaceId:      exampleEventHubNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:      exampleEventHubNamespace.ID(),
 //				PartitionCount:   pulumi.Int(2),
 //				MessageRetention: pulumi.Int(2),
 //			})
@@ -236,6 +236,12 @@ type EventHubAuthorizationRuleState struct {
 
 func (EventHubAuthorizationRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*eventHubAuthorizationRuleState)(nil)).Elem()
+}
+
+// EventHubAuthorizationRuleExists checks whether an existing EventHubAuthorizationRule resource with the given ID exists.
+func EventHubAuthorizationRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EventHubAuthorizationRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:eventhub/eventHubAuthorizationRule:EventHubAuthorizationRule", id, state, "", opts...)
 }
 
 type eventHubAuthorizationRuleArgs struct {

@@ -112,7 +112,7 @@ import (
 //			}
 //			_, err = keyvault.NewCertificate(ctx, "example", &keyvault.CertificateArgs{
 //				Name:       pulumi.String("imported-cert"),
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				Certificate: &keyvault.CertificateCertificateArgs{
 //					Contents: invokeFilebase64.Result.(pulumi.String),
 //					Password: pulumi.String(""),
@@ -216,7 +216,7 @@ import (
 //			}
 //			_, err = keyvault.NewCertificate(ctx, "example", &keyvault.CertificateArgs{
 //				Name:       pulumi.String("generated-cert"),
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				CertificatePolicy: &keyvault.CertificateCertificatePolicyArgs{
 //					IssuerParameters: &keyvault.CertificateCertificatePolicyIssuerParametersArgs{
 //						Name: pulumi.String("Self"),
@@ -422,6 +422,12 @@ type CertifiateState struct {
 
 func (CertifiateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*certifiateState)(nil)).Elem()
+}
+
+// CertifiateExists checks whether an existing Certifiate resource with the given ID exists.
+func CertifiateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CertifiateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:keyvault/certifiate:Certifiate", id, state, "", opts...)
 }
 
 type certifiateArgs struct {

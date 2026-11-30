@@ -77,8 +77,8 @@ import (
 //				ResourceGroupName: example.Name,
 //				IpConfiguration: &compute.BastionHostIpConfigurationArgs{
 //					Name:              pulumi.String("configuration"),
-//					SubnetId:          exampleSubnet.ID().ToIDOutput().ToStringOutput(),
-//					PublicIpAddressId: examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//					SubnetId:          exampleSubnet.ID(),
+//					PublicIpAddressId: examplePublicIp.ID(),
 //				},
 //			})
 //			if err != nil {
@@ -305,6 +305,12 @@ type BastionHostState struct {
 
 func (BastionHostState) ElementType() reflect.Type {
 	return reflect.TypeOf((*bastionHostState)(nil)).Elem()
+}
+
+// BastionHostExists checks whether an existing BastionHost resource with the given ID exists.
+func BastionHostExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BastionHostState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:compute/bastionHost:BastionHost", id, state, "", opts...)
 }
 
 type bastionHostArgs struct {

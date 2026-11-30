@@ -55,7 +55,7 @@ import (
 //				Location:          example.Location,
 //				CustomLocationId:  pulumi.String("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/cl1"),
 //				DiskSizeInGb:      pulumi.Int(2),
-//				StoragePathId:     exampleHciStoragePath.ID().ToIDOutput().ToStringOutput(),
+//				StoragePathId:     exampleHciStoragePath.ID(),
 //				Tags: pulumi.StringMap{
 //					"foo": pulumi.String("bar"),
 //				},
@@ -218,6 +218,12 @@ type HciVirtualHardDiskState struct {
 
 func (HciVirtualHardDiskState) ElementType() reflect.Type {
 	return reflect.TypeOf((*hciVirtualHardDiskState)(nil)).Elem()
+}
+
+// HciVirtualHardDiskExists checks whether an existing HciVirtualHardDisk resource with the given ID exists.
+func HciVirtualHardDiskExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *HciVirtualHardDiskState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:stack/hciVirtualHardDisk:HciVirtualHardDisk", id, state, "", opts...)
 }
 
 type hciVirtualHardDiskArgs struct {

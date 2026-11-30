@@ -56,14 +56,14 @@ import (
 //			}
 //			exampleTopic, err := servicebus.NewTopic(ctx, "example", &servicebus.TopicArgs{
 //				Name:        pulumi.String("exampleservicebustopic"),
-//				NamespaceId: exampleNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId: exampleNamespace.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleTopicAuthorizationRule, err := servicebus.NewTopicAuthorizationRule(ctx, "example", &servicebus.TopicAuthorizationRuleArgs{
 //				Name:    pulumi.String("example-rule"),
-//				TopicId: exampleTopic.ID().ToIDOutput().ToStringOutput(),
+//				TopicId: exampleTopic.ID(),
 //				Listen:  pulumi.Bool(false),
 //				Send:    pulumi.Bool(true),
 //				Manage:  pulumi.Bool(false),
@@ -73,7 +73,7 @@ import (
 //			}
 //			_, err = digitaltwins.NewEndpointServicebus(ctx, "example", &digitaltwins.EndpointServicebusArgs{
 //				Name:                                pulumi.String("example-EndpointSB"),
-//				DigitalTwinsId:                      exampleInstance.ID().ToIDOutput().ToStringOutput(),
+//				DigitalTwinsId:                      exampleInstance.ID(),
 //				ServicebusPrimaryConnectionString:   exampleTopicAuthorizationRule.PrimaryConnectionString,
 //				ServicebusSecondaryConnectionString: exampleTopicAuthorizationRule.SecondaryConnectionString,
 //			})
@@ -196,6 +196,12 @@ type EndpointServicebusState struct {
 
 func (EndpointServicebusState) ElementType() reflect.Type {
 	return reflect.TypeOf((*endpointServicebusState)(nil)).Elem()
+}
+
+// EndpointServicebusExists checks whether an existing EndpointServicebus resource with the given ID exists.
+func EndpointServicebusExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EndpointServicebusState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:digitaltwins/endpointServicebus:EndpointServicebus", id, state, "", opts...)
 }
 
 type endpointServicebusArgs struct {

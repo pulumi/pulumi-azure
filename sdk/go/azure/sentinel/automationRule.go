@@ -47,7 +47,7 @@ import (
 //				return err
 //			}
 //			exampleLogAnalyticsWorkspaceOnboarding, err := sentinel.NewLogAnalyticsWorkspaceOnboarding(ctx, "example", &sentinel.LogAnalyticsWorkspaceOnboardingArgs{
-//				WorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -222,6 +222,12 @@ type AutomationRuleState struct {
 
 func (AutomationRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*automationRuleState)(nil)).Elem()
+}
+
+// AutomationRuleExists checks whether an existing AutomationRule resource with the given ID exists.
+func AutomationRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AutomationRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:sentinel/automationRule:AutomationRule", id, state, "", opts...)
 }
 
 type automationRuleArgs struct {

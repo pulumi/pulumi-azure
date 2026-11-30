@@ -52,7 +52,7 @@ import (
 //			}
 //			exampleDataLakeGen2Filesystem, err := storage.NewDataLakeGen2Filesystem(ctx, "example", &storage.DataLakeGen2FilesystemArgs{
 //				Name:             pulumi.String("example"),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -60,7 +60,7 @@ import (
 //			_, err = storage.NewDataLakeGen2Path(ctx, "example", &storage.DataLakeGen2PathArgs{
 //				Path:             pulumi.String("example"),
 //				FilesystemName:   exampleDataLakeGen2Filesystem.Name,
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //				Resource:         pulumi.String("directory"),
 //			})
 //			if err != nil {
@@ -175,6 +175,12 @@ type DataLakeGen2PathState struct {
 
 func (DataLakeGen2PathState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataLakeGen2PathState)(nil)).Elem()
+}
+
+// DataLakeGen2PathExists checks whether an existing DataLakeGen2Path resource with the given ID exists.
+func DataLakeGen2PathExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataLakeGen2PathState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/dataLakeGen2Path:DataLakeGen2Path", id, state, "", opts...)
 }
 
 type dataLakeGen2PathArgs struct {

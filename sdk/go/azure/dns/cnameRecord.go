@@ -105,7 +105,7 @@ import (
 //				ZoneName:          exampleZone.Name,
 //				ResourceGroupName: example.Name,
 //				Ttl:               pulumi.Int(300),
-//				TargetResourceId:  target.ID().ToIDOutput().ToStringOutput(),
+//				TargetResourceId:  target.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -235,6 +235,12 @@ type CNameRecordState struct {
 
 func (CNameRecordState) ElementType() reflect.Type {
 	return reflect.TypeOf((*cnameRecordState)(nil)).Elem()
+}
+
+// CNameRecordExists checks whether an existing CNameRecord resource with the given ID exists.
+func CNameRecordExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CNameRecordState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:dns/cNameRecord:CNameRecord", id, state, "", opts...)
 }
 
 type cnameRecordArgs struct {

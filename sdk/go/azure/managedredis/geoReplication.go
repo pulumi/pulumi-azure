@@ -63,9 +63,9 @@ import (
 //				return err
 //			}
 //			_, err = managedredis.NewGeoReplication(ctx, "example", &managedredis.GeoReplicationArgs{
-//				ManagedRedisId: amr1.ID().ToIDOutput().ToStringOutput(),
+//				ManagedRedisId: amr1.ID(),
 //				LinkedManagedRedisIds: pulumi.StringArray{
-//					amr2.ID().ToIDOutput().ToStringOutput(),
+//					amr2.ID(),
 //				},
 //			})
 //			if err != nil {
@@ -151,6 +151,12 @@ type GeoReplicationState struct {
 
 func (GeoReplicationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*geoReplicationState)(nil)).Elem()
+}
+
+// GeoReplicationExists checks whether an existing GeoReplication resource with the given ID exists.
+func GeoReplicationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GeoReplicationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:managedredis/geoReplication:GeoReplication", id, state, "", opts...)
 }
 
 type geoReplicationArgs struct {

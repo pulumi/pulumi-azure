@@ -61,8 +61,8 @@ import (
 //			}
 //			_, err = core.NewResourceGroupPolicyAssignment(ctx, "example", &core.ResourceGroupPolicyAssignmentArgs{
 //				Name:               pulumi.String("example"),
-//				ResourceGroupId:    example.ID().ToIDOutput().ToStringOutput(),
-//				PolicyDefinitionId: exampleDefinition.ID().ToIDOutput().ToStringOutput(),
+//				ResourceGroupId:    example.ID(),
+//				PolicyDefinitionId: exampleDefinition.ID(),
 //				Parameters: pulumi.String(`    {
 //	      \"tagName\": {
 //	        \"value\": \"Business Unit\"
@@ -236,6 +236,12 @@ type ResourceGroupPolicyAssignmentState struct {
 
 func (ResourceGroupPolicyAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*resourceGroupPolicyAssignmentState)(nil)).Elem()
+}
+
+// ResourceGroupPolicyAssignmentExists checks whether an existing ResourceGroupPolicyAssignment resource with the given ID exists.
+func ResourceGroupPolicyAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ResourceGroupPolicyAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:core/resourceGroupPolicyAssignment:ResourceGroupPolicyAssignment", id, state, "", opts...)
 }
 
 type resourceGroupPolicyAssignmentArgs struct {

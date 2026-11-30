@@ -54,7 +54,7 @@ import (
 //				Location:          example.Location,
 //				DisplayName:       pulumi.String("Iot Security Solution"),
 //				IothubIds: pulumi.StringArray{
-//					exampleIoTHub.ID().ToIDOutput().ToStringOutput(),
+//					exampleIoTHub.ID(),
 //				},
 //			})
 //			if err != nil {
@@ -214,6 +214,12 @@ type SecuritySolutionState struct {
 
 func (SecuritySolutionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*securitySolutionState)(nil)).Elem()
+}
+
+// SecuritySolutionExists checks whether an existing SecuritySolution resource with the given ID exists.
+func SecuritySolutionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SecuritySolutionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:iot/securitySolution:SecuritySolution", id, state, "", opts...)
 }
 
 type securitySolutionArgs struct {

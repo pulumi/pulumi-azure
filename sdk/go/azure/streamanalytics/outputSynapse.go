@@ -56,7 +56,7 @@ import (
 //			}
 //			exampleDataLakeGen2Filesystem, err := storage.NewDataLakeGen2Filesystem(ctx, "example", &storage.DataLakeGen2FilesystemArgs{
 //				Name:             pulumi.String("example"),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -65,7 +65,7 @@ import (
 //				Name:                            pulumi.String("example"),
 //				ResourceGroupName:               exampleResourceGroup.Name,
 //				Location:                        exampleResourceGroup.Location,
-//				StorageDataLakeGen2FilesystemId: exampleDataLakeGen2Filesystem.ID().ToIDOutput().ToStringOutput(),
+//				StorageDataLakeGen2FilesystemId: exampleDataLakeGen2Filesystem.ID(),
 //				SqlAdministratorLogin:           pulumi.String("sqladminuser"),
 //				SqlAdministratorLoginPassword:   pulumi.String("H@Sh1CoR3!"),
 //				Identity: &synapse.WorkspaceIdentityArgs{
@@ -228,6 +228,12 @@ type OutputSynapseState struct {
 
 func (OutputSynapseState) ElementType() reflect.Type {
 	return reflect.TypeOf((*outputSynapseState)(nil)).Elem()
+}
+
+// OutputSynapseExists checks whether an existing OutputSynapse resource with the given ID exists.
+func OutputSynapseExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OutputSynapseState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:streamanalytics/outputSynapse:OutputSynapse", id, state, "", opts...)
 }
 
 type outputSynapseArgs struct {

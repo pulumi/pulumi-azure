@@ -54,7 +54,7 @@ import (
 //			}
 //			_, err = avs.NewCluster(ctx, "example", &avs.ClusterArgs{
 //				Name:             pulumi.String("example-Cluster"),
-//				VmwareCloudId:    examplePrivateCloud.ID().ToIDOutput().ToStringOutput(),
+//				VmwareCloudId:    examplePrivateCloud.ID(),
 //				ClusterNodeCount: pulumi.Int(3),
 //				SkuName:          pulumi.String("av36"),
 //			})
@@ -168,6 +168,12 @@ type ClusterState struct {
 
 func (ClusterState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clusterState)(nil)).Elem()
+}
+
+// ClusterExists checks whether an existing Cluster resource with the given ID exists.
+func ClusterExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClusterState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:avs/cluster:Cluster", id, state, "", opts...)
 }
 
 type clusterArgs struct {

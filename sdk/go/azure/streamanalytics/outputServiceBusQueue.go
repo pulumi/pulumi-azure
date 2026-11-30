@@ -52,7 +52,7 @@ import (
 //			}
 //			exampleQueue, err := servicebus.NewQueue(ctx, "example", &servicebus.QueueArgs{
 //				Name:               pulumi.String("example-queue"),
-//				NamespaceId:        exampleNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:        exampleNamespace.ID(),
 //				EnablePartitioning: true,
 //			})
 //			if err != nil {
@@ -230,6 +230,12 @@ type OutputServiceBusQueueState struct {
 
 func (OutputServiceBusQueueState) ElementType() reflect.Type {
 	return reflect.TypeOf((*outputServiceBusQueueState)(nil)).Elem()
+}
+
+// OutputServiceBusQueueExists checks whether an existing OutputServiceBusQueue resource with the given ID exists.
+func OutputServiceBusQueueExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OutputServiceBusQueueState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:streamanalytics/outputServiceBusQueue:OutputServiceBusQueue", id, state, "", opts...)
 }
 
 type outputServiceBusQueueArgs struct {

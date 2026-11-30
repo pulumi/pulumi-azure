@@ -64,7 +64,7 @@ import (
 //				ResourceGroupName:   example.Name,
 //				Location:            example.Location,
 //				SkuName:             pulumi.String("AMLFS-Durable-Premium-250"),
-//				SubnetId:            exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:            exampleSubnet.ID(),
 //				StorageCapacityInTb: pulumi.Int(8),
 //				Zones: pulumi.StringArray{
 //					pulumi.String("2"),
@@ -247,6 +247,12 @@ type FileSystemState struct {
 
 func (FileSystemState) ElementType() reflect.Type {
 	return reflect.TypeOf((*fileSystemState)(nil)).Elem()
+}
+
+// FileSystemExists checks whether an existing FileSystem resource with the given ID exists.
+func FileSystemExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FileSystemState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:managedlustre/fileSystem:FileSystem", id, state, "", opts...)
 }
 
 type fileSystemArgs struct {

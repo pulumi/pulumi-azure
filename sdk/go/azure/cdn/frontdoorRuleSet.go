@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = cdn.NewFrontdoorRuleSet(ctx, "example", &cdn.FrontdoorRuleSetArgs{
 //				Name:                  pulumi.String("ExampleRuleSet"),
-//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID().ToIDOutput().ToStringOutput(),
+//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -130,6 +130,12 @@ type FrontdoorRuleSetState struct {
 
 func (FrontdoorRuleSetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*frontdoorRuleSetState)(nil)).Elem()
+}
+
+// FrontdoorRuleSetExists checks whether an existing FrontdoorRuleSet resource with the given ID exists.
+func FrontdoorRuleSetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FrontdoorRuleSetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cdn/frontdoorRuleSet:FrontdoorRuleSet", id, state, "", opts...)
 }
 
 type frontdoorRuleSetArgs struct {

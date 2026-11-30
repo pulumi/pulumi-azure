@@ -61,7 +61,7 @@ import (
 //				Name:              pulumi.String("example-virtualhub"),
 //				ResourceGroupName: example.Name,
 //				Location:          example.Location,
-//				VirtualWanId:      exampleVirtualWan.ID().ToIDOutput().ToStringOutput(),
+//				VirtualWanId:      exampleVirtualWan.ID(),
 //				AddressPrefix:     pulumi.String("10.0.0.0/23"),
 //				Tags: pulumi.StringMap{
 //					"hubSaaSPreview": pulumi.String("true"),
@@ -72,7 +72,7 @@ import (
 //			}
 //			exampleVirtualNetworkAppliance, err := paloalto.NewVirtualNetworkAppliance(ctx, "example", &paloalto.VirtualNetworkApplianceArgs{
 //				Name:         pulumi.String("example-appliance"),
-//				VirtualHubId: exampleVirtualHub.ID().ToIDOutput().ToStringOutput(),
+//				VirtualHubId: exampleVirtualHub.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -83,10 +83,10 @@ import (
 //				RulestackId:       pulumi.Any(exampleAzurermPaloAltoLocalRulestack.Id),
 //				NetworkProfile: &paloalto.NextGenerationFirewallVirtualHubLocalRulestackNetworkProfileArgs{
 //					PublicIpAddressIds: pulumi.StringArray{
-//						examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//						examplePublicIp.ID(),
 //					},
-//					VirtualHubId:              exampleVirtualHub.ID().ToIDOutput().ToStringOutput(),
-//					NetworkVirtualApplianceId: exampleVirtualNetworkAppliance.ID().ToIDOutput().ToStringOutput(),
+//					VirtualHubId:              exampleVirtualHub.ID(),
+//					NetworkVirtualApplianceId: exampleVirtualNetworkAppliance.ID(),
 //				},
 //			})
 //			if err != nil {
@@ -217,6 +217,12 @@ type NextGenerationFirewallVirtualHubLocalRulestackState struct {
 
 func (NextGenerationFirewallVirtualHubLocalRulestackState) ElementType() reflect.Type {
 	return reflect.TypeOf((*nextGenerationFirewallVirtualHubLocalRulestackState)(nil)).Elem()
+}
+
+// NextGenerationFirewallVirtualHubLocalRulestackExists checks whether an existing NextGenerationFirewallVirtualHubLocalRulestack resource with the given ID exists.
+func NextGenerationFirewallVirtualHubLocalRulestackExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NextGenerationFirewallVirtualHubLocalRulestackState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:paloalto/nextGenerationFirewallVirtualHubLocalRulestack:NextGenerationFirewallVirtualHubLocalRulestack", id, state, "", opts...)
 }
 
 type nextGenerationFirewallVirtualHubLocalRulestackArgs struct {

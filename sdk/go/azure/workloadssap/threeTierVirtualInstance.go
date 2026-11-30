@@ -130,7 +130,7 @@ import (
 //					SecondaryIpEnabled:   pulumi.Bool(true),
 //					ApplicationServerConfiguration: &workloadssap.ThreeTierVirtualInstanceThreeTierConfigurationApplicationServerConfigurationArgs{
 //						InstanceCount: pulumi.Int(1),
-//						SubnetId:      exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:      exampleSubnet.ID(),
 //						VirtualMachineConfiguration: &workloadssap.ThreeTierVirtualInstanceThreeTierConfigurationApplicationServerConfigurationVirtualMachineConfigurationArgs{
 //							VirtualMachineSize: pulumi.String("Standard_D16ds_v4"),
 //							Image: &workloadssap.ThreeTierVirtualInstanceThreeTierConfigurationApplicationServerConfigurationVirtualMachineConfigurationImageArgs{
@@ -148,7 +148,7 @@ import (
 //					},
 //					CentralServerConfiguration: &workloadssap.ThreeTierVirtualInstanceThreeTierConfigurationCentralServerConfigurationArgs{
 //						InstanceCount: pulumi.Int(1),
-//						SubnetId:      exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:      exampleSubnet.ID(),
 //						VirtualMachineConfiguration: &workloadssap.ThreeTierVirtualInstanceThreeTierConfigurationCentralServerConfigurationVirtualMachineConfigurationArgs{
 //							VirtualMachineSize: pulumi.String("Standard_D16ds_v4"),
 //							Image: &workloadssap.ThreeTierVirtualInstanceThreeTierConfigurationCentralServerConfigurationVirtualMachineConfigurationImageArgs{
@@ -166,7 +166,7 @@ import (
 //					},
 //					DatabaseServerConfiguration: &workloadssap.ThreeTierVirtualInstanceThreeTierConfigurationDatabaseServerConfigurationArgs{
 //						InstanceCount: pulumi.Int(1),
-//						SubnetId:      exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId:      exampleSubnet.ID(),
 //						DatabaseType:  pulumi.String("HANA"),
 //						VirtualMachineConfiguration: &workloadssap.ThreeTierVirtualInstanceThreeTierConfigurationDatabaseServerConfigurationVirtualMachineConfigurationArgs{
 //							VirtualMachineSize: pulumi.String("Standard_E16ds_v4"),
@@ -337,14 +337,14 @@ import (
 //						},
 //					},
 //					TransportCreateAndMount: &workloadssap.ThreeTierVirtualInstanceThreeTierConfigurationTransportCreateAndMountArgs{
-//						ResourceGroupId:    app.ID().ToIDOutput().ToStringOutput(),
+//						ResourceGroupId:    app.ID(),
 //						StorageAccountName: pulumi.String("exampletranssa"),
 //					},
 //				},
 //				Identity: &workloadssap.ThreeTierVirtualInstanceIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						exampleUserAssignedIdentity.ID(),
 //					},
 //				},
 //				Tags: pulumi.StringMap{
@@ -508,6 +508,12 @@ type ThreeTierVirtualInstanceState struct {
 
 func (ThreeTierVirtualInstanceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*threeTierVirtualInstanceState)(nil)).Elem()
+}
+
+// ThreeTierVirtualInstanceExists checks whether an existing ThreeTierVirtualInstance resource with the given ID exists.
+func ThreeTierVirtualInstanceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ThreeTierVirtualInstanceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:workloadssap/threeTierVirtualInstance:ThreeTierVirtualInstance", id, state, "", opts...)
 }
 
 type threeTierVirtualInstanceArgs struct {

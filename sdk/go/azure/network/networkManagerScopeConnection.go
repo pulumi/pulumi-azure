@@ -68,7 +68,7 @@ import (
 //			}
 //			_, err = network.NewNetworkManagerScopeConnection(ctx, "example", &network.NetworkManagerScopeConnectionArgs{
 //				Name:             pulumi.String("example-nsc"),
-//				NetworkManagerId: exampleNetworkManager.ID().ToIDOutput().ToStringOutput(),
+//				NetworkManagerId: exampleNetworkManager.ID(),
 //				TenantId:         pulumi.String(current.TenantId),
 //				TargetScopeId:    pulumi.String(alt.Id),
 //				Description:      pulumi.String("example"),
@@ -183,6 +183,12 @@ type NetworkManagerScopeConnectionState struct {
 
 func (NetworkManagerScopeConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkManagerScopeConnectionState)(nil)).Elem()
+}
+
+// NetworkManagerScopeConnectionExists checks whether an existing NetworkManagerScopeConnection resource with the given ID exists.
+func NetworkManagerScopeConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkManagerScopeConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:network/networkManagerScopeConnection:NetworkManagerScopeConnection", id, state, "", opts...)
 }
 
 type networkManagerScopeConnectionArgs struct {

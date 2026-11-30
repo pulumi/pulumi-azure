@@ -53,7 +53,7 @@ import (
 //			}
 //			_, err = postgresql.NewFlexibleServerDatabase(ctx, "example", &postgresql.FlexibleServerDatabaseArgs{
 //				Name:      pulumi.String("exampledb"),
-//				ServerId:  exampleFlexibleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId:  exampleFlexibleServer.ID(),
 //				Collation: pulumi.String("en_US.utf8"),
 //				Charset:   pulumi.String("UTF8"),
 //			})
@@ -149,6 +149,12 @@ type FlexibleServerDatabaseState struct {
 
 func (FlexibleServerDatabaseState) ElementType() reflect.Type {
 	return reflect.TypeOf((*flexibleServerDatabaseState)(nil)).Elem()
+}
+
+// FlexibleServerDatabaseExists checks whether an existing FlexibleServerDatabase resource with the given ID exists.
+func FlexibleServerDatabaseExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FlexibleServerDatabaseState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:postgresql/flexibleServerDatabase:FlexibleServerDatabase", id, state, "", opts...)
 }
 
 type flexibleServerDatabaseArgs struct {
