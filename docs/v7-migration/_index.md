@@ -4,7 +4,7 @@ meta_desc: How to upgrade from v6 to v7 of the Azure Classic provider
 layout: package
 ---
 
-Version 7 of the Azure Classic provider is based on version 5 of the Terraform AzureRM provider (v5.9.0). It removes properties that were deprecated throughout v6, renames many properties for consistency, and changes several defaults. The upstream release notes are in the [5.0 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/5.0-upgrade-guide).
+Version 7 of the Azure Classic provider is based on version 5 of the Terraform AzureRM provider (v5.15.0). It removes properties that were deprecated throughout v6, renames many properties for consistency, and changes several defaults. The upstream release notes are in the [5.0 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/5.0-upgrade-guide).
 
 This guide covers resources and data sources that still exist in v7. It does not yet cover the resources that were removed.
 
