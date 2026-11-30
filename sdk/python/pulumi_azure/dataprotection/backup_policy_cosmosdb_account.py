@@ -355,10 +355,10 @@ class BackupPolicyCosmosdbAccount(pulumi.CustomResource):
                  backup_schedule: pulumi.Input[Optional[_builtins.str]] = None,
                  data_protection_backup_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  default_retention_duration: pulumi.Input[Optional[_builtins.str]] = None,
-                 monthly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgsDict']]] = None,
+                 monthly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountMonthlyRetentionRule']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 weekly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgsDict']]] = None,
-                 yearly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountYearlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountYearlyRetentionRuleArgsDict']]] = None,
+                 weekly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountWeeklyRetentionRule']]] = None,
+                 yearly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountYearlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountYearlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountYearlyRetentionRule']]] = None,
                  __props__=None):
         """
         Manages a Data Protection (Backup Vault) Backup Policy for Cosmos DB Database Accounts.
@@ -424,12 +424,12 @@ class BackupPolicyCosmosdbAccount(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] default_retention_duration: The duration for which the default retention rule retains backups. Changing this forces a new resource to be created.
                
                > **Note:** The duration must use the ISO 8601 duration format.
-        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgsDict']] monthly_retention_rule: A `monthly_retention_rule` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountMonthlyRetentionRule']] monthly_retention_rule: A `monthly_retention_rule` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: The name of the Data Protection Backup Policy for Cosmos DB Database Accounts. Changing this forces a new resource to be created.
                
                > **Note:** The `name` must be between 3 and 150 characters, contain only letters, numbers, and hyphens, and start with a letter.
-        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgsDict']] weekly_retention_rule: A `weekly_retention_rule` block as defined below. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountYearlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountYearlyRetentionRuleArgsDict']] yearly_retention_rule: A `yearly_retention_rule` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountWeeklyRetentionRule']] weekly_retention_rule: A `weekly_retention_rule` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountYearlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountYearlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountYearlyRetentionRule']] yearly_retention_rule: A `yearly_retention_rule` block as defined below. Changing this forces a new resource to be created.
                
                > **Note:** At most one rule of each category can be configured. Rules select Full backups and are evaluated in yearly, monthly, then weekly priority order.
         """
@@ -510,10 +510,10 @@ class BackupPolicyCosmosdbAccount(pulumi.CustomResource):
                  backup_schedule: pulumi.Input[Optional[_builtins.str]] = None,
                  data_protection_backup_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  default_retention_duration: pulumi.Input[Optional[_builtins.str]] = None,
-                 monthly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgsDict']]] = None,
+                 monthly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountMonthlyRetentionRule']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 weekly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgsDict']]] = None,
-                 yearly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountYearlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountYearlyRetentionRuleArgsDict']]] = None,
+                 weekly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountWeeklyRetentionRule']]] = None,
+                 yearly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountYearlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountYearlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountYearlyRetentionRule']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -553,10 +553,10 @@ class BackupPolicyCosmosdbAccount(pulumi.CustomResource):
             data_protection_backup_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
             default_retention_duration: pulumi.Input[Optional[_builtins.str]] = None,
             incremental_backup_schedules: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            monthly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgsDict']]] = None,
+            monthly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountMonthlyRetentionRule']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            weekly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgsDict']]] = None,
-            yearly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountYearlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountYearlyRetentionRuleArgsDict']]] = None) -> 'BackupPolicyCosmosdbAccount':
+            weekly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountWeeklyRetentionRule']]] = None,
+            yearly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountYearlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountYearlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountYearlyRetentionRule']]] = None) -> 'BackupPolicyCosmosdbAccount':
         """
         Get an existing BackupPolicyCosmosdbAccount resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -575,12 +575,12 @@ class BackupPolicyCosmosdbAccount(pulumi.CustomResource):
                
                > **Note:** The duration must use the ISO 8601 duration format.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incremental_backup_schedules: A list of ISO 8601 repeating time intervals indicating the days of the week when Incremental backups are attempted.
-        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgsDict']] monthly_retention_rule: A `monthly_retention_rule` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountMonthlyRetentionRule']] monthly_retention_rule: A `monthly_retention_rule` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: The name of the Data Protection Backup Policy for Cosmos DB Database Accounts. Changing this forces a new resource to be created.
                
                > **Note:** The `name` must be between 3 and 150 characters, contain only letters, numbers, and hyphens, and start with a letter.
-        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgsDict']] weekly_retention_rule: A `weekly_retention_rule` block as defined below. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountYearlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountYearlyRetentionRuleArgsDict']] yearly_retention_rule: A `yearly_retention_rule` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountWeeklyRetentionRule']] weekly_retention_rule: A `weekly_retention_rule` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['BackupPolicyCosmosdbAccountYearlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountYearlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountYearlyRetentionRule']] yearly_retention_rule: A `yearly_retention_rule` block as defined below. Changing this forces a new resource to be created.
                
                > **Note:** At most one rule of each category can be configured. Rules select Full backups and are evaluated in yearly, monthly, then weekly priority order.
         """
@@ -598,6 +598,30 @@ class BackupPolicyCosmosdbAccount(pulumi.CustomResource):
         __props__.__dict__["weekly_retention_rule"] = weekly_retention_rule
         __props__.__dict__["yearly_retention_rule"] = yearly_retention_rule
         return BackupPolicyCosmosdbAccount(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            backup_frequency: pulumi.Input[Optional[_builtins.str]] = None,
+            backup_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+            data_protection_backup_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
+            default_retention_duration: pulumi.Input[Optional[_builtins.str]] = None,
+            incremental_backup_schedules: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            monthly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountMonthlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountMonthlyRetentionRule']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            weekly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountWeeklyRetentionRule']]] = None,
+            yearly_retention_rule: pulumi.Input[Optional[Union['BackupPolicyCosmosdbAccountYearlyRetentionRuleArgs', 'BackupPolicyCosmosdbAccountYearlyRetentionRuleArgsDict', 'outputs.BackupPolicyCosmosdbAccountYearlyRetentionRule']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["backupFrequency"] = backup_frequency
+        __props__["backupSchedule"] = backup_schedule
+        __props__["dataProtectionBackupVaultId"] = data_protection_backup_vault_id
+        __props__["defaultRetentionDuration"] = default_retention_duration
+        __props__["incrementalBackupSchedules"] = incremental_backup_schedules
+        __props__["monthlyRetentionRule"] = monthly_retention_rule
+        __props__["name"] = name
+        __props__["weeklyRetentionRule"] = weekly_retention_rule
+        __props__["yearlyRetentionRule"] = yearly_retention_rule
+        return pulumi.runtime.exists_resource(None, 'azure:dataprotection/backupPolicyCosmosdbAccount:BackupPolicyCosmosdbAccount', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="backupFrequency")

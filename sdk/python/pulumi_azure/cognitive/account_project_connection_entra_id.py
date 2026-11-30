@@ -450,6 +450,24 @@ class AccountProjectConnectionEntraId(pulumi.CustomResource):
         __props__.__dict__["target"] = target
         return AccountProjectConnectionEntraId(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            authentication_type: pulumi.Input[Optional[_builtins.str]] = None,
+            category: pulumi.Input[Optional[_builtins.str]] = None,
+            cognitive_account_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            target: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["authenticationType"] = authentication_type
+        __props__["category"] = category
+        __props__["cognitiveAccountProjectId"] = cognitive_account_project_id
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["target"] = target
+        return pulumi.runtime.exists_resource(None, 'azure:cognitive/accountProjectConnectionEntraId:AccountProjectConnectionEntraId', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="authenticationType")
     def authentication_type(self) -> pulumi.Output[_builtins.str]:

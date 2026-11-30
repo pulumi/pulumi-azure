@@ -59,7 +59,7 @@ import (
 //				return err
 //			}
 //			_, err = mssql.NewServerExtendedAuditingPolicy(ctx, "example", &mssql.ServerExtendedAuditingPolicyArgs{
-//				ServerId:                           exampleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId:                           exampleServer.ID(),
 //				BlobStorageEndpoint:                exampleAccount.PrimaryBlobEndpoint,
 //				StorageAccountAccessKey:            exampleAccount.PrimaryAccessKey,
 //				StorageAccountAccessKeyIsSecondary: pulumi.Bool(false),
@@ -195,7 +195,7 @@ import (
 //						pulumi.String("127.0.0.1"),
 //					},
 //					VirtualNetworkSubnetIds: pulumi.StringArray{
-//						exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//						exampleSubnet.ID(),
 //					},
 //					Bypasses: pulumi.StringArray{
 //						pulumi.String("AzureServices"),
@@ -210,7 +210,7 @@ import (
 //			}
 //			_, err = mssql.NewServerExtendedAuditingPolicy(ctx, "example", &mssql.ServerExtendedAuditingPolicyArgs{
 //				BlobStorageEndpoint:          exampleAccount.PrimaryBlobEndpoint,
-//				ServerId:                     exampleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId:                     exampleServer.ID(),
 //				RetentionInDays:              pulumi.Int(6),
 //				LogMonitoringEnabled:         pulumi.Bool(false),
 //				StorageAccountSubscriptionId: pulumi.Any(primaryAzurermSubscription.SubscriptionId),
@@ -356,6 +356,12 @@ type ServerExtendedAuditingPolicyState struct {
 
 func (ServerExtendedAuditingPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serverExtendedAuditingPolicyState)(nil)).Elem()
+}
+
+// ServerExtendedAuditingPolicyExists checks whether an existing ServerExtendedAuditingPolicy resource with the given ID exists.
+func ServerExtendedAuditingPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServerExtendedAuditingPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/serverExtendedAuditingPolicy:ServerExtendedAuditingPolicy", id, state, "", opts...)
 }
 
 type serverExtendedAuditingPolicyArgs struct {

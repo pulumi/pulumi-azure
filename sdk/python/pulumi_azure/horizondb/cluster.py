@@ -601,13 +601,13 @@ class Cluster(pulumi.CustomResource):
                  administrator_password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_retention_in_days: pulumi.Input[Optional[_builtins.int]] = None,
                  geo_redundant_backup_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 identity: pulumi.Input[Optional[Union['ClusterIdentityArgs', 'ClusterIdentityArgsDict']]] = None,
+                 identity: pulumi.Input[Optional[Union['ClusterIdentityArgs', 'ClusterIdentityArgsDict', 'outputs.ClusterIdentity']]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 point_in_time_restore: pulumi.Input[Optional[Union['ClusterPointInTimeRestoreArgs', 'ClusterPointInTimeRestoreArgsDict']]] = None,
+                 point_in_time_restore: pulumi.Input[Optional[Union['ClusterPointInTimeRestoreArgs', 'ClusterPointInTimeRestoreArgsDict', 'outputs.ClusterPointInTimeRestore']]] = None,
                  postgresql_version: pulumi.Input[Optional[_builtins.str]] = None,
                  public_network_access: pulumi.Input[Optional[_builtins.str]] = None,
-                 read_write_pool: pulumi.Input[Optional[Union['ClusterReadWritePoolArgs', 'ClusterReadWritePoolArgsDict']]] = None,
+                 read_write_pool: pulumi.Input[Optional[Union['ClusterReadWritePoolArgs', 'ClusterReadWritePoolArgsDict', 'outputs.ClusterReadWritePool']]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -678,12 +678,12 @@ class Cluster(pulumi.CustomResource):
                
                > **Note:** Removing this argument from an existing configuration resets the retention period to `7` days.
         :param pulumi.Input[_builtins.bool] geo_redundant_backup_enabled: Whether `geo redundant backup` is enabled. Defaults to `false`. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['ClusterIdentityArgs', 'ClusterIdentityArgsDict']] identity: An `identity` block as defined below.
+        :param pulumi.Input[Union['ClusterIdentityArgs', 'ClusterIdentityArgsDict', 'outputs.ClusterIdentity']] identity: An `identity` block as defined below.
         :param pulumi.Input[_builtins.str] location: The Azure Region where the HorizonDB Cluster should exist. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: The name of the HorizonDB Cluster. Changing this forces a new resource to be created.
                
                > **Note:** The name must contain between 1 and 63 lowercase letters, numbers, or hyphens and must start and end with a letter or number.
-        :param pulumi.Input[Union['ClusterPointInTimeRestoreArgs', 'ClusterPointInTimeRestoreArgsDict']] point_in_time_restore: A `point_in_time_restore` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['ClusterPointInTimeRestoreArgs', 'ClusterPointInTimeRestoreArgsDict', 'outputs.ClusterPointInTimeRestore']] point_in_time_restore: A `point_in_time_restore` block as defined below. Changing this forces a new resource to be created.
                
                > **Note:** Specifying this block creates the Cluster by restoring a backup. Otherwise, a new Cluster is created.
                
@@ -692,7 +692,7 @@ class Cluster(pulumi.CustomResource):
                
                > **Note:** `postgresql_version` is required when `point_in_time_restore` is not specified and conflicts with `point_in_time_restore`. For restored Clusters, the version is obtained from the source backup and exported by this resource.
         :param pulumi.Input[_builtins.str] public_network_access: The public network access setting for the HorizonDB Cluster. Possible values are `Disabled` and `Enabled`. Defaults to `Disabled`.
-        :param pulumi.Input[Union['ClusterReadWritePoolArgs', 'ClusterReadWritePoolArgsDict']] read_write_pool: A `read_write_pool` block as defined below.
+        :param pulumi.Input[Union['ClusterReadWritePoolArgs', 'ClusterReadWritePoolArgsDict', 'outputs.ClusterReadWritePool']] read_write_pool: A `read_write_pool` block as defined below.
                
                > **Note:** Refresh and import resolve the read/write Pool using the Cluster's `readWritePool.designatedPoolResourceId`, even if the Pool was created outside Terraform. They fail if the designation is missing or the designated Pool cannot be retrieved. The block cannot be omitted or removed from configuration. Do not manage the same Pool's compute configuration through another resource or deployment.
                
@@ -779,13 +779,13 @@ class Cluster(pulumi.CustomResource):
                  administrator_password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_retention_in_days: pulumi.Input[Optional[_builtins.int]] = None,
                  geo_redundant_backup_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 identity: pulumi.Input[Optional[Union['ClusterIdentityArgs', 'ClusterIdentityArgsDict']]] = None,
+                 identity: pulumi.Input[Optional[Union['ClusterIdentityArgs', 'ClusterIdentityArgsDict', 'outputs.ClusterIdentity']]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 point_in_time_restore: pulumi.Input[Optional[Union['ClusterPointInTimeRestoreArgs', 'ClusterPointInTimeRestoreArgsDict']]] = None,
+                 point_in_time_restore: pulumi.Input[Optional[Union['ClusterPointInTimeRestoreArgs', 'ClusterPointInTimeRestoreArgsDict', 'outputs.ClusterPointInTimeRestore']]] = None,
                  postgresql_version: pulumi.Input[Optional[_builtins.str]] = None,
                  public_network_access: pulumi.Input[Optional[_builtins.str]] = None,
-                 read_write_pool: pulumi.Input[Optional[Union['ClusterReadWritePoolArgs', 'ClusterReadWritePoolArgsDict']]] = None,
+                 read_write_pool: pulumi.Input[Optional[Union['ClusterReadWritePoolArgs', 'ClusterReadWritePoolArgsDict', 'outputs.ClusterReadWritePool']]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -836,13 +836,13 @@ class Cluster(pulumi.CustomResource):
             administrator_password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             backup_retention_in_days: pulumi.Input[Optional[_builtins.int]] = None,
             geo_redundant_backup_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            identity: pulumi.Input[Optional[Union['ClusterIdentityArgs', 'ClusterIdentityArgsDict']]] = None,
+            identity: pulumi.Input[Optional[Union['ClusterIdentityArgs', 'ClusterIdentityArgsDict', 'outputs.ClusterIdentity']]] = None,
             location: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            point_in_time_restore: pulumi.Input[Optional[Union['ClusterPointInTimeRestoreArgs', 'ClusterPointInTimeRestoreArgsDict']]] = None,
+            point_in_time_restore: pulumi.Input[Optional[Union['ClusterPointInTimeRestoreArgs', 'ClusterPointInTimeRestoreArgsDict', 'outputs.ClusterPointInTimeRestore']]] = None,
             postgresql_version: pulumi.Input[Optional[_builtins.str]] = None,
             public_network_access: pulumi.Input[Optional[_builtins.str]] = None,
-            read_write_pool: pulumi.Input[Optional[Union['ClusterReadWritePoolArgs', 'ClusterReadWritePoolArgsDict']]] = None,
+            read_write_pool: pulumi.Input[Optional[Union['ClusterReadWritePoolArgs', 'ClusterReadWritePoolArgsDict', 'outputs.ClusterReadWritePool']]] = None,
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'Cluster':
         """
@@ -865,12 +865,12 @@ class Cluster(pulumi.CustomResource):
                
                > **Note:** Removing this argument from an existing configuration resets the retention period to `7` days.
         :param pulumi.Input[_builtins.bool] geo_redundant_backup_enabled: Whether `geo redundant backup` is enabled. Defaults to `false`. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['ClusterIdentityArgs', 'ClusterIdentityArgsDict']] identity: An `identity` block as defined below.
+        :param pulumi.Input[Union['ClusterIdentityArgs', 'ClusterIdentityArgsDict', 'outputs.ClusterIdentity']] identity: An `identity` block as defined below.
         :param pulumi.Input[_builtins.str] location: The Azure Region where the HorizonDB Cluster should exist. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: The name of the HorizonDB Cluster. Changing this forces a new resource to be created.
                
                > **Note:** The name must contain between 1 and 63 lowercase letters, numbers, or hyphens and must start and end with a letter or number.
-        :param pulumi.Input[Union['ClusterPointInTimeRestoreArgs', 'ClusterPointInTimeRestoreArgsDict']] point_in_time_restore: A `point_in_time_restore` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['ClusterPointInTimeRestoreArgs', 'ClusterPointInTimeRestoreArgsDict', 'outputs.ClusterPointInTimeRestore']] point_in_time_restore: A `point_in_time_restore` block as defined below. Changing this forces a new resource to be created.
                
                > **Note:** Specifying this block creates the Cluster by restoring a backup. Otherwise, a new Cluster is created.
                
@@ -879,7 +879,7 @@ class Cluster(pulumi.CustomResource):
                
                > **Note:** `postgresql_version` is required when `point_in_time_restore` is not specified and conflicts with `point_in_time_restore`. For restored Clusters, the version is obtained from the source backup and exported by this resource.
         :param pulumi.Input[_builtins.str] public_network_access: The public network access setting for the HorizonDB Cluster. Possible values are `Disabled` and `Enabled`. Defaults to `Disabled`.
-        :param pulumi.Input[Union['ClusterReadWritePoolArgs', 'ClusterReadWritePoolArgsDict']] read_write_pool: A `read_write_pool` block as defined below.
+        :param pulumi.Input[Union['ClusterReadWritePoolArgs', 'ClusterReadWritePoolArgsDict', 'outputs.ClusterReadWritePool']] read_write_pool: A `read_write_pool` block as defined below.
                
                > **Note:** Refresh and import resolve the read/write Pool using the Cluster's `readWritePool.designatedPoolResourceId`, even if the Pool was created outside Terraform. They fail if the designation is missing or the designated Pool cannot be retrieved. The block cannot be omitted or removed from configuration. Do not manage the same Pool's compute configuration through another resource or deployment.
                
@@ -907,6 +907,42 @@ class Cluster(pulumi.CustomResource):
         __props__.__dict__["resource_group_name"] = resource_group_name
         __props__.__dict__["tags"] = tags
         return Cluster(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            administrator_login: pulumi.Input[Optional[_builtins.str]] = None,
+            administrator_password: pulumi.Input[Optional[_builtins.str]] = None,
+            administrator_password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            administrator_password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+            backup_retention_in_days: pulumi.Input[Optional[_builtins.int]] = None,
+            geo_redundant_backup_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            identity: pulumi.Input[Optional[Union['ClusterIdentityArgs', 'ClusterIdentityArgsDict', 'outputs.ClusterIdentity']]] = None,
+            location: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            point_in_time_restore: pulumi.Input[Optional[Union['ClusterPointInTimeRestoreArgs', 'ClusterPointInTimeRestoreArgsDict', 'outputs.ClusterPointInTimeRestore']]] = None,
+            postgresql_version: pulumi.Input[Optional[_builtins.str]] = None,
+            public_network_access: pulumi.Input[Optional[_builtins.str]] = None,
+            read_write_pool: pulumi.Input[Optional[Union['ClusterReadWritePoolArgs', 'ClusterReadWritePoolArgsDict', 'outputs.ClusterReadWritePool']]] = None,
+            resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
+            tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["administratorLogin"] = administrator_login
+        __props__["administratorPassword"] = administrator_password
+        __props__["administratorPasswordWo"] = administrator_password_wo
+        __props__["administratorPasswordWoVersion"] = administrator_password_wo_version
+        __props__["backupRetentionInDays"] = backup_retention_in_days
+        __props__["geoRedundantBackupEnabled"] = geo_redundant_backup_enabled
+        __props__["identity"] = identity
+        __props__["location"] = location
+        __props__["name"] = name
+        __props__["pointInTimeRestore"] = point_in_time_restore
+        __props__["postgresqlVersion"] = postgresql_version
+        __props__["publicNetworkAccess"] = public_network_access
+        __props__["readWritePool"] = read_write_pool
+        __props__["resourceGroupName"] = resource_group_name
+        __props__["tags"] = tags
+        return pulumi.runtime.exists_resource(None, 'azure:horizondb/cluster:Cluster', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="administratorLogin")

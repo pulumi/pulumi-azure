@@ -60,8 +60,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeFile, err := std.File(ctx, map[string]string{
-//				"input": "~/.ssh/id_rsa.pub",
+//			invokeFile, err := std.File(ctx, &std.FileArgs{
+//				Input: "~/.ssh/id_rsa.pub",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -73,8 +73,8 @@ import (
 //				Location:            example.Location,
 //				Size:                pulumi.String("Standard_DS2"),
 //				Username:            pulumi.String("exampleuser99"),
-//				SshKey:              invokeFile.Result.(pulumi.String),
-//				LabVirtualNetworkId: exampleVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				SshKey:              pulumi.String(invokeFile.Result),
+//				LabVirtualNetworkId: exampleVirtualNetwork.ID(),
 //				LabSubnetName:       exampleVirtualNetwork.Subnet.Name(),
 //				StorageType:         pulumi.String("Premium"),
 //				Notes:               pulumi.String("Some notes about this Virtual Machine."),
@@ -313,6 +313,12 @@ type LinuxVirtualMachineState struct {
 
 func (LinuxVirtualMachineState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linuxVirtualMachineState)(nil)).Elem()
+}
+
+// LinuxVirtualMachineExists checks whether an existing LinuxVirtualMachine resource with the given ID exists.
+func LinuxVirtualMachineExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinuxVirtualMachineState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:devtest/linuxVirtualMachine:LinuxVirtualMachine", id, state, "", opts...)
 }
 
 type linuxVirtualMachineArgs struct {

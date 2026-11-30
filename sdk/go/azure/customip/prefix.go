@@ -96,20 +96,16 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeCidrsubnet, err := std.Cidrsubnet(ctx, map[string]interface{}{
-//				"input":   global.Cidr,
-//				"newbits": 16,
-//				"netnum":  1,
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
 //			_, err = customip.NewPrefix(ctx, "regional", &customip.PrefixArgs{
 //				Name:                   pulumi.String("example-Regional-CustomIPPrefix"),
 //				Location:               pulumi.Any(test.Location),
 //				ResourceGroupName:      pulumi.Any(test.Name),
-//				ParentCustomIpPrefixId: global.ID().ToIDOutput().ToStringOutput(),
-//				Cidr:                   invokeCidrsubnet.Result.(pulumi.String),
+//				ParentCustomIpPrefixId: global.ID(),
+//				Cidr: std.CidrsubnetOutput(ctx, std.CidrsubnetOutputArgs{
+//					Input:   global.Cidr,
+//					Newbits: pulumi.Int(16),
+//					Netnum:  pulumi.Int(1),
+//				}, nil).Result(),
 //				Zones: pulumi.StringArray{
 //					pulumi.String("1"),
 //				},
@@ -262,6 +258,12 @@ type PrefixState struct {
 
 func (PrefixState) ElementType() reflect.Type {
 	return reflect.TypeOf((*prefixState)(nil)).Elem()
+}
+
+// PrefixExists checks whether an existing Prefix resource with the given ID exists.
+func PrefixExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PrefixState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:customip/prefix:Prefix", id, state, "", opts...)
 }
 
 type prefixArgs struct {

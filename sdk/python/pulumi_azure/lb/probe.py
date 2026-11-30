@@ -571,6 +571,7 @@ class Probe(pulumi.CustomResource):
             load_balancer_rules: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             loadbalancer_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            no_healthy_backends_behavior: pulumi.Input[Optional[_builtins.str]] = None,
             number_of_probes: pulumi.Input[Optional[_builtins.int]] = None,
             port: pulumi.Input[Optional[_builtins.int]] = None,
             probe_threshold: pulumi.Input[Optional[_builtins.int]] = None,
@@ -581,6 +582,7 @@ class Probe(pulumi.CustomResource):
         __props__["loadBalancerRules"] = load_balancer_rules
         __props__["loadbalancerId"] = loadbalancer_id
         __props__["name"] = name
+        __props__["noHealthyBackendsBehavior"] = no_healthy_backends_behavior
         __props__["numberOfProbes"] = number_of_probes
         __props__["port"] = port
         __props__["probeThreshold"] = probe_threshold

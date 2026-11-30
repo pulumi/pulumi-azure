@@ -46,6 +46,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.appservice.CustomHostnameBinding;
  * import com.pulumi.azure.appservice.CustomHostnameBindingArgs;
  * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.std.inputs.JoinArgs;
  * import com.pulumi.azure.appservice.ManagedCertificate;
  * import com.pulumi.azure.appservice.ManagedCertificateArgs;
  * import com.pulumi.azure.appservice.CertificateBinding;
@@ -111,12 +112,12 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleCustomHostnameBinding = new CustomHostnameBinding("exampleCustomHostnameBinding", CustomHostnameBindingArgs.builder()
- *             .hostname(StdFunctions.join(Map.ofEntries(
- *                 Map.entry("separator", "."),
- *                 Map.entry("input", Arrays.asList(                
+ *             .hostname(StdFunctions.join(JoinArgs.builder()
+ *                 .separator(".")
+ *                 .input(                
  *                     exampleCNameRecord.name(),
- *                     exampleCNameRecord.zoneName()))
- *             )).get("result"))
+ *                     exampleCNameRecord.zoneName())
+ *                 .build()).applyValue(_invoke -> _invoke.result()))
  *             .appServiceName(exampleAppService.get("name"))
  *             .resourceGroupName(exampleResourceGroup.name())
  *             .build());

@@ -45,6 +45,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.keyvault.CertificateArgs;
  * import com.pulumi.azure.keyvault.inputs.CertificateCertificateArgs;
  * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.std.inputs.Filebase64Args;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -121,7 +122,9 @@ import javax.annotation.Nullable;
  *             .name("imported-cert")
  *             .keyVaultId(exampleKeyVault.id())
  *             .certificate(CertificateCertificateArgs.builder()
- *                 .contents(StdFunctions.filebase64(Map.of("input", "certificate-to-import.pfx")).get("result"))
+ *                 .contents(StdFunctions.filebase64(Filebase64Args.builder()
+ *                     .input("certificate-to-import.pfx")
+ *                     .build()).result())
  *                 .password("")
  *                 .build())
  *             .build());
@@ -288,10 +291,11 @@ import javax.annotation.Nullable;
  * $ pulumi import azure:keyvault/certifiate:Certifiate example &#34;https://example-keyvault.vault.azure.net/certificates/example/fdf067c93bbb4b22bff4d8b7a9a56217&#34;
  * ```
  * 
- * @deprecated azure.keyvault.Certifiate has been deprecated in favor of azure.keyvault.Certificate
+ * @deprecated
+ * azure.keyvault.Certifiate has been deprecated in favor of azure.keyvault.Certificate
  * 
  */
-@Deprecated
+@Deprecated /* azure.keyvault.Certifiate has been deprecated in favor of azure.keyvault.Certificate */
 @ResourceType(type="azure:keyvault/certifiate:Certifiate")
 public class Certifiate extends com.pulumi.resources.CustomResource {
     /**

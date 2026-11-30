@@ -57,8 +57,8 @@ import (
 //			}
 //			_, err = privatedns.NewZoneVirtualNetworkLink(ctx, "example", &privatedns.ZoneVirtualNetworkLinkArgs{
 //				Name:             pulumi.String("test"),
-//				PrivateDnsZoneId: exampleZone.ID().ToIDOutput().ToStringOutput(),
-//				VirtualNetworkId: exampleVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				PrivateDnsZoneId: exampleZone.ID(),
+//				VirtualNetworkId: exampleVirtualNetwork.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -167,6 +167,12 @@ type ZoneVirtualNetworkLinkState struct {
 
 func (ZoneVirtualNetworkLinkState) ElementType() reflect.Type {
 	return reflect.TypeOf((*zoneVirtualNetworkLinkState)(nil)).Elem()
+}
+
+// ZoneVirtualNetworkLinkExists checks whether an existing ZoneVirtualNetworkLink resource with the given ID exists.
+func ZoneVirtualNetworkLinkExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ZoneVirtualNetworkLinkState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:privatedns/zoneVirtualNetworkLink:ZoneVirtualNetworkLink", id, state, "", opts...)
 }
 
 type zoneVirtualNetworkLinkArgs struct {

@@ -39,7 +39,7 @@ import * as utilities from "../utilities";
  *     apiManagementId: exampleService.id,
  *     xmlContent: std.file({
  *         input: "example.xml",
- *     }).result,
+ *     }).then(invoke => invoke.result),
  * });
  * ```
  *

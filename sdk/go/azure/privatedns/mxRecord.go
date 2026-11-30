@@ -45,7 +45,7 @@ import (
 //			}
 //			_, err = privatedns.NewMxRecord(ctx, "example", &privatedns.MxRecordArgs{
 //				Name:             pulumi.String("example"),
-//				PrivateDnsZoneId: exampleZone.ID().ToIDOutput().ToStringOutput(),
+//				PrivateDnsZoneId: exampleZone.ID(),
 //				Ttl:              pulumi.Int(300),
 //				Records: privatedns.MxRecordRecordArray{
 //					&privatedns.MxRecordRecordArgs{

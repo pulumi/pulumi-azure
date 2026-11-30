@@ -96,10 +96,11 @@ import javax.annotation.Nullable;
  * $ pulumi import azure:eventhub/eventHubConsumerGroup:EventHubConsumerGroup consumerGroup1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.EventHub/namespaces/namespace1/eventhubs/eventhub1/consumerGroups/consumerGroup1
  * ```
  * 
- * @deprecated azure.eventhub.EventHubConsumerGroup has been deprecated in favor of azure.eventhub.ConsumerGroup
+ * @deprecated
+ * azure.eventhub.EventHubConsumerGroup has been deprecated in favor of azure.eventhub.ConsumerGroup
  * 
  */
-@Deprecated
+@Deprecated /* azure.eventhub.EventHubConsumerGroup has been deprecated in favor of azure.eventhub.ConsumerGroup */
 @ResourceType(type="azure:eventhub/eventHubConsumerGroup:EventHubConsumerGroup")
 public class EventHubConsumerGroup extends com.pulumi.resources.CustomResource {
     /**

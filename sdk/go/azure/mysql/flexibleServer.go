@@ -85,8 +85,8 @@ import (
 //			}
 //			exampleZoneVirtualNetworkLink, err := privatedns.NewZoneVirtualNetworkLink(ctx, "example", &privatedns.ZoneVirtualNetworkLinkArgs{
 //				Name:             pulumi.String("exampleVnetZone.com"),
-//				PrivateDnsZoneId: exampleZone.ID().ToIDOutput().ToStringOutput(),
-//				VirtualNetworkId: exampleVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				PrivateDnsZoneId: exampleZone.ID(),
+//				VirtualNetworkId: exampleVirtualNetwork.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -98,8 +98,8 @@ import (
 //				AdministratorLogin:    pulumi.String("psqladmin"),
 //				AdministratorPassword: pulumi.String("H@Sh1CoR3!"),
 //				BackupRetentionDays:   pulumi.Int(7),
-//				DelegatedSubnetId:     exampleSubnet.ID().ToIDOutput().ToStringOutput(),
-//				PrivateDnsZoneId:      exampleZone.ID().ToIDOutput().ToStringOutput(),
+//				DelegatedSubnetId:     exampleSubnet.ID(),
+//				PrivateDnsZoneId:      exampleZone.ID(),
 //				SkuName:               pulumi.String("GP_Standard_D2ds_v4"),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleZoneVirtualNetworkLink,
@@ -407,6 +407,12 @@ type FlexibleServerState struct {
 
 func (FlexibleServerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*flexibleServerState)(nil)).Elem()
+}
+
+// FlexibleServerExists checks whether an existing FlexibleServer resource with the given ID exists.
+func FlexibleServerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FlexibleServerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mysql/flexibleServer:FlexibleServer", id, state, "", opts...)
 }
 
 type flexibleServerArgs struct {

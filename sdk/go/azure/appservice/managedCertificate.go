@@ -94,18 +94,14 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeJoin, err := std.Join(ctx, map[string]interface{}{
-//				"separator": ".",
-//				"input": pulumi.StringArray{
-//					exampleCNameRecord.Name,
-//					exampleCNameRecord.ZoneName,
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
 //			exampleCustomHostnameBinding, err := appservice.NewCustomHostnameBinding(ctx, "example", &appservice.CustomHostnameBindingArgs{
-//				Hostname:          invokeJoin.Result.(pulumi.String),
+//				Hostname: std.JoinOutput(ctx, std.JoinOutputArgs{
+//					Separator: pulumi.String("."),
+//					Input: pulumi.StringArray{
+//						exampleCNameRecord.Name,
+//						exampleCNameRecord.ZoneName,
+//					},
+//				}, nil).Result(),
 //				AppServiceName:    exampleAppService.Name,
 //				ResourceGroupName: exampleResourceGroup.Name,
 //			})
@@ -113,14 +109,14 @@ import (
 //				return err
 //			}
 //			exampleManagedCertificate, err := appservice.NewManagedCertificate(ctx, "example", &appservice.ManagedCertificateArgs{
-//				CustomHostnameBindingId: exampleCustomHostnameBinding.ID().ToIDOutput().ToStringOutput(),
+//				CustomHostnameBindingId: exampleCustomHostnameBinding.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = appservice.NewCertificateBinding(ctx, "example", &appservice.CertificateBindingArgs{
-//				HostnameBindingId: exampleCustomHostnameBinding.ID().ToIDOutput().ToStringOutput(),
-//				CertificateId:     exampleManagedCertificate.ID().ToIDOutput().ToStringOutput(),
+//				HostnameBindingId: exampleCustomHostnameBinding.ID(),
+//				CertificateId:     exampleManagedCertificate.ID(),
 //				SslState:          pulumi.String("SniEnabled"),
 //			})
 //			if err != nil {
@@ -251,6 +247,12 @@ type ManagedCertificateState struct {
 
 func (ManagedCertificateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedCertificateState)(nil)).Elem()
+}
+
+// ManagedCertificateExists checks whether an existing ManagedCertificate resource with the given ID exists.
+func ManagedCertificateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedCertificateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/managedCertificate:ManagedCertificate", id, state, "", opts...)
 }
 
 type managedCertificateArgs struct {

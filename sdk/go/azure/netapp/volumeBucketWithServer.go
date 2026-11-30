@@ -150,8 +150,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeBase64encode, err := std.Base64encode(ctx, map[string]string{
-//				"input": fmt.Sprintf("%v%v", bucketSelfSignedCert.CertPem, bucket.PrivateKeyPem),
+//			invokeBase64encode, err := std.Base64encode(ctx, &std.Base64encodeArgs{
+//				Input: fmt.Sprintf("%v%v", bucketSelfSignedCert.CertPem, bucket.PrivateKeyPem),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -165,7 +165,7 @@ import (
 //				},
 //				Server: &netapp.VolumeBucketWithServerServerArgs{
 //					Fqdn:           pulumi.String("example-bucket.example.internal"),
-//					CertificatePem: invokeBase64encode.Result.(pulumi.String),
+//					CertificatePem: pulumi.String(invokeBase64encode.Result),
 //				},
 //			})
 //			if err != nil {

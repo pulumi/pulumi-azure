@@ -666,8 +666,8 @@ class Subnet(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  address_prefixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  default_outbound_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 delegations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetDelegationArgs', 'SubnetDelegationArgsDict']]]]] = None,
-                 ip_address_pool: pulumi.Input[Optional[Union['SubnetIpAddressPoolArgs', 'SubnetIpAddressPoolArgsDict']]] = None,
+                 delegations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetDelegationArgs', 'SubnetDelegationArgsDict', 'outputs.SubnetDelegation']]]]] = None,
+                 ip_address_pool: pulumi.Input[Optional[Union['SubnetIpAddressPoolArgs', 'SubnetIpAddressPoolArgsDict', 'outputs.SubnetIpAddressPool']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_security_group_id_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  network_security_group_id_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
@@ -677,7 +677,7 @@ class Subnet(pulumi.CustomResource):
                  route_table_id_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  route_table_id_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  service_endpoint_policy_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 service_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetServiceEndpointArgs', 'SubnetServiceEndpointArgsDict']]]]] = None,
+                 service_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetServiceEndpointArgs', 'SubnetServiceEndpointArgsDict', 'outputs.SubnetServiceEndpoint']]]]] = None,
                  sharing_scope: pulumi.Input[Optional[_builtins.str]] = None,
                  virtual_network_name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -741,8 +741,8 @@ class Subnet(pulumi.CustomResource):
                
                > **Note:** Exactly one of `address_prefixes` or `ip_address_pool` must be specified.
         :param pulumi.Input[_builtins.bool] default_outbound_access_enabled: Enable default outbound access to the internet for the subnet. Defaults to `true`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SubnetDelegationArgs', 'SubnetDelegationArgsDict']]]] delegations: One or more `delegation` blocks as defined below.
-        :param pulumi.Input[Union['SubnetIpAddressPoolArgs', 'SubnetIpAddressPoolArgsDict']] ip_address_pool: An `ip_address_pool` block as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SubnetDelegationArgs', 'SubnetDelegationArgsDict', 'outputs.SubnetDelegation']]]] delegations: One or more `delegation` blocks as defined below.
+        :param pulumi.Input[Union['SubnetIpAddressPoolArgs', 'SubnetIpAddressPoolArgsDict', 'outputs.SubnetIpAddressPool']] ip_address_pool: An `ip_address_pool` block as defined below.
                
                > **Note:** Exactly one of `address_prefixes` or `ip_address_pool` must be specified.
         :param pulumi.Input[_builtins.str] name: The name of the subnet. Changing this forces a new resource to be created.
@@ -768,7 +768,7 @@ class Subnet(pulumi.CustomResource):
                > **Note:** This property is only meant for environments where Azure Policy requires Route Tables to be specified during Subnet creation/update. It is recommended to use the `network.SubnetRouteTableAssociation` resource instead.
         :param pulumi.Input[_builtins.int] route_table_id_wo_version: An integer that must be incremented whenever `route_table_id_wo` is updated. Required if `route_table_id_wo` is specified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_endpoint_policy_ids: The list of IDs of Service Endpoint Policies to associate with the subnet.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SubnetServiceEndpointArgs', 'SubnetServiceEndpointArgsDict']]]] service_endpoints: A `service_endpoint` block as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SubnetServiceEndpointArgs', 'SubnetServiceEndpointArgsDict', 'outputs.SubnetServiceEndpoint']]]] service_endpoints: A `service_endpoint` block as defined below.
         :param pulumi.Input[_builtins.str] sharing_scope: The sharing scope of the subnet. Possible value is `Tenant`.
                
                > **Note:** This property cannot be set if `default_outbound_access_enabled` is set to `true`.
@@ -853,8 +853,8 @@ class Subnet(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  address_prefixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  default_outbound_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 delegations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetDelegationArgs', 'SubnetDelegationArgsDict']]]]] = None,
-                 ip_address_pool: pulumi.Input[Optional[Union['SubnetIpAddressPoolArgs', 'SubnetIpAddressPoolArgsDict']]] = None,
+                 delegations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetDelegationArgs', 'SubnetDelegationArgsDict', 'outputs.SubnetDelegation']]]]] = None,
+                 ip_address_pool: pulumi.Input[Optional[Union['SubnetIpAddressPoolArgs', 'SubnetIpAddressPoolArgsDict', 'outputs.SubnetIpAddressPool']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_security_group_id_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  network_security_group_id_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
@@ -864,7 +864,7 @@ class Subnet(pulumi.CustomResource):
                  route_table_id_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  route_table_id_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  service_endpoint_policy_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 service_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetServiceEndpointArgs', 'SubnetServiceEndpointArgsDict']]]]] = None,
+                 service_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetServiceEndpointArgs', 'SubnetServiceEndpointArgsDict', 'outputs.SubnetServiceEndpoint']]]]] = None,
                  sharing_scope: pulumi.Input[Optional[_builtins.str]] = None,
                  virtual_network_name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -912,8 +912,8 @@ class Subnet(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             address_prefixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             default_outbound_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            delegations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetDelegationArgs', 'SubnetDelegationArgsDict']]]]] = None,
-            ip_address_pool: pulumi.Input[Optional[Union['SubnetIpAddressPoolArgs', 'SubnetIpAddressPoolArgsDict']]] = None,
+            delegations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetDelegationArgs', 'SubnetDelegationArgsDict', 'outputs.SubnetDelegation']]]]] = None,
+            ip_address_pool: pulumi.Input[Optional[Union['SubnetIpAddressPoolArgs', 'SubnetIpAddressPoolArgsDict', 'outputs.SubnetIpAddressPool']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             network_security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             network_security_group_id_wo: pulumi.Input[Optional[_builtins.str]] = None,
@@ -925,7 +925,7 @@ class Subnet(pulumi.CustomResource):
             route_table_id_wo: pulumi.Input[Optional[_builtins.str]] = None,
             route_table_id_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             service_endpoint_policy_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            service_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetServiceEndpointArgs', 'SubnetServiceEndpointArgsDict']]]]] = None,
+            service_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetServiceEndpointArgs', 'SubnetServiceEndpointArgsDict', 'outputs.SubnetServiceEndpoint']]]]] = None,
             sharing_scope: pulumi.Input[Optional[_builtins.str]] = None,
             virtual_network_name: pulumi.Input[Optional[_builtins.str]] = None) -> 'Subnet':
         """
@@ -939,8 +939,8 @@ class Subnet(pulumi.CustomResource):
                
                > **Note:** Exactly one of `address_prefixes` or `ip_address_pool` must be specified.
         :param pulumi.Input[_builtins.bool] default_outbound_access_enabled: Enable default outbound access to the internet for the subnet. Defaults to `true`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SubnetDelegationArgs', 'SubnetDelegationArgsDict']]]] delegations: One or more `delegation` blocks as defined below.
-        :param pulumi.Input[Union['SubnetIpAddressPoolArgs', 'SubnetIpAddressPoolArgsDict']] ip_address_pool: An `ip_address_pool` block as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SubnetDelegationArgs', 'SubnetDelegationArgsDict', 'outputs.SubnetDelegation']]]] delegations: One or more `delegation` blocks as defined below.
+        :param pulumi.Input[Union['SubnetIpAddressPoolArgs', 'SubnetIpAddressPoolArgsDict', 'outputs.SubnetIpAddressPool']] ip_address_pool: An `ip_address_pool` block as defined below.
                
                > **Note:** Exactly one of `address_prefixes` or `ip_address_pool` must be specified.
         :param pulumi.Input[_builtins.str] name: The name of the subnet. Changing this forces a new resource to be created.
@@ -966,7 +966,7 @@ class Subnet(pulumi.CustomResource):
                > **Note:** This property is only meant for environments where Azure Policy requires Route Tables to be specified during Subnet creation/update. It is recommended to use the `network.SubnetRouteTableAssociation` resource instead.
         :param pulumi.Input[_builtins.int] route_table_id_wo_version: An integer that must be incremented whenever `route_table_id_wo` is updated. Required if `route_table_id_wo` is specified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_endpoint_policy_ids: The list of IDs of Service Endpoint Policies to associate with the subnet.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SubnetServiceEndpointArgs', 'SubnetServiceEndpointArgsDict']]]] service_endpoints: A `service_endpoint` block as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SubnetServiceEndpointArgs', 'SubnetServiceEndpointArgsDict', 'outputs.SubnetServiceEndpoint']]]] service_endpoints: A `service_endpoint` block as defined below.
         :param pulumi.Input[_builtins.str] sharing_scope: The sharing scope of the subnet. Possible value is `Tenant`.
                
                > **Note:** This property cannot be set if `default_outbound_access_enabled` is set to `true`.
@@ -1006,11 +1006,17 @@ class Subnet(pulumi.CustomResource):
             delegations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetDelegationArgs', 'SubnetDelegationArgsDict', 'outputs.SubnetDelegation']]]]] = None,
             ip_address_pool: pulumi.Input[Optional[Union['SubnetIpAddressPoolArgs', 'SubnetIpAddressPoolArgsDict', 'outputs.SubnetIpAddressPool']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            network_security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            network_security_group_id_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            network_security_group_id_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             private_endpoint_network_policies: pulumi.Input[Optional[_builtins.str]] = None,
             private_link_service_network_policies_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
+            route_table_id: pulumi.Input[Optional[_builtins.str]] = None,
+            route_table_id_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            route_table_id_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             service_endpoint_policy_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            service_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            service_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SubnetServiceEndpointArgs', 'SubnetServiceEndpointArgsDict', 'outputs.SubnetServiceEndpoint']]]]] = None,
             sharing_scope: pulumi.Input[Optional[_builtins.str]] = None,
             virtual_network_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -1019,9 +1025,15 @@ class Subnet(pulumi.CustomResource):
         __props__["delegations"] = delegations
         __props__["ipAddressPool"] = ip_address_pool
         __props__["name"] = name
+        __props__["networkSecurityGroupId"] = network_security_group_id
+        __props__["networkSecurityGroupIdWo"] = network_security_group_id_wo
+        __props__["networkSecurityGroupIdWoVersion"] = network_security_group_id_wo_version
         __props__["privateEndpointNetworkPolicies"] = private_endpoint_network_policies
         __props__["privateLinkServiceNetworkPoliciesEnabled"] = private_link_service_network_policies_enabled
         __props__["resourceGroupName"] = resource_group_name
+        __props__["routeTableId"] = route_table_id
+        __props__["routeTableIdWo"] = route_table_id_wo
+        __props__["routeTableIdWoVersion"] = route_table_id_wo_version
         __props__["serviceEndpointPolicyIds"] = service_endpoint_policy_ids
         __props__["serviceEndpoints"] = service_endpoints
         __props__["sharingScope"] = sharing_scope

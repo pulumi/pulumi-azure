@@ -83,7 +83,7 @@ import (
 //			}
 //			exampleEventHub, err := eventhub.NewEventHub(ctx, "example", &eventhub.EventHubArgs{
 //				Name:             pulumi.String("eventhub-example"),
-//				NamespaceId:      exampleEventHubNamespace.ID().ToIDOutput().ToStringOutput(),
+//				NamespaceId:      exampleEventHubNamespace.ID(),
 //				PartitionCount:   pulumi.Int(1),
 //				MessageRetention: pulumi.Int(1),
 //			})
@@ -101,7 +101,7 @@ import (
 //			}
 //			exampleEventSubscription, err := eventgrid.NewEventSubscription(ctx, "example", &eventgrid.EventSubscriptionArgs{
 //				Name:                pulumi.String("eventgrid-example"),
-//				Scope:               exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				Scope:               exampleAccount.ID(),
 //				EventhubEndpointId:  exampleEventHub.ID(),
 //				EventDeliverySchema: pulumi.String("EventGridSchema"),
 //				IncludedEventTypes: pulumi.StringArray{
@@ -122,8 +122,8 @@ import (
 //				Location:                  example.Location,
 //				ClusterName:               exampleCluster.Name,
 //				DatabaseName:              exampleDatabase.Name,
-//				StorageAccountId:          exampleAccount.ID().ToIDOutput().ToStringOutput(),
-//				EventhubId:                exampleEventHub.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId:          exampleAccount.ID(),
+//				EventhubId:                exampleEventHub.ID(),
 //				EventhubConsumerGroupName: exampleConsumerGroup.Name,
 //				TableName:                 pulumi.String("my-table"),
 //				MappingRuleName:           pulumi.String("my-table-mapping"),
@@ -310,6 +310,12 @@ type EventGridDataConnectionState struct {
 
 func (EventGridDataConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*eventGridDataConnectionState)(nil)).Elem()
+}
+
+// EventGridDataConnectionExists checks whether an existing EventGridDataConnection resource with the given ID exists.
+func EventGridDataConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EventGridDataConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:kusto/eventGridDataConnection:EventGridDataConnection", id, state, "", opts...)
 }
 
 type eventGridDataConnectionArgs struct {

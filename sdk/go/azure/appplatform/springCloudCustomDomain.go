@@ -70,19 +70,15 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeJoin, err := std.Join(ctx, map[string]interface{}{
-//				"separator": ".",
-//				"input": pulumi.StringArray{
-//					exampleCNameRecord.Name,
-//					exampleCNameRecord.ZoneName,
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
 //			_, err = appplatform.NewSpringCloudCustomDomain(ctx, "example", &appplatform.SpringCloudCustomDomainArgs{
-//				Name:             invokeJoin.Result.(pulumi.String),
-//				SpringCloudAppId: exampleSpringCloudApp.ID().ToIDOutput().ToStringOutput(),
+//				Name: std.JoinOutput(ctx, std.JoinOutputArgs{
+//					Separator: pulumi.String("."),
+//					Input: pulumi.StringArray{
+//						exampleCNameRecord.Name,
+//						exampleCNameRecord.ZoneName,
+//					},
+//				}, nil).Result(),
+//				SpringCloudAppId: exampleSpringCloudApp.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -169,6 +165,12 @@ type SpringCloudCustomDomainState struct {
 
 func (SpringCloudCustomDomainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*springCloudCustomDomainState)(nil)).Elem()
+}
+
+// SpringCloudCustomDomainExists checks whether an existing SpringCloudCustomDomain resource with the given ID exists.
+func SpringCloudCustomDomainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SpringCloudCustomDomainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appplatform/springCloudCustomDomain:SpringCloudCustomDomain", id, state, "", opts...)
 }
 
 type springCloudCustomDomainArgs struct {

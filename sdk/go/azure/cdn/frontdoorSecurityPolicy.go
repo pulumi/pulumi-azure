@@ -88,21 +88,17 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeJoin, err := std.Join(ctx, map[string]interface{}{
-//				"separator": ".",
-//				"input": []interface{}{
-//					"contoso",
-//					exampleZone.Name,
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
 //			exampleFrontdoorCustomDomain, err := cdn.NewFrontdoorCustomDomain(ctx, "example", &cdn.FrontdoorCustomDomainArgs{
 //				Name:                  pulumi.String("example-customDomain"),
-//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID().ToIDOutput().ToStringOutput(),
-//				DnsZoneId:             exampleZone.ID().ToIDOutput().ToStringOutput(),
-//				HostName:              invokeJoin.Result.(pulumi.String),
+//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID(),
+//				DnsZoneId:             exampleZone.ID(),
+//				HostName: std.JoinOutput(ctx, std.JoinOutputArgs{
+//					Separator: pulumi.String("."),
+//					Input: pulumi.StringArray{
+//						pulumi.String("contoso"),
+//						exampleZone.Name,
+//					},
+//				}, nil).Result(),
 //				Tls: &cdn.FrontdoorCustomDomainTlsArgs{
 //					CertificateType:   pulumi.String("ManagedCertificate"),
 //					MinimumTlsVersion: "TLS12",
@@ -113,14 +109,14 @@ import (
 //			}
 //			_, err = cdn.NewFrontdoorSecurityPolicy(ctx, "example", &cdn.FrontdoorSecurityPolicyArgs{
 //				Name:                  pulumi.String("Example-Security-Policy"),
-//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID().ToIDOutput().ToStringOutput(),
+//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID(),
 //				SecurityPolicies: &cdn.FrontdoorSecurityPolicySecurityPoliciesArgs{
 //					Firewall: &cdn.FrontdoorSecurityPolicySecurityPoliciesFirewallArgs{
-//						CdnFrontdoorFirewallPolicyId: exampleFrontdoorFirewallPolicy.ID().ToIDOutput().ToStringOutput(),
+//						CdnFrontdoorFirewallPolicyId: exampleFrontdoorFirewallPolicy.ID(),
 //						Association: &cdn.FrontdoorSecurityPolicySecurityPoliciesFirewallAssociationArgs{
 //							Domains: cdn.FrontdoorSecurityPolicySecurityPoliciesFirewallAssociationDomainArray{
 //								&cdn.FrontdoorSecurityPolicySecurityPoliciesFirewallAssociationDomainArgs{
-//									CdnFrontdoorDomainId: exampleFrontdoorCustomDomain.ID().ToIDOutput().ToStringOutput(),
+//									CdnFrontdoorDomainId: exampleFrontdoorCustomDomain.ID(),
 //								},
 //							},
 //							PatternsToMatch: pulumi.String("/*"),
@@ -217,6 +213,12 @@ type FrontdoorSecurityPolicyState struct {
 
 func (FrontdoorSecurityPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*frontdoorSecurityPolicyState)(nil)).Elem()
+}
+
+// FrontdoorSecurityPolicyExists checks whether an existing FrontdoorSecurityPolicy resource with the given ID exists.
+func FrontdoorSecurityPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FrontdoorSecurityPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cdn/frontdoorSecurityPolicy:FrontdoorSecurityPolicy", id, state, "", opts...)
 }
 
 type frontdoorSecurityPolicyArgs struct {

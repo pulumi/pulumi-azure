@@ -56,8 +56,8 @@ import (
 //				return err
 //			}
 //			_, err = dataprotection.NewBackupVaultResourceGuardAssociation(ctx, "example", &dataprotection.BackupVaultResourceGuardAssociationArgs{
-//				DataProtectionBackupVaultId:   exampleBackupVault.ID().ToIDOutput().ToStringOutput(),
-//				DataProtectionResourceGuardId: exampleResourceGuard.ID().ToIDOutput().ToStringOutput(),
+//				DataProtectionBackupVaultId:   exampleBackupVault.ID(),
+//				DataProtectionResourceGuardId: exampleResourceGuard.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -142,6 +142,12 @@ type BackupVaultResourceGuardAssociationState struct {
 
 func (BackupVaultResourceGuardAssociationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*backupVaultResourceGuardAssociationState)(nil)).Elem()
+}
+
+// BackupVaultResourceGuardAssociationExists checks whether an existing BackupVaultResourceGuardAssociation resource with the given ID exists.
+func BackupVaultResourceGuardAssociationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BackupVaultResourceGuardAssociationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:dataprotection/backupVaultResourceGuardAssociation:BackupVaultResourceGuardAssociation", id, state, "", opts...)
 }
 
 type backupVaultResourceGuardAssociationArgs struct {

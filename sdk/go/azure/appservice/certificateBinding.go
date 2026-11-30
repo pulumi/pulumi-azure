@@ -94,15 +94,11 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeTrim, err := std.Trim(ctx, map[string]interface{}{
-//				"input":  exampleCNameRecord.Fqdn,
-//				"cutset": ".",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
 //			exampleCustomHostnameBinding, err := appservice.NewCustomHostnameBinding(ctx, "example", &appservice.CustomHostnameBindingArgs{
-//				Hostname:          invokeTrim.Result.(pulumi.String),
+//				Hostname: std.TrimOutput(ctx, std.TrimOutputArgs{
+//					Input:  exampleCNameRecord.Fqdn,
+//					Cutset: pulumi.String("."),
+//				}, nil).Result(),
 //				AppServiceName:    exampleAppService.Name,
 //				ResourceGroupName: exampleResourceGroup.Name,
 //			}, pulumi.DependsOn([]pulumi.Resource{
@@ -112,14 +108,14 @@ import (
 //				return err
 //			}
 //			exampleManagedCertificate, err := appservice.NewManagedCertificate(ctx, "example", &appservice.ManagedCertificateArgs{
-//				CustomHostnameBindingId: exampleCustomHostnameBinding.ID().ToIDOutput().ToStringOutput(),
+//				CustomHostnameBindingId: exampleCustomHostnameBinding.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = appservice.NewCertificateBinding(ctx, "example", &appservice.CertificateBindingArgs{
-//				HostnameBindingId: exampleCustomHostnameBinding.ID().ToIDOutput().ToStringOutput(),
-//				CertificateId:     exampleManagedCertificate.ID().ToIDOutput().ToStringOutput(),
+//				HostnameBindingId: exampleCustomHostnameBinding.ID(),
+//				CertificateId:     exampleManagedCertificate.ID(),
 //				SslState:          pulumi.String("SniEnabled"),
 //			})
 //			if err != nil {
@@ -232,6 +228,12 @@ type CertificateBindingState struct {
 
 func (CertificateBindingState) ElementType() reflect.Type {
 	return reflect.TypeOf((*certificateBindingState)(nil)).Elem()
+}
+
+// CertificateBindingExists checks whether an existing CertificateBinding resource with the given ID exists.
+func CertificateBindingExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CertificateBindingState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/certificateBinding:CertificateBinding", id, state, "", opts...)
 }
 
 type certificateBindingArgs struct {

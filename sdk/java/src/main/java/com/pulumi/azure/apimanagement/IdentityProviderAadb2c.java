@@ -70,14 +70,14 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleApplicationPassword = new ApplicationPassword("exampleApplicationPassword", ApplicationPasswordArgs.builder()
- *             .applicationObjectId(exampleApplication.get("objectId"))
+ *             .applicationObjectId(exampleApplication.objectId())
  *             .endDateRelative("36h")
  *             .build());
  * 
  *         var exampleIdentityProviderAadb2c = new IdentityProviderAadb2c("exampleIdentityProviderAadb2c", IdentityProviderAadb2cArgs.builder()
  *             .resourceGroupName(example.name())
  *             .apiManagementName(exampleService.name())
- *             .clientId(exampleApplication.get("applicationId"))
+ *             .clientId(exampleApplication.applicationId())
  *             .clientSecret("P}{@literal @}{@code 55w0rD!")
  *             .allowedTenant("myb2ctenant.onmicrosoft.com")
  *             .signinTenant("myb2ctenant.onmicrosoft.com")

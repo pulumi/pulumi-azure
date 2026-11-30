@@ -94,7 +94,7 @@ import (
 //				FrontendIpConfigurations: lb.LoadBalancerFrontendIpConfigurationArray{
 //					&lb.LoadBalancerFrontendIpConfigurationArgs{
 //						Name:              examplePublicIp.Name,
-//						PublicIpAddressId: examplePublicIp.ID().ToIDOutput().ToStringOutput(),
+//						PublicIpAddressId: examplePublicIp.ID(),
 //					},
 //				},
 //			})
@@ -109,7 +109,7 @@ import (
 //					&privatedns.LinkServiceNatIpConfigurationArgs{
 //						Name:     examplePublicIp.Name,
 //						Primary:  pulumi.Bool(true),
-//						SubnetId: service.ID().ToIDOutput().ToStringOutput(),
+//						SubnetId: service.ID(),
 //					},
 //				},
 //				LoadBalancerFrontendIpConfigurationIds: pulumi.StringArray{
@@ -125,10 +125,10 @@ import (
 //				Name:              pulumi.String("example-endpoint"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				SubnetId:          endpoint.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:          endpoint.ID(),
 //				PrivateServiceConnection: &privatelink.EndpointPrivateServiceConnectionArgs{
 //					Name:                        pulumi.String("example-privateserviceconnection"),
-//					PrivateConnectionResourceId: exampleLinkService.ID().ToIDOutput().ToStringOutput(),
+//					PrivateConnectionResourceId: exampleLinkService.ID(),
 //					IsManualConnection:          pulumi.Bool(false),
 //				},
 //			})
@@ -267,10 +267,10 @@ import (
 //				Name:              pulumi.String("example-endpoint"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				SubnetId:          exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:          exampleSubnet.ID(),
 //				PrivateServiceConnection: &privatelink.EndpointPrivateServiceConnectionArgs{
 //					Name:                        pulumi.String("example-privateserviceconnection"),
-//					PrivateConnectionResourceId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//					PrivateConnectionResourceId: exampleAccount.ID(),
 //					SubresourceNames: pulumi.StringArray{
 //						pulumi.String("blob"),
 //					},
@@ -279,7 +279,7 @@ import (
 //				PrivateDnsZoneGroup: &privatelink.EndpointPrivateDnsZoneGroupArgs{
 //					Name: pulumi.String("example-dns-zone-group"),
 //					PrivateDnsZoneIds: pulumi.StringArray{
-//						exampleZone.ID().ToIDOutput().ToStringOutput(),
+//						exampleZone.ID(),
 //					},
 //				},
 //			})
@@ -288,8 +288,8 @@ import (
 //			}
 //			_, err = privatedns.NewZoneVirtualNetworkLink(ctx, "example", &privatedns.ZoneVirtualNetworkLinkArgs{
 //				Name:             pulumi.String("example-link"),
-//				PrivateDnsZoneId: exampleZone.ID().ToIDOutput().ToStringOutput(),
-//				VirtualNetworkId: exampleVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				PrivateDnsZoneId: exampleZone.ID(),
+//				VirtualNetworkId: exampleVirtualNetwork.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -472,6 +472,12 @@ type EndpointState struct {
 
 func (EndpointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*endpointState)(nil)).Elem()
+}
+
+// EndpointExists checks whether an existing Endpoint resource with the given ID exists.
+func EndpointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EndpointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:privatelink/endpoint:Endpoint", id, state, "", opts...)
 }
 
 type endpointArgs struct {

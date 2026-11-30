@@ -110,7 +110,7 @@ import javax.annotation.Nullable;
  *             .type("AzureBlobStorage")
  *             .typePropertiesJson(exampleAccount.primaryConnectionString().applyValue(_primaryConnectionString -> """
  * }{{@code
- *   }&#92;{@code "connectionString}&#92;{@code ": }&#92;{@code "%s}&#92;{@code "
+ *   \"connectionString\": \"%s\"
  * }}{@code
  * ", _primaryConnectionString)))
  *             .integrationRuntime(LinkedServiceIntegrationRuntimeArgs.builder()

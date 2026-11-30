@@ -62,9 +62,9 @@ import * as utilities from "../utilities";
  * }
  * `,
  * });
- * export const armExampleOutput = std.jsondecode({
+ * export const armExampleOutput = std.jsondecodeOutput({
  *     input: example.outputContent,
- * }).result.exampleOutput.value;
+ * }).apply(invoke => invoke.result?.exampleOutput?.value);
  * ```
  *
  * ```typescript

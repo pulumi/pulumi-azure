@@ -763,6 +763,7 @@ class ServerExtendedAuditingPolicy(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             audit_actions_and_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            blob_storage_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             log_monitoring_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             predicate_expression: pulumi.Input[Optional[_builtins.str]] = None,
@@ -770,10 +771,10 @@ class ServerExtendedAuditingPolicy(pulumi.CustomResource):
             server_id: pulumi.Input[Optional[_builtins.str]] = None,
             storage_account_access_key: pulumi.Input[Optional[_builtins.str]] = None,
             storage_account_access_key_is_secondary: pulumi.Input[Optional[_builtins.bool]] = None,
-            storage_account_subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
-            storage_endpoint: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            storage_account_subscription_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["auditActionsAndGroups"] = audit_actions_and_groups
+        __props__["blobStorageEndpoint"] = blob_storage_endpoint
         __props__["enabled"] = enabled
         __props__["logMonitoringEnabled"] = log_monitoring_enabled
         __props__["predicateExpression"] = predicate_expression
@@ -782,7 +783,6 @@ class ServerExtendedAuditingPolicy(pulumi.CustomResource):
         __props__["storageAccountAccessKey"] = storage_account_access_key
         __props__["storageAccountAccessKeyIsSecondary"] = storage_account_access_key_is_secondary
         __props__["storageAccountSubscriptionId"] = storage_account_subscription_id
-        __props__["storageEndpoint"] = storage_endpoint
         return pulumi.runtime.exists_resource(None, 'azure:mssql/serverExtendedAuditingPolicy:ServerExtendedAuditingPolicy', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property

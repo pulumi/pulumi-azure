@@ -108,7 +108,7 @@ import * as utilities from "../utilities";
  *         fqdn: "example-bucket.example.internal",
  *         certificatePem: std.base64encode({
  *             input: `${bucketSelfSignedCert.certPem}${bucket.privateKeyPem}`,
- *         }).result,
+ *         }).then(invoke => invoke.result),
  *     },
  * });
  * ```

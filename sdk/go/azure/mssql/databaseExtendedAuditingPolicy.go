@@ -50,7 +50,7 @@ import (
 //			}
 //			exampleDatabase, err := mssql.NewDatabase(ctx, "example", &mssql.DatabaseArgs{
 //				Name:     pulumi.String("example-db"),
-//				ServerId: exampleServer.ID().ToIDOutput().ToStringOutput(),
+//				ServerId: exampleServer.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -66,7 +66,7 @@ import (
 //				return err
 //			}
 //			_, err = mssql.NewDatabaseExtendedAuditingPolicy(ctx, "example", &mssql.DatabaseExtendedAuditingPolicyArgs{
-//				DatabaseId:                         exampleDatabase.ID().ToIDOutput().ToStringOutput(),
+//				DatabaseId:                         exampleDatabase.ID(),
 //				BlobStorageEndpoint:                exampleAccount.PrimaryBlobEndpoint,
 //				StorageAccountAccessKey:            exampleAccount.PrimaryAccessKey,
 //				StorageAccountAccessKeyIsSecondary: pulumi.Bool(false),
@@ -204,6 +204,12 @@ type DatabaseExtendedAuditingPolicyState struct {
 
 func (DatabaseExtendedAuditingPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*databaseExtendedAuditingPolicyState)(nil)).Elem()
+}
+
+// DatabaseExtendedAuditingPolicyExists checks whether an existing DatabaseExtendedAuditingPolicy resource with the given ID exists.
+func DatabaseExtendedAuditingPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DatabaseExtendedAuditingPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/databaseExtendedAuditingPolicy:DatabaseExtendedAuditingPolicy", id, state, "", opts...)
 }
 
 type databaseExtendedAuditingPolicyArgs struct {

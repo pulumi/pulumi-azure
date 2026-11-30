@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = storage.NewTable(ctx, "example", &storage.TableArgs{
 //				Name:             pulumi.String("mysampletable"),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //			})
 //			if err != nil {
 //				return err

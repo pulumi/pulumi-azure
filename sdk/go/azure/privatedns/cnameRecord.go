@@ -45,7 +45,7 @@ import (
 //			}
 //			_, err = privatedns.NewCnameRecord(ctx, "example", &privatedns.CnameRecordArgs{
 //				Name:             pulumi.String("test"),
-//				PrivateDnsZoneId: exampleZone.ID().ToIDOutput().ToStringOutput(),
+//				PrivateDnsZoneId: exampleZone.ID(),
 //				Ttl:              pulumi.Int(300),
 //				Record:           pulumi.String("contoso.com"),
 //			})

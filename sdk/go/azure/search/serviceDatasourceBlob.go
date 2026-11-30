@@ -59,7 +59,7 @@ import (
 //			}
 //			exampleContainer, err := storage.NewContainer(ctx, "example", &storage.ContainerArgs{
 //				Name:             pulumi.String("example-storage-container"),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -242,6 +242,12 @@ type ServiceDatasourceBlobState struct {
 
 func (ServiceDatasourceBlobState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serviceDatasourceBlobState)(nil)).Elem()
+}
+
+// ServiceDatasourceBlobExists checks whether an existing ServiceDatasourceBlob resource with the given ID exists.
+func ServiceDatasourceBlobExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServiceDatasourceBlobState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:search/serviceDatasourceBlob:ServiceDatasourceBlob", id, state, "", opts...)
 }
 
 type serviceDatasourceBlobArgs struct {

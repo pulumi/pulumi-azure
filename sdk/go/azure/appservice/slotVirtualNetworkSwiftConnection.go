@@ -107,7 +107,7 @@ import (
 //			_, err = appservice.NewSlotVirtualNetworkSwiftConnection(ctx, "example", &appservice.SlotVirtualNetworkSwiftConnectionArgs{
 //				SlotName:     example_staging.Name,
 //				AppServiceId: exampleAppService.Id,
-//				SubnetId:     exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:     exampleSubnet.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -201,6 +201,12 @@ type SlotVirtualNetworkSwiftConnectionState struct {
 
 func (SlotVirtualNetworkSwiftConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*slotVirtualNetworkSwiftConnectionState)(nil)).Elem()
+}
+
+// SlotVirtualNetworkSwiftConnectionExists checks whether an existing SlotVirtualNetworkSwiftConnection resource with the given ID exists.
+func SlotVirtualNetworkSwiftConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SlotVirtualNetworkSwiftConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/slotVirtualNetworkSwiftConnection:SlotVirtualNetworkSwiftConnection", id, state, "", opts...)
 }
 
 type slotVirtualNetworkSwiftConnectionArgs struct {

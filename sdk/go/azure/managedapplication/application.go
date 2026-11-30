@@ -50,16 +50,16 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeSplit, err := std.Split(ctx, map[string]interface{}{
-//				"separator": "/",
-//				"text":      builtin.Id,
+//			invokeSplit, err := std.Split(ctx, &std.SplitArgs{
+//				Separator: "/",
+//				Text:      builtin.Id,
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
-//			invokeSplit1, err := std.Split(ctx, map[string]interface{}{
-//				"separator": "/",
-//				"text":      builtin.Id,
+//			invokeSplit1, err := std.Split(ctx, &std.SplitArgs{
+//				Separator: "/",
+//				Text:      builtin.Id,
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -75,7 +75,7 @@ import (
 //				Authorizations: managedapplication.DefinitionAuthorizationArray{
 //					&managedapplication.DefinitionAuthorizationArgs{
 //						ServicePrincipalId: pulumi.String(current.ObjectId),
-//						RoleDefinitionId:   invokeSplit.Result[len(invokeSplit1.Result)-1].(pulumi.String),
+//						RoleDefinitionId:   invokeSplit.Result[int(len([]string(invokeSplit1.Result))-1)],
 //					},
 //				},
 //			})
@@ -88,7 +88,7 @@ import (
 //				ResourceGroupName:        example.Name,
 //				Kind:                     pulumi.String("ServiceCatalog"),
 //				ManagedResourceGroupName: pulumi.String("infrastructureGroup"),
-//				ApplicationDefinitionId:  exampleDefinition.ID().ToIDOutput().ToStringOutput(),
+//				ApplicationDefinitionId:  exampleDefinition.ID(),
 //				ParameterValues: example.Location.ApplyT(func(location string) (pulumi.String, error) {
 //					var _zero pulumi.String
 //					tmpJSON0, err := json.Marshal(map[string]map[string]string{
@@ -249,6 +249,12 @@ type ApplicationState struct {
 
 func (ApplicationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationState)(nil)).Elem()
+}
+
+// ApplicationExists checks whether an existing Application resource with the given ID exists.
+func ApplicationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:managedapplication/application:Application", id, state, "", opts...)
 }
 
 type applicationArgs struct {

@@ -227,7 +227,7 @@ namespace Pulumi.Azure.Network
     ///             {
     ///                 Separator = ",",
     ///                 Input = exampleNetworkManagerAdminRule.SourcePortRanges,
-    ///             }).Result },
+    ///             }).Apply(invoke =&gt; invoke.Result) },
     ///         },
     ///     }, new CustomResourceOptions
     ///     {

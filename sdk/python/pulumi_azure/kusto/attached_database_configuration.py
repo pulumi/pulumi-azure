@@ -391,7 +391,7 @@ class AttachedDatabaseConfiguration(pulumi.CustomResource):
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 sharing: pulumi.Input[Optional[Union['AttachedDatabaseConfigurationSharingArgs', 'AttachedDatabaseConfigurationSharingArgsDict']]] = None,
+                 sharing: pulumi.Input[Optional[Union['AttachedDatabaseConfigurationSharingArgs', 'AttachedDatabaseConfigurationSharingArgsDict', 'outputs.AttachedDatabaseConfigurationSharing']]] = None,
                  __props__=None):
         """
         Manages a Kusto (also known as Azure Data Explorer) Attached Database Configuration
@@ -479,7 +479,7 @@ class AttachedDatabaseConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] location: Specifies the location of the Kusto Cluster for which the configuration will be created. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: The name of the Kusto Attached Database Configuration to create. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] resource_group_name: Specifies the resource group of the Kusto Cluster for which the configuration will be created. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['AttachedDatabaseConfigurationSharingArgs', 'AttachedDatabaseConfigurationSharingArgsDict']] sharing: A `sharing` block as defined below.
+        :param pulumi.Input[Union['AttachedDatabaseConfigurationSharingArgs', 'AttachedDatabaseConfigurationSharingArgsDict', 'outputs.AttachedDatabaseConfigurationSharing']] sharing: A `sharing` block as defined below.
         """
         ...
     @overload
@@ -584,7 +584,7 @@ class AttachedDatabaseConfiguration(pulumi.CustomResource):
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 sharing: pulumi.Input[Optional[Union['AttachedDatabaseConfigurationSharingArgs', 'AttachedDatabaseConfigurationSharingArgsDict']]] = None,
+                 sharing: pulumi.Input[Optional[Union['AttachedDatabaseConfigurationSharingArgs', 'AttachedDatabaseConfigurationSharingArgsDict', 'outputs.AttachedDatabaseConfigurationSharing']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -633,7 +633,7 @@ class AttachedDatabaseConfiguration(pulumi.CustomResource):
             location: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-            sharing: pulumi.Input[Optional[Union['AttachedDatabaseConfigurationSharingArgs', 'AttachedDatabaseConfigurationSharingArgsDict']]] = None) -> 'AttachedDatabaseConfiguration':
+            sharing: pulumi.Input[Optional[Union['AttachedDatabaseConfigurationSharingArgs', 'AttachedDatabaseConfigurationSharingArgsDict', 'outputs.AttachedDatabaseConfigurationSharing']]] = None) -> 'AttachedDatabaseConfiguration':
         """
         Get an existing AttachedDatabaseConfiguration resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -653,7 +653,7 @@ class AttachedDatabaseConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] location: Specifies the location of the Kusto Cluster for which the configuration will be created. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: The name of the Kusto Attached Database Configuration to create. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] resource_group_name: Specifies the resource group of the Kusto Cluster for which the configuration will be created. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['AttachedDatabaseConfigurationSharingArgs', 'AttachedDatabaseConfigurationSharingArgsDict']] sharing: A `sharing` block as defined below.
+        :param pulumi.Input[Union['AttachedDatabaseConfigurationSharingArgs', 'AttachedDatabaseConfigurationSharingArgsDict', 'outputs.AttachedDatabaseConfigurationSharing']] sharing: A `sharing` block as defined below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -678,7 +678,6 @@ class AttachedDatabaseConfiguration(pulumi.CustomResource):
             attached_database_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
-            cluster_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
             database_name: pulumi.Input[Optional[_builtins.str]] = None,
             database_name_override: pulumi.Input[Optional[_builtins.str]] = None,
             database_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -691,7 +690,6 @@ class AttachedDatabaseConfiguration(pulumi.CustomResource):
         __props__["attachedDatabaseNames"] = attached_database_names
         __props__["clusterId"] = cluster_id
         __props__["clusterName"] = cluster_name
-        __props__["clusterResourceId"] = cluster_resource_id
         __props__["databaseName"] = database_name
         __props__["databaseNameOverride"] = database_name_override
         __props__["databaseNamePrefix"] = database_name_prefix

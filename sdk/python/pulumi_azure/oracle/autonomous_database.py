@@ -814,7 +814,7 @@ class AutonomousDatabase(pulumi.CustomResource):
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  license_model: pulumi.Input[Optional[_builtins.str]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
-                 long_term_backup_schedule: pulumi.Input[Optional[Union['AutonomousDatabaseLongTermBackupScheduleArgs', 'AutonomousDatabaseLongTermBackupScheduleArgsDict']]] = None,
+                 long_term_backup_schedule: pulumi.Input[Optional[Union['AutonomousDatabaseLongTermBackupScheduleArgs', 'AutonomousDatabaseLongTermBackupScheduleArgsDict', 'outputs.AutonomousDatabaseLongTermBackupSchedule']]] = None,
                  maintenance_patch_level: pulumi.Input[Optional[_builtins.str]] = None,
                  mtls_connection_required: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1036,7 +1036,7 @@ class AutonomousDatabase(pulumi.CustomResource):
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  license_model: pulumi.Input[Optional[_builtins.str]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
-                 long_term_backup_schedule: pulumi.Input[Optional[Union['AutonomousDatabaseLongTermBackupScheduleArgs', 'AutonomousDatabaseLongTermBackupScheduleArgsDict']]] = None,
+                 long_term_backup_schedule: pulumi.Input[Optional[Union['AutonomousDatabaseLongTermBackupScheduleArgs', 'AutonomousDatabaseLongTermBackupScheduleArgsDict', 'outputs.AutonomousDatabaseLongTermBackupSchedule']]] = None,
                  maintenance_patch_level: pulumi.Input[Optional[_builtins.str]] = None,
                  mtls_connection_required: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1136,7 +1136,7 @@ class AutonomousDatabase(pulumi.CustomResource):
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             license_model: pulumi.Input[Optional[_builtins.str]] = None,
             location: pulumi.Input[Optional[_builtins.str]] = None,
-            long_term_backup_schedule: pulumi.Input[Optional[Union['AutonomousDatabaseLongTermBackupScheduleArgs', 'AutonomousDatabaseLongTermBackupScheduleArgsDict']]] = None,
+            long_term_backup_schedule: pulumi.Input[Optional[Union['AutonomousDatabaseLongTermBackupScheduleArgs', 'AutonomousDatabaseLongTermBackupScheduleArgsDict', 'outputs.AutonomousDatabaseLongTermBackupSchedule']]] = None,
             maintenance_patch_level: pulumi.Input[Optional[_builtins.str]] = None,
             mtls_connection_required: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1230,9 +1230,11 @@ class AutonomousDatabase(pulumi.CustomResource):
             license_model: pulumi.Input[Optional[_builtins.str]] = None,
             location: pulumi.Input[Optional[_builtins.str]] = None,
             long_term_backup_schedule: pulumi.Input[Optional[Union['AutonomousDatabaseLongTermBackupScheduleArgs', 'AutonomousDatabaseLongTermBackupScheduleArgsDict', 'outputs.AutonomousDatabaseLongTermBackupSchedule']]] = None,
+            maintenance_patch_level: pulumi.Input[Optional[_builtins.str]] = None,
             mtls_connection_required: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             national_character_set: pulumi.Input[Optional[_builtins.str]] = None,
+            ocid: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1254,9 +1256,11 @@ class AutonomousDatabase(pulumi.CustomResource):
         __props__["licenseModel"] = license_model
         __props__["location"] = location
         __props__["longTermBackupSchedule"] = long_term_backup_schedule
+        __props__["maintenancePatchLevel"] = maintenance_patch_level
         __props__["mtlsConnectionRequired"] = mtls_connection_required
         __props__["name"] = name
         __props__["nationalCharacterSet"] = national_character_set
+        __props__["ocid"] = ocid
         __props__["resourceGroupName"] = resource_group_name
         __props__["subnetId"] = subnet_id
         __props__["tags"] = tags

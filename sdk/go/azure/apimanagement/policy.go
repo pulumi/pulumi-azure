@@ -60,15 +60,15 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeFile, err := std.File(ctx, map[string]string{
-//				"input": "example.xml",
+//			invokeFile, err := std.File(ctx, &std.FileArgs{
+//				Input: "example.xml",
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = apimanagement.NewPolicy(ctx, "example", &apimanagement.PolicyArgs{
-//				ApiManagementId: exampleService.ID().ToIDOutput().ToStringOutput(),
-//				XmlContent:      invokeFile.Result.(pulumi.String),
+//				ApiManagementId: exampleService.ID(),
+//				XmlContent:      pulumi.String(invokeFile.Result),
 //			})
 //			if err != nil {
 //				return err
@@ -156,6 +156,12 @@ type PolicyState struct {
 
 func (PolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyState)(nil)).Elem()
+}
+
+// PolicyExists checks whether an existing Policy resource with the given ID exists.
+func PolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/policy:Policy", id, state, "", opts...)
 }
 
 type policyArgs struct {

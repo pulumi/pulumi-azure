@@ -60,7 +60,7 @@ import javax.annotation.Nullable;
  *         var exampleServicesAccount = new ServicesAccount("exampleServicesAccount", ServicesAccountArgs.builder()
  *             .name("example")
  *             .resourceGroupName(exampleResourceGroup.name())
- *             .applicationId(example.get("applicationId"))
+ *             .applicationId(example.applicationId())
  *             .tags(Map.of("environment", "Production"))
  *             .build());
  * 

@@ -305,10 +305,10 @@ class Deployment(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  cognitive_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dynamic_throttling_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 model: pulumi.Input[Optional[Union['DeploymentModelArgs', 'DeploymentModelArgsDict']]] = None,
+                 model: pulumi.Input[Optional[Union['DeploymentModelArgs', 'DeploymentModelArgsDict', 'outputs.DeploymentModel']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  rai_policy_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 sku: pulumi.Input[Optional[Union['DeploymentSkuArgs', 'DeploymentSkuArgsDict']]] = None,
+                 sku: pulumi.Input[Optional[Union['DeploymentSkuArgs', 'DeploymentSkuArgsDict', 'outputs.DeploymentSku']]] = None,
                  spillover_deployment_name: pulumi.Input[Optional[_builtins.str]] = None,
                  version_upgrade_option: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -363,10 +363,10 @@ class Deployment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cognitive_account_id: The ID of the Cognitive Services Account. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.bool] dynamic_throttling_enabled: Whether dynamic throttling is enabled.
-        :param pulumi.Input[Union['DeploymentModelArgs', 'DeploymentModelArgsDict']] model: A `model` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['DeploymentModelArgs', 'DeploymentModelArgsDict', 'outputs.DeploymentModel']] model: A `model` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: The name of the Cognitive Services Account Deployment. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] rai_policy_name: The name of RAI policy.
-        :param pulumi.Input[Union['DeploymentSkuArgs', 'DeploymentSkuArgsDict']] sku: A `sku` block as defined below.
+        :param pulumi.Input[Union['DeploymentSkuArgs', 'DeploymentSkuArgsDict', 'outputs.DeploymentSku']] sku: A `sku` block as defined below.
         :param pulumi.Input[_builtins.str] spillover_deployment_name: The name of the deployment that should serve requests when this deployment would have otherwise been throttled due to reaching its throughput limit.
                
                > **Note:** `spillover_deployment_name` is only supported on provisioned deployments (where the `sku` `name` is `GlobalProvisionedManaged`, `DataZoneProvisionedManaged`, or `ProvisionedManaged`). The referenced deployment must already exist within the same Cognitive Services Account, must use a standard `sku` `name` (`GlobalStandard`, `DataZoneStandard`, or `Standard`), and must use the same `model`. A deployment cannot reference itself.
@@ -442,10 +442,10 @@ class Deployment(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  cognitive_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dynamic_throttling_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 model: pulumi.Input[Optional[Union['DeploymentModelArgs', 'DeploymentModelArgsDict']]] = None,
+                 model: pulumi.Input[Optional[Union['DeploymentModelArgs', 'DeploymentModelArgsDict', 'outputs.DeploymentModel']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  rai_policy_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 sku: pulumi.Input[Optional[Union['DeploymentSkuArgs', 'DeploymentSkuArgsDict']]] = None,
+                 sku: pulumi.Input[Optional[Union['DeploymentSkuArgs', 'DeploymentSkuArgsDict', 'outputs.DeploymentSku']]] = None,
                  spillover_deployment_name: pulumi.Input[Optional[_builtins.str]] = None,
                  version_upgrade_option: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -483,10 +483,10 @@ class Deployment(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             cognitive_account_id: pulumi.Input[Optional[_builtins.str]] = None,
             dynamic_throttling_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            model: pulumi.Input[Optional[Union['DeploymentModelArgs', 'DeploymentModelArgsDict']]] = None,
+            model: pulumi.Input[Optional[Union['DeploymentModelArgs', 'DeploymentModelArgsDict', 'outputs.DeploymentModel']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             rai_policy_name: pulumi.Input[Optional[_builtins.str]] = None,
-            sku: pulumi.Input[Optional[Union['DeploymentSkuArgs', 'DeploymentSkuArgsDict']]] = None,
+            sku: pulumi.Input[Optional[Union['DeploymentSkuArgs', 'DeploymentSkuArgsDict', 'outputs.DeploymentSku']]] = None,
             spillover_deployment_name: pulumi.Input[Optional[_builtins.str]] = None,
             version_upgrade_option: pulumi.Input[Optional[_builtins.str]] = None) -> 'Deployment':
         """
@@ -498,10 +498,10 @@ class Deployment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cognitive_account_id: The ID of the Cognitive Services Account. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.bool] dynamic_throttling_enabled: Whether dynamic throttling is enabled.
-        :param pulumi.Input[Union['DeploymentModelArgs', 'DeploymentModelArgsDict']] model: A `model` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['DeploymentModelArgs', 'DeploymentModelArgsDict', 'outputs.DeploymentModel']] model: A `model` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: The name of the Cognitive Services Account Deployment. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] rai_policy_name: The name of RAI policy.
-        :param pulumi.Input[Union['DeploymentSkuArgs', 'DeploymentSkuArgsDict']] sku: A `sku` block as defined below.
+        :param pulumi.Input[Union['DeploymentSkuArgs', 'DeploymentSkuArgsDict', 'outputs.DeploymentSku']] sku: A `sku` block as defined below.
         :param pulumi.Input[_builtins.str] spillover_deployment_name: The name of the deployment that should serve requests when this deployment would have otherwise been throttled due to reaching its throughput limit.
                
                > **Note:** `spillover_deployment_name` is only supported on provisioned deployments (where the `sku` `name` is `GlobalProvisionedManaged`, `DataZoneProvisionedManaged`, or `ProvisionedManaged`). The referenced deployment must already exist within the same Cognitive Services Account, must use a standard `sku` `name` (`GlobalStandard`, `DataZoneStandard`, or `Standard`), and must use the same `model`. A deployment cannot reference itself.
@@ -530,6 +530,7 @@ class Deployment(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             rai_policy_name: pulumi.Input[Optional[_builtins.str]] = None,
             sku: pulumi.Input[Optional[Union['DeploymentSkuArgs', 'DeploymentSkuArgsDict', 'outputs.DeploymentSku']]] = None,
+            spillover_deployment_name: pulumi.Input[Optional[_builtins.str]] = None,
             version_upgrade_option: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["cognitiveAccountId"] = cognitive_account_id
@@ -538,6 +539,7 @@ class Deployment(pulumi.CustomResource):
         __props__["name"] = name
         __props__["raiPolicyName"] = rai_policy_name
         __props__["sku"] = sku
+        __props__["spilloverDeploymentName"] = spillover_deployment_name
         __props__["versionUpgradeOption"] = version_upgrade_option
         return pulumi.runtime.exists_resource(None, 'azure:cognitive/deployment:Deployment', id, __props__, opts or pulumi.ResourceOptions())
 

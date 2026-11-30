@@ -76,7 +76,7 @@ import (
 //			}
 //			exampleBackupPolicyCosmosdbAccount, err := dataprotection.NewBackupPolicyCosmosdbAccount(ctx, "example", &dataprotection.BackupPolicyCosmosdbAccountArgs{
 //				Name:                        pulumi.String("example-data-protection-backup-policy-cosmosdb-account"),
-//				DataProtectionBackupVaultId: exampleBackupVault.ID().ToIDOutput().ToStringOutput(),
+//				DataProtectionBackupVaultId: exampleBackupVault.ID(),
 //				DefaultRetentionDuration:    pulumi.String("P10Y"),
 //				BackupSchedule:              pulumi.String("R/2026-02-08T10:00:00+00:00/P1W"),
 //			})
@@ -84,7 +84,7 @@ import (
 //				return err
 //			}
 //			reader, err := authorization.NewAssignment(ctx, "reader", &authorization.AssignmentArgs{
-//				Scope:              example.ID().ToIDOutput().ToStringOutput(),
+//				Scope:              example.ID(),
 //				RoleDefinitionName: pulumi.String("Reader"),
 //				PrincipalId:        exampleBackupVault.Identity.PrincipalId(),
 //			})
@@ -92,7 +92,7 @@ import (
 //				return err
 //			}
 //			cosmosOperator, err := authorization.NewAssignment(ctx, "cosmos_operator", &authorization.AssignmentArgs{
-//				Scope:              exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				Scope:              exampleAccount.ID(),
 //				RoleDefinitionName: pulumi.String("Cosmos DB Operator"),
 //				PrincipalId:        exampleBackupVault.Identity.PrincipalId(),
 //			})
@@ -102,9 +102,9 @@ import (
 //			_, err = dataprotection.NewBackupInstanceCosmosdbAccount(ctx, "example", &dataprotection.BackupInstanceCosmosdbAccountArgs{
 //				Name:                        pulumi.String("example-data-protection-backup-instance-cosmosdb-account"),
 //				Location:                    example.Location,
-//				DataProtectionBackupVaultId: exampleBackupVault.ID().ToIDOutput().ToStringOutput(),
-//				DataProtectionBackupPolicyCosmosdbAccountId: exampleBackupPolicyCosmosdbAccount.ID().ToIDOutput().ToStringOutput(),
-//				CosmosdbAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				DataProtectionBackupVaultId: exampleBackupVault.ID(),
+//				DataProtectionBackupPolicyCosmosdbAccountId: exampleBackupPolicyCosmosdbAccount.ID(),
+//				CosmosdbAccountId: exampleAccount.ID(),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				reader,
 //				cosmosOperator,
@@ -237,6 +237,12 @@ type BackupInstanceCosmosdbAccountState struct {
 
 func (BackupInstanceCosmosdbAccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*backupInstanceCosmosdbAccountState)(nil)).Elem()
+}
+
+// BackupInstanceCosmosdbAccountExists checks whether an existing BackupInstanceCosmosdbAccount resource with the given ID exists.
+func BackupInstanceCosmosdbAccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BackupInstanceCosmosdbAccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:dataprotection/backupInstanceCosmosdbAccount:BackupInstanceCosmosdbAccount", id, state, "", opts...)
 }
 
 type backupInstanceCosmosdbAccountArgs struct {

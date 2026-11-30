@@ -319,16 +319,12 @@ class Queue(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            resource_manager_id: pulumi.Input[Optional[_builtins.str]] = None,
             storage_account_id: pulumi.Input[Optional[_builtins.str]] = None,
-            storage_account_name: pulumi.Input[Optional[_builtins.str]] = None,
             url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["metadata"] = metadata
         __props__["name"] = name
-        __props__["resourceManagerId"] = resource_manager_id
         __props__["storageAccountId"] = storage_account_id
-        __props__["storageAccountName"] = storage_account_name
         __props__["url"] = url
         return pulumi.runtime.exists_resource(None, 'azure:storage/queue:Queue', id, __props__, opts or pulumi.ResourceOptions())
 

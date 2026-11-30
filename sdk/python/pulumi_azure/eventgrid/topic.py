@@ -506,10 +506,10 @@ class Topic(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  data_residency_boundary: pulumi.Input[Optional[_builtins.str]] = None,
-                 identity: pulumi.Input[Optional[Union['TopicIdentityArgs', 'TopicIdentityArgsDict']]] = None,
-                 inbound_ip_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TopicInboundIpRuleArgs', 'TopicInboundIpRuleArgsDict']]]]] = None,
-                 input_mapping_default_values: pulumi.Input[Optional[Union['TopicInputMappingDefaultValuesArgs', 'TopicInputMappingDefaultValuesArgsDict']]] = None,
-                 input_mapping_fields: pulumi.Input[Optional[Union['TopicInputMappingFieldsArgs', 'TopicInputMappingFieldsArgsDict']]] = None,
+                 identity: pulumi.Input[Optional[Union['TopicIdentityArgs', 'TopicIdentityArgsDict', 'outputs.TopicIdentity']]] = None,
+                 inbound_ip_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TopicInboundIpRuleArgs', 'TopicInboundIpRuleArgsDict', 'outputs.TopicInboundIpRule']]]]] = None,
+                 input_mapping_default_values: pulumi.Input[Optional[Union['TopicInputMappingDefaultValuesArgs', 'TopicInputMappingDefaultValuesArgsDict', 'outputs.TopicInputMappingDefaultValues']]] = None,
+                 input_mapping_fields: pulumi.Input[Optional[Union['TopicInputMappingFieldsArgs', 'TopicInputMappingFieldsArgsDict', 'outputs.TopicInputMappingFields']]] = None,
                  input_schema: pulumi.Input[Optional[_builtins.str]] = None,
                  local_auth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
@@ -561,10 +561,10 @@ class Topic(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] data_residency_boundary: Specifies the data residency boundary. Possible values are `WithinGeopair`, `WithinRegion`.
-        :param pulumi.Input[Union['TopicIdentityArgs', 'TopicIdentityArgsDict']] identity: An `identity` block as defined below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TopicInboundIpRuleArgs', 'TopicInboundIpRuleArgsDict']]]] inbound_ip_rules: One or more `inbound_ip_rule` blocks as defined below.
-        :param pulumi.Input[Union['TopicInputMappingDefaultValuesArgs', 'TopicInputMappingDefaultValuesArgsDict']] input_mapping_default_values: A `input_mapping_default_values` block as defined below. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['TopicInputMappingFieldsArgs', 'TopicInputMappingFieldsArgsDict']] input_mapping_fields: A `input_mapping_fields` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['TopicIdentityArgs', 'TopicIdentityArgsDict', 'outputs.TopicIdentity']] identity: An `identity` block as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TopicInboundIpRuleArgs', 'TopicInboundIpRuleArgsDict', 'outputs.TopicInboundIpRule']]]] inbound_ip_rules: One or more `inbound_ip_rule` blocks as defined below.
+        :param pulumi.Input[Union['TopicInputMappingDefaultValuesArgs', 'TopicInputMappingDefaultValuesArgsDict', 'outputs.TopicInputMappingDefaultValues']] input_mapping_default_values: A `input_mapping_default_values` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['TopicInputMappingFieldsArgs', 'TopicInputMappingFieldsArgsDict', 'outputs.TopicInputMappingFields']] input_mapping_fields: A `input_mapping_fields` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] input_schema: Specifies the schema in which incoming events will be published to this domain. Allowed values are `CloudEventSchemaV1_0`, `CustomEventSchema`, or `EventGridSchema`. Defaults to `EventGridSchema`. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.bool] local_auth_enabled: Whether local authentication methods is enabled for the EventGrid Topic. Defaults to `true`.
         :param pulumi.Input[_builtins.str] location: Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
@@ -635,10 +635,10 @@ class Topic(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  data_residency_boundary: pulumi.Input[Optional[_builtins.str]] = None,
-                 identity: pulumi.Input[Optional[Union['TopicIdentityArgs', 'TopicIdentityArgsDict']]] = None,
-                 inbound_ip_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TopicInboundIpRuleArgs', 'TopicInboundIpRuleArgsDict']]]]] = None,
-                 input_mapping_default_values: pulumi.Input[Optional[Union['TopicInputMappingDefaultValuesArgs', 'TopicInputMappingDefaultValuesArgsDict']]] = None,
-                 input_mapping_fields: pulumi.Input[Optional[Union['TopicInputMappingFieldsArgs', 'TopicInputMappingFieldsArgsDict']]] = None,
+                 identity: pulumi.Input[Optional[Union['TopicIdentityArgs', 'TopicIdentityArgsDict', 'outputs.TopicIdentity']]] = None,
+                 inbound_ip_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TopicInboundIpRuleArgs', 'TopicInboundIpRuleArgsDict', 'outputs.TopicInboundIpRule']]]]] = None,
+                 input_mapping_default_values: pulumi.Input[Optional[Union['TopicInputMappingDefaultValuesArgs', 'TopicInputMappingDefaultValuesArgsDict', 'outputs.TopicInputMappingDefaultValues']]] = None,
+                 input_mapping_fields: pulumi.Input[Optional[Union['TopicInputMappingFieldsArgs', 'TopicInputMappingFieldsArgsDict', 'outputs.TopicInputMappingFields']]] = None,
                  input_schema: pulumi.Input[Optional[_builtins.str]] = None,
                  local_auth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
@@ -690,10 +690,10 @@ class Topic(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             data_residency_boundary: pulumi.Input[Optional[_builtins.str]] = None,
             endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-            identity: pulumi.Input[Optional[Union['TopicIdentityArgs', 'TopicIdentityArgsDict']]] = None,
-            inbound_ip_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TopicInboundIpRuleArgs', 'TopicInboundIpRuleArgsDict']]]]] = None,
-            input_mapping_default_values: pulumi.Input[Optional[Union['TopicInputMappingDefaultValuesArgs', 'TopicInputMappingDefaultValuesArgsDict']]] = None,
-            input_mapping_fields: pulumi.Input[Optional[Union['TopicInputMappingFieldsArgs', 'TopicInputMappingFieldsArgsDict']]] = None,
+            identity: pulumi.Input[Optional[Union['TopicIdentityArgs', 'TopicIdentityArgsDict', 'outputs.TopicIdentity']]] = None,
+            inbound_ip_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TopicInboundIpRuleArgs', 'TopicInboundIpRuleArgsDict', 'outputs.TopicInboundIpRule']]]]] = None,
+            input_mapping_default_values: pulumi.Input[Optional[Union['TopicInputMappingDefaultValuesArgs', 'TopicInputMappingDefaultValuesArgsDict', 'outputs.TopicInputMappingDefaultValues']]] = None,
+            input_mapping_fields: pulumi.Input[Optional[Union['TopicInputMappingFieldsArgs', 'TopicInputMappingFieldsArgsDict', 'outputs.TopicInputMappingFields']]] = None,
             input_schema: pulumi.Input[Optional[_builtins.str]] = None,
             local_auth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             location: pulumi.Input[Optional[_builtins.str]] = None,
@@ -713,10 +713,10 @@ class Topic(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] data_residency_boundary: Specifies the data residency boundary. Possible values are `WithinGeopair`, `WithinRegion`.
         :param pulumi.Input[_builtins.str] endpoint: The Endpoint associated with the EventGrid Topic.
-        :param pulumi.Input[Union['TopicIdentityArgs', 'TopicIdentityArgsDict']] identity: An `identity` block as defined below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TopicInboundIpRuleArgs', 'TopicInboundIpRuleArgsDict']]]] inbound_ip_rules: One or more `inbound_ip_rule` blocks as defined below.
-        :param pulumi.Input[Union['TopicInputMappingDefaultValuesArgs', 'TopicInputMappingDefaultValuesArgsDict']] input_mapping_default_values: A `input_mapping_default_values` block as defined below. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['TopicInputMappingFieldsArgs', 'TopicInputMappingFieldsArgsDict']] input_mapping_fields: A `input_mapping_fields` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['TopicIdentityArgs', 'TopicIdentityArgsDict', 'outputs.TopicIdentity']] identity: An `identity` block as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TopicInboundIpRuleArgs', 'TopicInboundIpRuleArgsDict', 'outputs.TopicInboundIpRule']]]] inbound_ip_rules: One or more `inbound_ip_rule` blocks as defined below.
+        :param pulumi.Input[Union['TopicInputMappingDefaultValuesArgs', 'TopicInputMappingDefaultValuesArgsDict', 'outputs.TopicInputMappingDefaultValues']] input_mapping_default_values: A `input_mapping_default_values` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['TopicInputMappingFieldsArgs', 'TopicInputMappingFieldsArgsDict', 'outputs.TopicInputMappingFields']] input_mapping_fields: A `input_mapping_fields` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] input_schema: Specifies the schema in which incoming events will be published to this domain. Allowed values are `CloudEventSchemaV1_0`, `CustomEventSchema`, or `EventGridSchema`. Defaults to `EventGridSchema`. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.bool] local_auth_enabled: Whether local authentication methods is enabled for the EventGrid Topic. Defaults to `true`.
         :param pulumi.Input[_builtins.str] location: Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
@@ -753,6 +753,7 @@ class Topic(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            data_residency_boundary: pulumi.Input[Optional[_builtins.str]] = None,
             endpoint: pulumi.Input[Optional[_builtins.str]] = None,
             identity: pulumi.Input[Optional[Union['TopicIdentityArgs', 'TopicIdentityArgsDict', 'outputs.TopicIdentity']]] = None,
             inbound_ip_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TopicInboundIpRuleArgs', 'TopicInboundIpRuleArgsDict', 'outputs.TopicInboundIpRule']]]]] = None,
@@ -761,6 +762,7 @@ class Topic(pulumi.CustomResource):
             input_schema: pulumi.Input[Optional[_builtins.str]] = None,
             local_auth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             location: pulumi.Input[Optional[_builtins.str]] = None,
+            minimum_tls_version: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             primary_access_key: pulumi.Input[Optional[_builtins.str]] = None,
             public_network_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -768,6 +770,7 @@ class Topic(pulumi.CustomResource):
             secondary_access_key: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["dataResidencyBoundary"] = data_residency_boundary
         __props__["endpoint"] = endpoint
         __props__["identity"] = identity
         __props__["inboundIpRules"] = inbound_ip_rules
@@ -776,6 +779,7 @@ class Topic(pulumi.CustomResource):
         __props__["inputSchema"] = input_schema
         __props__["localAuthEnabled"] = local_auth_enabled
         __props__["location"] = location
+        __props__["minimumTlsVersion"] = minimum_tls_version
         __props__["name"] = name
         __props__["primaryAccessKey"] = primary_access_key
         __props__["publicNetworkAccessEnabled"] = public_network_access_enabled

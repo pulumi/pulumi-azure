@@ -102,8 +102,8 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleDirectoryRoleMember = new DirectoryRoleMember("exampleDirectoryRoleMember", DirectoryRoleMemberArgs.builder()
- *             .roleObjectId(reader.get("objectId"))
- *             .memberObjectId(exampleManagedInstance.identity().principalId())
+ *             .roleObjectId(reader.objectId())
+ *             .memberObjectId(exampleManagedInstance.identity().applyValue(_identity -> _identity.principalId()))
  *             .build());
  * 
  *         var admin = new User("admin", UserArgs.builder()
@@ -116,7 +116,7 @@ import javax.annotation.Nullable;
  *         var exampleManagedInstanceActiveDirectoryAdministrator = new ManagedInstanceActiveDirectoryAdministrator("exampleManagedInstanceActiveDirectoryAdministrator", ManagedInstanceActiveDirectoryAdministratorArgs.builder()
  *             .managedInstanceId(exampleManagedInstance.id())
  *             .loginUsername("msadmin")
- *             .objectId(admin.get("objectId"))
+ *             .objectId(admin.objectId())
  *             .tenantId(current.tenantId())
  *             .build());
  * 

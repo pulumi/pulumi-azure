@@ -130,6 +130,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.cosmosdb.inputs.AccountGeoLocationArgs;
  * import com.pulumi.azure.cosmosdb.inputs.AccountIdentityArgs;
  * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.std.inputs.JoinArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -153,12 +154,12 @@ import javax.annotation.Nullable;
  *             .name("example-resource")
  *             .location(exampleAzurermResourceGroup.get("location"))
  *             .resourceGroupName(exampleAzurermResourceGroup.get("name"))
- *             .defaultIdentityType(StdFunctions.join(Map.ofEntries(
- *                 Map.entry("separator", "="),
- *                 Map.entry("input", Arrays.asList(                
+ *             .defaultIdentityType(StdFunctions.join(JoinArgs.builder()
+ *                 .separator("=")
+ *                 .input(                
  *                     "UserAssignedIdentity",
- *                     example.id()))
- *             )).get("result"))
+ *                     example.id())
+ *                 .build()).applyValue(_invoke -> _invoke.result()))
  *             .offerType("Standard")
  *             .kind("MongoDB")
  *             .capabilities(AccountCapabilityArgs.builder()

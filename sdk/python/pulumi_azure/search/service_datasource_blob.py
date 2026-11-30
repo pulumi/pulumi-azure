@@ -399,7 +399,7 @@ class ServiceDatasourceBlob(pulumi.CustomResource):
                  container_name: pulumi.Input[Optional[_builtins.str]] = None,
                  container_query: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 encryption_key: pulumi.Input[Optional[Union['ServiceDatasourceBlobEncryptionKeyArgs', 'ServiceDatasourceBlobEncryptionKeyArgsDict']]] = None,
+                 encryption_key: pulumi.Input[Optional[Union['ServiceDatasourceBlobEncryptionKeyArgs', 'ServiceDatasourceBlobEncryptionKeyArgsDict', 'outputs.ServiceDatasourceBlobEncryptionKey']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  search_service_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  soft_delete_column_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -466,7 +466,7 @@ class ServiceDatasourceBlob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] container_name: The name of the Azure Blob Storage container from which to read data.
         :param pulumi.Input[_builtins.str] container_query: A query string that filters the set of blobs in the container.
         :param pulumi.Input[_builtins.str] description: A description for this Search Service Blob Data Source.
-        :param pulumi.Input[Union['ServiceDatasourceBlobEncryptionKeyArgs', 'ServiceDatasourceBlobEncryptionKeyArgsDict']] encryption_key: An `encryption_key` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['ServiceDatasourceBlobEncryptionKeyArgs', 'ServiceDatasourceBlobEncryptionKeyArgsDict', 'outputs.ServiceDatasourceBlobEncryptionKey']] encryption_key: An `encryption_key` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: The name of the Search Service Blob Data Source. Changing this forces a new resource to be created.
                
                > **Note:** The `name` must be 2-128 characters long, start and end with a lowercase letter or digit, and contain only lowercase letters, digits, or dashes.
@@ -555,7 +555,7 @@ class ServiceDatasourceBlob(pulumi.CustomResource):
                  container_name: pulumi.Input[Optional[_builtins.str]] = None,
                  container_query: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 encryption_key: pulumi.Input[Optional[Union['ServiceDatasourceBlobEncryptionKeyArgs', 'ServiceDatasourceBlobEncryptionKeyArgsDict']]] = None,
+                 encryption_key: pulumi.Input[Optional[Union['ServiceDatasourceBlobEncryptionKeyArgs', 'ServiceDatasourceBlobEncryptionKeyArgsDict', 'outputs.ServiceDatasourceBlobEncryptionKey']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  search_service_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  soft_delete_column_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -604,7 +604,7 @@ class ServiceDatasourceBlob(pulumi.CustomResource):
             container_name: pulumi.Input[Optional[_builtins.str]] = None,
             container_query: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
-            encryption_key: pulumi.Input[Optional[Union['ServiceDatasourceBlobEncryptionKeyArgs', 'ServiceDatasourceBlobEncryptionKeyArgsDict']]] = None,
+            encryption_key: pulumi.Input[Optional[Union['ServiceDatasourceBlobEncryptionKeyArgs', 'ServiceDatasourceBlobEncryptionKeyArgsDict', 'outputs.ServiceDatasourceBlobEncryptionKey']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             search_service_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
             soft_delete_column_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -624,7 +624,7 @@ class ServiceDatasourceBlob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] container_name: The name of the Azure Blob Storage container from which to read data.
         :param pulumi.Input[_builtins.str] container_query: A query string that filters the set of blobs in the container.
         :param pulumi.Input[_builtins.str] description: A description for this Search Service Blob Data Source.
-        :param pulumi.Input[Union['ServiceDatasourceBlobEncryptionKeyArgs', 'ServiceDatasourceBlobEncryptionKeyArgsDict']] encryption_key: An `encryption_key` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['ServiceDatasourceBlobEncryptionKeyArgs', 'ServiceDatasourceBlobEncryptionKeyArgsDict', 'outputs.ServiceDatasourceBlobEncryptionKey']] encryption_key: An `encryption_key` block as defined below. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: The name of the Search Service Blob Data Source. Changing this forces a new resource to be created.
                
                > **Note:** The `name` must be 2-128 characters long, start and end with a lowercase letter or digit, and contain only lowercase letters, digits, or dashes.
@@ -651,6 +651,32 @@ class ServiceDatasourceBlob(pulumi.CustomResource):
         __props__.__dict__["soft_delete_column_name"] = soft_delete_column_name
         __props__.__dict__["soft_delete_marker_value"] = soft_delete_marker_value
         return ServiceDatasourceBlob(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            connection_string_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            connection_string_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+            container_name: pulumi.Input[Optional[_builtins.str]] = None,
+            container_query: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            encryption_key: pulumi.Input[Optional[Union['ServiceDatasourceBlobEncryptionKeyArgs', 'ServiceDatasourceBlobEncryptionKeyArgsDict', 'outputs.ServiceDatasourceBlobEncryptionKey']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            search_service_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            soft_delete_column_name: pulumi.Input[Optional[_builtins.str]] = None,
+            soft_delete_marker_value: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["connectionStringWo"] = connection_string_wo
+        __props__["connectionStringWoVersion"] = connection_string_wo_version
+        __props__["containerName"] = container_name
+        __props__["containerQuery"] = container_query
+        __props__["description"] = description
+        __props__["encryptionKey"] = encryption_key
+        __props__["name"] = name
+        __props__["searchServiceEndpoint"] = search_service_endpoint
+        __props__["softDeleteColumnName"] = soft_delete_column_name
+        __props__["softDeleteMarkerValue"] = soft_delete_marker_value
+        return pulumi.runtime.exists_resource(None, 'azure:search/serviceDatasourceBlob:ServiceDatasourceBlob', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="connectionStringWo")

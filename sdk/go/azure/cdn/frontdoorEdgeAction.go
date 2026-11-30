@@ -131,6 +131,12 @@ func (FrontdoorEdgeActionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*frontdoorEdgeActionState)(nil)).Elem()
 }
 
+// FrontdoorEdgeActionExists checks whether an existing FrontdoorEdgeAction resource with the given ID exists.
+func FrontdoorEdgeActionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FrontdoorEdgeActionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cdn/frontdoorEdgeAction:FrontdoorEdgeAction", id, state, "", opts...)
+}
+
 type frontdoorEdgeActionArgs struct {
 	// The name which should be used for this Edge Action. Possible values must be between 1 and 50 characters in length and may only contain letters and numbers. Changing this forces a new resource to be created.
 	Name *string `pulumi:"name"`

@@ -55,21 +55,17 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeJoin, err := std.Join(ctx, map[string]interface{}{
-//				"separator": "",
-//				"input": []interface{}{
-//					"https://",
-//					exampleService.Name,
-//					".search.windows.net",
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
 //			_, err = datafactory.NewLinkedServiceAzureSearch(ctx, "test", &datafactory.LinkedServiceAzureSearchArgs{
-//				Name:             pulumi.String("example"),
-//				DataFactoryId:    exampleFactory.ID().ToIDOutput().ToStringOutput(),
-//				Url:              invokeJoin.Result.(pulumi.String),
+//				Name:          pulumi.String("example"),
+//				DataFactoryId: exampleFactory.ID(),
+//				Url: std.JoinOutput(ctx, std.JoinOutputArgs{
+//					Separator: pulumi.String(""),
+//					Input: pulumi.StringArray{
+//						pulumi.String("https://"),
+//						exampleService.Name,
+//						pulumi.String(".search.windows.net"),
+//					},
+//				}, nil).Result(),
 //				SearchServiceKey: exampleService.PrimaryKey,
 //			})
 //			if err != nil {
@@ -205,6 +201,12 @@ type LinkedServiceAzureSearchState struct {
 
 func (LinkedServiceAzureSearchState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceAzureSearchState)(nil)).Elem()
+}
+
+// LinkedServiceAzureSearchExists checks whether an existing LinkedServiceAzureSearch resource with the given ID exists.
+func LinkedServiceAzureSearchExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceAzureSearchState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceAzureSearch:LinkedServiceAzureSearch", id, state, "", opts...)
 }
 
 type linkedServiceAzureSearchArgs struct {

@@ -60,14 +60,14 @@ import (
 //				Name:                    pulumi.String("Example-Environment"),
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
-//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleApp, err := containerapp.NewApp(ctx, "example", &containerapp.AppArgs{
 //				Name:                      pulumi.String("example-app"),
-//				ContainerAppEnvironmentId: exampleEnvironment.ID().ToIDOutput().ToStringOutput(),
+//				ContainerAppEnvironmentId: exampleEnvironment.ID(),
 //				ResourceGroupName:         example.Name,
 //				RevisionMode:              pulumi.String("Single"),
 //				Template: &containerapp.AppTemplateArgs{
@@ -110,35 +110,35 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeFilebase64, err := std.Filebase64(ctx, map[string]string{
-//				"input": "path/to/certificate_file.pfx",
+//			invokeFilebase64, err := std.Filebase64(ctx, &std.Filebase64Args{
+//				Input: "path/to/certificate_file.pfx",
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			exampleEnvironmentCertificate, err := containerapp.NewEnvironmentCertificate(ctx, "example", &containerapp.EnvironmentCertificateArgs{
 //				Name:                      pulumi.String("myfriendlyname"),
-//				ContainerAppEnvironmentId: exampleEnvironment.ID().ToIDOutput().ToStringOutput(),
+//				ContainerAppEnvironmentId: exampleEnvironment.ID(),
 //				CertificateBlob:           invokeFilebase64.Result,
 //				CertificatePassword:       pulumi.String("$3cretSqu1rreL"),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			invokeTrimsuffix1, err := std.Trimsuffix(ctx, map[string]interface{}{
-//				"input": std.Trimprefix(ctx, map[string]interface{}{
-//					"input":  api.Fqdn,
-//					"prefix": "asuid.",
+//			invokeTrimsuffix1, err := std.Trimsuffix(ctx, &std.TrimsuffixArgs{
+//				Input: std.Trimprefix(ctx, std.TrimprefixArgs{
+//					Input:  api.Fqdn,
+//					Prefix: "asuid.",
 //				}, nil).Result,
-//				"suffix": ".",
+//				Suffix: ".",
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = containerapp.NewCustomDomain(ctx, "example", &containerapp.CustomDomainArgs{
-//				Name:                                 invokeTrimsuffix1.Result.(pulumi.String),
-//				ContainerAppId:                       exampleApp.ID().ToIDOutput().ToStringOutput(),
-//				ContainerAppEnvironmentCertificateId: exampleEnvironmentCertificate.ID().ToIDOutput().ToStringOutput(),
+//				Name:                                 pulumi.String(invokeTrimsuffix1.Result),
+//				ContainerAppId:                       exampleApp.ID(),
+//				ContainerAppEnvironmentCertificateId: exampleEnvironmentCertificate.ID(),
 //				CertificateBindingType:               pulumi.String("SniEnabled"),
 //			})
 //			if err != nil {
@@ -165,18 +165,18 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			invokeTrimsuffix, err := std.Trimsuffix(ctx, map[string]interface{}{
-//				"input": std.Trimprefix(ctx, map[string]interface{}{
-//					"input":  api.Fqdn,
-//					"prefix": "asuid.",
+//			invokeTrimsuffix, err := std.Trimsuffix(ctx, &std.TrimsuffixArgs{
+//				Input: std.Trimprefix(ctx, std.TrimprefixArgs{
+//					Input:  api.Fqdn,
+//					Prefix: "asuid.",
 //				}, nil).Result,
-//				"suffix": ".",
+//				Suffix: ".",
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = containerapp.NewCustomDomain(ctx, "example", &containerapp.CustomDomainArgs{
-//				Name:           invokeTrimsuffix.Result.(pulumi.String),
+//				Name:           pulumi.String(invokeTrimsuffix.Result),
 //				ContainerAppId: pulumi.Any(exampleAzurermContainerApp.Id),
 //			})
 //			if err != nil {
@@ -295,6 +295,12 @@ type CustomDomainState struct {
 
 func (CustomDomainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*customDomainState)(nil)).Elem()
+}
+
+// CustomDomainExists checks whether an existing CustomDomain resource with the given ID exists.
+func CustomDomainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CustomDomainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerapp/customDomain:CustomDomain", id, state, "", opts...)
 }
 
 type customDomainArgs struct {

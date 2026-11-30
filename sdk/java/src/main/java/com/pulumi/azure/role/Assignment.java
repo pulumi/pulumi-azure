@@ -255,6 +255,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.authorization.Assignment;
  * import com.pulumi.azure.authorization.AssignmentArgs;
  * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.std.inputs.BasenameArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -304,7 +305,11 @@ import javax.annotation.Nullable;
  *   }{@literal @}{@code Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals }{{@code %s}}{@code
  *  )
  * )
- * ", StdFunctions.basename(Map.of("input", builtin.roleDefinitionId())).get("result"),StdFunctions.basename(Map.of("input", builtin.roleDefinitionId())).get("result")))
+ * ", StdFunctions.basename(BasenameArgs.builder()
+ *                 .input(builtin.roleDefinitionId())
+ *                 .build()).result(),StdFunctions.basename(BasenameArgs.builder()
+ *                 .input(builtin.roleDefinitionId())
+ *                 .build()).result()))
  *             .build());
  * 
  *     }}{@code
@@ -336,10 +341,11 @@ import javax.annotation.Nullable;
  * 
  * &gt; **Note:** for cross tenant scenarios, the format of `resource id` is composed of Azure resource ID and tenantId. for example:
  * 
- * @deprecated azure.role.Assignment has been deprecated in favor of azure.authorization.Assignment
+ * @deprecated
+ * azure.role.Assignment has been deprecated in favor of azure.authorization.Assignment
  * 
  */
-@Deprecated
+@Deprecated /* azure.role.Assignment has been deprecated in favor of azure.authorization.Assignment */
 @ResourceType(type="azure:role/assignment:Assignment")
 public class Assignment extends com.pulumi.resources.CustomResource {
     /**

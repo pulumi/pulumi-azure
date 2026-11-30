@@ -515,12 +515,10 @@ class ServerTransparentDataEncryption(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             auto_rotation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             key_vault_key_id: pulumi.Input[Optional[_builtins.str]] = None,
-            managed_hsm_key_id: pulumi.Input[Optional[_builtins.str]] = None,
             server_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["autoRotationEnabled"] = auto_rotation_enabled
         __props__["keyVaultKeyId"] = key_vault_key_id
-        __props__["managedHsmKeyId"] = managed_hsm_key_id
         __props__["serverId"] = server_id
         return pulumi.runtime.exists_resource(None, 'azure:mssql/serverTransparentDataEncryption:ServerTransparentDataEncryption', id, __props__, opts or pulumi.ResourceOptions())
 

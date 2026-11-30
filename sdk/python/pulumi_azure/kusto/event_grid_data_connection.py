@@ -921,12 +921,10 @@ class EventGridDataConnection(pulumi.CustomResource):
             database_name: pulumi.Input[Optional[_builtins.str]] = None,
             database_routing_type: pulumi.Input[Optional[_builtins.str]] = None,
             eventgrid_event_subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
-            eventgrid_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
             eventhub_consumer_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             eventhub_id: pulumi.Input[Optional[_builtins.str]] = None,
             location: pulumi.Input[Optional[_builtins.str]] = None,
             managed_identity_id: pulumi.Input[Optional[_builtins.str]] = None,
-            managed_identity_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
             mapping_rule_name: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -940,12 +938,10 @@ class EventGridDataConnection(pulumi.CustomResource):
         __props__["databaseName"] = database_name
         __props__["databaseRoutingType"] = database_routing_type
         __props__["eventgridEventSubscriptionId"] = eventgrid_event_subscription_id
-        __props__["eventgridResourceId"] = eventgrid_resource_id
         __props__["eventhubConsumerGroupName"] = eventhub_consumer_group_name
         __props__["eventhubId"] = eventhub_id
         __props__["location"] = location
         __props__["managedIdentityId"] = managed_identity_id
-        __props__["managedIdentityResourceId"] = managed_identity_resource_id
         __props__["mappingRuleName"] = mapping_rule_name
         __props__["name"] = name
         __props__["resourceGroupName"] = resource_group_name

@@ -68,8 +68,8 @@ import (
 //			}
 //			primaryZoneVirtualNetworkLink, err := privatedns.NewZoneVirtualNetworkLink(ctx, "primary", &privatedns.ZoneVirtualNetworkLinkArgs{
 //				Name:             pulumi.String("primary-link"),
-//				PrivateDnsZoneId: exampleZone.ID().ToIDOutput().ToStringOutput(),
-//				VirtualNetworkId: primaryVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				PrivateDnsZoneId: exampleZone.ID(),
+//				VirtualNetworkId: primaryVirtualNetwork.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -107,8 +107,8 @@ import (
 //				return err
 //			}
 //			primarySubnetNetworkSecurityGroupAssociation, err := network.NewSubnetNetworkSecurityGroupAssociation(ctx, "primary", &network.SubnetNetworkSecurityGroupAssociationArgs{
-//				SubnetId:               primarySubnet.ID().ToIDOutput().ToStringOutput(),
-//				NetworkSecurityGroupId: primaryNetworkSecurityGroup.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:               primarySubnet.ID(),
+//				NetworkSecurityGroupId: primaryNetworkSecurityGroup.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -122,8 +122,8 @@ import (
 //				return err
 //			}
 //			primarySubnetRouteTableAssociation, err := network.NewSubnetRouteTableAssociation(ctx, "primary", &network.SubnetRouteTableAssociationArgs{
-//				SubnetId:     primarySubnet.ID().ToIDOutput().ToStringOutput(),
-//				RouteTableId: primaryRouteTable.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:     primarySubnet.ID(),
+//				RouteTableId: primaryRouteTable.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -135,7 +135,7 @@ import (
 //				AdministratorLogin:         pulumi.String("mradministrator"),
 //				AdministratorLoginPassword: pulumi.String("thisIsDog11"),
 //				LicenseType:                pulumi.String("BasePrice"),
-//				SubnetId:                   primarySubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:                   primarySubnet.ID(),
 //				SkuName:                    pulumi.String("GP_Gen5"),
 //				Vcores:                     pulumi.Int(4),
 //				StorageSizeInGb:            pulumi.Int(32),
@@ -167,8 +167,8 @@ import (
 //			}
 //			failoverZoneVirtualNetworkLink, err := privatedns.NewZoneVirtualNetworkLink(ctx, "failover", &privatedns.ZoneVirtualNetworkLinkArgs{
 //				Name:             pulumi.String("failover-link"),
-//				PrivateDnsZoneId: exampleZone.ID().ToIDOutput().ToStringOutput(),
-//				VirtualNetworkId: failoverVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				PrivateDnsZoneId: exampleZone.ID(),
+//				VirtualNetworkId: failoverVirtualNetwork.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -206,8 +206,8 @@ import (
 //				return err
 //			}
 //			failoverSubnetNetworkSecurityGroupAssociation, err := network.NewSubnetNetworkSecurityGroupAssociation(ctx, "failover", &network.SubnetNetworkSecurityGroupAssociationArgs{
-//				SubnetId:               failoverSubnet.ID().ToIDOutput().ToStringOutput(),
-//				NetworkSecurityGroupId: failoverNetworkSecurityGroup.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:               failoverSubnet.ID(),
+//				NetworkSecurityGroupId: failoverNetworkSecurityGroup.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -221,8 +221,8 @@ import (
 //				return err
 //			}
 //			failoverSubnetRouteTableAssociation, err := network.NewSubnetRouteTableAssociation(ctx, "failover", &network.SubnetRouteTableAssociationArgs{
-//				SubnetId:     failoverSubnet.ID().ToIDOutput().ToStringOutput(),
-//				RouteTableId: failoverRouteTable.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:     failoverSubnet.ID(),
+//				RouteTableId: failoverRouteTable.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -234,11 +234,11 @@ import (
 //				AdministratorLogin:         pulumi.String("mradministrator"),
 //				AdministratorLoginPassword: pulumi.String("thisIsDog11"),
 //				LicenseType:                pulumi.String("BasePrice"),
-//				SubnetId:                   failoverSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:                   failoverSubnet.ID(),
 //				SkuName:                    pulumi.String("GP_Gen5"),
 //				Vcores:                     pulumi.Int(4),
 //				StorageSizeInGb:            pulumi.Int(32),
-//				DnsZonePartnerId:           primaryManagedInstance.ID().ToIDOutput().ToStringOutput(),
+//				DnsZonePartnerId:           primaryManagedInstance.ID(),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				failoverSubnetNetworkSecurityGroupAssociation,
 //				failoverSubnetRouteTableAssociation,
@@ -249,8 +249,8 @@ import (
 //			_, err = mssql.NewManagedInstanceFailoverGroup(ctx, "example", &mssql.ManagedInstanceFailoverGroupArgs{
 //				Name:                     pulumi.String("example-failover-group"),
 //				Location:                 primaryManagedInstance.Location,
-//				ManagedInstanceId:        primaryManagedInstance.ID().ToIDOutput().ToStringOutput(),
-//				PartnerManagedInstanceId: failoverManagedInstance.ID().ToIDOutput().ToStringOutput(),
+//				ManagedInstanceId:        primaryManagedInstance.ID(),
+//				PartnerManagedInstanceId: failoverManagedInstance.ID(),
 //				SecondaryType:            pulumi.String("Geo"),
 //				ReadWriteEndpointFailoverPolicy: &mssql.ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicyArgs{
 //					Mode:         pulumi.String("Automatic"),
@@ -265,7 +265,7 @@ import (
 //			}
 //			_, err = network.NewVirtualNetworkPeering(ctx, "primary_to_failover", &network.VirtualNetworkPeeringArgs{
 //				Name:                   pulumi.String("primary-to-failover"),
-//				RemoteVirtualNetworkId: failoverVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				RemoteVirtualNetworkId: failoverVirtualNetwork.ID(),
 //				ResourceGroupName:      primary.Name,
 //				VirtualNetworkName:     primaryVirtualNetwork.Name,
 //			})
@@ -285,7 +285,7 @@ import (
 //			}
 //			_, err = network.NewVirtualNetworkPeering(ctx, "failover_to_primary", &network.VirtualNetworkPeeringArgs{
 //				Name:                   pulumi.String("failover-to-primary"),
-//				RemoteVirtualNetworkId: primaryVirtualNetwork.ID().ToIDOutput().ToStringOutput(),
+//				RemoteVirtualNetworkId: primaryVirtualNetwork.ID(),
 //				ResourceGroupName:      failover.Name,
 //				VirtualNetworkName:     failoverVirtualNetwork.Name,
 //			})
@@ -425,6 +425,12 @@ type ManagedInstanceFailoverGroupState struct {
 
 func (ManagedInstanceFailoverGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedInstanceFailoverGroupState)(nil)).Elem()
+}
+
+// ManagedInstanceFailoverGroupExists checks whether an existing ManagedInstanceFailoverGroup resource with the given ID exists.
+func ManagedInstanceFailoverGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedInstanceFailoverGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:mssql/managedInstanceFailoverGroup:ManagedInstanceFailoverGroup", id, state, "", opts...)
 }
 
 type managedInstanceFailoverGroupArgs struct {

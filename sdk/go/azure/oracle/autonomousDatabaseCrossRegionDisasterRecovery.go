@@ -110,8 +110,8 @@ import (
 //				DisplayName:                  pulumi.String("exampleprimary"),
 //				ResourceGroupName:            example.Name,
 //				Location:                     example.Location,
-//				SubnetId:                     examplePrimarySubnet.ID().ToIDOutput().ToStringOutput(),
-//				VirtualNetworkId:             examplePrimaryVnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:                     examplePrimarySubnet.ID(),
+//				VirtualNetworkId:             examplePrimaryVnet.ID(),
 //				AdminPassword:                pulumi.String("SomeP@ssw0rd123"),
 //				AutoScalingEnabled:           pulumi.Bool(false),
 //				AutoScalingForStorageEnabled: pulumi.Bool(false),
@@ -137,8 +137,8 @@ import (
 //				ResourceGroupName:          example.Name,
 //				Location:                   pulumi.String("westus"),
 //				DisplayName:                pulumi.String("exampledr"),
-//				SourceAutonomousDatabaseId: examplePrimary.ID().ToIDOutput().ToStringOutput(),
-//				SubnetId:                   exampleDrSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SourceAutonomousDatabaseId: examplePrimary.ID(),
+//				SubnetId:                   exampleDrSubnet.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -349,6 +349,12 @@ type AutonomousDatabaseCrossRegionDisasterRecoveryState struct {
 
 func (AutonomousDatabaseCrossRegionDisasterRecoveryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*autonomousDatabaseCrossRegionDisasterRecoveryState)(nil)).Elem()
+}
+
+// AutonomousDatabaseCrossRegionDisasterRecoveryExists checks whether an existing AutonomousDatabaseCrossRegionDisasterRecovery resource with the given ID exists.
+func AutonomousDatabaseCrossRegionDisasterRecoveryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AutonomousDatabaseCrossRegionDisasterRecoveryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:oracle/autonomousDatabaseCrossRegionDisasterRecovery:AutonomousDatabaseCrossRegionDisasterRecovery", id, state, "", opts...)
 }
 
 type autonomousDatabaseCrossRegionDisasterRecoveryArgs struct {

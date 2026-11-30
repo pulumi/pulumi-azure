@@ -153,7 +153,7 @@ class Table(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 acls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableAclArgs', 'TableAclArgsDict']]]]] = None,
+                 acls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableAclArgs', 'TableAclArgsDict', 'outputs.TableAcl']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -191,7 +191,7 @@ class Table(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TableAclArgs', 'TableAclArgsDict']]]] acls: One or more `acl` blocks as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TableAclArgs', 'TableAclArgsDict', 'outputs.TableAcl']]]] acls: One or more `acl` blocks as defined below.
         :param pulumi.Input[_builtins.str] name: The name of the storage table. Only Alphanumeric characters allowed, starting with a letter. Must be unique within the storage account the table is located. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] storage_account_id: Specifies the ID of the storage account in which to create the storage table. Changing this forces a new resource to be created.
         """
@@ -248,7 +248,7 @@ class Table(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 acls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableAclArgs', 'TableAclArgsDict']]]]] = None,
+                 acls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableAclArgs', 'TableAclArgsDict', 'outputs.TableAcl']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -276,7 +276,7 @@ class Table(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            acls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableAclArgs', 'TableAclArgsDict']]]]] = None,
+            acls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableAclArgs', 'TableAclArgsDict', 'outputs.TableAcl']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             resource_manager_id: pulumi.Input[Optional[_builtins.str]] = None,
             storage_account_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'Table':
@@ -287,7 +287,7 @@ class Table(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TableAclArgs', 'TableAclArgsDict']]]] acls: One or more `acl` blocks as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TableAclArgs', 'TableAclArgsDict', 'outputs.TableAcl']]]] acls: One or more `acl` blocks as defined below.
         :param pulumi.Input[_builtins.str] name: The name of the storage table. Only Alphanumeric characters allowed, starting with a letter. Must be unique within the storage account the table is located. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] resource_manager_id: The Resource Manager ID of this Storage Table.
         :param pulumi.Input[_builtins.str] storage_account_id: Specifies the ID of the storage account in which to create the storage table. Changing this forces a new resource to be created.
@@ -308,14 +308,12 @@ class Table(pulumi.CustomResource):
             acls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableAclArgs', 'TableAclArgsDict', 'outputs.TableAcl']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             resource_manager_id: pulumi.Input[Optional[_builtins.str]] = None,
-            storage_account_id: pulumi.Input[Optional[_builtins.str]] = None,
-            storage_account_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            storage_account_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["acls"] = acls
         __props__["name"] = name
         __props__["resourceManagerId"] = resource_manager_id
         __props__["storageAccountId"] = storage_account_id
-        __props__["storageAccountName"] = storage_account_name
         return pulumi.runtime.exists_resource(None, 'azure:storage/table:Table', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property

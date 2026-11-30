@@ -186,7 +186,7 @@ namespace Pulumi.Azure.Automation
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// The URL of automation hybrid service which is used for 
+        /// The URL of automation hybrid service which is used for
         /// hybrid worker on-boarding With this Automation Account.
         /// </summary>
         public readonly string HybridServiceUrl;

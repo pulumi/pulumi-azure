@@ -456,6 +456,7 @@ class Service(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             location: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             sku_name: pulumi.Input[Optional[_builtins.str]] = None,
             subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -463,6 +464,7 @@ class Service(pulumi.CustomResource):
         __props__: dict = {}
         __props__["location"] = location
         __props__["name"] = name
+        __props__["networkInterfaceId"] = network_interface_id
         __props__["resourceGroupName"] = resource_group_name
         __props__["skuName"] = sku_name
         __props__["subnetId"] = subnet_id

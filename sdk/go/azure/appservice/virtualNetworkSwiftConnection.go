@@ -119,7 +119,7 @@ import (
 //			}
 //			_, err = appservice.NewVirtualNetworkSwiftConnection(ctx, "example", &appservice.VirtualNetworkSwiftConnectionArgs{
 //				AppServiceId: exampleAppService.Id,
-//				SubnetId:     exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:     exampleSubnet.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -225,7 +225,7 @@ import (
 //			}
 //			_, err = appservice.NewVirtualNetworkSwiftConnection(ctx, "example", &appservice.VirtualNetworkSwiftConnectionArgs{
 //				AppServiceId: exampleFunctionApp.Id,
-//				SubnetId:     exampleSubnet.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:     exampleSubnet.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -310,6 +310,12 @@ type VirtualNetworkSwiftConnectionState struct {
 
 func (VirtualNetworkSwiftConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*virtualNetworkSwiftConnectionState)(nil)).Elem()
+}
+
+// VirtualNetworkSwiftConnectionExists checks whether an existing VirtualNetworkSwiftConnection resource with the given ID exists.
+func VirtualNetworkSwiftConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *VirtualNetworkSwiftConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:appservice/virtualNetworkSwiftConnection:VirtualNetworkSwiftConnection", id, state, "", opts...)
 }
 
 type virtualNetworkSwiftConnectionArgs struct {

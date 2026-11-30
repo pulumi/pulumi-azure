@@ -83,10 +83,11 @@ import javax.annotation.Nullable;
  * $ pulumi import azure:eventhub/namespace:Namespace example /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.ServiceBus/namespaces/sbns1
  * ```
  * 
- * @deprecated azure.eventhub.Namespace has been deprecated in favor of azure.servicebus.Namespace
+ * @deprecated
+ * azure.eventhub.Namespace has been deprecated in favor of azure.servicebus.Namespace
  * 
  */
-@Deprecated
+@Deprecated /* azure.eventhub.Namespace has been deprecated in favor of azure.servicebus.Namespace */
 @ResourceType(type="azure:eventhub/namespace:Namespace")
 public class Namespace extends com.pulumi.resources.CustomResource {
     /**

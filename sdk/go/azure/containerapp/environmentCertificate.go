@@ -54,21 +54,21 @@ import (
 //				Name:                    pulumi.String("myEnvironment"),
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
-//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			invokeFilebase64, err := std.Filebase64(ctx, map[string]string{
-//				"input": "path/to/certificate_file.pfx",
+//			invokeFilebase64, err := std.Filebase64(ctx, &std.Filebase64Args{
+//				Input: "path/to/certificate_file.pfx",
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = containerapp.NewEnvironmentCertificate(ctx, "example", &containerapp.EnvironmentCertificateArgs{
 //				Name:                      pulumi.String("myfriendlyname"),
-//				ContainerAppEnvironmentId: exampleEnvironment.ID().ToIDOutput().ToStringOutput(),
-//				CertificateBlobBase64:     invokeFilebase64.Result.(pulumi.String),
+//				ContainerAppEnvironmentId: exampleEnvironment.ID(),
+//				CertificateBlobBase64:     pulumi.String(invokeFilebase64.Result),
 //				CertificatePassword:       pulumi.String("$3cretSqu1rreL"),
 //			})
 //			if err != nil {
@@ -132,11 +132,11 @@ import (
 //				Name:                    pulumi.String("example-environment"),
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
-//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID(),
 //				Identity: &containerapp.EnvironmentIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//						exampleUserAssignedIdentity.ID(),
 //					},
 //				},
 //			})
@@ -155,7 +155,7 @@ import (
 //				return err
 //			}
 //			userKeyvaultAdmin, err := authorization.NewAssignment(ctx, "user_keyvault_admin", &authorization.AssignmentArgs{
-//				Scope:              exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				Scope:              exampleKeyVault.ID(),
 //				RoleDefinitionName: pulumi.String("Key Vault Administrator"),
 //				PrincipalId:        pulumi.String(current.ObjectId),
 //			})
@@ -163,24 +163,24 @@ import (
 //				return err
 //			}
 //			exampleAssignment, err := authorization.NewAssignment(ctx, "example", &authorization.AssignmentArgs{
-//				Scope:              exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				Scope:              exampleKeyVault.ID(),
 //				RoleDefinitionName: pulumi.String("Key Vault Secrets User"),
 //				PrincipalId:        exampleEnvironment.Identity.PrincipalId(),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			invokeFilebase64, err := std.Filebase64(ctx, map[string]string{
-//				"input": "path/to/certificate_file.pfx",
+//			invokeFilebase64, err := std.Filebase64(ctx, &std.Filebase64Args{
+//				Input: "path/to/certificate_file.pfx",
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			exampleCertificate, err := keyvault.NewCertificate(ctx, "example", &keyvault.CertificateArgs{
 //				Name:       pulumi.String("example-certificate"),
-//				KeyVaultId: exampleKeyVault.ID().ToIDOutput().ToStringOutput(),
+//				KeyVaultId: exampleKeyVault.ID(),
 //				Certificate: &keyvault.CertificateCertificateArgs{
-//					Contents: invokeFilebase64.Result.(pulumi.String),
+//					Contents: pulumi.String(invokeFilebase64.Result),
 //					Password: pulumi.String(""),
 //				},
 //			}, pulumi.DependsOn([]pulumi.Resource{
@@ -192,9 +192,9 @@ import (
 //			}
 //			_, err = containerapp.NewEnvironmentCertificate(ctx, "example", &containerapp.EnvironmentCertificateArgs{
 //				Name:                      pulumi.String("example-certificate"),
-//				ContainerAppEnvironmentId: exampleEnvironment.ID().ToIDOutput().ToStringOutput(),
+//				ContainerAppEnvironmentId: exampleEnvironment.ID(),
 //				CertificateKeyVault: &containerapp.EnvironmentCertificateCertificateKeyVaultArgs{
-//					Identity:         exampleUserAssignedIdentity.ID().ToIDOutput().ToStringOutput(),
+//					Identity:         exampleUserAssignedIdentity.ID(),
 //					KeyVaultSecretId: exampleCertificate.VersionlessSecretId,
 //				},
 //			}, pulumi.DependsOn([]pulumi.Resource{
@@ -359,6 +359,12 @@ type EnvironmentCertificateState struct {
 
 func (EnvironmentCertificateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*environmentCertificateState)(nil)).Elem()
+}
+
+// EnvironmentCertificateExists checks whether an existing EnvironmentCertificate resource with the given ID exists.
+func EnvironmentCertificateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnvironmentCertificateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerapp/environmentCertificate:EnvironmentCertificate", id, state, "", opts...)
 }
 
 type environmentCertificateArgs struct {

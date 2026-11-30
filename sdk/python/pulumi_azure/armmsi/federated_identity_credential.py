@@ -383,16 +383,12 @@ class FederatedIdentityCredential(pulumi.CustomResource):
             audience: pulumi.Input[Optional[_builtins.str]] = None,
             issuer: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
-            resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             subject: pulumi.Input[Optional[_builtins.str]] = None,
             user_assigned_identity_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["audience"] = audience
         __props__["issuer"] = issuer
         __props__["name"] = name
-        __props__["parentId"] = parent_id
-        __props__["resourceGroupName"] = resource_group_name
         __props__["subject"] = subject
         __props__["userAssignedIdentityId"] = user_assigned_identity_id
         return pulumi.runtime.exists_resource(None, 'azure:armmsi/federatedIdentityCredential:FederatedIdentityCredential', id, __props__, opts or pulumi.ResourceOptions())

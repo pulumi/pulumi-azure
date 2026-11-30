@@ -782,8 +782,6 @@ class NatRule(pulumi.CustomResource):
             backend_address_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
             backend_ip_configuration_id: pulumi.Input[Optional[_builtins.str]] = None,
             backend_port: pulumi.Input[Optional[_builtins.int]] = None,
-            enable_floating_ip: pulumi.Input[Optional[_builtins.bool]] = None,
-            enable_tcp_reset: pulumi.Input[Optional[_builtins.bool]] = None,
             floating_ip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             frontend_ip_configuration_id: pulumi.Input[Optional[_builtins.str]] = None,
             frontend_ip_configuration_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -800,8 +798,6 @@ class NatRule(pulumi.CustomResource):
         __props__["backendAddressPoolId"] = backend_address_pool_id
         __props__["backendIpConfigurationId"] = backend_ip_configuration_id
         __props__["backendPort"] = backend_port
-        __props__["enableFloatingIp"] = enable_floating_ip
-        __props__["enableTcpReset"] = enable_tcp_reset
         __props__["floatingIpEnabled"] = floating_ip_enabled
         __props__["frontendIpConfigurationId"] = frontend_ip_configuration_id
         __props__["frontendIpConfigurationName"] = frontend_ip_configuration_name

@@ -48,7 +48,7 @@ import (
 //			}
 //			example := apimanagement.LookupWorkspaceOutput(ctx, apimanagement.GetWorkspaceOutputArgs{
 //				Name:            pulumi.String("example-workspace"),
-//				ApiManagementId: exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId: exampleService.ID(),
 //			}, nil)
 //			ctx.Export("id", example.Id())
 //			return nil

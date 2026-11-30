@@ -626,7 +626,7 @@ class Pipeline(pulumi.CustomResource):
             data_factory_id: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             folder: pulumi.Input[Optional[_builtins.str]] = None,
-            moniter_metrics_after_duration: pulumi.Input[Optional[_builtins.str]] = None,
+            monitor_metrics_after_duration: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parameters: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
@@ -637,7 +637,7 @@ class Pipeline(pulumi.CustomResource):
         __props__["dataFactoryId"] = data_factory_id
         __props__["description"] = description
         __props__["folder"] = folder
-        __props__["moniterMetricsAfterDuration"] = moniter_metrics_after_duration
+        __props__["monitorMetricsAfterDuration"] = monitor_metrics_after_duration
         __props__["name"] = name
         __props__["parameters"] = parameters
         __props__["variables"] = variables

@@ -218,6 +218,12 @@ func (DiscoveryWorkspaceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*discoveryWorkspaceState)(nil)).Elem()
 }
 
+// DiscoveryWorkspaceExists checks whether an existing DiscoveryWorkspace resource with the given ID exists.
+func DiscoveryWorkspaceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DiscoveryWorkspaceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:storage/discoveryWorkspace:DiscoveryWorkspace", id, state, "", opts...)
+}
+
 type discoveryWorkspaceArgs struct {
 	// A description for the Discovery workspace resource. This must be between 0 and 1024 characters long.
 	Description *string `pulumi:"description"`

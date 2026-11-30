@@ -54,7 +54,7 @@ import (
 //			}
 //			_, err = datafactory.NewLinkedServiceAzureFunction(ctx, "example", &datafactory.LinkedServiceAzureFunctionArgs{
 //				Name:          pulumi.String("example"),
-//				DataFactoryId: exampleFactory.ID().ToIDOutput().ToStringOutput(),
+//				DataFactoryId: exampleFactory.ID(),
 //				Url:           pulumi.Sprintf("https://%v", example.DefaultHostname),
 //				Key:           pulumi.String("foo"),
 //			})
@@ -195,6 +195,12 @@ type LinkedServiceAzureFunctionState struct {
 
 func (LinkedServiceAzureFunctionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*linkedServiceAzureFunctionState)(nil)).Elem()
+}
+
+// LinkedServiceAzureFunctionExists checks whether an existing LinkedServiceAzureFunction resource with the given ID exists.
+func LinkedServiceAzureFunctionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LinkedServiceAzureFunctionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:datafactory/linkedServiceAzureFunction:LinkedServiceAzureFunction", id, state, "", opts...)
 }
 
 type linkedServiceAzureFunctionArgs struct {

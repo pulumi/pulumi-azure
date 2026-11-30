@@ -34,7 +34,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.core.inputs.GetSubscriptionArgs;
  * import com.pulumi.azure.authorization.AuthorizationFunctions;
  * import com.pulumi.azure.authorization.inputs.GetRoleDefinitionArgs;
- * import com.pulumi.time.Static;
+ * import com.pulumiverse.time.Static;
  * import com.pulumi.azure.pim.EligibleRoleAssignment;
  * import com.pulumi.azure.pim.EligibleRoleAssignmentArgs;
  * import com.pulumi.azure.pim.inputs.EligibleRoleAssignmentScheduleArgs;
@@ -69,7 +69,7 @@ import javax.annotation.Nullable;
  *             .roleDefinitionId(String.format("%s%s", primary.id(),exampleGetRoleDefinition.id()))
  *             .principalId(example.objectId())
  *             .schedule(EligibleRoleAssignmentScheduleArgs.builder()
- *                 .startDateTime(exampleStatic.get("rfc3339"))
+ *                 .startDateTime(exampleStatic.rfc3339())
  *                 .expiration(EligibleRoleAssignmentScheduleExpirationArgs.builder()
  *                     .durationHours(8)
  *                     .build())
@@ -100,7 +100,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.authorization.inputs.GetRoleDefinitionArgs;
  * import com.pulumi.azure.management.Group;
  * import com.pulumi.azure.management.GroupArgs;
- * import com.pulumi.time.Static;
+ * import com.pulumiverse.time.Static;
  * import com.pulumi.azure.pim.EligibleRoleAssignment;
  * import com.pulumi.azure.pim.EligibleRoleAssignmentArgs;
  * import com.pulumi.azure.pim.inputs.EligibleRoleAssignmentScheduleArgs;
@@ -136,7 +136,7 @@ import javax.annotation.Nullable;
  *             .roleDefinitionId(exampleGetRoleDefinition.id())
  *             .principalId(example.objectId())
  *             .schedule(EligibleRoleAssignmentScheduleArgs.builder()
- *                 .startDateTime(exampleStatic.get("rfc3339"))
+ *                 .startDateTime(exampleStatic.rfc3339())
  *                 .expiration(EligibleRoleAssignmentScheduleExpirationArgs.builder()
  *                     .durationHours(8)
  *                     .build())

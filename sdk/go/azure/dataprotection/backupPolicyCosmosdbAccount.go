@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = dataprotection.NewBackupPolicyCosmosdbAccount(ctx, "example", &dataprotection.BackupPolicyCosmosdbAccountArgs{
 //				Name:                        pulumi.String("example-data-protection-backup-policy-cosmosdb-account"),
-//				DataProtectionBackupVaultId: exampleBackupVault.ID().ToIDOutput().ToStringOutput(),
+//				DataProtectionBackupVaultId: exampleBackupVault.ID(),
 //				BackupSchedule:              pulumi.String("R/2026-02-08T10:00:00+00:00/P1W"),
 //				DefaultRetentionDuration:    pulumi.String("P10Y"),
 //				WeeklyRetentionRule: &dataprotection.BackupPolicyCosmosdbAccountWeeklyRetentionRuleArgs{
@@ -223,6 +223,12 @@ type BackupPolicyCosmosdbAccountState struct {
 
 func (BackupPolicyCosmosdbAccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*backupPolicyCosmosdbAccountState)(nil)).Elem()
+}
+
+// BackupPolicyCosmosdbAccountExists checks whether an existing BackupPolicyCosmosdbAccount resource with the given ID exists.
+func BackupPolicyCosmosdbAccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BackupPolicyCosmosdbAccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:dataprotection/backupPolicyCosmosdbAccount:BackupPolicyCosmosdbAccount", id, state, "", opts...)
 }
 
 type backupPolicyCosmosdbAccountArgs struct {

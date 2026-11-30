@@ -63,7 +63,7 @@ import (
 //				SolutionName:        pulumi.String("ContainerInsights"),
 //				Location:            example.Location,
 //				ResourceGroupName:   example.Name,
-//				WorkspaceResourceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				WorkspaceResourceId: exampleAnalyticsWorkspace.ID(),
 //				WorkspaceName:       exampleAnalyticsWorkspace.Name,
 //				Plan: &operationalinsights.AnalyticsSolutionPlanArgs{
 //					Publisher: pulumi.String("Microsoft"),
@@ -192,6 +192,12 @@ type AnalyticsSolutionState struct {
 
 func (AnalyticsSolutionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*analyticsSolutionState)(nil)).Elem()
+}
+
+// AnalyticsSolutionExists checks whether an existing AnalyticsSolution resource with the given ID exists.
+func AnalyticsSolutionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AnalyticsSolutionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:operationalinsights/analyticsSolution:AnalyticsSolution", id, state, "", opts...)
 }
 
 type analyticsSolutionArgs struct {

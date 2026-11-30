@@ -50,6 +50,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.compute.inputs.LinuxVirtualMachineOsDiskArgs;
  * import com.pulumi.azure.compute.inputs.LinuxVirtualMachineSourceImageReferenceArgs;
  * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.std.inputs.FileArgs;
  * import com.pulumi.azure.compute.Extension;
  * import com.pulumi.azure.compute.ExtensionArgs;
  * import java.util.ArrayList;
@@ -59,12 +60,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new ResourceGroup("example", ResourceGroupArgs.builder()
  *             .name("example-resources")
  *             .location("West Europe")
@@ -104,7 +105,9 @@ import javax.annotation.Nullable;
  *             .networkInterfaceIds(exampleNetworkInterface.id())
  *             .adminSshKeys(LinuxVirtualMachineAdminSshKeyArgs.builder()
  *                 .username("adminuser")
- *                 .publicKey(StdFunctions.file(Map.of("input", "~/.ssh/id_rsa.pub")).get("result"))
+ *                 .publicKey(StdFunctions.file(FileArgs.builder()
+ *                     .input("~/.ssh/id_rsa.pub")
+ *                     .build()).result())
  *                 .build())
  *             .osDisk(LinuxVirtualMachineOsDiskArgs.builder()
  *                 .caching("ReadWrite")
@@ -125,15 +128,15 @@ import javax.annotation.Nullable;
  *             .type("CustomScript")
  *             .typeHandlerVersion("2.0")
  *             .settings("""
- *  }{{@code
- *   }&#92;{@code "commandToExecute}&#92;{@code ": }&#92;{@code "hostname && uptime}&#92;{@code "
- *  }}{@code
+ *  {
+ *   \"commandToExecute\": \"hostname && uptime\"
+ *  }
  *             """)
  *             .tags(Map.of("environment", "Production"))
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 

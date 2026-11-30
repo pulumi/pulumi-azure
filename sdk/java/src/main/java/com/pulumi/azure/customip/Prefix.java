@@ -85,6 +85,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.customip.Prefix;
  * import com.pulumi.azure.customip.PrefixArgs;
  * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.std.inputs.CidrsubnetArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -117,11 +118,11 @@ import javax.annotation.Nullable;
  *             .location(test.get("location"))
  *             .resourceGroupName(test.get("name"))
  *             .parentCustomIpPrefixId(global.id())
- *             .cidr(StdFunctions.cidrsubnet(Map.ofEntries(
- *                 Map.entry("input", global.cidr()),
- *                 Map.entry("newbits", 16),
- *                 Map.entry("netnum", 1)
- *             )).get("result"))
+ *             .cidr(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
+ *                 .input(global.cidr())
+ *                 .newbits(16)
+ *                 .netnum(1)
+ *                 .build()).applyValue(_invoke -> _invoke.result()))
  *             .zones("1")
  *             .build());
  * 

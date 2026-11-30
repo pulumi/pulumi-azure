@@ -50,22 +50,22 @@ import (
 //			}
 //			exampleWorkspace, err := apimanagement.NewWorkspace(ctx, "example", &apimanagement.WorkspaceArgs{
 //				Name:            pulumi.String("example-workspace"),
-//				ApiManagementId: exampleService.ID().ToIDOutput().ToStringOutput(),
+//				ApiManagementId: exampleService.ID(),
 //				DisplayName:     pulumi.String("Example Workspace"),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			invokeFilebase64, err := std.Filebase64(ctx, map[string]string{
-//				"input": "example.pfx",
+//			invokeFilebase64, err := std.Filebase64(ctx, &std.Filebase64Args{
+//				Input: "example.pfx",
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = apimanagement.NewWorkspaceCertificate(ctx, "example", &apimanagement.WorkspaceCertificateArgs{
 //				Name:                     pulumi.String("example-cert"),
-//				ApiManagementWorkspaceId: exampleWorkspace.ID().ToIDOutput().ToStringOutput(),
-//				CertificateDataBase64:    invokeFilebase64.Result.(pulumi.String),
+//				ApiManagementWorkspaceId: exampleWorkspace.ID(),
+//				CertificateDataBase64:    pulumi.String(invokeFilebase64.Result),
 //				Password:                 pulumi.String("terraform"),
 //			})
 //			if err != nil {
@@ -213,6 +213,12 @@ type WorkspaceCertificateState struct {
 
 func (WorkspaceCertificateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*workspaceCertificateState)(nil)).Elem()
+}
+
+// WorkspaceCertificateExists checks whether an existing WorkspaceCertificate resource with the given ID exists.
+func WorkspaceCertificateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WorkspaceCertificateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:apimanagement/workspaceCertificate:WorkspaceCertificate", id, state, "", opts...)
 }
 
 type workspaceCertificateArgs struct {

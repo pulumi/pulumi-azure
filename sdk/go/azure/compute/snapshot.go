@@ -101,7 +101,7 @@ import (
 //				Location:           source.Location,
 //				ResourceGroupName:  source.Name,
 //				CreateOption:       pulumi.String("Copy"),
-//				SourceUri:          sourceManagedDisk.ID().ToIDOutput().ToStringOutput(),
+//				SourceUri:          sourceManagedDisk.ID(),
 //				IncrementalEnabled: pulumi.Bool(true),
 //			})
 //			if err != nil {
@@ -119,7 +119,7 @@ import (
 //				Location:                   target.Location,
 //				ResourceGroupName:          target.Name,
 //				CreateOption:               pulumi.String("CopyStart"),
-//				SourceResourceId:           sourceSnapshot.ID().ToIDOutput().ToStringOutput(),
+//				SourceResourceId:           sourceSnapshot.ID(),
 //				IncrementalEnabled:         pulumi.Bool(true),
 //				PublicNetworkAccessEnabled: pulumi.Bool(false),
 //			})

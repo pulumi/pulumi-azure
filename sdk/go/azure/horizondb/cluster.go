@@ -294,6 +294,12 @@ func (ClusterState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clusterState)(nil)).Elem()
 }
 
+// ClusterExists checks whether an existing Cluster resource with the given ID exists.
+func ClusterExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClusterState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:horizondb/cluster:Cluster", id, state, "", opts...)
+}
+
 type clusterArgs struct {
 	// The PostgreSQL administrator login name, which must be between 1 and 63 characters in length. Changing this forces a new resource to be created.
 	AdministratorLogin string `pulumi:"administratorLogin"`

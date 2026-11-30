@@ -118,23 +118,19 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			invokeJoin, err := std.Join(ctx, map[string]interface{}{
-//				"separator": "=",
-//				"input": []interface{}{
-//					"UserAssignedIdentity",
-//					example.ID(),
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
 //			_, err = cosmosdb.NewAccount(ctx, "example", &cosmosdb.AccountArgs{
-//				Name:                pulumi.String("example-resource"),
-//				Location:            pulumi.Any(exampleAzurermResourceGroup.Location),
-//				ResourceGroupName:   pulumi.Any(exampleAzurermResourceGroup.Name),
-//				DefaultIdentityType: invokeJoin.Result.(pulumi.String),
-//				OfferType:           pulumi.String("Standard"),
-//				Kind:                pulumi.String("MongoDB"),
+//				Name:              pulumi.String("example-resource"),
+//				Location:          pulumi.Any(exampleAzurermResourceGroup.Location),
+//				ResourceGroupName: pulumi.Any(exampleAzurermResourceGroup.Name),
+//				DefaultIdentityType: std.JoinOutput(ctx, std.JoinOutputArgs{
+//					Separator: pulumi.String("="),
+//					Input: pulumi.StringArray{
+//						pulumi.String("UserAssignedIdentity"),
+//						example.ID(),
+//					},
+//				}, nil).Result(),
+//				OfferType: pulumi.String("Standard"),
+//				Kind:      pulumi.String("MongoDB"),
 //				Capabilities: cosmosdb.AccountCapabilityArray{
 //					&cosmosdb.AccountCapabilityArgs{
 //						Name: pulumi.String("EnableMongo"),
@@ -152,7 +148,7 @@ import (
 //				Identity: &cosmosdb.AccountIdentityArgs{
 //					Type: pulumi.String("UserAssigned"),
 //					IdentityIds: pulumi.StringArray{
-//						example.ID().ToIDOutput().ToStringOutput(),
+//						example.ID(),
 //					},
 //				},
 //			})
@@ -481,6 +477,12 @@ type AccountState struct {
 
 func (AccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accountState)(nil)).Elem()
+}
+
+// AccountExists checks whether an existing Account resource with the given ID exists.
+func AccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cosmosdb/account:Account", id, state, "", opts...)
 }
 
 type accountArgs struct {

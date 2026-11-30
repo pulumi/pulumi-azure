@@ -546,9 +546,7 @@ class ZipBlob(pulumi.CustomResource):
             size: pulumi.Input[Optional[_builtins.int]] = None,
             source_content: pulumi.Input[Optional[_builtins.str]] = None,
             source_uri: pulumi.Input[Optional[_builtins.str]] = None,
-            storage_account_name: pulumi.Input[Optional[_builtins.str]] = None,
             storage_container_id: pulumi.Input[Optional[_builtins.str]] = None,
-            storage_container_name: pulumi.Input[Optional[_builtins.str]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
             url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -564,9 +562,7 @@ class ZipBlob(pulumi.CustomResource):
         __props__["size"] = size
         __props__["sourceContent"] = source_content
         __props__["sourceUri"] = source_uri
-        __props__["storageAccountName"] = storage_account_name
         __props__["storageContainerId"] = storage_container_id
-        __props__["storageContainerName"] = storage_container_name
         __props__["type"] = type
         __props__["url"] = url
         return pulumi.runtime.exists_resource(None, 'azure:storage/zipBlob:ZipBlob', id, __props__, opts or pulumi.ResourceOptions())

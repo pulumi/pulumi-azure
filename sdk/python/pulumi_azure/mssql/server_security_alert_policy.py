@@ -608,7 +608,7 @@ class ServerSecurityAlertPolicy(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             disabled_alerts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            email_account_admins: pulumi.Input[Optional[_builtins.bool]] = None,
+            email_account_admins_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             email_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             retention_days: pulumi.Input[Optional[_builtins.int]] = None,
@@ -618,7 +618,7 @@ class ServerSecurityAlertPolicy(pulumi.CustomResource):
             storage_endpoint: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["disabledAlerts"] = disabled_alerts
-        __props__["emailAccountAdmins"] = email_account_admins
+        __props__["emailAccountAdminsEnabled"] = email_account_admins_enabled
         __props__["emailAddresses"] = email_addresses
         __props__["resourceGroupName"] = resource_group_name
         __props__["retentionDays"] = retention_days

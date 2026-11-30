@@ -50,7 +50,7 @@ import (
 //			}
 //			exampleFrontdoorEndpoint, err := cdn.NewFrontdoorEndpoint(ctx, "example", &cdn.FrontdoorEndpointArgs{
 //				Name:                  pulumi.String("example-endpoint"),
-//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID().ToIDOutput().ToStringOutput(),
+//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID(),
 //				Tags: pulumi.StringMap{
 //					"endpoint": pulumi.String("contoso.com"),
 //				},
@@ -60,7 +60,7 @@ import (
 //			}
 //			exampleFrontdoorOriginGroup, err := cdn.NewFrontdoorOriginGroup(ctx, "example", &cdn.FrontdoorOriginGroupArgs{
 //				Name:                   pulumi.String("example-originGroup"),
-//				CdnFrontdoorProfileId:  exampleFrontdoorProfile.ID().ToIDOutput().ToStringOutput(),
+//				CdnFrontdoorProfileId:  exampleFrontdoorProfile.ID(),
 //				SessionAffinityEnabled: pulumi.Bool(true),
 //				RestoreTrafficTimeToHealedOrNewEndpointInMinutes: pulumi.Int(10),
 //				HealthProbe: &cdn.FrontdoorOriginGroupHealthProbeArgs{
@@ -80,7 +80,7 @@ import (
 //			}
 //			exampleFrontdoorOrigin, err := cdn.NewFrontdoorOrigin(ctx, "example", &cdn.FrontdoorOriginArgs{
 //				Name:                        pulumi.String("example-origin"),
-//				CdnFrontdoorOriginGroupId:   exampleFrontdoorOriginGroup.ID().ToIDOutput().ToStringOutput(),
+//				CdnFrontdoorOriginGroupId:   exampleFrontdoorOriginGroup.ID(),
 //				Enabled:                     pulumi.Bool(true),
 //				CertificateNameCheckEnabled: pulumi.Bool(false),
 //				HostName:                    exampleFrontdoorEndpoint.HostName,
@@ -95,20 +95,20 @@ import (
 //			}
 //			exampleFrontdoorRuleSet, err := cdn.NewFrontdoorRuleSet(ctx, "example", &cdn.FrontdoorRuleSetArgs{
 //				Name:                  pulumi.String("exampleruleset"),
-//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID().ToIDOutput().ToStringOutput(),
+//				CdnFrontdoorProfileId: exampleFrontdoorProfile.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = cdn.NewFrontdoorRule(ctx, "example", &cdn.FrontdoorRuleArgs{
 //				Name:                  pulumi.String("examplerule"),
-//				CdnFrontdoorRuleSetId: exampleFrontdoorRuleSet.ID().ToIDOutput().ToStringOutput(),
+//				CdnFrontdoorRuleSetId: exampleFrontdoorRuleSet.ID(),
 //				Order:                 pulumi.Int(1),
 //				BehaviourOnMatch:      pulumi.String("Continue"),
 //				Actions: &cdn.FrontdoorRuleActionsArgs{
 //					RouteConfigurationOverride: &cdn.FrontdoorRuleActionsRouteConfigurationOverrideArgs{
 //						OriginGroup: &cdn.FrontdoorRuleActionsRouteConfigurationOverrideOriginGroupArgs{
-//							CdnFrontdoorOriginGroupId: exampleFrontdoorOriginGroup.ID().ToIDOutput().ToStringOutput(),
+//							CdnFrontdoorOriginGroupId: exampleFrontdoorOriginGroup.ID(),
 //							ForwardingProtocol:        pulumi.String("HttpsOnly"),
 //						},
 //						Caching: &cdn.FrontdoorRuleActionsRouteConfigurationOverrideCachingArgs{
@@ -311,6 +311,12 @@ type FrontdoorRuleState struct {
 
 func (FrontdoorRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*frontdoorRuleState)(nil)).Elem()
+}
+
+// FrontdoorRuleExists checks whether an existing FrontdoorRule resource with the given ID exists.
+func FrontdoorRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FrontdoorRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:cdn/frontdoorRule:FrontdoorRule", id, state, "", opts...)
 }
 
 type frontdoorRuleArgs struct {

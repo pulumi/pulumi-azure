@@ -612,8 +612,8 @@ class SharedImageVersion(pulumi.CustomResource):
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 target_regions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict']]]]] = None,
-                 uefi: pulumi.Input[Optional[Union['SharedImageVersionUefiArgs', 'SharedImageVersionUefiArgsDict']]] = None,
+                 target_regions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict', 'outputs.SharedImageVersionTargetRegion']]]]] = None,
+                 uefi: pulumi.Input[Optional[Union['SharedImageVersionUefiArgs', 'SharedImageVersionUefiArgsDict', 'outputs.SharedImageVersionUefi']]] = None,
                  __props__=None):
         """
         Manages a Version of a Shared Image within a Shared Image Gallery.
@@ -687,8 +687,8 @@ class SharedImageVersion(pulumi.CustomResource):
                
                > **NOTE:** `blob_uri` and `storage_account_id` must be specified together
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags which should be applied to this resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict']]]] target_regions: One or more `target_region` blocks as defined below.
-        :param pulumi.Input[Union['SharedImageVersionUefiArgs', 'SharedImageVersionUefiArgsDict']] uefi: A `uefi` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict', 'outputs.SharedImageVersionTargetRegion']]]] target_regions: One or more `target_region` blocks as defined below.
+        :param pulumi.Input[Union['SharedImageVersionUefiArgs', 'SharedImageVersionUefiArgsDict', 'outputs.SharedImageVersionUefi']] uefi: A `uefi` block as defined below. Changing this forces a new resource to be created.
         """
         ...
     @overload
@@ -769,8 +769,8 @@ class SharedImageVersion(pulumi.CustomResource):
                  resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 target_regions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict']]]]] = None,
-                 uefi: pulumi.Input[Optional[Union['SharedImageVersionUefiArgs', 'SharedImageVersionUefiArgsDict']]] = None,
+                 target_regions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict', 'outputs.SharedImageVersionTargetRegion']]]]] = None,
+                 uefi: pulumi.Input[Optional[Union['SharedImageVersionUefiArgs', 'SharedImageVersionUefiArgsDict', 'outputs.SharedImageVersionUefi']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -828,8 +828,8 @@ class SharedImageVersion(pulumi.CustomResource):
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             storage_account_id: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            target_regions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict']]]]] = None,
-            uefi: pulumi.Input[Optional[Union['SharedImageVersionUefiArgs', 'SharedImageVersionUefiArgsDict']]] = None) -> 'SharedImageVersion':
+            target_regions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict', 'outputs.SharedImageVersionTargetRegion']]]]] = None,
+            uefi: pulumi.Input[Optional[Union['SharedImageVersionUefiArgs', 'SharedImageVersionUefiArgsDict', 'outputs.SharedImageVersionUefi']]] = None) -> 'SharedImageVersion':
         """
         Get an existing SharedImageVersion resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -863,8 +863,8 @@ class SharedImageVersion(pulumi.CustomResource):
                
                > **NOTE:** `blob_uri` and `storage_account_id` must be specified together
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags which should be applied to this resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict']]]] target_regions: One or more `target_region` blocks as defined below.
-        :param pulumi.Input[Union['SharedImageVersionUefiArgs', 'SharedImageVersionUefiArgsDict']] uefi: A `uefi` block as defined below. Changing this forces a new resource to be created.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict', 'outputs.SharedImageVersionTargetRegion']]]] target_regions: One or more `target_region` blocks as defined below.
+        :param pulumi.Input[Union['SharedImageVersionUefiArgs', 'SharedImageVersionUefiArgsDict', 'outputs.SharedImageVersionUefi']] uefi: A `uefi` block as defined below. Changing this forces a new resource to be created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -905,7 +905,8 @@ class SharedImageVersion(pulumi.CustomResource):
             resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             storage_account_id: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            target_regions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict', 'outputs.SharedImageVersionTargetRegion']]]]] = None) -> pulumi.Output[bool]:
+            target_regions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SharedImageVersionTargetRegionArgs', 'SharedImageVersionTargetRegionArgsDict', 'outputs.SharedImageVersionTargetRegion']]]]] = None,
+            uefi: pulumi.Input[Optional[Union['SharedImageVersionUefiArgs', 'SharedImageVersionUefiArgsDict', 'outputs.SharedImageVersionUefi']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["blobUri"] = blob_uri
         __props__["deletionOfReplicatedLocationsEnabled"] = deletion_of_replicated_locations_enabled
@@ -922,6 +923,7 @@ class SharedImageVersion(pulumi.CustomResource):
         __props__["storageAccountId"] = storage_account_id
         __props__["tags"] = tags
         __props__["targetRegions"] = target_regions
+        __props__["uefi"] = uefi
         return pulumi.runtime.exists_resource(None, 'azure:compute/sharedImageVersion:SharedImageVersion', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property

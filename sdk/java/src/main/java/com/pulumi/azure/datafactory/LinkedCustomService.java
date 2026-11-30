@@ -45,12 +45,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new ResourceGroup("example", ResourceGroupArgs.builder()
  *             .name("example-resources")
  *             .location("West Europe")
@@ -80,9 +80,9 @@ import javax.annotation.Nullable;
  *             .type("AzureBlobStorage")
  *             .description("test description")
  *             .typePropertiesJson(exampleAccount.primaryConnectionString().applyValue(_primaryConnectionString -> """
- * }{{@code
- *   }&#92;{@code "connectionString}&#92;{@code ":}&#92;{@code "%s}&#92;{@code "
- * }}{@code
+ * {
+ *   \"connectionString\":\"%s\"
+ * }
  * ", _primaryConnectionString)))
  *             .parameters(Map.ofEntries(
  *                 Map.entry("foo", "bar"),
@@ -94,8 +94,8 @@ import javax.annotation.Nullable;
  *                 "test3")
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 

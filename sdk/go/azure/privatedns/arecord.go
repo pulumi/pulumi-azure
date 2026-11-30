@@ -45,7 +45,7 @@ import (
 //			}
 //			_, err = privatedns.NewARecord(ctx, "example", &privatedns.ARecordArgs{
 //				Name:             pulumi.String("test"),
-//				PrivateDnsZoneId: exampleZone.ID().ToIDOutput().ToStringOutput(),
+//				PrivateDnsZoneId: exampleZone.ID(),
 //				Ttl:              pulumi.Int(300),
 //				Records: pulumi.StringArray{
 //					pulumi.String("10.0.180.17"),

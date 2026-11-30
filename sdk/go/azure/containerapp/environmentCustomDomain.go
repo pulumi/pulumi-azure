@@ -52,20 +52,20 @@ import (
 //				Name:                    pulumi.String("my-environment"),
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
-//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID().ToIDOutput().ToStringOutput(),
+//				LogAnalyticsWorkspaceId: exampleAnalyticsWorkspace.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			invokeFilebase64, err := std.Filebase64(ctx, map[string]string{
-//				"input": "testacc.pfx",
+//			invokeFilebase64, err := std.Filebase64(ctx, &std.Filebase64Args{
+//				Input: "testacc.pfx",
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = containerapp.NewEnvironmentCustomDomain(ctx, "example", &containerapp.EnvironmentCustomDomainArgs{
-//				ContainerAppEnvironmentId: exampleEnvironment.ID().ToIDOutput().ToStringOutput(),
-//				CertificateBlobBase64:     invokeFilebase64.Result.(pulumi.String),
+//				ContainerAppEnvironmentId: exampleEnvironment.ID(),
+//				CertificateBlobBase64:     pulumi.String(invokeFilebase64.Result),
 //				CertificatePassword:       pulumi.String("TestAcc"),
 //				DnsSuffix:                 pulumi.String("acceptancetest.contoso.com"),
 //			})
@@ -179,6 +179,12 @@ type EnvironmentCustomDomainState struct {
 
 func (EnvironmentCustomDomainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*environmentCustomDomainState)(nil)).Elem()
+}
+
+// EnvironmentCustomDomainExists checks whether an existing EnvironmentCustomDomain resource with the given ID exists.
+func EnvironmentCustomDomainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnvironmentCustomDomainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("azure:containerapp/environmentCustomDomain:EnvironmentCustomDomain", id, state, "", opts...)
 }
 
 type environmentCustomDomainArgs struct {

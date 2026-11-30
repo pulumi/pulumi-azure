@@ -297,7 +297,7 @@ class OutboundRule(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allocated_outbound_ports: pulumi.Input[Optional[_builtins.int]] = None,
                  backend_address_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 frontend_ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutboundRuleFrontendIpConfigurationArgs', 'OutboundRuleFrontendIpConfigurationArgsDict']]]]] = None,
+                 frontend_ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutboundRuleFrontendIpConfigurationArgs', 'OutboundRuleFrontendIpConfigurationArgsDict', 'outputs.OutboundRuleFrontendIpConfiguration']]]]] = None,
                  idle_timeout_in_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  loadbalancer_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -364,7 +364,7 @@ class OutboundRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] allocated_outbound_ports: The number of outbound ports to be used for NAT. Defaults to `1024`.
         :param pulumi.Input[_builtins.str] backend_address_pool_id: The ID of the Backend Address Pool. Outbound traffic is randomly load balanced across IPs in the backend IPs.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OutboundRuleFrontendIpConfigurationArgs', 'OutboundRuleFrontendIpConfigurationArgsDict']]]] frontend_ip_configurations: One or more `frontend_ip_configuration` blocks as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OutboundRuleFrontendIpConfigurationArgs', 'OutboundRuleFrontendIpConfigurationArgsDict', 'outputs.OutboundRuleFrontendIpConfiguration']]]] frontend_ip_configurations: One or more `frontend_ip_configuration` blocks as defined below.
         :param pulumi.Input[_builtins.int] idle_timeout_in_minutes: The timeout for the TCP idle connection Defaults to `4`.
         :param pulumi.Input[_builtins.str] loadbalancer_id: The ID of the Load Balancer in which to create the Outbound Rule. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: Specifies the name of the Outbound Rule. Changing this forces a new resource to be created.
@@ -450,7 +450,7 @@ class OutboundRule(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allocated_outbound_ports: pulumi.Input[Optional[_builtins.int]] = None,
                  backend_address_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 frontend_ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutboundRuleFrontendIpConfigurationArgs', 'OutboundRuleFrontendIpConfigurationArgsDict']]]]] = None,
+                 frontend_ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutboundRuleFrontendIpConfigurationArgs', 'OutboundRuleFrontendIpConfigurationArgsDict', 'outputs.OutboundRuleFrontendIpConfiguration']]]]] = None,
                  idle_timeout_in_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  loadbalancer_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -491,7 +491,7 @@ class OutboundRule(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             allocated_outbound_ports: pulumi.Input[Optional[_builtins.int]] = None,
             backend_address_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
-            frontend_ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutboundRuleFrontendIpConfigurationArgs', 'OutboundRuleFrontendIpConfigurationArgsDict']]]]] = None,
+            frontend_ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutboundRuleFrontendIpConfigurationArgs', 'OutboundRuleFrontendIpConfigurationArgsDict', 'outputs.OutboundRuleFrontendIpConfiguration']]]]] = None,
             idle_timeout_in_minutes: pulumi.Input[Optional[_builtins.int]] = None,
             loadbalancer_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -506,7 +506,7 @@ class OutboundRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] allocated_outbound_ports: The number of outbound ports to be used for NAT. Defaults to `1024`.
         :param pulumi.Input[_builtins.str] backend_address_pool_id: The ID of the Backend Address Pool. Outbound traffic is randomly load balanced across IPs in the backend IPs.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OutboundRuleFrontendIpConfigurationArgs', 'OutboundRuleFrontendIpConfigurationArgsDict']]]] frontend_ip_configurations: One or more `frontend_ip_configuration` blocks as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OutboundRuleFrontendIpConfigurationArgs', 'OutboundRuleFrontendIpConfigurationArgsDict', 'outputs.OutboundRuleFrontendIpConfiguration']]]] frontend_ip_configurations: One or more `frontend_ip_configuration` blocks as defined below.
         :param pulumi.Input[_builtins.int] idle_timeout_in_minutes: The timeout for the TCP idle connection Defaults to `4`.
         :param pulumi.Input[_builtins.str] loadbalancer_id: The ID of the Load Balancer in which to create the Outbound Rule. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] name: Specifies the name of the Outbound Rule. Changing this forces a new resource to be created.
@@ -532,7 +532,6 @@ class OutboundRule(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             allocated_outbound_ports: pulumi.Input[Optional[_builtins.int]] = None,
             backend_address_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
-            enable_tcp_reset: pulumi.Input[Optional[_builtins.bool]] = None,
             frontend_ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutboundRuleFrontendIpConfigurationArgs', 'OutboundRuleFrontendIpConfigurationArgsDict', 'outputs.OutboundRuleFrontendIpConfiguration']]]]] = None,
             idle_timeout_in_minutes: pulumi.Input[Optional[_builtins.int]] = None,
             loadbalancer_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -542,7 +541,6 @@ class OutboundRule(pulumi.CustomResource):
         __props__: dict = {}
         __props__["allocatedOutboundPorts"] = allocated_outbound_ports
         __props__["backendAddressPoolId"] = backend_address_pool_id
-        __props__["enableTcpReset"] = enable_tcp_reset
         __props__["frontendIpConfigurations"] = frontend_ip_configurations
         __props__["idleTimeoutInMinutes"] = idle_timeout_in_minutes
         __props__["loadbalancerId"] = loadbalancer_id

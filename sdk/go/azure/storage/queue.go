@@ -48,7 +48,7 @@ import (
 //			}
 //			_, err = storage.NewQueue(ctx, "example", &storage.QueueArgs{
 //				Name:             pulumi.String("mysamplequeue"),
-//				StorageAccountId: exampleAccount.ID().ToIDOutput().ToStringOutput(),
+//				StorageAccountId: exampleAccount.ID(),
 //			})
 //			if err != nil {
 //				return err

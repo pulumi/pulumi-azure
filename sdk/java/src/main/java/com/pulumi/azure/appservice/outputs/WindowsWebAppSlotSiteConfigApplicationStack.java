@@ -52,16 +52,18 @@ public final class WindowsWebAppSlotSiteConfigApplicationStack {
      */
     private @Nullable String dotnetVersion;
     /**
-     * @deprecated this property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled`
+     * @deprecated
+     * this property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled`
      * 
      */
-    @Deprecated
+    @Deprecated /* this property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled` */
     private @Nullable String javaContainer;
     /**
-     * @deprecated This property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled`
+     * @deprecated
+     * This property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled`
      * 
      */
-    @Deprecated
+    @Deprecated /* This property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled` */
     private @Nullable String javaContainerVersion;
     /**
      * @return Should the Java Embedded Server (Java SE) be used to run the app.
@@ -157,18 +159,20 @@ public final class WindowsWebAppSlotSiteConfigApplicationStack {
         return Optional.ofNullable(this.dotnetVersion);
     }
     /**
-     * @deprecated this property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled`
+     * @deprecated
+     * this property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled`
      * 
      */
-    @Deprecated
+    @Deprecated /* this property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled` */
     public Optional<String> javaContainer() {
         return Optional.ofNullable(this.javaContainer);
     }
     /**
-     * @deprecated This property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled`
+     * @deprecated
+     * This property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled`
      * 
      */
-    @Deprecated
+    @Deprecated /* This property has been deprecated in favour of `tomcatVersion` and `javaEmbeddedServerEnabled` */
     public Optional<String> javaContainerVersion() {
         return Optional.ofNullable(this.javaContainerVersion);
     }
