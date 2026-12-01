@@ -32,6 +32,7 @@ namespace Pulumi.Azure.ApiManagement.Outputs
         /// <summary>
         /// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
         /// </summary>
+        [Obsolete(@"`KeyVaultId` has been deprecated in favour of `KeyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider")]
         public readonly string? KeyVaultId;
         /// <summary>
         /// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `False`.
@@ -79,7 +80,9 @@ namespace Pulumi.Azure.ApiManagement.Outputs
             Expiry = expiry;
             HostName = hostName;
             KeyVaultCertificateId = keyVaultCertificateId;
+#pragma warning disable CS0618
             KeyVaultId = keyVaultId;
+#pragma warning restore CS0618
             NegotiateClientCertificate = negotiateClientCertificate;
             SslKeyvaultIdentityClientId = sslKeyvaultIdentityClientId;
             Subject = subject;

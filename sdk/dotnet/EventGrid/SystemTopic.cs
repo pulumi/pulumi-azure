@@ -105,6 +105,7 @@ namespace Pulumi.Azure.EventGrid
         public Output<string> ResourceGroupName { get; private set; } = null!;
 
         [Output("sourceArmResourceId")]
+        [Obsolete(@"the `SourceArmResourceId` property has been deprecated in favour of `SourceResourceId` and will be removed in version 5.0 of the Provider.")]
         public Output<string> SourceArmResourceId { get; private set; } = null!;
 
         /// <summary>
@@ -200,6 +201,7 @@ namespace Pulumi.Azure.EventGrid
         public Input<string> ResourceGroupName { get; set; } = null!;
 
         [Input("sourceArmResourceId")]
+        [Obsolete(@"the `SourceArmResourceId` property has been deprecated in favour of `SourceResourceId` and will be removed in version 5.0 of the Provider.")]
         public Input<string>? SourceArmResourceId { get; set; }
 
         /// <summary>
@@ -272,6 +274,7 @@ namespace Pulumi.Azure.EventGrid
         public Input<string>? ResourceGroupName { get; set; }
 
         [Input("sourceArmResourceId")]
+        [Obsolete(@"the `SourceArmResourceId` property has been deprecated in favour of `SourceResourceId` and will be removed in version 5.0 of the Provider.")]
         public Input<string>? SourceArmResourceId { get; set; }
 
         /// <summary>

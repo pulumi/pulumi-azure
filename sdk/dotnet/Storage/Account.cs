@@ -551,6 +551,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** `QueueProperties` can only be configured when `AccountTier` is set to `Standard` and `AccountKind` is set to either `Storage` or `StorageV2`.
         /// </summary>
         [Output("queueProperties")]
+        [Obsolete(@"this block has been deprecated and superseded by the `azure.storage.AccountQueueProperties` resource and will be removed in v5.0 of the AzureRM provider")]
         public Output<Outputs.AccountQueueProperties> QueueProperties { get; private set; } = null!;
 
         /// <summary>
@@ -819,6 +820,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** If `StaticWebsite` is specified, the service will automatically create a `azure.storage.Container` named `$web`.
         /// </summary>
         [Output("staticWebsite")]
+        [Obsolete(@"this block has been deprecated and superseded by the `azure.storage.AccountStaticWebsite` resource and will be removed in v5.0 of the AzureRM provider")]
         public Output<Outputs.AccountStaticWebsite> StaticWebsite { get; private set; } = null!;
 
         /// <summary>
@@ -1092,6 +1094,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** `QueueProperties` can only be configured when `AccountTier` is set to `Standard` and `AccountKind` is set to either `Storage` or `StorageV2`.
         /// </summary>
         [Input("queueProperties")]
+        [Obsolete(@"this block has been deprecated and superseded by the `azure.storage.AccountQueueProperties` resource and will be removed in v5.0 of the AzureRM provider")]
         public Input<Inputs.AccountQueuePropertiesArgs>? QueueProperties { get; set; }
 
         /// <summary>
@@ -1144,6 +1147,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** If `StaticWebsite` is specified, the service will automatically create a `azure.storage.Container` named `$web`.
         /// </summary>
         [Input("staticWebsite")]
+        [Obsolete(@"this block has been deprecated and superseded by the `azure.storage.AccountStaticWebsite` resource and will be removed in v5.0 of the AzureRM provider")]
         public Input<Inputs.AccountStaticWebsiteArgs>? StaticWebsite { get; set; }
 
         /// <summary>
@@ -1622,6 +1626,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** `QueueProperties` can only be configured when `AccountTier` is set to `Standard` and `AccountKind` is set to either `Storage` or `StorageV2`.
         /// </summary>
         [Input("queueProperties")]
+        [Obsolete(@"this block has been deprecated and superseded by the `azure.storage.AccountQueueProperties` resource and will be removed in v5.0 of the AzureRM provider")]
         public Input<Inputs.AccountQueuePropertiesGetArgs>? QueueProperties { get; set; }
 
         /// <summary>
@@ -1920,6 +1925,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** If `StaticWebsite` is specified, the service will automatically create a `azure.storage.Container` named `$web`.
         /// </summary>
         [Input("staticWebsite")]
+        [Obsolete(@"this block has been deprecated and superseded by the `azure.storage.AccountStaticWebsite` resource and will be removed in v5.0 of the AzureRM provider")]
         public Input<Inputs.AccountStaticWebsiteGetArgs>? StaticWebsite { get; set; }
 
         /// <summary>

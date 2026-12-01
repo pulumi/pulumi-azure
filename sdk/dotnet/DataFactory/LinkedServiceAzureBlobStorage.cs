@@ -109,6 +109,7 @@ namespace Pulumi.Azure.DataFactory
         public Output<string?> IntegrationRuntimeName { get; private set; } = null!;
 
         [Output("keyVaultSasToken")]
+        [Obsolete(@"the `KeyVaultSasToken` property has been deprecated in favour of the `SasTokenLinkedKeyVaultKey` property and will be removed in v5.0 of the AzureRM Provider")]
         public Output<Outputs.LinkedServiceAzureBlobStorageKeyVaultSasToken> KeyVaultSasToken { get; private set; } = null!;
 
         /// <summary>
@@ -277,6 +278,7 @@ namespace Pulumi.Azure.DataFactory
         public Input<string>? IntegrationRuntimeName { get; set; }
 
         [Input("keyVaultSasToken")]
+        [Obsolete(@"the `KeyVaultSasToken` property has been deprecated in favour of the `SasTokenLinkedKeyVaultKey` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<Inputs.LinkedServiceAzureBlobStorageKeyVaultSasTokenArgs>? KeyVaultSasToken { get; set; }
 
         /// <summary>
@@ -426,6 +428,7 @@ namespace Pulumi.Azure.DataFactory
         public Input<string>? IntegrationRuntimeName { get; set; }
 
         [Input("keyVaultSasToken")]
+        [Obsolete(@"the `KeyVaultSasToken` property has been deprecated in favour of the `SasTokenLinkedKeyVaultKey` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<Inputs.LinkedServiceAzureBlobStorageKeyVaultSasTokenGetArgs>? KeyVaultSasToken { get; set; }
 
         /// <summary>

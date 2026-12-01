@@ -13,6 +13,7 @@ namespace Pulumi.Azure.Automation.Outputs
     [OutputType]
     public sealed class AccountEncryption
     {
+        [Obsolete(@"`encryption.key_source` has been deprecated and will be removed in v5.0 of the AzureRM Provider. To disable encryption, omit the `Encryption` block")]
         public readonly string? KeySource;
         /// <summary>
         /// The ID of the Key Vault Key which should be used to Encrypt the data in this Automation Account.
@@ -31,7 +32,9 @@ namespace Pulumi.Azure.Automation.Outputs
 
             string? userAssignedIdentityId)
         {
+#pragma warning disable CS0618
             KeySource = keySource;
+#pragma warning restore CS0618
             KeyVaultKeyId = keyVaultKeyId;
             UserAssignedIdentityId = userAssignedIdentityId;
         }

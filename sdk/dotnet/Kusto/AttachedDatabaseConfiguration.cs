@@ -153,6 +153,7 @@ namespace Pulumi.Azure.Kusto
         public Output<string> ClusterName { get; private set; } = null!;
 
         [Output("clusterResourceId")]
+        [Obsolete(@"`ClusterResourceId` has been deprecated in favour of the `ClusterId` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Output<string> ClusterResourceId { get; private set; } = null!;
 
         /// <summary>
@@ -264,6 +265,7 @@ namespace Pulumi.Azure.Kusto
         public Input<string> ClusterName { get; set; } = null!;
 
         [Input("clusterResourceId")]
+        [Obsolete(@"`ClusterResourceId` has been deprecated in favour of the `ClusterId` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? ClusterResourceId { get; set; }
 
         /// <summary>
@@ -349,6 +351,7 @@ namespace Pulumi.Azure.Kusto
         public Input<string>? ClusterName { get; set; }
 
         [Input("clusterResourceId")]
+        [Obsolete(@"`ClusterResourceId` has been deprecated in favour of the `ClusterId` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? ClusterResourceId { get; set; }
 
         /// <summary>

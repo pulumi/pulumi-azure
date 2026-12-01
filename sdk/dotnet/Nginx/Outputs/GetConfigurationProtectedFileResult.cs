@@ -16,6 +16,7 @@ namespace Pulumi.Azure.Nginx.Outputs
         /// <summary>
         /// The base-64 encoded contents of this configuration file.
         /// </summary>
+        [Obsolete(@"the `Content` property is deprecated and will be removed in v5.0 of the AzureRM Provider.")]
         public readonly string Content;
         /// <summary>
         /// The hash of the contents of this configuration file prefixed by the algorithm used.
@@ -34,7 +35,9 @@ namespace Pulumi.Azure.Nginx.Outputs
 
             string virtualPath)
         {
+#pragma warning disable CS0618
             Content = content;
+#pragma warning restore CS0618
             ContentHash = contentHash;
             VirtualPath = virtualPath;
         }

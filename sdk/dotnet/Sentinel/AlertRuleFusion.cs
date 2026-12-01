@@ -87,6 +87,7 @@ namespace Pulumi.Azure.Sentinel
         public Output<string> LogAnalyticsWorkspaceId { get; private set; } = null!;
 
         [Output("name")]
+        [Obsolete(@"the `Name` is deprecated and will be removed in v5.0 version of the provider.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -160,6 +161,7 @@ namespace Pulumi.Azure.Sentinel
         public Input<string> LogAnalyticsWorkspaceId { get; set; } = null!;
 
         [Input("name")]
+        [Obsolete(@"the `Name` is deprecated and will be removed in v5.0 version of the provider.")]
         public Input<string>? Name { get; set; }
 
         [Input("sources")]
@@ -201,6 +203,7 @@ namespace Pulumi.Azure.Sentinel
         public Input<string>? LogAnalyticsWorkspaceId { get; set; }
 
         [Input("name")]
+        [Obsolete(@"the `Name` is deprecated and will be removed in v5.0 version of the provider.")]
         public Input<string>? Name { get; set; }
 
         [Input("sources")]

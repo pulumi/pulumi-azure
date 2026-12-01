@@ -28,6 +28,7 @@ namespace Pulumi.Azure.Cognitive.Inputs
         /// The ID of the managed HSM Key which should be used to encrypt the data in this AI Services Account. Exactly one of `KeyVaultKeyId`, `ManagedHsmKeyId` must be specified.
         /// </summary>
         [Input("managedHsmKeyId")]
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? ManagedHsmKeyId { get; set; }
 
         public AIServicesCustomerManagedKeyArgs()

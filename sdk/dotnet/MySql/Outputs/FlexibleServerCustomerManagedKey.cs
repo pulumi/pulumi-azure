@@ -30,6 +30,7 @@ namespace Pulumi.Azure.MySql.Outputs
         /// <summary>
         /// The ID of the Managed HSM Key.
         /// </summary>
+        [Obsolete(@"The `customer_managed_key.managed_hsm_key_id` property has been deprecated in favour of `customer_managed_key.key_vault_key_id` and will be removed in v5.0 of the AzureRM provider")]
         public readonly string? ManagedHsmKeyId;
         /// <summary>
         /// Specifies the primary user managed identity id for a Customer Managed Key. Should be added with `IdentityIds`.
@@ -51,7 +52,9 @@ namespace Pulumi.Azure.MySql.Outputs
             GeoBackupKeyVaultKeyId = geoBackupKeyVaultKeyId;
             GeoBackupUserAssignedIdentityId = geoBackupUserAssignedIdentityId;
             KeyVaultKeyId = keyVaultKeyId;
+#pragma warning disable CS0618
             ManagedHsmKeyId = managedHsmKeyId;
+#pragma warning restore CS0618
             PrimaryUserAssignedIdentityId = primaryUserAssignedIdentityId;
         }
     }

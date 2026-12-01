@@ -180,6 +180,7 @@ namespace Pulumi.Azure.Kusto
         public Output<string> EventgridEventSubscriptionId { get; private set; } = null!;
 
         [Output("eventgridResourceId")]
+        [Obsolete(@"`EventgridResourceId` has been deprecated in favour of the `EventgridEventSubscriptionId` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Output<string> EventgridResourceId { get; private set; } = null!;
 
         /// <summary>
@@ -207,6 +208,7 @@ namespace Pulumi.Azure.Kusto
         public Output<string> ManagedIdentityId { get; private set; } = null!;
 
         [Output("managedIdentityResourceId")]
+        [Obsolete(@"`ManagedIdentityResourceId` has been deprecated in favour of the `ManagedIdentityId` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Output<string> ManagedIdentityResourceId { get; private set; } = null!;
 
         /// <summary>
@@ -328,6 +330,7 @@ namespace Pulumi.Azure.Kusto
         public Input<string>? EventgridEventSubscriptionId { get; set; }
 
         [Input("eventgridResourceId")]
+        [Obsolete(@"`EventgridResourceId` has been deprecated in favour of the `EventgridEventSubscriptionId` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? EventgridResourceId { get; set; }
 
         /// <summary>
@@ -355,6 +358,7 @@ namespace Pulumi.Azure.Kusto
         public Input<string>? ManagedIdentityId { get; set; }
 
         [Input("managedIdentityResourceId")]
+        [Obsolete(@"`ManagedIdentityResourceId` has been deprecated in favour of the `ManagedIdentityId` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? ManagedIdentityResourceId { get; set; }
 
         /// <summary>
@@ -438,6 +442,7 @@ namespace Pulumi.Azure.Kusto
         public Input<string>? EventgridEventSubscriptionId { get; set; }
 
         [Input("eventgridResourceId")]
+        [Obsolete(@"`EventgridResourceId` has been deprecated in favour of the `EventgridEventSubscriptionId` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? EventgridResourceId { get; set; }
 
         /// <summary>
@@ -465,6 +470,7 @@ namespace Pulumi.Azure.Kusto
         public Input<string>? ManagedIdentityId { get; set; }
 
         [Input("managedIdentityResourceId")]
+        [Obsolete(@"`ManagedIdentityResourceId` has been deprecated in favour of the `ManagedIdentityId` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? ManagedIdentityResourceId { get; set; }
 
         /// <summary>

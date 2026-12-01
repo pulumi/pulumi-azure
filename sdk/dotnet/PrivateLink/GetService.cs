@@ -176,6 +176,7 @@ namespace Pulumi.Azure.PrivateLink
         /// <summary>
         /// Does the Private Link Service support the Proxy Protocol?
         /// </summary>
+        [Obsolete(@"the `EnableProxyProtocol` property has been deprecated in favour of the `ProxyProtocolEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public readonly bool EnableProxyProtocol;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -236,7 +237,9 @@ namespace Pulumi.Azure.PrivateLink
         {
             Alias = alias;
             AutoApprovalSubscriptionIds = autoApprovalSubscriptionIds;
+#pragma warning disable CS0618
             EnableProxyProtocol = enableProxyProtocol;
+#pragma warning restore CS0618
             Id = id;
             LoadBalancerFrontendIpConfigurationIds = loadBalancerFrontendIpConfigurationIds;
             Location = location;

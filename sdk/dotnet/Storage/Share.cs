@@ -139,6 +139,7 @@ namespace Pulumi.Azure.Storage
         /// The Resource Manager ID of this File Share.
         /// </summary>
         [Output("resourceManagerId")]
+        [Obsolete(@"this property is deprecated and will be removed 5.0 and replaced by the `Id` property.")]
         public Output<string> ResourceManagerId { get; private set; } = null!;
 
         /// <summary>
@@ -155,6 +156,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** Migrating from the deprecated `StorageAccountName` to `StorageAccountId` is supported without recreation. Any other change to either property will result in the resource being recreated.
         /// </summary>
         [Output("storageAccountName")]
+        [Obsolete(@"This property has been deprecated and will be replaced by `StorageAccountId` in version 5.0 of the provider.")]
         public Output<string?> StorageAccountName { get; private set; } = null!;
 
         /// <summary>
@@ -279,6 +281,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** Migrating from the deprecated `StorageAccountName` to `StorageAccountId` is supported without recreation. Any other change to either property will result in the resource being recreated.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"This property has been deprecated and will be replaced by `StorageAccountId` in version 5.0 of the provider.")]
         public Input<string>? StorageAccountName { get; set; }
 
         public ShareArgs()
@@ -355,6 +358,7 @@ namespace Pulumi.Azure.Storage
         /// The Resource Manager ID of this File Share.
         /// </summary>
         [Input("resourceManagerId")]
+        [Obsolete(@"this property is deprecated and will be removed 5.0 and replaced by the `Id` property.")]
         public Input<string>? ResourceManagerId { get; set; }
 
         /// <summary>
@@ -371,6 +375,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** Migrating from the deprecated `StorageAccountName` to `StorageAccountId` is supported without recreation. Any other change to either property will result in the resource being recreated.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"This property has been deprecated and will be replaced by `StorageAccountId` in version 5.0 of the provider.")]
         public Input<string>? StorageAccountName { get; set; }
 
         /// <summary>

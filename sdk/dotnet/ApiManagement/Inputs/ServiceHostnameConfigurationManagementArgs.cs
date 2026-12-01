@@ -79,6 +79,7 @@ namespace Pulumi.Azure.ApiManagement.Inputs
         public Input<string>? KeyVaultCertificateId { get; set; }
 
         [Input("keyVaultId")]
+        [Obsolete(@"`KeyVaultId` has been deprecated in favour of `KeyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? KeyVaultId { get; set; }
 
         /// <summary>

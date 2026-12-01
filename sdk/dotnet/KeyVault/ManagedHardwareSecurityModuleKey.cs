@@ -40,9 +40,9 @@ namespace Pulumi.Azure.KeyVault
     ///         PurgeProtectionEnabled = false,
     ///         SecurityDomainKeyVaultCertificateIds = new[]
     ///         {
-    ///             cers._1.Id,
-    ///             cers._2.Id,
-    ///             cers._3.Id,
+    ///             cers["1"].Id,
+    ///             cers["2"].Id,
+    ///             cers["3"].Id,
     ///         },
     ///         SecurityDomainQuorum = 2,
     ///     });

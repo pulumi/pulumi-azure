@@ -160,9 +160,11 @@ namespace Pulumi.Azure.Storage
         public Output<string?> FederatedIdentityClientId { get; private set; } = null!;
 
         [Output("keyName")]
+        [Obsolete(@"`KeyName` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Output<string> KeyName { get; private set; } = null!;
 
         [Output("keyVaultId")]
+        [Obsolete(@"`KeyVaultId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Output<string> KeyVaultId { get; private set; } = null!;
 
         /// <summary>
@@ -172,12 +174,15 @@ namespace Pulumi.Azure.Storage
         public Output<string> KeyVaultKeyId { get; private set; } = null!;
 
         [Output("keyVaultUri")]
+        [Obsolete(@"`KeyVaultUri` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Output<string> KeyVaultUri { get; private set; } = null!;
 
         [Output("keyVersion")]
+        [Obsolete(@"`KeyVersion` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Output<string> KeyVersion { get; private set; } = null!;
 
         [Output("managedHsmKeyId")]
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Output<string> ManagedHsmKeyId { get; private set; } = null!;
 
         /// <summary>
@@ -245,9 +250,11 @@ namespace Pulumi.Azure.Storage
         public Input<string>? FederatedIdentityClientId { get; set; }
 
         [Input("keyName")]
+        [Obsolete(@"`KeyName` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? KeyName { get; set; }
 
         [Input("keyVaultId")]
+        [Obsolete(@"`KeyVaultId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? KeyVaultId { get; set; }
 
         /// <summary>
@@ -257,12 +264,15 @@ namespace Pulumi.Azure.Storage
         public Input<string>? KeyVaultKeyId { get; set; }
 
         [Input("keyVaultUri")]
+        [Obsolete(@"`KeyVaultUri` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? KeyVaultUri { get; set; }
 
         [Input("keyVersion")]
+        [Obsolete(@"`KeyVersion` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? KeyVersion { get; set; }
 
         [Input("managedHsmKeyId")]
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? ManagedHsmKeyId { get; set; }
 
         /// <summary>
@@ -292,9 +302,11 @@ namespace Pulumi.Azure.Storage
         public Input<string>? FederatedIdentityClientId { get; set; }
 
         [Input("keyName")]
+        [Obsolete(@"`KeyName` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? KeyName { get; set; }
 
         [Input("keyVaultId")]
+        [Obsolete(@"`KeyVaultId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? KeyVaultId { get; set; }
 
         /// <summary>
@@ -304,12 +316,15 @@ namespace Pulumi.Azure.Storage
         public Input<string>? KeyVaultKeyId { get; set; }
 
         [Input("keyVaultUri")]
+        [Obsolete(@"`KeyVaultUri` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? KeyVaultUri { get; set; }
 
         [Input("keyVersion")]
+        [Obsolete(@"`KeyVersion` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? KeyVersion { get; set; }
 
         [Input("managedHsmKeyId")]
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? ManagedHsmKeyId { get; set; }
 
         /// <summary>

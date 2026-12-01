@@ -130,9 +130,11 @@ namespace Pulumi.Azure.ServiceBus
         public string Name { get; set; } = null!;
 
         [Input("namespaceName")]
+        [Obsolete(@"`NamespaceName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
         public string? NamespaceName { get; set; }
 
         [Input("resourceGroupName")]
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
         public string? ResourceGroupName { get; set; }
 
         /// <summary>
@@ -142,6 +144,7 @@ namespace Pulumi.Azure.ServiceBus
         public string? TopicId { get; set; }
 
         [Input("topicName")]
+        [Obsolete(@"`TopicName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
         public string? TopicName { get; set; }
 
         public GetSubscriptionArgs()
@@ -159,9 +162,11 @@ namespace Pulumi.Azure.ServiceBus
         public Input<string> Name { get; set; } = null!;
 
         [Input("namespaceName")]
+        [Obsolete(@"`NamespaceName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
         public Input<string>? NamespaceName { get; set; }
 
         [Input("resourceGroupName")]
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
         public Input<string>? ResourceGroupName { get; set; }
 
         /// <summary>
@@ -171,6 +176,7 @@ namespace Pulumi.Azure.ServiceBus
         public Input<string>? TopicId { get; set; }
 
         [Input("topicName")]
+        [Obsolete(@"`TopicName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
         public Input<string>? TopicName { get; set; }
 
         public GetSubscriptionInvokeArgs()
@@ -225,13 +231,16 @@ namespace Pulumi.Azure.ServiceBus
         /// </summary>
         public readonly int MaxDeliveryCount;
         public readonly string Name;
+        [Obsolete(@"`NamespaceName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
         public readonly string? NamespaceName;
         /// <summary>
         /// Whether this ServiceBus Subscription supports session.
         /// </summary>
         public readonly bool RequiresSession;
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
         public readonly string? ResourceGroupName;
         public readonly string? TopicId;
+        [Obsolete(@"`TopicName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
         public readonly string? TopicName;
 
         [OutputConstructor]
@@ -282,11 +291,17 @@ namespace Pulumi.Azure.ServiceBus
             LockDuration = lockDuration;
             MaxDeliveryCount = maxDeliveryCount;
             Name = name;
+#pragma warning disable CS0618
             NamespaceName = namespaceName;
+#pragma warning restore CS0618
             RequiresSession = requiresSession;
+#pragma warning disable CS0618
             ResourceGroupName = resourceGroupName;
+#pragma warning restore CS0618
             TopicId = topicId;
+#pragma warning disable CS0618
             TopicName = topicName;
+#pragma warning restore CS0618
         }
     }
 }

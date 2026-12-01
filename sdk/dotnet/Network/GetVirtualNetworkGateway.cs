@@ -182,6 +182,7 @@ namespace Pulumi.Azure.Network
         /// [Azure documentation on forced tunneling](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-forced-tunneling-rm).
         /// </summary>
         public readonly string DefaultLocalNetworkGatewayId;
+        [Obsolete(@" the `EnableBgp` property has been deprecated in favour of the `BgpEnabled` property and will be removed in 5.0 of the AzureRM provider")]
         public readonly bool EnableBgp;
         /// <summary>
         /// The Generation of the Virtual Network Gateway.
@@ -272,7 +273,9 @@ namespace Pulumi.Azure.Network
             BgpSettings = bgpSettings;
             CustomRoutes = customRoutes;
             DefaultLocalNetworkGatewayId = defaultLocalNetworkGatewayId;
+#pragma warning disable CS0618
             EnableBgp = enableBgp;
+#pragma warning restore CS0618
             Generation = generation;
             Id = id;
             IpConfigurations = ipConfigurations;

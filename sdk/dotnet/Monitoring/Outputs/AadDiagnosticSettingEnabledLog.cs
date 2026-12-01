@@ -17,6 +17,7 @@ namespace Pulumi.Azure.Monitoring.Outputs
         /// The log category for the Azure Active Directory Diagnostic.
         /// </summary>
         public readonly string Category;
+        [Obsolete(@"Azure does not support retention for new Azure Active Directory Diagnostic Settings")]
         public readonly Outputs.AadDiagnosticSettingEnabledLogRetentionPolicy? RetentionPolicy;
 
         [OutputConstructor]
@@ -26,7 +27,9 @@ namespace Pulumi.Azure.Monitoring.Outputs
             Outputs.AadDiagnosticSettingEnabledLogRetentionPolicy? retentionPolicy)
         {
             Category = category;
+#pragma warning disable CS0618
             RetentionPolicy = retentionPolicy;
+#pragma warning restore CS0618
         }
     }
 }

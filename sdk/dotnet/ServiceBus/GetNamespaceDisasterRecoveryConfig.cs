@@ -142,9 +142,11 @@ namespace Pulumi.Azure.ServiceBus
         public string? NamespaceId { get; set; }
 
         [Input("namespaceName")]
+        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
         public string? NamespaceName { get; set; }
 
         [Input("resourceGroupName")]
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
         public string? ResourceGroupName { get; set; }
 
         public GetNamespaceDisasterRecoveryConfigArgs()
@@ -174,9 +176,11 @@ namespace Pulumi.Azure.ServiceBus
         public Input<string>? NamespaceId { get; set; }
 
         [Input("namespaceName")]
+        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
         public Input<string>? NamespaceName { get; set; }
 
         [Input("resourceGroupName")]
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
         public Input<string>? ResourceGroupName { get; set; }
 
         public GetNamespaceDisasterRecoveryConfigInvokeArgs()
@@ -204,6 +208,7 @@ namespace Pulumi.Azure.ServiceBus
         public readonly string Id;
         public readonly string Name;
         public readonly string NamespaceId;
+        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
         public readonly string NamespaceName;
         /// <summary>
         /// The ID of the Service Bus Namespace to replicate to.
@@ -213,6 +218,7 @@ namespace Pulumi.Azure.ServiceBus
         /// The alias Primary Connection String for the ServiceBus Namespace.
         /// </summary>
         public readonly string PrimaryConnectionStringAlias;
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
         public readonly string ResourceGroupName;
         /// <summary>
         /// The alias Secondary Connection String for the ServiceBus Namespace
@@ -249,10 +255,14 @@ namespace Pulumi.Azure.ServiceBus
             Id = id;
             Name = name;
             NamespaceId = namespaceId;
+#pragma warning disable CS0618
             NamespaceName = namespaceName;
+#pragma warning restore CS0618
             PartnerNamespaceId = partnerNamespaceId;
             PrimaryConnectionStringAlias = primaryConnectionStringAlias;
+#pragma warning disable CS0618
             ResourceGroupName = resourceGroupName;
+#pragma warning restore CS0618
             SecondaryConnectionStringAlias = secondaryConnectionStringAlias;
         }
     }

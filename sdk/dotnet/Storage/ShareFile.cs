@@ -126,6 +126,7 @@ namespace Pulumi.Azure.Storage
         public Output<string?> Source { get; private set; } = null!;
 
         [Output("storageShareId")]
+        [Obsolete(@"This property has been deprecated in favour of `StorageShareUrl` and will be removed in version 5.0 of the Provider.")]
         public Output<string> StorageShareId { get; private set; } = null!;
 
         /// <summary>
@@ -239,6 +240,7 @@ namespace Pulumi.Azure.Storage
         public Input<string>? Source { get; set; }
 
         [Input("storageShareId")]
+        [Obsolete(@"This property has been deprecated in favour of `StorageShareUrl` and will be removed in version 5.0 of the Provider.")]
         public Input<string>? StorageShareId { get; set; }
 
         /// <summary>
@@ -320,6 +322,7 @@ namespace Pulumi.Azure.Storage
         public Input<string>? Source { get; set; }
 
         [Input("storageShareId")]
+        [Obsolete(@"This property has been deprecated in favour of `StorageShareUrl` and will be removed in version 5.0 of the Provider.")]
         public Input<string>? StorageShareId { get; set; }
 
         /// <summary>

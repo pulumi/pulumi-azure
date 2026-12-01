@@ -84,9 +84,11 @@ namespace Pulumi.Azure.ArmMsi
         public Output<string> Name { get; private set; } = null!;
 
         [Output("parentId")]
+        [Obsolete(@"`ParentId` has been renamed to `UserAssignedIdentityId` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<string> ParentId { get; private set; } = null!;
 
         [Output("resourceGroupName")]
+        [Obsolete(@"This field is no longer used and will be removed in the next major version of the Azure Provider")]
         public Output<string> ResourceGroupName { get; private set; } = null!;
 
         /// <summary>
@@ -166,9 +168,11 @@ namespace Pulumi.Azure.ArmMsi
         public Input<string>? Name { get; set; }
 
         [Input("parentId")]
+        [Obsolete(@"`ParentId` has been renamed to `UserAssignedIdentityId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? ParentId { get; set; }
 
         [Input("resourceGroupName")]
+        [Obsolete(@"This field is no longer used and will be removed in the next major version of the Azure Provider")]
         public Input<string>? ResourceGroupName { get; set; }
 
         /// <summary>
@@ -210,9 +214,11 @@ namespace Pulumi.Azure.ArmMsi
         public Input<string>? Name { get; set; }
 
         [Input("parentId")]
+        [Obsolete(@"`ParentId` has been renamed to `UserAssignedIdentityId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? ParentId { get; set; }
 
         [Input("resourceGroupName")]
+        [Obsolete(@"This field is no longer used and will be removed in the next major version of the Azure Provider")]
         public Input<string>? ResourceGroupName { get; set; }
 
         /// <summary>

@@ -105,9 +105,11 @@ namespace Pulumi.Azure.Lb
         public Output<bool?> DisableOutboundSnat { get; private set; } = null!;
 
         [Output("enableFloatingIp")]
+        [Obsolete(@"This field is deprecated in favour of `FloatingIpEnabled` and will be removed in version 5.0 of the provider.")]
         public Output<bool> EnableFloatingIp { get; private set; } = null!;
 
         [Output("enableTcpReset")]
+        [Obsolete(@"This field is deprecated in favour of `TcpResetEnabled` and will be removed in version 5.0 of the provider.")]
         public Output<bool> EnableTcpReset { get; private set; } = null!;
 
         /// <summary>
@@ -251,9 +253,11 @@ namespace Pulumi.Azure.Lb
         public Input<bool>? DisableOutboundSnat { get; set; }
 
         [Input("enableFloatingIp")]
+        [Obsolete(@"This field is deprecated in favour of `FloatingIpEnabled` and will be removed in version 5.0 of the provider.")]
         public Input<bool>? EnableFloatingIp { get; set; }
 
         [Input("enableTcpReset")]
+        [Obsolete(@"This field is deprecated in favour of `TcpResetEnabled` and will be removed in version 5.0 of the provider.")]
         public Input<bool>? EnableTcpReset { get; set; }
 
         /// <summary>
@@ -356,9 +360,11 @@ namespace Pulumi.Azure.Lb
         public Input<bool>? DisableOutboundSnat { get; set; }
 
         [Input("enableFloatingIp")]
+        [Obsolete(@"This field is deprecated in favour of `FloatingIpEnabled` and will be removed in version 5.0 of the provider.")]
         public Input<bool>? EnableFloatingIp { get; set; }
 
         [Input("enableTcpReset")]
+        [Obsolete(@"This field is deprecated in favour of `TcpResetEnabled` and will be removed in version 5.0 of the provider.")]
         public Input<bool>? EnableTcpReset { get; set; }
 
         /// <summary>

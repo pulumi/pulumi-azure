@@ -43,6 +43,7 @@ namespace Pulumi.Azure.Network.Inputs
         }
 
         [Input("verifyClientCertIssuerDn")]
+        [Obsolete(@"the `ssl_profile.verify_client_cert_issuer_dn` property has been deprecated in favour of the `ssl_profile.verify_client_certificate_issuer_dn` property and will be removed in v5.0 of the AzureRM provider")]
         public Input<bool>? VerifyClientCertIssuerDn { get; set; }
 
         /// <summary>

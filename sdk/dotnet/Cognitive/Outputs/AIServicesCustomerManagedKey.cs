@@ -24,6 +24,7 @@ namespace Pulumi.Azure.Cognitive.Outputs
         /// <summary>
         /// The ID of the managed HSM Key which should be used to encrypt the data in this AI Services Account. Exactly one of `KeyVaultKeyId`, `ManagedHsmKeyId` must be specified.
         /// </summary>
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public readonly string? ManagedHsmKeyId;
 
         [OutputConstructor]
@@ -36,7 +37,9 @@ namespace Pulumi.Azure.Cognitive.Outputs
         {
             IdentityClientId = identityClientId;
             KeyVaultKeyId = keyVaultKeyId;
+#pragma warning disable CS0618
             ManagedHsmKeyId = managedHsmKeyId;
+#pragma warning restore CS0618
         }
     }
 }

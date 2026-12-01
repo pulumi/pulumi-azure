@@ -96,8 +96,7 @@ namespace Pulumi.Azure.Oracle
     ///         GiVersion = "23.0.0.0",
     ///         VirtualNetworkId = exampleVirtualNetwork.Id,
     ///         LicenseModel = "BringYourOwnLicense",
-    ///         DbServers = .Select(obj =&gt; 
-    ///         {
+    ///         DbServers = .Select(obj =&gt; {
     ///             return obj.Ocid;
     ///         }).ToList(),
     ///         SshPublicKeys = new[]

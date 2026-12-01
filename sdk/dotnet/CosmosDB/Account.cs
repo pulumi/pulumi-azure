@@ -247,6 +247,7 @@ namespace Pulumi.Azure.CosmosDB
         public Output<string?> Kind { get; private set; } = null!;
 
         [Output("localAuthenticationDisabled")]
+        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<bool> LocalAuthenticationDisabled { get; private set; } = null!;
 
         [Output("localAuthenticationEnabled")]
@@ -259,6 +260,7 @@ namespace Pulumi.Azure.CosmosDB
         public Output<string> Location { get; private set; } = null!;
 
         [Output("managedHsmKeyId")]
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Output<string?> ManagedHsmKeyId { get; private set; } = null!;
 
         /// <summary>
@@ -549,6 +551,7 @@ namespace Pulumi.Azure.CosmosDB
         public Input<string>? Kind { get; set; }
 
         [Input("localAuthenticationDisabled")]
+        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? LocalAuthenticationDisabled { get; set; }
 
         [Input("localAuthenticationEnabled")]
@@ -561,6 +564,7 @@ namespace Pulumi.Azure.CosmosDB
         public Input<string>? Location { get; set; }
 
         [Input("managedHsmKeyId")]
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? ManagedHsmKeyId { get; set; }
 
         /// <summary>
@@ -736,6 +740,7 @@ namespace Pulumi.Azure.CosmosDB
         public Input<string>? Kind { get; set; }
 
         [Input("localAuthenticationDisabled")]
+        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? LocalAuthenticationDisabled { get; set; }
 
         [Input("localAuthenticationEnabled")]
@@ -748,6 +753,7 @@ namespace Pulumi.Azure.CosmosDB
         public Input<string>? Location { get; set; }
 
         [Input("managedHsmKeyId")]
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? ManagedHsmKeyId { get; set; }
 
         /// <summary>

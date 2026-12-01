@@ -322,6 +322,7 @@ namespace Pulumi.Azure.Network
         public Output<ImmutableArray<string>> EgressNatRuleIds { get; private set; } = null!;
 
         [Output("enableBgp")]
+        [Obsolete(@"the `EnableBgp` property has been deprecated in favour of the `BgpEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Output<bool> EnableBgp { get; private set; } = null!;
 
         /// <summary>
@@ -549,6 +550,7 @@ namespace Pulumi.Azure.Network
         }
 
         [Input("enableBgp")]
+        [Obsolete(@"the `EnableBgp` property has been deprecated in favour of the `BgpEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? EnableBgp { get; set; }
 
         /// <summary>
@@ -755,6 +757,7 @@ namespace Pulumi.Azure.Network
         }
 
         [Input("enableBgp")]
+        [Obsolete(@"the `EnableBgp` property has been deprecated in favour of the `BgpEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? EnableBgp { get; set; }
 
         /// <summary>

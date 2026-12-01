@@ -107,6 +107,7 @@ namespace Pulumi.Azure.OperationalInsights
         public Output<bool?> InternetQueryEnabled { get; private set; } = null!;
 
         [Output("localAuthenticationDisabled")]
+        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<bool> LocalAuthenticationDisabled { get; private set; } = null!;
 
         /// <summary>
@@ -283,6 +284,7 @@ namespace Pulumi.Azure.OperationalInsights
         public Input<bool>? InternetQueryEnabled { get; set; }
 
         [Input("localAuthenticationDisabled")]
+        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? LocalAuthenticationDisabled { get; set; }
 
         /// <summary>
@@ -404,6 +406,7 @@ namespace Pulumi.Azure.OperationalInsights
         public Input<bool>? InternetQueryEnabled { get; set; }
 
         [Input("localAuthenticationDisabled")]
+        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? LocalAuthenticationDisabled { get; set; }
 
         /// <summary>

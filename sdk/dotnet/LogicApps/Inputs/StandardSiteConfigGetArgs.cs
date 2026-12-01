@@ -111,6 +111,7 @@ namespace Pulumi.Azure.LogicApps.Inputs
         public Input<int>? PreWarmedInstanceCount { get; set; }
 
         [Input("publicNetworkAccessEnabled")]
+        [Obsolete(@"the `site_config.public_network_access_enabled` property has been superseded by the `PublicNetworkAccess` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<bool>? PublicNetworkAccessEnabled { get; set; }
 
         /// <summary>

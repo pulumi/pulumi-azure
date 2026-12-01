@@ -29,6 +29,7 @@ namespace Pulumi.Azure.Network.Outputs
         /// The name of the Trusted Client Certificate that will be used to authenticate requests from clients.
         /// </summary>
         public readonly ImmutableArray<string> TrustedClientCertificateNames;
+        [Obsolete(@"the `ssl_profile.verify_client_cert_issuer_dn` property has been deprecated in favour of the `ssl_profile.verify_client_certificate_issuer_dn` property and will be removed in v5.0 of the AzureRM provider")]
         public readonly bool? VerifyClientCertIssuerDn;
         /// <summary>
         /// Should client certificate issuer DN be verified? Defaults to `False`.
@@ -59,7 +60,9 @@ namespace Pulumi.Azure.Network.Outputs
             Name = name;
             SslPolicy = sslPolicy;
             TrustedClientCertificateNames = trustedClientCertificateNames;
+#pragma warning disable CS0618
             VerifyClientCertIssuerDn = verifyClientCertIssuerDn;
+#pragma warning restore CS0618
             VerifyClientCertificateIssuerDn = verifyClientCertificateIssuerDn;
             VerifyClientCertificateRevocation = verifyClientCertificateRevocation;
         }

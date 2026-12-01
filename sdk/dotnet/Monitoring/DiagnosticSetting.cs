@@ -146,6 +146,7 @@ namespace Pulumi.Azure.Monitoring
         public Output<string?> LogAnalyticsWorkspaceId { get; private set; } = null!;
 
         [Output("metrics")]
+        [Obsolete(@"`Metric` has been deprecated in favour of the `EnabledMetric` property and will be removed in v5.0 of the AzureRM provider")]
         public Output<ImmutableArray<Outputs.DiagnosticSettingMetric>> Metrics { get; private set; } = null!;
 
         /// <summary>

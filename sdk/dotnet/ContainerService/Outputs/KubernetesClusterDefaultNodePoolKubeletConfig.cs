@@ -21,6 +21,7 @@ namespace Pulumi.Azure.ContainerService.Outputs
         /// Specifies the maximum number of container log files that can be present for a container. Must be at least 2.
         /// </summary>
         public readonly int? ContainerLogMaxFiles;
+        [Obsolete(@"`ContainerLogMaxLine` has been renamed to `ContainerLogMaxFiles` to align with the API property name and will be removed in v5.0 of the AzureRM Provider")]
         public readonly int? ContainerLogMaxLine;
         /// <summary>
         /// Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
@@ -81,7 +82,9 @@ namespace Pulumi.Azure.ContainerService.Outputs
         {
             AllowedUnsafeSysctls = allowedUnsafeSysctls;
             ContainerLogMaxFiles = containerLogMaxFiles;
+#pragma warning disable CS0618
             ContainerLogMaxLine = containerLogMaxLine;
+#pragma warning restore CS0618
             ContainerLogMaxSizeMb = containerLogMaxSizeMb;
             CpuCfsQuotaEnabled = cpuCfsQuotaEnabled;
             CpuCfsQuotaPeriod = cpuCfsQuotaPeriod;

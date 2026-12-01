@@ -15,6 +15,7 @@ namespace Pulumi.Azure.Monitoring.Outputs
     {
         public readonly string Category;
         public readonly bool? Enabled;
+        [Obsolete(@"`RetentionPolicy` has been deprecated in favour of the `azure.storage.ManagementPolicy` resource and will be removed in v5.0 of the AzureRM provider - to learn more go to https://aka.ms/diagnostic_settings_log_retention")]
         public readonly Outputs.DiagnosticSettingMetricRetentionPolicy? RetentionPolicy;
 
         [OutputConstructor]
@@ -27,7 +28,9 @@ namespace Pulumi.Azure.Monitoring.Outputs
         {
             Category = category;
             Enabled = enabled;
+#pragma warning disable CS0618
             RetentionPolicy = retentionPolicy;
+#pragma warning restore CS0618
         }
     }
 }

@@ -19,6 +19,7 @@ namespace Pulumi.Azure.Monitoring.Inputs
         public Input<string> Category { get; set; } = null!;
 
         [Input("retentionPolicy")]
+        [Obsolete(@"Azure does not support retention for new Azure Active Directory Diagnostic Settings")]
         public Input<Inputs.AadDiagnosticSettingEnabledLogRetentionPolicyGetArgs>? RetentionPolicy { get; set; }
 
         public AadDiagnosticSettingEnabledLogGetArgs()

@@ -13,6 +13,7 @@ namespace Pulumi.Azure.MSSql.Outputs
     [OutputType]
     public sealed class VirtualMachineAutoBackup
     {
+        [Obsolete(@"`EncryptionEnabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Encryption is enabled when `EncryptionPassword` is set; otherwise disabled.")]
         public readonly bool? EncryptionEnabled;
         /// <summary>
         /// Encryption password to use. Setting a password will enable encryption.
@@ -55,7 +56,9 @@ namespace Pulumi.Azure.MSSql.Outputs
 
             bool? systemDatabasesBackupEnabled)
         {
+#pragma warning disable CS0618
             EncryptionEnabled = encryptionEnabled;
+#pragma warning restore CS0618
             EncryptionPassword = encryptionPassword;
             ManualSchedule = manualSchedule;
             RetentionPeriodInDays = retentionPeriodInDays;

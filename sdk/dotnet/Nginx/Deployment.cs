@@ -151,6 +151,7 @@ namespace Pulumi.Azure.Nginx
         public Output<string> DataplaneApiEndpoint { get; private set; } = null!;
 
         [Output("diagnoseSupportEnabled")]
+        [Obsolete(@"this property is deprecated and will be removed in v5.0, metrics are enabled by default.")]
         public Output<bool?> DiagnoseSupportEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -190,9 +191,11 @@ namespace Pulumi.Azure.Nginx
         public Output<string> Location { get; private set; } = null!;
 
         [Output("loggingStorageAccounts")]
+        [Obsolete(@"The `LoggingStorageAccount` block has been deprecated and will be removed in v5.0 of the AzureRM Provider. To enable logs, use the `azure.monitoring.DiagnosticSetting` resource instead.")]
         public Output<ImmutableArray<Outputs.DeploymentLoggingStorageAccount>> LoggingStorageAccounts { get; private set; } = null!;
 
         [Output("managedResourceGroup")]
+        [Obsolete(@"The `ManagedResourceGroup` field isn't supported by the API anymore and has been deprecated and will be removed in v5.0 of the AzureRM Provider.")]
         public Output<string> ManagedResourceGroup { get; private set; } = null!;
 
         /// <summary>
@@ -314,6 +317,7 @@ namespace Pulumi.Azure.Nginx
         public Input<int>? Capacity { get; set; }
 
         [Input("diagnoseSupportEnabled")]
+        [Obsolete(@"this property is deprecated and will be removed in v5.0, metrics are enabled by default.")]
         public Input<bool>? DiagnoseSupportEnabled { get; set; }
 
         /// <summary>
@@ -362,6 +366,7 @@ namespace Pulumi.Azure.Nginx
         }
 
         [Input("managedResourceGroup")]
+        [Obsolete(@"The `ManagedResourceGroup` field isn't supported by the API anymore and has been deprecated and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? ManagedResourceGroup { get; set; }
 
         /// <summary>
@@ -457,6 +462,7 @@ namespace Pulumi.Azure.Nginx
         public Input<string>? DataplaneApiEndpoint { get; set; }
 
         [Input("diagnoseSupportEnabled")]
+        [Obsolete(@"this property is deprecated and will be removed in v5.0, metrics are enabled by default.")]
         public Input<bool>? DiagnoseSupportEnabled { get; set; }
 
         /// <summary>
@@ -511,6 +517,7 @@ namespace Pulumi.Azure.Nginx
         }
 
         [Input("managedResourceGroup")]
+        [Obsolete(@"The `ManagedResourceGroup` field isn't supported by the API anymore and has been deprecated and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? ManagedResourceGroup { get; set; }
 
         /// <summary>

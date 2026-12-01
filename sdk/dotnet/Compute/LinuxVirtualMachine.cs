@@ -495,6 +495,7 @@ namespace Pulumi.Azure.Compute
         /// Specifies whether VMAgent Platform Updates is enabled. Defaults to `False`.
         /// </summary>
         [Output("vmAgentPlatformUpdatesEnabled")]
+        [Obsolete(@"this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API")]
         public Output<bool> VmAgentPlatformUpdatesEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -937,6 +938,7 @@ namespace Pulumi.Azure.Compute
         /// Specifies whether VMAgent Platform Updates is enabled. Defaults to `False`.
         /// </summary>
         [Input("vmAgentPlatformUpdatesEnabled")]
+        [Obsolete(@"this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API")]
         public Input<bool>? VmAgentPlatformUpdatesEnabled { get; set; }
 
         /// <summary>
@@ -1378,6 +1380,7 @@ namespace Pulumi.Azure.Compute
         /// Specifies whether VMAgent Platform Updates is enabled. Defaults to `False`.
         /// </summary>
         [Input("vmAgentPlatformUpdatesEnabled")]
+        [Obsolete(@"this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API")]
         public Input<bool>? VmAgentPlatformUpdatesEnabled { get; set; }
 
         /// <summary>

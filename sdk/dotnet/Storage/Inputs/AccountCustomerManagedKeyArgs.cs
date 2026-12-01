@@ -19,6 +19,7 @@ namespace Pulumi.Azure.Storage.Inputs
         public Input<string>? KeyVaultKeyId { get; set; }
 
         [Input("managedHsmKeyId")]
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? ManagedHsmKeyId { get; set; }
 
         /// <summary>

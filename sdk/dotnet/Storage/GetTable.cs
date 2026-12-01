@@ -108,6 +108,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageAccountId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageAccountId` and will be removed in v5.0 of the AzureRM Provider")]
         public string? StorageAccountName { get; set; }
 
         public GetTableArgs()
@@ -136,6 +137,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageAccountId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageAccountId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? StorageAccountName { get; set; }
 
         public GetTableInvokeArgs()
@@ -162,6 +164,7 @@ namespace Pulumi.Azure.Storage
         /// </summary>
         public readonly string ResourceManagerId;
         public readonly string StorageAccountId;
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageAccountId` and will be removed in v5.0 of the AzureRM Provider")]
         public readonly string StorageAccountName;
 
         [OutputConstructor]
@@ -183,7 +186,9 @@ namespace Pulumi.Azure.Storage
             Name = name;
             ResourceManagerId = resourceManagerId;
             StorageAccountId = storageAccountId;
+#pragma warning disable CS0618
             StorageAccountName = storageAccountName;
+#pragma warning restore CS0618
         }
     }
 }

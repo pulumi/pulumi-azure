@@ -141,6 +141,7 @@ namespace Pulumi.Azure.Storage
         /// The name of the Storage Account where the Queue exists. This property is deprecated in favour of `StorageAccountId`.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"the `StorageAccountName` property has been deprecated in favour of `StorageAccountId` and will be removed in version 5.0 of the Provider.")]
         public string? StorageAccountName { get; set; }
 
         public GetQueueArgs()
@@ -181,6 +182,7 @@ namespace Pulumi.Azure.Storage
         /// The name of the Storage Account where the Queue exists. This property is deprecated in favour of `StorageAccountId`.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"the `StorageAccountName` property has been deprecated in favour of `StorageAccountId` and will be removed in version 5.0 of the Provider.")]
         public Input<string>? StorageAccountName { get; set; }
 
         public GetQueueInvokeArgs()
@@ -205,8 +207,10 @@ namespace Pulumi.Azure.Storage
         /// <summary>
         /// The Resource Manager ID of this Storage Queue.
         /// </summary>
+        [Obsolete(@"the `ResourceManagerId` property has been deprecated in favour of `Id` and will be removed in version 5.0 of the Provider.")]
         public readonly string ResourceManagerId;
         public readonly string? StorageAccountId;
+        [Obsolete(@"the `StorageAccountName` property has been deprecated in favour of `StorageAccountId` and will be removed in version 5.0 of the Provider.")]
         public readonly string? StorageAccountName;
         /// <summary>
         /// The data plane URL of the Storage Queue in the format of `&lt;storage queue endpoint&gt;/&lt;queue name&gt;`. E.g. `https://example.queue.core.windows.net/queue1`.
@@ -232,9 +236,13 @@ namespace Pulumi.Azure.Storage
             Id = id;
             Metadata = metadata;
             Name = name;
+#pragma warning disable CS0618
             ResourceManagerId = resourceManagerId;
+#pragma warning restore CS0618
             StorageAccountId = storageAccountId;
+#pragma warning disable CS0618
             StorageAccountName = storageAccountName;
+#pragma warning restore CS0618
             Url = url;
         }
     }

@@ -97,6 +97,7 @@ namespace Pulumi.Azure.EventHub
         public Output<string> NamespaceId { get; private set; } = null!;
 
         [Output("namespaceName")]
+        [Obsolete(@"`NamespaceName` has been deprecated in favour of `NamespaceId` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<string> NamespaceName { get; private set; } = null!;
 
         /// <summary>
@@ -116,6 +117,7 @@ namespace Pulumi.Azure.EventHub
         public Output<ImmutableArray<string>> PartitionIds { get; private set; } = null!;
 
         [Output("resourceGroupName")]
+        [Obsolete(@"`ResourceGroupName` has been deprecated in favour of `NamespaceId` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<string> ResourceGroupName { get; private set; } = null!;
 
         /// <summary>
@@ -203,6 +205,7 @@ namespace Pulumi.Azure.EventHub
         public Input<string>? NamespaceId { get; set; }
 
         [Input("namespaceName")]
+        [Obsolete(@"`NamespaceName` has been deprecated in favour of `NamespaceId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? NamespaceName { get; set; }
 
         /// <summary>
@@ -216,6 +219,7 @@ namespace Pulumi.Azure.EventHub
         public Input<int> PartitionCount { get; set; } = null!;
 
         [Input("resourceGroupName")]
+        [Obsolete(@"`ResourceGroupName` has been deprecated in favour of `NamespaceId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? ResourceGroupName { get; set; }
 
         /// <summary>
@@ -265,6 +269,7 @@ namespace Pulumi.Azure.EventHub
         public Input<string>? NamespaceId { get; set; }
 
         [Input("namespaceName")]
+        [Obsolete(@"`NamespaceName` has been deprecated in favour of `NamespaceId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? NamespaceName { get; set; }
 
         /// <summary>
@@ -290,6 +295,7 @@ namespace Pulumi.Azure.EventHub
         }
 
         [Input("resourceGroupName")]
+        [Obsolete(@"`ResourceGroupName` has been deprecated in favour of `NamespaceId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? ResourceGroupName { get; set; }
 
         /// <summary>

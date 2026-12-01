@@ -99,9 +99,11 @@ namespace Pulumi.Azure.KeyVault
         public Output<ImmutableArray<Outputs.KeyVaultAccessPolicy>> AccessPolicies { get; private set; } = null!;
 
         [Output("contacts")]
+        [Obsolete(@"As the `Contact` property uses a data plane API, to better support private endpoints and key vaults with public network access disabled, new key vaults with the `Contact` field defined in the configuration file will now be required to use the `azure.keyvault.CertificateContacts` resource instead of the exposed `Contact` field in the key vault resource itself. This field will be removed in v5.0 of the provider.")]
         public Output<ImmutableArray<Outputs.KeyVaultContact>> Contacts { get; private set; } = null!;
 
         [Output("enableRbacAuthorization")]
+        [Obsolete(@"This property has been renamed to `RbacAuthorizationEnabled` and will be removed in v5.0 of the provider")]
         public Output<bool> EnableRbacAuthorization { get; private set; } = null!;
 
         /// <summary>
@@ -270,6 +272,7 @@ namespace Pulumi.Azure.KeyVault
         }
 
         [Input("enableRbacAuthorization")]
+        [Obsolete(@"This property has been renamed to `RbacAuthorizationEnabled` and will be removed in v5.0 of the provider")]
         public Input<bool>? EnableRbacAuthorization { get; set; }
 
         /// <summary>
@@ -400,6 +403,7 @@ namespace Pulumi.Azure.KeyVault
         }
 
         [Input("enableRbacAuthorization")]
+        [Obsolete(@"This property has been renamed to `RbacAuthorizationEnabled` and will be removed in v5.0 of the provider")]
         public Input<bool>? EnableRbacAuthorization { get; set; }
 
         /// <summary>

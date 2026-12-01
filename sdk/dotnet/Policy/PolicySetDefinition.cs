@@ -90,6 +90,7 @@ namespace Pulumi.Azure.Policy
         public Output<string> DisplayName { get; private set; } = null!;
 
         [Output("managementGroupId")]
+        [Obsolete(@"`ManagementGroupId` has been deprecated in favour of the `azure.management.GroupPolicySetDefinition` resource and will be removed in v5.0 of the AzureRM Provider.")]
         public Output<string?> ManagementGroupId { get; private set; } = null!;
 
         /// <summary>
@@ -187,6 +188,7 @@ namespace Pulumi.Azure.Policy
         public Input<string> DisplayName { get; set; } = null!;
 
         [Input("managementGroupId")]
+        [Obsolete(@"`ManagementGroupId` has been deprecated in favour of the `azure.management.GroupPolicySetDefinition` resource and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? ManagementGroupId { get; set; }
 
         /// <summary>
@@ -258,6 +260,7 @@ namespace Pulumi.Azure.Policy
         public Input<string>? DisplayName { get; set; }
 
         [Input("managementGroupId")]
+        [Obsolete(@"`ManagementGroupId` has been deprecated in favour of the `azure.management.GroupPolicySetDefinition` resource and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? ManagementGroupId { get; set; }
 
         /// <summary>

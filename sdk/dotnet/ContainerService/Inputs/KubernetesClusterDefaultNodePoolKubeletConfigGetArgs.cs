@@ -31,6 +31,7 @@ namespace Pulumi.Azure.ContainerService.Inputs
         public Input<int>? ContainerLogMaxFiles { get; set; }
 
         [Input("containerLogMaxLine")]
+        [Obsolete(@"`ContainerLogMaxLine` has been renamed to `ContainerLogMaxFiles` to align with the API property name and will be removed in v5.0 of the AzureRM Provider")]
         public Input<int>? ContainerLogMaxLine { get; set; }
 
         /// <summary>
