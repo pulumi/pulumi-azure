@@ -114,6 +114,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public string? StorageAccountName { get; set; }
 
         /// <summary>
@@ -128,6 +129,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Input("storageContainerName")]
+        [Obsolete(@"`StorageContainerName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public string? StorageContainerName { get; set; }
 
         public GetBlobArgs()
@@ -162,6 +164,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? StorageAccountName { get; set; }
 
         /// <summary>
@@ -176,6 +179,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Input("storageContainerName")]
+        [Obsolete(@"`StorageContainerName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? StorageContainerName { get; set; }
 
         public GetBlobInvokeArgs()
@@ -213,8 +217,10 @@ namespace Pulumi.Azure.Storage
         /// </summary>
         public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string Name;
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public readonly string StorageAccountName;
         public readonly string StorageContainerId;
+        [Obsolete(@"`StorageContainerName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public readonly string StorageContainerName;
         /// <summary>
         /// The type of the storage blob
@@ -258,9 +264,13 @@ namespace Pulumi.Azure.Storage
             Id = id;
             Metadata = metadata;
             Name = name;
+#pragma warning disable CS0618
             StorageAccountName = storageAccountName;
+#pragma warning restore CS0618
             StorageContainerId = storageContainerId;
+#pragma warning disable CS0618
             StorageContainerName = storageContainerName;
+#pragma warning restore CS0618
             Type = type;
             Url = url;
         }

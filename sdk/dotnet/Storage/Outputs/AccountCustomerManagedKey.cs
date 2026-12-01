@@ -17,6 +17,7 @@ namespace Pulumi.Azure.Storage.Outputs
         /// The ID of the Key Vault Key, supplying a version-less key ID will enable auto-rotation of this key.
         /// </summary>
         public readonly string? KeyVaultKeyId;
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public readonly string? ManagedHsmKeyId;
         /// <summary>
         /// The ID of a user assigned identity.
@@ -34,7 +35,9 @@ namespace Pulumi.Azure.Storage.Outputs
             string userAssignedIdentityId)
         {
             KeyVaultKeyId = keyVaultKeyId;
+#pragma warning disable CS0618
             ManagedHsmKeyId = managedHsmKeyId;
+#pragma warning restore CS0618
             UserAssignedIdentityId = userAssignedIdentityId;
         }
     }

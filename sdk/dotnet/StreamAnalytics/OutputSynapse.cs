@@ -70,7 +70,7 @@ namespace Pulumi.Azure.StreamAnalytics
     ///         Name = "example-output-synapse",
     ///         StreamAnalyticsJobName = example.Apply(getJobResult =&gt; getJobResult.Name),
     ///         ResourceGroupName = example.Apply(getJobResult =&gt; getJobResult.ResourceGroupName),
-    ///         Server = exampleWorkspace.ConnectivityEndpoints.Apply(connectivityEndpoints =&gt; connectivityEndpoints.SqlOnDemand),
+    ///         Server = exampleWorkspace.ConnectivityEndpoints.Apply(connectivityEndpoints =&gt; connectivityEndpoints["sqlOnDemand"]),
     ///         User = exampleWorkspace.SqlAdministratorLogin,
     ///         Password = exampleWorkspace.SqlAdministratorLoginPassword,
     ///         Database = "master",

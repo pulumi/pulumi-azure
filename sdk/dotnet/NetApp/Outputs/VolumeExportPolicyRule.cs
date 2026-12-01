@@ -45,6 +45,7 @@ namespace Pulumi.Azure.NetApp.Outputs
         /// A list of allowed protocols. Valid values include `CIFS`, `NFSv3`, or `NFSv4.1`. Only a single element is supported at this time. This replaces the previous arguments: `CifsEnabled`, `Nfsv3Enabled` and `Nfsv4Enabled`.
         /// </summary>
         public readonly string? Protocol;
+        [Obsolete(@"this property has been deprecated in favour of `export_policy_rule.protocol` and will be removed in version 5.0 of the Provider.")]
         public readonly string? ProtocolsEnabled;
         /// <summary>
         /// Is root access permitted to this volume?
@@ -99,7 +100,9 @@ namespace Pulumi.Azure.NetApp.Outputs
             Kerberos5pReadOnlyEnabled = kerberos5pReadOnlyEnabled;
             Kerberos5pReadWriteEnabled = kerberos5pReadWriteEnabled;
             Protocol = protocol;
+#pragma warning disable CS0618
             ProtocolsEnabled = protocolsEnabled;
+#pragma warning restore CS0618
             RootAccessEnabled = rootAccessEnabled;
             RuleIndex = ruleIndex;
             UnixReadOnly = unixReadOnly;

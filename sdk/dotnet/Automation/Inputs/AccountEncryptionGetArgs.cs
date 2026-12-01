@@ -13,6 +13,7 @@ namespace Pulumi.Azure.Automation.Inputs
     public sealed class AccountEncryptionGetArgs : global::Pulumi.ResourceArgs
     {
         [Input("keySource")]
+        [Obsolete(@"`encryption.key_source` has been deprecated and will be removed in v5.0 of the AzureRM Provider. To disable encryption, omit the `Encryption` block")]
         public Input<string>? KeySource { get; set; }
 
         /// <summary>

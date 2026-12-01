@@ -76,6 +76,7 @@ namespace Pulumi.Azure.AppService.Outputs
         /// <summary>
         /// The version of Ruby to run. Possible values include `2.6` and `2.7`.
         /// </summary>
+        [Obsolete(@"`site_config.application_stack.ruby_version` has been deprecated and will be removed in v5.0 of the AzureRM provider")]
         public readonly string? RubyVersion;
 
         [OutputConstructor]
@@ -118,7 +119,9 @@ namespace Pulumi.Azure.AppService.Outputs
             NodeVersion = nodeVersion;
             PhpVersion = phpVersion;
             PythonVersion = pythonVersion;
+#pragma warning disable CS0618
             RubyVersion = rubyVersion;
+#pragma warning restore CS0618
         }
     }
 }

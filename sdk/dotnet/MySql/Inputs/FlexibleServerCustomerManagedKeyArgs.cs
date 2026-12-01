@@ -36,6 +36,7 @@ namespace Pulumi.Azure.MySql.Inputs
         /// The ID of the Managed HSM Key.
         /// </summary>
         [Input("managedHsmKeyId")]
+        [Obsolete(@"The `customer_managed_key.managed_hsm_key_id` property has been deprecated in favour of `customer_managed_key.key_vault_key_id` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? ManagedHsmKeyId { get; set; }
 
         /// <summary>

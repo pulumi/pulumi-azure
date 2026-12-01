@@ -201,10 +201,12 @@ namespace Pulumi.Azure.Lb
         /// <summary>
         /// If Floating IPs are enabled for this Load Balancer Rule
         /// </summary>
+        [Obsolete(@"The property `EnableFloatingIp` has been deprecated in favour of `FloatingIpEnabled` and will be removed in version 5.0 of the provider")]
         public readonly bool EnableFloatingIp;
         /// <summary>
         /// If TCP Reset is enabled for this Load Balancer Rule.
         /// </summary>
+        [Obsolete(@"The property `EnableTcpReset` has been deprecated in favour of `TcpResetEnabled` and will be removed in version 5.0 of the provider")]
         public readonly bool EnableTcpReset;
         public readonly bool FloatingIpEnabled;
         /// <summary>
@@ -276,8 +278,12 @@ namespace Pulumi.Azure.Lb
             BackendAddressPoolId = backendAddressPoolId;
             BackendPort = backendPort;
             DisableOutboundSnat = disableOutboundSnat;
+#pragma warning disable CS0618
             EnableFloatingIp = enableFloatingIp;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             EnableTcpReset = enableTcpReset;
+#pragma warning restore CS0618
             FloatingIpEnabled = floatingIpEnabled;
             FrontendIpConfigurationName = frontendIpConfigurationName;
             FrontendPort = frontendPort;

@@ -126,6 +126,7 @@ namespace Pulumi.Azure.Network
         public Output<string?> AuthorizationKey { get; private set; } = null!;
 
         [Output("enableInternetSecurity")]
+        [Obsolete(@"the `EnableInternetSecurity` property has been deprecated in favour of the `InternetSecurityEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Output<bool> EnableInternetSecurity { get; private set; } = null!;
 
         /// <summary>
@@ -159,6 +160,7 @@ namespace Pulumi.Azure.Network
         public Output<string> Name { get; private set; } = null!;
 
         [Output("privateLinkFastPathEnabled")]
+        [Obsolete(@"`PrivateLinkFastPathEnabled` has been deprecated as it is no longer supported by the resource and will be removed in v5.0 of the AzureRM Provider")]
         public Output<bool?> PrivateLinkFastPathEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -226,6 +228,7 @@ namespace Pulumi.Azure.Network
         public Input<string>? AuthorizationKey { get; set; }
 
         [Input("enableInternetSecurity")]
+        [Obsolete(@"the `EnableInternetSecurity` property has been deprecated in favour of the `InternetSecurityEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? EnableInternetSecurity { get; set; }
 
         /// <summary>
@@ -259,6 +262,7 @@ namespace Pulumi.Azure.Network
         public Input<string>? Name { get; set; }
 
         [Input("privateLinkFastPathEnabled")]
+        [Obsolete(@"`PrivateLinkFastPathEnabled` has been deprecated as it is no longer supported by the resource and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? PrivateLinkFastPathEnabled { get; set; }
 
         /// <summary>
@@ -288,6 +292,7 @@ namespace Pulumi.Azure.Network
         public Input<string>? AuthorizationKey { get; set; }
 
         [Input("enableInternetSecurity")]
+        [Obsolete(@"the `EnableInternetSecurity` property has been deprecated in favour of the `InternetSecurityEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? EnableInternetSecurity { get; set; }
 
         /// <summary>
@@ -321,6 +326,7 @@ namespace Pulumi.Azure.Network
         public Input<string>? Name { get; set; }
 
         [Input("privateLinkFastPathEnabled")]
+        [Obsolete(@"`PrivateLinkFastPathEnabled` has been deprecated as it is no longer supported by the resource and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? PrivateLinkFastPathEnabled { get; set; }
 
         /// <summary>

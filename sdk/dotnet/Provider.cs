@@ -330,6 +330,7 @@ namespace Pulumi.Azure
         public Input<bool>? DisableTerraformPartnerId { get; set; }
 
         [Input("enhancedValidation", json: true)]
+        [Obsolete(@"This block has been deprecated and will be removed in version 5.0 of the AzureRM provider. Please use the `EnhancedValidation` block inside the `Features` block instead.")]
         public Input<Inputs.ProviderEnhancedValidationArgs>? EnhancedValidation { get; set; }
 
         /// <summary>
@@ -441,6 +442,7 @@ namespace Pulumi.Azure
         /// Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they're not already registered?
         /// </summary>
         [Input("skipProviderRegistration", json: true)]
+        [Obsolete(@"This property is deprecated and will be removed in v5.0 of the AzureRM provider. Please use the `ResourceProviderRegistrations` property instead.")]
         public Input<bool>? SkipProviderRegistration { get; set; }
 
         /// <summary>
@@ -509,7 +511,9 @@ namespace Pulumi.Azure
         {
             Environment = Utilities.GetEnv("AZURE_ENVIRONMENT", "ARM_ENVIRONMENT") ?? "public";
             MetadataHost = Utilities.GetEnv("ARM_METADATA_HOSTNAME");
+#pragma warning disable CS0618
             SkipProviderRegistration = Utilities.GetEnvBoolean("ARM_SKIP_PROVIDER_REGISTRATION") ?? false;
+#pragma warning restore CS0618
             StorageUseAzuread = Utilities.GetEnvBoolean("ARM_STORAGE_USE_AZUREAD") ?? false;
             SubscriptionId = Utilities.GetEnv("ARM_SUBSCRIPTION_ID") ?? "";
         }

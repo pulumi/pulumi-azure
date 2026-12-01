@@ -55,7 +55,9 @@ namespace Pulumi.Azure.Compute.Outputs
         /// &gt; **Note:** `UltraSSD_LRS` is only supported when `UltraSsdEnabled` within the `AdditionalCapabilities` block is enabled.
         /// </summary>
         public readonly string StorageAccountType;
+        [Obsolete(@"`data_disk.ultra_ssd_disk_iops_read_write` has been deprecated in favour of `data_disk.disk_iops_read_write` and will be removed in v5.0 of the Provider")]
         public readonly int? UltraSsdDiskIopsReadWrite;
+        [Obsolete(@"`data_disk.ultra_ssd_disk_mbps_read_write` has been deprecated in favour of `data_disk.disk_mbps_read_write` and will be removed in v5.0 of the Provider")]
         public readonly int? UltraSsdDiskMbpsReadWrite;
         /// <summary>
         /// Should Write Accelerator be enabled for this Data Disk? Defaults to `False`.
@@ -99,8 +101,12 @@ namespace Pulumi.Azure.Compute.Outputs
             Lun = lun;
             Name = name;
             StorageAccountType = storageAccountType;
+#pragma warning disable CS0618
             UltraSsdDiskIopsReadWrite = ultraSsdDiskIopsReadWrite;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             UltraSsdDiskMbpsReadWrite = ultraSsdDiskMbpsReadWrite;
+#pragma warning restore CS0618
             WriteAcceleratorEnabled = writeAcceleratorEnabled;
         }
     }

@@ -50,12 +50,14 @@ namespace Pulumi.Azure.Storage
         public Output<string?> SourceUri { get; private set; } = null!;
 
         [Output("storageAccountName")]
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<string> StorageAccountName { get; private set; } = null!;
 
         [Output("storageContainerId")]
         public Output<string> StorageContainerId { get; private set; } = null!;
 
         [Output("storageContainerName")]
+        [Obsolete(@"`StorageContainerName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<string> StorageContainerName { get; private set; } = null!;
 
         [Output("type")]
@@ -152,12 +154,14 @@ namespace Pulumi.Azure.Storage
         public Input<string>? SourceUri { get; set; }
 
         [Input("storageAccountName")]
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? StorageAccountName { get; set; }
 
         [Input("storageContainerId")]
         public Input<string>? StorageContainerId { get; set; }
 
         [Input("storageContainerName")]
+        [Obsolete(@"`StorageContainerName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? StorageContainerName { get; set; }
 
         [Input("type", required: true)]
@@ -213,12 +217,14 @@ namespace Pulumi.Azure.Storage
         public Input<string>? SourceUri { get; set; }
 
         [Input("storageAccountName")]
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? StorageAccountName { get; set; }
 
         [Input("storageContainerId")]
         public Input<string>? StorageContainerId { get; set; }
 
         [Input("storageContainerName")]
+        [Obsolete(@"`StorageContainerName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? StorageContainerName { get; set; }
 
         [Input("type")]

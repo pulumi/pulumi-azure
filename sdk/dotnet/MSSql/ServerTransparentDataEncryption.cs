@@ -215,6 +215,7 @@ namespace Pulumi.Azure.MSSql
         public Output<string?> KeyVaultKeyId { get; private set; } = null!;
 
         [Output("managedHsmKeyId")]
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Output<string?> ManagedHsmKeyId { get; private set; } = null!;
 
         /// <summary>
@@ -286,6 +287,7 @@ namespace Pulumi.Azure.MSSql
         public Input<string>? KeyVaultKeyId { get; set; }
 
         [Input("managedHsmKeyId")]
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? ManagedHsmKeyId { get; set; }
 
         /// <summary>
@@ -319,6 +321,7 @@ namespace Pulumi.Azure.MSSql
         public Input<string>? KeyVaultKeyId { get; set; }
 
         [Input("managedHsmKeyId")]
+        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? ManagedHsmKeyId { get; set; }
 
         /// <summary>

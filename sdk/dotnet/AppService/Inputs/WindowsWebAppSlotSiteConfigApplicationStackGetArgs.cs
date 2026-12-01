@@ -69,9 +69,11 @@ namespace Pulumi.Azure.AppService.Inputs
         public Input<string>? DotnetVersion { get; set; }
 
         [Input("javaContainer")]
+        [Obsolete(@"this property has been deprecated in favour of `TomcatVersion` and `JavaEmbeddedServerEnabled`")]
         public Input<string>? JavaContainer { get; set; }
 
         [Input("javaContainerVersion")]
+        [Obsolete(@"This property has been deprecated in favour of `TomcatVersion` and `JavaEmbeddedServerEnabled`")]
         public Input<string>? JavaContainerVersion { get; set; }
 
         /// <summary>

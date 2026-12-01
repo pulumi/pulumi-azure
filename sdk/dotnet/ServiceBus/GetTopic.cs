@@ -136,9 +136,11 @@ namespace Pulumi.Azure.ServiceBus
         public string? NamespaceId { get; set; }
 
         [Input("namespaceName")]
+        [Obsolete(@"`NamespaceName` will be removed in favour of the `NamespaceId` property in v5.0 of the AzureRM Provider.")]
         public string? NamespaceName { get; set; }
 
         [Input("resourceGroupName")]
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the `NamespaceId` property in v5.0 of the AzureRM Provider.")]
         public string? ResourceGroupName { get; set; }
 
         public GetTopicArgs()
@@ -162,9 +164,11 @@ namespace Pulumi.Azure.ServiceBus
         public Input<string>? NamespaceId { get; set; }
 
         [Input("namespaceName")]
+        [Obsolete(@"`NamespaceName` will be removed in favour of the `NamespaceId` property in v5.0 of the AzureRM Provider.")]
         public Input<string>? NamespaceName { get; set; }
 
         [Input("resourceGroupName")]
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the `NamespaceId` property in v5.0 of the AzureRM Provider.")]
         public Input<string>? ResourceGroupName { get; set; }
 
         public GetTopicInvokeArgs()
@@ -210,6 +214,7 @@ namespace Pulumi.Azure.ServiceBus
         public readonly int MaxSizeInMegabytes;
         public readonly string Name;
         public readonly string? NamespaceId;
+        [Obsolete(@"`NamespaceName` will be removed in favour of the `NamespaceId` property in v5.0 of the AzureRM Provider.")]
         public readonly string? NamespaceName;
         /// <summary>
         /// Boolean flag which controls whether to enable the topic to be partitioned across multiple message brokers.
@@ -219,6 +224,7 @@ namespace Pulumi.Azure.ServiceBus
         /// Boolean flag which controls whether the Topic requires duplicate detection.
         /// </summary>
         public readonly bool RequiresDuplicateDetection;
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the `NamespaceId` property in v5.0 of the AzureRM Provider.")]
         public readonly string? ResourceGroupName;
         /// <summary>
         /// The Status of the Service Bus Topic. Acceptable values are Active or Disabled.
@@ -279,10 +285,14 @@ namespace Pulumi.Azure.ServiceBus
             MaxSizeInMegabytes = maxSizeInMegabytes;
             Name = name;
             NamespaceId = namespaceId;
+#pragma warning disable CS0618
             NamespaceName = namespaceName;
+#pragma warning restore CS0618
             PartitioningEnabled = partitioningEnabled;
             RequiresDuplicateDetection = requiresDuplicateDetection;
+#pragma warning disable CS0618
             ResourceGroupName = resourceGroupName;
+#pragma warning restore CS0618
             Status = status;
             SupportOrdering = supportOrdering;
         }

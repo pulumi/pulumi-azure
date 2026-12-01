@@ -262,6 +262,7 @@ namespace Pulumi.Azure.Storage
         /// The ID that is supposed to be used as the `Scope` of an `AzurermRoleAssignmet` for this File Share.
         /// </summary>
         public readonly string RbacScopeId;
+        [Obsolete(@"this property has been deprecated in favour of `Id` and will be removed in version 5.0 of the Provider.")]
         public readonly string ResourceManagerId;
         public readonly string? StorageAccountId;
         public readonly string? StorageAccountName;
@@ -292,7 +293,9 @@ namespace Pulumi.Azure.Storage
             Name = name;
             Quota = quota;
             RbacScopeId = rbacScopeId;
+#pragma warning disable CS0618
             ResourceManagerId = resourceManagerId;
+#pragma warning restore CS0618
             StorageAccountId = storageAccountId;
             StorageAccountName = storageAccountName;
         }

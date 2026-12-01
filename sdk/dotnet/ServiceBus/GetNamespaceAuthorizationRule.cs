@@ -136,9 +136,11 @@ namespace Pulumi.Azure.ServiceBus
         public string? NamespaceId { get; set; }
 
         [Input("namespaceName")]
+        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
         public string? NamespaceName { get; set; }
 
         [Input("resourceGroupName")]
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
         public string? ResourceGroupName { get; set; }
 
         public GetNamespaceAuthorizationRuleArgs()
@@ -162,9 +164,11 @@ namespace Pulumi.Azure.ServiceBus
         public Input<string>? NamespaceId { get; set; }
 
         [Input("namespaceName")]
+        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
         public Input<string>? NamespaceName { get; set; }
 
         [Input("resourceGroupName")]
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
         public Input<string>? ResourceGroupName { get; set; }
 
         public GetNamespaceAuthorizationRuleInvokeArgs()
@@ -183,6 +187,7 @@ namespace Pulumi.Azure.ServiceBus
         public readonly string Id;
         public readonly string Name;
         public readonly string? NamespaceId;
+        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
         public readonly string? NamespaceName;
         /// <summary>
         /// The primary connection string for the authorization rule.
@@ -196,6 +201,7 @@ namespace Pulumi.Azure.ServiceBus
         /// The primary access key for the authorization rule.
         /// </summary>
         public readonly string PrimaryKey;
+        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
         public readonly string? ResourceGroupName;
         /// <summary>
         /// The secondary connection string for the authorization rule.
@@ -237,11 +243,15 @@ namespace Pulumi.Azure.ServiceBus
             Id = id;
             Name = name;
             NamespaceId = namespaceId;
+#pragma warning disable CS0618
             NamespaceName = namespaceName;
+#pragma warning restore CS0618
             PrimaryConnectionString = primaryConnectionString;
             PrimaryConnectionStringAlias = primaryConnectionStringAlias;
             PrimaryKey = primaryKey;
+#pragma warning disable CS0618
             ResourceGroupName = resourceGroupName;
+#pragma warning restore CS0618
             SecondaryConnectionString = secondaryConnectionString;
             SecondaryConnectionStringAlias = secondaryConnectionStringAlias;
             SecondaryKey = secondaryKey;

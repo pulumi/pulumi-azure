@@ -110,6 +110,7 @@ namespace Pulumi.Azure.Datadog
         public Output<string> SingleSignOn { get; private set; } = null!;
 
         [Output("singleSignOnEnabled")]
+        [Obsolete(@"`SingleSignOnEnabled` has been deprecated in favour of the `SingleSignOn` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Output<string> SingleSignOnEnabled { get; private set; } = null!;
 
 
@@ -183,6 +184,7 @@ namespace Pulumi.Azure.Datadog
         public Input<string>? SingleSignOn { get; set; }
 
         [Input("singleSignOnEnabled")]
+        [Obsolete(@"`SingleSignOnEnabled` has been deprecated in favour of the `SingleSignOn` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? SingleSignOnEnabled { get; set; }
 
         public MonitorSsoConfigurationArgs()
@@ -224,6 +226,7 @@ namespace Pulumi.Azure.Datadog
         public Input<string>? SingleSignOn { get; set; }
 
         [Input("singleSignOnEnabled")]
+        [Obsolete(@"`SingleSignOnEnabled` has been deprecated in favour of the `SingleSignOn` property and will be removed in v5.0 of the AzureRM Provider.")]
         public Input<string>? SingleSignOnEnabled { get; set; }
 
         public MonitorSsoConfigurationState()

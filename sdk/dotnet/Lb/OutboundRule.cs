@@ -108,6 +108,7 @@ namespace Pulumi.Azure.Lb
         public Output<string> BackendAddressPoolId { get; private set; } = null!;
 
         [Output("enableTcpReset")]
+        [Obsolete(@"This property is being deprecated in favour of `TcpResetEnabled` and will be removed in version 5.0 of the provider.")]
         public Output<bool> EnableTcpReset { get; private set; } = null!;
 
         /// <summary>
@@ -205,6 +206,7 @@ namespace Pulumi.Azure.Lb
         public Input<string> BackendAddressPoolId { get; set; } = null!;
 
         [Input("enableTcpReset")]
+        [Obsolete(@"This property is being deprecated in favour of `TcpResetEnabled` and will be removed in version 5.0 of the provider.")]
         public Input<bool>? EnableTcpReset { get; set; }
 
         [Input("frontendIpConfigurations")]
@@ -270,6 +272,7 @@ namespace Pulumi.Azure.Lb
         public Input<string>? BackendAddressPoolId { get; set; }
 
         [Input("enableTcpReset")]
+        [Obsolete(@"This property is being deprecated in favour of `TcpResetEnabled` and will be removed in version 5.0 of the provider.")]
         public Input<bool>? EnableTcpReset { get; set; }
 
         [Input("frontendIpConfigurations")]

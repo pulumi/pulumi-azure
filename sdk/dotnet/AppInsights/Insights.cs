@@ -131,6 +131,7 @@ namespace Pulumi.Azure.AppInsights
         public Output<double?> DailyDataCapInGb { get; private set; } = null!;
 
         [Output("dailyDataCapNotificationsDisabled")]
+        [Obsolete(@"`DailyDataCapNotificationsDisabled` has been deprecated in favour of `DailyDataCapNotificationsEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<bool> DailyDataCapNotificationsDisabled { get; private set; } = null!;
 
         /// <summary>
@@ -140,6 +141,7 @@ namespace Pulumi.Azure.AppInsights
         public Output<bool> DailyDataCapNotificationsEnabled { get; private set; } = null!;
 
         [Output("disableIpMasking")]
+        [Obsolete(@"`DisableIpMasking` has been deprecated in favour of `IpMaskingEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<bool> DisableIpMasking { get; private set; } = null!;
 
         /// <summary>
@@ -173,6 +175,7 @@ namespace Pulumi.Azure.AppInsights
         public Output<bool> IpMaskingEnabled { get; private set; } = null!;
 
         [Output("localAuthenticationDisabled")]
+        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<bool> LocalAuthenticationDisabled { get; private set; } = null!;
 
         /// <summary>
@@ -289,6 +292,7 @@ namespace Pulumi.Azure.AppInsights
         public Input<double>? DailyDataCapInGb { get; set; }
 
         [Input("dailyDataCapNotificationsDisabled")]
+        [Obsolete(@"`DailyDataCapNotificationsDisabled` has been deprecated in favour of `DailyDataCapNotificationsEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? DailyDataCapNotificationsDisabled { get; set; }
 
         /// <summary>
@@ -298,6 +302,7 @@ namespace Pulumi.Azure.AppInsights
         public Input<bool>? DailyDataCapNotificationsEnabled { get; set; }
 
         [Input("disableIpMasking")]
+        [Obsolete(@"`DisableIpMasking` has been deprecated in favour of `IpMaskingEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? DisableIpMasking { get; set; }
 
         /// <summary>
@@ -325,6 +330,7 @@ namespace Pulumi.Azure.AppInsights
         public Input<bool>? IpMaskingEnabled { get; set; }
 
         [Input("localAuthenticationDisabled")]
+        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? LocalAuthenticationDisabled { get; set; }
 
         /// <summary>
@@ -426,6 +432,7 @@ namespace Pulumi.Azure.AppInsights
         public Input<double>? DailyDataCapInGb { get; set; }
 
         [Input("dailyDataCapNotificationsDisabled")]
+        [Obsolete(@"`DailyDataCapNotificationsDisabled` has been deprecated in favour of `DailyDataCapNotificationsEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? DailyDataCapNotificationsDisabled { get; set; }
 
         /// <summary>
@@ -435,6 +442,7 @@ namespace Pulumi.Azure.AppInsights
         public Input<bool>? DailyDataCapNotificationsEnabled { get; set; }
 
         [Input("disableIpMasking")]
+        [Obsolete(@"`DisableIpMasking` has been deprecated in favour of `IpMaskingEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? DisableIpMasking { get; set; }
 
         /// <summary>
@@ -478,6 +486,7 @@ namespace Pulumi.Azure.AppInsights
         public Input<bool>? IpMaskingEnabled { get; set; }
 
         [Input("localAuthenticationDisabled")]
+        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? LocalAuthenticationDisabled { get; set; }
 
         /// <summary>

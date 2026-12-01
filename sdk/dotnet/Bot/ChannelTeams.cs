@@ -87,6 +87,7 @@ namespace Pulumi.Azure.Bot
         public Output<string?> DeploymentEnvironment { get; private set; } = null!;
 
         [Output("enableCalling")]
+        [Obsolete(@"The property `EnableCalling` is deprecated in favour of `CallingEnabled` and will be removed in version 5.0 of the AzureRM Provider.")]
         public Output<bool> EnableCalling { get; private set; } = null!;
 
         /// <summary>
@@ -172,6 +173,7 @@ namespace Pulumi.Azure.Bot
         public Input<string>? DeploymentEnvironment { get; set; }
 
         [Input("enableCalling")]
+        [Obsolete(@"The property `EnableCalling` is deprecated in favour of `CallingEnabled` and will be removed in version 5.0 of the AzureRM Provider.")]
         public Input<bool>? EnableCalling { get; set; }
 
         /// <summary>
@@ -219,6 +221,7 @@ namespace Pulumi.Azure.Bot
         public Input<string>? DeploymentEnvironment { get; set; }
 
         [Input("enableCalling")]
+        [Obsolete(@"The property `EnableCalling` is deprecated in favour of `CallingEnabled` and will be removed in version 5.0 of the AzureRM Provider.")]
         public Input<bool>? EnableCalling { get; set; }
 
         /// <summary>

@@ -145,6 +145,7 @@ namespace Pulumi.Azure.Batch
         public Output<Outputs.PoolAutoScale?> AutoScale { get; private set; } = null!;
 
         [Output("certificates")]
+        [Obsolete(@"the `Certificate` property has been deprecated and will be removed in v5.0 of the AzureRM provider.")]
         public Output<ImmutableArray<Outputs.PoolCertificate>> Certificates { get; private set; } = null!;
 
         /// <summary>

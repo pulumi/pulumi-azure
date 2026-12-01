@@ -61,6 +61,7 @@ namespace Pulumi.Azure.ContainerService
     public partial class KubernetesFleetManager : global::Pulumi.CustomResource
     {
         [Output("hubProfile")]
+        [Obsolete(@"The service team has indicated this field is now deprecated and not to be used, as such we are marking it as such and no longer sending it to the API, please see url: https://learn.microsoft.com/en-us/azure/kubernetes-fleet/architectural-overview")]
         public Output<Outputs.KubernetesFleetManagerHubProfile?> HubProfile { get; private set; } = null!;
 
         /// <summary>
@@ -134,6 +135,7 @@ namespace Pulumi.Azure.ContainerService
     public sealed class KubernetesFleetManagerArgs : global::Pulumi.ResourceArgs
     {
         [Input("hubProfile")]
+        [Obsolete(@"The service team has indicated this field is now deprecated and not to be used, as such we are marking it as such and no longer sending it to the API, please see url: https://learn.microsoft.com/en-us/azure/kubernetes-fleet/architectural-overview")]
         public Input<Inputs.KubernetesFleetManagerHubProfileArgs>? HubProfile { get; set; }
 
         /// <summary>
@@ -175,6 +177,7 @@ namespace Pulumi.Azure.ContainerService
     public sealed class KubernetesFleetManagerState : global::Pulumi.ResourceArgs
     {
         [Input("hubProfile")]
+        [Obsolete(@"The service team has indicated this field is now deprecated and not to be used, as such we are marking it as such and no longer sending it to the API, please see url: https://learn.microsoft.com/en-us/azure/kubernetes-fleet/architectural-overview")]
         public Input<Inputs.KubernetesFleetManagerHubProfileGetArgs>? HubProfile { get; set; }
 
         /// <summary>

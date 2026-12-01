@@ -88,6 +88,7 @@ namespace Pulumi.Azure.Storage
         /// The Resource Manager ID of this Storage Queue.
         /// </summary>
         [Output("resourceManagerId")]
+        [Obsolete(@"the `ResourceManagerId` property has been deprecated in favour of `Id` and will be removed in version 5.0 of the Provider.")]
         public Output<string> ResourceManagerId { get; private set; } = null!;
 
         /// <summary>
@@ -104,6 +105,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** Migrating from the deprecated `StorageAccountName` to `StorageAccountId` is supported without recreation. Any other change to either property will result in the resource being recreated.
         /// </summary>
         [Output("storageAccountName")]
+        [Obsolete(@"the `StorageAccountName` property has been deprecated in favour of `StorageAccountId` and will be removed in version 5.0 of the Provider.")]
         public Output<string?> StorageAccountName { get; private set; } = null!;
 
         /// <summary>
@@ -190,6 +192,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** Migrating from the deprecated `StorageAccountName` to `StorageAccountId` is supported without recreation. Any other change to either property will result in the resource being recreated.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"the `StorageAccountName` property has been deprecated in favour of `StorageAccountId` and will be removed in version 5.0 of the Provider.")]
         public Input<string>? StorageAccountName { get; set; }
 
         public QueueArgs()
@@ -222,6 +225,7 @@ namespace Pulumi.Azure.Storage
         /// The Resource Manager ID of this Storage Queue.
         /// </summary>
         [Input("resourceManagerId")]
+        [Obsolete(@"the `ResourceManagerId` property has been deprecated in favour of `Id` and will be removed in version 5.0 of the Provider.")]
         public Input<string>? ResourceManagerId { get; set; }
 
         /// <summary>
@@ -238,6 +242,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** Migrating from the deprecated `StorageAccountName` to `StorageAccountId` is supported without recreation. Any other change to either property will result in the resource being recreated.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"the `StorageAccountName` property has been deprecated in favour of `StorageAccountId` and will be removed in version 5.0 of the Provider.")]
         public Input<string>? StorageAccountName { get; set; }
 
         /// <summary>

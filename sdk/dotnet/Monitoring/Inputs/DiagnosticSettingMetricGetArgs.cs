@@ -19,6 +19,7 @@ namespace Pulumi.Azure.Monitoring.Inputs
         public Input<bool>? Enabled { get; set; }
 
         [Input("retentionPolicy")]
+        [Obsolete(@"`RetentionPolicy` has been deprecated in favour of the `azure.storage.ManagementPolicy` resource and will be removed in v5.0 of the AzureRM provider - to learn more go to https://aka.ms/diagnostic_settings_log_retention")]
         public Input<Inputs.DiagnosticSettingMetricRetentionPolicyGetArgs>? RetentionPolicy { get; set; }
 
         public DiagnosticSettingMetricGetArgs()

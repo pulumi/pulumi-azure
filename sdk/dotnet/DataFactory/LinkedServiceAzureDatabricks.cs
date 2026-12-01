@@ -210,6 +210,7 @@ namespace Pulumi.Azure.DataFactory
         public Output<Outputs.LinkedServiceAzureDatabricksKeyVaultPassword?> KeyVaultPassword { get; private set; } = null!;
 
         [Output("msiWorkSpaceResourceId")]
+        [Obsolete(@"The `MsiWorkSpaceResourceId` property is deprecated in favour of the `MsiWorkspaceId` property and will be removed in v5.0 of the AzureRM Provider")]
         public Output<string> MsiWorkSpaceResourceId { get; private set; } = null!;
 
         /// <summary>
@@ -369,6 +370,7 @@ namespace Pulumi.Azure.DataFactory
         public Input<Inputs.LinkedServiceAzureDatabricksKeyVaultPasswordArgs>? KeyVaultPassword { get; set; }
 
         [Input("msiWorkSpaceResourceId")]
+        [Obsolete(@"The `MsiWorkSpaceResourceId` property is deprecated in favour of the `MsiWorkspaceId` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? MsiWorkSpaceResourceId { get; set; }
 
         /// <summary>
@@ -492,6 +494,7 @@ namespace Pulumi.Azure.DataFactory
         public Input<Inputs.LinkedServiceAzureDatabricksKeyVaultPasswordGetArgs>? KeyVaultPassword { get; set; }
 
         [Input("msiWorkSpaceResourceId")]
+        [Obsolete(@"The `MsiWorkSpaceResourceId` property is deprecated in favour of the `MsiWorkspaceId` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? MsiWorkSpaceResourceId { get; set; }
 
         /// <summary>

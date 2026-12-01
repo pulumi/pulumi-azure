@@ -66,6 +66,7 @@ namespace Pulumi.Azure.ApiManagement.Inputs
         /// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
         /// </summary>
         [Input("keyVaultId")]
+        [Obsolete(@"`KeyVaultId` has been deprecated in favour of `KeyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? KeyVaultId { get; set; }
 
         /// <summary>

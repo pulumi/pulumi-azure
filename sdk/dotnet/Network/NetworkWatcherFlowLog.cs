@@ -126,6 +126,7 @@ namespace Pulumi.Azure.Network
         public Output<string> Name { get; private set; } = null!;
 
         [Output("networkSecurityGroupId")]
+        [Obsolete(@"The property `NetworkSecurityGroupId` has been superseded by `TargetResourceId` and will be removed in version 5.0 of the AzureRM Provider.")]
         public Output<string> NetworkSecurityGroupId { get; private set; } = null!;
 
         /// <summary>
@@ -243,6 +244,7 @@ namespace Pulumi.Azure.Network
         public Input<string>? Name { get; set; }
 
         [Input("networkSecurityGroupId")]
+        [Obsolete(@"The property `NetworkSecurityGroupId` has been superseded by `TargetResourceId` and will be removed in version 5.0 of the AzureRM Provider.")]
         public Input<string>? NetworkSecurityGroupId { get; set; }
 
         /// <summary>
@@ -328,6 +330,7 @@ namespace Pulumi.Azure.Network
         public Input<string>? Name { get; set; }
 
         [Input("networkSecurityGroupId")]
+        [Obsolete(@"The property `NetworkSecurityGroupId` has been superseded by `TargetResourceId` and will be removed in version 5.0 of the AzureRM Provider.")]
         public Input<string>? NetworkSecurityGroupId { get; set; }
 
         /// <summary>

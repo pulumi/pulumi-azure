@@ -37,6 +37,7 @@ namespace Pulumi.Azure.Cdn.Inputs
         public Input<Inputs.FrontdoorCustomDomainTlsCipherSuiteGetArgs>? CipherSuite { get; set; }
 
         [Input("minimumTlsVersion")]
+        [Obsolete(@"`MinimumTlsVersion` has been deprecated in favour of `MinimumVersion` and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? MinimumTlsVersion { get; set; }
 
         /// <summary>

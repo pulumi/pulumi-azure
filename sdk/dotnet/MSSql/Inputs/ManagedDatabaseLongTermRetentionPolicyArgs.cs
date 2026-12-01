@@ -13,6 +13,7 @@ namespace Pulumi.Azure.MSSql.Inputs
     public sealed class ManagedDatabaseLongTermRetentionPolicyArgs : global::Pulumi.ResourceArgs
     {
         [Input("immutableBackupsEnabled")]
+        [Obsolete(@"The `long_term_retention_policy.immutable_backups_enabled` property has been deprecated and will be removed in v5.0 of the AzureRM provider. This property is non-functional and was mistakenly exposed in the resource.")]
         public Input<bool>? ImmutableBackupsEnabled { get; set; }
 
         /// <summary>

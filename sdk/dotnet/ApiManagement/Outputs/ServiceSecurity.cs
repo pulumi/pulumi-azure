@@ -31,11 +31,17 @@ namespace Pulumi.Azure.ApiManagement.Outputs
         /// &gt; **Note:** This maps to the `Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Backend.Protocols.Tls11` field
         /// </summary>
         public readonly bool? BackendTls11Enabled;
+        [Obsolete(@"`security.enable_backend_ssl30` has been deprecated in favour of the `security.backend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public readonly bool? EnableBackendSsl30;
+        [Obsolete(@"`security.enable_backend_tls10` has been deprecated in favour of the `security.backend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public readonly bool? EnableBackendTls10;
+        [Obsolete(@"`security.enable_backend_tls11` has been deprecated in favour of the `security.backend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public readonly bool? EnableBackendTls11;
+        [Obsolete(@"`security.enable_frontend_ssl30` has been deprecated in favour of the `security.frontend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public readonly bool? EnableFrontendSsl30;
+        [Obsolete(@"`security.enable_frontend_tls10` has been deprecated in favour of the `security.frontend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public readonly bool? EnableFrontendTls10;
+        [Obsolete(@"`security.enable_frontend_tls11` has been deprecated in favour of the `security.frontend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public readonly bool? EnableFrontendTls11;
         /// <summary>
         /// Should SSL 3.0 be enabled on the frontend of the gateway? Defaults to `False`.
@@ -173,12 +179,24 @@ namespace Pulumi.Azure.ApiManagement.Outputs
             BackendSsl30Enabled = backendSsl30Enabled;
             BackendTls10Enabled = backendTls10Enabled;
             BackendTls11Enabled = backendTls11Enabled;
+#pragma warning disable CS0618
             EnableBackendSsl30 = enableBackendSsl30;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             EnableBackendTls10 = enableBackendTls10;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             EnableBackendTls11 = enableBackendTls11;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             EnableFrontendSsl30 = enableFrontendSsl30;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             EnableFrontendTls10 = enableFrontendTls10;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             EnableFrontendTls11 = enableFrontendTls11;
+#pragma warning restore CS0618
             FrontendSsl30Enabled = frontendSsl30Enabled;
             FrontendTls10Enabled = frontendTls10Enabled;
             FrontendTls11Enabled = frontendTls11Enabled;

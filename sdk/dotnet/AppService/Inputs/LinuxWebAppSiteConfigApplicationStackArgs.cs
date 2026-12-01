@@ -110,6 +110,7 @@ namespace Pulumi.Azure.AppService.Inputs
         /// The version of Ruby to run. Possible values include `2.6` and `2.7`.
         /// </summary>
         [Input("rubyVersion")]
+        [Obsolete(@"`site_config.application_stack.ruby_version` has been deprecated and will be removed in v5.0 of the AzureRM provider")]
         public Input<string>? RubyVersion { get; set; }
 
         public LinuxWebAppSiteConfigApplicationStackArgs()

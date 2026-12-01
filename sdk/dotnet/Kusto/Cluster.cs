@@ -114,6 +114,7 @@ namespace Pulumi.Azure.Kusto
         public Output<ImmutableArray<Outputs.ClusterLanguageExtension>> LanguageExtension { get; private set; } = null!;
 
         [Output("languageExtensions")]
+        [Obsolete(@"`LanguageExtensions` has been deprecated in favour of `LanguageExtension` and will be removed in v5.0 of the AzureRM provider")]
         public Output<ImmutableArray<Outputs.ClusterLanguageExtension>> LanguageExtensions { get; private set; } = null!;
 
         /// <summary>
@@ -197,6 +198,7 @@ namespace Pulumi.Azure.Kusto
         public Output<string> Uri { get; private set; } = null!;
 
         [Output("virtualNetworkConfiguration")]
+        [Obsolete(@"The `VirtualNetworkConfiguration` block has been deprecated as it is no longer supported by Azure and will be removed in v5.0 of the AzureRM Provider - for more information see https://techcommunity.microsoft.com/blog/azuredataexplorer/deprecation-of-virtual-network-injection-for-azure-data-explorer/4198192")]
         public Output<Outputs.ClusterVirtualNetworkConfiguration?> VirtualNetworkConfiguration { get; private set; } = null!;
 
         /// <summary>
@@ -407,6 +409,7 @@ namespace Pulumi.Azure.Kusto
         }
 
         [Input("virtualNetworkConfiguration")]
+        [Obsolete(@"The `VirtualNetworkConfiguration` block has been deprecated as it is no longer supported by Azure and will be removed in v5.0 of the AzureRM Provider - for more information see https://techcommunity.microsoft.com/blog/azuredataexplorer/deprecation-of-virtual-network-injection-for-azure-data-explorer/4198192")]
         public Input<Inputs.ClusterVirtualNetworkConfigurationArgs>? VirtualNetworkConfiguration { get; set; }
 
         [Input("zones")]
@@ -597,6 +600,7 @@ namespace Pulumi.Azure.Kusto
         public Input<string>? Uri { get; set; }
 
         [Input("virtualNetworkConfiguration")]
+        [Obsolete(@"The `VirtualNetworkConfiguration` block has been deprecated as it is no longer supported by Azure and will be removed in v5.0 of the AzureRM Provider - for more information see https://techcommunity.microsoft.com/blog/azuredataexplorer/deprecation-of-virtual-network-injection-for-azure-data-explorer/4198192")]
         public Input<Inputs.ClusterVirtualNetworkConfigurationGetArgs>? VirtualNetworkConfiguration { get; set; }
 
         [Input("zones")]

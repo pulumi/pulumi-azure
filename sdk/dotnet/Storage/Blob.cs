@@ -148,6 +148,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Output("storageAccountName")]
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<string> StorageAccountName { get; private set; } = null!;
 
         /// <summary>
@@ -162,6 +163,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Output("storageContainerName")]
+        [Obsolete(@"`StorageContainerName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Output<string> StorageContainerName { get; private set; } = null!;
 
         /// <summary>
@@ -310,6 +312,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? StorageAccountName { get; set; }
 
         /// <summary>
@@ -324,6 +327,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Input("storageContainerName")]
+        [Obsolete(@"`StorageContainerName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? StorageContainerName { get; set; }
 
         /// <summary>
@@ -428,6 +432,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Input("storageAccountName")]
+        [Obsolete(@"`StorageAccountName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? StorageAccountName { get; set; }
 
         /// <summary>
@@ -442,6 +447,7 @@ namespace Pulumi.Azure.Storage
         /// &gt; **Note:** This property is deprecated in favour of `StorageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
         /// </summary>
         [Input("storageContainerName")]
+        [Obsolete(@"`StorageContainerName` has been deprecated in favour of `StorageContainerId` and will be removed in v5.0 of the AzureRM Provider")]
         public Input<string>? StorageContainerName { get; set; }
 
         /// <summary>

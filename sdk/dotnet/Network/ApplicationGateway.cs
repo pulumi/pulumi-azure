@@ -217,6 +217,7 @@ namespace Pulumi.Azure.Network
         public Output<ImmutableArray<Outputs.ApplicationGatewayCustomErrorConfiguration>> CustomErrorConfigurations { get; private set; } = null!;
 
         [Output("enableHttp2")]
+        [Obsolete(@"the `EnableHttp2` property has been deprecated in favour of the `Http2Enabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Output<bool> EnableHttp2 { get; private set; } = null!;
 
         /// <summary>
@@ -532,6 +533,7 @@ namespace Pulumi.Azure.Network
         }
 
         [Input("enableHttp2")]
+        [Obsolete(@"the `EnableHttp2` property has been deprecated in favour of the `Http2Enabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? EnableHttp2 { get; set; }
 
         /// <summary>
@@ -911,6 +913,7 @@ namespace Pulumi.Azure.Network
         }
 
         [Input("enableHttp2")]
+        [Obsolete(@"the `EnableHttp2` property has been deprecated in favour of the `Http2Enabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? EnableHttp2 { get; set; }
 
         /// <summary>

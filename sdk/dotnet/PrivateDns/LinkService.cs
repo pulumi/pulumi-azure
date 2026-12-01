@@ -156,6 +156,7 @@ namespace Pulumi.Azure.PrivateDns
         public Output<string?> DestinationIpAddress { get; private set; } = null!;
 
         [Output("enableProxyProtocol")]
+        [Obsolete(@"the `EnableProxyProtocol` property has been deprecated in favour of the `ProxyProtocolEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Output<bool> EnableProxyProtocol { get; private set; } = null!;
 
         /// <summary>
@@ -279,6 +280,7 @@ namespace Pulumi.Azure.PrivateDns
         public Input<string>? DestinationIpAddress { get; set; }
 
         [Input("enableProxyProtocol")]
+        [Obsolete(@"the `EnableProxyProtocol` property has been deprecated in favour of the `ProxyProtocolEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? EnableProxyProtocol { get; set; }
 
         [Input("fqdns")]
@@ -400,6 +402,7 @@ namespace Pulumi.Azure.PrivateDns
         public Input<string>? DestinationIpAddress { get; set; }
 
         [Input("enableProxyProtocol")]
+        [Obsolete(@"the `EnableProxyProtocol` property has been deprecated in favour of the `ProxyProtocolEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
         public Input<bool>? EnableProxyProtocol { get; set; }
 
         [Input("fqdns")]

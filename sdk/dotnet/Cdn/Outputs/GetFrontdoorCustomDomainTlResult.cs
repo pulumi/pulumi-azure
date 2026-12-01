@@ -25,6 +25,7 @@ namespace Pulumi.Azure.Cdn.Outputs
         /// A `CipherSuite` block as defined below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFrontdoorCustomDomainTlCipherSuiteResult> CipherSuites;
+        [Obsolete(@"`MinimumTlsVersion` has been deprecated in favour of `MinimumVersion` and will be removed in v5.0 of the AzureRM provider")]
         public readonly string MinimumTlsVersion;
         /// <summary>
         /// The TLS protocol version that will be used for Https connections.
@@ -46,7 +47,9 @@ namespace Pulumi.Azure.Cdn.Outputs
             CdnFrontdoorSecretId = cdnFrontdoorSecretId;
             CertificateType = certificateType;
             CipherSuites = cipherSuites;
+#pragma warning disable CS0618
             MinimumTlsVersion = minimumTlsVersion;
+#pragma warning restore CS0618
             MinimumVersion = minimumVersion;
         }
     }

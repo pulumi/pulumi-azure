@@ -23,6 +23,7 @@ namespace Pulumi.Azure.Compute.Outputs
         /// &gt; **Note:** When `AllocationStrategy` is set to `Prioritized`, you must use the `VirtualMachineSize` block to specify rank values.
         /// </summary>
         public readonly ImmutableArray<Outputs.OrchestratedVirtualMachineScaleSetSkuProfileVirtualMachineSize> VirtualMachineSizes;
+        [Obsolete(@"The `VmSizes` field has been deprecated and will be removed in v5.0 of the AzureRM Provider. Please use the `VirtualMachineSize` block instead.")]
         public readonly ImmutableArray<string> VmSizes;
 
         [OutputConstructor]
@@ -35,7 +36,9 @@ namespace Pulumi.Azure.Compute.Outputs
         {
             AllocationStrategy = allocationStrategy;
             VirtualMachineSizes = virtualMachineSizes;
+#pragma warning disable CS0618
             VmSizes = vmSizes;
+#pragma warning restore CS0618
         }
     }
 }

@@ -13,6 +13,7 @@ namespace Pulumi.Azure.MSSql.Inputs
     public sealed class VirtualMachineAutoBackupArgs : global::Pulumi.ResourceArgs
     {
         [Input("encryptionEnabled")]
+        [Obsolete(@"`EncryptionEnabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Encryption is enabled when `EncryptionPassword` is set; otherwise disabled.")]
         public Input<bool>? EncryptionEnabled { get; set; }
 
         [Input("encryptionPassword")]

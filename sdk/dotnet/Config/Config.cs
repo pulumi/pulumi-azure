@@ -140,6 +140,7 @@ namespace Pulumi.Azure
         }
 
         private static readonly __Value<Pulumi.Azure.Config.Types.EnhancedValidation?> _enhancedValidation = new __Value<Pulumi.Azure.Config.Types.EnhancedValidation?>(() => __config.GetObject<Pulumi.Azure.Config.Types.EnhancedValidation>("enhancedValidation"));
+        [Obsolete(@"This block has been deprecated and will be removed in version 5.0 of the AzureRM provider. Please use the `EnhancedValidation` block inside the `Features` block instead.")]
         public static Pulumi.Azure.Config.Types.EnhancedValidation? EnhancedValidation
         {
             get => _enhancedValidation.Get();
@@ -274,6 +275,7 @@ namespace Pulumi.Azure
         /// <summary>
         /// Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they're not already registered?
         /// </summary>
+        [Obsolete(@"This property is deprecated and will be removed in v5.0 of the AzureRM provider. Please use the `ResourceProviderRegistrations` property instead.")]
         public static bool? SkipProviderRegistration
         {
             get => _skipProviderRegistration.Get();
@@ -572,6 +574,7 @@ namespace Pulumi.Azure
              {
                 public bool? DeleteOsDiskOnDeletion { get; set; }
                 public bool? DetachImplicitDataDiskOnDeletion { get; set; }
+                [Obsolete(@"'graceful_shutdown' has been deprecated and will be removed from v5.0 of the AzureRM provider.")]
                 public bool? GracefulShutdown { get; set; }
                 public bool? SkipShutdownAndForceDelete { get; set; }
             }
