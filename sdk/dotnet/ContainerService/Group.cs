@@ -193,7 +193,7 @@ namespace Pulumi.Azure.ContainerService
         public Output<string> Name { get; private set; } = null!;
 
         [Output("networkProfileId")]
-        [Obsolete(@"the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead")]
+        [Obsolete(@"the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead")]
         public Output<string> NetworkProfileId { get; private set; } = null!;
 
         /// <summary>
@@ -409,7 +409,7 @@ namespace Pulumi.Azure.ContainerService
         public Input<string>? Name { get; set; }
 
         [Input("networkProfileId")]
-        [Obsolete(@"the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead")]
+        [Obsolete(@"the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead")]
         public Input<string>? NetworkProfileId { get; set; }
 
         /// <summary>
@@ -611,7 +611,7 @@ namespace Pulumi.Azure.ContainerService
         public Input<string>? Name { get; set; }
 
         [Input("networkProfileId")]
-        [Obsolete(@"the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead")]
+        [Obsolete(@"the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead")]
         public Input<string>? NetworkProfileId { get; set; }
 
         /// <summary>

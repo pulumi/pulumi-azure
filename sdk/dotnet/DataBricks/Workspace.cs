@@ -135,6 +135,7 @@ namespace Pulumi.Azure.DataBricks
         /// Resource ID of the Key Vault which contains the `ManagedDiskCmkKeyVaultKeyId` key.
         /// </summary>
         [Output("managedDiskCmkKeyVaultId")]
+        [Obsolete(@"`ManagedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Output<string?> ManagedDiskCmkKeyVaultId { get; private set; } = null!;
 
         /// <summary>
@@ -173,6 +174,7 @@ namespace Pulumi.Azure.DataBricks
         /// Resource ID of the Key Vault which contains the `ManagedServicesCmkKeyVaultKeyId` key.
         /// </summary>
         [Output("managedServicesCmkKeyVaultId")]
+        [Obsolete(@"`ManagedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Output<string?> ManagedServicesCmkKeyVaultId { get; private set; } = null!;
 
         /// <summary>
@@ -337,6 +339,7 @@ namespace Pulumi.Azure.DataBricks
         /// Resource ID of the Key Vault which contains the `ManagedDiskCmkKeyVaultKeyId` key.
         /// </summary>
         [Input("managedDiskCmkKeyVaultId")]
+        [Obsolete(@"`ManagedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? ManagedDiskCmkKeyVaultId { get; set; }
 
         /// <summary>
@@ -363,6 +366,7 @@ namespace Pulumi.Azure.DataBricks
         /// Resource ID of the Key Vault which contains the `ManagedServicesCmkKeyVaultKeyId` key.
         /// </summary>
         [Input("managedServicesCmkKeyVaultId")]
+        [Obsolete(@"`ManagedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? ManagedServicesCmkKeyVaultId { get; set; }
 
         /// <summary>
@@ -483,6 +487,7 @@ namespace Pulumi.Azure.DataBricks
         /// Resource ID of the Key Vault which contains the `ManagedDiskCmkKeyVaultKeyId` key.
         /// </summary>
         [Input("managedDiskCmkKeyVaultId")]
+        [Obsolete(@"`ManagedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? ManagedDiskCmkKeyVaultId { get; set; }
 
         /// <summary>
@@ -527,6 +532,7 @@ namespace Pulumi.Azure.DataBricks
         /// Resource ID of the Key Vault which contains the `ManagedServicesCmkKeyVaultKeyId` key.
         /// </summary>
         [Input("managedServicesCmkKeyVaultId")]
+        [Obsolete(@"`ManagedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? ManagedServicesCmkKeyVaultId { get; set; }
 
         /// <summary>

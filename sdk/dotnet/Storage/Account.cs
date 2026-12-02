@@ -562,6 +562,7 @@ namespace Pulumi.Azure.Storage
         public Output<string> PublicNetworkAccess { get; private set; } = null!;
 
         [Output("publicNetworkAccessEnabled")]
+        [Obsolete(@"`PublicNetworkAccessEnabled` has been deprecated in favour of `PublicNetworkAccess` and will be removed in v6.0 of the AzureRM provider")]
         public Output<bool> PublicNetworkAccessEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -1098,6 +1099,7 @@ namespace Pulumi.Azure.Storage
         public Input<string>? PublicNetworkAccess { get; set; }
 
         [Input("publicNetworkAccessEnabled")]
+        [Obsolete(@"`PublicNetworkAccessEnabled` has been deprecated in favour of `PublicNetworkAccess` and will be removed in v6.0 of the AzureRM provider")]
         public Input<bool>? PublicNetworkAccessEnabled { get; set; }
 
         /// <summary>
@@ -1635,6 +1637,7 @@ namespace Pulumi.Azure.Storage
         public Input<string>? PublicNetworkAccess { get; set; }
 
         [Input("publicNetworkAccessEnabled")]
+        [Obsolete(@"`PublicNetworkAccessEnabled` has been deprecated in favour of `PublicNetworkAccess` and will be removed in v6.0 of the AzureRM provider")]
         public Input<bool>? PublicNetworkAccessEnabled { get; set; }
 
         /// <summary>

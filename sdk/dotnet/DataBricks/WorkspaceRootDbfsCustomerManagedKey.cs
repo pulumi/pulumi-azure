@@ -162,6 +162,7 @@ namespace Pulumi.Azure.DataBricks
         /// Specifies the Resource ID of the Key Vault which contains the `KeyVaultKeyId`.
         /// </summary>
         [Output("keyVaultId")]
+        [Obsolete(@"`KeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Output<string?> KeyVaultId { get; private set; } = null!;
 
         /// <summary>
@@ -230,6 +231,7 @@ namespace Pulumi.Azure.DataBricks
         /// Specifies the Resource ID of the Key Vault which contains the `KeyVaultKeyId`.
         /// </summary>
         [Input("keyVaultId")]
+        [Obsolete(@"`KeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? KeyVaultId { get; set; }
 
         /// <summary>
@@ -256,6 +258,7 @@ namespace Pulumi.Azure.DataBricks
         /// Specifies the Resource ID of the Key Vault which contains the `KeyVaultKeyId`.
         /// </summary>
         [Input("keyVaultId")]
+        [Obsolete(@"`KeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? KeyVaultId { get; set; }
 
         /// <summary>
