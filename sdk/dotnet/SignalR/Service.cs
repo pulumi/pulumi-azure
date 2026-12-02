@@ -144,6 +144,7 @@ namespace Pulumi.Azure.SignalR
         public Output<Outputs.ServiceLiveTrace?> LiveTrace { get; private set; } = null!;
 
         [Output("liveTraceEnabled")]
+        [Obsolete(@"`LiveTraceEnabled` has been deprecated in favor of `LiveTrace` and will be removed in 4.0.")]
         public Output<bool?> LiveTraceEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -354,6 +355,7 @@ namespace Pulumi.Azure.SignalR
         public Input<Inputs.ServiceLiveTraceArgs>? LiveTrace { get; set; }
 
         [Input("liveTraceEnabled")]
+        [Obsolete(@"`LiveTraceEnabled` has been deprecated in favor of `LiveTrace` and will be removed in 4.0.")]
         public Input<bool>? LiveTraceEnabled { get; set; }
 
         /// <summary>
@@ -507,6 +509,7 @@ namespace Pulumi.Azure.SignalR
         public Input<Inputs.ServiceLiveTraceGetArgs>? LiveTrace { get; set; }
 
         [Input("liveTraceEnabled")]
+        [Obsolete(@"`LiveTraceEnabled` has been deprecated in favor of `LiveTrace` and will be removed in 4.0.")]
         public Input<bool>? LiveTraceEnabled { get; set; }
 
         /// <summary>

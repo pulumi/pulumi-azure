@@ -45,7 +45,9 @@ namespace Pulumi.Azure.AppService.Outputs
         /// The version of .NET to use when `CurrentStack` is set to `Dotnet`. Possible values include `v2.0`,`v3.0`, `v4.0`, `v5.0`, `v6.0`, `v7.0`, `v8.0`, `v9.0`, `v10.0` and `v11.0`.
         /// </summary>
         public readonly string? DotnetVersion;
+        [Obsolete(@"this property has been deprecated in favour of `TomcatVersion` and `JavaEmbeddedServerEnabled`")]
         public readonly string? JavaContainer;
+        [Obsolete(@"This property has been deprecated in favour of `TomcatVersion` and `JavaEmbeddedServerEnabled`")]
         public readonly string? JavaContainerVersion;
         /// <summary>
         /// Should the Java Embedded Server (Java SE) be used to run the app.
@@ -119,8 +121,12 @@ namespace Pulumi.Azure.AppService.Outputs
             DockerRegistryUsername = dockerRegistryUsername;
             DotnetCoreVersion = dotnetCoreVersion;
             DotnetVersion = dotnetVersion;
+#pragma warning disable CS0618
             JavaContainer = javaContainer;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             JavaContainerVersion = javaContainerVersion;
+#pragma warning restore CS0618
             JavaEmbeddedServerEnabled = javaEmbeddedServerEnabled;
             JavaVersion = javaVersion;
             NodeVersion = nodeVersion;
