@@ -20,14 +20,14 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
     public static final AccountActiveDirectoryArgs Empty = new AccountActiveDirectoryArgs();
 
     /**
-     * A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     @Import(name="administratorUsers")
     private @Nullable Output<List<String>> administratorUsers;
 
     /**
-     * @return A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * @return A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     public Optional<Output<List<String>>> administratorUsers() {
@@ -50,14 +50,14 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     @Import(name="backupUsers")
     private @Nullable Output<List<String>> backupUsers;
 
     /**
-     * @return A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * @return A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     public Optional<Output<List<String>>> backupUsers() {
@@ -249,14 +249,14 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     @Import(name="securityUsers")
     private @Nullable Output<List<String>> securityUsers;
 
     /**
-     * @return A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * @return A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     public Optional<Output<List<String>>> securityUsers() {
@@ -367,7 +367,7 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param administratorUsers A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+         * @param administratorUsers A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
          * 
          * @return builder
          * 
@@ -378,7 +378,7 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param administratorUsers A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+         * @param administratorUsers A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
          * 
          * @return builder
          * 
@@ -388,7 +388,7 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param administratorUsers A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+         * @param administratorUsers A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
          * 
          * @return builder
          * 
@@ -419,7 +419,7 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param backupUsers A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+         * @param backupUsers A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
          * 
          * @return builder
          * 
@@ -430,7 +430,7 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param backupUsers A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+         * @param backupUsers A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
          * 
          * @return builder
          * 
@@ -440,7 +440,7 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param backupUsers A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+         * @param backupUsers A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
          * 
          * @return builder
          * 
@@ -726,7 +726,7 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param securityUsers A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+         * @param securityUsers A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
          * 
          * @return builder
          * 
@@ -737,7 +737,7 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param securityUsers A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+         * @param securityUsers A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
          * 
          * @return builder
          * 
@@ -747,7 +747,7 @@ public final class AccountActiveDirectoryArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param securityUsers A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+         * @param securityUsers A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
          * 
          * @return builder
          * 

@@ -19,22 +19,20 @@ public final class WorkspaceRootDbfsCustomerManagedKeyArgs extends com.pulumi.re
     /**
      * Specifies the Resource ID of the Key Vault which contains the `keyVaultKeyId`.
      * 
-     * @deprecated
-     * `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
+     * @deprecated `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
      * 
      */
-    @Deprecated /* `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios. */
+    @Deprecated
     @Import(name="keyVaultId")
     private @Nullable Output<String> keyVaultId;
 
     /**
      * @return Specifies the Resource ID of the Key Vault which contains the `keyVaultKeyId`.
      * 
-     * @deprecated
-     * `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
+     * @deprecated `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
      * 
      */
-    @Deprecated /* `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios. */
+    @Deprecated
     public Optional<Output<String>> keyVaultId() {
         return Optional.ofNullable(this.keyVaultId);
     }
@@ -100,11 +98,10 @@ public final class WorkspaceRootDbfsCustomerManagedKeyArgs extends com.pulumi.re
          * 
          * @return builder
          * 
-         * @deprecated
-         * `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
+         * @deprecated `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
          * 
          */
-        @Deprecated /* `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios. */
+        @Deprecated
         public Builder keyVaultId(@Nullable Output<String> keyVaultId) {
             $.keyVaultId = keyVaultId;
             return this;
@@ -115,11 +112,10 @@ public final class WorkspaceRootDbfsCustomerManagedKeyArgs extends com.pulumi.re
          * 
          * @return builder
          * 
-         * @deprecated
-         * `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
+         * @deprecated `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
          * 
          */
-        @Deprecated /* `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios. */
+        @Deprecated
         public Builder keyVaultId(String keyVaultId) {
             return keyVaultId(Output.of(keyVaultId));
         }

@@ -171,11 +171,10 @@ public class WorkspaceRootDbfsCustomerManagedKey extends com.pulumi.resources.Cu
     /**
      * Specifies the Resource ID of the Key Vault which contains the `keyVaultKeyId`.
      * 
-     * @deprecated
-     * `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
+     * @deprecated `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
      * 
      */
-    @Deprecated /* `keyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios. */
+    @Deprecated
     @Export(name="keyVaultId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> keyVaultId;
 

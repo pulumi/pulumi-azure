@@ -18,11 +18,10 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * @deprecated
- * ZipBlob resource is deprecated in the 2.0 version of the provider. Use Blob resource instead.
+ * @deprecated ZipBlob resource is deprecated in the 2.0 version of the provider. Use Blob resource instead.
  * 
  */
-@Deprecated /* ZipBlob resource is deprecated in the 2.0 version of the provider. Use Blob resource instead. */
+@Deprecated
 @ResourceType(type="azure:storage/zipBlob:ZipBlob")
 public class ZipBlob extends com.pulumi.resources.CustomResource {
     @Export(name="accessTier", refs={String.class}, tree="[0]")

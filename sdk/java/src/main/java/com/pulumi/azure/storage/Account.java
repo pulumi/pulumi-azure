@@ -1147,11 +1147,10 @@ public class Account extends com.pulumi.resources.CustomResource {
         return this.publicNetworkAccess;
     }
     /**
-     * @deprecated
-     * `publicNetworkAccessEnabled` has been deprecated in favour of `publicNetworkAccess` and will be removed in v6.0 of the AzureRM provider
+     * @deprecated `publicNetworkAccessEnabled` has been deprecated in favour of `publicNetworkAccess` and will be removed in v6.0 of the AzureRM provider
      * 
      */
-    @Deprecated /* `publicNetworkAccessEnabled` has been deprecated in favour of `publicNetworkAccess` and will be removed in v6.0 of the AzureRM provider */
+    @Deprecated
     @Export(name="publicNetworkAccessEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> publicNetworkAccessEnabled;
 

@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AccountActiveDirectory {
     /**
-     * @return A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * @return A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     private @Nullable List<String> administratorUsers;
@@ -26,7 +26,7 @@ public final class AccountActiveDirectory {
      */
     private @Nullable Boolean aesEncryptionEnabled;
     /**
-     * @return A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * @return A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     private @Nullable List<String> backupUsers;
@@ -93,7 +93,7 @@ public final class AccountActiveDirectory {
      */
     private String password;
     /**
-     * @return A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * @return A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     private @Nullable List<String> securityUsers;
@@ -120,7 +120,7 @@ public final class AccountActiveDirectory {
 
     private AccountActiveDirectory() {}
     /**
-     * @return A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * @return A list of Active Directory users to be added to the built-in Administrators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     public List<String> administratorUsers() {
@@ -134,7 +134,7 @@ public final class AccountActiveDirectory {
         return Optional.ofNullable(this.aesEncryptionEnabled);
     }
     /**
-     * @return A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * @return A list of Active Directory users to be added to the built-in Backup Operators active directory group. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     public List<String> backupUsers() {
@@ -227,7 +227,7 @@ public final class AccountActiveDirectory {
         return this.password;
     }
     /**
-     * @return A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `\` and can be up to `255` characters long.
+     * @return A list of Active Directory users to be given SeSecurityPrivilege privilege. Usernames cannot contain the characters `{@literal @}` or `&#92;` and can be up to `255` characters long.
      * 
      */
     public List<String> securityUsers() {

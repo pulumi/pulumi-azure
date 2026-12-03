@@ -233,11 +233,10 @@ public class Workspace extends com.pulumi.resources.CustomResource {
     /**
      * Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
      * 
-     * @deprecated
-     * `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
+     * @deprecated `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
      * 
      */
-    @Deprecated /* `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios. */
+    @Deprecated
     @Export(name="managedDiskCmkKeyVaultId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> managedDiskCmkKeyVaultId;
 
@@ -325,11 +324,10 @@ public class Workspace extends com.pulumi.resources.CustomResource {
     /**
      * Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
      * 
-     * @deprecated
-     * `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
+     * @deprecated `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
      * 
      */
-    @Deprecated /* `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios. */
+    @Deprecated
     @Export(name="managedServicesCmkKeyVaultId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> managedServicesCmkKeyVaultId;
 
