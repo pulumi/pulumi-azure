@@ -129,10 +129,6 @@ namespace Pulumi.Azure.RecoveryServices
         [Output("sku")]
         public Output<string> Sku { get; private set; } = null!;
 
-        [Output("softDeleteEnabled")]
-        [Obsolete(@"`SoftDeleteEnabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)")]
-        public Output<bool?> SoftDeleteEnabled { get; private set; } = null!;
-
         /// <summary>
         /// The storage type of the Recovery Services Vault. Possible values are `GeoRedundant`, `LocallyRedundant` and `ZoneRedundant`. Defaults to `GeoRedundant`.
         /// </summary>
@@ -263,10 +259,6 @@ namespace Pulumi.Azure.RecoveryServices
         [Input("sku", required: true)]
         public Input<string> Sku { get; set; } = null!;
 
-        [Input("softDeleteEnabled")]
-        [Obsolete(@"`SoftDeleteEnabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)")]
-        public Input<bool>? SoftDeleteEnabled { get; set; }
-
         /// <summary>
         /// The storage type of the Recovery Services Vault. Possible values are `GeoRedundant`, `LocallyRedundant` and `ZoneRedundant`. Defaults to `GeoRedundant`.
         /// </summary>
@@ -364,10 +356,6 @@ namespace Pulumi.Azure.RecoveryServices
         /// </summary>
         [Input("sku")]
         public Input<string>? Sku { get; set; }
-
-        [Input("softDeleteEnabled")]
-        [Obsolete(@"`SoftDeleteEnabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)")]
-        public Input<bool>? SoftDeleteEnabled { get; set; }
 
         /// <summary>
         /// The storage type of the Recovery Services Vault. Possible values are `GeoRedundant`, `LocallyRedundant` and `ZoneRedundant`. Defaults to `GeoRedundant`.

@@ -160,12 +160,9 @@ namespace Pulumi.Azure.DataBricks
     {
         /// <summary>
         /// Specifies the Resource ID of the Key Vault which contains the `KeyVaultKeyId`.
-        /// 
-        /// &gt; **Note:** The `KeyVaultId` field only needs to be specified if the Key Vault which contains the `KeyVaultKeyId` exists in a different subscription than the Databricks Workspace. If the `KeyVaultId` field is not specified it is assumed that the `KeyVaultKeyId` is hosted in the same subscription as the Databricks Workspace. Does not apply to managed HSM vaults.
-        /// 
-        /// &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
         /// </summary>
         [Output("keyVaultId")]
+        [Obsolete(@"`KeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Output<string?> KeyVaultId { get; private set; } = null!;
 
         /// <summary>
@@ -232,12 +229,9 @@ namespace Pulumi.Azure.DataBricks
     {
         /// <summary>
         /// Specifies the Resource ID of the Key Vault which contains the `KeyVaultKeyId`.
-        /// 
-        /// &gt; **Note:** The `KeyVaultId` field only needs to be specified if the Key Vault which contains the `KeyVaultKeyId` exists in a different subscription than the Databricks Workspace. If the `KeyVaultId` field is not specified it is assumed that the `KeyVaultKeyId` is hosted in the same subscription as the Databricks Workspace. Does not apply to managed HSM vaults.
-        /// 
-        /// &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
         /// </summary>
         [Input("keyVaultId")]
+        [Obsolete(@"`KeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? KeyVaultId { get; set; }
 
         /// <summary>
@@ -262,12 +256,9 @@ namespace Pulumi.Azure.DataBricks
     {
         /// <summary>
         /// Specifies the Resource ID of the Key Vault which contains the `KeyVaultKeyId`.
-        /// 
-        /// &gt; **Note:** The `KeyVaultId` field only needs to be specified if the Key Vault which contains the `KeyVaultKeyId` exists in a different subscription than the Databricks Workspace. If the `KeyVaultId` field is not specified it is assumed that the `KeyVaultKeyId` is hosted in the same subscription as the Databricks Workspace. Does not apply to managed HSM vaults.
-        /// 
-        /// &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
         /// </summary>
         [Input("keyVaultId")]
+        [Obsolete(@"`KeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? KeyVaultId { get; set; }
 
         /// <summary>

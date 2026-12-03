@@ -25,8 +25,7 @@ import * as utilities from "../utilities";
  * });
  * const exampleMxRecord = new azure.privatedns.MxRecord("example", {
  *     name: "example",
- *     resourceGroupName: example.name,
- *     zoneName: exampleZone.name,
+ *     privateDnsZoneId: exampleZone.id,
  *     ttl: 300,
  *     records: [
  *         {
@@ -107,13 +106,13 @@ export class MxRecord extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * Specifies the ID of the Private DNS Zone where the resource exists. Changing this forces a new resource to be created.
+     */
+    declare public readonly privateDnsZoneId: pulumi.Output<string>;
+    /**
      * One or more `record` blocks as defined below.
      */
     declare public readonly records: pulumi.Output<outputs.privatedns.MxRecordRecord[]>;
-    /**
-     * Specifies the resource group where the resource exists. Changing this forces a new resource to be created.
-     */
-    declare public readonly resourceGroupName: pulumi.Output<string>;
     /**
      * A mapping of tags to assign to the resource.
      */
@@ -122,10 +121,6 @@ export class MxRecord extends pulumi.CustomResource {
      * The Time To Live (TTL) of the DNS record in seconds.
      */
     declare public readonly ttl: pulumi.Output<number>;
-    /**
-     * Specifies the Private DNS Zone where the resource exists. Changing this forces a new resource to be created.
-     */
-    declare public readonly zoneName: pulumi.Output<string>;
 
     /**
      * Create a MxRecord resource with the given unique name, arguments, and options.
@@ -142,31 +137,26 @@ export class MxRecord extends pulumi.CustomResource {
             const state = argsOrState as MxRecordState | undefined;
             resourceInputs["fqdn"] = state?.fqdn;
             resourceInputs["name"] = state?.name;
+            resourceInputs["privateDnsZoneId"] = state?.privateDnsZoneId;
             resourceInputs["records"] = state?.records;
-            resourceInputs["resourceGroupName"] = state?.resourceGroupName;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["ttl"] = state?.ttl;
-            resourceInputs["zoneName"] = state?.zoneName;
         } else {
             const args = argsOrState as MxRecordArgs | undefined;
+            if (args?.privateDnsZoneId === undefined && !opts.urn) {
+                throw new Error("Missing required property 'privateDnsZoneId'");
+            }
             if (args?.records === undefined && !opts.urn) {
                 throw new Error("Missing required property 'records'");
-            }
-            if (args?.resourceGroupName === undefined && !opts.urn) {
-                throw new Error("Missing required property 'resourceGroupName'");
             }
             if (args?.ttl === undefined && !opts.urn) {
                 throw new Error("Missing required property 'ttl'");
             }
-            if (args?.zoneName === undefined && !opts.urn) {
-                throw new Error("Missing required property 'zoneName'");
-            }
             resourceInputs["name"] = args?.name;
+            resourceInputs["privateDnsZoneId"] = args?.privateDnsZoneId;
             resourceInputs["records"] = args?.records;
-            resourceInputs["resourceGroupName"] = args?.resourceGroupName;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["ttl"] = args?.ttl;
-            resourceInputs["zoneName"] = args?.zoneName;
             resourceInputs["fqdn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -187,13 +177,13 @@ export interface MxRecordState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
+     * Specifies the ID of the Private DNS Zone where the resource exists. Changing this forces a new resource to be created.
+     */
+    privateDnsZoneId?: pulumi.Input<string | undefined>;
+    /**
      * One or more `record` blocks as defined below.
      */
     records?: pulumi.Input<pulumi.Input<inputs.privatedns.MxRecordRecord>[] | undefined>;
-    /**
-     * Specifies the resource group where the resource exists. Changing this forces a new resource to be created.
-     */
-    resourceGroupName?: pulumi.Input<string | undefined>;
     /**
      * A mapping of tags to assign to the resource.
      */
@@ -202,10 +192,6 @@ export interface MxRecordState {
      * The Time To Live (TTL) of the DNS record in seconds.
      */
     ttl?: pulumi.Input<number | undefined>;
-    /**
-     * Specifies the Private DNS Zone where the resource exists. Changing this forces a new resource to be created.
-     */
-    zoneName?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -217,13 +203,13 @@ export interface MxRecordArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
+     * Specifies the ID of the Private DNS Zone where the resource exists. Changing this forces a new resource to be created.
+     */
+    privateDnsZoneId: pulumi.Input<string>;
+    /**
      * One or more `record` blocks as defined below.
      */
     records: pulumi.Input<pulumi.Input<inputs.privatedns.MxRecordRecord>[]>;
-    /**
-     * Specifies the resource group where the resource exists. Changing this forces a new resource to be created.
-     */
-    resourceGroupName: pulumi.Input<string>;
     /**
      * A mapping of tags to assign to the resource.
      */
@@ -232,8 +218,4 @@ export interface MxRecordArgs {
      * The Time To Live (TTL) of the DNS record in seconds.
      */
     ttl: pulumi.Input<number>;
-    /**
-     * Specifies the Private DNS Zone where the resource exists. Changing this forces a new resource to be created.
-     */
-    zoneName: pulumi.Input<string>;
 }

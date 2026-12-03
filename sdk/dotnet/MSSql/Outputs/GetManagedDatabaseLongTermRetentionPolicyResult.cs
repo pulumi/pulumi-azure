@@ -13,8 +13,6 @@ namespace Pulumi.Azure.MSSql.Outputs
     [OutputType]
     public sealed class GetManagedDatabaseLongTermRetentionPolicyResult
     {
-        [Obsolete(@"The `long_term_retention_policy.immutable_backups_enabled` property has been deprecated and will be removed in v5.0 of the AzureRM provider. This property is non-functional and was mistakenly exposed in the data source.")]
-        public readonly bool ImmutableBackupsEnabled;
         /// <summary>
         /// The monthly retention policy for an LTR backup in an ISO 8601 format.
         /// </summary>
@@ -34,8 +32,6 @@ namespace Pulumi.Azure.MSSql.Outputs
 
         [OutputConstructor]
         private GetManagedDatabaseLongTermRetentionPolicyResult(
-            bool immutableBackupsEnabled,
-
             string monthlyRetention,
 
             int weekOfYear,
@@ -44,9 +40,6 @@ namespace Pulumi.Azure.MSSql.Outputs
 
             string yearlyRetention)
         {
-#pragma warning disable CS0618
-            ImmutableBackupsEnabled = immutableBackupsEnabled;
-#pragma warning restore CS0618
             MonthlyRetention = monthlyRetention;
             WeekOfYear = weekOfYear;
             WeeklyRetention = weeklyRetention;

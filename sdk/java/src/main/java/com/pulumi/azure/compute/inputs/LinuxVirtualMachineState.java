@@ -174,6 +174,8 @@ public final class LinuxVirtualMachineState extends com.pulumi.resources.Resourc
      * 
      * &gt; **NOTE:** `capacityReservationGroupId` cannot be used with `availabilitySetId` or `proximityPlacementGroupId`
      * 
+     * &gt; **Note:** Associating `capacityReservationGroupId` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
+     * 
      */
     @Import(name="capacityReservationGroupId")
     private @Nullable Output<String> capacityReservationGroupId;
@@ -182,6 +184,8 @@ public final class LinuxVirtualMachineState extends com.pulumi.resources.Resourc
      * @return Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
      * 
      * &gt; **NOTE:** `capacityReservationGroupId` cannot be used with `availabilitySetId` or `proximityPlacementGroupId`
+     * 
+     * &gt; **Note:** Associating `capacityReservationGroupId` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
      * 
      */
     public Optional<Output<String>> capacityReservationGroupId() {
@@ -251,7 +255,7 @@ public final class LinuxVirtualMachineState extends com.pulumi.resources.Resourc
     /**
      * Should Password Authentication be disabled on this Virtual Machine? Defaults to `true`. Changing this forces a new resource to be created.
      * 
-     * &gt; In general we&#39;d recommend using SSH Keys for authentication rather than Passwords - but there&#39;s tradeoff&#39;s to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+     * &gt; **Note:** In general we&#39;d recommend using SSH Keys for authentication rather than Passwords - but there&#39;s tradeoff&#39;s to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
      * 
      * &gt; **NOTE:** When an `adminPassword` is specified `disablePasswordAuthentication` must be set to `false`.
      * 
@@ -262,7 +266,7 @@ public final class LinuxVirtualMachineState extends com.pulumi.resources.Resourc
     /**
      * @return Should Password Authentication be disabled on this Virtual Machine? Defaults to `true`. Changing this forces a new resource to be created.
      * 
-     * &gt; In general we&#39;d recommend using SSH Keys for authentication rather than Passwords - but there&#39;s tradeoff&#39;s to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+     * &gt; **Note:** In general we&#39;d recommend using SSH Keys for authentication rather than Passwords - but there&#39;s tradeoff&#39;s to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
      * 
      * &gt; **NOTE:** When an `adminPassword` is specified `disablePasswordAuthentication` must be set to `false`.
      * 
@@ -896,20 +900,14 @@ public final class LinuxVirtualMachineState extends com.pulumi.resources.Resourc
     /**
      * Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.
      * 
-     * @deprecated this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API
-     * 
      */
-    @Deprecated
     @Import(name="vmAgentPlatformUpdatesEnabled")
     private @Nullable Output<Boolean> vmAgentPlatformUpdatesEnabled;
 
     /**
      * @return Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.
      * 
-     * @deprecated this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API
-     * 
      */
-    @Deprecated
     public Optional<Output<Boolean>> vmAgentPlatformUpdatesEnabled() {
         return Optional.ofNullable(this.vmAgentPlatformUpdatesEnabled);
     }
@@ -1225,6 +1223,8 @@ public final class LinuxVirtualMachineState extends com.pulumi.resources.Resourc
          * 
          * &gt; **NOTE:** `capacityReservationGroupId` cannot be used with `availabilitySetId` or `proximityPlacementGroupId`
          * 
+         * &gt; **Note:** Associating `capacityReservationGroupId` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
+         * 
          * @return builder
          * 
          */
@@ -1237,6 +1237,8 @@ public final class LinuxVirtualMachineState extends com.pulumi.resources.Resourc
          * @param capacityReservationGroupId Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
          * 
          * &gt; **NOTE:** `capacityReservationGroupId` cannot be used with `availabilitySetId` or `proximityPlacementGroupId`
+         * 
+         * &gt; **Note:** Associating `capacityReservationGroupId` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
          * 
          * @return builder
          * 
@@ -1332,7 +1334,7 @@ public final class LinuxVirtualMachineState extends com.pulumi.resources.Resourc
         /**
          * @param disablePasswordAuthentication Should Password Authentication be disabled on this Virtual Machine? Defaults to `true`. Changing this forces a new resource to be created.
          * 
-         * &gt; In general we&#39;d recommend using SSH Keys for authentication rather than Passwords - but there&#39;s tradeoff&#39;s to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+         * &gt; **Note:** In general we&#39;d recommend using SSH Keys for authentication rather than Passwords - but there&#39;s tradeoff&#39;s to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
          * 
          * &gt; **NOTE:** When an `adminPassword` is specified `disablePasswordAuthentication` must be set to `false`.
          * 
@@ -1347,7 +1349,7 @@ public final class LinuxVirtualMachineState extends com.pulumi.resources.Resourc
         /**
          * @param disablePasswordAuthentication Should Password Authentication be disabled on this Virtual Machine? Defaults to `true`. Changing this forces a new resource to be created.
          * 
-         * &gt; In general we&#39;d recommend using SSH Keys for authentication rather than Passwords - but there&#39;s tradeoff&#39;s to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+         * &gt; **Note:** In general we&#39;d recommend using SSH Keys for authentication rather than Passwords - but there&#39;s tradeoff&#39;s to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
          * 
          * &gt; **NOTE:** When an `adminPassword` is specified `disablePasswordAuthentication` must be set to `false`.
          * 
@@ -2265,10 +2267,7 @@ public final class LinuxVirtualMachineState extends com.pulumi.resources.Resourc
          * 
          * @return builder
          * 
-         * @deprecated this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API
-         * 
          */
-        @Deprecated
         public Builder vmAgentPlatformUpdatesEnabled(@Nullable Output<Boolean> vmAgentPlatformUpdatesEnabled) {
             $.vmAgentPlatformUpdatesEnabled = vmAgentPlatformUpdatesEnabled;
             return this;
@@ -2279,10 +2278,7 @@ public final class LinuxVirtualMachineState extends com.pulumi.resources.Resourc
          * 
          * @return builder
          * 
-         * @deprecated this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API
-         * 
          */
-        @Deprecated
         public Builder vmAgentPlatformUpdatesEnabled(Boolean vmAgentPlatformUpdatesEnabled) {
             return vmAgentPlatformUpdatesEnabled(Output.of(vmAgentPlatformUpdatesEnabled));
         }

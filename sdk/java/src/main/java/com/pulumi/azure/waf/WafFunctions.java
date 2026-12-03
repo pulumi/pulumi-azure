@@ -43,8 +43,8 @@ public final class WafFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = WafFunctions.getFirewallPolicy(GetFirewallPolicyArgs.builder()
-     *             .resourceGroupName("existing")
-     *             .name("existing")
+     *             .resourceGroupName("example-resources")
+     *             .name("example-waf-policy")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -58,7 +58,7 @@ public final class WafFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2025-01-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetFirewallPolicyResult> getFirewallPolicy(GetFirewallPolicyArgs args) {
@@ -92,8 +92,8 @@ public final class WafFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = WafFunctions.getFirewallPolicy(GetFirewallPolicyArgs.builder()
-     *             .resourceGroupName("existing")
-     *             .name("existing")
+     *             .resourceGroupName("example-resources")
+     *             .name("example-waf-policy")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -107,7 +107,7 @@ public final class WafFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2025-01-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static CompletableFuture<GetFirewallPolicyResult> getFirewallPolicyPlain(GetFirewallPolicyPlainArgs args) {
@@ -141,8 +141,8 @@ public final class WafFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = WafFunctions.getFirewallPolicy(GetFirewallPolicyArgs.builder()
-     *             .resourceGroupName("existing")
-     *             .name("existing")
+     *             .resourceGroupName("example-resources")
+     *             .name("example-waf-policy")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -156,7 +156,7 @@ public final class WafFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2025-01-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetFirewallPolicyResult> getFirewallPolicy(GetFirewallPolicyArgs args, InvokeOptions options) {
@@ -190,8 +190,8 @@ public final class WafFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = WafFunctions.getFirewallPolicy(GetFirewallPolicyArgs.builder()
-     *             .resourceGroupName("existing")
-     *             .name("existing")
+     *             .resourceGroupName("example-resources")
+     *             .name("example-waf-policy")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -205,7 +205,7 @@ public final class WafFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2025-01-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetFirewallPolicyResult> getFirewallPolicy(GetFirewallPolicyArgs args, InvokeOutputOptions options) {
@@ -239,8 +239,8 @@ public final class WafFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = WafFunctions.getFirewallPolicy(GetFirewallPolicyArgs.builder()
-     *             .resourceGroupName("existing")
-     *             .name("existing")
+     *             .resourceGroupName("example-resources")
+     *             .name("example-waf-policy")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -254,7 +254,7 @@ public final class WafFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2025-01-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static CompletableFuture<GetFirewallPolicyResult> getFirewallPolicyPlain(GetFirewallPolicyPlainArgs args, InvokeOptions options) {

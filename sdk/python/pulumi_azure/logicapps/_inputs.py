@@ -223,7 +223,7 @@ class IntegrationAccountBatchConfigurationReleaseCriteriaArgsDict(TypedDict):
     """
     recurrence: NotRequired[pulumi.Input[Optional['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceArgsDict']]]
     """
-    A `recurrence` block as documented below.
+    A `recurrence` block as defined below.
     """
 
 @pulumi.input_type
@@ -235,7 +235,7 @@ class IntegrationAccountBatchConfigurationReleaseCriteriaArgs:
         """
         :param pulumi.Input[_builtins.int] batch_size: The batch size in bytes for the Logic App Integration Batch Configuration.
         :param pulumi.Input[_builtins.int] message_count: The message count for the Logic App Integration Batch Configuration.
-        :param pulumi.Input['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceArgs'] recurrence: A `recurrence` block as documented below.
+        :param pulumi.Input['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceArgs'] recurrence: A `recurrence` block as defined below.
         """
         if batch_size is not None:
             pulumi.set(__self__, "batch_size", batch_size)
@@ -272,7 +272,7 @@ class IntegrationAccountBatchConfigurationReleaseCriteriaArgs:
     @pulumi.getter
     def recurrence(self) -> pulumi.Input[Optional['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceArgs']]:
         """
-        A `recurrence` block as documented below.
+        A `recurrence` block as defined below.
         """
         return pulumi.get(self, "recurrence")
 
@@ -296,7 +296,7 @@ class IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceArgsDict(Type
     """
     schedule: NotRequired[pulumi.Input[Optional['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleArgsDict']]]
     """
-    A `schedule` block as documented below.
+    A `schedule` block as defined below.
     """
     start_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -320,7 +320,7 @@ class IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceArgs:
         :param pulumi.Input[_builtins.str] frequency: The frequency of the schedule. Possible values are `Day`, `Hour`, `Minute`, `Month`, `NotSpecified`, `Second`, `Week` and `Year`.
         :param pulumi.Input[_builtins.int] interval: The number of `frequency`s between runs.
         :param pulumi.Input[_builtins.str] end_time: The end time of the schedule, formatted as an RFC3339 string.
-        :param pulumi.Input['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleArgs'] schedule: A `schedule` block as documented below.
+        :param pulumi.Input['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleArgs'] schedule: A `schedule` block as defined below.
         :param pulumi.Input[_builtins.str] start_time: The start time of the schedule, formatted as an RFC3339 string.
         :param pulumi.Input[_builtins.str] time_zone: The timezone of the start/end time.
         """
@@ -375,7 +375,7 @@ class IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceArgs:
     @pulumi.getter
     def schedule(self) -> pulumi.Input[Optional['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleArgs']]:
         """
-        A `schedule` block as documented below.
+        A `schedule` block as defined below.
         """
         return pulumi.get(self, "schedule")
 
@@ -423,7 +423,7 @@ class IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleArgsD
     """
     monthlies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleMonthlyArgsDict']]]]]
     """
-    A `monthly` block as documented below.
+    A `monthly` block as defined below.
     """
     week_days: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -442,7 +442,7 @@ class IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] hours: A list containing a single item, which specifies the Hour interval at which this recurrence should be triggered.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] minutes: A list containing a single item which specifies the Minute interval at which this recurrence should be triggered.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] month_days: A list of days of the month that the job should execute on.
-        :param pulumi.Input[Sequence[pulumi.Input['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleMonthlyArgs']]] monthlies: A `monthly` block as documented below.
+        :param pulumi.Input[Sequence[pulumi.Input['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleMonthlyArgs']]] monthlies: A `monthly` block as defined below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] week_days: A list of days of the week that the job should execute on. Possible values are `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday` and `Saturday`.
         """
         if hours is not None:
@@ -496,7 +496,7 @@ class IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleArgs:
     @pulumi.getter
     def monthlies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleMonthlyArgs']]]]:
         """
-        A `monthly` block as documented below.
+        A `monthly` block as defined below.
         """
         return pulumi.get(self, "monthlies")
 
@@ -863,7 +863,7 @@ class StandardSiteConfigArgsDict(TypedDict):
     """
     dotnet_framework_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The version of the .NET framework's CLR used in this Logic App Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0`, `v6.0` and `v8.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
+    The version of the .NET framework's CLR used in this Logic App Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0`, `v6.0`, `v8.0` and `v10.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
     """
     elastic_instance_minimum: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -901,7 +901,7 @@ class StandardSiteConfigArgsDict(TypedDict):
     """
     min_tls_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The minimum supported TLS version for the Logic App. Possible values are `1.0`, `1.1`, `1.2` and `1.3`. Defaults to `1.2` for new Logic Apps.
+    The minimum supported TLS version for the Logic App. Possible values are `1.2` and `1.3`. Defaults to `1.2` for new Logic Apps.
 
     > **Note:** Azure Services will require TLS 1.2+ by August 2025, please see this [announcement](https://azure.microsoft.com/en-us/updates/v2/update-retirement-tls1-0-tls1-1-versions-azure-services/) for more.
     """
@@ -909,7 +909,6 @@ class StandardSiteConfigArgsDict(TypedDict):
     """
     The number of pre-warmed instances for this Logic App Only affects apps on the Premium plan.
     """
-    public_network_access_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     runtime_scale_monitoring_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Runtime Scale Monitoring be enabled?. Only applicable to apps on the Premium plan. Defaults to `false`.
@@ -926,7 +925,7 @@ class StandardSiteConfigArgsDict(TypedDict):
     """
     scm_min_tls_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Configures the minimum version of TLS required for SSL requests to the SCM site. Possible values are `1.0`, `1.1`, `1.2` and `1.3`.
+    Configures the minimum version of TLS required for SSL requests to the SCM site. Possible values are `1.2` and `1.3`.
 
     > **Note:** Azure Services will require TLS 1.2+ by August 2025, please see this [announcement](https://azure.microsoft.com/en-us/updates/v2/update-retirement-tls1-0-tls1-1-versions-azure-services/) for more.
     """
@@ -970,7 +969,6 @@ class StandardSiteConfigArgs:
                  linux_fx_version: pulumi.Input[Optional[_builtins.str]] = None,
                  min_tls_version: pulumi.Input[Optional[_builtins.str]] = None,
                  pre_warmed_instance_count: pulumi.Input[Optional[_builtins.int]] = None,
-                 public_network_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  runtime_scale_monitoring_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  scm_ip_restriction_default_action: pulumi.Input[Optional[_builtins.str]] = None,
                  scm_ip_restrictions: pulumi.Input[Optional[Sequence[pulumi.Input['StandardSiteConfigScmIpRestrictionArgs']]]] = None,
@@ -985,7 +983,7 @@ class StandardSiteConfigArgs:
         :param pulumi.Input[_builtins.int] app_scale_limit: The number of workers this Logic App can scale out to. Only applicable to apps on the Consumption and Premium plan.
         :param pulumi.Input[_builtins.str] auto_swap_slot_name: The Auto-swap slot name.
         :param pulumi.Input['StandardSiteConfigCorsArgs'] cors: A `cors` block as defined below.
-        :param pulumi.Input[_builtins.str] dotnet_framework_version: The version of the .NET framework's CLR used in this Logic App Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0`, `v6.0` and `v8.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
+        :param pulumi.Input[_builtins.str] dotnet_framework_version: The version of the .NET framework's CLR used in this Logic App Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0`, `v6.0`, `v8.0` and `v10.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
         :param pulumi.Input[_builtins.int] elastic_instance_minimum: The number of minimum instances for this Logic App Only affects apps on the Premium plan.
         :param pulumi.Input[_builtins.str] ftps_state: State of FTP / FTPS service for this Logic App. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`. Defaults to `AllAllowed`.
         :param pulumi.Input[_builtins.str] health_check_path: Path which will be checked for this Logic App health.
@@ -999,7 +997,7 @@ class StandardSiteConfigArgs:
         :param pulumi.Input[_builtins.str] linux_fx_version: Linux App Framework and version for the App Service, e.g. `DOCKER|(golang:latest)`. Setting this value will also set the `kind` of application deployed to `functionapp,linux,container,workflowapp`.
                
                > **Note:** You must set `os_type` in `appservice.ServicePlan` to `Linux` when this property is set.
-        :param pulumi.Input[_builtins.str] min_tls_version: The minimum supported TLS version for the Logic App. Possible values are `1.0`, `1.1`, `1.2` and `1.3`. Defaults to `1.2` for new Logic Apps.
+        :param pulumi.Input[_builtins.str] min_tls_version: The minimum supported TLS version for the Logic App. Possible values are `1.2` and `1.3`. Defaults to `1.2` for new Logic Apps.
                
                > **Note:** Azure Services will require TLS 1.2+ by August 2025, please see this [announcement](https://azure.microsoft.com/en-us/updates/v2/update-retirement-tls1-0-tls1-1-versions-azure-services/) for more.
         :param pulumi.Input[_builtins.int] pre_warmed_instance_count: The number of pre-warmed instances for this Logic App Only affects apps on the Premium plan.
@@ -1008,7 +1006,7 @@ class StandardSiteConfigArgs:
         :param pulumi.Input[Sequence[pulumi.Input['StandardSiteConfigScmIpRestrictionArgs']]] scm_ip_restrictions: A list of `scm_ip_restriction` objects representing SCM IP restrictions as defined below.
                
                > **Note:** User has to explicitly set `scm_ip_restriction` to empty slice (`[]`) to remove it.
-        :param pulumi.Input[_builtins.str] scm_min_tls_version: Configures the minimum version of TLS required for SSL requests to the SCM site. Possible values are `1.0`, `1.1`, `1.2` and `1.3`.
+        :param pulumi.Input[_builtins.str] scm_min_tls_version: Configures the minimum version of TLS required for SSL requests to the SCM site. Possible values are `1.2` and `1.3`.
                
                > **Note:** Azure Services will require TLS 1.2+ by August 2025, please see this [announcement](https://azure.microsoft.com/en-us/updates/v2/update-retirement-tls1-0-tls1-1-versions-azure-services/) for more.
         :param pulumi.Input[_builtins.str] scm_type: The type of Source Control used by the Logic App in use by the Windows Function App. Defaults to `None`. Possible values are: `BitbucketGit`, `BitbucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None`, `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`
@@ -1047,11 +1045,6 @@ class StandardSiteConfigArgs:
             pulumi.set(__self__, "min_tls_version", min_tls_version)
         if pre_warmed_instance_count is not None:
             pulumi.set(__self__, "pre_warmed_instance_count", pre_warmed_instance_count)
-        if public_network_access_enabled is not None:
-            warnings.warn("""the `site_config.public_network_access_enabled` property has been superseded by the `public_network_access` property and will be removed in v5.0 of the AzureRM Provider.""", DeprecationWarning)
-            pulumi.log.warn("""public_network_access_enabled is deprecated: the `site_config.public_network_access_enabled` property has been superseded by the `public_network_access` property and will be removed in v5.0 of the AzureRM Provider.""")
-        if public_network_access_enabled is not None:
-            pulumi.set(__self__, "public_network_access_enabled", public_network_access_enabled)
         if runtime_scale_monitoring_enabled is not None:
             pulumi.set(__self__, "runtime_scale_monitoring_enabled", runtime_scale_monitoring_enabled)
         if scm_ip_restriction_default_action is not None:
@@ -1123,7 +1116,7 @@ class StandardSiteConfigArgs:
     @pulumi.getter(name="dotnetFrameworkVersion")
     def dotnet_framework_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of the .NET framework's CLR used in this Logic App Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0`, `v6.0` and `v8.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
+        The version of the .NET framework's CLR used in this Logic App Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0`, `v6.0`, `v8.0` and `v10.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
         """
         return pulumi.get(self, "dotnet_framework_version")
 
@@ -1225,7 +1218,7 @@ class StandardSiteConfigArgs:
     @pulumi.getter(name="minTlsVersion")
     def min_tls_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The minimum supported TLS version for the Logic App. Possible values are `1.0`, `1.1`, `1.2` and `1.3`. Defaults to `1.2` for new Logic Apps.
+        The minimum supported TLS version for the Logic App. Possible values are `1.2` and `1.3`. Defaults to `1.2` for new Logic Apps.
 
         > **Note:** Azure Services will require TLS 1.2+ by August 2025, please see this [announcement](https://azure.microsoft.com/en-us/updates/v2/update-retirement-tls1-0-tls1-1-versions-azure-services/) for more.
         """
@@ -1246,16 +1239,6 @@ class StandardSiteConfigArgs:
     @pre_warmed_instance_count.setter
     def pre_warmed_instance_count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "pre_warmed_instance_count", value)
-
-    @_builtins.property
-    @pulumi.getter(name="publicNetworkAccessEnabled")
-    @_utilities.deprecated("""the `site_config.public_network_access_enabled` property has been superseded by the `public_network_access` property and will be removed in v5.0 of the AzureRM Provider.""")
-    def public_network_access_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "public_network_access_enabled")
-
-    @public_network_access_enabled.setter
-    def public_network_access_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "public_network_access_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="runtimeScaleMonitoringEnabled")
@@ -1299,7 +1282,7 @@ class StandardSiteConfigArgs:
     @pulumi.getter(name="scmMinTlsVersion")
     def scm_min_tls_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Configures the minimum version of TLS required for SSL requests to the SCM site. Possible values are `1.0`, `1.1`, `1.2` and `1.3`.
+        Configures the minimum version of TLS required for SSL requests to the SCM site. Possible values are `1.2` and `1.3`.
 
         > **Note:** Azure Services will require TLS 1.2+ by August 2025, please see this [announcement](https://azure.microsoft.com/en-us/updates/v2/update-retirement-tls1-0-tls1-1-versions-azure-services/) for more.
         """

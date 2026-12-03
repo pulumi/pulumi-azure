@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,7 +20,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/elasticsan"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/elasticsan"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -28,14 +28,14 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := elasticsan.Get(ctx, &elasticsan.GetArgs{
-//				Name:              "existing",
-//				ResourceGroupName: "existing",
+//				Name:              "example-elastic-san",
+//				ResourceGroupName: "example-resources",
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			exampleGetVolumeGroup, err := elasticsan.LookupVolumeGroup(ctx, &elasticsan.LookupVolumeGroupArgs{
-//				Name:         "existing",
+//				Name:         "example-volume-group",
 //				ElasticSanId: example.Id,
 //			}, nil)
 //			if err != nil {

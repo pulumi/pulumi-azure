@@ -24,10 +24,16 @@ namespace Pulumi.Azure.Storage
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var example = Azure.Storage.GetQueue.Invoke(new()
+        ///     var example = Azure.Storage.GetAccount.Invoke(new()
+        ///     {
+        ///         Name = "exampleaccount",
+        ///         ResourceGroupName = "examples",
+        ///     });
+        /// 
+        ///     var exampleGetQueue = Azure.Storage.GetQueue.Invoke(new()
         ///     {
         ///         Name = "example-queue-name",
-        ///         StorageAccountName = "example-storage-account-name",
+        ///         StorageAccountId = example.Apply(getAccountResult =&gt; getAccountResult.Id),
         ///     });
         /// 
         /// });
@@ -56,10 +62,16 @@ namespace Pulumi.Azure.Storage
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var example = Azure.Storage.GetQueue.Invoke(new()
+        ///     var example = Azure.Storage.GetAccount.Invoke(new()
+        ///     {
+        ///         Name = "exampleaccount",
+        ///         ResourceGroupName = "examples",
+        ///     });
+        /// 
+        ///     var exampleGetQueue = Azure.Storage.GetQueue.Invoke(new()
         ///     {
         ///         Name = "example-queue-name",
-        ///         StorageAccountName = "example-storage-account-name",
+        ///         StorageAccountId = example.Apply(getAccountResult =&gt; getAccountResult.Id),
         ///     });
         /// 
         /// });
@@ -88,10 +100,16 @@ namespace Pulumi.Azure.Storage
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var example = Azure.Storage.GetQueue.Invoke(new()
+        ///     var example = Azure.Storage.GetAccount.Invoke(new()
+        ///     {
+        ///         Name = "exampleaccount",
+        ///         ResourceGroupName = "examples",
+        ///     });
+        /// 
+        ///     var exampleGetQueue = Azure.Storage.GetQueue.Invoke(new()
         ///     {
         ///         Name = "example-queue-name",
-        ///         StorageAccountName = "example-storage-account-name",
+        ///         StorageAccountId = example.Apply(getAccountResult =&gt; getAccountResult.Id),
         ///     });
         /// 
         /// });
@@ -130,19 +148,10 @@ namespace Pulumi.Azure.Storage
         public string Name { get; set; } = null!;
 
         /// <summary>
-        /// The name of the Storage Account where the Queue exists. This property will become Required in version 5.0 of the Provider.
-        /// 
-        /// &gt; **Note:** One of `StorageAccountName` or `StorageAccountId` must be specified. When specifying `StorageAccountId` the resource will use the Resource Manager API, rather than the Data Plane API.
+        /// The ID of the Storage Account where the Queue exists.
         /// </summary>
-        [Input("storageAccountId")]
-        public string? StorageAccountId { get; set; }
-
-        /// <summary>
-        /// The name of the Storage Account where the Queue exists. This property is deprecated in favour of `StorageAccountId`.
-        /// </summary>
-        [Input("storageAccountName")]
-        [Obsolete(@"the `StorageAccountName` property has been deprecated in favour of `StorageAccountId` and will be removed in version 5.0 of the Provider.")]
-        public string? StorageAccountName { get; set; }
+        [Input("storageAccountId", required: true)]
+        public string StorageAccountId { get; set; } = null!;
 
         public GetQueueArgs()
         {
@@ -171,19 +180,10 @@ namespace Pulumi.Azure.Storage
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// The name of the Storage Account where the Queue exists. This property will become Required in version 5.0 of the Provider.
-        /// 
-        /// &gt; **Note:** One of `StorageAccountName` or `StorageAccountId` must be specified. When specifying `StorageAccountId` the resource will use the Resource Manager API, rather than the Data Plane API.
+        /// The ID of the Storage Account where the Queue exists.
         /// </summary>
-        [Input("storageAccountId")]
-        public Input<string>? StorageAccountId { get; set; }
-
-        /// <summary>
-        /// The name of the Storage Account where the Queue exists. This property is deprecated in favour of `StorageAccountId`.
-        /// </summary>
-        [Input("storageAccountName")]
-        [Obsolete(@"the `StorageAccountName` property has been deprecated in favour of `StorageAccountId` and will be removed in version 5.0 of the Provider.")]
-        public Input<string>? StorageAccountName { get; set; }
+        [Input("storageAccountId", required: true)]
+        public Input<string> StorageAccountId { get; set; } = null!;
 
         public GetQueueInvokeArgs()
         {
@@ -204,14 +204,7 @@ namespace Pulumi.Azure.Storage
         /// </summary>
         public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string Name;
-        /// <summary>
-        /// The Resource Manager ID of this Storage Queue.
-        /// </summary>
-        [Obsolete(@"the `ResourceManagerId` property has been deprecated in favour of `Id` and will be removed in version 5.0 of the Provider.")]
-        public readonly string ResourceManagerId;
-        public readonly string? StorageAccountId;
-        [Obsolete(@"the `StorageAccountName` property has been deprecated in favour of `StorageAccountId` and will be removed in version 5.0 of the Provider.")]
-        public readonly string? StorageAccountName;
+        public readonly string StorageAccountId;
         /// <summary>
         /// The data plane URL of the Storage Queue in the format of `&lt;storage queue endpoint&gt;/&lt;queue name&gt;`. E.g. `https://example.queue.core.windows.net/queue1`.
         /// </summary>
@@ -225,24 +218,14 @@ namespace Pulumi.Azure.Storage
 
             string name,
 
-            string resourceManagerId,
-
-            string? storageAccountId,
-
-            string? storageAccountName,
+            string storageAccountId,
 
             string url)
         {
             Id = id;
             Metadata = metadata;
             Name = name;
-#pragma warning disable CS0618
-            ResourceManagerId = resourceManagerId;
-#pragma warning restore CS0618
             StorageAccountId = storageAccountId;
-#pragma warning disable CS0618
-            StorageAccountName = storageAccountName;
-#pragma warning restore CS0618
             Url = url;
         }
     }

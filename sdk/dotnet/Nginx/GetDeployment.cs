@@ -26,8 +26,8 @@ namespace Pulumi.Azure.Nginx
         /// {
         ///     var example = Azure.Nginx.GetDeployment.Invoke(new()
         ///     {
-        ///         Name = "existing",
-        ///         ResourceGroupName = "existing",
+        ///         Name = "example-nginx-deployment",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -62,8 +62,8 @@ namespace Pulumi.Azure.Nginx
         /// {
         ///     var example = Azure.Nginx.GetDeployment.Invoke(new()
         ///     {
-        ///         Name = "existing",
-        ///         ResourceGroupName = "existing",
+        ///         Name = "example-nginx-deployment",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -98,8 +98,8 @@ namespace Pulumi.Azure.Nginx
         /// {
         ///     var example = Azure.Nginx.GetDeployment.Invoke(new()
         ///     {
-        ///         Name = "existing",
-        ///         ResourceGroupName = "existing",
+        ///         Name = "example-nginx-deployment",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -181,8 +181,6 @@ namespace Pulumi.Azure.Nginx
         /// The dataplane API endpoint of the NGINX Deployment.
         /// </summary>
         public readonly string DataplaneApiEndpoint;
-        [Obsolete(@"this property is deprecated and will be removed in v5.0, metrics are enabled by default.")]
-        public readonly bool DiagnoseSupportEnabled;
         /// <summary>
         /// Preferred email associated with the NGINX Deployment.
         /// </summary>
@@ -211,10 +209,6 @@ namespace Pulumi.Azure.Nginx
         /// The Azure Region where the NGINX Deployment exists.
         /// </summary>
         public readonly string Location;
-        [Obsolete(@"The `LoggingStorageAccount` block has been deprecated and will be removed in v5.0 of the AzureRM Provider.")]
-        public readonly ImmutableArray<Outputs.GetDeploymentLoggingStorageAccountResult> LoggingStorageAccounts;
-        [Obsolete(@"The `ManagedResourceGroup` field isn't supported by the API anymore and has been deprecated and will be removed in v5.0 of the AzureRM Provider.")]
-        public readonly string ManagedResourceGroup;
         /// <summary>
         /// Name of the autoscaling profile.
         /// </summary>
@@ -251,8 +245,6 @@ namespace Pulumi.Azure.Nginx
 
             string dataplaneApiEndpoint,
 
-            bool diagnoseSupportEnabled,
-
             string email,
 
             ImmutableArray<Outputs.GetDeploymentFrontendPrivateResult> frontendPrivates,
@@ -266,10 +258,6 @@ namespace Pulumi.Azure.Nginx
             string ipAddress,
 
             string location,
-
-            ImmutableArray<Outputs.GetDeploymentLoggingStorageAccountResult> loggingStorageAccounts,
-
-            string managedResourceGroup,
 
             string name,
 
@@ -289,9 +277,6 @@ namespace Pulumi.Azure.Nginx
             AutomaticUpgradeChannel = automaticUpgradeChannel;
             Capacity = capacity;
             DataplaneApiEndpoint = dataplaneApiEndpoint;
-#pragma warning disable CS0618
-            DiagnoseSupportEnabled = diagnoseSupportEnabled;
-#pragma warning restore CS0618
             Email = email;
             FrontendPrivates = frontendPrivates;
             FrontendPublics = frontendPublics;
@@ -299,12 +284,6 @@ namespace Pulumi.Azure.Nginx
             Identities = identities;
             IpAddress = ipAddress;
             Location = location;
-#pragma warning disable CS0618
-            LoggingStorageAccounts = loggingStorageAccounts;
-#pragma warning restore CS0618
-#pragma warning disable CS0618
-            ManagedResourceGroup = managedResourceGroup;
-#pragma warning restore CS0618
             Name = name;
             NetworkInterfaces = networkInterfaces;
             NginxVersion = nginxVersion;

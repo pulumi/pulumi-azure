@@ -33,7 +33,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.core.ResourceGroupArgs;
  * import com.pulumi.azure.management.PrivateLink;
  * import com.pulumi.azure.management.PrivateLinkArgs;
- * import com.pulumi.random.Uuid;
+ * import com.pulumi.random.RandomUuid;
  * import com.pulumi.azure.management.PrivateLinkAssociation;
  * import com.pulumi.azure.management.PrivateLinkAssociationArgs;
  * import java.util.ArrayList;
@@ -66,10 +66,10 @@ import javax.annotation.Nullable;
  *             .location(exampleResourceGroup.location())
  *             .build());
  * 
- *         var exampleUuid = new Uuid("exampleUuid");
+ *         var exampleRandomUuid = new RandomUuid("exampleRandomUuid");
  * 
  *         var examplePrivateLinkAssociation = new PrivateLinkAssociation("examplePrivateLinkAssociation", PrivateLinkAssociationArgs.builder()
- *             .name(exampleUuid.get("result"))
+ *             .name(exampleRandomUuid.result())
  *             .managementGroupId(exampleAzurermManagementGroup.get("id"))
  *             .resourceManagementPrivateLinkId(examplePrivateLink.id())
  *             .publicNetworkAccessEnabled(true)
@@ -101,7 +101,7 @@ public class PrivateLinkAssociation extends com.pulumi.resources.CustomResource 
     /**
      * Specifies the Management Group ID within which this Private Link Association should exist. Changing this forces a new Private Link Association to be created.
      * 
-     * &gt; **Note:** For now, `managementGroupId` must be the ID of [Root Management Group](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview#root-management-group-for-each-directory).
+     * &gt; **Note:** For now, `managementGroupId` must be the ID of [Root Management Group](https://learn.microsoft.com/azure/governance/management-groups/overview#root-management-group-for-each-directory).
      * 
      */
     @Export(name="managementGroupId", refs={String.class}, tree="[0]")
@@ -110,7 +110,7 @@ public class PrivateLinkAssociation extends com.pulumi.resources.CustomResource 
     /**
      * @return Specifies the Management Group ID within which this Private Link Association should exist. Changing this forces a new Private Link Association to be created.
      * 
-     * &gt; **Note:** For now, `managementGroupId` must be the ID of [Root Management Group](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview#root-management-group-for-each-directory).
+     * &gt; **Note:** For now, `managementGroupId` must be the ID of [Root Management Group](https://learn.microsoft.com/azure/governance/management-groups/overview#root-management-group-for-each-directory).
      * 
      */
     public Output<String> managementGroupId() {

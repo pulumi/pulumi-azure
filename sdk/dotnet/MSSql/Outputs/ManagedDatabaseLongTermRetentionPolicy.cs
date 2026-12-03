@@ -13,8 +13,6 @@ namespace Pulumi.Azure.MSSql.Outputs
     [OutputType]
     public sealed class ManagedDatabaseLongTermRetentionPolicy
     {
-        [Obsolete(@"The `long_term_retention_policy.immutable_backups_enabled` property has been deprecated and will be removed in v5.0 of the AzureRM provider. This property is non-functional and was mistakenly exposed in the resource.")]
-        public readonly bool? ImmutableBackupsEnabled;
         /// <summary>
         /// The monthly retention policy for an LTR backup in an ISO 8601 format. Valid value is between 1 and 120 months. e.g. `P1Y`, `P1M`, `P4W` or `P30D`. Defaults to `PT0S`.
         /// </summary>
@@ -34,8 +32,6 @@ namespace Pulumi.Azure.MSSql.Outputs
 
         [OutputConstructor]
         private ManagedDatabaseLongTermRetentionPolicy(
-            bool? immutableBackupsEnabled,
-
             string? monthlyRetention,
 
             int? weekOfYear,
@@ -44,9 +40,6 @@ namespace Pulumi.Azure.MSSql.Outputs
 
             string? yearlyRetention)
         {
-#pragma warning disable CS0618
-            ImmutableBackupsEnabled = immutableBackupsEnabled;
-#pragma warning restore CS0618
             MonthlyRetention = monthlyRetention;
             WeekOfYear = weekOfYear;
             WeeklyRetention = weeklyRetention;

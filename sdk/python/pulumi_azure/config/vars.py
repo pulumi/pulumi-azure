@@ -35,14 +35,14 @@ class _ExportableConfig(types.ModuleType):
     @_builtins.property
     def client_certificate(self) -> Optional[str]:
         """
-        Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+        Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
         """
         return __config__.get('clientCertificate')
 
     @_builtins.property
     def client_certificate_password(self) -> Optional[str]:
         """
-        The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+        The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
         """
         return __config__.get('clientCertificatePassword')
 
@@ -94,10 +94,6 @@ class _ExportableConfig(types.ModuleType):
         This will disable the Terraform Partner ID which is used if a custom `partner_id` isn't specified.
         """
         return __config__.get_bool('disableTerraformPartnerId')
-
-    @_builtins.property
-    def enhanced_validation(self) -> Optional[str]:
-        return __config__.get('enhancedValidation')
 
     @_builtins.property
     def environment(self) -> str:
@@ -185,13 +181,6 @@ class _ExportableConfig(types.ModuleType):
         return __config__.get('resourceProvidersToRegisters')
 
     @_builtins.property
-    def skip_provider_registration(self) -> bool:
-        """
-        Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they're not already registered?
-        """
-        return __config__.get_bool('skipProviderRegistration') or (_utilities.get_env_bool('ARM_SKIP_PROVIDER_REGISTRATION') or False)
-
-    @_builtins.property
     def storage_use_azuread(self) -> bool:
         """
         Should the AzureRM Provider use Azure AD Authentication when accessing the Storage Data Plane APIs?
@@ -236,7 +225,7 @@ class _ExportableConfig(types.ModuleType):
     @_builtins.property
     def use_oidc(self) -> Optional[bool]:
         """
-        Allow OpenID Connect to be used for authentication
+        Allow OpenID Connect to be used for authentication.
         """
         return __config__.get_bool('useOidc')
 

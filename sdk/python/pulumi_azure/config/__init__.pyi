@@ -24,12 +24,12 @@ auxiliaryTenantIds: Optional[str]
 
 clientCertificate: Optional[str]
 """
-Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
 """
 
 clientCertificatePassword: Optional[str]
 """
-The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
 """
 
 clientCertificatePath: Optional[str]
@@ -66,8 +66,6 @@ disableTerraformPartnerId: Optional[bool]
 """
 This will disable the Terraform Partner ID which is used if a custom `partner_id` isn't specified.
 """
-
-enhancedValidation: Optional[str]
 
 environment: str
 """
@@ -128,11 +126,6 @@ resourceProvidersToRegisters: Optional[str]
 A list of Resource Providers to explicitly register for the subscription, in addition to those specified by the `resource_provider_registrations` property.
 """
 
-skipProviderRegistration: bool
-"""
-Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they're not already registered?
-"""
-
 storageUseAzuread: bool
 """
 Should the AzureRM Provider use Azure AD Authentication when accessing the Storage Data Plane APIs?
@@ -165,6 +158,6 @@ Allow Managed Service Identity to be used for Authentication.
 
 useOidc: Optional[bool]
 """
-Allow OpenID Connect to be used for authentication
+Allow OpenID Connect to be used for authentication.
 """
 

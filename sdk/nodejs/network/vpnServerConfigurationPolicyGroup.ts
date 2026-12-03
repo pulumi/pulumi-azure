@@ -48,7 +48,7 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This resource uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  *
  * ## Import
  *
@@ -106,7 +106,7 @@ export class VpnServerConfigurationPolicyGroup extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * One or more `policy` blocks as documented below.
+     * One or more `policy` blocks as defined below.
      */
     declare public readonly policies: pulumi.Output<outputs.network.VpnServerConfigurationPolicyGroupPolicy[]>;
     /**
@@ -168,7 +168,7 @@ export interface VpnServerConfigurationPolicyGroupState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * One or more `policy` blocks as documented below.
+     * One or more `policy` blocks as defined below.
      */
     policies?: pulumi.Input<pulumi.Input<inputs.network.VpnServerConfigurationPolicyGroupPolicy>[] | undefined>;
     /**
@@ -194,7 +194,7 @@ export interface VpnServerConfigurationPolicyGroupArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * One or more `policy` blocks as documented below.
+     * One or more `policy` blocks as defined below.
      */
     policies: pulumi.Input<pulumi.Input<inputs.network.VpnServerConfigurationPolicyGroupPolicy>[]>;
     /**

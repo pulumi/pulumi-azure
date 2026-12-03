@@ -29,8 +29,6 @@ namespace Pulumi.Azure.ContainerService.Outputs
         /// specifies the defrag configuration for Transparent Huge Page. Possible values are `Always`, `Defer`, `defer+madvise`, `Madvise` and `Never`.
         /// </summary>
         public readonly string? TransparentHugePageDefrag;
-        [Obsolete(@"this property has been deprecated in favour of `TransparentHugePage` and will be removed in version 5.0 of the Provider.")]
-        public readonly string? TransparentHugePageEnabled;
 
         [OutputConstructor]
         private KubernetesClusterNodePoolLinuxOsConfig(
@@ -40,17 +38,12 @@ namespace Pulumi.Azure.ContainerService.Outputs
 
             string? transparentHugePage,
 
-            string? transparentHugePageDefrag,
-
-            string? transparentHugePageEnabled)
+            string? transparentHugePageDefrag)
         {
             SwapFileSizeMb = swapFileSizeMb;
             SysctlConfig = sysctlConfig;
             TransparentHugePage = transparentHugePage;
             TransparentHugePageDefrag = transparentHugePageDefrag;
-#pragma warning disable CS0618
-            TransparentHugePageEnabled = transparentHugePageEnabled;
-#pragma warning restore CS0618
         }
     }
 }

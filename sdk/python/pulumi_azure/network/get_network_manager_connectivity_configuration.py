@@ -188,7 +188,7 @@ def get_network_manager_connectivity_configuration(name: Optional[_builtins.str]
     import pulumi
     import pulumi_azure as azure
 
-    example = azure.network.get_network_manager_connectivity_configuration(name="existing",
+    example = azure.network.get_network_manager_connectivity_configuration(name="example-connectivity-configuration",
         network_manager_id="TODO")
     pulumi.export("id", example.id)
     ```
@@ -198,7 +198,7 @@ def get_network_manager_connectivity_configuration(name: Optional[_builtins.str]
     <!-- This section is generated, changes will be overwritten -->
     This data source uses the following Azure API Providers:
 
-    * `Microsoft.Network` - 2025-01-01
+    * `Microsoft.Network` - 2025-07-01
 
 
     :param _builtins.str name: The name of this Network Manager Connectivity Configuration.
@@ -235,7 +235,7 @@ def get_network_manager_connectivity_configuration_output(name: pulumi.Input[Opt
     import pulumi
     import pulumi_azure as azure
 
-    example = azure.network.get_network_manager_connectivity_configuration(name="existing",
+    example = azure.network.get_network_manager_connectivity_configuration(name="example-connectivity-configuration",
         network_manager_id="TODO")
     pulumi.export("id", example.id)
     ```
@@ -245,7 +245,7 @@ def get_network_manager_connectivity_configuration_output(name: pulumi.Input[Opt
     <!-- This section is generated, changes will be overwritten -->
     This data source uses the following Azure API Providers:
 
-    * `Microsoft.Network` - 2025-01-01
+    * `Microsoft.Network` - 2025-07-01
 
 
     :param _builtins.str name: The name of this Network Manager Connectivity Configuration.

@@ -103,7 +103,7 @@ import javax.annotation.Nullable;
  * &lt;!-- This section is generated, changes will be overwritten --&gt;
  * This resource uses the following Azure API Providers:
  * 
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  * 
  * ## Import
  * 
@@ -117,14 +117,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="azure:network/profile:Profile")
 public class Profile extends com.pulumi.resources.CustomResource {
     /**
-     * A `containerNetworkInterface` block as documented below.
+     * A `containerNetworkInterface` block as defined below.
      * 
      */
     @Export(name="containerNetworkInterface", refs={ProfileContainerNetworkInterface.class}, tree="[0]")
     private Output<ProfileContainerNetworkInterface> containerNetworkInterface;
 
     /**
-     * @return A `containerNetworkInterface` block as documented below.
+     * @return A `containerNetworkInterface` block as defined below.
      * 
      */
     public Output<ProfileContainerNetworkInterface> containerNetworkInterface() {

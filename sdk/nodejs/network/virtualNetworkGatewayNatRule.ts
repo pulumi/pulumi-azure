@@ -77,7 +77,7 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This resource uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  *
  * ## Import
  *
@@ -127,11 +127,11 @@ export class VirtualNetworkGatewayNatRule extends pulumi.CustomResource {
     }
 
     /**
-     * One or more `externalMapping` blocks as documented below.
+     * One or more `externalMapping` blocks as defined below.
      */
     declare public readonly externalMappings: pulumi.Output<outputs.network.VirtualNetworkGatewayNatRuleExternalMapping[]>;
     /**
-     * One or more `internalMapping` blocks as documented below.
+     * One or more `internalMapping` blocks as defined below.
      */
     declare public readonly internalMappings: pulumi.Output<outputs.network.VirtualNetworkGatewayNatRuleInternalMapping[]>;
     /**
@@ -213,11 +213,11 @@ export class VirtualNetworkGatewayNatRule extends pulumi.CustomResource {
  */
 export interface VirtualNetworkGatewayNatRuleState {
     /**
-     * One or more `externalMapping` blocks as documented below.
+     * One or more `externalMapping` blocks as defined below.
      */
     externalMappings?: pulumi.Input<pulumi.Input<inputs.network.VirtualNetworkGatewayNatRuleExternalMapping>[] | undefined>;
     /**
-     * One or more `internalMapping` blocks as documented below.
+     * One or more `internalMapping` blocks as defined below.
      */
     internalMappings?: pulumi.Input<pulumi.Input<inputs.network.VirtualNetworkGatewayNatRuleInternalMapping>[] | undefined>;
     /**
@@ -251,11 +251,11 @@ export interface VirtualNetworkGatewayNatRuleState {
  */
 export interface VirtualNetworkGatewayNatRuleArgs {
     /**
-     * One or more `externalMapping` blocks as documented below.
+     * One or more `externalMapping` blocks as defined below.
      */
     externalMappings: pulumi.Input<pulumi.Input<inputs.network.VirtualNetworkGatewayNatRuleExternalMapping>[]>;
     /**
-     * One or more `internalMapping` blocks as documented below.
+     * One or more `internalMapping` blocks as defined below.
      */
     internalMappings: pulumi.Input<pulumi.Input<inputs.network.VirtualNetworkGatewayNatRuleInternalMapping>[]>;
     /**

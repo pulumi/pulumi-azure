@@ -36,30 +36,6 @@ namespace Pulumi.Azure.ApiManagement.Inputs
         [Input("backendTls11Enabled")]
         public Input<bool>? BackendTls11Enabled { get; set; }
 
-        [Input("enableBackendSsl30")]
-        [Obsolete(@"`security.enable_backend_ssl30` has been deprecated in favour of the `security.backend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? EnableBackendSsl30 { get; set; }
-
-        [Input("enableBackendTls10")]
-        [Obsolete(@"`security.enable_backend_tls10` has been deprecated in favour of the `security.backend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? EnableBackendTls10 { get; set; }
-
-        [Input("enableBackendTls11")]
-        [Obsolete(@"`security.enable_backend_tls11` has been deprecated in favour of the `security.backend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? EnableBackendTls11 { get; set; }
-
-        [Input("enableFrontendSsl30")]
-        [Obsolete(@"`security.enable_frontend_ssl30` has been deprecated in favour of the `security.frontend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? EnableFrontendSsl30 { get; set; }
-
-        [Input("enableFrontendTls10")]
-        [Obsolete(@"`security.enable_frontend_tls10` has been deprecated in favour of the `security.frontend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? EnableFrontendTls10 { get; set; }
-
-        [Input("enableFrontendTls11")]
-        [Obsolete(@"`security.enable_frontend_tls11` has been deprecated in favour of the `security.frontend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? EnableFrontendTls11 { get; set; }
-
         /// <summary>
         /// Should SSL 3.0 be enabled on the frontend of the gateway? Defaults to `False`.
         /// 

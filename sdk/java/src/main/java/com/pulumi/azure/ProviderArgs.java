@@ -3,7 +3,6 @@
 
 package com.pulumi.azure;
 
-import com.pulumi.azure.inputs.ProviderEnhancedValidationArgs;
 import com.pulumi.azure.inputs.ProviderFeaturesArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -43,14 +42,14 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+     * Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
      * 
      */
     @Import(name="clientCertificate")
     private @Nullable Output<String> clientCertificate;
 
     /**
-     * @return Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+     * @return Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
      * 
      */
     public Optional<Output<String>> clientCertificate() {
@@ -58,14 +57,14 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+     * The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
      * 
      */
     @Import(name="clientCertificatePassword")
     private @Nullable Output<String> clientCertificatePassword;
 
     /**
-     * @return The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+     * @return The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
      * 
      */
     public Optional<Output<String>> clientCertificatePassword() {
@@ -175,23 +174,6 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<Boolean>> disableTerraformPartnerId() {
         return Optional.ofNullable(this.disableTerraformPartnerId);
-    }
-
-    /**
-     * @deprecated This block has been deprecated and will be removed in version 5.0 of the AzureRM provider. Please use the `enhancedValidation` block inside the `features` block instead.
-     * 
-     */
-    @Deprecated
-    @Import(name="enhancedValidation", json=true)
-    private @Nullable Output<ProviderEnhancedValidationArgs> enhancedValidation;
-
-    /**
-     * @deprecated This block has been deprecated and will be removed in version 5.0 of the AzureRM provider. Please use the `enhancedValidation` block inside the `features` block instead.
-     * 
-     */
-    @Deprecated
-    public Optional<Output<ProviderEnhancedValidationArgs>> enhancedValidation() {
-        return Optional.ofNullable(this.enhancedValidation);
     }
 
     /**
@@ -367,27 +349,6 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they&#39;re not already registered?
-     * 
-     * @deprecated This property is deprecated and will be removed in v5.0 of the AzureRM provider. Please use the `resourceProviderRegistrations` property instead.
-     * 
-     */
-    @Deprecated
-    @Import(name="skipProviderRegistration", json=true)
-    private @Nullable Output<Boolean> skipProviderRegistration;
-
-    /**
-     * @return Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they&#39;re not already registered?
-     * 
-     * @deprecated This property is deprecated and will be removed in v5.0 of the AzureRM provider. Please use the `resourceProviderRegistrations` property instead.
-     * 
-     */
-    @Deprecated
-    public Optional<Output<Boolean>> skipProviderRegistration() {
-        return Optional.ofNullable(this.skipProviderRegistration);
-    }
-
-    /**
      * Should the AzureRM Provider use Azure AD Authentication when accessing the Storage Data Plane APIs?
      * 
      */
@@ -478,14 +439,14 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Allow OpenID Connect to be used for authentication
+     * Allow OpenID Connect to be used for authentication.
      * 
      */
     @Import(name="useOidc", json=true)
     private @Nullable Output<Boolean> useOidc;
 
     /**
-     * @return Allow OpenID Connect to be used for authentication
+     * @return Allow OpenID Connect to be used for authentication.
      * 
      */
     public Optional<Output<Boolean>> useOidc() {
@@ -506,7 +467,6 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         this.clientSecretFilePath = $.clientSecretFilePath;
         this.disableCorrelationRequestId = $.disableCorrelationRequestId;
         this.disableTerraformPartnerId = $.disableTerraformPartnerId;
-        this.enhancedValidation = $.enhancedValidation;
         this.environment = $.environment;
         this.features = $.features;
         this.metadataHost = $.metadataHost;
@@ -519,7 +479,6 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         this.partnerId = $.partnerId;
         this.resourceProviderRegistrations = $.resourceProviderRegistrations;
         this.resourceProvidersToRegisters = $.resourceProvidersToRegisters;
-        this.skipProviderRegistration = $.skipProviderRegistration;
         this.storageUseAzuread = $.storageUseAzuread;
         this.subscriptionId = $.subscriptionId;
         this.tenantId = $.tenantId;
@@ -582,7 +541,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientCertificate Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+         * @param clientCertificate Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
          * 
          * @return builder
          * 
@@ -593,7 +552,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientCertificate Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+         * @param clientCertificate Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
          * 
          * @return builder
          * 
@@ -603,7 +562,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientCertificatePassword The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+         * @param clientCertificatePassword The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
          * 
          * @return builder
          * 
@@ -614,7 +573,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientCertificatePassword The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+         * @param clientCertificatePassword The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
          * 
          * @return builder
          * 
@@ -768,29 +727,6 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder disableTerraformPartnerId(Boolean disableTerraformPartnerId) {
             return disableTerraformPartnerId(Output.of(disableTerraformPartnerId));
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated This block has been deprecated and will be removed in version 5.0 of the AzureRM provider. Please use the `enhancedValidation` block inside the `features` block instead.
-         * 
-         */
-        @Deprecated
-        public Builder enhancedValidation(@Nullable Output<ProviderEnhancedValidationArgs> enhancedValidation) {
-            $.enhancedValidation = enhancedValidation;
-            return this;
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated This block has been deprecated and will be removed in version 5.0 of the AzureRM provider. Please use the `enhancedValidation` block inside the `features` block instead.
-         * 
-         */
-        @Deprecated
-        public Builder enhancedValidation(ProviderEnhancedValidationArgs enhancedValidation) {
-            return enhancedValidation(Output.of(enhancedValidation));
         }
 
         /**
@@ -1044,33 +980,6 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param skipProviderRegistration Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they&#39;re not already registered?
-         * 
-         * @return builder
-         * 
-         * @deprecated This property is deprecated and will be removed in v5.0 of the AzureRM provider. Please use the `resourceProviderRegistrations` property instead.
-         * 
-         */
-        @Deprecated
-        public Builder skipProviderRegistration(@Nullable Output<Boolean> skipProviderRegistration) {
-            $.skipProviderRegistration = skipProviderRegistration;
-            return this;
-        }
-
-        /**
-         * @param skipProviderRegistration Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they&#39;re not already registered?
-         * 
-         * @return builder
-         * 
-         * @deprecated This property is deprecated and will be removed in v5.0 of the AzureRM provider. Please use the `resourceProviderRegistrations` property instead.
-         * 
-         */
-        @Deprecated
-        public Builder skipProviderRegistration(Boolean skipProviderRegistration) {
-            return skipProviderRegistration(Output.of(skipProviderRegistration));
-        }
-
-        /**
          * @param storageUseAzuread Should the AzureRM Provider use Azure AD Authentication when accessing the Storage Data Plane APIs?
          * 
          * @return builder
@@ -1197,7 +1106,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param useOidc Allow OpenID Connect to be used for authentication
+         * @param useOidc Allow OpenID Connect to be used for authentication.
          * 
          * @return builder
          * 
@@ -1208,7 +1117,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param useOidc Allow OpenID Connect to be used for authentication
+         * @param useOidc Allow OpenID Connect to be used for authentication.
          * 
          * @return builder
          * 
@@ -1220,7 +1129,6 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         public ProviderArgs build() {
             $.environment = Codegen.stringProp("environment").output().arg($.environment).env("AZURE_ENVIRONMENT", "ARM_ENVIRONMENT").def("public").getNullable();
             $.metadataHost = Codegen.stringProp("metadataHost").output().arg($.metadataHost).env("ARM_METADATA_HOSTNAME").getNullable();
-            $.skipProviderRegistration = Codegen.booleanProp("skipProviderRegistration").output().arg($.skipProviderRegistration).env("ARM_SKIP_PROVIDER_REGISTRATION").def(false).getNullable();
             $.storageUseAzuread = Codegen.booleanProp("storageUseAzuread").output().arg($.storageUseAzuread).env("ARM_STORAGE_USE_AZUREAD").def(false).getNullable();
             $.subscriptionId = Codegen.stringProp("subscriptionId").secret().arg($.subscriptionId).env("ARM_SUBSCRIPTION_ID").def("").getNullable();
             return $;

@@ -21,6 +21,21 @@ public final class BackupVaultArgs extends com.pulumi.resources.ResourceArgs {
     public static final BackupVaultArgs Empty = new BackupVaultArgs();
 
     /**
+     * Whether to enable Azure Monitor alerts for all job failures.
+     * 
+     */
+    @Import(name="alertsForAllJobFailuresEnabled")
+    private @Nullable Output<Boolean> alertsForAllJobFailuresEnabled;
+
+    /**
+     * @return Whether to enable Azure Monitor alerts for all job failures.
+     * 
+     */
+    public Optional<Output<Boolean>> alertsForAllJobFailuresEnabled() {
+        return Optional.ofNullable(this.alertsForAllJobFailuresEnabled);
+    }
+
+    /**
      * Whether to enable cross-region restore for the Backup Vault.
      * 
      * &gt; **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
@@ -40,18 +55,14 @@ public final class BackupVaultArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-     * 
-     * &gt; **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+     * Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
      * 
      */
     @Import(name="datastoreType", required=true)
     private Output<String> datastoreType;
 
     /**
-     * @return Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-     * 
-     * &gt; **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+     * @return Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
      * 
      */
     public Output<String> datastoreType() {
@@ -204,6 +215,7 @@ public final class BackupVaultArgs extends com.pulumi.resources.ResourceArgs {
     private BackupVaultArgs() {}
 
     private BackupVaultArgs(BackupVaultArgs $) {
+        this.alertsForAllJobFailuresEnabled = $.alertsForAllJobFailuresEnabled;
         this.crossRegionRestoreEnabled = $.crossRegionRestoreEnabled;
         this.datastoreType = $.datastoreType;
         this.identity = $.identity;
@@ -236,6 +248,27 @@ public final class BackupVaultArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param alertsForAllJobFailuresEnabled Whether to enable Azure Monitor alerts for all job failures.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertsForAllJobFailuresEnabled(@Nullable Output<Boolean> alertsForAllJobFailuresEnabled) {
+            $.alertsForAllJobFailuresEnabled = alertsForAllJobFailuresEnabled;
+            return this;
+        }
+
+        /**
+         * @param alertsForAllJobFailuresEnabled Whether to enable Azure Monitor alerts for all job failures.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertsForAllJobFailuresEnabled(Boolean alertsForAllJobFailuresEnabled) {
+            return alertsForAllJobFailuresEnabled(Output.of(alertsForAllJobFailuresEnabled));
+        }
+
+        /**
          * @param crossRegionRestoreEnabled Whether to enable cross-region restore for the Backup Vault.
          * 
          * &gt; **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
@@ -261,9 +294,7 @@ public final class BackupVaultArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param datastoreType Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-         * 
-         * &gt; **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+         * @param datastoreType Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
          * 
          * @return builder
          * 
@@ -274,9 +305,7 @@ public final class BackupVaultArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param datastoreType Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-         * 
-         * &gt; **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+         * @param datastoreType Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
          * 
          * @return builder
          * 

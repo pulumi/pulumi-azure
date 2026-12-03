@@ -66,12 +66,14 @@ import javax.annotation.Nullable;
  *             .georeplications(            
  *                 RegistryGeoreplicationArgs.builder()
  *                     .location("East US")
+ *                     .globalEndpointRoutingEnabled(true)
  *                     .zoneRedundancyEnabled(true)
  *                     .tags(Map.ofEntries(
  *                     ))
  *                     .build(),
  *                 RegistryGeoreplicationArgs.builder()
  *                     .location("North Europe")
+ *                     .globalEndpointRoutingEnabled(true)
  *                     .zoneRedundancyEnabled(true)
  *                     .tags(Map.ofEntries(
  *                     ))
@@ -300,7 +302,7 @@ public class Registry extends com.pulumi.resources.CustomResource {
     /**
      * Whether to use Azure Resource Manager audience token for this Container Registry? Defaults to `true`.
      * 
-     * &gt; **Note:** `quarantinePolicyEnabled`, `retentionPolicyInDays`, `trustPolicyEnabled`, `exportPolicyEnabled` and `zoneRedundancyEnabled` are only supported on resources with the `Premium` SKU.
+     * &gt; **Note:** `quarantinePolicyEnabled`, `retentionPolicyInDays`, `exportPolicyEnabled` and `zoneRedundancyEnabled` are only supported on resources with the `Premium` SKU.
      * 
      */
     @Export(name="azureadAuthenticationAsArmPolicyEnabled", refs={Boolean.class}, tree="[0]")
@@ -309,7 +311,7 @@ public class Registry extends com.pulumi.resources.CustomResource {
     /**
      * @return Whether to use Azure Resource Manager audience token for this Container Registry? Defaults to `true`.
      * 
-     * &gt; **Note:** `quarantinePolicyEnabled`, `retentionPolicyInDays`, `trustPolicyEnabled`, `exportPolicyEnabled` and `zoneRedundancyEnabled` are only supported on resources with the `Premium` SKU.
+     * &gt; **Note:** `quarantinePolicyEnabled`, `retentionPolicyInDays`, `exportPolicyEnabled` and `zoneRedundancyEnabled` are only supported on resources with the `Premium` SKU.
      * 
      */
     public Output<Optional<Boolean>> azureadAuthenticationAsArmPolicyEnabled() {
@@ -344,18 +346,18 @@ public class Registry extends com.pulumi.resources.CustomResource {
         return this.dataEndpointHostNames;
     }
     /**
-     * An `encryption` block as documented below.
+     * An `encryption` block as defined below.
      * 
      */
     @Export(name="encryption", refs={RegistryEncryption.class}, tree="[0]")
-    private Output<RegistryEncryption> encryption;
+    private Output</* @Nullable */ RegistryEncryption> encryption;
 
     /**
-     * @return An `encryption` block as documented below.
+     * @return An `encryption` block as defined below.
      * 
      */
-    public Output<RegistryEncryption> encryption() {
-        return this.encryption;
+    public Output<Optional<RegistryEncryption>> encryption() {
+        return Codegen.optional(this.encryption);
     }
     /**
      * Boolean value that indicates whether export policy is enabled. Defaults to `true`. In order to set it to `false`, make sure the `publicNetworkAccessEnabled` is also set to `false`.
@@ -372,7 +374,7 @@ public class Registry extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.exportPolicyEnabled);
     }
     /**
-     * One or more `georeplications` blocks as documented below.
+     * One or more `georeplications` blocks as defined below.
      * 
      * &gt; **Note:** The `georeplications` is only supported on new resources with the `Premium` SKU.
      * 
@@ -385,7 +387,7 @@ public class Registry extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ List<RegistryGeoreplication>> georeplications;
 
     /**
-     * @return One or more `georeplications` blocks as documented below.
+     * @return One or more `georeplications` blocks as defined below.
      * 
      * &gt; **Note:** The `georeplications` is only supported on new resources with the `Premium` SKU.
      * 
@@ -482,14 +484,14 @@ public class Registry extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.networkRuleBypassOption);
     }
     /**
-     * A `networkRuleSet` block as documented below.
+     * A `networkRuleSet` block as defined below.
      * 
      */
     @Export(name="networkRuleSet", refs={RegistryNetworkRuleSet.class}, tree="[0]")
     private Output<RegistryNetworkRuleSet> networkRuleSet;
 
     /**
-     * @return A `networkRuleSet` block as documented below.
+     * @return A `networkRuleSet` block as defined below.
      * 
      */
     public Output<RegistryNetworkRuleSet> networkRuleSet() {
@@ -592,20 +594,6 @@ public class Registry extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
-    }
-    /**
-     * Boolean value that indicated whether trust policy is enabled. Defaults to `false`.
-     * 
-     */
-    @Export(name="trustPolicyEnabled", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> trustPolicyEnabled;
-
-    /**
-     * @return Boolean value that indicated whether trust policy is enabled. Defaults to `false`.
-     * 
-     */
-    public Output<Optional<Boolean>> trustPolicyEnabled() {
-        return Codegen.optional(this.trustPolicyEnabled);
     }
     /**
      * Whether zone redundancy is enabled for this Container Registry? Changing this forces a new resource to be created. Defaults to `false`.

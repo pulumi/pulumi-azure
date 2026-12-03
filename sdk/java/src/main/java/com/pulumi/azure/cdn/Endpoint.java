@@ -101,14 +101,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="azure:cdn/endpoint:Endpoint")
 public class Endpoint extends com.pulumi.resources.CustomResource {
     /**
-     * An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
+     * An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if `isCompressionEnabled` is `true`.
      * 
      */
     @Export(name="contentTypesToCompresses", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> contentTypesToCompresses;
 
     /**
-     * @return An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
+     * @return An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if `isCompressionEnabled` is `true`.
      * 
      */
     public Output<Optional<List<String>>> contentTypesToCompresses() {
@@ -143,14 +143,14 @@ public class Endpoint extends com.pulumi.resources.CustomResource {
         return this.fqdn;
     }
     /**
-     * A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
+     * A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields defined below.
      * 
      */
     @Export(name="geoFilters", refs={List.class,EndpointGeoFilter.class}, tree="[0,1]")
     private Output</* @Nullable */ List<EndpointGeoFilter>> geoFilters;
 
     /**
-     * @return A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
+     * @return A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields defined below.
      * 
      */
     public Output<Optional<List<EndpointGeoFilter>>> geoFilters() {
@@ -283,14 +283,14 @@ public class Endpoint extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.originPath);
     }
     /**
-     * The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
+     * The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields defined below. Changing this forces a new resource to be created.
      * 
      */
     @Export(name="origins", refs={List.class,EndpointOrigin.class}, tree="[0,1]")
     private Output<List<EndpointOrigin>> origins;
 
     /**
-     * @return The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
+     * @return The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields defined below. Changing this forces a new resource to be created.
      * 
      */
     public Output<List<EndpointOrigin>> origins() {
@@ -329,14 +329,14 @@ public class Endpoint extends com.pulumi.resources.CustomResource {
         return this.profileName;
     }
     /**
-     * Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
+     * Sets query string caching behaviour. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
      * 
      */
     @Export(name="querystringCachingBehaviour", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> querystringCachingBehaviour;
 
     /**
-     * @return Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
+     * @return Sets query string caching behaviour. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
      * 
      */
     public Output<Optional<String>> querystringCachingBehaviour() {

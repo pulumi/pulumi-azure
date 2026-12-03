@@ -251,6 +251,13 @@ public final class AutonomousDatabaseState extends com.pulumi.resources.Resource
         return Optional.ofNullable(this.longTermBackupSchedule);
     }
 
+    @Import(name="maintenancePatchLevel")
+    private @Nullable Output<String> maintenancePatchLevel;
+
+    public Optional<Output<String>> maintenancePatchLevel() {
+        return Optional.ofNullable(this.maintenancePatchLevel);
+    }
+
     /**
      * Specifies if the Autonomous Database requires mTLS connections. Changing this forces a new Autonomous Database to be created. Default value `false`.
      * 
@@ -298,6 +305,21 @@ public final class AutonomousDatabaseState extends com.pulumi.resources.Resource
      */
     public Optional<Output<String>> nationalCharacterSet() {
         return Optional.ofNullable(this.nationalCharacterSet);
+    }
+
+    /**
+     * The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Autonomous Database.
+     * 
+     */
+    @Import(name="ocid")
+    private @Nullable Output<String> ocid;
+
+    /**
+     * @return The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Autonomous Database.
+     * 
+     */
+    public Optional<Output<String>> ocid() {
+        return Optional.ofNullable(this.ocid);
     }
 
     /**
@@ -371,9 +393,11 @@ public final class AutonomousDatabaseState extends com.pulumi.resources.Resource
         this.licenseModel = $.licenseModel;
         this.location = $.location;
         this.longTermBackupSchedule = $.longTermBackupSchedule;
+        this.maintenancePatchLevel = $.maintenancePatchLevel;
         this.mtlsConnectionRequired = $.mtlsConnectionRequired;
         this.name = $.name;
         this.nationalCharacterSet = $.nationalCharacterSet;
+        this.ocid = $.ocid;
         this.resourceGroupName = $.resourceGroupName;
         this.subnetId = $.subnetId;
         this.tags = $.tags;
@@ -730,6 +754,15 @@ public final class AutonomousDatabaseState extends com.pulumi.resources.Resource
             return longTermBackupSchedule(Output.of(longTermBackupSchedule));
         }
 
+        public Builder maintenancePatchLevel(@Nullable Output<String> maintenancePatchLevel) {
+            $.maintenancePatchLevel = maintenancePatchLevel;
+            return this;
+        }
+
+        public Builder maintenancePatchLevel(String maintenancePatchLevel) {
+            return maintenancePatchLevel(Output.of(maintenancePatchLevel));
+        }
+
         /**
          * @param mtlsConnectionRequired Specifies if the Autonomous Database requires mTLS connections. Changing this forces a new Autonomous Database to be created. Default value `false`.
          * 
@@ -795,6 +828,27 @@ public final class AutonomousDatabaseState extends com.pulumi.resources.Resource
          */
         public Builder nationalCharacterSet(String nationalCharacterSet) {
             return nationalCharacterSet(Output.of(nationalCharacterSet));
+        }
+
+        /**
+         * @param ocid The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Autonomous Database.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ocid(@Nullable Output<String> ocid) {
+            $.ocid = ocid;
+            return this;
+        }
+
+        /**
+         * @param ocid The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Autonomous Database.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ocid(String ocid) {
+            return ocid(Output.of(ocid));
         }
 
         /**

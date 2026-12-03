@@ -176,8 +176,6 @@ namespace Pulumi.Azure.Batch
         /// A `AutoScale` block that describes the scale settings when using auto scale.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPoolAutoScaleResult> AutoScales;
-        [Obsolete(@"the `Certificate` property has been deprecated and will be removed in v5.0 of the AzureRM provider.")]
-        public readonly ImmutableArray<Outputs.GetPoolCertificateResult> Certificates;
         /// <summary>
         /// The container configuration used in the pool's VMs.
         /// </summary>
@@ -269,8 +267,6 @@ namespace Pulumi.Azure.Batch
 
             ImmutableArray<Outputs.GetPoolAutoScaleResult> autoScales,
 
-            ImmutableArray<Outputs.GetPoolCertificateResult> certificates,
-
             ImmutableArray<Outputs.GetPoolContainerConfigurationResult> containerConfigurations,
 
             ImmutableArray<Outputs.GetPoolDataDiskResult> dataDisks,
@@ -321,9 +317,6 @@ namespace Pulumi.Azure.Batch
         {
             AccountName = accountName;
             AutoScales = autoScales;
-#pragma warning disable CS0618
-            Certificates = certificates;
-#pragma warning restore CS0618
             ContainerConfigurations = containerConfigurations;
             DataDisks = dataDisks;
             DiskEncryptions = diskEncryptions;

@@ -248,6 +248,34 @@ public class WindowsVirtualMachineScaleSet extends com.pulumi.resources.CustomRe
         return Codegen.optional(this.automaticOsUpgradePolicy);
     }
     /**
+     * (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+     * 
+     */
+    @Export(name="automaticUpdatesEnabled", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> automaticUpdatesEnabled;
+
+    /**
+     * @return (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+     * 
+     */
+    public Output<Optional<Boolean>> automaticUpdatesEnabled() {
+        return Codegen.optional(this.automaticUpdatesEnabled);
+    }
+    /**
+     * Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `healthProbeId` or a health extension must be configured.
+     * 
+     */
+    @Export(name="automaticZoneRebalancingEnabled", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> automaticZoneRebalancingEnabled;
+
+    /**
+     * @return Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `healthProbeId` or a health extension must be configured.
+     * 
+     */
+    public Output<Optional<Boolean>> automaticZoneRebalancingEnabled() {
+        return Codegen.optional(this.automaticZoneRebalancingEnabled);
+    }
+    /**
      * A `bootDiagnostics` block as defined below.
      * 
      */
@@ -262,7 +290,9 @@ public class WindowsVirtualMachineScaleSet extends com.pulumi.resources.CustomRe
         return Codegen.optional(this.bootDiagnostics);
     }
     /**
-     * Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+     * Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+     * 
+     * &gt; **Note:** Associating a `capacityReservationGroupId` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
      * 
      * &gt; **Note:** `capacityReservationGroupId` cannot be used with `proximityPlacementGroupId`
      * 
@@ -273,7 +303,9 @@ public class WindowsVirtualMachineScaleSet extends com.pulumi.resources.CustomRe
     private Output</* @Nullable */ String> capacityReservationGroupId;
 
     /**
-     * @return Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+     * @return Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+     * 
+     * &gt; **Note:** Associating a `capacityReservationGroupId` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
      * 
      * &gt; **Note:** `capacityReservationGroupId` cannot be used with `proximityPlacementGroupId`
      * 
@@ -356,20 +388,6 @@ public class WindowsVirtualMachineScaleSet extends com.pulumi.resources.CustomRe
      */
     public Output<Optional<String>> edgeZone() {
         return Codegen.optional(this.edgeZone);
-    }
-    /**
-     * Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-     * 
-     */
-    @Export(name="enableAutomaticUpdates", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> enableAutomaticUpdates;
-
-    /**
-     * @return Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-     * 
-     */
-    public Output<Optional<Boolean>> enableAutomaticUpdates() {
-        return Codegen.optional(this.enableAutomaticUpdates);
     }
     /**
      * Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
@@ -524,14 +542,14 @@ public class WindowsVirtualMachineScaleSet extends com.pulumi.resources.CustomRe
         return this.instances;
     }
     /**
-     * Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+     * Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
      * 
      */
     @Export(name="licenseType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> licenseType;
 
     /**
-     * @return Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+     * @return Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
      * 
      */
     public Output<Optional<String>> licenseType() {
@@ -704,36 +722,36 @@ public class WindowsVirtualMachineScaleSet extends com.pulumi.resources.CustomRe
         return Codegen.optional(this.proximityPlacementGroupId);
     }
     /**
-     * Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+     * Whether `resilient VM creation` is enabled. Defaults to `false`.
      * 
-     * &gt; **Note:** `resilientVmCreationEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
      * 
      */
     @Export(name="resilientVmCreationEnabled", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> resilientVmCreationEnabled;
 
     /**
-     * @return Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+     * @return Whether `resilient VM creation` is enabled. Defaults to `false`.
      * 
-     * &gt; **Note:** `resilientVmCreationEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
      * 
      */
     public Output<Optional<Boolean>> resilientVmCreationEnabled() {
         return Codegen.optional(this.resilientVmCreationEnabled);
     }
     /**
-     * Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+     * Whether `resilient VM deletion` is enabled. Defaults to `false`.
      * 
-     * &gt; **Note:** `resilientVmDeletionEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
      * 
      */
     @Export(name="resilientVmDeletionEnabled", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> resilientVmDeletionEnabled;
 
     /**
-     * @return Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+     * @return Whether `resilient VM deletion` is enabled. Defaults to `false`.
      * 
-     * &gt; **Note:** `resilientVmDeletionEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
      * 
      */
     public Output<Optional<Boolean>> resilientVmDeletionEnabled() {
@@ -754,14 +772,18 @@ public class WindowsVirtualMachineScaleSet extends com.pulumi.resources.CustomRe
         return this.resourceGroupName;
     }
     /**
-     * A `rollingUpgradePolicy` block as defined below. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+     * A `rollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+     * 
+     * &gt; **Note:** `rollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
      * 
      */
     @Export(name="rollingUpgradePolicy", refs={WindowsVirtualMachineScaleSetRollingUpgradePolicy.class}, tree="[0]")
     private Output</* @Nullable */ WindowsVirtualMachineScaleSetRollingUpgradePolicy> rollingUpgradePolicy;
 
     /**
-     * @return A `rollingUpgradePolicy` block as defined below. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+     * @return A `rollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+     * 
+     * &gt; **Note:** `rollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
      * 
      */
     public Output<Optional<WindowsVirtualMachineScaleSetRollingUpgradePolicy>> rollingUpgradePolicy() {

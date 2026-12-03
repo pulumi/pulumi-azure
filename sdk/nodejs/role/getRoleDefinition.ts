@@ -95,10 +95,14 @@ export interface GetRoleDefinitionResult {
     readonly id: string;
     readonly name: string;
     /**
-     * A `permissions` block as documented below.
+     * A `permissions` block as defined below.
      */
     readonly permissions: outputs.role.GetRoleDefinitionPermission[];
     readonly roleDefinitionId: string;
+    /**
+     * The Azure Resource Manager ID for the resource.
+     */
+    readonly roleDefinitionResourceId: string;
     readonly scope?: string;
     /**
      * The Type of the Role.

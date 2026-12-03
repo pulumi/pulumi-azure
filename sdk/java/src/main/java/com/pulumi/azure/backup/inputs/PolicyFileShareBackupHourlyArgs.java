@@ -16,14 +16,14 @@ public final class PolicyFileShareBackupHourlyArgs extends com.pulumi.resources.
     public static final PolicyFileShareBackupHourlyArgs Empty = new PolicyFileShareBackupHourlyArgs();
 
     /**
-     * Specifies the interval at which backup needs to be triggered. Possible values are `4`, `6`, `8` and `12`.
+     * Specifies the interval at which backup needs to be triggered. Possible values are `1`, `2`, `4`, `6`, `8` and `12`.
      * 
      */
     @Import(name="interval", required=true)
     private Output<Integer> interval;
 
     /**
-     * @return Specifies the interval at which backup needs to be triggered. Possible values are `4`, `6`, `8` and `12`.
+     * @return Specifies the interval at which backup needs to be triggered. Possible values are `1`, `2`, `4`, `6`, `8` and `12`.
      * 
      */
     public Output<Integer> interval() {
@@ -46,14 +46,14 @@ public final class PolicyFileShareBackupHourlyArgs extends com.pulumi.resources.
     }
 
     /**
-     * Species the duration of the backup window in hours. Details could be found [here](https://learn.microsoft.com/en-us/azure/backup/backup-azure-files-faq#what-does-the-duration-attribute-in-azure-files-backup-policy-signify-).
+     * Species the duration of the backup window in hours. Details could be found [here](https://learn.microsoft.com/azure/backup/backup-azure-files-faq#what-does-the-duration-attribute-in-azure-files-backup-policy-signify-).
      * 
      */
     @Import(name="windowDuration", required=true)
     private Output<Integer> windowDuration;
 
     /**
-     * @return Species the duration of the backup window in hours. Details could be found [here](https://learn.microsoft.com/en-us/azure/backup/backup-azure-files-faq#what-does-the-duration-attribute-in-azure-files-backup-policy-signify-).
+     * @return Species the duration of the backup window in hours. Details could be found [here](https://learn.microsoft.com/azure/backup/backup-azure-files-faq#what-does-the-duration-attribute-in-azure-files-backup-policy-signify-).
      * 
      */
     public Output<Integer> windowDuration() {
@@ -87,7 +87,7 @@ public final class PolicyFileShareBackupHourlyArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param interval Specifies the interval at which backup needs to be triggered. Possible values are `4`, `6`, `8` and `12`.
+         * @param interval Specifies the interval at which backup needs to be triggered. Possible values are `1`, `2`, `4`, `6`, `8` and `12`.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class PolicyFileShareBackupHourlyArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param interval Specifies the interval at which backup needs to be triggered. Possible values are `4`, `6`, `8` and `12`.
+         * @param interval Specifies the interval at which backup needs to be triggered. Possible values are `1`, `2`, `4`, `6`, `8` and `12`.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class PolicyFileShareBackupHourlyArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param windowDuration Species the duration of the backup window in hours. Details could be found [here](https://learn.microsoft.com/en-us/azure/backup/backup-azure-files-faq#what-does-the-duration-attribute-in-azure-files-backup-policy-signify-).
+         * @param windowDuration Species the duration of the backup window in hours. Details could be found [here](https://learn.microsoft.com/azure/backup/backup-azure-files-faq#what-does-the-duration-attribute-in-azure-files-backup-policy-signify-).
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class PolicyFileShareBackupHourlyArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param windowDuration Species the duration of the backup window in hours. Details could be found [here](https://learn.microsoft.com/en-us/azure/backup/backup-azure-files-faq#what-does-the-duration-attribute-in-azure-files-backup-policy-signify-).
+         * @param windowDuration Species the duration of the backup window in hours. Details could be found [here](https://learn.microsoft.com/azure/backup/backup-azure-files-faq#what-does-the-duration-attribute-in-azure-files-backup-policy-signify-).
          * 
          * @return builder
          * 

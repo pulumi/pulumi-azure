@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,8 +23,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/mssql"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/mssql"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -76,11 +76,11 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/authorization"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/keyvault"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/mssql"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/storage"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/authorization"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/keyvault"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/mssql"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/storage"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -213,7 +213,7 @@ import (
 // <!-- This section is generated, changes will be overwritten -->
 // This resource uses the following Azure API Providers:
 //
-// * `Microsoft.Sql` - 2023-08-01-preview
+// * `Microsoft.Sql` - 2025-01-01
 //
 // ## Import
 //
@@ -244,14 +244,14 @@ type Database struct {
 	// > **Note:** Geo Replicated and Failover databases must have the same `enclaveType`.
 	//
 	// > **Note:** The default value for the `enclaveType` field is unset not `Default`.
-	EnclaveType pulumi.StringOutput `pulumi:"enclaveType"`
+	EnclaveType pulumi.StringPtrOutput `pulumi:"enclaveType"`
 	// A boolean that specifies if the Geo Backup Policy is enabled. Defaults to `true`.
 	//
 	// > **Note:** `geoBackupEnabled` is only applicable for DataWarehouse SKUs (DW*). This setting is ignored for all other SKUs.
 	GeoBackupEnabled pulumi.BoolPtrOutput `pulumi:"geoBackupEnabled"`
 	// An `identity` block as defined below.
 	Identity DatabaseIdentityPtrOutput `pulumi:"identity"`
-	// A `import` block as documented below. Mutually exclusive with `createMode`.
+	// A `import` block as defined below. Mutually exclusive with `createMode`.
 	Import DatabaseImportPtrOutput `pulumi:"import"`
 	// A boolean that specifies if this is a ledger database. Defaults to `false`. Changing this forces a new resource to be created.
 	LedgerEnabled pulumi.BoolOutput `pulumi:"ledgerEnabled"`
@@ -305,7 +305,7 @@ type Database struct {
 	StorageAccountType pulumi.StringPtrOutput `pulumi:"storageAccountType"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields documented below.
+	// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields defined below.
 	ThreatDetectionPolicy DatabaseThreatDetectionPolicyOutput `pulumi:"threatDetectionPolicy"`
 	// If set to true, Transparent Data Encryption will be enabled on the database. Defaults to `true`.
 	//
@@ -388,7 +388,7 @@ type databaseState struct {
 	GeoBackupEnabled *bool `pulumi:"geoBackupEnabled"`
 	// An `identity` block as defined below.
 	Identity *DatabaseIdentity `pulumi:"identity"`
-	// A `import` block as documented below. Mutually exclusive with `createMode`.
+	// A `import` block as defined below. Mutually exclusive with `createMode`.
 	Import *DatabaseImport `pulumi:"import"`
 	// A boolean that specifies if this is a ledger database. Defaults to `false`. Changing this forces a new resource to be created.
 	LedgerEnabled *bool `pulumi:"ledgerEnabled"`
@@ -442,7 +442,7 @@ type databaseState struct {
 	StorageAccountType *string `pulumi:"storageAccountType"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields documented below.
+	// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields defined below.
 	ThreatDetectionPolicy *DatabaseThreatDetectionPolicy `pulumi:"threatDetectionPolicy"`
 	// If set to true, Transparent Data Encryption will be enabled on the database. Defaults to `true`.
 	//
@@ -487,7 +487,7 @@ type DatabaseState struct {
 	GeoBackupEnabled pulumi.BoolPtrInput
 	// An `identity` block as defined below.
 	Identity DatabaseIdentityPtrInput
-	// A `import` block as documented below. Mutually exclusive with `createMode`.
+	// A `import` block as defined below. Mutually exclusive with `createMode`.
 	Import DatabaseImportPtrInput
 	// A boolean that specifies if this is a ledger database. Defaults to `false`. Changing this forces a new resource to be created.
 	LedgerEnabled pulumi.BoolPtrInput
@@ -541,7 +541,7 @@ type DatabaseState struct {
 	StorageAccountType pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
-	// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields documented below.
+	// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields defined below.
 	ThreatDetectionPolicy DatabaseThreatDetectionPolicyPtrInput
 	// If set to true, Transparent Data Encryption will be enabled on the database. Defaults to `true`.
 	//
@@ -596,7 +596,7 @@ type databaseArgs struct {
 	GeoBackupEnabled *bool `pulumi:"geoBackupEnabled"`
 	// An `identity` block as defined below.
 	Identity *DatabaseIdentity `pulumi:"identity"`
-	// A `import` block as documented below. Mutually exclusive with `createMode`.
+	// A `import` block as defined below. Mutually exclusive with `createMode`.
 	Import *DatabaseImport `pulumi:"import"`
 	// A boolean that specifies if this is a ledger database. Defaults to `false`. Changing this forces a new resource to be created.
 	LedgerEnabled *bool `pulumi:"ledgerEnabled"`
@@ -650,7 +650,7 @@ type databaseArgs struct {
 	StorageAccountType *string `pulumi:"storageAccountType"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields documented below.
+	// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields defined below.
 	ThreatDetectionPolicy *DatabaseThreatDetectionPolicy `pulumi:"threatDetectionPolicy"`
 	// If set to true, Transparent Data Encryption will be enabled on the database. Defaults to `true`.
 	//
@@ -696,7 +696,7 @@ type DatabaseArgs struct {
 	GeoBackupEnabled pulumi.BoolPtrInput
 	// An `identity` block as defined below.
 	Identity DatabaseIdentityPtrInput
-	// A `import` block as documented below. Mutually exclusive with `createMode`.
+	// A `import` block as defined below. Mutually exclusive with `createMode`.
 	Import DatabaseImportPtrInput
 	// A boolean that specifies if this is a ledger database. Defaults to `false`. Changing this forces a new resource to be created.
 	LedgerEnabled pulumi.BoolPtrInput
@@ -750,7 +750,7 @@ type DatabaseArgs struct {
 	StorageAccountType pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
-	// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields documented below.
+	// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields defined below.
 	ThreatDetectionPolicy DatabaseThreatDetectionPolicyPtrInput
 	// If set to true, Transparent Data Encryption will be enabled on the database. Defaults to `true`.
 	//
@@ -889,8 +889,8 @@ func (o DatabaseOutput) ElasticPoolId() pulumi.StringPtrOutput {
 // > **Note:** Geo Replicated and Failover databases must have the same `enclaveType`.
 //
 // > **Note:** The default value for the `enclaveType` field is unset not `Default`.
-func (o DatabaseOutput) EnclaveType() pulumi.StringOutput {
-	return o.ApplyT(func(v *Database) pulumi.StringOutput { return v.EnclaveType }).(pulumi.StringOutput)
+func (o DatabaseOutput) EnclaveType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Database) pulumi.StringPtrOutput { return v.EnclaveType }).(pulumi.StringPtrOutput)
 }
 
 // A boolean that specifies if the Geo Backup Policy is enabled. Defaults to `true`.
@@ -905,7 +905,7 @@ func (o DatabaseOutput) Identity() DatabaseIdentityPtrOutput {
 	return o.ApplyT(func(v *Database) DatabaseIdentityPtrOutput { return v.Identity }).(DatabaseIdentityPtrOutput)
 }
 
-// A `import` block as documented below. Mutually exclusive with `createMode`.
+// A `import` block as defined below. Mutually exclusive with `createMode`.
 func (o DatabaseOutput) Import() DatabaseImportPtrOutput {
 	return o.ApplyT(func(v *Database) DatabaseImportPtrOutput { return v.Import }).(DatabaseImportPtrOutput)
 }
@@ -1025,7 +1025,7 @@ func (o DatabaseOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Database) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields documented below.
+// Threat detection policy configuration. The `threatDetectionPolicy` block supports fields defined below.
 func (o DatabaseOutput) ThreatDetectionPolicy() DatabaseThreatDetectionPolicyOutput {
 	return o.ApplyT(func(v *Database) DatabaseThreatDetectionPolicyOutput { return v.ThreatDetectionPolicy }).(DatabaseThreatDetectionPolicyOutput)
 }

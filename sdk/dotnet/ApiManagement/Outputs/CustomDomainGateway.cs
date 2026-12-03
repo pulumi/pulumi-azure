@@ -21,7 +21,13 @@ namespace Pulumi.Azure.ApiManagement.Outputs
         /// The password associated with the certificate provided above.
         /// </summary>
         public readonly string? CertificatePassword;
+        /// <summary>
+        /// The source of the certificate.
+        /// </summary>
         public readonly string? CertificateSource;
+        /// <summary>
+        /// The status of the certificate.
+        /// </summary>
         public readonly string? CertificateStatus;
         /// <summary>
         /// Is the certificate associated with this Hostname the Default SSL Certificate? This is used when an SNI header isn't specified by a client. Defaults to `False`.
@@ -32,12 +38,10 @@ namespace Pulumi.Azure.ApiManagement.Outputs
         /// The Hostname to use for the API Proxy Endpoint.
         /// </summary>
         public readonly string HostName;
-        public readonly string? KeyVaultCertificateId;
         /// <summary>
-        /// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
+        /// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
         /// </summary>
-        [Obsolete(@"`KeyVaultId` has been deprecated in favour of `KeyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider")]
-        public readonly string? KeyVaultId;
+        public readonly string? KeyVaultCertificateId;
         /// <summary>
         /// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `False`.
         /// </summary>
@@ -69,8 +73,6 @@ namespace Pulumi.Azure.ApiManagement.Outputs
 
             string? keyVaultCertificateId,
 
-            string? keyVaultId,
-
             bool? negotiateClientCertificate,
 
             string? sslKeyvaultIdentityClientId,
@@ -87,9 +89,6 @@ namespace Pulumi.Azure.ApiManagement.Outputs
             Expiry = expiry;
             HostName = hostName;
             KeyVaultCertificateId = keyVaultCertificateId;
-#pragma warning disable CS0618
-            KeyVaultId = keyVaultId;
-#pragma warning restore CS0618
             NegotiateClientCertificate = negotiateClientCertificate;
             SslKeyvaultIdentityClientId = sslKeyvaultIdentityClientId;
             Subject = subject;

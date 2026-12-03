@@ -49,7 +49,7 @@ namespace Pulumi.Azure.AppService.Inputs
         public Input<string>? DockerRegistryUsername { get; set; }
 
         /// <summary>
-        /// The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0` and `10.0`.
+        /// The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
         /// </summary>
         [Input("dotnetVersion")]
         public Input<string>? DotnetVersion { get; set; }
@@ -83,7 +83,7 @@ namespace Pulumi.Azure.AppService.Inputs
         public Input<string>? JavaVersion { get; set; }
 
         /// <summary>
-        /// The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts` and `24-lts`. This property conflicts with `JavaVersion`.
+        /// The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts`, `24-lts` and `26`. This property conflicts with `JavaVersion`.
         /// 
         /// &gt; **Note:** 10.x versions have been/are being deprecated so may cease to work for new resources in the future and may be removed from the provider.
         /// </summary>
@@ -91,7 +91,7 @@ namespace Pulumi.Azure.AppService.Inputs
         public Input<string>? NodeVersion { get; set; }
 
         /// <summary>
-        /// The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3` and `8.4`.
+        /// The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3`, `8.4` and `8.5`.
         /// 
         /// &gt; **Note:** version `7.4` is deprecated and will be removed from the provider in a future version.
         /// </summary>
@@ -103,13 +103,6 @@ namespace Pulumi.Azure.AppService.Inputs
         /// </summary>
         [Input("pythonVersion")]
         public Input<string>? PythonVersion { get; set; }
-
-        /// <summary>
-        /// The version of Ruby to run. Possible values include `2.6` and `2.7`.
-        /// </summary>
-        [Input("rubyVersion")]
-        [Obsolete(@"`site_config.application_stack.ruby_version` has been deprecated and will be removed in v5.0 of the AzureRM provider")]
-        public Input<string>? RubyVersion { get; set; }
 
         public LinuxWebAppSlotSiteConfigApplicationStackGetArgs()
         {

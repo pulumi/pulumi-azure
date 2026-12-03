@@ -262,10 +262,14 @@ namespace Pulumi.Azure.Authorization
         public readonly string Id;
         public readonly string Name;
         /// <summary>
-        /// A `Permissions` block as documented below.
+        /// A `Permissions` block as defined below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRoleDefinitionPermissionResult> Permissions;
         public readonly string RoleDefinitionId;
+        /// <summary>
+        /// The Azure Resource Manager ID for the resource.
+        /// </summary>
+        public readonly string RoleDefinitionResourceId;
         public readonly string? Scope;
         /// <summary>
         /// The Type of the Role.
@@ -286,6 +290,8 @@ namespace Pulumi.Azure.Authorization
 
             string roleDefinitionId,
 
+            string roleDefinitionResourceId,
+
             string? scope,
 
             string type)
@@ -296,6 +302,7 @@ namespace Pulumi.Azure.Authorization
             Name = name;
             Permissions = permissions;
             RoleDefinitionId = roleDefinitionId;
+            RoleDefinitionResourceId = roleDefinitionResourceId;
             Scope = scope;
             Type = type;
         }

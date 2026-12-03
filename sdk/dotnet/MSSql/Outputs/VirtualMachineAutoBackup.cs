@@ -13,14 +13,12 @@ namespace Pulumi.Azure.MSSql.Outputs
     [OutputType]
     public sealed class VirtualMachineAutoBackup
     {
-        [Obsolete(@"`EncryptionEnabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Encryption is enabled when `EncryptionPassword` is set; otherwise disabled.")]
-        public readonly bool? EncryptionEnabled;
         /// <summary>
         /// Encryption password to use. Setting a password will enable encryption.
         /// </summary>
         public readonly string? EncryptionPassword;
         /// <summary>
-        /// A `ManualSchedule` block as documented below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
+        /// A `ManualSchedule` block as defined below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
         /// </summary>
         public readonly Outputs.VirtualMachineAutoBackupManualSchedule? ManualSchedule;
         /// <summary>
@@ -42,8 +40,6 @@ namespace Pulumi.Azure.MSSql.Outputs
 
         [OutputConstructor]
         private VirtualMachineAutoBackup(
-            bool? encryptionEnabled,
-
             string? encryptionPassword,
 
             Outputs.VirtualMachineAutoBackupManualSchedule? manualSchedule,
@@ -56,9 +52,6 @@ namespace Pulumi.Azure.MSSql.Outputs
 
             bool? systemDatabasesBackupEnabled)
         {
-#pragma warning disable CS0618
-            EncryptionEnabled = encryptionEnabled;
-#pragma warning restore CS0618
             EncryptionPassword = encryptionPassword;
             ManualSchedule = manualSchedule;
             RetentionPeriodInDays = retentionPeriodInDays;

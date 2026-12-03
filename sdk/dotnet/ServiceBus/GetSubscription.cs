@@ -42,7 +42,7 @@ namespace Pulumi.Azure.ServiceBus
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.ServiceBus` - 2024-01-01
+        /// * `Microsoft.ServiceBus` - 2026-01-01
         /// </summary>
         public static Task<GetSubscriptionResult> InvokeAsync(GetSubscriptionArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSubscriptionResult>("azure:servicebus/getSubscription:getSubscription", args ?? new GetSubscriptionArgs(), options.WithDefaults());
@@ -78,7 +78,7 @@ namespace Pulumi.Azure.ServiceBus
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.ServiceBus` - 2024-01-01
+        /// * `Microsoft.ServiceBus` - 2026-01-01
         /// </summary>
         public static Output<GetSubscriptionResult> Invoke(GetSubscriptionInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetSubscriptionResult>("azure:servicebus/getSubscription:getSubscription", args ?? new GetSubscriptionInvokeArgs(), options.WithDefaults());
@@ -114,7 +114,7 @@ namespace Pulumi.Azure.ServiceBus
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.ServiceBus` - 2024-01-01
+        /// * `Microsoft.ServiceBus` - 2026-01-01
         /// </summary>
         public static Output<GetSubscriptionResult> Invoke(GetSubscriptionInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetSubscriptionResult>("azure:servicebus/getSubscription:getSubscription", args ?? new GetSubscriptionInvokeArgs(), options.WithDefaults());
@@ -129,23 +129,11 @@ namespace Pulumi.Azure.ServiceBus
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
 
-        [Input("namespaceName")]
-        [Obsolete(@"`NamespaceName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
-        public string? NamespaceName { get; set; }
-
-        [Input("resourceGroupName")]
-        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
-        public string? ResourceGroupName { get; set; }
-
         /// <summary>
         /// The ID of the ServiceBus Topic where the Service Bus Subscription exists.
         /// </summary>
-        [Input("topicId")]
-        public string? TopicId { get; set; }
-
-        [Input("topicName")]
-        [Obsolete(@"`TopicName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
-        public string? TopicName { get; set; }
+        [Input("topicId", required: true)]
+        public string TopicId { get; set; } = null!;
 
         public GetSubscriptionArgs()
         {
@@ -161,23 +149,11 @@ namespace Pulumi.Azure.ServiceBus
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
-        [Input("namespaceName")]
-        [Obsolete(@"`NamespaceName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
-        public Input<string>? NamespaceName { get; set; }
-
-        [Input("resourceGroupName")]
-        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
-        public Input<string>? ResourceGroupName { get; set; }
-
         /// <summary>
         /// The ID of the ServiceBus Topic where the Service Bus Subscription exists.
         /// </summary>
-        [Input("topicId")]
-        public Input<string>? TopicId { get; set; }
-
-        [Input("topicName")]
-        [Obsolete(@"`TopicName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
-        public Input<string>? TopicName { get; set; }
+        [Input("topicId", required: true)]
+        public Input<string> TopicId { get; set; } = null!;
 
         public GetSubscriptionInvokeArgs()
         {
@@ -209,7 +185,6 @@ namespace Pulumi.Azure.ServiceBus
         /// The Default message timespan to live. This is the duration after which the message expires, starting from when the message is sent to Service Bus. This is the default value used when TimeToLive is not set on a message itself.
         /// </summary>
         public readonly string DefaultMessageTtl;
-        public readonly bool EnableBatchedOperations;
         /// <summary>
         /// The name of a Queue or Topic to automatically forward Dead Letter messages to.
         /// </summary>
@@ -231,17 +206,11 @@ namespace Pulumi.Azure.ServiceBus
         /// </summary>
         public readonly int MaxDeliveryCount;
         public readonly string Name;
-        [Obsolete(@"`NamespaceName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
-        public readonly string? NamespaceName;
         /// <summary>
         /// Whether this ServiceBus Subscription supports session.
         /// </summary>
         public readonly bool RequiresSession;
-        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
-        public readonly string? ResourceGroupName;
-        public readonly string? TopicId;
-        [Obsolete(@"`TopicName` will be removed in favour of the property `TopicId` in version 5.0 of the AzureRM Provider.")]
-        public readonly string? TopicName;
+        public readonly string TopicId;
 
         [OutputConstructor]
         private GetSubscriptionResult(
@@ -255,8 +224,6 @@ namespace Pulumi.Azure.ServiceBus
 
             string defaultMessageTtl,
 
-            bool enableBatchedOperations,
-
             string forwardDeadLetteredMessagesTo,
 
             string forwardTo,
@@ -269,39 +236,23 @@ namespace Pulumi.Azure.ServiceBus
 
             string name,
 
-            string? namespaceName,
-
             bool requiresSession,
 
-            string? resourceGroupName,
-
-            string? topicId,
-
-            string? topicName)
+            string topicId)
         {
             AutoDeleteOnIdle = autoDeleteOnIdle;
             BatchedOperationsEnabled = batchedOperationsEnabled;
             DeadLetteringOnFilterEvaluationError = deadLetteringOnFilterEvaluationError;
             DeadLetteringOnMessageExpiration = deadLetteringOnMessageExpiration;
             DefaultMessageTtl = defaultMessageTtl;
-            EnableBatchedOperations = enableBatchedOperations;
             ForwardDeadLetteredMessagesTo = forwardDeadLetteredMessagesTo;
             ForwardTo = forwardTo;
             Id = id;
             LockDuration = lockDuration;
             MaxDeliveryCount = maxDeliveryCount;
             Name = name;
-#pragma warning disable CS0618
-            NamespaceName = namespaceName;
-#pragma warning restore CS0618
             RequiresSession = requiresSession;
-#pragma warning disable CS0618
-            ResourceGroupName = resourceGroupName;
-#pragma warning restore CS0618
             TopicId = topicId;
-#pragma warning disable CS0618
-            TopicName = topicName;
-#pragma warning restore CS0618
         }
     }
 }

@@ -34,12 +34,6 @@ public final class FrontdoorCustomDomainTls {
      */
     private @Nullable FrontdoorCustomDomainTlsCipherSuite cipherSuite;
     /**
-     * @deprecated `minimumTlsVersion` has been deprecated in favour of `minimumVersion` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    private @Nullable String minimumTlsVersion;
-    /**
      * @return TLS protocol version that will be used for HTTPS. The only possible value is `TLS12`. Defaults to `TLS12`.
      * 
      */
@@ -74,14 +68,6 @@ public final class FrontdoorCustomDomainTls {
         return Optional.ofNullable(this.cipherSuite);
     }
     /**
-     * @deprecated `minimumTlsVersion` has been deprecated in favour of `minimumVersion` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    public Optional<String> minimumTlsVersion() {
-        return Optional.ofNullable(this.minimumTlsVersion);
-    }
-    /**
      * @return TLS protocol version that will be used for HTTPS. The only possible value is `TLS12`. Defaults to `TLS12`.
      * 
      */
@@ -101,7 +87,6 @@ public final class FrontdoorCustomDomainTls {
         private @Nullable String cdnFrontdoorSecretId;
         private @Nullable String certificateType;
         private @Nullable FrontdoorCustomDomainTlsCipherSuite cipherSuite;
-        private @Nullable String minimumTlsVersion;
         private @Nullable String minimumVersion;
         public Builder() {}
         public Builder(FrontdoorCustomDomainTls defaults) {
@@ -109,7 +94,6 @@ public final class FrontdoorCustomDomainTls {
     	      this.cdnFrontdoorSecretId = defaults.cdnFrontdoorSecretId;
     	      this.certificateType = defaults.certificateType;
     	      this.cipherSuite = defaults.cipherSuite;
-    	      this.minimumTlsVersion = defaults.minimumTlsVersion;
     	      this.minimumVersion = defaults.minimumVersion;
         }
 
@@ -132,12 +116,6 @@ public final class FrontdoorCustomDomainTls {
             return this;
         }
         @CustomType.Setter
-        public Builder minimumTlsVersion(@Nullable String minimumTlsVersion) {
-
-            this.minimumTlsVersion = minimumTlsVersion;
-            return this;
-        }
-        @CustomType.Setter
         public Builder minimumVersion(@Nullable String minimumVersion) {
 
             this.minimumVersion = minimumVersion;
@@ -148,7 +126,6 @@ public final class FrontdoorCustomDomainTls {
             _resultValue.cdnFrontdoorSecretId = cdnFrontdoorSecretId;
             _resultValue.certificateType = certificateType;
             _resultValue.cipherSuite = cipherSuite;
-            _resultValue.minimumTlsVersion = minimumTlsVersion;
             _resultValue.minimumVersion = minimumVersion;
             return _resultValue;
         }

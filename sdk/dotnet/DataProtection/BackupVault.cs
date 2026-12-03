@@ -59,6 +59,12 @@ namespace Pulumi.Azure.DataProtection
     public partial class BackupVault : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Whether to enable Azure Monitor alerts for all job failures.
+        /// </summary>
+        [Output("alertsForAllJobFailuresEnabled")]
+        public Output<bool> AlertsForAllJobFailuresEnabled { get; private set; } = null!;
+
+        /// <summary>
         /// Whether to enable cross-region restore for the Backup Vault.
         /// 
         /// &gt; **Note:** The `CrossRegionRestoreEnabled` can only be specified when `Redundancy` is specified for `GeoRedundant`. Once `CrossRegionRestoreEnabled` is enabled, it cannot be disabled.
@@ -67,9 +73,7 @@ namespace Pulumi.Azure.DataProtection
         public Output<bool?> CrossRegionRestoreEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-        /// 
-        /// &gt; **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+        /// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
         /// </summary>
         [Output("datastoreType")]
         public Output<string> DatastoreType { get; private set; } = null!;
@@ -179,6 +183,12 @@ namespace Pulumi.Azure.DataProtection
     public sealed class BackupVaultArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Whether to enable Azure Monitor alerts for all job failures.
+        /// </summary>
+        [Input("alertsForAllJobFailuresEnabled")]
+        public Input<bool>? AlertsForAllJobFailuresEnabled { get; set; }
+
+        /// <summary>
         /// Whether to enable cross-region restore for the Backup Vault.
         /// 
         /// &gt; **Note:** The `CrossRegionRestoreEnabled` can only be specified when `Redundancy` is specified for `GeoRedundant`. Once `CrossRegionRestoreEnabled` is enabled, it cannot be disabled.
@@ -187,9 +197,7 @@ namespace Pulumi.Azure.DataProtection
         public Input<bool>? CrossRegionRestoreEnabled { get; set; }
 
         /// <summary>
-        /// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-        /// 
-        /// &gt; **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+        /// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
         /// </summary>
         [Input("datastoreType", required: true)]
         public Input<string> DatastoreType { get; set; } = null!;
@@ -267,6 +275,12 @@ namespace Pulumi.Azure.DataProtection
     public sealed class BackupVaultState : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Whether to enable Azure Monitor alerts for all job failures.
+        /// </summary>
+        [Input("alertsForAllJobFailuresEnabled")]
+        public Input<bool>? AlertsForAllJobFailuresEnabled { get; set; }
+
+        /// <summary>
         /// Whether to enable cross-region restore for the Backup Vault.
         /// 
         /// &gt; **Note:** The `CrossRegionRestoreEnabled` can only be specified when `Redundancy` is specified for `GeoRedundant`. Once `CrossRegionRestoreEnabled` is enabled, it cannot be disabled.
@@ -275,9 +289,7 @@ namespace Pulumi.Azure.DataProtection
         public Input<bool>? CrossRegionRestoreEnabled { get; set; }
 
         /// <summary>
-        /// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-        /// 
-        /// &gt; **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+        /// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
         /// </summary>
         [Input("datastoreType")]
         public Input<string>? DatastoreType { get; set; }

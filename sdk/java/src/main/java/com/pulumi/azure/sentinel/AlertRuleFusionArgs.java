@@ -65,23 +65,6 @@ public final class AlertRuleFusionArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * @deprecated the `name` is deprecated and will be removed in v5.0 version of the provider.
-     * 
-     */
-    @Deprecated
-    @Import(name="name")
-    private @Nullable Output<String> name;
-
-    /**
-     * @deprecated the `name` is deprecated and will be removed in v5.0 version of the provider.
-     * 
-     */
-    @Deprecated
-    public Optional<Output<String>> name() {
-        return Optional.ofNullable(this.name);
-    }
-
-    /**
      * One or more `source` blocks as defined below.
      * 
      */
@@ -102,7 +85,6 @@ public final class AlertRuleFusionArgs extends com.pulumi.resources.ResourceArgs
         this.alertRuleTemplateGuid = $.alertRuleTemplateGuid;
         this.enabled = $.enabled;
         this.logAnalyticsWorkspaceId = $.logAnalyticsWorkspaceId;
-        this.name = $.name;
         this.sources = $.sources;
     }
 
@@ -185,29 +167,6 @@ public final class AlertRuleFusionArgs extends com.pulumi.resources.ResourceArgs
          */
         public Builder logAnalyticsWorkspaceId(String logAnalyticsWorkspaceId) {
             return logAnalyticsWorkspaceId(Output.of(logAnalyticsWorkspaceId));
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated the `name` is deprecated and will be removed in v5.0 version of the provider.
-         * 
-         */
-        @Deprecated
-        public Builder name(@Nullable Output<String> name) {
-            $.name = name;
-            return this;
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated the `name` is deprecated and will be removed in v5.0 version of the provider.
-         * 
-         */
-        @Deprecated
-        public Builder name(String name) {
-            return name(Output.of(name));
         }
 
         /**

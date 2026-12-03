@@ -18,10 +18,6 @@ namespace Pulumi.Azure.Inputs
         [Input("detachImplicitDataDiskOnDeletion")]
         public Input<bool>? DetachImplicitDataDiskOnDeletion { get; set; }
 
-        [Input("gracefulShutdown")]
-        [Obsolete(@"'graceful_shutdown' has been deprecated and will be removed from v5.0 of the AzureRM provider.")]
-        public Input<bool>? GracefulShutdown { get; set; }
-
         [Input("skipShutdownAndForceDelete")]
         public Input<bool>? SkipShutdownAndForceDelete { get; set; }
 

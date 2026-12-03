@@ -27,7 +27,7 @@ namespace Pulumi.Azure.KeyVault
         /// {
         ///     var example = Azure.KeyVault.GetSecrets.Invoke(new()
         ///     {
-        ///         KeyVaultId = existing.Id,
+        ///         KeyVaultId = exampleAzurermKeyVault.Id,
         ///     });
         /// 
         ///     var exampleGetSecret = Std.Toset.Invoke(new()
@@ -41,7 +41,7 @@ namespace Pulumi.Azure.KeyVault
         ///         return Azure.KeyVault.GetSecret.Invoke(new()
         ///         {
         ///             Name = __key.ToString(System.Globalization.CultureInfo.InvariantCulture),
-        ///             KeyVaultId = existing.Id,
+        ///             KeyVaultId = exampleAzurermKeyVault.Id,
         ///         });
         ///     }));
         /// 
@@ -67,7 +67,7 @@ namespace Pulumi.Azure.KeyVault
         /// {
         ///     var example = Azure.KeyVault.GetSecrets.Invoke(new()
         ///     {
-        ///         KeyVaultId = existing.Id,
+        ///         KeyVaultId = exampleAzurermKeyVault.Id,
         ///     });
         /// 
         ///     var exampleGetSecret = Std.Toset.Invoke(new()
@@ -81,7 +81,7 @@ namespace Pulumi.Azure.KeyVault
         ///         return Azure.KeyVault.GetSecret.Invoke(new()
         ///         {
         ///             Name = __key.ToString(System.Globalization.CultureInfo.InvariantCulture),
-        ///             KeyVaultId = existing.Id,
+        ///             KeyVaultId = exampleAzurermKeyVault.Id,
         ///         });
         ///     }));
         /// 
@@ -107,7 +107,7 @@ namespace Pulumi.Azure.KeyVault
         /// {
         ///     var example = Azure.KeyVault.GetSecrets.Invoke(new()
         ///     {
-        ///         KeyVaultId = existing.Id,
+        ///         KeyVaultId = exampleAzurermKeyVault.Id,
         ///     });
         /// 
         ///     var exampleGetSecret = Std.Toset.Invoke(new()
@@ -121,7 +121,7 @@ namespace Pulumi.Azure.KeyVault
         ///         return Azure.KeyVault.GetSecret.Invoke(new()
         ///         {
         ///             Name = __key.ToString(System.Globalization.CultureInfo.InvariantCulture),
-        ///             KeyVaultId = existing.Id,
+        ///             KeyVaultId = exampleAzurermKeyVault.Id,
         ///         });
         ///     }));
         /// 

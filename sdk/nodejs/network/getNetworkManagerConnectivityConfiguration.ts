@@ -16,7 +16,7 @@ import * as utilities from "../utilities";
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.network.getNetworkManagerConnectivityConfiguration({
- *     name: "existing",
+ *     name: "example-connectivity-configuration",
  *     networkManagerId: "TODO",
  * });
  * export const id = example.then(example => example.id);
@@ -27,7 +27,7 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  */
 export function getNetworkManagerConnectivityConfiguration(args: GetNetworkManagerConnectivityConfigurationArgs, opts?: pulumi.InvokeOptions): Promise<GetNetworkManagerConnectivityConfigurationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -108,7 +108,7 @@ export interface GetNetworkManagerConnectivityConfigurationResult {
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.network.getNetworkManagerConnectivityConfiguration({
- *     name: "existing",
+ *     name: "example-connectivity-configuration",
  *     networkManagerId: "TODO",
  * });
  * export const id = example.then(example => example.id);
@@ -119,7 +119,7 @@ export interface GetNetworkManagerConnectivityConfigurationResult {
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  */
 export function getNetworkManagerConnectivityConfigurationOutput(args: GetNetworkManagerConnectivityConfigurationOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetNetworkManagerConnectivityConfigurationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

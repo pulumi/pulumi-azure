@@ -19,7 +19,7 @@ public final class KubernetesFleetManagerArgs extends com.pulumi.resources.Resou
     public static final KubernetesFleetManagerArgs Empty = new KubernetesFleetManagerArgs();
 
     /**
-     * @deprecated The service team has indicated this field is now deprecated and not to be used, as such we are marking it as such and no longer sending it to the API, please see url: https://learn.microsoft.com/en-us/azure/kubernetes-fleet/architectural-overview
+     * @deprecated The service team has indicated this field is now deprecated and not to be used, as such we are marking it as such and no longer sending it to the API, please see url: https://learn.microsoft.com/azure/kubernetes-fleet/architectural-overview
      * 
      */
     @Deprecated
@@ -27,7 +27,7 @@ public final class KubernetesFleetManagerArgs extends com.pulumi.resources.Resou
     private @Nullable Output<KubernetesFleetManagerHubProfileArgs> hubProfile;
 
     /**
-     * @deprecated The service team has indicated this field is now deprecated and not to be used, as such we are marking it as such and no longer sending it to the API, please see url: https://learn.microsoft.com/en-us/azure/kubernetes-fleet/architectural-overview
+     * @deprecated The service team has indicated this field is now deprecated and not to be used, as such we are marking it as such and no longer sending it to the API, please see url: https://learn.microsoft.com/azure/kubernetes-fleet/architectural-overview
      * 
      */
     @Deprecated
@@ -126,7 +126,7 @@ public final class KubernetesFleetManagerArgs extends com.pulumi.resources.Resou
         /**
          * @return builder
          * 
-         * @deprecated The service team has indicated this field is now deprecated and not to be used, as such we are marking it as such and no longer sending it to the API, please see url: https://learn.microsoft.com/en-us/azure/kubernetes-fleet/architectural-overview
+         * @deprecated The service team has indicated this field is now deprecated and not to be used, as such we are marking it as such and no longer sending it to the API, please see url: https://learn.microsoft.com/azure/kubernetes-fleet/architectural-overview
          * 
          */
         @Deprecated
@@ -138,7 +138,7 @@ public final class KubernetesFleetManagerArgs extends com.pulumi.resources.Resou
         /**
          * @return builder
          * 
-         * @deprecated The service team has indicated this field is now deprecated and not to be used, as such we are marking it as such and no longer sending it to the API, please see url: https://learn.microsoft.com/en-us/azure/kubernetes-fleet/architectural-overview
+         * @deprecated The service team has indicated this field is now deprecated and not to be used, as such we are marking it as such and no longer sending it to the API, please see url: https://learn.microsoft.com/azure/kubernetes-fleet/architectural-overview
          * 
          */
         @Deprecated

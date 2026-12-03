@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,9 +20,9 @@ type Provider struct {
 
 	// The Azure DevOps Pipeline Service Connection ID.
 	AdoPipelineServiceConnectionId pulumi.StringPtrOutput `pulumi:"adoPipelineServiceConnectionId"`
-	// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+	// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
 	ClientCertificate pulumi.StringPtrOutput `pulumi:"clientCertificate"`
-	// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+	// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
 	ClientCertificatePassword pulumi.StringPtrOutput `pulumi:"clientCertificatePassword"`
 	// The path to the Client Certificate associated with the Service Principal for use when authenticating as a Service Principal using a Client Certificate.
 	ClientCertificatePath pulumi.StringPtrOutput `pulumi:"clientCertificatePath"`
@@ -75,11 +75,6 @@ func NewProvider(ctx *pulumi.Context,
 	if args.MetadataHost == nil {
 		if d := internal.GetEnvOrDefault(nil, nil, "ARM_METADATA_HOSTNAME"); d != nil {
 			args.MetadataHost = pulumi.StringPtr(d.(string))
-		}
-	}
-	if args.SkipProviderRegistration == nil {
-		if d := internal.GetEnvOrDefault(false, internal.ParseEnvBool, "ARM_SKIP_PROVIDER_REGISTRATION"); d != nil {
-			args.SkipProviderRegistration = pulumi.BoolPtr(d.(bool))
 		}
 	}
 	if args.StorageUseAzuread == nil {
@@ -159,9 +154,9 @@ type providerArgs struct {
 	// The Azure DevOps Pipeline Service Connection ID.
 	AdoPipelineServiceConnectionId *string  `pulumi:"adoPipelineServiceConnectionId"`
 	AuxiliaryTenantIds             []string `pulumi:"auxiliaryTenantIds"`
-	// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+	// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
 	ClientCertificate *string `pulumi:"clientCertificate"`
-	// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+	// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
 	ClientCertificatePassword *string `pulumi:"clientCertificatePassword"`
 	// The path to the Client Certificate associated with the Service Principal for use when authenticating as a Service Principal using a Client Certificate.
 	ClientCertificatePath *string `pulumi:"clientCertificatePath"`
@@ -177,8 +172,6 @@ type providerArgs struct {
 	DisableCorrelationRequestId *bool `pulumi:"disableCorrelationRequestId"`
 	// This will disable the Terraform Partner ID which is used if a custom `partnerId` isn't specified.
 	DisableTerraformPartnerId *bool `pulumi:"disableTerraformPartnerId"`
-	// Deprecated: This block has been deprecated and will be removed in version 5.0 of the AzureRM provider. Please use the `enhancedValidation` block inside the `features` block instead.
-	EnhancedValidation *ProviderEnhancedValidation `pulumi:"enhancedValidation"`
 	// The Cloud Environment which should be used. Possible values are public, usgovernment, and china. Defaults to public. Not used and should not be specified when `metadataHost` is specified.
 	Environment *string           `pulumi:"environment"`
 	Features    *ProviderFeatures `pulumi:"features"`
@@ -202,10 +195,6 @@ type providerArgs struct {
 	ResourceProviderRegistrations *string `pulumi:"resourceProviderRegistrations"`
 	// A list of Resource Providers to explicitly register for the subscription, in addition to those specified by the `resourceProviderRegistrations` property.
 	ResourceProvidersToRegisters []string `pulumi:"resourceProvidersToRegisters"`
-	// Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they're not already registered?
-	//
-	// Deprecated: This property is deprecated and will be removed in v5.0 of the AzureRM provider. Please use the `resourceProviderRegistrations` property instead.
-	SkipProviderRegistration *bool `pulumi:"skipProviderRegistration"`
 	// Should the AzureRM Provider use Azure AD Authentication when accessing the Storage Data Plane APIs?
 	StorageUseAzuread *bool `pulumi:"storageUseAzuread"`
 	// The Subscription ID which should be used.
@@ -218,7 +207,7 @@ type providerArgs struct {
 	UseCli *bool `pulumi:"useCli"`
 	// Allow Managed Service Identity to be used for Authentication.
 	UseMsi *bool `pulumi:"useMsi"`
-	// Allow OpenID Connect to be used for authentication
+	// Allow OpenID Connect to be used for authentication.
 	UseOidc *bool `pulumi:"useOidc"`
 }
 
@@ -227,9 +216,9 @@ type ProviderArgs struct {
 	// The Azure DevOps Pipeline Service Connection ID.
 	AdoPipelineServiceConnectionId pulumi.StringPtrInput
 	AuxiliaryTenantIds             pulumi.StringArrayInput
-	// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+	// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
 	ClientCertificate pulumi.StringPtrInput
-	// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+	// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
 	ClientCertificatePassword pulumi.StringPtrInput
 	// The path to the Client Certificate associated with the Service Principal for use when authenticating as a Service Principal using a Client Certificate.
 	ClientCertificatePath pulumi.StringPtrInput
@@ -245,8 +234,6 @@ type ProviderArgs struct {
 	DisableCorrelationRequestId pulumi.BoolPtrInput
 	// This will disable the Terraform Partner ID which is used if a custom `partnerId` isn't specified.
 	DisableTerraformPartnerId pulumi.BoolPtrInput
-	// Deprecated: This block has been deprecated and will be removed in version 5.0 of the AzureRM provider. Please use the `enhancedValidation` block inside the `features` block instead.
-	EnhancedValidation ProviderEnhancedValidationPtrInput
 	// The Cloud Environment which should be used. Possible values are public, usgovernment, and china. Defaults to public. Not used and should not be specified when `metadataHost` is specified.
 	Environment pulumi.StringPtrInput
 	Features    ProviderFeaturesPtrInput
@@ -270,10 +257,6 @@ type ProviderArgs struct {
 	ResourceProviderRegistrations pulumi.StringPtrInput
 	// A list of Resource Providers to explicitly register for the subscription, in addition to those specified by the `resourceProviderRegistrations` property.
 	ResourceProvidersToRegisters pulumi.StringArrayInput
-	// Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they're not already registered?
-	//
-	// Deprecated: This property is deprecated and will be removed in v5.0 of the AzureRM provider. Please use the `resourceProviderRegistrations` property instead.
-	SkipProviderRegistration pulumi.BoolPtrInput
 	// Should the AzureRM Provider use Azure AD Authentication when accessing the Storage Data Plane APIs?
 	StorageUseAzuread pulumi.BoolPtrInput
 	// The Subscription ID which should be used.
@@ -286,7 +269,7 @@ type ProviderArgs struct {
 	UseCli pulumi.BoolPtrInput
 	// Allow Managed Service Identity to be used for Authentication.
 	UseMsi pulumi.BoolPtrInput
-	// Allow OpenID Connect to be used for authentication
+	// Allow OpenID Connect to be used for authentication.
 	UseOidc pulumi.BoolPtrInput
 }
 
@@ -355,12 +338,12 @@ func (o ProviderOutput) AdoPipelineServiceConnectionId() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.AdoPipelineServiceConnectionId }).(pulumi.StringPtrOutput)
 }
 
-// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
 func (o ProviderOutput) ClientCertificate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.ClientCertificate }).(pulumi.StringPtrOutput)
 }
 
-// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
 func (o ProviderOutput) ClientCertificatePassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.ClientCertificatePassword }).(pulumi.StringPtrOutput)
 }

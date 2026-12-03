@@ -188,8 +188,8 @@ def get_server(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_azure as azure
 
-    example = azure.mssql.get_server(name="existingMsSqlServer",
-        resource_group_name="existingResGroup")
+    example = azure.mssql.get_server(name="example-mssql-server",
+        resource_group_name="example-resources")
     pulumi.export("id", example.id)
     ```
 
@@ -198,7 +198,7 @@ def get_server(name: Optional[_builtins.str] = None,
     <!-- This section is generated, changes will be overwritten -->
     This data source uses the following Azure API Providers:
 
-    * `Microsoft.Sql` - 2023-08-01-preview
+    * `Microsoft.Sql` - 2025-01-01
 
 
     :param _builtins.str name: The name of this Microsoft SQL Server.
@@ -235,8 +235,8 @@ def get_server_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     import pulumi
     import pulumi_azure as azure
 
-    example = azure.mssql.get_server(name="existingMsSqlServer",
-        resource_group_name="existingResGroup")
+    example = azure.mssql.get_server(name="example-mssql-server",
+        resource_group_name="example-resources")
     pulumi.export("id", example.id)
     ```
 
@@ -245,7 +245,7 @@ def get_server_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     <!-- This section is generated, changes will be overwritten -->
     This data source uses the following Azure API Providers:
 
-    * `Microsoft.Sql` - 2023-08-01-preview
+    * `Microsoft.Sql` - 2025-01-01
 
 
     :param _builtins.str name: The name of this Microsoft SQL Server.

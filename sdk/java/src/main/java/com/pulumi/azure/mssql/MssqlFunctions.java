@@ -91,7 +91,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetDatabaseResult> getDatabase(GetDatabaseArgs args) {
@@ -158,7 +158,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetDatabaseResult> getDatabasePlain(GetDatabasePlainArgs args) {
@@ -225,7 +225,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetDatabaseResult> getDatabase(GetDatabaseArgs args, InvokeOptions options) {
@@ -292,7 +292,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetDatabaseResult> getDatabase(GetDatabaseArgs args, InvokeOutputOptions options) {
@@ -359,7 +359,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetDatabaseResult> getDatabasePlain(GetDatabasePlainArgs args, InvokeOptions options) {
@@ -409,7 +409,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetElasticPoolResult> getElasticPool(GetElasticPoolArgs args) {
@@ -459,7 +459,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetElasticPoolResult> getElasticPoolPlain(GetElasticPoolPlainArgs args) {
@@ -509,7 +509,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetElasticPoolResult> getElasticPool(GetElasticPoolArgs args, InvokeOptions options) {
@@ -559,7 +559,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetElasticPoolResult> getElasticPool(GetElasticPoolArgs args, InvokeOutputOptions options) {
@@ -609,7 +609,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetElasticPoolResult> getElasticPoolPlain(GetElasticPoolPlainArgs args, InvokeOptions options) {
@@ -658,7 +658,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetFailoverGroupResult> getFailoverGroup(GetFailoverGroupArgs args) {
@@ -707,7 +707,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetFailoverGroupResult> getFailoverGroupPlain(GetFailoverGroupPlainArgs args) {
@@ -756,7 +756,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetFailoverGroupResult> getFailoverGroup(GetFailoverGroupArgs args, InvokeOptions options) {
@@ -805,7 +805,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetFailoverGroupResult> getFailoverGroup(GetFailoverGroupArgs args, InvokeOutputOptions options) {
@@ -854,7 +854,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetFailoverGroupResult> getFailoverGroupPlain(GetFailoverGroupPlainArgs args, InvokeOptions options) {
@@ -903,7 +903,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetManagedDatabaseResult> getManagedDatabase(GetManagedDatabaseArgs args) {
@@ -952,7 +952,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetManagedDatabaseResult> getManagedDatabasePlain(GetManagedDatabasePlainArgs args) {
@@ -1001,7 +1001,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetManagedDatabaseResult> getManagedDatabase(GetManagedDatabaseArgs args, InvokeOptions options) {
@@ -1050,7 +1050,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetManagedDatabaseResult> getManagedDatabase(GetManagedDatabaseArgs args, InvokeOutputOptions options) {
@@ -1099,7 +1099,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetManagedDatabaseResult> getManagedDatabasePlain(GetManagedDatabasePlainArgs args, InvokeOptions options) {
@@ -1147,7 +1147,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetManagedInstanceResult> getManagedInstance(GetManagedInstanceArgs args) {
@@ -1195,7 +1195,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetManagedInstanceResult> getManagedInstancePlain(GetManagedInstancePlainArgs args) {
@@ -1243,7 +1243,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetManagedInstanceResult> getManagedInstance(GetManagedInstanceArgs args, InvokeOptions options) {
@@ -1291,7 +1291,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetManagedInstanceResult> getManagedInstance(GetManagedInstanceArgs args, InvokeOutputOptions options) {
@@ -1339,7 +1339,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetManagedInstanceResult> getManagedInstancePlain(GetManagedInstancePlainArgs args, InvokeOptions options) {
@@ -1373,8 +1373,8 @@ public final class MssqlFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = MssqlFunctions.getServer(GetServerArgs.builder()
-     *             .name("existingMsSqlServer")
-     *             .resourceGroupName("existingResGroup")
+     *             .name("example-mssql-server")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1388,7 +1388,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetServerResult> getServer(GetServerArgs args) {
@@ -1422,8 +1422,8 @@ public final class MssqlFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = MssqlFunctions.getServer(GetServerArgs.builder()
-     *             .name("existingMsSqlServer")
-     *             .resourceGroupName("existingResGroup")
+     *             .name("example-mssql-server")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1437,7 +1437,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetServerResult> getServerPlain(GetServerPlainArgs args) {
@@ -1471,8 +1471,8 @@ public final class MssqlFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = MssqlFunctions.getServer(GetServerArgs.builder()
-     *             .name("existingMsSqlServer")
-     *             .resourceGroupName("existingResGroup")
+     *             .name("example-mssql-server")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1486,7 +1486,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetServerResult> getServer(GetServerArgs args, InvokeOptions options) {
@@ -1520,8 +1520,8 @@ public final class MssqlFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = MssqlFunctions.getServer(GetServerArgs.builder()
-     *             .name("existingMsSqlServer")
-     *             .resourceGroupName("existingResGroup")
+     *             .name("example-mssql-server")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1535,7 +1535,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static Output<GetServerResult> getServer(GetServerArgs args, InvokeOutputOptions options) {
@@ -1569,8 +1569,8 @@ public final class MssqlFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = MssqlFunctions.getServer(GetServerArgs.builder()
-     *             .name("existingMsSqlServer")
-     *             .resourceGroupName("existingResGroup")
+     *             .name("example-mssql-server")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1584,7 +1584,7 @@ public final class MssqlFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Sql` - 2023-08-01-preview
+     * * `Microsoft.Sql` - 2025-01-01
      * 
      */
     public static CompletableFuture<GetServerResult> getServerPlain(GetServerPlainArgs args, InvokeOptions options) {

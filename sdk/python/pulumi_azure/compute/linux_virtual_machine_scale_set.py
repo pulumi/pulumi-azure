@@ -31,6 +31,7 @@ class LinuxVirtualMachineScaleSetArgs:
                  admin_ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input['LinuxVirtualMachineScaleSetAdminSshKeyArgs']]]] = None,
                  automatic_instance_repair: pulumi.Input[Optional['LinuxVirtualMachineScaleSetAutomaticInstanceRepairArgs']] = None,
                  automatic_os_upgrade_policy: pulumi.Input[Optional['LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs']] = None,
+                 automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  boot_diagnostics: pulumi.Input[Optional['LinuxVirtualMachineScaleSetBootDiagnosticsArgs']] = None,
                  capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -96,8 +97,11 @@ class LinuxVirtualMachineScaleSetArgs:
                
                > **Note:** For more information about Automatic Instance Repair, please refer to the [product documentation](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-automatic-instance-repairs).
         :param pulumi.Input['LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs'] automatic_os_upgrade_policy: An `automatic_os_upgrade_policy` block as defined below. This can only be specified when `upgrade_mode` is set to either `Automatic` or `Rolling`.
+        :param pulumi.Input[_builtins.bool] automatic_zone_rebalancing_enabled: Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
         :param pulumi.Input['LinuxVirtualMachineScaleSetBootDiagnosticsArgs'] boot_diagnostics: A `boot_diagnostics` block as defined below.
-        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+               
+               > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
                
                > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
                
@@ -109,7 +113,7 @@ class LinuxVirtualMachineScaleSetArgs:
         :param pulumi.Input[Sequence[pulumi.Input['LinuxVirtualMachineScaleSetDataDiskArgs']]] data_disks: One or more `data_disk` blocks as defined below.
         :param pulumi.Input[_builtins.bool] disable_password_authentication: Should Password Authentication be disabled on this Virtual Machine Scale Set? Defaults to `true`.
                
-               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see here for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
                
                > **Note:** When a `admin_password` is specified `disable_password_authentication` must be set to `false`.
         :param pulumi.Input[_builtins.bool] do_not_run_extensions_on_overprovisioned_machines: Should Virtual Machine Extensions be run on Overprovisioned Virtual Machines in the Scale Set? Defaults to `false`.
@@ -145,13 +149,15 @@ class LinuxVirtualMachineScaleSetArgs:
                > **Note:** When `priority` is set to `Spot` an `eviction_policy` must be specified.
         :param pulumi.Input[_builtins.bool] provision_vm_agent: Should the Azure VM Agent be provisioned on each Virtual Machine in the Scale Set? Defaults to `true`. Changing this value forces a new resource to be created.
         :param pulumi.Input[_builtins.str] proximity_placement_group_id: The ID of the Proximity Placement Group in which the Virtual Machine Scale Set should be assigned to. Changing this forces a new resource to be created.
-        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Whether `resilient VM creation` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
-        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+               > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
+        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Whether `resilient VM deletion` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
-        :param pulumi.Input['LinuxVirtualMachineScaleSetRollingUpgradePolicyArgs'] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+               > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
+        :param pulumi.Input['LinuxVirtualMachineScaleSetRollingUpgradePolicyArgs'] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+               
+               > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         :param pulumi.Input['LinuxVirtualMachineScaleSetScaleInArgs'] scale_in: A `scale_in` block as defined below.
         :param pulumi.Input[Sequence[pulumi.Input['LinuxVirtualMachineScaleSetSecretArgs']]] secrets: One or more `secret` blocks as defined below.
         :param pulumi.Input[_builtins.bool] secure_boot_enabled: Specifies whether secure boot should be enabled on the virtual machine. Changing this forces a new resource to be created.
@@ -192,6 +198,8 @@ class LinuxVirtualMachineScaleSetArgs:
             pulumi.set(__self__, "automatic_instance_repair", automatic_instance_repair)
         if automatic_os_upgrade_policy is not None:
             pulumi.set(__self__, "automatic_os_upgrade_policy", automatic_os_upgrade_policy)
+        if automatic_zone_rebalancing_enabled is not None:
+            pulumi.set(__self__, "automatic_zone_rebalancing_enabled", automatic_zone_rebalancing_enabled)
         if boot_diagnostics is not None:
             pulumi.set(__self__, "boot_diagnostics", boot_diagnostics)
         if capacity_reservation_group_id is not None:
@@ -410,6 +418,18 @@ class LinuxVirtualMachineScaleSetArgs:
         pulumi.set(self, "automatic_os_upgrade_policy", value)
 
     @_builtins.property
+    @pulumi.getter(name="automaticZoneRebalancingEnabled")
+    def automatic_zone_rebalancing_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
+        """
+        return pulumi.get(self, "automatic_zone_rebalancing_enabled")
+
+    @automatic_zone_rebalancing_enabled.setter
+    def automatic_zone_rebalancing_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "automatic_zone_rebalancing_enabled", value)
+
+    @_builtins.property
     @pulumi.getter(name="bootDiagnostics")
     def boot_diagnostics(self) -> pulumi.Input[Optional['LinuxVirtualMachineScaleSetBootDiagnosticsArgs']]:
         """
@@ -425,7 +445,9 @@ class LinuxVirtualMachineScaleSetArgs:
     @pulumi.getter(name="capacityReservationGroupId")
     def capacity_reservation_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+
+        > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
 
         > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
 
@@ -481,7 +503,7 @@ class LinuxVirtualMachineScaleSetArgs:
         """
         Should Password Authentication be disabled on this Virtual Machine Scale Set? Defaults to `true`.
 
-        > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see here for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
 
         > **Note:** When a `admin_password` is specified `disable_password_authentication` must be set to `false`.
         """
@@ -759,9 +781,9 @@ class LinuxVirtualMachineScaleSetArgs:
     @pulumi.getter(name="resilientVmCreationEnabled")
     def resilient_vm_creation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        Whether `resilient VM creation` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         """
         return pulumi.get(self, "resilient_vm_creation_enabled")
 
@@ -773,9 +795,9 @@ class LinuxVirtualMachineScaleSetArgs:
     @pulumi.getter(name="resilientVmDeletionEnabled")
     def resilient_vm_deletion_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+        Whether `resilient VM deletion` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         """
         return pulumi.get(self, "resilient_vm_deletion_enabled")
 
@@ -787,7 +809,9 @@ class LinuxVirtualMachineScaleSetArgs:
     @pulumi.getter(name="rollingUpgradePolicy")
     def rolling_upgrade_policy(self) -> pulumi.Input[Optional['LinuxVirtualMachineScaleSetRollingUpgradePolicyArgs']]:
         """
-        A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+
+        > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         """
         return pulumi.get(self, "rolling_upgrade_policy")
 
@@ -983,6 +1007,7 @@ class _LinuxVirtualMachineScaleSetState:
                  admin_username: pulumi.Input[Optional[_builtins.str]] = None,
                  automatic_instance_repair: pulumi.Input[Optional['LinuxVirtualMachineScaleSetAutomaticInstanceRepairArgs']] = None,
                  automatic_os_upgrade_policy: pulumi.Input[Optional['LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs']] = None,
+                 automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  boot_diagnostics: pulumi.Input[Optional['LinuxVirtualMachineScaleSetBootDiagnosticsArgs']] = None,
                  capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1049,8 +1074,11 @@ class _LinuxVirtualMachineScaleSetState:
                
                > **Note:** For more information about Automatic Instance Repair, please refer to the [product documentation](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-automatic-instance-repairs).
         :param pulumi.Input['LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs'] automatic_os_upgrade_policy: An `automatic_os_upgrade_policy` block as defined below. This can only be specified when `upgrade_mode` is set to either `Automatic` or `Rolling`.
+        :param pulumi.Input[_builtins.bool] automatic_zone_rebalancing_enabled: Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
         :param pulumi.Input['LinuxVirtualMachineScaleSetBootDiagnosticsArgs'] boot_diagnostics: A `boot_diagnostics` block as defined below.
-        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+               
+               > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
                
                > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
                
@@ -1062,7 +1090,7 @@ class _LinuxVirtualMachineScaleSetState:
         :param pulumi.Input[Sequence[pulumi.Input['LinuxVirtualMachineScaleSetDataDiskArgs']]] data_disks: One or more `data_disk` blocks as defined below.
         :param pulumi.Input[_builtins.bool] disable_password_authentication: Should Password Authentication be disabled on this Virtual Machine Scale Set? Defaults to `true`.
                
-               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see here for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
                
                > **Note:** When a `admin_password` is specified `disable_password_authentication` must be set to `false`.
         :param pulumi.Input[_builtins.bool] do_not_run_extensions_on_overprovisioned_machines: Should Virtual Machine Extensions be run on Overprovisioned Virtual Machines in the Scale Set? Defaults to `false`.
@@ -1100,14 +1128,16 @@ class _LinuxVirtualMachineScaleSetState:
                > **Note:** When `priority` is set to `Spot` an `eviction_policy` must be specified.
         :param pulumi.Input[_builtins.bool] provision_vm_agent: Should the Azure VM Agent be provisioned on each Virtual Machine in the Scale Set? Defaults to `true`. Changing this value forces a new resource to be created.
         :param pulumi.Input[_builtins.str] proximity_placement_group_id: The ID of the Proximity Placement Group in which the Virtual Machine Scale Set should be assigned to. Changing this forces a new resource to be created.
-        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Whether `resilient VM creation` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
-        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+               > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
+        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Whether `resilient VM deletion` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+               > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group in which the Linux Virtual Machine Scale Set should be exist. Changing this forces a new resource to be created.
-        :param pulumi.Input['LinuxVirtualMachineScaleSetRollingUpgradePolicyArgs'] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        :param pulumi.Input['LinuxVirtualMachineScaleSetRollingUpgradePolicyArgs'] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+               
+               > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         :param pulumi.Input['LinuxVirtualMachineScaleSetScaleInArgs'] scale_in: A `scale_in` block as defined below.
         :param pulumi.Input[Sequence[pulumi.Input['LinuxVirtualMachineScaleSetSecretArgs']]] secrets: One or more `secret` blocks as defined below.
         :param pulumi.Input[_builtins.bool] secure_boot_enabled: Specifies whether secure boot should be enabled on the virtual machine. Changing this forces a new resource to be created.
@@ -1147,6 +1177,8 @@ class _LinuxVirtualMachineScaleSetState:
             pulumi.set(__self__, "automatic_instance_repair", automatic_instance_repair)
         if automatic_os_upgrade_policy is not None:
             pulumi.set(__self__, "automatic_os_upgrade_policy", automatic_os_upgrade_policy)
+        if automatic_zone_rebalancing_enabled is not None:
+            pulumi.set(__self__, "automatic_zone_rebalancing_enabled", automatic_zone_rebalancing_enabled)
         if boot_diagnostics is not None:
             pulumi.set(__self__, "boot_diagnostics", boot_diagnostics)
         if capacity_reservation_group_id is not None:
@@ -1327,6 +1359,18 @@ class _LinuxVirtualMachineScaleSetState:
         pulumi.set(self, "automatic_os_upgrade_policy", value)
 
     @_builtins.property
+    @pulumi.getter(name="automaticZoneRebalancingEnabled")
+    def automatic_zone_rebalancing_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
+        """
+        return pulumi.get(self, "automatic_zone_rebalancing_enabled")
+
+    @automatic_zone_rebalancing_enabled.setter
+    def automatic_zone_rebalancing_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "automatic_zone_rebalancing_enabled", value)
+
+    @_builtins.property
     @pulumi.getter(name="bootDiagnostics")
     def boot_diagnostics(self) -> pulumi.Input[Optional['LinuxVirtualMachineScaleSetBootDiagnosticsArgs']]:
         """
@@ -1342,7 +1386,9 @@ class _LinuxVirtualMachineScaleSetState:
     @pulumi.getter(name="capacityReservationGroupId")
     def capacity_reservation_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+
+        > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
 
         > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
 
@@ -1398,7 +1444,7 @@ class _LinuxVirtualMachineScaleSetState:
         """
         Should Password Authentication be disabled on this Virtual Machine Scale Set? Defaults to `true`.
 
-        > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see here for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
 
         > **Note:** When a `admin_password` is specified `disable_password_authentication` must be set to `false`.
         """
@@ -1700,9 +1746,9 @@ class _LinuxVirtualMachineScaleSetState:
     @pulumi.getter(name="resilientVmCreationEnabled")
     def resilient_vm_creation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        Whether `resilient VM creation` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         """
         return pulumi.get(self, "resilient_vm_creation_enabled")
 
@@ -1714,9 +1760,9 @@ class _LinuxVirtualMachineScaleSetState:
     @pulumi.getter(name="resilientVmDeletionEnabled")
     def resilient_vm_deletion_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+        Whether `resilient VM deletion` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         """
         return pulumi.get(self, "resilient_vm_deletion_enabled")
 
@@ -1740,7 +1786,9 @@ class _LinuxVirtualMachineScaleSetState:
     @pulumi.getter(name="rollingUpgradePolicy")
     def rolling_upgrade_policy(self) -> pulumi.Input[Optional['LinuxVirtualMachineScaleSetRollingUpgradePolicyArgs']]:
         """
-        A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+
+        > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         """
         return pulumi.get(self, "rolling_upgrade_policy")
 
@@ -1963,6 +2011,7 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
                  admin_username: pulumi.Input[Optional[_builtins.str]] = None,
                  automatic_instance_repair: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetAutomaticInstanceRepairArgs', 'LinuxVirtualMachineScaleSetAutomaticInstanceRepairArgsDict', 'outputs.LinuxVirtualMachineScaleSetAutomaticInstanceRepair']]] = None,
                  automatic_os_upgrade_policy: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy']]] = None,
+                 automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  boot_diagnostics: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetBootDiagnosticsArgs', 'LinuxVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.LinuxVirtualMachineScaleSetBootDiagnostics']]] = None,
                  capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2105,8 +2154,11 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
                
                > **Note:** For more information about Automatic Instance Repair, please refer to the [product documentation](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-automatic-instance-repairs).
         :param pulumi.Input[Union['LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy']] automatic_os_upgrade_policy: An `automatic_os_upgrade_policy` block as defined below. This can only be specified when `upgrade_mode` is set to either `Automatic` or `Rolling`.
+        :param pulumi.Input[_builtins.bool] automatic_zone_rebalancing_enabled: Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
         :param pulumi.Input[Union['LinuxVirtualMachineScaleSetBootDiagnosticsArgs', 'LinuxVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.LinuxVirtualMachineScaleSetBootDiagnostics']] boot_diagnostics: A `boot_diagnostics` block as defined below.
-        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+               
+               > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
                
                > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
                
@@ -2118,7 +2170,7 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['LinuxVirtualMachineScaleSetDataDiskArgs', 'LinuxVirtualMachineScaleSetDataDiskArgsDict', 'outputs.LinuxVirtualMachineScaleSetDataDisk']]]] data_disks: One or more `data_disk` blocks as defined below.
         :param pulumi.Input[_builtins.bool] disable_password_authentication: Should Password Authentication be disabled on this Virtual Machine Scale Set? Defaults to `true`.
                
-               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see here for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
                
                > **Note:** When a `admin_password` is specified `disable_password_authentication` must be set to `false`.
         :param pulumi.Input[_builtins.bool] do_not_run_extensions_on_overprovisioned_machines: Should Virtual Machine Extensions be run on Overprovisioned Virtual Machines in the Scale Set? Defaults to `false`.
@@ -2156,14 +2208,16 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
                > **Note:** When `priority` is set to `Spot` an `eviction_policy` must be specified.
         :param pulumi.Input[_builtins.bool] provision_vm_agent: Should the Azure VM Agent be provisioned on each Virtual Machine in the Scale Set? Defaults to `true`. Changing this value forces a new resource to be created.
         :param pulumi.Input[_builtins.str] proximity_placement_group_id: The ID of the Proximity Placement Group in which the Virtual Machine Scale Set should be assigned to. Changing this forces a new resource to be created.
-        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Whether `resilient VM creation` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
-        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+               > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
+        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Whether `resilient VM deletion` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+               > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group in which the Linux Virtual Machine Scale Set should be exist. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['LinuxVirtualMachineScaleSetRollingUpgradePolicyArgs', 'LinuxVirtualMachineScaleSetRollingUpgradePolicyArgsDict', 'outputs.LinuxVirtualMachineScaleSetRollingUpgradePolicy']] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['LinuxVirtualMachineScaleSetRollingUpgradePolicyArgs', 'LinuxVirtualMachineScaleSetRollingUpgradePolicyArgsDict', 'outputs.LinuxVirtualMachineScaleSetRollingUpgradePolicy']] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+               
+               > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         :param pulumi.Input[Union['LinuxVirtualMachineScaleSetScaleInArgs', 'LinuxVirtualMachineScaleSetScaleInArgsDict', 'outputs.LinuxVirtualMachineScaleSetScaleIn']] scale_in: A `scale_in` block as defined below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LinuxVirtualMachineScaleSetSecretArgs', 'LinuxVirtualMachineScaleSetSecretArgsDict', 'outputs.LinuxVirtualMachineScaleSetSecret']]]] secrets: One or more `secret` blocks as defined below.
         :param pulumi.Input[_builtins.bool] secure_boot_enabled: Specifies whether secure boot should be enabled on the virtual machine. Changing this forces a new resource to be created.
@@ -2294,6 +2348,7 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
                  admin_username: pulumi.Input[Optional[_builtins.str]] = None,
                  automatic_instance_repair: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetAutomaticInstanceRepairArgs', 'LinuxVirtualMachineScaleSetAutomaticInstanceRepairArgsDict', 'outputs.LinuxVirtualMachineScaleSetAutomaticInstanceRepair']]] = None,
                  automatic_os_upgrade_policy: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy']]] = None,
+                 automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  boot_diagnostics: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetBootDiagnosticsArgs', 'LinuxVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.LinuxVirtualMachineScaleSetBootDiagnostics']]] = None,
                  capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2359,6 +2414,7 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
             __props__.__dict__["admin_username"] = admin_username
             __props__.__dict__["automatic_instance_repair"] = automatic_instance_repair
             __props__.__dict__["automatic_os_upgrade_policy"] = automatic_os_upgrade_policy
+            __props__.__dict__["automatic_zone_rebalancing_enabled"] = automatic_zone_rebalancing_enabled
             __props__.__dict__["boot_diagnostics"] = boot_diagnostics
             __props__.__dict__["capacity_reservation_group_id"] = capacity_reservation_group_id
             __props__.__dict__["computer_name_prefix"] = computer_name_prefix
@@ -2434,6 +2490,7 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
             admin_username: pulumi.Input[Optional[_builtins.str]] = None,
             automatic_instance_repair: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetAutomaticInstanceRepairArgs', 'LinuxVirtualMachineScaleSetAutomaticInstanceRepairArgsDict', 'outputs.LinuxVirtualMachineScaleSetAutomaticInstanceRepair']]] = None,
             automatic_os_upgrade_policy: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy']]] = None,
+            automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             boot_diagnostics: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetBootDiagnosticsArgs', 'LinuxVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.LinuxVirtualMachineScaleSetBootDiagnostics']]] = None,
             capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2504,8 +2561,11 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
                
                > **Note:** For more information about Automatic Instance Repair, please refer to the [product documentation](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-automatic-instance-repairs).
         :param pulumi.Input[Union['LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy']] automatic_os_upgrade_policy: An `automatic_os_upgrade_policy` block as defined below. This can only be specified when `upgrade_mode` is set to either `Automatic` or `Rolling`.
+        :param pulumi.Input[_builtins.bool] automatic_zone_rebalancing_enabled: Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
         :param pulumi.Input[Union['LinuxVirtualMachineScaleSetBootDiagnosticsArgs', 'LinuxVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.LinuxVirtualMachineScaleSetBootDiagnostics']] boot_diagnostics: A `boot_diagnostics` block as defined below.
-        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+               
+               > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
                
                > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
                
@@ -2517,7 +2577,7 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['LinuxVirtualMachineScaleSetDataDiskArgs', 'LinuxVirtualMachineScaleSetDataDiskArgsDict', 'outputs.LinuxVirtualMachineScaleSetDataDisk']]]] data_disks: One or more `data_disk` blocks as defined below.
         :param pulumi.Input[_builtins.bool] disable_password_authentication: Should Password Authentication be disabled on this Virtual Machine Scale Set? Defaults to `true`.
                
-               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see here for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
                
                > **Note:** When a `admin_password` is specified `disable_password_authentication` must be set to `false`.
         :param pulumi.Input[_builtins.bool] do_not_run_extensions_on_overprovisioned_machines: Should Virtual Machine Extensions be run on Overprovisioned Virtual Machines in the Scale Set? Defaults to `false`.
@@ -2555,14 +2615,16 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
                > **Note:** When `priority` is set to `Spot` an `eviction_policy` must be specified.
         :param pulumi.Input[_builtins.bool] provision_vm_agent: Should the Azure VM Agent be provisioned on each Virtual Machine in the Scale Set? Defaults to `true`. Changing this value forces a new resource to be created.
         :param pulumi.Input[_builtins.str] proximity_placement_group_id: The ID of the Proximity Placement Group in which the Virtual Machine Scale Set should be assigned to. Changing this forces a new resource to be created.
-        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Whether `resilient VM creation` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
-        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+               > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
+        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Whether `resilient VM deletion` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+               > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group in which the Linux Virtual Machine Scale Set should be exist. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['LinuxVirtualMachineScaleSetRollingUpgradePolicyArgs', 'LinuxVirtualMachineScaleSetRollingUpgradePolicyArgsDict', 'outputs.LinuxVirtualMachineScaleSetRollingUpgradePolicy']] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['LinuxVirtualMachineScaleSetRollingUpgradePolicyArgs', 'LinuxVirtualMachineScaleSetRollingUpgradePolicyArgsDict', 'outputs.LinuxVirtualMachineScaleSetRollingUpgradePolicy']] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+               
+               > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         :param pulumi.Input[Union['LinuxVirtualMachineScaleSetScaleInArgs', 'LinuxVirtualMachineScaleSetScaleInArgsDict', 'outputs.LinuxVirtualMachineScaleSetScaleIn']] scale_in: A `scale_in` block as defined below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LinuxVirtualMachineScaleSetSecretArgs', 'LinuxVirtualMachineScaleSetSecretArgsDict', 'outputs.LinuxVirtualMachineScaleSetSecret']]]] secrets: One or more `secret` blocks as defined below.
         :param pulumi.Input[_builtins.bool] secure_boot_enabled: Specifies whether secure boot should be enabled on the virtual machine. Changing this forces a new resource to be created.
@@ -2600,6 +2662,7 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
         __props__.__dict__["admin_username"] = admin_username
         __props__.__dict__["automatic_instance_repair"] = automatic_instance_repair
         __props__.__dict__["automatic_os_upgrade_policy"] = automatic_os_upgrade_policy
+        __props__.__dict__["automatic_zone_rebalancing_enabled"] = automatic_zone_rebalancing_enabled
         __props__.__dict__["boot_diagnostics"] = boot_diagnostics
         __props__.__dict__["capacity_reservation_group_id"] = capacity_reservation_group_id
         __props__.__dict__["computer_name_prefix"] = computer_name_prefix
@@ -2660,6 +2723,7 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
             admin_username: pulumi.Input[Optional[_builtins.str]] = None,
             automatic_instance_repair: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetAutomaticInstanceRepairArgs', 'LinuxVirtualMachineScaleSetAutomaticInstanceRepairArgsDict', 'outputs.LinuxVirtualMachineScaleSetAutomaticInstanceRepair']]] = None,
             automatic_os_upgrade_policy: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy']]] = None,
+            automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             boot_diagnostics: pulumi.Input[Optional[Union['LinuxVirtualMachineScaleSetBootDiagnosticsArgs', 'LinuxVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.LinuxVirtualMachineScaleSetBootDiagnostics']]] = None,
             capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2716,6 +2780,7 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
         __props__["adminUsername"] = admin_username
         __props__["automaticInstanceRepair"] = automatic_instance_repair
         __props__["automaticOsUpgradePolicy"] = automatic_os_upgrade_policy
+        __props__["automaticZoneRebalancingEnabled"] = automatic_zone_rebalancing_enabled
         __props__["bootDiagnostics"] = boot_diagnostics
         __props__["capacityReservationGroupId"] = capacity_reservation_group_id
         __props__["computerNamePrefix"] = computer_name_prefix
@@ -2824,6 +2889,14 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
         return pulumi.get(self, "automatic_os_upgrade_policy")
 
     @_builtins.property
+    @pulumi.getter(name="automaticZoneRebalancingEnabled")
+    def automatic_zone_rebalancing_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
+        """
+        return pulumi.get(self, "automatic_zone_rebalancing_enabled")
+
+    @_builtins.property
     @pulumi.getter(name="bootDiagnostics")
     def boot_diagnostics(self) -> pulumi.Output[Optional['outputs.LinuxVirtualMachineScaleSetBootDiagnostics']]:
         """
@@ -2835,7 +2908,9 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
     @pulumi.getter(name="capacityReservationGroupId")
     def capacity_reservation_group_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+
+        > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
 
         > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
 
@@ -2875,7 +2950,7 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
         """
         Should Password Authentication be disabled on this Virtual Machine Scale Set? Defaults to `true`.
 
-        > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see here for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
 
         > **Note:** When a `admin_password` is specified `disable_password_authentication` must be set to `false`.
         """
@@ -3081,9 +3156,9 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
     @pulumi.getter(name="resilientVmCreationEnabled")
     def resilient_vm_creation_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        Whether `resilient VM creation` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         """
         return pulumi.get(self, "resilient_vm_creation_enabled")
 
@@ -3091,9 +3166,9 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
     @pulumi.getter(name="resilientVmDeletionEnabled")
     def resilient_vm_deletion_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+        Whether `resilient VM deletion` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         """
         return pulumi.get(self, "resilient_vm_deletion_enabled")
 
@@ -3109,7 +3184,9 @@ class LinuxVirtualMachineScaleSet(pulumi.CustomResource):
     @pulumi.getter(name="rollingUpgradePolicy")
     def rolling_upgrade_policy(self) -> pulumi.Output[Optional['outputs.LinuxVirtualMachineScaleSetRollingUpgradePolicy']]:
         """
-        A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+
+        > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         """
         return pulumi.get(self, "rolling_upgrade_policy")
 

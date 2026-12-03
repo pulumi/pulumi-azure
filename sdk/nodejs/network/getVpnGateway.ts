@@ -16,8 +16,8 @@ import * as utilities from "../utilities";
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.network.getVpnGateway({
- *     name: "existing-local-vpn_gateway",
- *     resourceGroupName: "existing-vpn_gateway",
+ *     name: "example-vpn-gateway",
+ *     resourceGroupName: "example-resources",
  * });
  * export const azurermVpnGatewayId = example.then(example => example.id);
  * ```
@@ -27,7 +27,7 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  */
 export function getVpnGateway(args: GetVpnGatewayArgs, opts?: pulumi.InvokeOptions): Promise<GetVpnGatewayResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -96,8 +96,8 @@ export interface GetVpnGatewayResult {
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.network.getVpnGateway({
- *     name: "existing-local-vpn_gateway",
- *     resourceGroupName: "existing-vpn_gateway",
+ *     name: "example-vpn-gateway",
+ *     resourceGroupName: "example-resources",
  * });
  * export const azurermVpnGatewayId = example.then(example => example.id);
  * ```
@@ -107,7 +107,7 @@ export interface GetVpnGatewayResult {
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  */
 export function getVpnGatewayOutput(args: GetVpnGatewayOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetVpnGatewayResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
