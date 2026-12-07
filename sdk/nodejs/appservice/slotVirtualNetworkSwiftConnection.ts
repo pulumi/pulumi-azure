@@ -37,27 +37,27 @@ import * as utilities from "../utilities";
  *         },
  *     }],
  * });
- * const exampleAppServicePlan = new azurerm.index.AppServicePlan("example", {
+ * const examplePlan = new azure.appservice.Plan("example", {
  *     name: "example-service-plan",
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     sku: [{
+ *     sku: {
  *         tier: "Standard",
  *         size: "S1",
- *     }],
+ *     },
  * });
  * const exampleAppService = new azurerm.index.AppService("example", {
  *     name: "example-app-service",
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     appServicePlanId: exampleAppServicePlan.id,
+ *     appServicePlanId: examplePlan.id,
  * });
  * const example_staging = new azurerm.index.AppServiceSlot("example-staging", {
  *     name: "staging",
  *     appServiceName: exampleAppService.name,
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     appServicePlanId: exampleAppServicePlan.id,
+ *     appServicePlanId: examplePlan.id,
  * });
  * const exampleSlotVirtualNetworkSwiftConnection = new azure.appservice.SlotVirtualNetworkSwiftConnection("example", {
  *     slotName: example_staging.name,

@@ -178,6 +178,7 @@
         "appservice/linuxWebApp.ts",
         "appservice/linuxWebAppSlot.ts",
         "appservice/managedCertificate.ts",
+        "appservice/plan.ts",
         "appservice/publicCertificate.ts",
         "appservice/servicePlan.ts",
         "appservice/slotCustomHostnameBinding.ts",

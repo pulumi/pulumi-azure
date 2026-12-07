@@ -42762,6 +42762,181 @@ func (o LinuxWebAppStorageAccountArrayOutput) Index(i pulumi.IntInput) LinuxWebA
 	}).(LinuxWebAppStorageAccountOutput)
 }
 
+type PlanSku struct {
+	// Specifies the number of workers associated with this App Service Plan.
+	Capacity *int `pulumi:"capacity"`
+	// Specifies the plan's instance size.
+	Size string `pulumi:"size"`
+	// Specifies the plan's pricing tier.
+	Tier string `pulumi:"tier"`
+}
+
+// PlanSkuInput is an input type that accepts PlanSkuArgs and PlanSkuOutput values.
+// You can construct a concrete instance of `PlanSkuInput` via:
+//
+//	PlanSkuArgs{...}
+type PlanSkuInput interface {
+	pulumi.Input
+
+	ToPlanSkuOutput() PlanSkuOutput
+	ToPlanSkuOutputWithContext(context.Context) PlanSkuOutput
+}
+
+type PlanSkuArgs struct {
+	// Specifies the number of workers associated with this App Service Plan.
+	Capacity pulumi.IntPtrInput `pulumi:"capacity"`
+	// Specifies the plan's instance size.
+	Size pulumi.StringInput `pulumi:"size"`
+	// Specifies the plan's pricing tier.
+	Tier pulumi.StringInput `pulumi:"tier"`
+}
+
+func (PlanSkuArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlanSku)(nil)).Elem()
+}
+
+func (i PlanSkuArgs) ToPlanSkuOutput() PlanSkuOutput {
+	return i.ToPlanSkuOutputWithContext(context.Background())
+}
+
+func (i PlanSkuArgs) ToPlanSkuOutputWithContext(ctx context.Context) PlanSkuOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanSkuOutput)
+}
+
+func (i PlanSkuArgs) ToPlanSkuPtrOutput() PlanSkuPtrOutput {
+	return i.ToPlanSkuPtrOutputWithContext(context.Background())
+}
+
+func (i PlanSkuArgs) ToPlanSkuPtrOutputWithContext(ctx context.Context) PlanSkuPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanSkuOutput).ToPlanSkuPtrOutputWithContext(ctx)
+}
+
+// PlanSkuPtrInput is an input type that accepts PlanSkuArgs, PlanSkuPtr and PlanSkuPtrOutput values.
+// You can construct a concrete instance of `PlanSkuPtrInput` via:
+//
+//	        PlanSkuArgs{...}
+//
+//	or:
+//
+//	        nil
+type PlanSkuPtrInput interface {
+	pulumi.Input
+
+	ToPlanSkuPtrOutput() PlanSkuPtrOutput
+	ToPlanSkuPtrOutputWithContext(context.Context) PlanSkuPtrOutput
+}
+
+type planSkuPtrType PlanSkuArgs
+
+func PlanSkuPtr(v *PlanSkuArgs) PlanSkuPtrInput {
+	return (*planSkuPtrType)(v)
+}
+
+func (*planSkuPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PlanSku)(nil)).Elem()
+}
+
+func (i *planSkuPtrType) ToPlanSkuPtrOutput() PlanSkuPtrOutput {
+	return i.ToPlanSkuPtrOutputWithContext(context.Background())
+}
+
+func (i *planSkuPtrType) ToPlanSkuPtrOutputWithContext(ctx context.Context) PlanSkuPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlanSkuPtrOutput)
+}
+
+type PlanSkuOutput struct{ *pulumi.OutputState }
+
+func (PlanSkuOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlanSku)(nil)).Elem()
+}
+
+func (o PlanSkuOutput) ToPlanSkuOutput() PlanSkuOutput {
+	return o
+}
+
+func (o PlanSkuOutput) ToPlanSkuOutputWithContext(ctx context.Context) PlanSkuOutput {
+	return o
+}
+
+func (o PlanSkuOutput) ToPlanSkuPtrOutput() PlanSkuPtrOutput {
+	return o.ToPlanSkuPtrOutputWithContext(context.Background())
+}
+
+func (o PlanSkuOutput) ToPlanSkuPtrOutputWithContext(ctx context.Context) PlanSkuPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PlanSku) *PlanSku {
+		return &v
+	}).(PlanSkuPtrOutput)
+}
+
+// Specifies the number of workers associated with this App Service Plan.
+func (o PlanSkuOutput) Capacity() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PlanSku) *int { return v.Capacity }).(pulumi.IntPtrOutput)
+}
+
+// Specifies the plan's instance size.
+func (o PlanSkuOutput) Size() pulumi.StringOutput {
+	return o.ApplyT(func(v PlanSku) string { return v.Size }).(pulumi.StringOutput)
+}
+
+// Specifies the plan's pricing tier.
+func (o PlanSkuOutput) Tier() pulumi.StringOutput {
+	return o.ApplyT(func(v PlanSku) string { return v.Tier }).(pulumi.StringOutput)
+}
+
+type PlanSkuPtrOutput struct{ *pulumi.OutputState }
+
+func (PlanSkuPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PlanSku)(nil)).Elem()
+}
+
+func (o PlanSkuPtrOutput) ToPlanSkuPtrOutput() PlanSkuPtrOutput {
+	return o
+}
+
+func (o PlanSkuPtrOutput) ToPlanSkuPtrOutputWithContext(ctx context.Context) PlanSkuPtrOutput {
+	return o
+}
+
+func (o PlanSkuPtrOutput) Elem() PlanSkuOutput {
+	return o.ApplyT(func(v *PlanSku) PlanSku {
+		if v != nil {
+			return *v
+		}
+		var ret PlanSku
+		return ret
+	}).(PlanSkuOutput)
+}
+
+// Specifies the number of workers associated with this App Service Plan.
+func (o PlanSkuPtrOutput) Capacity() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PlanSku) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Capacity
+	}).(pulumi.IntPtrOutput)
+}
+
+// Specifies the plan's instance size.
+func (o PlanSkuPtrOutput) Size() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PlanSku) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Size
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the plan's pricing tier.
+func (o PlanSkuPtrOutput) Tier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PlanSku) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Tier
+	}).(pulumi.StringPtrOutput)
+}
+
 type SourceControlGithubActionConfiguration struct {
 	// A `codeConfiguration` block as defined above. Changing this forces a new resource to be created.
 	CodeConfiguration *SourceControlGithubActionConfigurationCodeConfiguration `pulumi:"codeConfiguration"`
@@ -99154,121 +99329,6 @@ func (o GetWindowsWebAppBackupScheduleArrayOutput) Index(i pulumi.IntInput) GetW
 	}).(GetWindowsWebAppBackupScheduleOutput)
 }
 
-type GetWindowsWebAppConnectionString struct {
-	// The name of this Windows Web App.
-	Name string `pulumi:"name"`
-	// The Azure Storage Type.
-	Type string `pulumi:"type"`
-	// The Connection String value.
-	Value string `pulumi:"value"`
-}
-
-// GetWindowsWebAppConnectionStringInput is an input type that accepts GetWindowsWebAppConnectionStringArgs and GetWindowsWebAppConnectionStringOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppConnectionStringInput` via:
-//
-//	GetWindowsWebAppConnectionStringArgs{...}
-type GetWindowsWebAppConnectionStringInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppConnectionStringOutput() GetWindowsWebAppConnectionStringOutput
-	ToGetWindowsWebAppConnectionStringOutputWithContext(context.Context) GetWindowsWebAppConnectionStringOutput
-}
-
-type GetWindowsWebAppConnectionStringArgs struct {
-	// The name of this Windows Web App.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The Azure Storage Type.
-	Type pulumi.StringInput `pulumi:"type"`
-	// The Connection String value.
-	Value pulumi.StringInput `pulumi:"value"`
-}
-
-func (GetWindowsWebAppConnectionStringArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppConnectionString)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppConnectionStringArgs) ToGetWindowsWebAppConnectionStringOutput() GetWindowsWebAppConnectionStringOutput {
-	return i.ToGetWindowsWebAppConnectionStringOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppConnectionStringArgs) ToGetWindowsWebAppConnectionStringOutputWithContext(ctx context.Context) GetWindowsWebAppConnectionStringOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppConnectionStringOutput)
-}
-
-// GetWindowsWebAppConnectionStringArrayInput is an input type that accepts GetWindowsWebAppConnectionStringArray and GetWindowsWebAppConnectionStringArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppConnectionStringArrayInput` via:
-//
-//	GetWindowsWebAppConnectionStringArray{ GetWindowsWebAppConnectionStringArgs{...} }
-type GetWindowsWebAppConnectionStringArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppConnectionStringArrayOutput() GetWindowsWebAppConnectionStringArrayOutput
-	ToGetWindowsWebAppConnectionStringArrayOutputWithContext(context.Context) GetWindowsWebAppConnectionStringArrayOutput
-}
-
-type GetWindowsWebAppConnectionStringArray []GetWindowsWebAppConnectionStringInput
-
-func (GetWindowsWebAppConnectionStringArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppConnectionString)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppConnectionStringArray) ToGetWindowsWebAppConnectionStringArrayOutput() GetWindowsWebAppConnectionStringArrayOutput {
-	return i.ToGetWindowsWebAppConnectionStringArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppConnectionStringArray) ToGetWindowsWebAppConnectionStringArrayOutputWithContext(ctx context.Context) GetWindowsWebAppConnectionStringArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppConnectionStringArrayOutput)
-}
-
-type GetWindowsWebAppConnectionStringOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppConnectionStringOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppConnectionString)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppConnectionStringOutput) ToGetWindowsWebAppConnectionStringOutput() GetWindowsWebAppConnectionStringOutput {
-	return o
-}
-
-func (o GetWindowsWebAppConnectionStringOutput) ToGetWindowsWebAppConnectionStringOutputWithContext(ctx context.Context) GetWindowsWebAppConnectionStringOutput {
-	return o
-}
-
-// The name of this Windows Web App.
-func (o GetWindowsWebAppConnectionStringOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppConnectionString) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// The Azure Storage Type.
-func (o GetWindowsWebAppConnectionStringOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppConnectionString) string { return v.Type }).(pulumi.StringOutput)
-}
-
-// The Connection String value.
-func (o GetWindowsWebAppConnectionStringOutput) Value() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppConnectionString) string { return v.Value }).(pulumi.StringOutput)
-}
-
-type GetWindowsWebAppConnectionStringArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppConnectionStringArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppConnectionString)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppConnectionStringArrayOutput) ToGetWindowsWebAppConnectionStringArrayOutput() GetWindowsWebAppConnectionStringArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppConnectionStringArrayOutput) ToGetWindowsWebAppConnectionStringArrayOutputWithContext(ctx context.Context) GetWindowsWebAppConnectionStringArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppConnectionStringArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppConnectionStringOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppConnectionString {
-		return vs[0].([]GetWindowsWebAppConnectionString)[vs[1].(int)]
-	}).(GetWindowsWebAppConnectionStringOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppConnectionAuthenticationInput)(nil)).Elem(), AppConnectionAuthenticationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppConnectionAuthenticationPtrInput)(nil)).Elem(), AppConnectionAuthenticationArgs{})
@@ -99658,6 +99718,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LinuxWebAppStickySettingsPtrInput)(nil)).Elem(), LinuxWebAppStickySettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LinuxWebAppStorageAccountInput)(nil)).Elem(), LinuxWebAppStorageAccountArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LinuxWebAppStorageAccountArrayInput)(nil)).Elem(), LinuxWebAppStorageAccountArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlanSkuInput)(nil)).Elem(), PlanSkuArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlanSkuPtrInput)(nil)).Elem(), PlanSkuArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceControlGithubActionConfigurationInput)(nil)).Elem(), SourceControlGithubActionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceControlGithubActionConfigurationPtrInput)(nil)).Elem(), SourceControlGithubActionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceControlGithubActionConfigurationCodeConfigurationInput)(nil)).Elem(), SourceControlGithubActionConfigurationCodeConfigurationArgs{})
@@ -100268,8 +100330,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppBackupArrayInput)(nil)).Elem(), GetWindowsWebAppBackupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppBackupScheduleInput)(nil)).Elem(), GetWindowsWebAppBackupScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppBackupScheduleArrayInput)(nil)).Elem(), GetWindowsWebAppBackupScheduleArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppConnectionStringInput)(nil)).Elem(), GetWindowsWebAppConnectionStringArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppConnectionStringArrayInput)(nil)).Elem(), GetWindowsWebAppConnectionStringArray{})
 	pulumi.RegisterOutputType(AppConnectionAuthenticationOutput{})
 	pulumi.RegisterOutputType(AppConnectionAuthenticationPtrOutput{})
 	pulumi.RegisterOutputType(AppConnectionSecretStoreOutput{})
@@ -100658,6 +100718,8 @@ func init() {
 	pulumi.RegisterOutputType(LinuxWebAppStickySettingsPtrOutput{})
 	pulumi.RegisterOutputType(LinuxWebAppStorageAccountOutput{})
 	pulumi.RegisterOutputType(LinuxWebAppStorageAccountArrayOutput{})
+	pulumi.RegisterOutputType(PlanSkuOutput{})
+	pulumi.RegisterOutputType(PlanSkuPtrOutput{})
 	pulumi.RegisterOutputType(SourceControlGithubActionConfigurationOutput{})
 	pulumi.RegisterOutputType(SourceControlGithubActionConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(SourceControlGithubActionConfigurationCodeConfigurationOutput{})
@@ -101268,6 +101330,4 @@ func init() {
 	pulumi.RegisterOutputType(GetWindowsWebAppBackupArrayOutput{})
 	pulumi.RegisterOutputType(GetWindowsWebAppBackupScheduleOutput{})
 	pulumi.RegisterOutputType(GetWindowsWebAppBackupScheduleArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppConnectionStringOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppConnectionStringArrayOutput{})
 }

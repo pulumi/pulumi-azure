@@ -27,8 +27,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.azure.core.ResourceGroup;
  * import com.pulumi.azure.core.ResourceGroupArgs;
- * import com.pulumi.azurerm.AppServicePlan;
- * import com.pulumi.azurerm.AppServicePlanArgs;
+ * import com.pulumi.azure.appservice.Plan;
+ * import com.pulumi.azure.appservice.PlanArgs;
+ * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
  * import com.pulumi.azurerm.AppService;
  * import com.pulumi.azurerm.AppServiceArgs;
  * import com.pulumi.azure.dns.DnsFunctions;
@@ -65,21 +66,21 @@ import javax.annotation.Nullable;
  *             .location("West Europe")
  *             .build());
  * 
- *         var exampleAppServicePlan = new AppServicePlan("exampleAppServicePlan", AppServicePlanArgs.builder()
+ *         var examplePlan = new Plan("examplePlan", PlanArgs.builder()
  *             .name("appserviceplan")
  *             .location(exampleResourceGroup.location())
  *             .resourceGroupName(exampleResourceGroup.name())
- *             .sku(Arrays.asList(Map.ofEntries(
- *                 Map.entry("tier", "Premium"),
- *                 Map.entry("size", "P1")
- *             )))
+ *             .sku(PlanSkuArgs.builder()
+ *                 .tier("Premium")
+ *                 .size("P1")
+ *                 .build())
  *             .build());
  * 
  *         var exampleAppService = new AppService("exampleAppService", AppServiceArgs.builder()
  *             .name("mywebapp")
  *             .location(exampleResourceGroup.location())
  *             .resourceGroupName(exampleResourceGroup.name())
- *             .appServicePlanId(exampleAppServicePlan.get("id"))
+ *             .appServicePlanId(examplePlan.id())
  *             .build());
  * 
  *         final var example = DnsFunctions.getZone(GetZoneArgs.builder()

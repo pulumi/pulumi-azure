@@ -18,27 +18,27 @@ import * as utilities from "../utilities";
  *     name: "some-resource-group",
  *     location: "West Europe",
  * });
- * const exampleAppServicePlan = new azurerm.index.AppServicePlan("example", {
+ * const examplePlan = new azure.appservice.Plan("example", {
  *     name: "some-app-service-plan",
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     sku: [{
+ *     sku: {
  *         tier: "Standard",
  *         size: "S1",
- *     }],
+ *     },
  * });
  * const exampleAppService = new azurerm.index.AppService("example", {
  *     name: "some-app-service",
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     appServicePlanId: exampleAppServicePlan.id,
+ *     appServicePlanId: examplePlan.id,
  * });
  * const exampleAppServiceSlot = new azurerm.index.AppServiceSlot("example", {
  *     name: "staging",
  *     location: example.location,
  *     resourceGroupName: example.name,
  *     appServiceName: exampleAppService.name,
- *     appServicePlanId: exampleAppServicePlan.id,
+ *     appServicePlanId: examplePlan.id,
  * });
  * const exampleSlotCustomHostnameBinding = new azure.appservice.SlotCustomHostnameBinding("example", {
  *     appServiceSlotId: exampleAppServiceSlot.id,

@@ -252,21 +252,21 @@ class ManagedCertificate(pulumi.CustomResource):
             location="West Europe")
         example = azure.dns.get_zone_output(name="mydomain.com",
             resource_group_name=example_resource_group.name)
-        example_app_service_plan = azurerm.AppServicePlan("example",
-            name=example-plan,
+        example_plan = azure.appservice.Plan("example",
+            name="example-plan",
             location=example_resource_group.location,
             resource_group_name=example_resource_group.name,
-            kind=Linux,
+            kind="Linux",
             reserved=True,
-            sku=[{
-                tier: Basic,
-                size: B1,
-            }])
+            sku={
+                "tier": "Basic",
+                "size": "B1",
+            })
         example_app_service = azurerm.AppService("example",
             name=example-app,
             location=example_resource_group.location,
             resource_group_name=example_resource_group.name,
-            app_service_plan_id=example_app_service_plan.id)
+            app_service_plan_id=example_plan.id)
         example_txt_record = azure.dns.TxtRecord("example",
             name="asuid.mycustomhost.contoso.com",
             zone_name=example.name,
@@ -341,21 +341,21 @@ class ManagedCertificate(pulumi.CustomResource):
             location="West Europe")
         example = azure.dns.get_zone_output(name="mydomain.com",
             resource_group_name=example_resource_group.name)
-        example_app_service_plan = azurerm.AppServicePlan("example",
-            name=example-plan,
+        example_plan = azure.appservice.Plan("example",
+            name="example-plan",
             location=example_resource_group.location,
             resource_group_name=example_resource_group.name,
-            kind=Linux,
+            kind="Linux",
             reserved=True,
-            sku=[{
-                tier: Basic,
-                size: B1,
-            }])
+            sku={
+                "tier": "Basic",
+                "size": "B1",
+            })
         example_app_service = azurerm.AppService("example",
             name=example-app,
             location=example_resource_group.location,
             resource_group_name=example_resource_group.name,
-            app_service_plan_id=example_app_service_plan.id)
+            app_service_plan_id=example_plan.id)
         example_txt_record = azure.dns.TxtRecord("example",
             name="asuid.mycustomhost.contoso.com",
             zone_name=example.name,

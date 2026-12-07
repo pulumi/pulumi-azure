@@ -1042,6 +1042,15 @@
                     }
                 }
             },
+            "azurerm_app_service_plan": {
+                "current": "azure:appservice/plan:Plan",
+                "majorVersion": 7,
+                "fields": {
+                    "sku": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
             "azurerm_app_service_public_certificate": {
                 "current": "azure:appservice/publicCertificate:PublicCertificate",
                 "majorVersion": 7

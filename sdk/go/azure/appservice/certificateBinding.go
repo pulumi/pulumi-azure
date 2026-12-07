@@ -41,15 +41,13 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleAppServicePlan, err := azurerm.NewAppServicePlan(ctx, "example", &azurerm.AppServicePlanArgs{
-//				Name:              "appserviceplan",
+//			examplePlan, err := appservice.NewPlan(ctx, "example", &appservice.PlanArgs{
+//				Name:              pulumi.String("appserviceplan"),
 //				Location:          exampleResourceGroup.Location,
 //				ResourceGroupName: exampleResourceGroup.Name,
-//				Sku: []map[string]string{
-//					{
-//						"tier": "Premium",
-//						"size": "P1",
-//					},
+//				Sku: &appservice.PlanSkuArgs{
+//					Tier: pulumi.String("Premium"),
+//					Size: pulumi.String("P1"),
 //				},
 //			})
 //			if err != nil {
@@ -59,7 +57,7 @@ import (
 //				Name:              "mywebapp",
 //				Location:          exampleResourceGroup.Location,
 //				ResourceGroupName: exampleResourceGroup.Name,
-//				AppServicePlanId:  exampleAppServicePlan.Id,
+//				AppServicePlanId:  examplePlan.ID(),
 //			})
 //			if err != nil {
 //				return err

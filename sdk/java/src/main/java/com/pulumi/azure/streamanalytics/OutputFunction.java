@@ -32,8 +32,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.core.ResourceGroupArgs;
  * import com.pulumi.azure.storage.Account;
  * import com.pulumi.azure.storage.AccountArgs;
- * import com.pulumi.azurerm.AppServicePlan;
- * import com.pulumi.azurerm.AppServicePlanArgs;
+ * import com.pulumi.azure.appservice.Plan;
+ * import com.pulumi.azure.appservice.PlanArgs;
+ * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
  * import com.pulumi.azurerm.FunctionApp;
  * import com.pulumi.azurerm.FunctionAppArgs;
  * import com.pulumi.azure.streamanalytics.Job;
@@ -66,23 +67,23 @@ import javax.annotation.Nullable;
  *             .accountReplicationType("LRS")
  *             .build());
  * 
- *         var exampleAppServicePlan = new AppServicePlan("exampleAppServicePlan", AppServicePlanArgs.builder()
+ *         var examplePlan = new Plan("examplePlan", PlanArgs.builder()
  *             .name("exampleappserviceplan")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
  *             .kind("FunctionApp")
  *             .reserved(true)
- *             .sku(Arrays.asList(Map.ofEntries(
- *                 Map.entry("tier", "Dynamic"),
- *                 Map.entry("size", "Y1")
- *             )))
+ *             .sku(PlanSkuArgs.builder()
+ *                 .tier("Dynamic")
+ *                 .size("Y1")
+ *                 .build())
  *             .build());
  * 
  *         var exampleFunctionApp = new FunctionApp("exampleFunctionApp", FunctionAppArgs.builder()
  *             .name("examplefunctionapp")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .appServicePlanId(exampleAppServicePlan.get("id"))
+ *             .appServicePlanId(examplePlan.id())
  *             .storageAccountName(exampleAccount.name())
  *             .storageAccountAccessKey(exampleAccount.primaryAccessKey())
  *             .osType("linux")

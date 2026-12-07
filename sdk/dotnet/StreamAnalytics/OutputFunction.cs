@@ -38,20 +38,17 @@ namespace Pulumi.Azure.StreamAnalytics
     ///         AccountReplicationType = "LRS",
     ///     });
     /// 
-    ///     var exampleAppServicePlan = new Azurerm.AppServicePlan("example", new()
+    ///     var examplePlan = new Azure.AppService.Plan("example", new()
     ///     {
     ///         Name = "exampleappserviceplan",
     ///         Location = example.Location,
     ///         ResourceGroupName = example.Name,
     ///         Kind = "FunctionApp",
     ///         Reserved = true,
-    ///         Sku = new[]
+    ///         Sku = new Azure.AppService.Inputs.PlanSkuArgs
     ///         {
-    ///             
-    ///             {
-    ///                 { "tier", "Dynamic" },
-    ///                 { "size", "Y1" },
-    ///             },
+    ///             Tier = "Dynamic",
+    ///             Size = "Y1",
     ///         },
     ///     });
     /// 
@@ -60,7 +57,7 @@ namespace Pulumi.Azure.StreamAnalytics
     ///         Name = "examplefunctionapp",
     ///         Location = example.Location,
     ///         ResourceGroupName = example.Name,
-    ///         AppServicePlanId = exampleAppServicePlan.Id,
+    ///         AppServicePlanId = examplePlan.Id,
     ///         StorageAccountName = exampleAccount.Name,
     ///         StorageAccountAccessKey = exampleAccount.PrimaryAccessKey,
     ///         OsType = "linux",

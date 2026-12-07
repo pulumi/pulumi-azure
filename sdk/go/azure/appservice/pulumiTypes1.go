@@ -13,6 +13,121 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetWindowsWebAppConnectionString struct {
+	// The name of this Windows Web App.
+	Name string `pulumi:"name"`
+	// The Azure Storage Type.
+	Type string `pulumi:"type"`
+	// The Connection String value.
+	Value string `pulumi:"value"`
+}
+
+// GetWindowsWebAppConnectionStringInput is an input type that accepts GetWindowsWebAppConnectionStringArgs and GetWindowsWebAppConnectionStringOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppConnectionStringInput` via:
+//
+//	GetWindowsWebAppConnectionStringArgs{...}
+type GetWindowsWebAppConnectionStringInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppConnectionStringOutput() GetWindowsWebAppConnectionStringOutput
+	ToGetWindowsWebAppConnectionStringOutputWithContext(context.Context) GetWindowsWebAppConnectionStringOutput
+}
+
+type GetWindowsWebAppConnectionStringArgs struct {
+	// The name of this Windows Web App.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The Azure Storage Type.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The Connection String value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetWindowsWebAppConnectionStringArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppConnectionString)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppConnectionStringArgs) ToGetWindowsWebAppConnectionStringOutput() GetWindowsWebAppConnectionStringOutput {
+	return i.ToGetWindowsWebAppConnectionStringOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppConnectionStringArgs) ToGetWindowsWebAppConnectionStringOutputWithContext(ctx context.Context) GetWindowsWebAppConnectionStringOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppConnectionStringOutput)
+}
+
+// GetWindowsWebAppConnectionStringArrayInput is an input type that accepts GetWindowsWebAppConnectionStringArray and GetWindowsWebAppConnectionStringArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppConnectionStringArrayInput` via:
+//
+//	GetWindowsWebAppConnectionStringArray{ GetWindowsWebAppConnectionStringArgs{...} }
+type GetWindowsWebAppConnectionStringArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppConnectionStringArrayOutput() GetWindowsWebAppConnectionStringArrayOutput
+	ToGetWindowsWebAppConnectionStringArrayOutputWithContext(context.Context) GetWindowsWebAppConnectionStringArrayOutput
+}
+
+type GetWindowsWebAppConnectionStringArray []GetWindowsWebAppConnectionStringInput
+
+func (GetWindowsWebAppConnectionStringArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppConnectionString)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppConnectionStringArray) ToGetWindowsWebAppConnectionStringArrayOutput() GetWindowsWebAppConnectionStringArrayOutput {
+	return i.ToGetWindowsWebAppConnectionStringArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppConnectionStringArray) ToGetWindowsWebAppConnectionStringArrayOutputWithContext(ctx context.Context) GetWindowsWebAppConnectionStringArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppConnectionStringArrayOutput)
+}
+
+type GetWindowsWebAppConnectionStringOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppConnectionStringOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppConnectionString)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppConnectionStringOutput) ToGetWindowsWebAppConnectionStringOutput() GetWindowsWebAppConnectionStringOutput {
+	return o
+}
+
+func (o GetWindowsWebAppConnectionStringOutput) ToGetWindowsWebAppConnectionStringOutputWithContext(ctx context.Context) GetWindowsWebAppConnectionStringOutput {
+	return o
+}
+
+// The name of this Windows Web App.
+func (o GetWindowsWebAppConnectionStringOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppConnectionString) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The Azure Storage Type.
+func (o GetWindowsWebAppConnectionStringOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppConnectionString) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The Connection String value.
+func (o GetWindowsWebAppConnectionStringOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppConnectionString) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetWindowsWebAppConnectionStringArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppConnectionStringArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppConnectionString)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppConnectionStringArrayOutput) ToGetWindowsWebAppConnectionStringArrayOutput() GetWindowsWebAppConnectionStringArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppConnectionStringArrayOutput) ToGetWindowsWebAppConnectionStringArrayOutputWithContext(ctx context.Context) GetWindowsWebAppConnectionStringArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppConnectionStringArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppConnectionStringOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppConnectionString {
+		return vs[0].([]GetWindowsWebAppConnectionString)[vs[1].(int)]
+	}).(GetWindowsWebAppConnectionStringOutput)
+}
+
 type GetWindowsWebAppIdentity struct {
 	// A `identityIds` block as defined below.
 	IdentityIds []string `pulumi:"identityIds"`
@@ -3775,6 +3890,8 @@ func (o GetWindowsWebAppStorageAccountArrayOutput) Index(i pulumi.IntInput) GetW
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppConnectionStringInput)(nil)).Elem(), GetWindowsWebAppConnectionStringArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppConnectionStringArrayInput)(nil)).Elem(), GetWindowsWebAppConnectionStringArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppIdentityInput)(nil)).Elem(), GetWindowsWebAppIdentityArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppIdentityArrayInput)(nil)).Elem(), GetWindowsWebAppIdentityArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppLogInput)(nil)).Elem(), GetWindowsWebAppLogArgs{})
@@ -3831,6 +3948,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppStickySettingArrayInput)(nil)).Elem(), GetWindowsWebAppStickySettingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppStorageAccountInput)(nil)).Elem(), GetWindowsWebAppStorageAccountArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppStorageAccountArrayInput)(nil)).Elem(), GetWindowsWebAppStorageAccountArray{})
+	pulumi.RegisterOutputType(GetWindowsWebAppConnectionStringOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppConnectionStringArrayOutput{})
 	pulumi.RegisterOutputType(GetWindowsWebAppIdentityOutput{})
 	pulumi.RegisterOutputType(GetWindowsWebAppIdentityArrayOutput{})
 	pulumi.RegisterOutputType(GetWindowsWebAppLogOutput{})

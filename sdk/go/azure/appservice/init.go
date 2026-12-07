@@ -53,6 +53,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &LinuxWebAppSlot{}
 	case "azure:appservice/managedCertificate:ManagedCertificate":
 		r = &ManagedCertificate{}
+	case "azure:appservice/plan:Plan":
+		r = &Plan{}
 	case "azure:appservice/publicCertificate:PublicCertificate":
 		r = &PublicCertificate{}
 	case "azure:appservice/servicePlan:ServicePlan":
@@ -178,6 +180,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"azure",
 		"appservice/managedCertificate",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"azure",
+		"appservice/plan",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

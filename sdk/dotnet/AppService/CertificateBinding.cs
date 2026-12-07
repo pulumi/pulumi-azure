@@ -30,18 +30,15 @@ namespace Pulumi.Azure.AppService
     ///         Location = "West Europe",
     ///     });
     /// 
-    ///     var exampleAppServicePlan = new Azurerm.AppServicePlan("example", new()
+    ///     var examplePlan = new Azure.AppService.Plan("example", new()
     ///     {
     ///         Name = "appserviceplan",
     ///         Location = exampleResourceGroup.Location,
     ///         ResourceGroupName = exampleResourceGroup.Name,
-    ///         Sku = new[]
+    ///         Sku = new Azure.AppService.Inputs.PlanSkuArgs
     ///         {
-    ///             
-    ///             {
-    ///                 { "tier", "Premium" },
-    ///                 { "size", "P1" },
-    ///             },
+    ///             Tier = "Premium",
+    ///             Size = "P1",
     ///         },
     ///     });
     /// 
@@ -50,7 +47,7 @@ namespace Pulumi.Azure.AppService
     ///         Name = "mywebapp",
     ///         Location = exampleResourceGroup.Location,
     ///         ResourceGroupName = exampleResourceGroup.Name,
-    ///         AppServicePlanId = exampleAppServicePlan.Id,
+    ///         AppServicePlanId = examplePlan.Id,
     ///     });
     /// 
     ///     var example = Azure.Dns.GetZone.Invoke(new()

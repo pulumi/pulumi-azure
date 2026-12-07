@@ -141,6 +141,11 @@ export type ManagedCertificate = import("./managedCertificate").ManagedCertifica
 export const ManagedCertificate: typeof import("./managedCertificate").ManagedCertificate = null as any;
 utilities.lazyLoad(exports, ["ManagedCertificate"], () => require("./managedCertificate"));
 
+export { PlanArgs, PlanState } from "./plan";
+export type Plan = import("./plan").Plan;
+export const Plan: typeof import("./plan").Plan = null as any;
+utilities.lazyLoad(exports, ["Plan"], () => require("./plan"));
+
 export { PublicCertificateArgs, PublicCertificateState } from "./publicCertificate";
 export type PublicCertificate = import("./publicCertificate").PublicCertificate;
 export const PublicCertificate: typeof import("./publicCertificate").PublicCertificate = null as any;
@@ -267,6 +272,8 @@ const _module = {
                 return new LinuxWebAppSlot(name, <any>undefined, { urn })
             case "azure:appservice/managedCertificate:ManagedCertificate":
                 return new ManagedCertificate(name, <any>undefined, { urn })
+            case "azure:appservice/plan:Plan":
+                return new Plan(name, <any>undefined, { urn })
             case "azure:appservice/publicCertificate:PublicCertificate":
                 return new PublicCertificate(name, <any>undefined, { urn })
             case "azure:appservice/servicePlan:ServicePlan":
@@ -322,6 +329,7 @@ pulumi.runtime.registerResourceModule("azure", "appservice/linuxFunctionAppSlot"
 pulumi.runtime.registerResourceModule("azure", "appservice/linuxWebApp", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/linuxWebAppSlot", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/managedCertificate", _module)
+pulumi.runtime.registerResourceModule("azure", "appservice/plan", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/publicCertificate", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/servicePlan", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/slotCustomHostnameBinding", _module)

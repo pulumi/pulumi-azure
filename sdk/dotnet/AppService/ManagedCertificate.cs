@@ -38,20 +38,17 @@ namespace Pulumi.Azure.AppService
     ///         ResourceGroupName = exampleResourceGroup.Name,
     ///     });
     /// 
-    ///     var exampleAppServicePlan = new Azurerm.AppServicePlan("example", new()
+    ///     var examplePlan = new Azure.AppService.Plan("example", new()
     ///     {
     ///         Name = "example-plan",
     ///         Location = exampleResourceGroup.Location,
     ///         ResourceGroupName = exampleResourceGroup.Name,
     ///         Kind = "Linux",
     ///         Reserved = true,
-    ///         Sku = new[]
+    ///         Sku = new Azure.AppService.Inputs.PlanSkuArgs
     ///         {
-    ///             
-    ///             {
-    ///                 { "tier", "Basic" },
-    ///                 { "size", "B1" },
-    ///             },
+    ///             Tier = "Basic",
+    ///             Size = "B1",
     ///         },
     ///     });
     /// 
@@ -60,7 +57,7 @@ namespace Pulumi.Azure.AppService
     ///         Name = "example-app",
     ///         Location = exampleResourceGroup.Location,
     ///         ResourceGroupName = exampleResourceGroup.Name,
-    ///         AppServicePlanId = exampleAppServicePlan.Id,
+    ///         AppServicePlanId = examplePlan.Id,
     ///     });
     /// 
     ///     var exampleTxtRecord = new Azure.Dns.TxtRecord("example", new()

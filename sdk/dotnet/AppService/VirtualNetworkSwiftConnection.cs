@@ -89,18 +89,15 @@ namespace Pulumi.Azure.AppService
     ///         },
     ///     });
     /// 
-    ///     var exampleAppServicePlan = new Azurerm.AppServicePlan("example", new()
+    ///     var examplePlan = new Azure.AppService.Plan("example", new()
     ///     {
     ///         Name = "example-app-service-plan",
     ///         Location = example.Location,
     ///         ResourceGroupName = example.Name,
-    ///         Sku = new[]
+    ///         Sku = new Azure.AppService.Inputs.PlanSkuArgs
     ///         {
-    ///             
-    ///             {
-    ///                 { "tier", "Standard" },
-    ///                 { "size", "S1" },
-    ///             },
+    ///             Tier = "Standard",
+    ///             Size = "S1",
     ///         },
     ///     });
     /// 
@@ -109,7 +106,7 @@ namespace Pulumi.Azure.AppService
     ///         Name = "example-app-service",
     ///         Location = example.Location,
     ///         ResourceGroupName = example.Name,
-    ///         AppServicePlanId = exampleAppServicePlan.Id,
+    ///         AppServicePlanId = examplePlan.Id,
     ///     });
     /// 
     ///     var exampleVirtualNetworkSwiftConnection = new Azure.AppService.VirtualNetworkSwiftConnection("example", new()
@@ -175,18 +172,15 @@ namespace Pulumi.Azure.AppService
     ///         },
     ///     });
     /// 
-    ///     var exampleAppServicePlan = new Azurerm.AppServicePlan("example", new()
+    ///     var examplePlan = new Azure.AppService.Plan("example", new()
     ///     {
     ///         Name = "example-app-service-plan",
     ///         Location = example.Location,
     ///         ResourceGroupName = example.Name,
-    ///         Sku = new[]
+    ///         Sku = new Azure.AppService.Inputs.PlanSkuArgs
     ///         {
-    ///             
-    ///             {
-    ///                 { "tier", "Standard" },
-    ///                 { "size", "S1" },
-    ///             },
+    ///             Tier = "Standard",
+    ///             Size = "S1",
     ///         },
     ///     });
     /// 
@@ -204,7 +198,7 @@ namespace Pulumi.Azure.AppService
     ///         Name = "example-function-app",
     ///         Location = example.Location,
     ///         ResourceGroupName = example.Name,
-    ///         AppServicePlanId = exampleAppServicePlan.Id,
+    ///         AppServicePlanId = examplePlan.Id,
     ///         StorageAccountName = exampleAccount.Name,
     ///         StorageAccountAccessKey = exampleAccount.PrimaryAccessKey,
     ///     });

@@ -837,6 +837,25 @@ func Provider() tfbridge.ProviderInfo {
 			"azurerm_application_insights_standard_web_test":    {Tok: azureResource(azureAppInsights, "StandardWebTest")},
 
 			// App Service
+			// Upstream removed azurerm_app_service_plan in v5.0. Patch 0010 restores it
+			// so that programs using azure.appservice.Plan keep working on v7.
+			"azurerm_app_service_plan": {
+				Tok: azureResource(azureAppService, "Plan"),
+				Fields: map[string]*tfbridge.SchemaInfo{
+					// Max length of an app service plan name is 40.
+					// This was discovered directly through the portal.
+					azureName: tfbridge.AutoNameWithCustomOptions(azureName, tfbridge.AutoNameOptions{
+						Separator: "",
+						Maxlen:    40,
+						Randlen:   8,
+						Transform: strings.ToLower,
+					}),
+					"kind": {
+						Type:     typeString,
+						AltTypes: []tokens.Type{azureType(azureAppService, "Kind")},
+					},
+				},
+			},
 			"azurerm_app_service_connection": {
 				Tok: azureResource(azureAppService, "Connection"),
 				Docs: &tfbridge.DocInfo{

@@ -25,20 +25,20 @@ import * as utilities from "../utilities";
  *     name: "some-resource-group",
  *     location: "West Europe",
  * });
- * const exampleAppServicePlan = new azurerm.index.AppServicePlan("example", {
+ * const examplePlan = new azure.appservice.Plan("example", {
  *     name: "some-app-service-plan",
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     sku: [{
+ *     sku: {
  *         tier: "Standard",
  *         size: "S1",
- *     }],
+ *     },
  * });
  * const exampleAppService = new azurerm.index.AppService("example", {
  *     name: server.hex,
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     appServicePlanId: exampleAppServicePlan.id,
+ *     appServicePlanId: examplePlan.id,
  * });
  * const exampleCustomHostnameBinding = new azure.appservice.CustomHostnameBinding("example", {
  *     hostname: "www.mywebsite.com",

@@ -25,22 +25,22 @@ import * as utilities from "../utilities";
  *     accountTier: "Standard",
  *     accountReplicationType: "LRS",
  * });
- * const exampleAppServicePlan = new azurerm.index.AppServicePlan("example", {
+ * const examplePlan = new azure.appservice.Plan("example", {
  *     name: "exampleappserviceplan",
  *     location: example.location,
  *     resourceGroupName: example.name,
  *     kind: "FunctionApp",
  *     reserved: true,
- *     sku: [{
+ *     sku: {
  *         tier: "Dynamic",
  *         size: "Y1",
- *     }],
+ *     },
  * });
  * const exampleFunctionApp = new azurerm.index.FunctionApp("example", {
  *     name: "examplefunctionapp",
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     appServicePlanId: exampleAppServicePlan.id,
+ *     appServicePlanId: examplePlan.id,
  *     storageAccountName: exampleAccount.name,
  *     storageAccountAccessKey: exampleAccount.primaryAccessKey,
  *     osType: "linux",

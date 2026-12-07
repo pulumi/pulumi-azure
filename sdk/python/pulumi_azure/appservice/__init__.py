@@ -33,6 +33,7 @@ from .linux_function_app_slot import *
 from .linux_web_app import *
 from .linux_web_app_slot import *
 from .managed_certificate import *
+from .plan import *
 from .public_certificate import *
 from .service_plan import *
 from .slot_custom_hostname_binding import *

@@ -13454,6 +13454,21 @@ export namespace appservice {
         type: string;
     }
 
+    export interface PlanSku {
+        /**
+         * Specifies the number of workers associated with this App Service Plan.
+         */
+        capacity: number;
+        /**
+         * Specifies the plan's instance size.
+         */
+        size: string;
+        /**
+         * Specifies the plan's pricing tier.
+         */
+        tier: string;
+    }
+
     export interface SourceControlGithubActionConfiguration {
         /**
          * A `codeConfiguration` block as defined above. Changing this forces a new resource to be created.

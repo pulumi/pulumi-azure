@@ -403,6 +403,8 @@ __all__ = [
     'LinuxWebAppStickySettingsArgsDict',
     'LinuxWebAppStorageAccountArgs',
     'LinuxWebAppStorageAccountArgsDict',
+    'PlanSkuArgs',
+    'PlanSkuArgsDict',
     'SourceControlGithubActionConfigurationArgs',
     'SourceControlGithubActionConfigurationArgsDict',
     'SourceControlGithubActionConfigurationCodeConfigurationArgs',
@@ -26312,6 +26314,73 @@ class LinuxWebAppStorageAccountArgs:
     @mount_path.setter
     def mount_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "mount_path", value)
+
+
+class PlanSkuArgsDict(TypedDict):
+    size: pulumi.Input[_builtins.str]
+    """
+    Specifies the plan's instance size.
+    """
+    tier: pulumi.Input[_builtins.str]
+    """
+    Specifies the plan's pricing tier.
+    """
+    capacity: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Specifies the number of workers associated with this App Service Plan.
+    """
+
+@pulumi.input_type
+class PlanSkuArgs:
+    def __init__(__self__, *,
+                 size: pulumi.Input[_builtins.str],
+                 tier: pulumi.Input[_builtins.str],
+                 capacity: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] size: Specifies the plan's instance size.
+        :param pulumi.Input[_builtins.str] tier: Specifies the plan's pricing tier.
+        :param pulumi.Input[_builtins.int] capacity: Specifies the number of workers associated with this App Service Plan.
+        """
+        pulumi.set(__self__, "size", size)
+        pulumi.set(__self__, "tier", tier)
+        if capacity is not None:
+            pulumi.set(__self__, "capacity", capacity)
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> pulumi.Input[_builtins.str]:
+        """
+        Specifies the plan's instance size.
+        """
+        return pulumi.get(self, "size")
+
+    @size.setter
+    def size(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "size", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tier(self) -> pulumi.Input[_builtins.str]:
+        """
+        Specifies the plan's pricing tier.
+        """
+        return pulumi.get(self, "tier")
+
+    @tier.setter
+    def tier(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "tier", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def capacity(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Specifies the number of workers associated with this App Service Plan.
+        """
+        return pulumi.get(self, "capacity")
+
+    @capacity.setter
+    def capacity(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "capacity", value)
 
 
 class SourceControlGithubActionConfigurationArgsDict(TypedDict):

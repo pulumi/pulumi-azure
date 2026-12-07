@@ -19,20 +19,20 @@ import * as utilities from "../utilities";
  *     name: "webapp",
  *     location: "West Europe",
  * });
- * const exampleAppServicePlan = new azurerm.index.AppServicePlan("example", {
+ * const examplePlan = new azure.appservice.Plan("example", {
  *     name: "appserviceplan",
  *     location: exampleResourceGroup.location,
  *     resourceGroupName: exampleResourceGroup.name,
- *     sku: [{
+ *     sku: {
  *         tier: "Premium",
  *         size: "P1",
- *     }],
+ *     },
  * });
  * const exampleAppService = new azurerm.index.AppService("example", {
  *     name: "mywebapp",
  *     location: exampleResourceGroup.location,
  *     resourceGroupName: exampleResourceGroup.name,
- *     appServicePlanId: exampleAppServicePlan.id,
+ *     appServicePlanId: examplePlan.id,
  * });
  * const example = azure.dns.getZoneOutput({
  *     name: "example.com",

@@ -56,8 +56,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.network.SubnetArgs;
  * import com.pulumi.azure.network.inputs.SubnetDelegationArgs;
  * import com.pulumi.azure.network.inputs.SubnetDelegationServiceDelegationArgs;
- * import com.pulumi.azurerm.AppServicePlan;
- * import com.pulumi.azurerm.AppServicePlanArgs;
+ * import com.pulumi.azure.appservice.Plan;
+ * import com.pulumi.azure.appservice.PlanArgs;
+ * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
  * import com.pulumi.azurerm.AppService;
  * import com.pulumi.azurerm.AppServiceArgs;
  * import com.pulumi.azure.appservice.VirtualNetworkSwiftConnection;
@@ -101,21 +102,21 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .build());
  * 
- *         var exampleAppServicePlan = new AppServicePlan("exampleAppServicePlan", AppServicePlanArgs.builder()
+ *         var examplePlan = new Plan("examplePlan", PlanArgs.builder()
  *             .name("example-app-service-plan")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .sku(Arrays.asList(Map.ofEntries(
- *                 Map.entry("tier", "Standard"),
- *                 Map.entry("size", "S1")
- *             )))
+ *             .sku(PlanSkuArgs.builder()
+ *                 .tier("Standard")
+ *                 .size("S1")
+ *                 .build())
  *             .build());
  * 
  *         var exampleAppService = new AppService("exampleAppService", AppServiceArgs.builder()
  *             .name("example-app-service")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .appServicePlanId(exampleAppServicePlan.get("id"))
+ *             .appServicePlanId(examplePlan.id())
  *             .build());
  * 
  *         var exampleVirtualNetworkSwiftConnection = new VirtualNetworkSwiftConnection("exampleVirtualNetworkSwiftConnection", VirtualNetworkSwiftConnectionArgs.builder()
@@ -145,8 +146,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.network.SubnetArgs;
  * import com.pulumi.azure.network.inputs.SubnetDelegationArgs;
  * import com.pulumi.azure.network.inputs.SubnetDelegationServiceDelegationArgs;
- * import com.pulumi.azurerm.AppServicePlan;
- * import com.pulumi.azurerm.AppServicePlanArgs;
+ * import com.pulumi.azure.appservice.Plan;
+ * import com.pulumi.azure.appservice.PlanArgs;
+ * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
  * import com.pulumi.azure.storage.Account;
  * import com.pulumi.azure.storage.AccountArgs;
  * import com.pulumi.azurerm.FunctionApp;
@@ -192,14 +194,14 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .build());
  * 
- *         var exampleAppServicePlan = new AppServicePlan("exampleAppServicePlan", AppServicePlanArgs.builder()
+ *         var examplePlan = new Plan("examplePlan", PlanArgs.builder()
  *             .name("example-app-service-plan")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .sku(Arrays.asList(Map.ofEntries(
- *                 Map.entry("tier", "Standard"),
- *                 Map.entry("size", "S1")
- *             )))
+ *             .sku(PlanSkuArgs.builder()
+ *                 .tier("Standard")
+ *                 .size("S1")
+ *                 .build())
  *             .build());
  * 
  *         var exampleAccount = new Account("exampleAccount", AccountArgs.builder()
@@ -214,7 +216,7 @@ import javax.annotation.Nullable;
  *             .name("example-function-app")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .appServicePlanId(exampleAppServicePlan.get("id"))
+ *             .appServicePlanId(examplePlan.id())
  *             .storageAccountName(exampleAccount.name())
  *             .storageAccountAccessKey(exampleAccount.primaryAccessKey())
  *             .build());

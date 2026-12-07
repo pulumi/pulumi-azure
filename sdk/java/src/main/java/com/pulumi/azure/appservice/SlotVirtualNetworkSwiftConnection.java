@@ -33,8 +33,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.network.SubnetArgs;
  * import com.pulumi.azure.network.inputs.SubnetDelegationArgs;
  * import com.pulumi.azure.network.inputs.SubnetDelegationServiceDelegationArgs;
- * import com.pulumi.azurerm.AppServicePlan;
- * import com.pulumi.azurerm.AppServicePlanArgs;
+ * import com.pulumi.azure.appservice.Plan;
+ * import com.pulumi.azure.appservice.PlanArgs;
+ * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
  * import com.pulumi.azurerm.AppService;
  * import com.pulumi.azurerm.AppServiceArgs;
  * import com.pulumi.azurerm.AppServiceSlot;
@@ -80,21 +81,21 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .build());
  * 
- *         var exampleAppServicePlan = new AppServicePlan("exampleAppServicePlan", AppServicePlanArgs.builder()
+ *         var examplePlan = new Plan("examplePlan", PlanArgs.builder()
  *             .name("example-service-plan")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .sku(Arrays.asList(Map.ofEntries(
- *                 Map.entry("tier", "Standard"),
- *                 Map.entry("size", "S1")
- *             )))
+ *             .sku(PlanSkuArgs.builder()
+ *                 .tier("Standard")
+ *                 .size("S1")
+ *                 .build())
  *             .build());
  * 
  *         var exampleAppService = new AppService("exampleAppService", AppServiceArgs.builder()
  *             .name("example-app-service")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .appServicePlanId(exampleAppServicePlan.get("id"))
+ *             .appServicePlanId(examplePlan.id())
  *             .build());
  * 
  *         var example_staging = new AppServiceSlot("example-staging", AppServiceSlotArgs.builder()
@@ -102,7 +103,7 @@ import javax.annotation.Nullable;
  *             .appServiceName(exampleAppService.get("name"))
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .appServicePlanId(exampleAppServicePlan.get("id"))
+ *             .appServicePlanId(examplePlan.id())
  *             .build());
  * 
  *         var exampleSlotVirtualNetworkSwiftConnection = new SlotVirtualNetworkSwiftConnection("exampleSlotVirtualNetworkSwiftConnection", SlotVirtualNetworkSwiftConnectionArgs.builder()

@@ -60,20 +60,20 @@ import * as utilities from "../utilities";
  *         },
  *     }],
  * });
- * const exampleAppServicePlan = new azurerm.index.AppServicePlan("example", {
+ * const examplePlan = new azure.appservice.Plan("example", {
  *     name: "example-app-service-plan",
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     sku: [{
+ *     sku: {
  *         tier: "Standard",
  *         size: "S1",
- *     }],
+ *     },
  * });
  * const exampleAppService = new azurerm.index.AppService("example", {
  *     name: "example-app-service",
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     appServicePlanId: exampleAppServicePlan.id,
+ *     appServicePlanId: examplePlan.id,
  * });
  * const exampleVirtualNetworkSwiftConnection = new azure.appservice.VirtualNetworkSwiftConnection("example", {
  *     appServiceId: exampleAppService.id,
@@ -111,14 +111,14 @@ import * as utilities from "../utilities";
  *         },
  *     }],
  * });
- * const exampleAppServicePlan = new azurerm.index.AppServicePlan("example", {
+ * const examplePlan = new azure.appservice.Plan("example", {
  *     name: "example-app-service-plan",
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     sku: [{
+ *     sku: {
  *         tier: "Standard",
  *         size: "S1",
- *     }],
+ *     },
  * });
  * const exampleAccount = new azure.storage.Account("example", {
  *     name: "functionsappexamplesa",
@@ -131,7 +131,7 @@ import * as utilities from "../utilities";
  *     name: "example-function-app",
  *     location: example.location,
  *     resourceGroupName: example.name,
- *     appServicePlanId: exampleAppServicePlan.id,
+ *     appServicePlanId: examplePlan.id,
  *     storageAccountName: exampleAccount.name,
  *     storageAccountAccessKey: exampleAccount.primaryAccessKey,
  * });

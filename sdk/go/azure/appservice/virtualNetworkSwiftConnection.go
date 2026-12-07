@@ -94,15 +94,13 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleAppServicePlan, err := azurerm.NewAppServicePlan(ctx, "example", &azurerm.AppServicePlanArgs{
-//				Name:              "example-app-service-plan",
+//			examplePlan, err := appservice.NewPlan(ctx, "example", &appservice.PlanArgs{
+//				Name:              pulumi.String("example-app-service-plan"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				Sku: []map[string]string{
-//					{
-//						"tier": "Standard",
-//						"size": "S1",
-//					},
+//				Sku: &appservice.PlanSkuArgs{
+//					Tier: pulumi.String("Standard"),
+//					Size: pulumi.String("S1"),
 //				},
 //			})
 //			if err != nil {
@@ -112,7 +110,7 @@ import (
 //				Name:              "example-app-service",
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				AppServicePlanId:  exampleAppServicePlan.Id,
+//				AppServicePlanId:  examplePlan.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -188,15 +186,13 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleAppServicePlan, err := azurerm.NewAppServicePlan(ctx, "example", &azurerm.AppServicePlanArgs{
-//				Name:              "example-app-service-plan",
+//			examplePlan, err := appservice.NewPlan(ctx, "example", &appservice.PlanArgs{
+//				Name:              pulumi.String("example-app-service-plan"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				Sku: []map[string]string{
-//					{
-//						"tier": "Standard",
-//						"size": "S1",
-//					},
+//				Sku: &appservice.PlanSkuArgs{
+//					Tier: pulumi.String("Standard"),
+//					Size: pulumi.String("S1"),
 //				},
 //			})
 //			if err != nil {
@@ -216,7 +212,7 @@ import (
 //				Name:                    "example-function-app",
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
-//				AppServicePlanId:        exampleAppServicePlan.Id,
+//				AppServicePlanId:        examplePlan.ID(),
 //				StorageAccountName:      exampleAccount.Name,
 //				StorageAccountAccessKey: exampleAccount.PrimaryAccessKey,
 //			})

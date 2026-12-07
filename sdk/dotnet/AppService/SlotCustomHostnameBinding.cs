@@ -29,18 +29,15 @@ namespace Pulumi.Azure.AppService
     ///         Location = "West Europe",
     ///     });
     /// 
-    ///     var exampleAppServicePlan = new Azurerm.AppServicePlan("example", new()
+    ///     var examplePlan = new Azure.AppService.Plan("example", new()
     ///     {
     ///         Name = "some-app-service-plan",
     ///         Location = example.Location,
     ///         ResourceGroupName = example.Name,
-    ///         Sku = new[]
+    ///         Sku = new Azure.AppService.Inputs.PlanSkuArgs
     ///         {
-    ///             
-    ///             {
-    ///                 { "tier", "Standard" },
-    ///                 { "size", "S1" },
-    ///             },
+    ///             Tier = "Standard",
+    ///             Size = "S1",
     ///         },
     ///     });
     /// 
@@ -49,7 +46,7 @@ namespace Pulumi.Azure.AppService
     ///         Name = "some-app-service",
     ///         Location = example.Location,
     ///         ResourceGroupName = example.Name,
-    ///         AppServicePlanId = exampleAppServicePlan.Id,
+    ///         AppServicePlanId = examplePlan.Id,
     ///     });
     /// 
     ///     var exampleAppServiceSlot = new Azurerm.AppServiceSlot("example", new()
@@ -58,7 +55,7 @@ namespace Pulumi.Azure.AppService
     ///         Location = example.Location,
     ///         ResourceGroupName = example.Name,
     ///         AppServiceName = exampleAppService.Name,
-    ///         AppServicePlanId = exampleAppServicePlan.Id,
+    ///         AppServicePlanId = examplePlan.Id,
     ///     });
     /// 
     ///     var exampleSlotCustomHostnameBinding = new Azure.AppService.SlotCustomHostnameBinding("example", new()

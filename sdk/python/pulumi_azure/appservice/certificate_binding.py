@@ -199,19 +199,19 @@ class CertificateBinding(pulumi.CustomResource):
         example_resource_group = azure.core.ResourceGroup("example",
             name="webapp",
             location="West Europe")
-        example_app_service_plan = azurerm.AppServicePlan("example",
-            name=appserviceplan,
+        example_plan = azure.appservice.Plan("example",
+            name="appserviceplan",
             location=example_resource_group.location,
             resource_group_name=example_resource_group.name,
-            sku=[{
-                tier: Premium,
-                size: P1,
-            }])
+            sku={
+                "tier": "Premium",
+                "size": "P1",
+            })
         example_app_service = azurerm.AppService("example",
             name=mywebapp,
             location=example_resource_group.location,
             resource_group_name=example_resource_group.name,
-            app_service_plan_id=example_app_service_plan.id)
+            app_service_plan_id=example_plan.id)
         example = azure.dns.get_zone_output(name="example.com",
             resource_group_name=example_resource_group.name)
         example_c_name_record = azure.dns.CNameRecord("example",
@@ -283,19 +283,19 @@ class CertificateBinding(pulumi.CustomResource):
         example_resource_group = azure.core.ResourceGroup("example",
             name="webapp",
             location="West Europe")
-        example_app_service_plan = azurerm.AppServicePlan("example",
-            name=appserviceplan,
+        example_plan = azure.appservice.Plan("example",
+            name="appserviceplan",
             location=example_resource_group.location,
             resource_group_name=example_resource_group.name,
-            sku=[{
-                tier: Premium,
-                size: P1,
-            }])
+            sku={
+                "tier": "Premium",
+                "size": "P1",
+            })
         example_app_service = azurerm.AppService("example",
             name=mywebapp,
             location=example_resource_group.location,
             resource_group_name=example_resource_group.name,
-            app_service_plan_id=example_app_service_plan.id)
+            app_service_plan_id=example_plan.id)
         example = azure.dns.get_zone_output(name="example.com",
             resource_group_name=example_resource_group.name)
         example_c_name_record = azure.dns.CNameRecord("example",

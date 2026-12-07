@@ -319,21 +319,21 @@ class OutputFunction(pulumi.CustomResource):
             location=example.location,
             account_tier="Standard",
             account_replication_type="LRS")
-        example_app_service_plan = azurerm.AppServicePlan("example",
-            name=exampleappserviceplan,
+        example_plan = azure.appservice.Plan("example",
+            name="exampleappserviceplan",
             location=example.location,
             resource_group_name=example.name,
-            kind=FunctionApp,
+            kind="FunctionApp",
             reserved=True,
-            sku=[{
-                tier: Dynamic,
-                size: Y1,
-            }])
+            sku={
+                "tier": "Dynamic",
+                "size": "Y1",
+            })
         example_function_app = azurerm.FunctionApp("example",
             name=examplefunctionapp,
             location=example.location,
             resource_group_name=example.name,
-            app_service_plan_id=example_app_service_plan.id,
+            app_service_plan_id=example_plan.id,
             storage_account_name=example_account.name,
             storage_account_access_key=example_account.primary_access_key,
             os_type=linux,
@@ -408,21 +408,21 @@ class OutputFunction(pulumi.CustomResource):
             location=example.location,
             account_tier="Standard",
             account_replication_type="LRS")
-        example_app_service_plan = azurerm.AppServicePlan("example",
-            name=exampleappserviceplan,
+        example_plan = azure.appservice.Plan("example",
+            name="exampleappserviceplan",
             location=example.location,
             resource_group_name=example.name,
-            kind=FunctionApp,
+            kind="FunctionApp",
             reserved=True,
-            sku=[{
-                tier: Dynamic,
-                size: Y1,
-            }])
+            sku={
+                "tier": "Dynamic",
+                "size": "Y1",
+            })
         example_function_app = azurerm.FunctionApp("example",
             name=examplefunctionapp,
             location=example.location,
             resource_group_name=example.name,
-            app_service_plan_id=example_app_service_plan.id,
+            app_service_plan_id=example_plan.id,
             storage_account_name=example_account.name,
             storage_account_access_key=example_account.primary_access_key,
             os_type=linux,

@@ -158,19 +158,19 @@ class VirtualNetworkSwiftConnection(pulumi.CustomResource):
                     "actions": ["Microsoft.Network/virtualNetworks/subnets/action"],
                 },
             }])
-        example_app_service_plan = azurerm.AppServicePlan("example",
-            name=example-app-service-plan,
+        example_plan = azure.appservice.Plan("example",
+            name="example-app-service-plan",
             location=example.location,
             resource_group_name=example.name,
-            sku=[{
-                tier: Standard,
-                size: S1,
-            }])
+            sku={
+                "tier": "Standard",
+                "size": "S1",
+            })
         example_app_service = azurerm.AppService("example",
             name=example-app-service,
             location=example.location,
             resource_group_name=example.name,
-            app_service_plan_id=example_app_service_plan.id)
+            app_service_plan_id=example_plan.id)
         example_virtual_network_swift_connection = azure.appservice.VirtualNetworkSwiftConnection("example",
             app_service_id=example_app_service["id"],
             subnet_id=example_subnet.id)
@@ -203,14 +203,14 @@ class VirtualNetworkSwiftConnection(pulumi.CustomResource):
                     "actions": ["Microsoft.Network/virtualNetworks/subnets/action"],
                 },
             }])
-        example_app_service_plan = azurerm.AppServicePlan("example",
-            name=example-app-service-plan,
+        example_plan = azure.appservice.Plan("example",
+            name="example-app-service-plan",
             location=example.location,
             resource_group_name=example.name,
-            sku=[{
-                tier: Standard,
-                size: S1,
-            }])
+            sku={
+                "tier": "Standard",
+                "size": "S1",
+            })
         example_account = azure.storage.Account("example",
             name="functionsappexamplesa",
             resource_group_name=example.name,
@@ -221,7 +221,7 @@ class VirtualNetworkSwiftConnection(pulumi.CustomResource):
             name=example-function-app,
             location=example.location,
             resource_group_name=example.name,
-            app_service_plan_id=example_app_service_plan.id,
+            app_service_plan_id=example_plan.id,
             storage_account_name=example_account.name,
             storage_account_access_key=example_account.primary_access_key)
         example_virtual_network_swift_connection = azure.appservice.VirtualNetworkSwiftConnection("example",
@@ -309,19 +309,19 @@ class VirtualNetworkSwiftConnection(pulumi.CustomResource):
                     "actions": ["Microsoft.Network/virtualNetworks/subnets/action"],
                 },
             }])
-        example_app_service_plan = azurerm.AppServicePlan("example",
-            name=example-app-service-plan,
+        example_plan = azure.appservice.Plan("example",
+            name="example-app-service-plan",
             location=example.location,
             resource_group_name=example.name,
-            sku=[{
-                tier: Standard,
-                size: S1,
-            }])
+            sku={
+                "tier": "Standard",
+                "size": "S1",
+            })
         example_app_service = azurerm.AppService("example",
             name=example-app-service,
             location=example.location,
             resource_group_name=example.name,
-            app_service_plan_id=example_app_service_plan.id)
+            app_service_plan_id=example_plan.id)
         example_virtual_network_swift_connection = azure.appservice.VirtualNetworkSwiftConnection("example",
             app_service_id=example_app_service["id"],
             subnet_id=example_subnet.id)
@@ -354,14 +354,14 @@ class VirtualNetworkSwiftConnection(pulumi.CustomResource):
                     "actions": ["Microsoft.Network/virtualNetworks/subnets/action"],
                 },
             }])
-        example_app_service_plan = azurerm.AppServicePlan("example",
-            name=example-app-service-plan,
+        example_plan = azure.appservice.Plan("example",
+            name="example-app-service-plan",
             location=example.location,
             resource_group_name=example.name,
-            sku=[{
-                tier: Standard,
-                size: S1,
-            }])
+            sku={
+                "tier": "Standard",
+                "size": "S1",
+            })
         example_account = azure.storage.Account("example",
             name="functionsappexamplesa",
             resource_group_name=example.name,
@@ -372,7 +372,7 @@ class VirtualNetworkSwiftConnection(pulumi.CustomResource):
             name=example-function-app,
             location=example.location,
             resource_group_name=example.name,
-            app_service_plan_id=example_app_service_plan.id,
+            app_service_plan_id=example_plan.id,
             storage_account_name=example_account.name,
             storage_account_access_key=example_account.primary_access_key)
         example_virtual_network_swift_connection = azure.appservice.VirtualNetworkSwiftConnection("example",

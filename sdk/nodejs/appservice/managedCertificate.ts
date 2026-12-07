@@ -25,22 +25,22 @@ import * as utilities from "../utilities";
  *     name: "mydomain.com",
  *     resourceGroupName: exampleResourceGroup.name,
  * });
- * const exampleAppServicePlan = new azurerm.index.AppServicePlan("example", {
+ * const examplePlan = new azure.appservice.Plan("example", {
  *     name: "example-plan",
  *     location: exampleResourceGroup.location,
  *     resourceGroupName: exampleResourceGroup.name,
  *     kind: "Linux",
  *     reserved: true,
- *     sku: [{
+ *     sku: {
  *         tier: "Basic",
  *         size: "B1",
- *     }],
+ *     },
  * });
  * const exampleAppService = new azurerm.index.AppService("example", {
  *     name: "example-app",
  *     location: exampleResourceGroup.location,
  *     resourceGroupName: exampleResourceGroup.name,
- *     appServicePlanId: exampleAppServicePlan.id,
+ *     appServicePlanId: examplePlan.id,
  * });
  * const exampleTxtRecord = new azure.dns.TxtRecord("example", {
  *     name: "asuid.mycustomhost.contoso.com",

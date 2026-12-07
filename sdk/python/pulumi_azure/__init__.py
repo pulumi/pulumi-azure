@@ -1380,6 +1380,14 @@ _utilities.register(
  },
  {
   "pkg": "azure",
+  "mod": "appservice/plan",
+  "fqn": "pulumi_azure.appservice",
+  "classes": {
+   "azure:appservice/plan:Plan": "Plan"
+  }
+ },
+ {
+  "pkg": "azure",
   "mod": "appservice/publicCertificate",
   "fqn": "pulumi_azure.appservice",
   "classes": {

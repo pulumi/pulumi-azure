@@ -8,6 +8,8 @@ Version 7 of the Azure Classic provider is based on version 5 of the Terraform A
 
 This guide covers resources and data sources that still exist in v7. It does not yet cover the resources that were removed.
 
+`appservice.Plan` is an exception: upstream removed it, but v7 keeps it unchanged, so programs that use it need no changes. It remains deprecated in favor of `appservice.ServicePlan`. The new `LinuxWebApp`, `WindowsWebApp`, `LinuxFunctionApp` and `WindowsFunctionApp` resources accept a `Plan`'s `id` as their `servicePlanId`.
+
 Each section shows a v6 program and the same program after migrating to v7. The examples are in TypeScript. Property names translate to the other languages with the usual casing rules: `storageAccountId` becomes `storage_account_id` in Python and `StorageAccountId` in .NET and Go.
 
 ## Before you upgrade

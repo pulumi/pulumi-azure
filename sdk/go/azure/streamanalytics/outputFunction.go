@@ -21,6 +21,7 @@ import (
 //
 // import (
 //
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/appservice"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/storage"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/streamanalytics"
@@ -48,17 +49,15 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleAppServicePlan, err := azurerm.NewAppServicePlan(ctx, "example", &azurerm.AppServicePlanArgs{
-//				Name:              "exampleappserviceplan",
+//			examplePlan, err := appservice.NewPlan(ctx, "example", &appservice.PlanArgs{
+//				Name:              pulumi.String("exampleappserviceplan"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
-//				Kind:              "FunctionApp",
-//				Reserved:          true,
-//				Sku: []map[string]string{
-//					{
-//						"tier": "Dynamic",
-//						"size": "Y1",
-//					},
+//				Kind:              pulumi.Any("FunctionApp"),
+//				Reserved:          pulumi.Bool(true),
+//				Sku: &appservice.PlanSkuArgs{
+//					Tier: pulumi.String("Dynamic"),
+//					Size: pulumi.String("Y1"),
 //				},
 //			})
 //			if err != nil {
@@ -68,7 +67,7 @@ import (
 //				Name:                    "examplefunctionapp",
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
-//				AppServicePlanId:        exampleAppServicePlan.Id,
+//				AppServicePlanId:        examplePlan.ID(),
 //				StorageAccountName:      exampleAccount.Name,
 //				StorageAccountAccessKey: exampleAccount.PrimaryAccessKey,
 //				OsType:                  "linux",

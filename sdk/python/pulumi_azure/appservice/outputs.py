@@ -210,6 +210,7 @@ __all__ = [
     'LinuxWebAppSlotStorageAccount',
     'LinuxWebAppStickySettings',
     'LinuxWebAppStorageAccount',
+    'PlanSku',
     'SourceControlGithubActionConfiguration',
     'SourceControlGithubActionConfigurationCodeConfiguration',
     'SourceControlGithubActionConfigurationContainerConfiguration',
@@ -20751,6 +20752,47 @@ class LinuxWebAppStorageAccount(dict):
         The path at which to mount the storage share.
         """
         return pulumi.get(self, "mount_path")
+
+
+@pulumi.output_type
+class PlanSku(dict):
+    def __init__(__self__, *,
+                 size: _builtins.str,
+                 tier: _builtins.str,
+                 capacity: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str size: Specifies the plan's instance size.
+        :param _builtins.str tier: Specifies the plan's pricing tier.
+        :param _builtins.int capacity: Specifies the number of workers associated with this App Service Plan.
+        """
+        pulumi.set(__self__, "size", size)
+        pulumi.set(__self__, "tier", tier)
+        if capacity is not None:
+            pulumi.set(__self__, "capacity", capacity)
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> _builtins.str:
+        """
+        Specifies the plan's instance size.
+        """
+        return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter
+    def tier(self) -> _builtins.str:
+        """
+        Specifies the plan's pricing tier.
+        """
+        return pulumi.get(self, "tier")
+
+    @_builtins.property
+    @pulumi.getter
+    def capacity(self) -> Optional[_builtins.int]:
+        """
+        Specifies the number of workers associated with this App Service Plan.
+        """
+        return pulumi.get(self, "capacity")
 
 
 @pulumi.output_type

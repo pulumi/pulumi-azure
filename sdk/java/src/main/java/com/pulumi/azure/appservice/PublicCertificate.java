@@ -27,8 +27,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.azure.core.ResourceGroup;
  * import com.pulumi.azure.core.ResourceGroupArgs;
- * import com.pulumi.azurerm.AppServicePlan;
- * import com.pulumi.azurerm.AppServicePlanArgs;
+ * import com.pulumi.azure.appservice.Plan;
+ * import com.pulumi.azure.appservice.PlanArgs;
+ * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
  * import com.pulumi.azurerm.AppService;
  * import com.pulumi.azurerm.AppServiceArgs;
  * import com.pulumi.azure.appservice.PublicCertificate;
@@ -53,21 +54,21 @@ import javax.annotation.Nullable;
  *             .location("West Europe")
  *             .build());
  * 
- *         var exampleAppServicePlan = new AppServicePlan("exampleAppServicePlan", AppServicePlanArgs.builder()
+ *         var examplePlan = new Plan("examplePlan", PlanArgs.builder()
  *             .name("example-app-service-plan")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .sku(Arrays.asList(Map.ofEntries(
- *                 Map.entry("tier", "Standard"),
- *                 Map.entry("size", "S1")
- *             )))
+ *             .sku(PlanSkuArgs.builder()
+ *                 .tier("Standard")
+ *                 .size("S1")
+ *                 .build())
  *             .build());
  * 
  *         var exampleAppService = new AppService("exampleAppService", AppServiceArgs.builder()
  *             .name("example-app-service")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .appServicePlanId(exampleAppServicePlan.get("id"))
+ *             .appServicePlanId(examplePlan.id())
  *             .build());
  * 
  *         var examplePublicCertificate = new PublicCertificate("examplePublicCertificate", PublicCertificateArgs.builder()

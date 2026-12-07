@@ -21,6 +21,10 @@ func Test_appservice(t *testing.T) {
 	test(t, filepath.Join("test-programs", "appservice"))
 }
 
+func Test_appservice_plan(t *testing.T) {
+	test(t, filepath.Join("test-programs", "appservice_plan"))
+}
+
 func Test_dns(t *testing.T) {
 	test(t, filepath.Join("test-programs", "dns"))
 }
