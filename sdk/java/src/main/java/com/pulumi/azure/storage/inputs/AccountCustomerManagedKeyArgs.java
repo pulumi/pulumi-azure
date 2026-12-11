@@ -8,8 +8,6 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 
 public final class AccountCustomerManagedKeyArgs extends com.pulumi.resources.ResourceArgs {
@@ -20,38 +18,21 @@ public final class AccountCustomerManagedKeyArgs extends com.pulumi.resources.Re
      * The ID of the Key Vault Key, supplying a version-less key ID will enable auto-rotation of this key.
      * 
      */
-    @Import(name="keyVaultKeyId")
-    private @Nullable Output<String> keyVaultKeyId;
+    @Import(name="keyVaultKeyId", required=true)
+    private Output<String> keyVaultKeyId;
 
     /**
      * @return The ID of the Key Vault Key, supplying a version-less key ID will enable auto-rotation of this key.
      * 
      */
-    public Optional<Output<String>> keyVaultKeyId() {
-        return Optional.ofNullable(this.keyVaultKeyId);
-    }
-
-    /**
-     * @deprecated `managedHsmKeyId` has been deprecated in favour of `keyVaultKeyId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    @Import(name="managedHsmKeyId")
-    private @Nullable Output<String> managedHsmKeyId;
-
-    /**
-     * @deprecated `managedHsmKeyId` has been deprecated in favour of `keyVaultKeyId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    public Optional<Output<String>> managedHsmKeyId() {
-        return Optional.ofNullable(this.managedHsmKeyId);
+    public Output<String> keyVaultKeyId() {
+        return this.keyVaultKeyId;
     }
 
     /**
      * The ID of a user assigned identity.
      * 
-     * &gt; **Note:** `customerManagedKey` can only be set when the `accountKind` is set to `StorageV2` or `accountTier` set to `Premium`, and the identity type is `UserAssigned`.
+     * &gt; **Note:** `customerManagedKey` can only be set when the `accountKind` is set to `StorageV2` or `FileStorage` with `provisionedBillingModelVersion` set to `V2`, or `accountTier` set to `Premium`, and the identity type is `UserAssigned`.
      * 
      */
     @Import(name="userAssignedIdentityId", required=true)
@@ -60,7 +41,7 @@ public final class AccountCustomerManagedKeyArgs extends com.pulumi.resources.Re
     /**
      * @return The ID of a user assigned identity.
      * 
-     * &gt; **Note:** `customerManagedKey` can only be set when the `accountKind` is set to `StorageV2` or `accountTier` set to `Premium`, and the identity type is `UserAssigned`.
+     * &gt; **Note:** `customerManagedKey` can only be set when the `accountKind` is set to `StorageV2` or `FileStorage` with `provisionedBillingModelVersion` set to `V2`, or `accountTier` set to `Premium`, and the identity type is `UserAssigned`.
      * 
      */
     public Output<String> userAssignedIdentityId() {
@@ -71,7 +52,6 @@ public final class AccountCustomerManagedKeyArgs extends com.pulumi.resources.Re
 
     private AccountCustomerManagedKeyArgs(AccountCustomerManagedKeyArgs $) {
         this.keyVaultKeyId = $.keyVaultKeyId;
-        this.managedHsmKeyId = $.managedHsmKeyId;
         this.userAssignedIdentityId = $.userAssignedIdentityId;
     }
 
@@ -99,7 +79,7 @@ public final class AccountCustomerManagedKeyArgs extends com.pulumi.resources.Re
          * @return builder
          * 
          */
-        public Builder keyVaultKeyId(@Nullable Output<String> keyVaultKeyId) {
+        public Builder keyVaultKeyId(Output<String> keyVaultKeyId) {
             $.keyVaultKeyId = keyVaultKeyId;
             return this;
         }
@@ -115,32 +95,9 @@ public final class AccountCustomerManagedKeyArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @return builder
-         * 
-         * @deprecated `managedHsmKeyId` has been deprecated in favour of `keyVaultKeyId` and will be removed in v5.0 of the AzureRM provider
-         * 
-         */
-        @Deprecated
-        public Builder managedHsmKeyId(@Nullable Output<String> managedHsmKeyId) {
-            $.managedHsmKeyId = managedHsmKeyId;
-            return this;
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated `managedHsmKeyId` has been deprecated in favour of `keyVaultKeyId` and will be removed in v5.0 of the AzureRM provider
-         * 
-         */
-        @Deprecated
-        public Builder managedHsmKeyId(String managedHsmKeyId) {
-            return managedHsmKeyId(Output.of(managedHsmKeyId));
-        }
-
-        /**
          * @param userAssignedIdentityId The ID of a user assigned identity.
          * 
-         * &gt; **Note:** `customerManagedKey` can only be set when the `accountKind` is set to `StorageV2` or `accountTier` set to `Premium`, and the identity type is `UserAssigned`.
+         * &gt; **Note:** `customerManagedKey` can only be set when the `accountKind` is set to `StorageV2` or `FileStorage` with `provisionedBillingModelVersion` set to `V2`, or `accountTier` set to `Premium`, and the identity type is `UserAssigned`.
          * 
          * @return builder
          * 
@@ -153,7 +110,7 @@ public final class AccountCustomerManagedKeyArgs extends com.pulumi.resources.Re
         /**
          * @param userAssignedIdentityId The ID of a user assigned identity.
          * 
-         * &gt; **Note:** `customerManagedKey` can only be set when the `accountKind` is set to `StorageV2` or `accountTier` set to `Premium`, and the identity type is `UserAssigned`.
+         * &gt; **Note:** `customerManagedKey` can only be set when the `accountKind` is set to `StorageV2` or `FileStorage` with `provisionedBillingModelVersion` set to `V2`, or `accountTier` set to `Premium`, and the identity type is `UserAssigned`.
          * 
          * @return builder
          * 
@@ -163,6 +120,9 @@ public final class AccountCustomerManagedKeyArgs extends com.pulumi.resources.Re
         }
 
         public AccountCustomerManagedKeyArgs build() {
+            if ($.keyVaultKeyId == null) {
+                throw new MissingRequiredPropertyException("AccountCustomerManagedKeyArgs", "keyVaultKeyId");
+            }
             if ($.userAssignedIdentityId == null) {
                 throw new MissingRequiredPropertyException("AccountCustomerManagedKeyArgs", "userAssignedIdentityId");
             }

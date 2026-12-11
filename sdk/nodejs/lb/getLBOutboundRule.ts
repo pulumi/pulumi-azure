@@ -16,8 +16,8 @@ import * as utilities from "../utilities";
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.lb.getLBOutboundRule({
- *     name: "existing_lb_outbound_rule",
- *     loadbalancerId: "existing_load_balancer_id",
+ *     name: "example-outbound-rule",
+ *     loadbalancerId: "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Microsoft.Network/loadBalancers/example-lb",
  * });
  * export const id = example.then(example => example.id);
  * ```
@@ -27,7 +27,7 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2023-09-01
+ * * `Microsoft.Network` - 2025-07-01
  */
 export function getLBOutboundRule(args: GetLBOutboundRuleArgs, opts?: pulumi.InvokeOptions): Promise<GetLBOutboundRuleResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -63,7 +63,6 @@ export interface GetLBOutboundRuleResult {
      * The ID of the Backend Address Pool. Outbound traffic is randomly load balanced across IPs in the backend IPs.
      */
     readonly backendAddressPoolId: string;
-    readonly enableTcpReset: boolean;
     /**
      * A `frontendIpConfiguration` block as defined below.
      */
@@ -100,8 +99,8 @@ export interface GetLBOutboundRuleResult {
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.lb.getLBOutboundRule({
- *     name: "existing_lb_outbound_rule",
- *     loadbalancerId: "existing_load_balancer_id",
+ *     name: "example-outbound-rule",
+ *     loadbalancerId: "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Microsoft.Network/loadBalancers/example-lb",
  * });
  * export const id = example.then(example => example.id);
  * ```
@@ -111,7 +110,7 @@ export interface GetLBOutboundRuleResult {
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2023-09-01
+ * * `Microsoft.Network` - 2025-07-01
  */
 export function getLBOutboundRuleOutput(args: GetLBOutboundRuleOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetLBOutboundRuleResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

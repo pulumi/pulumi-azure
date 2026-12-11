@@ -26,7 +26,7 @@ namespace Pulumi.Azure.ServiceBus
         /// {
         ///     var example = Azure.ServiceBus.GetNamespaceDisasterRecoveryConfig.Invoke(new()
         ///     {
-        ///         Name = "existing",
+        ///         Name = "example-alias",
         ///         NamespaceId = "example-namespace-id",
         ///     });
         /// 
@@ -42,7 +42,7 @@ namespace Pulumi.Azure.ServiceBus
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.ServiceBus` - 2024-01-01
+        /// * `Microsoft.ServiceBus` - 2026-01-01
         /// </summary>
         public static Task<GetNamespaceDisasterRecoveryConfigResult> InvokeAsync(GetNamespaceDisasterRecoveryConfigArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetNamespaceDisasterRecoveryConfigResult>("azure:servicebus/getNamespaceDisasterRecoveryConfig:getNamespaceDisasterRecoveryConfig", args ?? new GetNamespaceDisasterRecoveryConfigArgs(), options.WithDefaults());
@@ -62,7 +62,7 @@ namespace Pulumi.Azure.ServiceBus
         /// {
         ///     var example = Azure.ServiceBus.GetNamespaceDisasterRecoveryConfig.Invoke(new()
         ///     {
-        ///         Name = "existing",
+        ///         Name = "example-alias",
         ///         NamespaceId = "example-namespace-id",
         ///     });
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.Azure.ServiceBus
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.ServiceBus` - 2024-01-01
+        /// * `Microsoft.ServiceBus` - 2026-01-01
         /// </summary>
         public static Output<GetNamespaceDisasterRecoveryConfigResult> Invoke(GetNamespaceDisasterRecoveryConfigInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetNamespaceDisasterRecoveryConfigResult>("azure:servicebus/getNamespaceDisasterRecoveryConfig:getNamespaceDisasterRecoveryConfig", args ?? new GetNamespaceDisasterRecoveryConfigInvokeArgs(), options.WithDefaults());
@@ -98,7 +98,7 @@ namespace Pulumi.Azure.ServiceBus
         /// {
         ///     var example = Azure.ServiceBus.GetNamespaceDisasterRecoveryConfig.Invoke(new()
         ///     {
-        ///         Name = "existing",
+        ///         Name = "example-alias",
         ///         NamespaceId = "example-namespace-id",
         ///     });
         /// 
@@ -114,7 +114,7 @@ namespace Pulumi.Azure.ServiceBus
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.ServiceBus` - 2024-01-01
+        /// * `Microsoft.ServiceBus` - 2026-01-01
         /// </summary>
         public static Output<GetNamespaceDisasterRecoveryConfigResult> Invoke(GetNamespaceDisasterRecoveryConfigInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetNamespaceDisasterRecoveryConfigResult>("azure:servicebus/getNamespaceDisasterRecoveryConfig:getNamespaceDisasterRecoveryConfig", args ?? new GetNamespaceDisasterRecoveryConfigInvokeArgs(), options.WithDefaults());
@@ -138,16 +138,8 @@ namespace Pulumi.Azure.ServiceBus
         /// <summary>
         /// The ID of the Service Bus Namespace.
         /// </summary>
-        [Input("namespaceId")]
-        public string? NamespaceId { get; set; }
-
-        [Input("namespaceName")]
-        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
-        public string? NamespaceName { get; set; }
-
-        [Input("resourceGroupName")]
-        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
-        public string? ResourceGroupName { get; set; }
+        [Input("namespaceId", required: true)]
+        public string NamespaceId { get; set; } = null!;
 
         public GetNamespaceDisasterRecoveryConfigArgs()
         {
@@ -172,16 +164,8 @@ namespace Pulumi.Azure.ServiceBus
         /// <summary>
         /// The ID of the Service Bus Namespace.
         /// </summary>
-        [Input("namespaceId")]
-        public Input<string>? NamespaceId { get; set; }
-
-        [Input("namespaceName")]
-        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
-        public Input<string>? NamespaceName { get; set; }
-
-        [Input("resourceGroupName")]
-        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
-        public Input<string>? ResourceGroupName { get; set; }
+        [Input("namespaceId", required: true)]
+        public Input<string> NamespaceId { get; set; } = null!;
 
         public GetNamespaceDisasterRecoveryConfigInvokeArgs()
         {
@@ -208,8 +192,6 @@ namespace Pulumi.Azure.ServiceBus
         public readonly string Id;
         public readonly string Name;
         public readonly string NamespaceId;
-        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
-        public readonly string NamespaceName;
         /// <summary>
         /// The ID of the Service Bus Namespace to replicate to.
         /// </summary>
@@ -218,8 +200,6 @@ namespace Pulumi.Azure.ServiceBus
         /// The alias Primary Connection String for the ServiceBus Namespace.
         /// </summary>
         public readonly string PrimaryConnectionStringAlias;
-        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in version 5.0 of the AzureRM Provider.")]
-        public readonly string ResourceGroupName;
         /// <summary>
         /// The alias Secondary Connection String for the ServiceBus Namespace
         /// </summary>
@@ -239,13 +219,9 @@ namespace Pulumi.Azure.ServiceBus
 
             string namespaceId,
 
-            string namespaceName,
-
             string partnerNamespaceId,
 
             string primaryConnectionStringAlias,
-
-            string resourceGroupName,
 
             string secondaryConnectionStringAlias)
         {
@@ -255,14 +231,8 @@ namespace Pulumi.Azure.ServiceBus
             Id = id;
             Name = name;
             NamespaceId = namespaceId;
-#pragma warning disable CS0618
-            NamespaceName = namespaceName;
-#pragma warning restore CS0618
             PartnerNamespaceId = partnerNamespaceId;
             PrimaryConnectionStringAlias = primaryConnectionStringAlias;
-#pragma warning disable CS0618
-            ResourceGroupName = resourceGroupName;
-#pragma warning restore CS0618
             SecondaryConnectionStringAlias = secondaryConnectionStringAlias;
         }
     }

@@ -68,7 +68,6 @@ class LinuxVirtualMachineArgs:
                  termination_notification: pulumi.Input[Optional['LinuxVirtualMachineTerminationNotificationArgs']] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  virtual_machine_scale_set_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 vm_agent_platform_updates_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  vtpm_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -98,13 +97,15 @@ class LinuxVirtualMachineArgs:
         :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
                
                > **NOTE:** `capacity_reservation_group_id` cannot be used with `availability_set_id` or `proximity_placement_group_id`
+               
+               > **Note:** Associating `capacity_reservation_group_id` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
         :param pulumi.Input[_builtins.str] computer_name: Specifies the Hostname which should be used for this Virtual Machine. If unspecified this defaults to the value for the `name` field. If the value of the `name` field is not a valid `computer_name`, then you must specify `computer_name`. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] custom_data: The Base64-Encoded Custom Data which should be used for this Virtual Machine. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of a Dedicated Host Group that this Linux Virtual Machine should be run within. Conflicts with `dedicated_host_id`.
         :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of a Dedicated Host where this machine should be run on. Conflicts with `dedicated_host_group_id`.
         :param pulumi.Input[_builtins.bool] disable_password_authentication: Should Password Authentication be disabled on this Virtual Machine? Defaults to `true`. Changing this forces a new resource to be created.
                
-               > In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
                
                > **NOTE:** When an `admin_password` is specified `disable_password_authentication` must be set to `false`.
         :param pulumi.Input[_builtins.str] disk_controller_type: Specifies the Disk Controller Type used for this Virtual Machine. Possible values are `SCSI` and `NVMe`.
@@ -162,7 +163,6 @@ class LinuxVirtualMachineArgs:
                > **NOTE:** Orchestrated Virtual Machine Scale Sets can be provisioned using [the `compute.OrchestratedVirtualMachineScaleSet` resource](https://www.terraform.io/docs/providers/azurerm/r/orchestrated_virtual_machine_scale_set.html).
                
                > **NOTE:** To attach an existing VM to a Virtual Machine Scale Set, the scale set must have `single_placement_group` set to `false`, see [the documentation](https://learn.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-attach-detach-vm?tabs=portal-1%2Cportal-2%2Cportal-3#limitations-for-attaching-an-existing-vm-to-a-scale-set) for more information.
-        :param pulumi.Input[_builtins.bool] vm_agent_platform_updates_enabled: Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] vtpm_enabled: Specifies whether vTPM should be enabled on the virtual machine. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] zone: Specifies the Availability Zones in which this Linux Virtual Machine should be located. Changing this forces a new Linux Virtual Machine to be created.
         """
@@ -256,11 +256,6 @@ class LinuxVirtualMachineArgs:
             pulumi.set(__self__, "user_data", user_data)
         if virtual_machine_scale_set_id is not None:
             pulumi.set(__self__, "virtual_machine_scale_set_id", virtual_machine_scale_set_id)
-        if vm_agent_platform_updates_enabled is not None:
-            warnings.warn("""this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API""", DeprecationWarning)
-            pulumi.log.warn("""vm_agent_platform_updates_enabled is deprecated: this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API""")
-        if vm_agent_platform_updates_enabled is not None:
-            pulumi.set(__self__, "vm_agent_platform_updates_enabled", vm_agent_platform_updates_enabled)
         if vtpm_enabled is not None:
             pulumi.set(__self__, "vtpm_enabled", vtpm_enabled)
         if zone is not None:
@@ -426,6 +421,8 @@ class LinuxVirtualMachineArgs:
         Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
 
         > **NOTE:** `capacity_reservation_group_id` cannot be used with `availability_set_id` or `proximity_placement_group_id`
+
+        > **Note:** Associating `capacity_reservation_group_id` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
         """
         return pulumi.get(self, "capacity_reservation_group_id")
 
@@ -487,7 +484,7 @@ class LinuxVirtualMachineArgs:
         """
         Should Password Authentication be disabled on this Virtual Machine? Defaults to `true`. Changing this forces a new resource to be created.
 
-        > In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
 
         > **NOTE:** When an `admin_password` is specified `disable_password_authentication` must be set to `false`.
         """
@@ -872,19 +869,6 @@ class LinuxVirtualMachineArgs:
         pulumi.set(self, "virtual_machine_scale_set_id", value)
 
     @_builtins.property
-    @pulumi.getter(name="vmAgentPlatformUpdatesEnabled")
-    @_utilities.deprecated("""this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API""")
-    def vm_agent_platform_updates_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.
-        """
-        return pulumi.get(self, "vm_agent_platform_updates_enabled")
-
-    @vm_agent_platform_updates_enabled.setter
-    def vm_agent_platform_updates_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "vm_agent_platform_updates_enabled", value)
-
-    @_builtins.property
     @pulumi.getter(name="vtpmEnabled")
     def vtpm_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -990,13 +974,15 @@ class _LinuxVirtualMachineState:
         :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
                
                > **NOTE:** `capacity_reservation_group_id` cannot be used with `availability_set_id` or `proximity_placement_group_id`
+               
+               > **Note:** Associating `capacity_reservation_group_id` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
         :param pulumi.Input[_builtins.str] computer_name: Specifies the Hostname which should be used for this Virtual Machine. If unspecified this defaults to the value for the `name` field. If the value of the `name` field is not a valid `computer_name`, then you must specify `computer_name`. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] custom_data: The Base64-Encoded Custom Data which should be used for this Virtual Machine. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of a Dedicated Host Group that this Linux Virtual Machine should be run within. Conflicts with `dedicated_host_id`.
         :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of a Dedicated Host where this machine should be run on. Conflicts with `dedicated_host_group_id`.
         :param pulumi.Input[_builtins.bool] disable_password_authentication: Should Password Authentication be disabled on this Virtual Machine? Defaults to `true`. Changing this forces a new resource to be created.
                
-               > In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
                
                > **NOTE:** When an `admin_password` is specified `disable_password_authentication` must be set to `false`.
         :param pulumi.Input[_builtins.str] disk_controller_type: Specifies the Disk Controller Type used for this Virtual Machine. Possible values are `SCSI` and `NVMe`.
@@ -1172,9 +1158,6 @@ class _LinuxVirtualMachineState:
         if virtual_machine_scale_set_id is not None:
             pulumi.set(__self__, "virtual_machine_scale_set_id", virtual_machine_scale_set_id)
         if vm_agent_platform_updates_enabled is not None:
-            warnings.warn("""this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API""", DeprecationWarning)
-            pulumi.log.warn("""vm_agent_platform_updates_enabled is deprecated: this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API""")
-        if vm_agent_platform_updates_enabled is not None:
             pulumi.set(__self__, "vm_agent_platform_updates_enabled", vm_agent_platform_updates_enabled)
         if vtpm_enabled is not None:
             pulumi.set(__self__, "vtpm_enabled", vtpm_enabled)
@@ -1293,6 +1276,8 @@ class _LinuxVirtualMachineState:
         Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
 
         > **NOTE:** `capacity_reservation_group_id` cannot be used with `availability_set_id` or `proximity_placement_group_id`
+
+        > **Note:** Associating `capacity_reservation_group_id` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
         """
         return pulumi.get(self, "capacity_reservation_group_id")
 
@@ -1354,7 +1339,7 @@ class _LinuxVirtualMachineState:
         """
         Should Password Authentication be disabled on this Virtual Machine? Defaults to `true`. Changing this forces a new resource to be created.
 
-        > In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
 
         > **NOTE:** When an `admin_password` is specified `disable_password_authentication` must be set to `false`.
         """
@@ -1848,7 +1833,6 @@ class _LinuxVirtualMachineState:
 
     @_builtins.property
     @pulumi.getter(name="vmAgentPlatformUpdatesEnabled")
-    @_utilities.deprecated("""this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API""")
     def vm_agent_platform_updates_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.
@@ -1937,7 +1921,6 @@ class LinuxVirtualMachine(pulumi.CustomResource):
                  termination_notification: pulumi.Input[Optional[Union['LinuxVirtualMachineTerminationNotificationArgs', 'LinuxVirtualMachineTerminationNotificationArgsDict', 'outputs.LinuxVirtualMachineTerminationNotification']]] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  virtual_machine_scale_set_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 vm_agent_platform_updates_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  vtpm_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -2048,13 +2031,15 @@ class LinuxVirtualMachine(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
                
                > **NOTE:** `capacity_reservation_group_id` cannot be used with `availability_set_id` or `proximity_placement_group_id`
+               
+               > **Note:** Associating `capacity_reservation_group_id` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
         :param pulumi.Input[_builtins.str] computer_name: Specifies the Hostname which should be used for this Virtual Machine. If unspecified this defaults to the value for the `name` field. If the value of the `name` field is not a valid `computer_name`, then you must specify `computer_name`. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] custom_data: The Base64-Encoded Custom Data which should be used for this Virtual Machine. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of a Dedicated Host Group that this Linux Virtual Machine should be run within. Conflicts with `dedicated_host_id`.
         :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of a Dedicated Host where this machine should be run on. Conflicts with `dedicated_host_group_id`.
         :param pulumi.Input[_builtins.bool] disable_password_authentication: Should Password Authentication be disabled on this Virtual Machine? Defaults to `true`. Changing this forces a new resource to be created.
                
-               > In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
                
                > **NOTE:** When an `admin_password` is specified `disable_password_authentication` must be set to `false`.
         :param pulumi.Input[_builtins.str] disk_controller_type: Specifies the Disk Controller Type used for this Virtual Machine. Possible values are `SCSI` and `NVMe`.
@@ -2116,7 +2101,6 @@ class LinuxVirtualMachine(pulumi.CustomResource):
                > **NOTE:** Orchestrated Virtual Machine Scale Sets can be provisioned using [the `compute.OrchestratedVirtualMachineScaleSet` resource](https://www.terraform.io/docs/providers/azurerm/r/orchestrated_virtual_machine_scale_set.html).
                
                > **NOTE:** To attach an existing VM to a Virtual Machine Scale Set, the scale set must have `single_placement_group` set to `false`, see [the documentation](https://learn.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-attach-detach-vm?tabs=portal-1%2Cportal-2%2Cportal-3#limitations-for-attaching-an-existing-vm-to-a-scale-set) for more information.
-        :param pulumi.Input[_builtins.bool] vm_agent_platform_updates_enabled: Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] vtpm_enabled: Specifies whether vTPM should be enabled on the virtual machine. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] zone: Specifies the Availability Zones in which this Linux Virtual Machine should be located. Changing this forces a new Linux Virtual Machine to be created.
         """
@@ -2273,7 +2257,6 @@ class LinuxVirtualMachine(pulumi.CustomResource):
                  termination_notification: pulumi.Input[Optional[Union['LinuxVirtualMachineTerminationNotificationArgs', 'LinuxVirtualMachineTerminationNotificationArgsDict', 'outputs.LinuxVirtualMachineTerminationNotification']]] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  virtual_machine_scale_set_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 vm_agent_platform_updates_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  vtpm_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -2340,7 +2323,6 @@ class LinuxVirtualMachine(pulumi.CustomResource):
             __props__.__dict__["termination_notification"] = termination_notification
             __props__.__dict__["user_data"] = user_data
             __props__.__dict__["virtual_machine_scale_set_id"] = virtual_machine_scale_set_id
-            __props__.__dict__["vm_agent_platform_updates_enabled"] = vm_agent_platform_updates_enabled
             __props__.__dict__["vtpm_enabled"] = vtpm_enabled
             __props__.__dict__["zone"] = zone
             __props__.__dict__["private_ip_address"] = None
@@ -2348,6 +2330,7 @@ class LinuxVirtualMachine(pulumi.CustomResource):
             __props__.__dict__["public_ip_address"] = None
             __props__.__dict__["public_ip_addresses"] = None
             __props__.__dict__["virtual_machine_id"] = None
+            __props__.__dict__["vm_agent_platform_updates_enabled"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["adminPassword", "customData"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(LinuxVirtualMachine, __self__).__init__(
@@ -2442,13 +2425,15 @@ class LinuxVirtualMachine(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
                
                > **NOTE:** `capacity_reservation_group_id` cannot be used with `availability_set_id` or `proximity_placement_group_id`
+               
+               > **Note:** Associating `capacity_reservation_group_id` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
         :param pulumi.Input[_builtins.str] computer_name: Specifies the Hostname which should be used for this Virtual Machine. If unspecified this defaults to the value for the `name` field. If the value of the `name` field is not a valid `computer_name`, then you must specify `computer_name`. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] custom_data: The Base64-Encoded Custom Data which should be used for this Virtual Machine. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of a Dedicated Host Group that this Linux Virtual Machine should be run within. Conflicts with `dedicated_host_id`.
         :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of a Dedicated Host where this machine should be run on. Conflicts with `dedicated_host_group_id`.
         :param pulumi.Input[_builtins.bool] disable_password_authentication: Should Password Authentication be disabled on this Virtual Machine? Defaults to `true`. Changing this forces a new resource to be created.
                
-               > In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+               > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
                
                > **NOTE:** When an `admin_password` is specified `disable_password_authentication` must be set to `false`.
         :param pulumi.Input[_builtins.str] disk_controller_type: Specifies the Disk Controller Type used for this Virtual Machine. Possible values are `SCSI` and `NVMe`.
@@ -2776,6 +2761,8 @@ class LinuxVirtualMachine(pulumi.CustomResource):
         Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
 
         > **NOTE:** `capacity_reservation_group_id` cannot be used with `availability_set_id` or `proximity_placement_group_id`
+
+        > **Note:** Associating `capacity_reservation_group_id` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
         """
         return pulumi.get(self, "capacity_reservation_group_id")
 
@@ -2817,7 +2804,7 @@ class LinuxVirtualMachine(pulumi.CustomResource):
         """
         Should Password Authentication be disabled on this Virtual Machine? Defaults to `true`. Changing this forces a new resource to be created.
 
-        > In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        > **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
 
         > **NOTE:** When an `admin_password` is specified `disable_password_authentication` must be set to `false`.
         """
@@ -3155,7 +3142,6 @@ class LinuxVirtualMachine(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="vmAgentPlatformUpdatesEnabled")
-    @_utilities.deprecated("""this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API""")
     def vm_agent_platform_updates_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
         Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.

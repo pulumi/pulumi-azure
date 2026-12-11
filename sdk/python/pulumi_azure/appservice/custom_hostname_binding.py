@@ -243,11 +243,12 @@ class CustomHostnameBinding(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_azure as azure
+        import pulumi_azurerm as azurerm
         import pulumi_random as random
 
-        server = random.Id("server",
+        server = random.RandomId("server",
             keepers={
-                aziId: 1,
+                "azi_id": "1",
             },
             byte_length=8)
         example = azure.core.ResourceGroup("example",
@@ -261,14 +262,14 @@ class CustomHostnameBinding(pulumi.CustomResource):
                 "tier": "Standard",
                 "size": "S1",
             })
-        example_app_service = azure.appservice.AppService("example",
-            name=server["hex"],
+        example_app_service = azurerm.AppService("example",
+            name=server.hex,
             location=example.location,
             resource_group_name=example.name,
             app_service_plan_id=example_plan.id)
         example_custom_hostname_binding = azure.appservice.CustomHostnameBinding("example",
             hostname="www.mywebsite.com",
-            app_service_name=example_app_service.name,
+            app_service_name=example_app_service["name"],
             resource_group_name=example.name)
         ```
 
@@ -314,11 +315,12 @@ class CustomHostnameBinding(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_azure as azure
+        import pulumi_azurerm as azurerm
         import pulumi_random as random
 
-        server = random.Id("server",
+        server = random.RandomId("server",
             keepers={
-                aziId: 1,
+                "azi_id": "1",
             },
             byte_length=8)
         example = azure.core.ResourceGroup("example",
@@ -332,14 +334,14 @@ class CustomHostnameBinding(pulumi.CustomResource):
                 "tier": "Standard",
                 "size": "S1",
             })
-        example_app_service = azure.appservice.AppService("example",
-            name=server["hex"],
+        example_app_service = azurerm.AppService("example",
+            name=server.hex,
             location=example.location,
             resource_group_name=example.name,
             app_service_plan_id=example_plan.id)
         example_custom_hostname_binding = azure.appservice.CustomHostnameBinding("example",
             hostname="www.mywebsite.com",
-            app_service_name=example_app_service.name,
+            app_service_name=example_app_service["name"],
             resource_group_name=example.name)
         ```
 

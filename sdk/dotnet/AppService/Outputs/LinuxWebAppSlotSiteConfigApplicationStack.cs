@@ -32,7 +32,7 @@ namespace Pulumi.Azure.AppService.Outputs
         /// </summary>
         public readonly string? DockerRegistryUsername;
         /// <summary>
-        /// The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0` and `10.0`.
+        /// The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
         /// </summary>
         public readonly string? DotnetVersion;
         /// <summary>
@@ -56,13 +56,13 @@ namespace Pulumi.Azure.AppService.Outputs
         /// </summary>
         public readonly string? JavaVersion;
         /// <summary>
-        /// The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts` and `24-lts`. This property conflicts with `JavaVersion`.
+        /// The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts`, `24-lts` and `26`. This property conflicts with `JavaVersion`.
         /// 
         /// &gt; **Note:** 10.x versions have been/are being deprecated so may cease to work for new resources in the future and may be removed from the provider.
         /// </summary>
         public readonly string? NodeVersion;
         /// <summary>
-        /// The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3` and `8.4`.
+        /// The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3`, `8.4` and `8.5`.
         /// 
         /// &gt; **Note:** version `7.4` is deprecated and will be removed from the provider in a future version.
         /// </summary>
@@ -71,11 +71,6 @@ namespace Pulumi.Azure.AppService.Outputs
         /// The version of Python to run. Possible values include `3.14`, `3.13`, `3.12`, `3.11`, `3.10`, `3.9`, `3.8` and `3.7`.
         /// </summary>
         public readonly string? PythonVersion;
-        /// <summary>
-        /// The version of Ruby to run. Possible values include `2.6` and `2.7`.
-        /// </summary>
-        [Obsolete(@"`site_config.application_stack.ruby_version` has been deprecated and will be removed in v5.0 of the AzureRM provider")]
-        public readonly string? RubyVersion;
 
         [OutputConstructor]
         private LinuxWebAppSlotSiteConfigApplicationStack(
@@ -101,9 +96,7 @@ namespace Pulumi.Azure.AppService.Outputs
 
             string? phpVersion,
 
-            string? pythonVersion,
-
-            string? rubyVersion)
+            string? pythonVersion)
         {
             DockerImageName = dockerImageName;
             DockerRegistryPassword = dockerRegistryPassword;
@@ -117,9 +110,6 @@ namespace Pulumi.Azure.AppService.Outputs
             NodeVersion = nodeVersion;
             PhpVersion = phpVersion;
             PythonVersion = pythonVersion;
-#pragma warning disable CS0618
-            RubyVersion = rubyVersion;
-#pragma warning restore CS0618
         }
     }
 }

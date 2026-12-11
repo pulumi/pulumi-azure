@@ -26,8 +26,8 @@ namespace Pulumi.Azure.Communication
         /// {
         ///     var example = Azure.Communication.GetService.Invoke(new()
         ///     {
-        ///         Name = "existing",
-        ///         ResourceGroupName = "existing",
+        ///         Name = "example-communication-service",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -42,7 +42,7 @@ namespace Pulumi.Azure.Communication
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Communication` - 2023-03-31
+        /// * `Microsoft.Communication` - 2026-03-18
         /// </summary>
         public static Task<GetServiceResult> InvokeAsync(GetServiceArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetServiceResult>("azure:communication/getService:getService", args ?? new GetServiceArgs(), options.WithDefaults());
@@ -62,8 +62,8 @@ namespace Pulumi.Azure.Communication
         /// {
         ///     var example = Azure.Communication.GetService.Invoke(new()
         ///     {
-        ///         Name = "existing",
-        ///         ResourceGroupName = "existing",
+        ///         Name = "example-communication-service",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -78,7 +78,7 @@ namespace Pulumi.Azure.Communication
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Communication` - 2023-03-31
+        /// * `Microsoft.Communication` - 2026-03-18
         /// </summary>
         public static Output<GetServiceResult> Invoke(GetServiceInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetServiceResult>("azure:communication/getService:getService", args ?? new GetServiceInvokeArgs(), options.WithDefaults());
@@ -98,8 +98,8 @@ namespace Pulumi.Azure.Communication
         /// {
         ///     var example = Azure.Communication.GetService.Invoke(new()
         ///     {
-        ///         Name = "existing",
-        ///         ResourceGroupName = "existing",
+        ///         Name = "example-communication-service",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -114,7 +114,7 @@ namespace Pulumi.Azure.Communication
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Communication` - 2023-03-31
+        /// * `Microsoft.Communication` - 2026-03-18
         /// </summary>
         public static Output<GetServiceResult> Invoke(GetServiceInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetServiceResult>("azure:communication/getService:getService", args ?? new GetServiceInvokeArgs(), options.WithDefaults());

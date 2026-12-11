@@ -1,0 +1,54 @@
+name: appservice_plan
+runtime: yaml
+
+# Upstream removed `Plan` in v5.0. This provider keeps it (patch 0010) so that v6 programs that use
+# it need no changes, so this program is the same in v6 and v7.
+resources:
+
+  exampleResourceGroup:
+    type: azure:core:ResourceGroup
+    properties:
+      location: East US
+
+  linuxPlan:
+    type: azure:appservice:Plan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      kind: Linux
+      reserved: true
+      sku:
+        tier: Standard
+        size: S1
+
+  windowsPlan:
+    type: azure:appservice:Plan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      sku:
+        tier: Standard
+        size: S1
+      tags:
+        environment: test
+
+  consumptionPlan:
+    type: azure:appservice:Plan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      kind: FunctionApp
+      sku:
+        tier: Dynamic
+        size: Y1
+
+  # The apps that replace the removed `AppService` and `FunctionApp` accept a `Plan`'s ID.
+  linuxWebApp:
+    type: azure:appservice:LinuxWebApp
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      servicePlanId: ${linuxPlan.id}
+      siteConfig:
+        applicationStack:
+          nodeVersion: 22-lts

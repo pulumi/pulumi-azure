@@ -12,6 +12,7 @@ import * as utilities from "../utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as azure from "@pulumi/azure";
+ * import * as azurerm from "@pulumi/azurerm";
  *
  * const example = new azure.core.ResourceGroup("example", {
  *     name: "some-resource-group",
@@ -26,13 +27,13 @@ import * as utilities from "../utilities";
  *         size: "S1",
  *     },
  * });
- * const exampleAppService = new azure.appservice.AppService("example", {
+ * const exampleAppService = new azurerm.index.AppService("example", {
  *     name: "some-app-service",
  *     location: example.location,
  *     resourceGroupName: example.name,
  *     appServicePlanId: examplePlan.id,
  * });
- * const exampleSlot = new azure.appservice.Slot("example", {
+ * const exampleAppServiceSlot = new azurerm.index.AppServiceSlot("example", {
  *     name: "staging",
  *     location: example.location,
  *     resourceGroupName: example.name,
@@ -40,7 +41,7 @@ import * as utilities from "../utilities";
  *     appServicePlanId: examplePlan.id,
  * });
  * const exampleSlotCustomHostnameBinding = new azure.appservice.SlotCustomHostnameBinding("example", {
- *     appServiceSlotId: exampleSlot.id,
+ *     appServiceSlotId: exampleAppServiceSlot.id,
  *     hostname: "www.mywebsite.com",
  * });
  * ```

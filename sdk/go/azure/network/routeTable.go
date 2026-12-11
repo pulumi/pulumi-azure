@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -24,8 +24,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/network"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/network"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -68,7 +68,7 @@ import (
 // <!-- This section is generated, changes will be overwritten -->
 // This resource uses the following Azure API Providers:
 //
-// * `Microsoft.Network` - 2025-01-01
+// * `Microsoft.Network` - 2025-07-01
 //
 // ## Import
 //
@@ -88,7 +88,7 @@ type RouteTable struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The name of the resource group in which to create the route table. Changing this forces a new resource to be created.
 	ResourceGroupName pulumi.StringOutput `pulumi:"resourceGroupName"`
-	// A list of objects representing routes. Each object accepts the arguments documented below.
+	// List of `route` objects representing routes as defined below. Each object accepts the arguments defined below.
 	//
 	// > **NOTE** Since `route` can be configured both inline and via the separate `network.Route` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
 	Routes RouteTableRouteArrayOutput `pulumi:"routes"`
@@ -139,7 +139,7 @@ type routeTableState struct {
 	Name *string `pulumi:"name"`
 	// The name of the resource group in which to create the route table. Changing this forces a new resource to be created.
 	ResourceGroupName *string `pulumi:"resourceGroupName"`
-	// A list of objects representing routes. Each object accepts the arguments documented below.
+	// List of `route` objects representing routes as defined below. Each object accepts the arguments defined below.
 	//
 	// > **NOTE** Since `route` can be configured both inline and via the separate `network.Route` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
 	Routes []RouteTableRoute `pulumi:"routes"`
@@ -158,7 +158,7 @@ type RouteTableState struct {
 	Name pulumi.StringPtrInput
 	// The name of the resource group in which to create the route table. Changing this forces a new resource to be created.
 	ResourceGroupName pulumi.StringPtrInput
-	// A list of objects representing routes. Each object accepts the arguments documented below.
+	// List of `route` objects representing routes as defined below. Each object accepts the arguments defined below.
 	//
 	// > **NOTE** Since `route` can be configured both inline and via the separate `network.Route` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
 	Routes RouteTableRouteArrayInput
@@ -187,7 +187,7 @@ type routeTableArgs struct {
 	Name *string `pulumi:"name"`
 	// The name of the resource group in which to create the route table. Changing this forces a new resource to be created.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
-	// A list of objects representing routes. Each object accepts the arguments documented below.
+	// List of `route` objects representing routes as defined below. Each object accepts the arguments defined below.
 	//
 	// > **NOTE** Since `route` can be configured both inline and via the separate `network.Route` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
 	Routes []RouteTableRoute `pulumi:"routes"`
@@ -205,7 +205,7 @@ type RouteTableArgs struct {
 	Name pulumi.StringPtrInput
 	// The name of the resource group in which to create the route table. Changing this forces a new resource to be created.
 	ResourceGroupName pulumi.StringInput
-	// A list of objects representing routes. Each object accepts the arguments documented below.
+	// List of `route` objects representing routes as defined below. Each object accepts the arguments defined below.
 	//
 	// > **NOTE** Since `route` can be configured both inline and via the separate `network.Route` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
 	Routes RouteTableRouteArrayInput
@@ -320,7 +320,7 @@ func (o RouteTableOutput) ResourceGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTable) pulumi.StringOutput { return v.ResourceGroupName }).(pulumi.StringOutput)
 }
 
-// A list of objects representing routes. Each object accepts the arguments documented below.
+// List of `route` objects representing routes as defined below. Each object accepts the arguments defined below.
 //
 // > **NOTE** Since `route` can be configured both inline and via the separate `network.Route` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
 func (o RouteTableOutput) Routes() RouteTableRouteArrayOutput {

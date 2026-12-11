@@ -106,7 +106,7 @@ namespace Pulumi.Azure.Network
     /// &lt;!-- This section is generated, changes will be overwritten --&gt;
     /// This resource uses the following Azure API Providers:
     /// 
-    /// * `Microsoft.Network` - 2025-01-01
+    /// * `Microsoft.Network` - 2025-07-01
     /// 
     /// ## Import
     /// 
@@ -124,10 +124,6 @@ namespace Pulumi.Azure.Network
         /// </summary>
         [Output("authorizationKey")]
         public Output<string?> AuthorizationKey { get; private set; } = null!;
-
-        [Output("enableInternetSecurity")]
-        [Obsolete(@"the `EnableInternetSecurity` property has been deprecated in favour of the `InternetSecurityEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Output<bool> EnableInternetSecurity { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the Express Route Circuit Peering that this Express Route Connection connects with. Changing this forces a new resource to be created.
@@ -151,17 +147,13 @@ namespace Pulumi.Azure.Network
         /// Is Internet security enabled for this Express Route Connection? Defaults to `False`.
         /// </summary>
         [Output("internetSecurityEnabled")]
-        public Output<bool> InternetSecurityEnabled { get; private set; } = null!;
+        public Output<bool?> InternetSecurityEnabled { get; private set; } = null!;
 
         /// <summary>
         /// The name which should be used for this Express Route Connection. Changing this forces a new resource to be created.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
-
-        [Output("privateLinkFastPathEnabled")]
-        [Obsolete(@"`PrivateLinkFastPathEnabled` has been deprecated as it is no longer supported by the resource and will be removed in v5.0 of the AzureRM Provider")]
-        public Output<bool?> PrivateLinkFastPathEnabled { get; private set; } = null!;
 
         /// <summary>
         /// A `Routing` block as defined below.
@@ -227,10 +219,6 @@ namespace Pulumi.Azure.Network
         [Input("authorizationKey")]
         public Input<string>? AuthorizationKey { get; set; }
 
-        [Input("enableInternetSecurity")]
-        [Obsolete(@"the `EnableInternetSecurity` property has been deprecated in favour of the `InternetSecurityEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? EnableInternetSecurity { get; set; }
-
         /// <summary>
         /// The ID of the Express Route Circuit Peering that this Express Route Connection connects with. Changing this forces a new resource to be created.
         /// </summary>
@@ -261,10 +249,6 @@ namespace Pulumi.Azure.Network
         [Input("name")]
         public Input<string>? Name { get; set; }
 
-        [Input("privateLinkFastPathEnabled")]
-        [Obsolete(@"`PrivateLinkFastPathEnabled` has been deprecated as it is no longer supported by the resource and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? PrivateLinkFastPathEnabled { get; set; }
-
         /// <summary>
         /// A `Routing` block as defined below.
         /// </summary>
@@ -290,10 +274,6 @@ namespace Pulumi.Azure.Network
         /// </summary>
         [Input("authorizationKey")]
         public Input<string>? AuthorizationKey { get; set; }
-
-        [Input("enableInternetSecurity")]
-        [Obsolete(@"the `EnableInternetSecurity` property has been deprecated in favour of the `InternetSecurityEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? EnableInternetSecurity { get; set; }
 
         /// <summary>
         /// The ID of the Express Route Circuit Peering that this Express Route Connection connects with. Changing this forces a new resource to be created.
@@ -324,10 +304,6 @@ namespace Pulumi.Azure.Network
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
-
-        [Input("privateLinkFastPathEnabled")]
-        [Obsolete(@"`PrivateLinkFastPathEnabled` has been deprecated as it is no longer supported by the resource and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? PrivateLinkFastPathEnabled { get; set; }
 
         /// <summary>
         /// A `Routing` block as defined below.

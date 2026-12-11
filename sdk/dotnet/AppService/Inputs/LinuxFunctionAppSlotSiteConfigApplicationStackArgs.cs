@@ -25,7 +25,7 @@ namespace Pulumi.Azure.AppService.Inputs
         }
 
         /// <summary>
-        /// The version of .Net. Possible values are `3.1`, `6.0`, `7.0`, `8.0`, `9.0` and `10.0`.
+        /// The version of .Net. Possible values are `3.1`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
         /// </summary>
         [Input("dotnetVersion")]
         public Input<string>? DotnetVersion { get; set; }
@@ -43,7 +43,7 @@ namespace Pulumi.Azure.AppService.Inputs
         public Input<string>? NodeVersion { get; set; }
 
         /// <summary>
-        /// The version of PowerShell Core to use. Possibles values are `7` , `7.2`, and `7.4`.
+        /// The version of PowerShell Core to use. Possibles values are `7` , `7.2`, `7.4` and `7.6`.
         /// </summary>
         [Input("powershellCoreVersion")]
         public Input<string>? PowershellCoreVersion { get; set; }

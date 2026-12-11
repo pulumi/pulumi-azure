@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 /**
  * Manages a Application Volume Group for SAP HANA application.
  * 
- * &gt; **Note:** This feature is intended to be used for SAP-HANA workloads only, with several requirements, please refer to [Understand Azure NetApp Files application volume group for SAP HANA](https://learn.microsoft.com/en-us/azure/azure-netapp-files/application-volume-group-introduction) document as the starting point to understand this feature before using it with Terraform.
+ * &gt; **Note:** This feature is intended to be used for SAP-HANA workloads only, with several requirements, please refer to [Understand Azure NetApp Files application volume group for SAP HANA](https://learn.microsoft.com/azure/azure-netapp-files/application-volume-group-introduction) document as the starting point to understand this feature before using it with Terraform.
  * 
  * ## Example Usage
  * 
@@ -29,8 +29,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.String;
- * import com.pulumi.random.StringArgs;
+ * import com.pulumi.random.RandomString;
+ * import com.pulumi.random.RandomStringArgs;
  * import com.pulumi.azure.core.ResourceGroup;
  * import com.pulumi.azure.core.ResourceGroupArgs;
  * import com.pulumi.azure.network.VirtualNetwork;
@@ -67,19 +67,19 @@ import javax.annotation.Nullable;
  * import java.nio.file.Paths;
  * 
  * public class App {
- *     public static void main(java.lang.String[] args) {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new String("example", StringArgs.builder()
+ *         var example = new RandomString("example", RandomStringArgs.builder()
  *             .length(12)
  *             .special(true)
  *             .build());
  * 
  *         final var adminUsername = "exampleadmin";
  * 
- *         final var adminPassword = example.get("result");
+ *         final var adminPassword = example.result();
  * 
  *         var exampleResourceGroup = new ResourceGroup("exampleResourceGroup", ResourceGroupArgs.builder()
  *             .name(String.format("%s-resources", prefix))
@@ -550,7 +550,7 @@ import javax.annotation.Nullable;
  * &lt;!-- This section is generated, changes will be overwritten --&gt;
  * This resource uses the following Azure API Providers:
  * 
- * * `Microsoft.NetApp` - 2026-01-01
+ * * `Microsoft.NetApp` - 2026-05-01
  * 
  * ## Import
  * 

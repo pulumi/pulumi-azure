@@ -15,17 +15,13 @@ namespace Pulumi.Azure.Storage.Inputs
         /// <summary>
         /// The ID of the Key Vault Key, supplying a version-less key ID will enable auto-rotation of this key.
         /// </summary>
-        [Input("keyVaultKeyId")]
-        public Input<string>? KeyVaultKeyId { get; set; }
-
-        [Input("managedHsmKeyId")]
-        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
-        public Input<string>? ManagedHsmKeyId { get; set; }
+        [Input("keyVaultKeyId", required: true)]
+        public Input<string> KeyVaultKeyId { get; set; } = null!;
 
         /// <summary>
         /// The ID of a user assigned identity.
         /// 
-        /// &gt; **Note:** `CustomerManagedKey` can only be set when the `AccountKind` is set to `StorageV2` or `AccountTier` set to `Premium`, and the identity type is `UserAssigned`.
+        /// &gt; **Note:** `CustomerManagedKey` can only be set when the `AccountKind` is set to `StorageV2` or `FileStorage` with `ProvisionedBillingModelVersion` set to `V2`, or `AccountTier` set to `Premium`, and the identity type is `UserAssigned`.
         /// </summary>
         [Input("userAssignedIdentityId", required: true)]
         public Input<string> UserAssignedIdentityId { get; set; } = null!;

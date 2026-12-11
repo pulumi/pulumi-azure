@@ -40,14 +40,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+     * A `diagnostics` block as defined below. Changing this forces a new resource to be created.
      * 
      */
     @Import(name="diagnostics")
     private @Nullable Output<GroupDiagnosticsArgs> diagnostics;
 
     /**
-     * @return A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+     * @return A `diagnostics` block as defined below. Changing this forces a new resource to be created.
      * 
      */
     public Optional<Output<GroupDiagnosticsArgs>> diagnostics() {
@@ -55,14 +55,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+     * A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
      * 
      */
     @Import(name="dnsConfig")
     private @Nullable Output<GroupDnsConfigArgs> dnsConfig;
 
     /**
-     * @return A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+     * @return A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
      * 
      */
     public Optional<Output<GroupDnsConfigArgs>> dnsConfig() {
@@ -153,14 +153,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+     * An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
      * 
      */
     @Import(name="imageRegistryCredentials")
     private @Nullable Output<List<GroupImageRegistryCredentialArgs>> imageRegistryCredentials;
 
     /**
-     * @return An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+     * @return An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
      * 
      */
     public Optional<Output<List<GroupImageRegistryCredentialArgs>>> imageRegistryCredentials() {
@@ -277,7 +277,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * @deprecated the &#39;network_profile_id&#39; has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the &#39;subnet_ids&#39; field instead
+     * @deprecated the &#39;network_profile_id&#39; has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the &#39;subnet_ids&#39; field instead
      * 
      */
     @Deprecated
@@ -285,7 +285,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> networkProfileId;
 
     /**
-     * @deprecated the &#39;network_profile_id&#39; has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the &#39;subnet_ids&#39; field instead
+     * @deprecated the &#39;network_profile_id&#39; has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the &#39;subnet_ids&#39; field instead
      * 
      */
     @Deprecated
@@ -501,7 +501,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diagnostics A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+         * @param diagnostics A `diagnostics` block as defined below. Changing this forces a new resource to be created.
          * 
          * @return builder
          * 
@@ -512,7 +512,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diagnostics A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+         * @param diagnostics A `diagnostics` block as defined below. Changing this forces a new resource to be created.
          * 
          * @return builder
          * 
@@ -522,7 +522,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsConfig A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+         * @param dnsConfig A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
          * 
          * @return builder
          * 
@@ -533,7 +533,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsConfig A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+         * @param dnsConfig A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
          * 
          * @return builder
          * 
@@ -668,7 +668,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imageRegistryCredentials An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+         * @param imageRegistryCredentials An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
          * 
          * @return builder
          * 
@@ -679,7 +679,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imageRegistryCredentials An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+         * @param imageRegistryCredentials An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
          * 
          * @return builder
          * 
@@ -689,7 +689,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imageRegistryCredentials An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+         * @param imageRegistryCredentials An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
          * 
          * @return builder
          * 
@@ -862,7 +862,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         /**
          * @return builder
          * 
-         * @deprecated the &#39;network_profile_id&#39; has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the &#39;subnet_ids&#39; field instead
+         * @deprecated the &#39;network_profile_id&#39; has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the &#39;subnet_ids&#39; field instead
          * 
          */
         @Deprecated
@@ -874,7 +874,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         /**
          * @return builder
          * 
-         * @deprecated the &#39;network_profile_id&#39; has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the &#39;subnet_ids&#39; field instead
+         * @deprecated the &#39;network_profile_id&#39; has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the &#39;subnet_ids&#39; field instead
          * 
          */
         @Deprecated

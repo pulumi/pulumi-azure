@@ -35,8 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.appservice.Plan;
  * import com.pulumi.azure.appservice.PlanArgs;
  * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
- * import com.pulumi.azure.appservice.FunctionApp;
- * import com.pulumi.azure.appservice.FunctionAppArgs;
+ * import com.pulumi.azurerm.FunctionApp;
+ * import com.pulumi.azurerm.FunctionAppArgs;
  * import com.pulumi.azure.streamanalytics.Job;
  * import com.pulumi.azure.streamanalytics.JobArgs;
  * import com.pulumi.azure.streamanalytics.OutputFunction;
@@ -106,7 +106,7 @@ import javax.annotation.Nullable;
  *             .name("exampleoutput")
  *             .resourceGroupName(exampleJob.resourceGroupName())
  *             .streamAnalyticsJobName(exampleJob.name())
- *             .functionApp(exampleFunctionApp.name())
+ *             .functionApp(exampleFunctionApp.get("name"))
  *             .functionName("examplefunctionname")
  *             .apiKey("exampleapikey")
  *             .build());

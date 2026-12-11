@@ -86,6 +86,10 @@ export class Topic extends pulumi.CustomResource {
     }
 
     /**
+     * Specifies the data residency boundary. Possible values are `WithinGeopair`, `WithinRegion`.
+     */
+    declare public readonly dataResidencyBoundary: pulumi.Output<string>;
+    /**
      * The Endpoint associated with the EventGrid Topic.
      */
     declare public /*out*/ readonly endpoint: pulumi.Output<string>;
@@ -117,6 +121,10 @@ export class Topic extends pulumi.CustomResource {
      * Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
      */
     declare public readonly location: pulumi.Output<string>;
+    /**
+     * The minimum supported TLS version. Possible values are `1.0`, `1.1`, `1.2`. Default is `1.2`.
+     */
+    declare public readonly minimumTlsVersion: pulumi.Output<string>;
     /**
      * Specifies the name of the EventGrid Topic resource. Changing this forces a new resource to be created.
      */
@@ -155,6 +163,7 @@ export class Topic extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TopicState | undefined;
+            resourceInputs["dataResidencyBoundary"] = state?.dataResidencyBoundary;
             resourceInputs["endpoint"] = state?.endpoint;
             resourceInputs["identity"] = state?.identity;
             resourceInputs["inboundIpRules"] = state?.inboundIpRules;
@@ -163,6 +172,7 @@ export class Topic extends pulumi.CustomResource {
             resourceInputs["inputSchema"] = state?.inputSchema;
             resourceInputs["localAuthEnabled"] = state?.localAuthEnabled;
             resourceInputs["location"] = state?.location;
+            resourceInputs["minimumTlsVersion"] = state?.minimumTlsVersion;
             resourceInputs["name"] = state?.name;
             resourceInputs["primaryAccessKey"] = state?.primaryAccessKey;
             resourceInputs["publicNetworkAccessEnabled"] = state?.publicNetworkAccessEnabled;
@@ -174,6 +184,7 @@ export class Topic extends pulumi.CustomResource {
             if (args?.resourceGroupName === undefined && !opts.urn) {
                 throw new Error("Missing required property 'resourceGroupName'");
             }
+            resourceInputs["dataResidencyBoundary"] = args?.dataResidencyBoundary;
             resourceInputs["identity"] = args?.identity;
             resourceInputs["inboundIpRules"] = args?.inboundIpRules;
             resourceInputs["inputMappingDefaultValues"] = args?.inputMappingDefaultValues;
@@ -181,6 +192,7 @@ export class Topic extends pulumi.CustomResource {
             resourceInputs["inputSchema"] = args?.inputSchema;
             resourceInputs["localAuthEnabled"] = args?.localAuthEnabled;
             resourceInputs["location"] = args?.location;
+            resourceInputs["minimumTlsVersion"] = args?.minimumTlsVersion;
             resourceInputs["name"] = args?.name;
             resourceInputs["publicNetworkAccessEnabled"] = args?.publicNetworkAccessEnabled;
             resourceInputs["resourceGroupName"] = args?.resourceGroupName;
@@ -202,6 +214,10 @@ export class Topic extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Topic resources.
  */
 export interface TopicState {
+    /**
+     * Specifies the data residency boundary. Possible values are `WithinGeopair`, `WithinRegion`.
+     */
+    dataResidencyBoundary?: pulumi.Input<string | undefined>;
     /**
      * The Endpoint associated with the EventGrid Topic.
      */
@@ -235,6 +251,10 @@ export interface TopicState {
      */
     location?: pulumi.Input<string | undefined>;
     /**
+     * The minimum supported TLS version. Possible values are `1.0`, `1.1`, `1.2`. Default is `1.2`.
+     */
+    minimumTlsVersion?: pulumi.Input<string | undefined>;
+    /**
      * Specifies the name of the EventGrid Topic resource. Changing this forces a new resource to be created.
      */
     name?: pulumi.Input<string | undefined>;
@@ -265,6 +285,10 @@ export interface TopicState {
  */
 export interface TopicArgs {
     /**
+     * Specifies the data residency boundary. Possible values are `WithinGeopair`, `WithinRegion`.
+     */
+    dataResidencyBoundary?: pulumi.Input<string | undefined>;
+    /**
      * An `identity` block as defined below.
      */
     identity?: pulumi.Input<inputs.eventgrid.TopicIdentity | undefined>;
@@ -292,6 +316,10 @@ export interface TopicArgs {
      * Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
      */
     location?: pulumi.Input<string | undefined>;
+    /**
+     * The minimum supported TLS version. Possible values are `1.0`, `1.1`, `1.2`. Default is `1.2`.
+     */
+    minimumTlsVersion?: pulumi.Input<string | undefined>;
     /**
      * Specifies the name of the EventGrid Topic resource. Changing this forces a new resource to be created.
      */

@@ -163,13 +163,27 @@ namespace Pulumi.Azure.Compute
         public Output<Outputs.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy?> AutomaticOsUpgradePolicy { get; private set; } = null!;
 
         /// <summary>
+        /// (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `True`.
+        /// </summary>
+        [Output("automaticUpdatesEnabled")]
+        public Output<bool?> AutomaticUpdatesEnabled { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether to enable automatic zone balance. Defaults to `False`. Requires `Zones` to be set. When set to `True`, a `HealthProbeId` or a health extension must be configured.
+        /// </summary>
+        [Output("automaticZoneRebalancingEnabled")]
+        public Output<bool?> AutomaticZoneRebalancingEnabled { get; private set; } = null!;
+
+        /// <summary>
         /// A `BootDiagnostics` block as defined below.
         /// </summary>
         [Output("bootDiagnostics")]
         public Output<Outputs.WindowsVirtualMachineScaleSetBootDiagnostics?> BootDiagnostics { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+        /// 
+        /// &gt; **Note:** Associating a `CapacityReservationGroupId` with a Virtual Machine Scale Set with `Zones` configured is applied in-place. Changing or removing an existing `CapacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `Zones` configured, forces a new resource to be created.
         /// 
         /// &gt; **Note:** `CapacityReservationGroupId` cannot be used with `ProximityPlacementGroupId`
         /// 
@@ -209,12 +223,6 @@ namespace Pulumi.Azure.Compute
         /// </summary>
         [Output("edgeZone")]
         public Output<string?> EdgeZone { get; private set; } = null!;
-
-        /// <summary>
-        /// Are automatic updates enabled for this Virtual Machine? Defaults to `True`.
-        /// </summary>
-        [Output("enableAutomaticUpdates")]
-        public Output<bool?> EnableAutomaticUpdates { get; private set; } = null!;
 
         /// <summary>
         /// Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
@@ -283,7 +291,7 @@ namespace Pulumi.Azure.Compute
         public Output<int> Instances { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+        /// Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
         /// </summary>
         [Output("licenseType")]
         public Output<string?> LicenseType { get; private set; } = null!;
@@ -361,17 +369,17 @@ namespace Pulumi.Azure.Compute
         public Output<string?> ProximityPlacementGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `False`.
+        /// Whether `resilient VM creation` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmCreationEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         /// </summary>
         [Output("resilientVmCreationEnabled")]
         public Output<bool?> ResilientVmCreationEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `False`.
+        /// Whether `resilient VM deletion` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmDeletionEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         /// </summary>
         [Output("resilientVmDeletionEnabled")]
         public Output<bool?> ResilientVmDeletionEnabled { get; private set; } = null!;
@@ -383,7 +391,9 @@ namespace Pulumi.Azure.Compute
         public Output<string> ResourceGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// A `RollingUpgradePolicy` block as defined below. This is Required and can only be specified when `UpgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        /// A `RollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+        /// 
+        /// &gt; **Note:** `RollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         /// </summary>
         [Output("rollingUpgradePolicy")]
         public Output<Outputs.WindowsVirtualMachineScaleSetRollingUpgradePolicy?> RollingUpgradePolicy { get; private set; } = null!;
@@ -612,13 +622,27 @@ namespace Pulumi.Azure.Compute
         public Input<Inputs.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs>? AutomaticOsUpgradePolicy { get; set; }
 
         /// <summary>
+        /// (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `True`.
+        /// </summary>
+        [Input("automaticUpdatesEnabled")]
+        public Input<bool>? AutomaticUpdatesEnabled { get; set; }
+
+        /// <summary>
+        /// Whether to enable automatic zone balance. Defaults to `False`. Requires `Zones` to be set. When set to `True`, a `HealthProbeId` or a health extension must be configured.
+        /// </summary>
+        [Input("automaticZoneRebalancingEnabled")]
+        public Input<bool>? AutomaticZoneRebalancingEnabled { get; set; }
+
+        /// <summary>
         /// A `BootDiagnostics` block as defined below.
         /// </summary>
         [Input("bootDiagnostics")]
         public Input<Inputs.WindowsVirtualMachineScaleSetBootDiagnosticsArgs>? BootDiagnostics { get; set; }
 
         /// <summary>
-        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+        /// 
+        /// &gt; **Note:** Associating a `CapacityReservationGroupId` with a Virtual Machine Scale Set with `Zones` configured is applied in-place. Changing or removing an existing `CapacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `Zones` configured, forces a new resource to be created.
         /// 
         /// &gt; **Note:** `CapacityReservationGroupId` cannot be used with `ProximityPlacementGroupId`
         /// 
@@ -674,12 +698,6 @@ namespace Pulumi.Azure.Compute
         /// </summary>
         [Input("edgeZone")]
         public Input<string>? EdgeZone { get; set; }
-
-        /// <summary>
-        /// Are automatic updates enabled for this Virtual Machine? Defaults to `True`.
-        /// </summary>
-        [Input("enableAutomaticUpdates")]
-        public Input<bool>? EnableAutomaticUpdates { get; set; }
 
         /// <summary>
         /// Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
@@ -760,7 +778,7 @@ namespace Pulumi.Azure.Compute
         public Input<int> Instances { get; set; } = null!;
 
         /// <summary>
-        /// Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+        /// Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
         /// </summary>
         [Input("licenseType")]
         public Input<string>? LicenseType { get; set; }
@@ -844,17 +862,17 @@ namespace Pulumi.Azure.Compute
         public Input<string>? ProximityPlacementGroupId { get; set; }
 
         /// <summary>
-        /// Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `False`.
+        /// Whether `resilient VM creation` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmCreationEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         /// </summary>
         [Input("resilientVmCreationEnabled")]
         public Input<bool>? ResilientVmCreationEnabled { get; set; }
 
         /// <summary>
-        /// Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `False`.
+        /// Whether `resilient VM deletion` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmDeletionEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         /// </summary>
         [Input("resilientVmDeletionEnabled")]
         public Input<bool>? ResilientVmDeletionEnabled { get; set; }
@@ -866,7 +884,9 @@ namespace Pulumi.Azure.Compute
         public Input<string> ResourceGroupName { get; set; } = null!;
 
         /// <summary>
-        /// A `RollingUpgradePolicy` block as defined below. This is Required and can only be specified when `UpgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        /// A `RollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+        /// 
+        /// &gt; **Note:** `RollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         /// </summary>
         [Input("rollingUpgradePolicy")]
         public Input<Inputs.WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs>? RollingUpgradePolicy { get; set; }
@@ -1070,13 +1090,27 @@ namespace Pulumi.Azure.Compute
         public Input<Inputs.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyGetArgs>? AutomaticOsUpgradePolicy { get; set; }
 
         /// <summary>
+        /// (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `True`.
+        /// </summary>
+        [Input("automaticUpdatesEnabled")]
+        public Input<bool>? AutomaticUpdatesEnabled { get; set; }
+
+        /// <summary>
+        /// Whether to enable automatic zone balance. Defaults to `False`. Requires `Zones` to be set. When set to `True`, a `HealthProbeId` or a health extension must be configured.
+        /// </summary>
+        [Input("automaticZoneRebalancingEnabled")]
+        public Input<bool>? AutomaticZoneRebalancingEnabled { get; set; }
+
+        /// <summary>
         /// A `BootDiagnostics` block as defined below.
         /// </summary>
         [Input("bootDiagnostics")]
         public Input<Inputs.WindowsVirtualMachineScaleSetBootDiagnosticsGetArgs>? BootDiagnostics { get; set; }
 
         /// <summary>
-        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+        /// 
+        /// &gt; **Note:** Associating a `CapacityReservationGroupId` with a Virtual Machine Scale Set with `Zones` configured is applied in-place. Changing or removing an existing `CapacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `Zones` configured, forces a new resource to be created.
         /// 
         /// &gt; **Note:** `CapacityReservationGroupId` cannot be used with `ProximityPlacementGroupId`
         /// 
@@ -1132,12 +1166,6 @@ namespace Pulumi.Azure.Compute
         /// </summary>
         [Input("edgeZone")]
         public Input<string>? EdgeZone { get; set; }
-
-        /// <summary>
-        /// Are automatic updates enabled for this Virtual Machine? Defaults to `True`.
-        /// </summary>
-        [Input("enableAutomaticUpdates")]
-        public Input<bool>? EnableAutomaticUpdates { get; set; }
 
         /// <summary>
         /// Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
@@ -1218,7 +1246,7 @@ namespace Pulumi.Azure.Compute
         public Input<int>? Instances { get; set; }
 
         /// <summary>
-        /// Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+        /// Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
         /// </summary>
         [Input("licenseType")]
         public Input<string>? LicenseType { get; set; }
@@ -1302,17 +1330,17 @@ namespace Pulumi.Azure.Compute
         public Input<string>? ProximityPlacementGroupId { get; set; }
 
         /// <summary>
-        /// Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `False`.
+        /// Whether `resilient VM creation` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmCreationEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         /// </summary>
         [Input("resilientVmCreationEnabled")]
         public Input<bool>? ResilientVmCreationEnabled { get; set; }
 
         /// <summary>
-        /// Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `False`.
+        /// Whether `resilient VM deletion` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmDeletionEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         /// </summary>
         [Input("resilientVmDeletionEnabled")]
         public Input<bool>? ResilientVmDeletionEnabled { get; set; }
@@ -1324,7 +1352,9 @@ namespace Pulumi.Azure.Compute
         public Input<string>? ResourceGroupName { get; set; }
 
         /// <summary>
-        /// A `RollingUpgradePolicy` block as defined below. This is Required and can only be specified when `UpgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        /// A `RollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+        /// 
+        /// &gt; **Note:** `RollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         /// </summary>
         [Input("rollingUpgradePolicy")]
         public Input<Inputs.WindowsVirtualMachineScaleSetRollingUpgradePolicyGetArgs>? RollingUpgradePolicy { get; set; }

@@ -20,7 +20,7 @@ public final class LinuxFunctionAppSiteConfigApplicationStack {
      */
     private @Nullable List<LinuxFunctionAppSiteConfigApplicationStackDocker> dockers;
     /**
-     * @return The version of .NET to use. Possible values include `3.1`, `6.0`, `7.0`, `8.0`, `9.0` and `10.0`.
+     * @return The version of .NET to use. Possible values include `3.1`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
      * 
      */
     private @Nullable String dotnetVersion;
@@ -37,7 +37,7 @@ public final class LinuxFunctionAppSiteConfigApplicationStack {
      */
     private @Nullable String nodeVersion;
     /**
-     * @return The version of PowerShell Core to run. Possible values are `7`, `7.2`, and `7.4`.
+     * @return The version of PowerShell Core to run. Possible values are `7`, `7.2`, `7.4`, and `7.6`.
      * 
      */
     private @Nullable String powershellCoreVersion;
@@ -66,7 +66,7 @@ public final class LinuxFunctionAppSiteConfigApplicationStack {
         return this.dockers == null ? List.of() : this.dockers;
     }
     /**
-     * @return The version of .NET to use. Possible values include `3.1`, `6.0`, `7.0`, `8.0`, `9.0` and `10.0`.
+     * @return The version of .NET to use. Possible values include `3.1`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
      * 
      */
     public Optional<String> dotnetVersion() {
@@ -89,7 +89,7 @@ public final class LinuxFunctionAppSiteConfigApplicationStack {
         return Optional.ofNullable(this.nodeVersion);
     }
     /**
-     * @return The version of PowerShell Core to run. Possible values are `7`, `7.2`, and `7.4`.
+     * @return The version of PowerShell Core to run. Possible values are `7`, `7.2`, `7.4`, and `7.6`.
      * 
      */
     public Optional<String> powershellCoreVersion() {

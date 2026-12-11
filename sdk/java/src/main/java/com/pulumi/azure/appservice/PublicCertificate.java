@@ -30,8 +30,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.appservice.Plan;
  * import com.pulumi.azure.appservice.PlanArgs;
  * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
- * import com.pulumi.azure.appservice.AppService;
- * import com.pulumi.azure.appservice.AppServiceArgs;
+ * import com.pulumi.azurerm.AppService;
+ * import com.pulumi.azurerm.AppServiceArgs;
  * import com.pulumi.azure.appservice.PublicCertificate;
  * import com.pulumi.azure.appservice.PublicCertificateArgs;
  * import com.pulumi.std.StdFunctions;
@@ -73,7 +73,7 @@ import javax.annotation.Nullable;
  * 
  *         var examplePublicCertificate = new PublicCertificate("examplePublicCertificate", PublicCertificateArgs.builder()
  *             .resourceGroupName(example.name())
- *             .appServiceName(exampleAppService.name())
+ *             .appServiceName(exampleAppService.get("name"))
  *             .certificateName("example-public-certificate")
  *             .certificateLocation("Unknown")
  *             .blob(StdFunctions.filebase64(Filebase64Args.builder()

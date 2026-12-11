@@ -170,11 +170,6 @@ namespace Pulumi.Azure.KeyVault
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKeyVaultAccessPolicyResult> AccessPolicies;
         /// <summary>
-        /// Is Role Based Access Control (RBAC) for authorization of data actions enabled on this Key Vault?
-        /// </summary>
-        [Obsolete(@"the `EnableRbacAuthorization` property is deprecated in favour of `RbacAuthorizationEnabled` and will be removed in v5.0 of the AzureRM Provider.")]
-        public readonly bool EnableRbacAuthorization;
-        /// <summary>
         /// Can Azure Virtual Machines retrieve certificates stored as secrets from the Key Vault?
         /// </summary>
         public readonly bool EnabledForDeployment;
@@ -204,6 +199,9 @@ namespace Pulumi.Azure.KeyVault
         /// Is purge protection enabled on this Key Vault?
         /// </summary>
         public readonly bool PurgeProtectionEnabled;
+        /// <summary>
+        /// Is Role Based Access Control (RBAC) for authorization of data actions enabled on this Key Vault?
+        /// </summary>
         public readonly bool RbacAuthorizationEnabled;
         public readonly string ResourceGroupName;
         /// <summary>
@@ -226,8 +224,6 @@ namespace Pulumi.Azure.KeyVault
         [OutputConstructor]
         private GetKeyVaultResult(
             ImmutableArray<Outputs.GetKeyVaultAccessPolicyResult> accessPolicies,
-
-            bool enableRbacAuthorization,
 
             bool enabledForDeployment,
 
@@ -260,9 +256,6 @@ namespace Pulumi.Azure.KeyVault
             string vaultUri)
         {
             AccessPolicies = accessPolicies;
-#pragma warning disable CS0618
-            EnableRbacAuthorization = enableRbacAuthorization;
-#pragma warning restore CS0618
             EnabledForDeployment = enabledForDeployment;
             EnabledForDiskEncryption = enabledForDiskEncryption;
             EnabledForTemplateDeployment = enabledForTemplateDeployment;

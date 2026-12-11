@@ -58,11 +58,6 @@ namespace Pulumi.Azure.AppService.Outputs
         /// The version of Python in use.
         /// </summary>
         public readonly string PythonVersion;
-        /// <summary>
-        /// The version of Ruby in use.
-        /// </summary>
-        [Obsolete(@"`site_config.application_stack.ruby_version` has been deprecated and will be removed in v5.0 of the AzureRM provider")]
-        public readonly string RubyVersion;
 
         [OutputConstructor]
         private GetLinuxWebAppSiteConfigApplicationStackResult(
@@ -88,9 +83,7 @@ namespace Pulumi.Azure.AppService.Outputs
 
             string phpVersion,
 
-            string pythonVersion,
-
-            string rubyVersion)
+            string pythonVersion)
         {
             DockerImageName = dockerImageName;
             DockerRegistryPassword = dockerRegistryPassword;
@@ -104,9 +97,6 @@ namespace Pulumi.Azure.AppService.Outputs
             NodeVersion = nodeVersion;
             PhpVersion = phpVersion;
             PythonVersion = pythonVersion;
-#pragma warning disable CS0618
-            RubyVersion = rubyVersion;
-#pragma warning restore CS0618
         }
     }
 }

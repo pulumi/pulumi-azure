@@ -14,7 +14,7 @@ The Azure Classic provider is available as a package in all Pulumi languages:
 
 - JavaScript/TypeScript: [`@pulumi/azure`](https://www.npmjs.com/package/@pulumi/azure)
 - Python: [`pulumi-azure`](https://pypi.org/project/pulumi-azure/)
-- Go: [`github.com/pulumi/pulumi-azure/sdk/v6/go/azure`](https://github.com/pulumi/pulumi-azure)
+- Go: [`github.com/pulumi/pulumi-azure/sdk/v7/go/azure`](https://github.com/pulumi/pulumi-azure)
 - .NET: [`Pulumi.Azure`](https://www.nuget.org/packages/Pulumi.Azure)
 - Java: [`com.pulumi.azure`](https://search.maven.org/search?q=com.pulumi.azure)
 
@@ -333,7 +333,6 @@ Use `pulumi config set azure:<option>` or pass options to the [constructor of `n
 | `oidcRequestToken` | Optional | The token to exchange for OIDC authentication. It can also be sourced from the `ARM_OIDC_REQUEST_TOKEN` environment variable. |
 | `oidcRequestUrl` | Optional | The token exchange URL for OIDC authentication. It can also be sourced from the `ARM_OIDC_REQUEST_URL` environment variable. |
 | `resourceProviderRegistrations` | Optional | The set of resource providers to register automatically for the subscription: `core`, `extended`, `all`, `none`, or `legacy`. It can also be sourced from the `ARM_RESOURCE_PROVIDER_REGISTRATIONS` environment variable; defaults to `legacy`. |
-| `skipProviderRegistration` | Optional | Deprecated: use `resourceProviderRegistrations` set to `none` instead. Prevents the provider from registering the ARM provider namespaces. It can also be sourced from the `ARM_SKIP_PROVIDER_REGISTRATION` environment variable; defaults to `false`. |
 | `tenantId` | Optional | The tenant ID to use. It can also be sourced from the `ARM_TENANT_ID` environment variable. |
 | `useAksWorkloadIdentity` | Optional | Set to true to authenticate using AKS Workload Identity. It can also be sourced from the `ARM_USE_AKS_WORKLOAD_IDENTITY` environment variable. |
 | `useCli` | Optional | Set to false to stop the provider from authenticating with the Azure CLI. It can also be sourced from the `ARM_USE_CLI` environment variable; defaults to `true`. |

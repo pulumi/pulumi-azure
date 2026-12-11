@@ -16,8 +16,8 @@ import * as utilities from "../utilities";
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.appservice.getLinuxWebApp({
- *     name: "existing",
- *     resourceGroupName: "existing",
+ *     name: "example-web-app",
+ *     resourceGroupName: "example-resources",
  * });
  * export const id = example.then(example => example.id);
  * ```
@@ -202,6 +202,10 @@ export interface GetLinuxWebAppResult {
      */
     readonly virtualNetworkBackupRestoreEnabled: boolean;
     /**
+     * Whether image pull traffic is routed through the virtual network integration.
+     */
+    readonly virtualNetworkImagePullEnabled: boolean;
+    /**
      * The subnet id which the Linux Web App is vNet Integrated with.
      */
     readonly virtualNetworkSubnetId: string;
@@ -220,8 +224,8 @@ export interface GetLinuxWebAppResult {
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.appservice.getLinuxWebApp({
- *     name: "existing",
- *     resourceGroupName: "existing",
+ *     name: "example-web-app",
+ *     resourceGroupName: "example-resources",
  * });
  * export const id = example.then(example => example.id);
  * ```

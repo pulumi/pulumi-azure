@@ -4,7 +4,7 @@
 package config
 
 import (
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 )
@@ -19,12 +19,12 @@ func GetAuxiliaryTenantIds(ctx *pulumi.Context) string {
 	return config.Get(ctx, "azure:auxiliaryTenantIds")
 }
 
-// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
 func GetClientCertificate(ctx *pulumi.Context) string {
 	return config.Get(ctx, "azure:clientCertificate")
 }
 
-// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
 func GetClientCertificatePassword(ctx *pulumi.Context) string {
 	return config.Get(ctx, "azure:clientCertificatePassword")
 }
@@ -62,11 +62,6 @@ func GetDisableCorrelationRequestId(ctx *pulumi.Context) bool {
 // This will disable the Terraform Partner ID which is used if a custom `partnerId` isn't specified.
 func GetDisableTerraformPartnerId(ctx *pulumi.Context) bool {
 	return config.GetBool(ctx, "azure:disableTerraformPartnerId")
-}
-
-// Deprecated: This block has been deprecated and will be removed in version 5.0 of the AzureRM provider. Please use the `enhancedValidation` block inside the `features` block instead.
-func GetEnhancedValidation(ctx *pulumi.Context) string {
-	return config.Get(ctx, "azure:enhancedValidation")
 }
 
 // The Cloud Environment which should be used. Possible values are public, usgovernment, and china. Defaults to public. Not used and should not be specified when `metadataHost` is specified.
@@ -154,21 +149,6 @@ func GetResourceProvidersToRegisters(ctx *pulumi.Context) string {
 	return config.Get(ctx, "azure:resourceProvidersToRegisters")
 }
 
-// Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they're not already registered?
-//
-// Deprecated: This property is deprecated and will be removed in v5.0 of the AzureRM provider. Please use the `resourceProviderRegistrations` property instead.
-func GetSkipProviderRegistration(ctx *pulumi.Context) bool {
-	v, err := config.TryBool(ctx, "azure:skipProviderRegistration")
-	if err == nil {
-		return v
-	}
-	var value bool
-	if d := internal.GetEnvOrDefault(false, internal.ParseEnvBool, "ARM_SKIP_PROVIDER_REGISTRATION"); d != nil {
-		value = d.(bool)
-	}
-	return value
-}
-
 // Should the AzureRM Provider use Azure AD Authentication when accessing the Storage Data Plane APIs?
 func GetStorageUseAzuread(ctx *pulumi.Context) bool {
 	v, err := config.TryBool(ctx, "azure:storageUseAzuread")
@@ -215,7 +195,7 @@ func GetUseMsi(ctx *pulumi.Context) bool {
 	return config.GetBool(ctx, "azure:useMsi")
 }
 
-// Allow OpenID Connect to be used for authentication
+// Allow OpenID Connect to be used for authentication.
 func GetUseOidc(ctx *pulumi.Context) bool {
 	return config.GetBool(ctx, "azure:useOidc")
 }

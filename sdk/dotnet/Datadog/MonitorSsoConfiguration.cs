@@ -66,11 +66,11 @@ namespace Pulumi.Azure.Datadog
     /// &lt;!-- This section is generated, changes will be overwritten --&gt;
     /// This resource uses the following Azure API Providers:
     /// 
-    /// * `Microsoft.Datadog` - 2021-03-01
+    /// * `Microsoft.Datadog` - 2025-06-11
     /// 
     /// ## Import
     /// 
-    /// SingleSignOn on the Datadog Monitor can be imported using the `signle sign on resource id`, e.g.
+    /// SingleSignOn on the Datadog Monitor can be imported using the `single sign on resource id`, e.g.
     /// 
     /// ```sh
     /// $ pulumi import azure:datadog/monitorSsoConfiguration:MonitorSsoConfiguration example /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.Datadog/monitors/monitor1/singleSignOnConfigurations/default
@@ -108,10 +108,6 @@ namespace Pulumi.Azure.Datadog
         /// </summary>
         [Output("singleSignOn")]
         public Output<string> SingleSignOn { get; private set; } = null!;
-
-        [Output("singleSignOnEnabled")]
-        [Obsolete(@"`SingleSignOnEnabled` has been deprecated in favour of the `SingleSignOn` property and will be removed in v5.0 of the AzureRM Provider.")]
-        public Output<string> SingleSignOnEnabled { get; private set; } = null!;
 
 
         /// <summary>
@@ -180,12 +176,8 @@ namespace Pulumi.Azure.Datadog
         /// <summary>
         /// The state of SingleSignOn configuration. Possible values are `Enable`, `Disable`, `Initial` and `Existing`.
         /// </summary>
-        [Input("singleSignOn")]
-        public Input<string>? SingleSignOn { get; set; }
-
-        [Input("singleSignOnEnabled")]
-        [Obsolete(@"`SingleSignOnEnabled` has been deprecated in favour of the `SingleSignOn` property and will be removed in v5.0 of the AzureRM Provider.")]
-        public Input<string>? SingleSignOnEnabled { get; set; }
+        [Input("singleSignOn", required: true)]
+        public Input<string> SingleSignOn { get; set; } = null!;
 
         public MonitorSsoConfigurationArgs()
         {
@@ -224,10 +216,6 @@ namespace Pulumi.Azure.Datadog
         /// </summary>
         [Input("singleSignOn")]
         public Input<string>? SingleSignOn { get; set; }
-
-        [Input("singleSignOnEnabled")]
-        [Obsolete(@"`SingleSignOnEnabled` has been deprecated in favour of the `SingleSignOn` property and will be removed in v5.0 of the AzureRM Provider.")]
-        public Input<string>? SingleSignOnEnabled { get; set; }
 
         public MonitorSsoConfigurationState()
         {

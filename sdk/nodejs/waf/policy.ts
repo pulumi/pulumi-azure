@@ -75,6 +75,21 @@ import * as utilities from "../utilities";
  *         maxRequestBodySizeInKb: 128,
  *     },
  *     managedRules: {
+ *         exceptions: [{
+ *             matchVariable: "RequestURI",
+ *             valueMatchOperator: "EndsWith",
+ *             values: [
+ *                 "/login.php",
+ *                 "/logout.php",
+ *             ],
+ *             exceptionRuleSets: [{
+ *                 type: "OWASP",
+ *                 version: "3.2",
+ *                 ruleGroups: [{
+ *                     ruleGroupName: "REQUEST-942-APPLICATION-ATTACK-SQLI",
+ *                 }],
+ *             }],
+ *         }],
  *         exclusions: [
  *             {
  *                 matchVariable: "RequestHeaderNames",
@@ -115,7 +130,7 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This resource uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  *
  * ## Import
  *

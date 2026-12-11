@@ -47,11 +47,11 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This resource uses the following Azure API Providers:
  *
- * * `Microsoft.Datadog` - 2021-03-01
+ * * `Microsoft.Datadog` - 2025-06-11
  *
  * ## Import
  *
- * SingleSignOn on the Datadog Monitor can be imported using the `signle sign on resource id`, e.g.
+ * SingleSignOn on the Datadog Monitor can be imported using the `single sign on resource id`, e.g.
  *
  * ```sh
  * $ pulumi import azure:datadog/monitorSsoConfiguration:MonitorSsoConfiguration example /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.Datadog/monitors/monitor1/singleSignOnConfigurations/default
@@ -116,10 +116,6 @@ export class MonitorSsoConfiguration extends pulumi.CustomResource {
      * The state of SingleSignOn configuration. Possible values are `Enable`, `Disable`, `Initial` and `Existing`.
      */
     declare public readonly singleSignOn: pulumi.Output<string>;
-    /**
-     * @deprecated `singleSignOnEnabled` has been deprecated in favour of the `singleSignOn` property and will be removed in v5.0 of the AzureRM Provider.
-     */
-    declare public readonly singleSignOnEnabled: pulumi.Output<string>;
 
     /**
      * Create a MonitorSsoConfiguration resource with the given unique name, arguments, and options.
@@ -139,7 +135,6 @@ export class MonitorSsoConfiguration extends pulumi.CustomResource {
             resourceInputs["loginUrl"] = state?.loginUrl;
             resourceInputs["name"] = state?.name;
             resourceInputs["singleSignOn"] = state?.singleSignOn;
-            resourceInputs["singleSignOnEnabled"] = state?.singleSignOnEnabled;
         } else {
             const args = argsOrState as MonitorSsoConfigurationArgs | undefined;
             if (args?.datadogMonitorId === undefined && !opts.urn) {
@@ -148,11 +143,13 @@ export class MonitorSsoConfiguration extends pulumi.CustomResource {
             if (args?.enterpriseApplicationId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'enterpriseApplicationId'");
             }
+            if (args?.singleSignOn === undefined && !opts.urn) {
+                throw new Error("Missing required property 'singleSignOn'");
+            }
             resourceInputs["datadogMonitorId"] = args?.datadogMonitorId;
             resourceInputs["enterpriseApplicationId"] = args?.enterpriseApplicationId;
             resourceInputs["name"] = args?.name;
             resourceInputs["singleSignOn"] = args?.singleSignOn;
-            resourceInputs["singleSignOnEnabled"] = args?.singleSignOnEnabled;
             resourceInputs["loginUrl"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -184,10 +181,6 @@ export interface MonitorSsoConfigurationState {
      * The state of SingleSignOn configuration. Possible values are `Enable`, `Disable`, `Initial` and `Existing`.
      */
     singleSignOn?: pulumi.Input<string | undefined>;
-    /**
-     * @deprecated `singleSignOnEnabled` has been deprecated in favour of the `singleSignOn` property and will be removed in v5.0 of the AzureRM Provider.
-     */
-    singleSignOnEnabled?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -209,9 +202,5 @@ export interface MonitorSsoConfigurationArgs {
     /**
      * The state of SingleSignOn configuration. Possible values are `Enable`, `Disable`, `Initial` and `Existing`.
      */
-    singleSignOn?: pulumi.Input<string | undefined>;
-    /**
-     * @deprecated `singleSignOnEnabled` has been deprecated in favour of the `singleSignOn` property and will be removed in v5.0 of the AzureRM Provider.
-     */
-    singleSignOnEnabled?: pulumi.Input<string | undefined>;
+    singleSignOn: pulumi.Input<string>;
 }

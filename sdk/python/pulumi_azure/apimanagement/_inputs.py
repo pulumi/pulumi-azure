@@ -3903,7 +3903,7 @@ class BackendCircuitBreakerRuleArgsDict(TypedDict):
     """
     accept_retry_after_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Specifies whether the circuit breaker should honor `Retry-After` requests. Defaults to `false`.
+    Specifies whether the circuit breaker should honour `Retry-After` requests. Defaults to `false`.
     """
 
 @pulumi.input_type
@@ -3917,7 +3917,7 @@ class BackendCircuitBreakerRuleArgs:
         :param pulumi.Input['BackendCircuitBreakerRuleFailureConditionArgs'] failure_condition: A `failure_condition` block as defined below.
         :param pulumi.Input[_builtins.str] name: The name of the circuit breaker rule.
         :param pulumi.Input[_builtins.str] trip_duration: Specifies the duration for which the circuit remains open before retrying, in ISO 8601 format.
-        :param pulumi.Input[_builtins.bool] accept_retry_after_enabled: Specifies whether the circuit breaker should honor `Retry-After` requests. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] accept_retry_after_enabled: Specifies whether the circuit breaker should honour `Retry-After` requests. Defaults to `false`.
         """
         pulumi.set(__self__, "failure_condition", failure_condition)
         pulumi.set(__self__, "name", name)
@@ -3965,7 +3965,7 @@ class BackendCircuitBreakerRuleArgs:
     @pulumi.getter(name="acceptRetryAfterEnabled")
     def accept_retry_after_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether the circuit breaker should honor `Retry-After` requests. Defaults to `false`.
+        Specifies whether the circuit breaker should honour `Retry-After` requests. Defaults to `false`.
         """
         return pulumi.get(self, "accept_retry_after_enabled")
 
@@ -4372,7 +4372,7 @@ class BackendServiceFabricClusterArgsDict(TypedDict):
     """
     server_x509_names: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['BackendServiceFabricClusterServerX509NameArgsDict']]]]]
     """
-    One or more `server_x509_name` blocks as documented below.
+    One or more `server_x509_name` blocks as defined below.
     """
 
 @pulumi.input_type
@@ -4392,7 +4392,7 @@ class BackendServiceFabricClusterArgs:
                > **Note:** At least one of `client_certificate_thumbprint`, and `client_certificate_id` must be set.
         :param pulumi.Input[_builtins.str] client_certificate_thumbprint: The client certificate thumbprint for the management endpoint.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_certificate_thumbprints: A list of thumbprints of the server certificates of the Service Fabric cluster.
-        :param pulumi.Input[Sequence[pulumi.Input['BackendServiceFabricClusterServerX509NameArgs']]] server_x509_names: One or more `server_x509_name` blocks as documented below.
+        :param pulumi.Input[Sequence[pulumi.Input['BackendServiceFabricClusterServerX509NameArgs']]] server_x509_names: One or more `server_x509_name` blocks as defined below.
         """
         pulumi.set(__self__, "management_endpoints", management_endpoints)
         pulumi.set(__self__, "max_partition_resolution_retries", max_partition_resolution_retries)
@@ -4471,7 +4471,7 @@ class BackendServiceFabricClusterArgs:
     @pulumi.getter(name="serverX509Names")
     def server_x509_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BackendServiceFabricClusterServerX509NameArgs']]]]:
         """
-        One or more `server_x509_name` blocks as documented below.
+        One or more `server_x509_name` blocks as defined below.
         """
         return pulumi.get(self, "server_x509_names")
 
@@ -4590,12 +4590,17 @@ class CustomDomainDeveloperPortalArgsDict(TypedDict):
     The password associated with the certificate provided above.
     """
     certificate_source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The source of the certificate.
+    """
     certificate_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The status of the certificate.
+    """
     expiry: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     key_vault_certificate_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    key_vault_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
+    The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
     """
     negotiate_client_certificate: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -4620,7 +4625,6 @@ class CustomDomainDeveloperPortalArgs:
                  certificate_status: pulumi.Input[Optional[_builtins.str]] = None,
                  expiry: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  negotiate_client_certificate: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssl_keyvault_identity_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[_builtins.str]] = None,
@@ -4629,7 +4633,9 @@ class CustomDomainDeveloperPortalArgs:
         :param pulumi.Input[_builtins.str] host_name: The Hostname to use for the corresponding endpoint.
         :param pulumi.Input[_builtins.str] certificate: The Base64 Encoded Certificate. (Mutually exclusive with `key_vault_id`.)
         :param pulumi.Input[_builtins.str] certificate_password: The password associated with the certificate provided above.
-        :param pulumi.Input[_builtins.str] key_vault_id: The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
+        :param pulumi.Input[_builtins.str] certificate_source: The source of the certificate.
+        :param pulumi.Input[_builtins.str] certificate_status: The status of the certificate.
+        :param pulumi.Input[_builtins.str] key_vault_certificate_id: The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
         :param pulumi.Input[_builtins.bool] negotiate_client_certificate: Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
         :param pulumi.Input[_builtins.str] ssl_keyvault_identity_client_id: System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
                
@@ -4648,11 +4654,6 @@ class CustomDomainDeveloperPortalArgs:
             pulumi.set(__self__, "expiry", expiry)
         if key_vault_certificate_id is not None:
             pulumi.set(__self__, "key_vault_certificate_id", key_vault_certificate_id)
-        if key_vault_id is not None:
-            warnings.warn("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""", DeprecationWarning)
-            pulumi.log.warn("""key_vault_id is deprecated: `key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-        if key_vault_id is not None:
-            pulumi.set(__self__, "key_vault_id", key_vault_id)
         if negotiate_client_certificate is not None:
             pulumi.set(__self__, "negotiate_client_certificate", negotiate_client_certificate)
         if ssl_keyvault_identity_client_id is not None:
@@ -4701,6 +4702,9 @@ class CustomDomainDeveloperPortalArgs:
     @_builtins.property
     @pulumi.getter(name="certificateSource")
     def certificate_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The source of the certificate.
+        """
         return pulumi.get(self, "certificate_source")
 
     @certificate_source.setter
@@ -4710,6 +4714,9 @@ class CustomDomainDeveloperPortalArgs:
     @_builtins.property
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status of the certificate.
+        """
         return pulumi.get(self, "certificate_status")
 
     @certificate_status.setter
@@ -4728,24 +4735,14 @@ class CustomDomainDeveloperPortalArgs:
     @_builtins.property
     @pulumi.getter(name="keyVaultCertificateId")
     def key_vault_certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
+        """
         return pulumi.get(self, "key_vault_certificate_id")
 
     @key_vault_certificate_id.setter
     def key_vault_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_vault_certificate_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="keyVaultId")
-    @_utilities.deprecated("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-    def key_vault_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-        """
-        return pulumi.get(self, "key_vault_id")
-
-    @key_vault_id.setter
-    def key_vault_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "key_vault_id", value)
 
     @_builtins.property
     @pulumi.getter(name="negotiateClientCertificate")
@@ -4806,16 +4803,21 @@ class CustomDomainGatewayArgsDict(TypedDict):
     The password associated with the certificate provided above.
     """
     certificate_source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The source of the certificate.
+    """
     certificate_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The status of the certificate.
+    """
     default_ssl_binding: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Is the certificate associated with this Hostname the Default SSL Certificate? This is used when an SNI header isn't specified by a client. Defaults to `false`.
     """
     expiry: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     key_vault_certificate_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    key_vault_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
+    The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
     """
     negotiate_client_certificate: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -4841,7 +4843,6 @@ class CustomDomainGatewayArgs:
                  default_ssl_binding: pulumi.Input[Optional[_builtins.bool]] = None,
                  expiry: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  negotiate_client_certificate: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssl_keyvault_identity_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[_builtins.str]] = None,
@@ -4850,8 +4851,10 @@ class CustomDomainGatewayArgs:
         :param pulumi.Input[_builtins.str] host_name: The Hostname to use for the API Proxy Endpoint.
         :param pulumi.Input[_builtins.str] certificate: The Base64 Encoded Certificate. (Mutually exclusive with `key_vault_id`.)
         :param pulumi.Input[_builtins.str] certificate_password: The password associated with the certificate provided above.
+        :param pulumi.Input[_builtins.str] certificate_source: The source of the certificate.
+        :param pulumi.Input[_builtins.str] certificate_status: The status of the certificate.
         :param pulumi.Input[_builtins.bool] default_ssl_binding: Is the certificate associated with this Hostname the Default SSL Certificate? This is used when an SNI header isn't specified by a client. Defaults to `false`.
-        :param pulumi.Input[_builtins.str] key_vault_id: The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
+        :param pulumi.Input[_builtins.str] key_vault_certificate_id: The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
         :param pulumi.Input[_builtins.bool] negotiate_client_certificate: Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
         :param pulumi.Input[_builtins.str] ssl_keyvault_identity_client_id: System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
                
@@ -4872,11 +4875,6 @@ class CustomDomainGatewayArgs:
             pulumi.set(__self__, "expiry", expiry)
         if key_vault_certificate_id is not None:
             pulumi.set(__self__, "key_vault_certificate_id", key_vault_certificate_id)
-        if key_vault_id is not None:
-            warnings.warn("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""", DeprecationWarning)
-            pulumi.log.warn("""key_vault_id is deprecated: `key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-        if key_vault_id is not None:
-            pulumi.set(__self__, "key_vault_id", key_vault_id)
         if negotiate_client_certificate is not None:
             pulumi.set(__self__, "negotiate_client_certificate", negotiate_client_certificate)
         if ssl_keyvault_identity_client_id is not None:
@@ -4925,6 +4923,9 @@ class CustomDomainGatewayArgs:
     @_builtins.property
     @pulumi.getter(name="certificateSource")
     def certificate_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The source of the certificate.
+        """
         return pulumi.get(self, "certificate_source")
 
     @certificate_source.setter
@@ -4934,6 +4935,9 @@ class CustomDomainGatewayArgs:
     @_builtins.property
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status of the certificate.
+        """
         return pulumi.get(self, "certificate_status")
 
     @certificate_status.setter
@@ -4964,24 +4968,14 @@ class CustomDomainGatewayArgs:
     @_builtins.property
     @pulumi.getter(name="keyVaultCertificateId")
     def key_vault_certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
+        """
         return pulumi.get(self, "key_vault_certificate_id")
 
     @key_vault_certificate_id.setter
     def key_vault_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_vault_certificate_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="keyVaultId")
-    @_utilities.deprecated("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-    def key_vault_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-        """
-        return pulumi.get(self, "key_vault_id")
-
-    @key_vault_id.setter
-    def key_vault_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "key_vault_id", value)
 
     @_builtins.property
     @pulumi.getter(name="negotiateClientCertificate")
@@ -5042,12 +5036,17 @@ class CustomDomainManagementArgsDict(TypedDict):
     The password associated with the certificate provided above.
     """
     certificate_source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The source of the certificate.
+    """
     certificate_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The status of the certificate.
+    """
     expiry: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     key_vault_certificate_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    key_vault_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
+    The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
     """
     negotiate_client_certificate: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -5072,7 +5071,6 @@ class CustomDomainManagementArgs:
                  certificate_status: pulumi.Input[Optional[_builtins.str]] = None,
                  expiry: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  negotiate_client_certificate: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssl_keyvault_identity_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5081,7 +5079,9 @@ class CustomDomainManagementArgs:
         :param pulumi.Input[_builtins.str] host_name: The Hostname to use for the corresponding endpoint.
         :param pulumi.Input[_builtins.str] certificate: The Base64 Encoded Certificate. (Mutually exclusive with `key_vault_id`.)
         :param pulumi.Input[_builtins.str] certificate_password: The password associated with the certificate provided above.
-        :param pulumi.Input[_builtins.str] key_vault_id: The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
+        :param pulumi.Input[_builtins.str] certificate_source: The source of the certificate.
+        :param pulumi.Input[_builtins.str] certificate_status: The status of the certificate.
+        :param pulumi.Input[_builtins.str] key_vault_certificate_id: The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
         :param pulumi.Input[_builtins.bool] negotiate_client_certificate: Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
         :param pulumi.Input[_builtins.str] ssl_keyvault_identity_client_id: System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
                
@@ -5100,11 +5100,6 @@ class CustomDomainManagementArgs:
             pulumi.set(__self__, "expiry", expiry)
         if key_vault_certificate_id is not None:
             pulumi.set(__self__, "key_vault_certificate_id", key_vault_certificate_id)
-        if key_vault_id is not None:
-            warnings.warn("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""", DeprecationWarning)
-            pulumi.log.warn("""key_vault_id is deprecated: `key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-        if key_vault_id is not None:
-            pulumi.set(__self__, "key_vault_id", key_vault_id)
         if negotiate_client_certificate is not None:
             pulumi.set(__self__, "negotiate_client_certificate", negotiate_client_certificate)
         if ssl_keyvault_identity_client_id is not None:
@@ -5153,6 +5148,9 @@ class CustomDomainManagementArgs:
     @_builtins.property
     @pulumi.getter(name="certificateSource")
     def certificate_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The source of the certificate.
+        """
         return pulumi.get(self, "certificate_source")
 
     @certificate_source.setter
@@ -5162,6 +5160,9 @@ class CustomDomainManagementArgs:
     @_builtins.property
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status of the certificate.
+        """
         return pulumi.get(self, "certificate_status")
 
     @certificate_status.setter
@@ -5180,24 +5181,14 @@ class CustomDomainManagementArgs:
     @_builtins.property
     @pulumi.getter(name="keyVaultCertificateId")
     def key_vault_certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
+        """
         return pulumi.get(self, "key_vault_certificate_id")
 
     @key_vault_certificate_id.setter
     def key_vault_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_vault_certificate_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="keyVaultId")
-    @_utilities.deprecated("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-    def key_vault_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-        """
-        return pulumi.get(self, "key_vault_id")
-
-    @key_vault_id.setter
-    def key_vault_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "key_vault_id", value)
 
     @_builtins.property
     @pulumi.getter(name="negotiateClientCertificate")
@@ -5258,12 +5249,17 @@ class CustomDomainPortalArgsDict(TypedDict):
     The password associated with the certificate provided above.
     """
     certificate_source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The source of the certificate.
+    """
     certificate_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The status of the certificate.
+    """
     expiry: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     key_vault_certificate_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    key_vault_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
+    The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
     """
     negotiate_client_certificate: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -5288,7 +5284,6 @@ class CustomDomainPortalArgs:
                  certificate_status: pulumi.Input[Optional[_builtins.str]] = None,
                  expiry: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  negotiate_client_certificate: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssl_keyvault_identity_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5297,7 +5292,9 @@ class CustomDomainPortalArgs:
         :param pulumi.Input[_builtins.str] host_name: The Hostname to use for the corresponding endpoint.
         :param pulumi.Input[_builtins.str] certificate: The Base64 Encoded Certificate. (Mutually exclusive with `key_vault_id`.)
         :param pulumi.Input[_builtins.str] certificate_password: The password associated with the certificate provided above.
-        :param pulumi.Input[_builtins.str] key_vault_id: The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
+        :param pulumi.Input[_builtins.str] certificate_source: The source of the certificate.
+        :param pulumi.Input[_builtins.str] certificate_status: The status of the certificate.
+        :param pulumi.Input[_builtins.str] key_vault_certificate_id: The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
         :param pulumi.Input[_builtins.bool] negotiate_client_certificate: Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
         :param pulumi.Input[_builtins.str] ssl_keyvault_identity_client_id: System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
                
@@ -5316,11 +5313,6 @@ class CustomDomainPortalArgs:
             pulumi.set(__self__, "expiry", expiry)
         if key_vault_certificate_id is not None:
             pulumi.set(__self__, "key_vault_certificate_id", key_vault_certificate_id)
-        if key_vault_id is not None:
-            warnings.warn("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""", DeprecationWarning)
-            pulumi.log.warn("""key_vault_id is deprecated: `key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-        if key_vault_id is not None:
-            pulumi.set(__self__, "key_vault_id", key_vault_id)
         if negotiate_client_certificate is not None:
             pulumi.set(__self__, "negotiate_client_certificate", negotiate_client_certificate)
         if ssl_keyvault_identity_client_id is not None:
@@ -5369,6 +5361,9 @@ class CustomDomainPortalArgs:
     @_builtins.property
     @pulumi.getter(name="certificateSource")
     def certificate_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The source of the certificate.
+        """
         return pulumi.get(self, "certificate_source")
 
     @certificate_source.setter
@@ -5378,6 +5373,9 @@ class CustomDomainPortalArgs:
     @_builtins.property
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status of the certificate.
+        """
         return pulumi.get(self, "certificate_status")
 
     @certificate_status.setter
@@ -5396,24 +5394,14 @@ class CustomDomainPortalArgs:
     @_builtins.property
     @pulumi.getter(name="keyVaultCertificateId")
     def key_vault_certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
+        """
         return pulumi.get(self, "key_vault_certificate_id")
 
     @key_vault_certificate_id.setter
     def key_vault_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_vault_certificate_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="keyVaultId")
-    @_utilities.deprecated("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-    def key_vault_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-        """
-        return pulumi.get(self, "key_vault_id")
-
-    @key_vault_id.setter
-    def key_vault_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "key_vault_id", value)
 
     @_builtins.property
     @pulumi.getter(name="negotiateClientCertificate")
@@ -5474,12 +5462,17 @@ class CustomDomainScmArgsDict(TypedDict):
     The password associated with the certificate provided above.
     """
     certificate_source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The source of the certificate.
+    """
     certificate_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The status of the certificate.
+    """
     expiry: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     key_vault_certificate_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    key_vault_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
+    The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
     """
     negotiate_client_certificate: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -5504,7 +5497,6 @@ class CustomDomainScmArgs:
                  certificate_status: pulumi.Input[Optional[_builtins.str]] = None,
                  expiry: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  negotiate_client_certificate: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssl_keyvault_identity_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5513,7 +5505,9 @@ class CustomDomainScmArgs:
         :param pulumi.Input[_builtins.str] host_name: The Hostname to use for the corresponding endpoint.
         :param pulumi.Input[_builtins.str] certificate: The Base64 Encoded Certificate. (Mutually exclusive with `key_vault_id`.)
         :param pulumi.Input[_builtins.str] certificate_password: The password associated with the certificate provided above.
-        :param pulumi.Input[_builtins.str] key_vault_id: The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
+        :param pulumi.Input[_builtins.str] certificate_source: The source of the certificate.
+        :param pulumi.Input[_builtins.str] certificate_status: The status of the certificate.
+        :param pulumi.Input[_builtins.str] key_vault_certificate_id: The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
         :param pulumi.Input[_builtins.bool] negotiate_client_certificate: Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
         :param pulumi.Input[_builtins.str] ssl_keyvault_identity_client_id: System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
                
@@ -5532,11 +5526,6 @@ class CustomDomainScmArgs:
             pulumi.set(__self__, "expiry", expiry)
         if key_vault_certificate_id is not None:
             pulumi.set(__self__, "key_vault_certificate_id", key_vault_certificate_id)
-        if key_vault_id is not None:
-            warnings.warn("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""", DeprecationWarning)
-            pulumi.log.warn("""key_vault_id is deprecated: `key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-        if key_vault_id is not None:
-            pulumi.set(__self__, "key_vault_id", key_vault_id)
         if negotiate_client_certificate is not None:
             pulumi.set(__self__, "negotiate_client_certificate", negotiate_client_certificate)
         if ssl_keyvault_identity_client_id is not None:
@@ -5585,6 +5574,9 @@ class CustomDomainScmArgs:
     @_builtins.property
     @pulumi.getter(name="certificateSource")
     def certificate_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The source of the certificate.
+        """
         return pulumi.get(self, "certificate_source")
 
     @certificate_source.setter
@@ -5594,6 +5586,9 @@ class CustomDomainScmArgs:
     @_builtins.property
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status of the certificate.
+        """
         return pulumi.get(self, "certificate_status")
 
     @certificate_status.setter
@@ -5612,24 +5607,14 @@ class CustomDomainScmArgs:
     @_builtins.property
     @pulumi.getter(name="keyVaultCertificateId")
     def key_vault_certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
+        """
         return pulumi.get(self, "key_vault_certificate_id")
 
     @key_vault_certificate_id.setter
     def key_vault_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_vault_certificate_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="keyVaultId")
-    @_utilities.deprecated("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-    def key_vault_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-        """
-        return pulumi.get(self, "key_vault_id")
-
-    @key_vault_id.setter
-    def key_vault_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "key_vault_id", value)
 
     @_builtins.property
     @pulumi.getter(name="negotiateClientCertificate")
@@ -7276,23 +7261,23 @@ class ServiceDelegationArgs:
 class ServiceHostnameConfigurationArgsDict(TypedDict):
     developer_portals: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationDeveloperPortalArgsDict']]]]]
     """
-    One or more `developer_portal` blocks as documented below.
+    One or more `developer_portal` blocks as defined below.
     """
     managements: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationManagementArgsDict']]]]]
     """
-    One or more `management` blocks as documented below.
+    One or more `management` blocks as defined below.
     """
     portals: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationPortalArgsDict']]]]]
     """
-    One or more `portal` blocks as documented below.
+    One or more `portal` blocks as defined below.
     """
     proxies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationProxyArgsDict']]]]]
     """
-    One or more `proxy` blocks as documented below.
+    One or more `proxy` blocks as defined below.
     """
     scms: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationScmArgsDict']]]]]
     """
-    One or more `scm` blocks as documented below.
+    One or more `scm` blocks as defined below.
     """
 
 @pulumi.input_type
@@ -7304,11 +7289,11 @@ class ServiceHostnameConfigurationArgs:
                  proxies: pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationProxyArgs']]]] = None,
                  scms: pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationScmArgs']]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['ServiceHostnameConfigurationDeveloperPortalArgs']]] developer_portals: One or more `developer_portal` blocks as documented below.
-        :param pulumi.Input[Sequence[pulumi.Input['ServiceHostnameConfigurationManagementArgs']]] managements: One or more `management` blocks as documented below.
-        :param pulumi.Input[Sequence[pulumi.Input['ServiceHostnameConfigurationPortalArgs']]] portals: One or more `portal` blocks as documented below.
-        :param pulumi.Input[Sequence[pulumi.Input['ServiceHostnameConfigurationProxyArgs']]] proxies: One or more `proxy` blocks as documented below.
-        :param pulumi.Input[Sequence[pulumi.Input['ServiceHostnameConfigurationScmArgs']]] scms: One or more `scm` blocks as documented below.
+        :param pulumi.Input[Sequence[pulumi.Input['ServiceHostnameConfigurationDeveloperPortalArgs']]] developer_portals: One or more `developer_portal` blocks as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input['ServiceHostnameConfigurationManagementArgs']]] managements: One or more `management` blocks as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input['ServiceHostnameConfigurationPortalArgs']]] portals: One or more `portal` blocks as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input['ServiceHostnameConfigurationProxyArgs']]] proxies: One or more `proxy` blocks as defined below.
+        :param pulumi.Input[Sequence[pulumi.Input['ServiceHostnameConfigurationScmArgs']]] scms: One or more `scm` blocks as defined below.
         """
         if developer_portals is not None:
             pulumi.set(__self__, "developer_portals", developer_portals)
@@ -7325,7 +7310,7 @@ class ServiceHostnameConfigurationArgs:
     @pulumi.getter(name="developerPortals")
     def developer_portals(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationDeveloperPortalArgs']]]]:
         """
-        One or more `developer_portal` blocks as documented below.
+        One or more `developer_portal` blocks as defined below.
         """
         return pulumi.get(self, "developer_portals")
 
@@ -7337,7 +7322,7 @@ class ServiceHostnameConfigurationArgs:
     @pulumi.getter
     def managements(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationManagementArgs']]]]:
         """
-        One or more `management` blocks as documented below.
+        One or more `management` blocks as defined below.
         """
         return pulumi.get(self, "managements")
 
@@ -7349,7 +7334,7 @@ class ServiceHostnameConfigurationArgs:
     @pulumi.getter
     def portals(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationPortalArgs']]]]:
         """
-        One or more `portal` blocks as documented below.
+        One or more `portal` blocks as defined below.
         """
         return pulumi.get(self, "portals")
 
@@ -7361,7 +7346,7 @@ class ServiceHostnameConfigurationArgs:
     @pulumi.getter
     def proxies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationProxyArgs']]]]:
         """
-        One or more `proxy` blocks as documented below.
+        One or more `proxy` blocks as defined below.
         """
         return pulumi.get(self, "proxies")
 
@@ -7373,7 +7358,7 @@ class ServiceHostnameConfigurationArgs:
     @pulumi.getter
     def scms(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServiceHostnameConfigurationScmArgs']]]]:
         """
-        One or more `scm` blocks as documented below.
+        One or more `scm` blocks as defined below.
         """
         return pulumi.get(self, "scms")
 
@@ -7415,7 +7400,6 @@ class ServiceHostnameConfigurationDeveloperPortalArgsDict(TypedDict):
 
     > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
     """
-    key_vault_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     negotiate_client_certificate: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -7445,7 +7429,6 @@ class ServiceHostnameConfigurationDeveloperPortalArgs:
                  certificate_status: pulumi.Input[Optional[_builtins.str]] = None,
                  expiry: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  negotiate_client_certificate: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssl_keyvault_identity_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[_builtins.str]] = None,
@@ -7482,11 +7465,6 @@ class ServiceHostnameConfigurationDeveloperPortalArgs:
             pulumi.set(__self__, "expiry", expiry)
         if key_vault_certificate_id is not None:
             pulumi.set(__self__, "key_vault_certificate_id", key_vault_certificate_id)
-        if key_vault_id is not None:
-            warnings.warn("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""", DeprecationWarning)
-            pulumi.log.warn("""key_vault_id is deprecated: `key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-        if key_vault_id is not None:
-            pulumi.set(__self__, "key_vault_id", key_vault_id)
         if negotiate_client_certificate is not None:
             pulumi.set(__self__, "negotiate_client_certificate", negotiate_client_certificate)
         if ssl_keyvault_identity_client_id is not None:
@@ -7583,16 +7561,6 @@ class ServiceHostnameConfigurationDeveloperPortalArgs:
     @key_vault_certificate_id.setter
     def key_vault_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_vault_certificate_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="keyVaultId")
-    @_utilities.deprecated("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-    def key_vault_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        return pulumi.get(self, "key_vault_id")
-
-    @key_vault_id.setter
-    def key_vault_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "key_vault_id", value)
 
     @_builtins.property
     @pulumi.getter(name="negotiateClientCertificate")
@@ -7678,7 +7646,6 @@ class ServiceHostnameConfigurationManagementArgsDict(TypedDict):
 
     > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
     """
-    key_vault_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     negotiate_client_certificate: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -7708,7 +7675,6 @@ class ServiceHostnameConfigurationManagementArgs:
                  certificate_status: pulumi.Input[Optional[_builtins.str]] = None,
                  expiry: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  negotiate_client_certificate: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssl_keyvault_identity_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[_builtins.str]] = None,
@@ -7745,11 +7711,6 @@ class ServiceHostnameConfigurationManagementArgs:
             pulumi.set(__self__, "expiry", expiry)
         if key_vault_certificate_id is not None:
             pulumi.set(__self__, "key_vault_certificate_id", key_vault_certificate_id)
-        if key_vault_id is not None:
-            warnings.warn("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""", DeprecationWarning)
-            pulumi.log.warn("""key_vault_id is deprecated: `key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-        if key_vault_id is not None:
-            pulumi.set(__self__, "key_vault_id", key_vault_id)
         if negotiate_client_certificate is not None:
             pulumi.set(__self__, "negotiate_client_certificate", negotiate_client_certificate)
         if ssl_keyvault_identity_client_id is not None:
@@ -7846,16 +7807,6 @@ class ServiceHostnameConfigurationManagementArgs:
     @key_vault_certificate_id.setter
     def key_vault_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_vault_certificate_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="keyVaultId")
-    @_utilities.deprecated("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-    def key_vault_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        return pulumi.get(self, "key_vault_id")
-
-    @key_vault_id.setter
-    def key_vault_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "key_vault_id", value)
 
     @_builtins.property
     @pulumi.getter(name="negotiateClientCertificate")
@@ -7941,7 +7892,6 @@ class ServiceHostnameConfigurationPortalArgsDict(TypedDict):
 
     > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
     """
-    key_vault_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     negotiate_client_certificate: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -7971,7 +7921,6 @@ class ServiceHostnameConfigurationPortalArgs:
                  certificate_status: pulumi.Input[Optional[_builtins.str]] = None,
                  expiry: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  negotiate_client_certificate: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssl_keyvault_identity_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[_builtins.str]] = None,
@@ -8008,11 +7957,6 @@ class ServiceHostnameConfigurationPortalArgs:
             pulumi.set(__self__, "expiry", expiry)
         if key_vault_certificate_id is not None:
             pulumi.set(__self__, "key_vault_certificate_id", key_vault_certificate_id)
-        if key_vault_id is not None:
-            warnings.warn("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""", DeprecationWarning)
-            pulumi.log.warn("""key_vault_id is deprecated: `key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-        if key_vault_id is not None:
-            pulumi.set(__self__, "key_vault_id", key_vault_id)
         if negotiate_client_certificate is not None:
             pulumi.set(__self__, "negotiate_client_certificate", negotiate_client_certificate)
         if ssl_keyvault_identity_client_id is not None:
@@ -8109,16 +8053,6 @@ class ServiceHostnameConfigurationPortalArgs:
     @key_vault_certificate_id.setter
     def key_vault_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_vault_certificate_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="keyVaultId")
-    @_utilities.deprecated("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-    def key_vault_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        return pulumi.get(self, "key_vault_id")
-
-    @key_vault_id.setter
-    def key_vault_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "key_vault_id", value)
 
     @_builtins.property
     @pulumi.getter(name="negotiateClientCertificate")
@@ -8208,7 +8142,6 @@ class ServiceHostnameConfigurationProxyArgsDict(TypedDict):
 
     > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
     """
-    key_vault_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     negotiate_client_certificate: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -8237,7 +8170,6 @@ class ServiceHostnameConfigurationProxyArgs:
                  default_ssl_binding: pulumi.Input[Optional[_builtins.bool]] = None,
                  expiry: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  negotiate_client_certificate: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssl_keyvault_identity_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[_builtins.str]] = None,
@@ -8275,11 +8207,6 @@ class ServiceHostnameConfigurationProxyArgs:
             pulumi.set(__self__, "expiry", expiry)
         if key_vault_certificate_id is not None:
             pulumi.set(__self__, "key_vault_certificate_id", key_vault_certificate_id)
-        if key_vault_id is not None:
-            warnings.warn("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""", DeprecationWarning)
-            pulumi.log.warn("""key_vault_id is deprecated: `key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-        if key_vault_id is not None:
-            pulumi.set(__self__, "key_vault_id", key_vault_id)
         if negotiate_client_certificate is not None:
             pulumi.set(__self__, "negotiate_client_certificate", negotiate_client_certificate)
         if ssl_keyvault_identity_client_id is not None:
@@ -8390,16 +8317,6 @@ class ServiceHostnameConfigurationProxyArgs:
         pulumi.set(self, "key_vault_certificate_id", value)
 
     @_builtins.property
-    @pulumi.getter(name="keyVaultId")
-    @_utilities.deprecated("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-    def key_vault_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        return pulumi.get(self, "key_vault_id")
-
-    @key_vault_id.setter
-    def key_vault_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "key_vault_id", value)
-
-    @_builtins.property
     @pulumi.getter(name="negotiateClientCertificate")
     def negotiate_client_certificate(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -8481,7 +8398,6 @@ class ServiceHostnameConfigurationScmArgsDict(TypedDict):
 
     > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
     """
-    key_vault_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     negotiate_client_certificate: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -8511,7 +8427,6 @@ class ServiceHostnameConfigurationScmArgs:
                  certificate_status: pulumi.Input[Optional[_builtins.str]] = None,
                  expiry: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  negotiate_client_certificate: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssl_keyvault_identity_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[_builtins.str]] = None,
@@ -8548,11 +8463,6 @@ class ServiceHostnameConfigurationScmArgs:
             pulumi.set(__self__, "expiry", expiry)
         if key_vault_certificate_id is not None:
             pulumi.set(__self__, "key_vault_certificate_id", key_vault_certificate_id)
-        if key_vault_id is not None:
-            warnings.warn("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""", DeprecationWarning)
-            pulumi.log.warn("""key_vault_id is deprecated: `key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-        if key_vault_id is not None:
-            pulumi.set(__self__, "key_vault_id", key_vault_id)
         if negotiate_client_certificate is not None:
             pulumi.set(__self__, "negotiate_client_certificate", negotiate_client_certificate)
         if ssl_keyvault_identity_client_id is not None:
@@ -8649,16 +8559,6 @@ class ServiceHostnameConfigurationScmArgs:
     @key_vault_certificate_id.setter
     def key_vault_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_vault_certificate_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="keyVaultId")
-    @_utilities.deprecated("""`key_vault_id` has been deprecated in favour of `key_vault_certificate_id` and will be removed in v5.0 of the AzureRM provider""")
-    def key_vault_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        return pulumi.get(self, "key_vault_id")
-
-    @key_vault_id.setter
-    def key_vault_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "key_vault_id", value)
 
     @_builtins.property
     @pulumi.getter(name="negotiateClientCertificate")
@@ -8806,7 +8706,6 @@ class ServiceIdentityArgs:
 
 
 class ServiceProtocolsArgsDict(TypedDict):
-    enable_http2: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     http2_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should HTTP/2 be supported by the API Management Service? Defaults to `false`.
@@ -8815,28 +8714,12 @@ class ServiceProtocolsArgsDict(TypedDict):
 @pulumi.input_type
 class ServiceProtocolsArgs:
     def __init__(__self__, *,
-                 enable_http2: pulumi.Input[Optional[_builtins.bool]] = None,
                  http2_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.bool] http2_enabled: Should HTTP/2 be supported by the API Management Service? Defaults to `false`.
         """
-        if enable_http2 is not None:
-            warnings.warn("""`protocols.enable_http2` has been deprecated in favour of the `protocols.http2_enabled` property and will be removed in v5.0 of the AzureRM Provider""", DeprecationWarning)
-            pulumi.log.warn("""enable_http2 is deprecated: `protocols.enable_http2` has been deprecated in favour of the `protocols.http2_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-        if enable_http2 is not None:
-            pulumi.set(__self__, "enable_http2", enable_http2)
         if http2_enabled is not None:
             pulumi.set(__self__, "http2_enabled", http2_enabled)
-
-    @_builtins.property
-    @pulumi.getter(name="enableHttp2")
-    @_utilities.deprecated("""`protocols.enable_http2` has been deprecated in favour of the `protocols.http2_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-    def enable_http2(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "enable_http2")
-
-    @enable_http2.setter
-    def enable_http2(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_http2", value)
 
     @_builtins.property
     @pulumi.getter(name="http2Enabled")
@@ -8870,12 +8753,6 @@ class ServiceSecurityArgsDict(TypedDict):
 
     > **Note:** This maps to the `Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Backend.Protocols.Tls11` field
     """
-    enable_backend_ssl30: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    enable_backend_tls10: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    enable_backend_tls11: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    enable_frontend_ssl30: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    enable_frontend_tls10: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    enable_frontend_tls11: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     frontend_ssl30_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should SSL 3.0 be enabled on the frontend of the gateway? Defaults to `false`.
@@ -8967,12 +8844,6 @@ class ServiceSecurityArgs:
                  backend_ssl30_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  backend_tls10_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  backend_tls11_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enable_backend_ssl30: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enable_backend_tls10: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enable_backend_tls11: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enable_frontend_ssl30: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enable_frontend_tls10: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enable_frontend_tls11: pulumi.Input[Optional[_builtins.bool]] = None,
                  frontend_ssl30_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  frontend_tls10_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  frontend_tls11_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -9046,36 +8917,6 @@ class ServiceSecurityArgs:
             pulumi.set(__self__, "backend_tls10_enabled", backend_tls10_enabled)
         if backend_tls11_enabled is not None:
             pulumi.set(__self__, "backend_tls11_enabled", backend_tls11_enabled)
-        if enable_backend_ssl30 is not None:
-            warnings.warn("""`security.enable_backend_ssl30` has been deprecated in favour of the `security.backend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider""", DeprecationWarning)
-            pulumi.log.warn("""enable_backend_ssl30 is deprecated: `security.enable_backend_ssl30` has been deprecated in favour of the `security.backend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-        if enable_backend_ssl30 is not None:
-            pulumi.set(__self__, "enable_backend_ssl30", enable_backend_ssl30)
-        if enable_backend_tls10 is not None:
-            warnings.warn("""`security.enable_backend_tls10` has been deprecated in favour of the `security.backend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider""", DeprecationWarning)
-            pulumi.log.warn("""enable_backend_tls10 is deprecated: `security.enable_backend_tls10` has been deprecated in favour of the `security.backend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-        if enable_backend_tls10 is not None:
-            pulumi.set(__self__, "enable_backend_tls10", enable_backend_tls10)
-        if enable_backend_tls11 is not None:
-            warnings.warn("""`security.enable_backend_tls11` has been deprecated in favour of the `security.backend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider""", DeprecationWarning)
-            pulumi.log.warn("""enable_backend_tls11 is deprecated: `security.enable_backend_tls11` has been deprecated in favour of the `security.backend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-        if enable_backend_tls11 is not None:
-            pulumi.set(__self__, "enable_backend_tls11", enable_backend_tls11)
-        if enable_frontend_ssl30 is not None:
-            warnings.warn("""`security.enable_frontend_ssl30` has been deprecated in favour of the `security.frontend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider""", DeprecationWarning)
-            pulumi.log.warn("""enable_frontend_ssl30 is deprecated: `security.enable_frontend_ssl30` has been deprecated in favour of the `security.frontend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-        if enable_frontend_ssl30 is not None:
-            pulumi.set(__self__, "enable_frontend_ssl30", enable_frontend_ssl30)
-        if enable_frontend_tls10 is not None:
-            warnings.warn("""`security.enable_frontend_tls10` has been deprecated in favour of the `security.frontend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider""", DeprecationWarning)
-            pulumi.log.warn("""enable_frontend_tls10 is deprecated: `security.enable_frontend_tls10` has been deprecated in favour of the `security.frontend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-        if enable_frontend_tls10 is not None:
-            pulumi.set(__self__, "enable_frontend_tls10", enable_frontend_tls10)
-        if enable_frontend_tls11 is not None:
-            warnings.warn("""`security.enable_frontend_tls11` has been deprecated in favour of the `security.frontend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider""", DeprecationWarning)
-            pulumi.log.warn("""enable_frontend_tls11 is deprecated: `security.enable_frontend_tls11` has been deprecated in favour of the `security.frontend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-        if enable_frontend_tls11 is not None:
-            pulumi.set(__self__, "enable_frontend_tls11", enable_frontend_tls11)
         if frontend_ssl30_enabled is not None:
             pulumi.set(__self__, "frontend_ssl30_enabled", frontend_ssl30_enabled)
         if frontend_tls10_enabled is not None:
@@ -9146,66 +8987,6 @@ class ServiceSecurityArgs:
     @backend_tls11_enabled.setter
     def backend_tls11_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "backend_tls11_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enableBackendSsl30")
-    @_utilities.deprecated("""`security.enable_backend_ssl30` has been deprecated in favour of the `security.backend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-    def enable_backend_ssl30(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "enable_backend_ssl30")
-
-    @enable_backend_ssl30.setter
-    def enable_backend_ssl30(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_backend_ssl30", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enableBackendTls10")
-    @_utilities.deprecated("""`security.enable_backend_tls10` has been deprecated in favour of the `security.backend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-    def enable_backend_tls10(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "enable_backend_tls10")
-
-    @enable_backend_tls10.setter
-    def enable_backend_tls10(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_backend_tls10", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enableBackendTls11")
-    @_utilities.deprecated("""`security.enable_backend_tls11` has been deprecated in favour of the `security.backend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-    def enable_backend_tls11(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "enable_backend_tls11")
-
-    @enable_backend_tls11.setter
-    def enable_backend_tls11(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_backend_tls11", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enableFrontendSsl30")
-    @_utilities.deprecated("""`security.enable_frontend_ssl30` has been deprecated in favour of the `security.frontend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-    def enable_frontend_ssl30(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "enable_frontend_ssl30")
-
-    @enable_frontend_ssl30.setter
-    def enable_frontend_ssl30(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_frontend_ssl30", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enableFrontendTls10")
-    @_utilities.deprecated("""`security.enable_frontend_tls10` has been deprecated in favour of the `security.frontend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-    def enable_frontend_tls10(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "enable_frontend_tls10")
-
-    @enable_frontend_tls10.setter
-    def enable_frontend_tls10(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_frontend_tls10", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enableFrontendTls11")
-    @_utilities.deprecated("""`security.enable_frontend_tls11` has been deprecated in favour of the `security.frontend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-    def enable_frontend_tls11(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "enable_frontend_tls11")
-
-    @enable_frontend_tls11.setter
-    def enable_frontend_tls11(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_frontend_tls11", value)
 
     @_builtins.property
     @pulumi.getter(name="frontendSsl30Enabled")

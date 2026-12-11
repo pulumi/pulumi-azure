@@ -84,6 +84,20 @@ import javax.annotation.Nullable;
 @ResourceType(type="azure:dataprotection/backupVault:BackupVault")
 public class BackupVault extends com.pulumi.resources.CustomResource {
     /**
+     * Whether to enable Azure Monitor alerts for all job failures.
+     * 
+     */
+    @Export(name="alertsForAllJobFailuresEnabled", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> alertsForAllJobFailuresEnabled;
+
+    /**
+     * @return Whether to enable Azure Monitor alerts for all job failures.
+     * 
+     */
+    public Output<Boolean> alertsForAllJobFailuresEnabled() {
+        return this.alertsForAllJobFailuresEnabled;
+    }
+    /**
      * Whether to enable cross-region restore for the Backup Vault.
      * 
      * &gt; **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
@@ -102,18 +116,14 @@ public class BackupVault extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.crossRegionRestoreEnabled);
     }
     /**
-     * Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-     * 
-     * &gt; **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+     * Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
      * 
      */
     @Export(name="datastoreType", refs={String.class}, tree="[0]")
     private Output<String> datastoreType;
 
     /**
-     * @return Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-     * 
-     * &gt; **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+     * @return Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
      * 
      */
     public Output<String> datastoreType() {

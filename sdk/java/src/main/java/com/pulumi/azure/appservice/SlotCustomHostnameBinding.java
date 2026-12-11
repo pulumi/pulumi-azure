@@ -30,10 +30,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.appservice.Plan;
  * import com.pulumi.azure.appservice.PlanArgs;
  * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
- * import com.pulumi.azure.appservice.AppService;
- * import com.pulumi.azure.appservice.AppServiceArgs;
- * import com.pulumi.azure.appservice.Slot;
- * import com.pulumi.azure.appservice.SlotArgs;
+ * import com.pulumi.azurerm.AppService;
+ * import com.pulumi.azurerm.AppServiceArgs;
+ * import com.pulumi.azurerm.AppServiceSlot;
+ * import com.pulumi.azurerm.AppServiceSlotArgs;
  * import com.pulumi.azure.appservice.SlotCustomHostnameBinding;
  * import com.pulumi.azure.appservice.SlotCustomHostnameBindingArgs;
  * import java.util.ArrayList;
@@ -71,16 +71,16 @@ import javax.annotation.Nullable;
  *             .appServicePlanId(examplePlan.id())
  *             .build());
  * 
- *         var exampleSlot = new Slot("exampleSlot", SlotArgs.builder()
+ *         var exampleAppServiceSlot = new AppServiceSlot("exampleAppServiceSlot", AppServiceSlotArgs.builder()
  *             .name("staging")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .appServiceName(exampleAppService.name())
+ *             .appServiceName(exampleAppService.get("name"))
  *             .appServicePlanId(examplePlan.id())
  *             .build());
  * 
  *         var exampleSlotCustomHostnameBinding = new SlotCustomHostnameBinding("exampleSlotCustomHostnameBinding", SlotCustomHostnameBindingArgs.builder()
- *             .appServiceSlotId(exampleSlot.id())
+ *             .appServiceSlotId(exampleAppServiceSlot.get("id"))
  *             .hostname("www.mywebsite.com")
  *             .build());
  * 

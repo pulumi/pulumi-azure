@@ -17,6 +17,8 @@ import com.pulumi.azure.oracle.inputs.GetAutonomousDatabaseCloneFromBackupArgs;
 import com.pulumi.azure.oracle.inputs.GetAutonomousDatabaseCloneFromBackupPlainArgs;
 import com.pulumi.azure.oracle.inputs.GetAutonomousDatabaseCloneFromDatabaseArgs;
 import com.pulumi.azure.oracle.inputs.GetAutonomousDatabaseCloneFromDatabasePlainArgs;
+import com.pulumi.azure.oracle.inputs.GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs;
+import com.pulumi.azure.oracle.inputs.GetAutonomousDatabaseCrossRegionDisasterRecoveryPlainArgs;
 import com.pulumi.azure.oracle.inputs.GetAutonomousDatabasePlainArgs;
 import com.pulumi.azure.oracle.inputs.GetCloudVmClusterArgs;
 import com.pulumi.azure.oracle.inputs.GetCloudVmClusterPlainArgs;
@@ -42,6 +44,7 @@ import com.pulumi.azure.oracle.outputs.GetAutonomousDatabaseBackupResult;
 import com.pulumi.azure.oracle.outputs.GetAutonomousDatabaseBackupsResult;
 import com.pulumi.azure.oracle.outputs.GetAutonomousDatabaseCloneFromBackupResult;
 import com.pulumi.azure.oracle.outputs.GetAutonomousDatabaseCloneFromDatabaseResult;
+import com.pulumi.azure.oracle.outputs.GetAutonomousDatabaseCrossRegionDisasterRecoveryResult;
 import com.pulumi.azure.oracle.outputs.GetAutonomousDatabaseResult;
 import com.pulumi.azure.oracle.outputs.GetCloudVmClusterResult;
 import com.pulumi.azure.oracle.outputs.GetDatabaseSystemVersionsResult;
@@ -568,8 +571,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabase(GetAutonomousDatabaseArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -617,8 +620,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabase(GetAutonomousDatabaseArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -666,8 +669,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabase(GetAutonomousDatabaseArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -715,8 +718,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabase(GetAutonomousDatabaseArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -764,8 +767,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabase(GetAutonomousDatabaseArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1283,8 +1286,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabaseCloneFromBackup(GetAutonomousDatabaseCloneFromBackupArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1332,8 +1335,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabaseCloneFromBackup(GetAutonomousDatabaseCloneFromBackupArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1381,8 +1384,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabaseCloneFromBackup(GetAutonomousDatabaseCloneFromBackupArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1430,8 +1433,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabaseCloneFromBackup(GetAutonomousDatabaseCloneFromBackupArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1479,8 +1482,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabaseCloneFromBackup(GetAutonomousDatabaseCloneFromBackupArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1528,8 +1531,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabaseCloneFromDatabase(GetAutonomousDatabaseCloneFromDatabaseArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1577,8 +1580,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabaseCloneFromDatabase(GetAutonomousDatabaseCloneFromDatabaseArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1626,8 +1629,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabaseCloneFromDatabase(GetAutonomousDatabaseCloneFromDatabaseArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1675,8 +1678,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabaseCloneFromDatabase(GetAutonomousDatabaseCloneFromDatabaseArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1724,8 +1727,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getAutonomousDatabaseCloneFromDatabase(GetAutonomousDatabaseCloneFromDatabaseArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-autonomous-database")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1744,6 +1747,246 @@ public final class OracleFunctions {
      */
     public static CompletableFuture<GetAutonomousDatabaseCloneFromDatabaseResult> getAutonomousDatabaseCloneFromDatabasePlain(GetAutonomousDatabaseCloneFromDatabasePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("azure:oracle/getAutonomousDatabaseCloneFromDatabase:getAutonomousDatabaseCloneFromDatabase", TypeShape.of(GetAutonomousDatabaseCloneFromDatabaseResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to access information about an existing Cross Region Disaster Recovery Autonomous Database.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.azure.oracle.OracleFunctions;
+     * import com.pulumi.azure.oracle.inputs.GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OracleFunctions.getAutonomousDatabaseCrossRegionDisasterRecovery(GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs.builder()
+     *             .name("example")
+     *             .resourceGroupName("example-resources")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## API Providers
+     * 
+     * &lt;!-- This section is generated, changes will be overwritten --&gt;
+     * This data source uses the following Azure API Providers:
+     * 
+     * * `Oracle.Database` - 2025-09-01
+     * 
+     */
+    public static Output<GetAutonomousDatabaseCrossRegionDisasterRecoveryResult> getAutonomousDatabaseCrossRegionDisasterRecovery(GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs args) {
+        return getAutonomousDatabaseCrossRegionDisasterRecovery(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to access information about an existing Cross Region Disaster Recovery Autonomous Database.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.azure.oracle.OracleFunctions;
+     * import com.pulumi.azure.oracle.inputs.GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OracleFunctions.getAutonomousDatabaseCrossRegionDisasterRecovery(GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs.builder()
+     *             .name("example")
+     *             .resourceGroupName("example-resources")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## API Providers
+     * 
+     * &lt;!-- This section is generated, changes will be overwritten --&gt;
+     * This data source uses the following Azure API Providers:
+     * 
+     * * `Oracle.Database` - 2025-09-01
+     * 
+     */
+    public static CompletableFuture<GetAutonomousDatabaseCrossRegionDisasterRecoveryResult> getAutonomousDatabaseCrossRegionDisasterRecoveryPlain(GetAutonomousDatabaseCrossRegionDisasterRecoveryPlainArgs args) {
+        return getAutonomousDatabaseCrossRegionDisasterRecoveryPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to access information about an existing Cross Region Disaster Recovery Autonomous Database.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.azure.oracle.OracleFunctions;
+     * import com.pulumi.azure.oracle.inputs.GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OracleFunctions.getAutonomousDatabaseCrossRegionDisasterRecovery(GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs.builder()
+     *             .name("example")
+     *             .resourceGroupName("example-resources")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## API Providers
+     * 
+     * &lt;!-- This section is generated, changes will be overwritten --&gt;
+     * This data source uses the following Azure API Providers:
+     * 
+     * * `Oracle.Database` - 2025-09-01
+     * 
+     */
+    public static Output<GetAutonomousDatabaseCrossRegionDisasterRecoveryResult> getAutonomousDatabaseCrossRegionDisasterRecovery(GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("azure:oracle/getAutonomousDatabaseCrossRegionDisasterRecovery:getAutonomousDatabaseCrossRegionDisasterRecovery", TypeShape.of(GetAutonomousDatabaseCrossRegionDisasterRecoveryResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to access information about an existing Cross Region Disaster Recovery Autonomous Database.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.azure.oracle.OracleFunctions;
+     * import com.pulumi.azure.oracle.inputs.GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OracleFunctions.getAutonomousDatabaseCrossRegionDisasterRecovery(GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs.builder()
+     *             .name("example")
+     *             .resourceGroupName("example-resources")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## API Providers
+     * 
+     * &lt;!-- This section is generated, changes will be overwritten --&gt;
+     * This data source uses the following Azure API Providers:
+     * 
+     * * `Oracle.Database` - 2025-09-01
+     * 
+     */
+    public static Output<GetAutonomousDatabaseCrossRegionDisasterRecoveryResult> getAutonomousDatabaseCrossRegionDisasterRecovery(GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("azure:oracle/getAutonomousDatabaseCrossRegionDisasterRecovery:getAutonomousDatabaseCrossRegionDisasterRecovery", TypeShape.of(GetAutonomousDatabaseCrossRegionDisasterRecoveryResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to access information about an existing Cross Region Disaster Recovery Autonomous Database.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.azure.oracle.OracleFunctions;
+     * import com.pulumi.azure.oracle.inputs.GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OracleFunctions.getAutonomousDatabaseCrossRegionDisasterRecovery(GetAutonomousDatabaseCrossRegionDisasterRecoveryArgs.builder()
+     *             .name("example")
+     *             .resourceGroupName("example-resources")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## API Providers
+     * 
+     * &lt;!-- This section is generated, changes will be overwritten --&gt;
+     * This data source uses the following Azure API Providers:
+     * 
+     * * `Oracle.Database` - 2025-09-01
+     * 
+     */
+    public static CompletableFuture<GetAutonomousDatabaseCrossRegionDisasterRecoveryResult> getAutonomousDatabaseCrossRegionDisasterRecoveryPlain(GetAutonomousDatabaseCrossRegionDisasterRecoveryPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("azure:oracle/getAutonomousDatabaseCrossRegionDisasterRecovery:getAutonomousDatabaseCrossRegionDisasterRecovery", TypeShape.of(GetAutonomousDatabaseCrossRegionDisasterRecoveryResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Use this data source to access information about an existing Cloud VM Cluster.
@@ -1773,8 +2016,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getCloudVmCluster(GetCloudVmClusterArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-cloud-vm-cluster")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1822,8 +2065,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getCloudVmCluster(GetCloudVmClusterArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-cloud-vm-cluster")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1871,8 +2114,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getCloudVmCluster(GetCloudVmClusterArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-cloud-vm-cluster")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1920,8 +2163,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getCloudVmCluster(GetCloudVmClusterArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-cloud-vm-cluster")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1969,8 +2212,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getCloudVmCluster(GetCloudVmClusterArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-cloud-vm-cluster")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2258,7 +2501,7 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getDbNodes(GetDbNodesArgs.builder()
-     *             .cloudVmClusterId("existing")
+     *             .cloudVmClusterId("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Oracle.Database/cloudVmClusters/example-cloud-vm-cluster")
      *             .build());
      * 
      *         ctx.export("example", example);
@@ -2306,7 +2549,7 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getDbNodes(GetDbNodesArgs.builder()
-     *             .cloudVmClusterId("existing")
+     *             .cloudVmClusterId("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Oracle.Database/cloudVmClusters/example-cloud-vm-cluster")
      *             .build());
      * 
      *         ctx.export("example", example);
@@ -2354,7 +2597,7 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getDbNodes(GetDbNodesArgs.builder()
-     *             .cloudVmClusterId("existing")
+     *             .cloudVmClusterId("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Oracle.Database/cloudVmClusters/example-cloud-vm-cluster")
      *             .build());
      * 
      *         ctx.export("example", example);
@@ -2402,7 +2645,7 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getDbNodes(GetDbNodesArgs.builder()
-     *             .cloudVmClusterId("existing")
+     *             .cloudVmClusterId("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Oracle.Database/cloudVmClusters/example-cloud-vm-cluster")
      *             .build());
      * 
      *         ctx.export("example", example);
@@ -2450,7 +2693,7 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getDbNodes(GetDbNodesArgs.builder()
-     *             .cloudVmClusterId("existing")
+     *             .cloudVmClusterId("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Oracle.Database/cloudVmClusters/example-cloud-vm-cluster")
      *             .build());
      * 
      *         ctx.export("example", example);
@@ -2498,8 +2741,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getDbServers(GetDbServersArgs.builder()
-     *             .resourceGroupName("existing")
-     *             .cloudExadataInfrastructureName("existing")
+     *             .resourceGroupName("example-resources")
+     *             .cloudExadataInfrastructureName("example-exadata-infrastructure")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2547,8 +2790,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getDbServers(GetDbServersArgs.builder()
-     *             .resourceGroupName("existing")
-     *             .cloudExadataInfrastructureName("existing")
+     *             .resourceGroupName("example-resources")
+     *             .cloudExadataInfrastructureName("example-exadata-infrastructure")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2596,8 +2839,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getDbServers(GetDbServersArgs.builder()
-     *             .resourceGroupName("existing")
-     *             .cloudExadataInfrastructureName("existing")
+     *             .resourceGroupName("example-resources")
+     *             .cloudExadataInfrastructureName("example-exadata-infrastructure")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2645,8 +2888,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getDbServers(GetDbServersArgs.builder()
-     *             .resourceGroupName("existing")
-     *             .cloudExadataInfrastructureName("existing")
+     *             .resourceGroupName("example-resources")
+     *             .cloudExadataInfrastructureName("example-exadata-infrastructure")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2694,8 +2937,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getDbServers(GetDbServersArgs.builder()
-     *             .resourceGroupName("existing")
-     *             .cloudExadataInfrastructureName("existing")
+     *             .resourceGroupName("example-resources")
+     *             .cloudExadataInfrastructureName("example-exadata-infrastructure")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2998,8 +3241,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getExadataInfrastructure(GetExadataInfrastructureArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-exadata-infrastructure")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3047,8 +3290,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getExadataInfrastructure(GetExadataInfrastructureArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-exadata-infrastructure")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3096,8 +3339,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getExadataInfrastructure(GetExadataInfrastructureArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-exadata-infrastructure")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3145,8 +3388,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getExadataInfrastructure(GetExadataInfrastructureArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-exadata-infrastructure")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3194,8 +3437,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getExadataInfrastructure(GetExadataInfrastructureArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-exadata-infrastructure")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3243,8 +3486,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getExascaleDatabaseStorageVault(GetExascaleDatabaseStorageVaultArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-storage-vault")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3292,8 +3535,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getExascaleDatabaseStorageVault(GetExascaleDatabaseStorageVaultArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-storage-vault")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3341,8 +3584,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getExascaleDatabaseStorageVault(GetExascaleDatabaseStorageVaultArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-storage-vault")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3390,8 +3633,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getExascaleDatabaseStorageVault(GetExascaleDatabaseStorageVaultArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-storage-vault")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3439,8 +3682,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getExascaleDatabaseStorageVault(GetExascaleDatabaseStorageVaultArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-storage-vault")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3748,8 +3991,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getResourceAnchor(GetResourceAnchorArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-resource-anchor")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3797,8 +4040,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getResourceAnchor(GetResourceAnchorArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-resource-anchor")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3846,8 +4089,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getResourceAnchor(GetResourceAnchorArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-resource-anchor")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3895,8 +4138,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getResourceAnchor(GetResourceAnchorArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-resource-anchor")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3944,8 +4187,8 @@ public final class OracleFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = OracleFunctions.getResourceAnchor(GetResourceAnchorArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-resource-anchor")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());

@@ -45,8 +45,6 @@ namespace Pulumi.Azure.ApiManagement.Outputs
         /// &gt; **Note:** Setting this field requires the `Identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
         /// </summary>
         public readonly string? KeyVaultCertificateId;
-        [Obsolete(@"`KeyVaultId` has been deprecated in favour of `KeyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider")]
-        public readonly string? KeyVaultId;
         /// <summary>
         /// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `False`.
         /// </summary>
@@ -82,8 +80,6 @@ namespace Pulumi.Azure.ApiManagement.Outputs
 
             string? keyVaultCertificateId,
 
-            string? keyVaultId,
-
             bool? negotiateClientCertificate,
 
             string? sslKeyvaultIdentityClientId,
@@ -99,9 +95,6 @@ namespace Pulumi.Azure.ApiManagement.Outputs
             Expiry = expiry;
             HostName = hostName;
             KeyVaultCertificateId = keyVaultCertificateId;
-#pragma warning disable CS0618
-            KeyVaultId = keyVaultId;
-#pragma warning restore CS0618
             NegotiateClientCertificate = negotiateClientCertificate;
             SslKeyvaultIdentityClientId = sslKeyvaultIdentityClientId;
             Subject = subject;

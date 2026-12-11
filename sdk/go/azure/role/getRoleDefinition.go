@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,8 +20,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/authorization"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/authorization"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -103,10 +103,12 @@ type GetRoleDefinitionResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id   string `pulumi:"id"`
 	Name string `pulumi:"name"`
-	// A `permissions` block as documented below.
+	// A `permissions` block as defined below.
 	Permissions      []GetRoleDefinitionPermission `pulumi:"permissions"`
 	RoleDefinitionId string                        `pulumi:"roleDefinitionId"`
-	Scope            *string                       `pulumi:"scope"`
+	// The Azure Resource Manager ID for the resource.
+	RoleDefinitionResourceId string  `pulumi:"roleDefinitionResourceId"`
+	Scope                    *string `pulumi:"scope"`
 	// The Type of the Role.
 	Type string `pulumi:"type"`
 }
@@ -168,13 +170,18 @@ func (o GetRoleDefinitionResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoleDefinitionResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// A `permissions` block as documented below.
+// A `permissions` block as defined below.
 func (o GetRoleDefinitionResultOutput) Permissions() GetRoleDefinitionPermissionArrayOutput {
 	return o.ApplyT(func(v GetRoleDefinitionResult) []GetRoleDefinitionPermission { return v.Permissions }).(GetRoleDefinitionPermissionArrayOutput)
 }
 
 func (o GetRoleDefinitionResultOutput) RoleDefinitionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoleDefinitionResult) string { return v.RoleDefinitionId }).(pulumi.StringOutput)
+}
+
+// The Azure Resource Manager ID for the resource.
+func (o GetRoleDefinitionResultOutput) RoleDefinitionResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRoleDefinitionResult) string { return v.RoleDefinitionResourceId }).(pulumi.StringOutput)
 }
 
 func (o GetRoleDefinitionResultOutput) Scope() pulumi.StringPtrOutput {

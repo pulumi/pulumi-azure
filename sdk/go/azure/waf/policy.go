@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,8 +21,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/waf"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/waf"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -104,6 +104,27 @@ import (
 //					MaxRequestBodySizeInKb: pulumi.Int(128),
 //				},
 //				ManagedRules: &waf.PolicyManagedRulesArgs{
+//					Exceptions: waf.PolicyManagedRulesExceptionArray{
+//						&waf.PolicyManagedRulesExceptionArgs{
+//							MatchVariable:      pulumi.String("RequestURI"),
+//							ValueMatchOperator: pulumi.String("EndsWith"),
+//							Values: pulumi.StringArray{
+//								pulumi.String("/login.php"),
+//								pulumi.String("/logout.php"),
+//							},
+//							ExceptionRuleSets: waf.PolicyManagedRulesExceptionExceptionRuleSetArray{
+//								&waf.PolicyManagedRulesExceptionExceptionRuleSetArgs{
+//									Type:    pulumi.String("OWASP"),
+//									Version: pulumi.String("3.2"),
+//									RuleGroups: waf.PolicyManagedRulesExceptionExceptionRuleSetRuleGroupArray{
+//										&waf.PolicyManagedRulesExceptionExceptionRuleSetRuleGroupArgs{
+//											RuleGroupName: pulumi.String("REQUEST-942-APPLICATION-ATTACK-SQLI"),
+//										},
+//									},
+//								},
+//							},
+//						},
+//					},
 //					Exclusions: waf.PolicyManagedRulesExclusionArray{
 //						&waf.PolicyManagedRulesExclusionArgs{
 //							MatchVariable:         pulumi.String("RequestHeaderNames"),
@@ -155,7 +176,7 @@ import (
 // <!-- This section is generated, changes will be overwritten -->
 // This resource uses the following Azure API Providers:
 //
-// * `Microsoft.Network` - 2025-01-01
+// * `Microsoft.Network` - 2025-07-01
 //
 // ## Import
 //

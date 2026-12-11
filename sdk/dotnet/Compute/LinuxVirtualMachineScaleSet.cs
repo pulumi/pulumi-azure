@@ -171,13 +171,21 @@ namespace Pulumi.Azure.Compute
         public Output<Outputs.LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy?> AutomaticOsUpgradePolicy { get; private set; } = null!;
 
         /// <summary>
+        /// Whether to enable automatic zone balance. Defaults to `False`. Requires `Zones` to be set. When set to `True`, a `HealthProbeId` or a health extension must be configured.
+        /// </summary>
+        [Output("automaticZoneRebalancingEnabled")]
+        public Output<bool?> AutomaticZoneRebalancingEnabled { get; private set; } = null!;
+
+        /// <summary>
         /// A `BootDiagnostics` block as defined below.
         /// </summary>
         [Output("bootDiagnostics")]
         public Output<Outputs.LinuxVirtualMachineScaleSetBootDiagnostics?> BootDiagnostics { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+        /// 
+        /// &gt; **Note:** Associating a `CapacityReservationGroupId` with a Virtual Machine Scale Set with `Zones` configured is applied in-place. Changing or removing an existing `CapacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `Zones` configured, forces a new resource to be created.
         /// 
         /// &gt; **Note:** `CapacityReservationGroupId` cannot be used with `ProximityPlacementGroupId`
         /// 
@@ -209,7 +217,7 @@ namespace Pulumi.Azure.Compute
         /// <summary>
         /// Should Password Authentication be disabled on this Virtual Machine Scale Set? Defaults to `True`.
         /// 
-        /// &gt; **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        /// &gt; **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see here for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
         /// 
         /// &gt; **Note:** When a `AdminPassword` is specified `DisablePasswordAuthentication` must be set to `False`.
         /// </summary>
@@ -367,17 +375,17 @@ namespace Pulumi.Azure.Compute
         public Output<string?> ProximityPlacementGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `False`.
+        /// Whether `resilient VM creation` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmCreationEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         /// </summary>
         [Output("resilientVmCreationEnabled")]
         public Output<bool?> ResilientVmCreationEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `False`.
+        /// Whether `resilient VM deletion` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmDeletionEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         /// </summary>
         [Output("resilientVmDeletionEnabled")]
         public Output<bool?> ResilientVmDeletionEnabled { get; private set; } = null!;
@@ -389,7 +397,9 @@ namespace Pulumi.Azure.Compute
         public Output<string> ResourceGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// A `RollingUpgradePolicy` block as defined below. This is Required and can only be specified when `UpgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        /// A `RollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+        /// 
+        /// &gt; **Note:** `RollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         /// </summary>
         [Output("rollingUpgradePolicy")]
         public Output<Outputs.LinuxVirtualMachineScaleSetRollingUpgradePolicy?> RollingUpgradePolicy { get; private set; } = null!;
@@ -612,13 +622,21 @@ namespace Pulumi.Azure.Compute
         public Input<Inputs.LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs>? AutomaticOsUpgradePolicy { get; set; }
 
         /// <summary>
+        /// Whether to enable automatic zone balance. Defaults to `False`. Requires `Zones` to be set. When set to `True`, a `HealthProbeId` or a health extension must be configured.
+        /// </summary>
+        [Input("automaticZoneRebalancingEnabled")]
+        public Input<bool>? AutomaticZoneRebalancingEnabled { get; set; }
+
+        /// <summary>
         /// A `BootDiagnostics` block as defined below.
         /// </summary>
         [Input("bootDiagnostics")]
         public Input<Inputs.LinuxVirtualMachineScaleSetBootDiagnosticsArgs>? BootDiagnostics { get; set; }
 
         /// <summary>
-        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+        /// 
+        /// &gt; **Note:** Associating a `CapacityReservationGroupId` with a Virtual Machine Scale Set with `Zones` configured is applied in-place. Changing or removing an existing `CapacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `Zones` configured, forces a new resource to be created.
         /// 
         /// &gt; **Note:** `CapacityReservationGroupId` cannot be used with `ProximityPlacementGroupId`
         /// 
@@ -666,7 +684,7 @@ namespace Pulumi.Azure.Compute
         /// <summary>
         /// Should Password Authentication be disabled on this Virtual Machine Scale Set? Defaults to `True`.
         /// 
-        /// &gt; **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        /// &gt; **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see here for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
         /// 
         /// &gt; **Note:** When a `AdminPassword` is specified `DisablePasswordAuthentication` must be set to `False`.
         /// </summary>
@@ -842,17 +860,17 @@ namespace Pulumi.Azure.Compute
         public Input<string>? ProximityPlacementGroupId { get; set; }
 
         /// <summary>
-        /// Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `False`.
+        /// Whether `resilient VM creation` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmCreationEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         /// </summary>
         [Input("resilientVmCreationEnabled")]
         public Input<bool>? ResilientVmCreationEnabled { get; set; }
 
         /// <summary>
-        /// Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `False`.
+        /// Whether `resilient VM deletion` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmDeletionEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         /// </summary>
         [Input("resilientVmDeletionEnabled")]
         public Input<bool>? ResilientVmDeletionEnabled { get; set; }
@@ -864,7 +882,9 @@ namespace Pulumi.Azure.Compute
         public Input<string> ResourceGroupName { get; set; } = null!;
 
         /// <summary>
-        /// A `RollingUpgradePolicy` block as defined below. This is Required and can only be specified when `UpgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        /// A `RollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+        /// 
+        /// &gt; **Note:** `RollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         /// </summary>
         [Input("rollingUpgradePolicy")]
         public Input<Inputs.LinuxVirtualMachineScaleSetRollingUpgradePolicyArgs>? RollingUpgradePolicy { get; set; }
@@ -1056,13 +1076,21 @@ namespace Pulumi.Azure.Compute
         public Input<Inputs.LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicyGetArgs>? AutomaticOsUpgradePolicy { get; set; }
 
         /// <summary>
+        /// Whether to enable automatic zone balance. Defaults to `False`. Requires `Zones` to be set. When set to `True`, a `HealthProbeId` or a health extension must be configured.
+        /// </summary>
+        [Input("automaticZoneRebalancingEnabled")]
+        public Input<bool>? AutomaticZoneRebalancingEnabled { get; set; }
+
+        /// <summary>
         /// A `BootDiagnostics` block as defined below.
         /// </summary>
         [Input("bootDiagnostics")]
         public Input<Inputs.LinuxVirtualMachineScaleSetBootDiagnosticsGetArgs>? BootDiagnostics { get; set; }
 
         /// <summary>
-        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+        /// 
+        /// &gt; **Note:** Associating a `CapacityReservationGroupId` with a Virtual Machine Scale Set with `Zones` configured is applied in-place. Changing or removing an existing `CapacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `Zones` configured, forces a new resource to be created.
         /// 
         /// &gt; **Note:** `CapacityReservationGroupId` cannot be used with `ProximityPlacementGroupId`
         /// 
@@ -1110,7 +1138,7 @@ namespace Pulumi.Azure.Compute
         /// <summary>
         /// Should Password Authentication be disabled on this Virtual Machine Scale Set? Defaults to `True`.
         /// 
-        /// &gt; **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        /// &gt; **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see here for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
         /// 
         /// &gt; **Note:** When a `AdminPassword` is specified `DisablePasswordAuthentication` must be set to `False`.
         /// </summary>
@@ -1286,17 +1314,17 @@ namespace Pulumi.Azure.Compute
         public Input<string>? ProximityPlacementGroupId { get; set; }
 
         /// <summary>
-        /// Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `False`.
+        /// Whether `resilient VM creation` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmCreationEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         /// </summary>
         [Input("resilientVmCreationEnabled")]
         public Input<bool>? ResilientVmCreationEnabled { get; set; }
 
         /// <summary>
-        /// Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `False`.
+        /// Whether `resilient VM deletion` is enabled. Defaults to `False`.
         /// 
-        /// &gt; **Note:** `ResilientVmDeletionEnabled` is currently not supported in the `Austriaeast`, `Belgiumcentral`, `Centraluseuap`, `Chilecentral`, `Indonesiacentral`, `Israelnorthwest`, `Malaysiawest`, `Mexicocentral`, `Newzealandnorth`, `Southcentralus2`, `Southindia`, `Southeastus3`, `Southwestus`, `Eastasia`, `Eastus`, `Southcentralus`, `Southeastasia`, and `Westeurope` regions.
+        /// &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         /// </summary>
         [Input("resilientVmDeletionEnabled")]
         public Input<bool>? ResilientVmDeletionEnabled { get; set; }
@@ -1308,7 +1336,9 @@ namespace Pulumi.Azure.Compute
         public Input<string>? ResourceGroupName { get; set; }
 
         /// <summary>
-        /// A `RollingUpgradePolicy` block as defined below. This is Required and can only be specified when `UpgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        /// A `RollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+        /// 
+        /// &gt; **Note:** `RollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         /// </summary>
         [Input("rollingUpgradePolicy")]
         public Input<Inputs.LinuxVirtualMachineScaleSetRollingUpgradePolicyGetArgs>? RollingUpgradePolicy { get; set; }

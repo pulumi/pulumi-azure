@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/blang/semver"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "azure:dataprotection/backupInstanceBlogStorage:BackupInstanceBlogStorage":
 		r = &BackupInstanceBlogStorage{}
+	case "azure:dataprotection/backupInstanceCosmosdbAccount:BackupInstanceCosmosdbAccount":
+		r = &BackupInstanceCosmosdbAccount{}
 	case "azure:dataprotection/backupInstanceDataLakeStorage:BackupInstanceDataLakeStorage":
 		r = &BackupInstanceDataLakeStorage{}
 	case "azure:dataprotection/backupInstanceDisk:BackupInstanceDisk":
@@ -31,12 +33,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &BackupInstanceKubernetesCluster{}
 	case "azure:dataprotection/backupInstanceMysqlFlexibleServer:BackupInstanceMysqlFlexibleServer":
 		r = &BackupInstanceMysqlFlexibleServer{}
-	case "azure:dataprotection/backupInstancePostgresql:BackupInstancePostgresql":
-		r = &BackupInstancePostgresql{}
 	case "azure:dataprotection/backupInstancePostgresqlFlexibleServer:BackupInstancePostgresqlFlexibleServer":
 		r = &BackupInstancePostgresqlFlexibleServer{}
 	case "azure:dataprotection/backupPolicyBlobStorage:BackupPolicyBlobStorage":
 		r = &BackupPolicyBlobStorage{}
+	case "azure:dataprotection/backupPolicyCosmosdbAccount:BackupPolicyCosmosdbAccount":
+		r = &BackupPolicyCosmosdbAccount{}
 	case "azure:dataprotection/backupPolicyDataLakeStorage:BackupPolicyDataLakeStorage":
 		r = &BackupPolicyDataLakeStorage{}
 	case "azure:dataprotection/backupPolicyDisk:BackupPolicyDisk":
@@ -45,14 +47,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &BackupPolicyKubernetesCluster{}
 	case "azure:dataprotection/backupPolicyMysqlFlexibleServer:BackupPolicyMysqlFlexibleServer":
 		r = &BackupPolicyMysqlFlexibleServer{}
-	case "azure:dataprotection/backupPolicyPostgresql:BackupPolicyPostgresql":
-		r = &BackupPolicyPostgresql{}
 	case "azure:dataprotection/backupPolicyPostgresqlFlexibleServer:BackupPolicyPostgresqlFlexibleServer":
 		r = &BackupPolicyPostgresqlFlexibleServer{}
 	case "azure:dataprotection/backupVault:BackupVault":
 		r = &BackupVault{}
 	case "azure:dataprotection/backupVaultCustomerManagedKey:BackupVaultCustomerManagedKey":
 		r = &BackupVaultCustomerManagedKey{}
+	case "azure:dataprotection/backupVaultResourceGuardAssociation:BackupVaultResourceGuardAssociation":
+		r = &BackupVaultResourceGuardAssociation{}
 	case "azure:dataprotection/resourceGuard:ResourceGuard":
 		r = &ResourceGuard{}
 	default:
@@ -71,6 +73,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"azure",
 		"dataprotection/backupInstanceBlogStorage",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"azure",
+		"dataprotection/backupInstanceCosmosdbAccount",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -95,17 +102,17 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"azure",
-		"dataprotection/backupInstancePostgresql",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"azure",
 		"dataprotection/backupInstancePostgresqlFlexibleServer",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"azure",
 		"dataprotection/backupPolicyBlobStorage",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"azure",
+		"dataprotection/backupPolicyCosmosdbAccount",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -130,11 +137,6 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"azure",
-		"dataprotection/backupPolicyPostgresql",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"azure",
 		"dataprotection/backupPolicyPostgresqlFlexibleServer",
 		&module{version},
 	)
@@ -146,6 +148,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"azure",
 		"dataprotection/backupVaultCustomerManagedKey",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"azure",
+		"dataprotection/backupVaultResourceGuardAssociation",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

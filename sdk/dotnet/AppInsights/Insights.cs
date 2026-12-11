@@ -130,19 +130,11 @@ namespace Pulumi.Azure.AppInsights
         [Output("dailyDataCapInGb")]
         public Output<double?> DailyDataCapInGb { get; private set; } = null!;
 
-        [Output("dailyDataCapNotificationsDisabled")]
-        [Obsolete(@"`DailyDataCapNotificationsDisabled` has been deprecated in favour of `DailyDataCapNotificationsEnabled` and will be removed in v5.0 of the AzureRM Provider")]
-        public Output<bool> DailyDataCapNotificationsDisabled { get; private set; } = null!;
-
         /// <summary>
         /// Whether a notification email will be sent when the daily data volume cap is met. Defaults to `True`.
         /// </summary>
         [Output("dailyDataCapNotificationsEnabled")]
-        public Output<bool> DailyDataCapNotificationsEnabled { get; private set; } = null!;
-
-        [Output("disableIpMasking")]
-        [Obsolete(@"`DisableIpMasking` has been deprecated in favour of `IpMaskingEnabled` and will be removed in v5.0 of the AzureRM Provider")]
-        public Output<bool> DisableIpMasking { get; private set; } = null!;
+        public Output<bool?> DailyDataCapNotificationsEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Should the Application Insights component force users to create their own storage account for profiling? Defaults to `False`.
@@ -172,17 +164,13 @@ namespace Pulumi.Azure.AppInsights
         /// By default the real client IP is masked as `0.0.0.0` in the logs. Set this argument to `False` to disable masking and log the real client IP. Defaults to `True`.
         /// </summary>
         [Output("ipMaskingEnabled")]
-        public Output<bool> IpMaskingEnabled { get; private set; } = null!;
-
-        [Output("localAuthenticationDisabled")]
-        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
-        public Output<bool> LocalAuthenticationDisabled { get; private set; } = null!;
+        public Output<bool?> IpMaskingEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Whether Non-Azure AD based Auth is enabled. Defaults to `True`.
         /// </summary>
         [Output("localAuthenticationEnabled")]
-        public Output<bool> LocalAuthenticationEnabled { get; private set; } = null!;
+        public Output<bool?> LocalAuthenticationEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
@@ -291,19 +279,11 @@ namespace Pulumi.Azure.AppInsights
         [Input("dailyDataCapInGb")]
         public Input<double>? DailyDataCapInGb { get; set; }
 
-        [Input("dailyDataCapNotificationsDisabled")]
-        [Obsolete(@"`DailyDataCapNotificationsDisabled` has been deprecated in favour of `DailyDataCapNotificationsEnabled` and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? DailyDataCapNotificationsDisabled { get; set; }
-
         /// <summary>
         /// Whether a notification email will be sent when the daily data volume cap is met. Defaults to `True`.
         /// </summary>
         [Input("dailyDataCapNotificationsEnabled")]
         public Input<bool>? DailyDataCapNotificationsEnabled { get; set; }
-
-        [Input("disableIpMasking")]
-        [Obsolete(@"`DisableIpMasking` has been deprecated in favour of `IpMaskingEnabled` and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? DisableIpMasking { get; set; }
 
         /// <summary>
         /// Should the Application Insights component force users to create their own storage account for profiling? Defaults to `False`.
@@ -328,10 +308,6 @@ namespace Pulumi.Azure.AppInsights
         /// </summary>
         [Input("ipMaskingEnabled")]
         public Input<bool>? IpMaskingEnabled { get; set; }
-
-        [Input("localAuthenticationDisabled")]
-        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? LocalAuthenticationDisabled { get; set; }
 
         /// <summary>
         /// Whether Non-Azure AD based Auth is enabled. Defaults to `True`.
@@ -431,19 +407,11 @@ namespace Pulumi.Azure.AppInsights
         [Input("dailyDataCapInGb")]
         public Input<double>? DailyDataCapInGb { get; set; }
 
-        [Input("dailyDataCapNotificationsDisabled")]
-        [Obsolete(@"`DailyDataCapNotificationsDisabled` has been deprecated in favour of `DailyDataCapNotificationsEnabled` and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? DailyDataCapNotificationsDisabled { get; set; }
-
         /// <summary>
         /// Whether a notification email will be sent when the daily data volume cap is met. Defaults to `True`.
         /// </summary>
         [Input("dailyDataCapNotificationsEnabled")]
         public Input<bool>? DailyDataCapNotificationsEnabled { get; set; }
-
-        [Input("disableIpMasking")]
-        [Obsolete(@"`DisableIpMasking` has been deprecated in favour of `IpMaskingEnabled` and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? DisableIpMasking { get; set; }
 
         /// <summary>
         /// Should the Application Insights component force users to create their own storage account for profiling? Defaults to `False`.
@@ -484,10 +452,6 @@ namespace Pulumi.Azure.AppInsights
         /// </summary>
         [Input("ipMaskingEnabled")]
         public Input<bool>? IpMaskingEnabled { get; set; }
-
-        [Input("localAuthenticationDisabled")]
-        [Obsolete(@"`LocalAuthenticationDisabled` has been deprecated in favour of `LocalAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? LocalAuthenticationDisabled { get; set; }
 
         /// <summary>
         /// Whether Non-Azure AD based Auth is enabled. Defaults to `True`.

@@ -44,9 +44,15 @@ namespace Pulumi.Azure.ApiManagement.Inputs
             }
         }
 
+        /// <summary>
+        /// The source of the certificate.
+        /// </summary>
         [Input("certificateSource")]
         public Input<string>? CertificateSource { get; set; }
 
+        /// <summary>
+        /// The status of the certificate.
+        /// </summary>
         [Input("certificateStatus")]
         public Input<string>? CertificateStatus { get; set; }
 
@@ -59,15 +65,11 @@ namespace Pulumi.Azure.ApiManagement.Inputs
         [Input("hostName", required: true)]
         public Input<string> HostName { get; set; } = null!;
 
+        /// <summary>
+        /// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
+        /// </summary>
         [Input("keyVaultCertificateId")]
         public Input<string>? KeyVaultCertificateId { get; set; }
-
-        /// <summary>
-        /// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-        /// </summary>
-        [Input("keyVaultId")]
-        [Obsolete(@"`KeyVaultId` has been deprecated in favour of `KeyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider")]
-        public Input<string>? KeyVaultId { get; set; }
 
         /// <summary>
         /// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `False`.

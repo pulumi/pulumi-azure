@@ -191,6 +191,8 @@ namespace Pulumi.Azure.Compute
         /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
         /// 
         /// &gt; **NOTE:** `CapacityReservationGroupId` cannot be used with `AvailabilitySetId` or `ProximityPlacementGroupId`
+        /// 
+        /// &gt; **Note:** Associating `CapacityReservationGroupId` on a Virtual Machine with a `Zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `Zone` configured, requires the Virtual Machine to be deallocated and restarted.
         /// </summary>
         [Output("capacityReservationGroupId")]
         public Output<string?> CapacityReservationGroupId { get; private set; } = null!;
@@ -230,10 +232,6 @@ namespace Pulumi.Azure.Compute
         /// </summary>
         [Output("edgeZone")]
         public Output<string?> EdgeZone { get; private set; } = null!;
-
-        [Output("enableAutomaticUpdates")]
-        [Obsolete(@"this property has been deprecated in favour of AutomaticUpdatesEnabled and will be removed in 5.0 of the provider.")]
-        public Output<bool> EnableAutomaticUpdates { get; private set; } = null!;
 
         /// <summary>
         /// Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
@@ -495,7 +493,6 @@ namespace Pulumi.Azure.Compute
         /// Specifies whether VMAgent Platform Updates is enabled. Defaults to `False`.
         /// </summary>
         [Output("vmAgentPlatformUpdatesEnabled")]
-        [Obsolete(@"this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API")]
         public Output<bool> VmAgentPlatformUpdatesEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -647,6 +644,8 @@ namespace Pulumi.Azure.Compute
         /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
         /// 
         /// &gt; **NOTE:** `CapacityReservationGroupId` cannot be used with `AvailabilitySetId` or `ProximityPlacementGroupId`
+        /// 
+        /// &gt; **Note:** Associating `CapacityReservationGroupId` on a Virtual Machine with a `Zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `Zone` configured, requires the Virtual Machine to be deallocated and restarted.
         /// </summary>
         [Input("capacityReservationGroupId")]
         public Input<string>? CapacityReservationGroupId { get; set; }
@@ -696,10 +695,6 @@ namespace Pulumi.Azure.Compute
         /// </summary>
         [Input("edgeZone")]
         public Input<string>? EdgeZone { get; set; }
-
-        [Input("enableAutomaticUpdates")]
-        [Obsolete(@"this property has been deprecated in favour of AutomaticUpdatesEnabled and will be removed in 5.0 of the provider.")]
-        public Input<bool>? EnableAutomaticUpdates { get; set; }
 
         /// <summary>
         /// Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
@@ -952,13 +947,6 @@ namespace Pulumi.Azure.Compute
         public Input<string>? VirtualMachineScaleSetId { get; set; }
 
         /// <summary>
-        /// Specifies whether VMAgent Platform Updates is enabled. Defaults to `False`.
-        /// </summary>
-        [Input("vmAgentPlatformUpdatesEnabled")]
-        [Obsolete(@"this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API")]
-        public Input<bool>? VmAgentPlatformUpdatesEnabled { get; set; }
-
-        /// <summary>
         /// Specifies if vTPM (virtual Trusted Platform Module) and Trusted Launch is enabled for the Virtual Machine. Changing this forces a new resource to be created.
         /// </summary>
         [Input("vtpmEnabled")]
@@ -1070,6 +1058,8 @@ namespace Pulumi.Azure.Compute
         /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
         /// 
         /// &gt; **NOTE:** `CapacityReservationGroupId` cannot be used with `AvailabilitySetId` or `ProximityPlacementGroupId`
+        /// 
+        /// &gt; **Note:** Associating `CapacityReservationGroupId` on a Virtual Machine with a `Zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `Zone` configured, requires the Virtual Machine to be deallocated and restarted.
         /// </summary>
         [Input("capacityReservationGroupId")]
         public Input<string>? CapacityReservationGroupId { get; set; }
@@ -1119,10 +1109,6 @@ namespace Pulumi.Azure.Compute
         /// </summary>
         [Input("edgeZone")]
         public Input<string>? EdgeZone { get; set; }
-
-        [Input("enableAutomaticUpdates")]
-        [Obsolete(@"this property has been deprecated in favour of AutomaticUpdatesEnabled and will be removed in 5.0 of the provider.")]
-        public Input<bool>? EnableAutomaticUpdates { get; set; }
 
         /// <summary>
         /// Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
@@ -1420,7 +1406,6 @@ namespace Pulumi.Azure.Compute
         /// Specifies whether VMAgent Platform Updates is enabled. Defaults to `False`.
         /// </summary>
         [Input("vmAgentPlatformUpdatesEnabled")]
-        [Obsolete(@"this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API")]
         public Input<bool>? VmAgentPlatformUpdatesEnabled { get; set; }
 
         /// <summary>

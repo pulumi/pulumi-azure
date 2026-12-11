@@ -211,6 +211,7 @@ class SlotCustomHostnameBinding(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_azure as azure
+        import pulumi_azurerm as azurerm
 
         example = azure.core.ResourceGroup("example",
             name="some-resource-group",
@@ -223,19 +224,19 @@ class SlotCustomHostnameBinding(pulumi.CustomResource):
                 "tier": "Standard",
                 "size": "S1",
             })
-        example_app_service = azure.appservice.AppService("example",
-            name="some-app-service",
+        example_app_service = azurerm.AppService("example",
+            name=some-app-service,
             location=example.location,
             resource_group_name=example.name,
             app_service_plan_id=example_plan.id)
-        example_slot = azure.appservice.Slot("example",
-            name="staging",
+        example_app_service_slot = azurerm.AppServiceSlot("example",
+            name=staging,
             location=example.location,
             resource_group_name=example.name,
             app_service_name=example_app_service.name,
             app_service_plan_id=example_plan.id)
         example_slot_custom_hostname_binding = azure.appservice.SlotCustomHostnameBinding("example",
-            app_service_slot_id=example_slot.id,
+            app_service_slot_id=example_app_service_slot["id"],
             hostname="www.mywebsite.com")
         ```
 
@@ -280,6 +281,7 @@ class SlotCustomHostnameBinding(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_azure as azure
+        import pulumi_azurerm as azurerm
 
         example = azure.core.ResourceGroup("example",
             name="some-resource-group",
@@ -292,19 +294,19 @@ class SlotCustomHostnameBinding(pulumi.CustomResource):
                 "tier": "Standard",
                 "size": "S1",
             })
-        example_app_service = azure.appservice.AppService("example",
-            name="some-app-service",
+        example_app_service = azurerm.AppService("example",
+            name=some-app-service,
             location=example.location,
             resource_group_name=example.name,
             app_service_plan_id=example_plan.id)
-        example_slot = azure.appservice.Slot("example",
-            name="staging",
+        example_app_service_slot = azurerm.AppServiceSlot("example",
+            name=staging,
             location=example.location,
             resource_group_name=example.name,
             app_service_name=example_app_service.name,
             app_service_plan_id=example_plan.id)
         example_slot_custom_hostname_binding = azure.appservice.SlotCustomHostnameBinding("example",
-            app_service_slot_id=example_slot.id,
+            app_service_slot_id=example_app_service_slot["id"],
             hostname="www.mywebsite.com")
         ```
 

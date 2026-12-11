@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.appservice.Plan;
  * import com.pulumi.azure.appservice.PlanArgs;
  * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
- * import com.pulumi.azure.appservice.AppService;
- * import com.pulumi.azure.appservice.AppServiceArgs;
+ * import com.pulumi.azurerm.AppService;
+ * import com.pulumi.azurerm.AppServiceArgs;
  * import com.pulumi.azure.dns.TxtRecord;
  * import com.pulumi.azure.dns.TxtRecordArgs;
  * import com.pulumi.azure.dns.inputs.TxtRecordRecordArgs;
@@ -100,7 +100,7 @@ import javax.annotation.Nullable;
  *             .resourceGroupName(example.applyValue(_example -> _example.resourceGroupName()))
  *             .ttl(300)
  *             .records(TxtRecordRecordArgs.builder()
- *                 .value(exampleAppService.customDomainVerificationId())
+ *                 .value(exampleAppService.get("customDomainVerificationId"))
  *                 .build())
  *             .build());
  * 
@@ -109,7 +109,7 @@ import javax.annotation.Nullable;
  *             .zoneName(example.applyValue(_example -> _example.name()))
  *             .resourceGroupName(example.applyValue(_example -> _example.resourceGroupName()))
  *             .ttl(300)
- *             .record(exampleAppService.defaultSiteHostname())
+ *             .record(exampleAppService.get("defaultSiteHostname"))
  *             .build());
  * 
  *         var exampleCustomHostnameBinding = new CustomHostnameBinding("exampleCustomHostnameBinding", CustomHostnameBindingArgs.builder()
@@ -119,7 +119,7 @@ import javax.annotation.Nullable;
  *                     exampleCNameRecord.name(),
  *                     exampleCNameRecord.zoneName())
  *                 .build()).applyValue(_invoke -> _invoke.result()))
- *             .appServiceName(exampleAppService.name())
+ *             .appServiceName(exampleAppService.get("name"))
  *             .resourceGroupName(exampleResourceGroup.name())
  *             .build());
  * 

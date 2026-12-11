@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,7 +20,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/network"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/network"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -46,7 +46,7 @@ import (
 // <!-- This section is generated, changes will be overwritten -->
 // This data source uses the following Azure API Providers:
 //
-// * `Microsoft.Network` - 2025-01-01
+// * `Microsoft.Network` - 2025-07-01
 func LookupVirtualNetwork(ctx *pulumi.Context, args *LookupVirtualNetworkArgs, opts ...pulumi.InvokeOption) (*LookupVirtualNetworkResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupVirtualNetworkResult
@@ -69,6 +69,8 @@ type LookupVirtualNetworkArgs struct {
 type LookupVirtualNetworkResult struct {
 	// The list of address spaces used by the virtual network.
 	AddressSpaces []string `pulumi:"addressSpaces"`
+	// The list of CIDR prefixes that Azure gateways advertise to on-premises networks.
+	AdvertisedGatewayPrefixes []string `pulumi:"advertisedGatewayPrefixes"`
 	// The list of DNS servers used by the virtual network.
 	DnsServers []string `pulumi:"dnsServers"`
 	// The GUID of the virtual network.
@@ -124,6 +126,11 @@ func (o LookupVirtualNetworkResultOutput) ToLookupVirtualNetworkResultOutputWith
 // The list of address spaces used by the virtual network.
 func (o LookupVirtualNetworkResultOutput) AddressSpaces() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupVirtualNetworkResult) []string { return v.AddressSpaces }).(pulumi.StringArrayOutput)
+}
+
+// The list of CIDR prefixes that Azure gateways advertise to on-premises networks.
+func (o LookupVirtualNetworkResultOutput) AdvertisedGatewayPrefixes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LookupVirtualNetworkResult) []string { return v.AdvertisedGatewayPrefixes }).(pulumi.StringArrayOutput)
 }
 
 // The list of DNS servers used by the virtual network.

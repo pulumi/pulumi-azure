@@ -74,7 +74,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetBackendAddressPoolResult> getBackendAddressPool(GetBackendAddressPoolArgs args) {
@@ -130,7 +130,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static CompletableFuture<GetBackendAddressPoolResult> getBackendAddressPoolPlain(GetBackendAddressPoolPlainArgs args) {
@@ -186,7 +186,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetBackendAddressPoolResult> getBackendAddressPool(GetBackendAddressPoolArgs args, InvokeOptions options) {
@@ -242,7 +242,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetBackendAddressPoolResult> getBackendAddressPool(GetBackendAddressPoolArgs args, InvokeOutputOptions options) {
@@ -298,7 +298,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static CompletableFuture<GetBackendAddressPoolResult> getBackendAddressPoolPlain(GetBackendAddressPoolPlainArgs args, InvokeOptions options) {
@@ -347,7 +347,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetLBResult> getLB(GetLBArgs args) {
@@ -396,7 +396,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static CompletableFuture<GetLBResult> getLBPlain(GetLBPlainArgs args) {
@@ -445,7 +445,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetLBResult> getLB(GetLBArgs args, InvokeOptions options) {
@@ -494,7 +494,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetLBResult> getLB(GetLBArgs args, InvokeOutputOptions options) {
@@ -543,7 +543,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static CompletableFuture<GetLBResult> getLBPlain(GetLBPlainArgs args, InvokeOptions options) {
@@ -577,8 +577,8 @@ public final class LbFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = LbFunctions.getLBOutboundRule(GetLBOutboundRuleArgs.builder()
-     *             .name("existing_lb_outbound_rule")
-     *             .loadbalancerId("existing_load_balancer_id")
+     *             .name("example-outbound-rule")
+     *             .loadbalancerId("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Microsoft.Network/loadBalancers/example-lb")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -592,7 +592,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetLBOutboundRuleResult> getLBOutboundRule(GetLBOutboundRuleArgs args) {
@@ -626,8 +626,8 @@ public final class LbFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = LbFunctions.getLBOutboundRule(GetLBOutboundRuleArgs.builder()
-     *             .name("existing_lb_outbound_rule")
-     *             .loadbalancerId("existing_load_balancer_id")
+     *             .name("example-outbound-rule")
+     *             .loadbalancerId("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Microsoft.Network/loadBalancers/example-lb")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -641,7 +641,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static CompletableFuture<GetLBOutboundRuleResult> getLBOutboundRulePlain(GetLBOutboundRulePlainArgs args) {
@@ -675,8 +675,8 @@ public final class LbFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = LbFunctions.getLBOutboundRule(GetLBOutboundRuleArgs.builder()
-     *             .name("existing_lb_outbound_rule")
-     *             .loadbalancerId("existing_load_balancer_id")
+     *             .name("example-outbound-rule")
+     *             .loadbalancerId("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Microsoft.Network/loadBalancers/example-lb")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -690,7 +690,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetLBOutboundRuleResult> getLBOutboundRule(GetLBOutboundRuleArgs args, InvokeOptions options) {
@@ -724,8 +724,8 @@ public final class LbFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = LbFunctions.getLBOutboundRule(GetLBOutboundRuleArgs.builder()
-     *             .name("existing_lb_outbound_rule")
-     *             .loadbalancerId("existing_load_balancer_id")
+     *             .name("example-outbound-rule")
+     *             .loadbalancerId("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Microsoft.Network/loadBalancers/example-lb")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -739,7 +739,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetLBOutboundRuleResult> getLBOutboundRule(GetLBOutboundRuleArgs args, InvokeOutputOptions options) {
@@ -773,8 +773,8 @@ public final class LbFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = LbFunctions.getLBOutboundRule(GetLBOutboundRuleArgs.builder()
-     *             .name("existing_lb_outbound_rule")
-     *             .loadbalancerId("existing_load_balancer_id")
+     *             .name("example-outbound-rule")
+     *             .loadbalancerId("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-resources/providers/Microsoft.Network/loadBalancers/example-lb")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -788,7 +788,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static CompletableFuture<GetLBOutboundRuleResult> getLBOutboundRulePlain(GetLBOutboundRulePlainArgs args, InvokeOptions options) {
@@ -844,7 +844,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetLBRuleResult> getLBRule(GetLBRuleArgs args) {
@@ -900,7 +900,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static CompletableFuture<GetLBRuleResult> getLBRulePlain(GetLBRulePlainArgs args) {
@@ -956,7 +956,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetLBRuleResult> getLBRule(GetLBRuleArgs args, InvokeOptions options) {
@@ -1012,7 +1012,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static Output<GetLBRuleResult> getLBRule(GetLBRuleArgs args, InvokeOutputOptions options) {
@@ -1068,7 +1068,7 @@ public final class LbFunctions {
      * &lt;!-- This section is generated, changes will be overwritten --&gt;
      * This data source uses the following Azure API Providers:
      * 
-     * * `Microsoft.Network` - 2023-09-01
+     * * `Microsoft.Network` - 2025-07-01
      * 
      */
     public static CompletableFuture<GetLBRuleResult> getLBRulePlain(GetLBRulePlainArgs args, InvokeOptions options) {

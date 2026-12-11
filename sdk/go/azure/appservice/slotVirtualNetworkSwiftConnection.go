@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,9 +21,10 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/appservice"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/network"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/appservice"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/network"
+//	"github.com/pulumi/pulumi-azurerm/sdk/go/azurerm"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -82,8 +83,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleAppService, err := appservice.NewAppService(ctx, "example", &appservice.AppServiceArgs{
-//				Name:              pulumi.String("example-app-service"),
+//			exampleAppService, err := azurerm.NewAppService(ctx, "example", &azurerm.AppServiceArgs{
+//				Name:              "example-app-service",
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				AppServicePlanId:  examplePlan.ID(),
@@ -91,8 +92,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			example_staging, err := appservice.NewSlot(ctx, "example-staging", &appservice.SlotArgs{
-//				Name:              pulumi.String("staging"),
+//			example_staging, err := azurerm.NewAppServiceSlot(ctx, "example-staging", &azurerm.AppServiceSlotArgs{
+//				Name:              "staging",
 //				AppServiceName:    exampleAppService.Name,
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
@@ -103,7 +104,7 @@ import (
 //			}
 //			_, err = appservice.NewSlotVirtualNetworkSwiftConnection(ctx, "example", &appservice.SlotVirtualNetworkSwiftConnectionArgs{
 //				SlotName:     example_staging.Name,
-//				AppServiceId: exampleAppService.ID(),
+//				AppServiceId: exampleAppService.Id,
 //				SubnetId:     exampleSubnet.ID(),
 //			})
 //			if err != nil {

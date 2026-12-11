@@ -12,11 +12,12 @@ import * as utilities from "../utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as azure from "@pulumi/azure";
+ * import * as azurerm from "@pulumi/azurerm";
  * import * as random from "@pulumi/random";
  *
- * const server = new random.index.Id("server", {
+ * const server = new random.RandomId("server", {
  *     keepers: {
- *         aziId: 1,
+ *         azi_id: "1",
  *     },
  *     byteLength: 8,
  * });
@@ -33,7 +34,7 @@ import * as utilities from "../utilities";
  *         size: "S1",
  *     },
  * });
- * const exampleAppService = new azure.appservice.AppService("example", {
+ * const exampleAppService = new azurerm.index.AppService("example", {
  *     name: server.hex,
  *     location: example.location,
  *     resourceGroupName: example.name,

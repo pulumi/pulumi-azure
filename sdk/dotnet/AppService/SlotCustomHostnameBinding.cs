@@ -19,6 +19,7 @@ namespace Pulumi.Azure.AppService
     /// using System.Linq;
     /// using Pulumi;
     /// using Azure = Pulumi.Azure;
+    /// using Azurerm = Pulumi.Azurerm;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
@@ -40,7 +41,7 @@ namespace Pulumi.Azure.AppService
     ///         },
     ///     });
     /// 
-    ///     var exampleAppService = new Azure.AppService.AppService("example", new()
+    ///     var exampleAppService = new Azurerm.AppService("example", new()
     ///     {
     ///         Name = "some-app-service",
     ///         Location = example.Location,
@@ -48,7 +49,7 @@ namespace Pulumi.Azure.AppService
     ///         AppServicePlanId = examplePlan.Id,
     ///     });
     /// 
-    ///     var exampleSlot = new Azure.AppService.Slot("example", new()
+    ///     var exampleAppServiceSlot = new Azurerm.AppServiceSlot("example", new()
     ///     {
     ///         Name = "staging",
     ///         Location = example.Location,
@@ -59,7 +60,7 @@ namespace Pulumi.Azure.AppService
     /// 
     ///     var exampleSlotCustomHostnameBinding = new Azure.AppService.SlotCustomHostnameBinding("example", new()
     ///     {
-    ///         AppServiceSlotId = exampleSlot.Id,
+    ///         AppServiceSlotId = exampleAppServiceSlot.Id,
     ///         Hostname = "www.mywebsite.com",
     ///     });
     /// 

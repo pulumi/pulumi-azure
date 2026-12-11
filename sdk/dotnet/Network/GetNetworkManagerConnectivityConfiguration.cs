@@ -26,7 +26,7 @@ namespace Pulumi.Azure.Network
         /// {
         ///     var example = Azure.Network.GetNetworkManagerConnectivityConfiguration.Invoke(new()
         ///     {
-        ///         Name = "existing",
+        ///         Name = "example-connectivity-configuration",
         ///         NetworkManagerId = "TODO",
         ///     });
         /// 
@@ -42,7 +42,7 @@ namespace Pulumi.Azure.Network
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Network` - 2025-01-01
+        /// * `Microsoft.Network` - 2025-07-01
         /// </summary>
         public static Task<GetNetworkManagerConnectivityConfigurationResult> InvokeAsync(GetNetworkManagerConnectivityConfigurationArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetNetworkManagerConnectivityConfigurationResult>("azure:network/getNetworkManagerConnectivityConfiguration:getNetworkManagerConnectivityConfiguration", args ?? new GetNetworkManagerConnectivityConfigurationArgs(), options.WithDefaults());
@@ -62,7 +62,7 @@ namespace Pulumi.Azure.Network
         /// {
         ///     var example = Azure.Network.GetNetworkManagerConnectivityConfiguration.Invoke(new()
         ///     {
-        ///         Name = "existing",
+        ///         Name = "example-connectivity-configuration",
         ///         NetworkManagerId = "TODO",
         ///     });
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.Azure.Network
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Network` - 2025-01-01
+        /// * `Microsoft.Network` - 2025-07-01
         /// </summary>
         public static Output<GetNetworkManagerConnectivityConfigurationResult> Invoke(GetNetworkManagerConnectivityConfigurationInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetNetworkManagerConnectivityConfigurationResult>("azure:network/getNetworkManagerConnectivityConfiguration:getNetworkManagerConnectivityConfiguration", args ?? new GetNetworkManagerConnectivityConfigurationInvokeArgs(), options.WithDefaults());
@@ -98,7 +98,7 @@ namespace Pulumi.Azure.Network
         /// {
         ///     var example = Azure.Network.GetNetworkManagerConnectivityConfiguration.Invoke(new()
         ///     {
-        ///         Name = "existing",
+        ///         Name = "example-connectivity-configuration",
         ///         NetworkManagerId = "TODO",
         ///     });
         /// 
@@ -114,7 +114,7 @@ namespace Pulumi.Azure.Network
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Network` - 2025-01-01
+        /// * `Microsoft.Network` - 2025-07-01
         /// </summary>
         public static Output<GetNetworkManagerConnectivityConfigurationResult> Invoke(GetNetworkManagerConnectivityConfigurationInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetNetworkManagerConnectivityConfigurationResult>("azure:network/getNetworkManagerConnectivityConfiguration:getNetworkManagerConnectivityConfiguration", args ?? new GetNetworkManagerConnectivityConfigurationInvokeArgs(), options.WithDefaults());

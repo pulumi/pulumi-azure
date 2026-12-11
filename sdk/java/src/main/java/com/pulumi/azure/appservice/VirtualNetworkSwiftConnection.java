@@ -59,8 +59,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.appservice.Plan;
  * import com.pulumi.azure.appservice.PlanArgs;
  * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
- * import com.pulumi.azure.appservice.AppService;
- * import com.pulumi.azure.appservice.AppServiceArgs;
+ * import com.pulumi.azurerm.AppService;
+ * import com.pulumi.azurerm.AppServiceArgs;
  * import com.pulumi.azure.appservice.VirtualNetworkSwiftConnection;
  * import com.pulumi.azure.appservice.VirtualNetworkSwiftConnectionArgs;
  * import java.util.ArrayList;
@@ -120,7 +120,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleVirtualNetworkSwiftConnection = new VirtualNetworkSwiftConnection("exampleVirtualNetworkSwiftConnection", VirtualNetworkSwiftConnectionArgs.builder()
- *             .appServiceId(exampleAppService.id())
+ *             .appServiceId(exampleAppService.get("id"))
  *             .subnetId(exampleSubnet.id())
  *             .build());
  * 
@@ -151,8 +151,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
  * import com.pulumi.azure.storage.Account;
  * import com.pulumi.azure.storage.AccountArgs;
- * import com.pulumi.azure.appservice.FunctionApp;
- * import com.pulumi.azure.appservice.FunctionAppArgs;
+ * import com.pulumi.azurerm.FunctionApp;
+ * import com.pulumi.azurerm.FunctionAppArgs;
  * import com.pulumi.azure.appservice.VirtualNetworkSwiftConnection;
  * import com.pulumi.azure.appservice.VirtualNetworkSwiftConnectionArgs;
  * import java.util.ArrayList;
@@ -222,7 +222,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleVirtualNetworkSwiftConnection = new VirtualNetworkSwiftConnection("exampleVirtualNetworkSwiftConnection", VirtualNetworkSwiftConnectionArgs.builder()
- *             .appServiceId(exampleFunctionApp.id())
+ *             .appServiceId(exampleFunctionApp.get("id"))
  *             .subnetId(exampleSubnet.id())
  *             .build());
  * 

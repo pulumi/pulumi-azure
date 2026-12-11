@@ -79,9 +79,9 @@ def get_network_security_perimeter_profile(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_azure as azure
 
-    example = azure.network.get_network_security_perimeter(name="existing",
-        resource_group_name="existing")
-    example_get_network_security_perimeter_profile = azure.network.get_network_security_perimeter_profile(name="existing",
+    example = azure.network.get_network_security_perimeter(name="example-perimeter",
+        resource_group_name="example-resources")
+    example_get_network_security_perimeter_profile = azure.network.get_network_security_perimeter_profile(name="example-profile",
         network_security_perimeter_id=example.id)
     pulumi.export("id", example_get_network_security_perimeter_profile.id)
     ```
@@ -91,7 +91,7 @@ def get_network_security_perimeter_profile(name: Optional[_builtins.str] = None,
     <!-- This section is generated, changes will be overwritten -->
     This data source uses the following Azure API Providers:
 
-    * `Microsoft.Network` - 2025-01-01
+    * `Microsoft.Network` - 2025-07-01
 
 
     :param _builtins.str name: The name of this Network Security Perimeter Profile.
@@ -119,9 +119,9 @@ def get_network_security_perimeter_profile_output(name: pulumi.Input[Optional[_b
     import pulumi
     import pulumi_azure as azure
 
-    example = azure.network.get_network_security_perimeter(name="existing",
-        resource_group_name="existing")
-    example_get_network_security_perimeter_profile = azure.network.get_network_security_perimeter_profile(name="existing",
+    example = azure.network.get_network_security_perimeter(name="example-perimeter",
+        resource_group_name="example-resources")
+    example_get_network_security_perimeter_profile = azure.network.get_network_security_perimeter_profile(name="example-profile",
         network_security_perimeter_id=example.id)
     pulumi.export("id", example_get_network_security_perimeter_profile.id)
     ```
@@ -131,7 +131,7 @@ def get_network_security_perimeter_profile_output(name: pulumi.Input[Optional[_b
     <!-- This section is generated, changes will be overwritten -->
     This data source uses the following Azure API Providers:
 
-    * `Microsoft.Network` - 2025-01-01
+    * `Microsoft.Network` - 2025-07-01
 
 
     :param _builtins.str name: The name of this Network Security Perimeter Profile.

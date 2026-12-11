@@ -16,28 +16,21 @@ namespace Pulumi.Azure.Storage.Outputs
         /// <summary>
         /// The ID of the Key Vault Key, supplying a version-less key ID will enable auto-rotation of this key.
         /// </summary>
-        public readonly string? KeyVaultKeyId;
-        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
-        public readonly string? ManagedHsmKeyId;
+        public readonly string KeyVaultKeyId;
         /// <summary>
         /// The ID of a user assigned identity.
         /// 
-        /// &gt; **Note:** `CustomerManagedKey` can only be set when the `AccountKind` is set to `StorageV2` or `AccountTier` set to `Premium`, and the identity type is `UserAssigned`.
+        /// &gt; **Note:** `CustomerManagedKey` can only be set when the `AccountKind` is set to `StorageV2` or `FileStorage` with `ProvisionedBillingModelVersion` set to `V2`, or `AccountTier` set to `Premium`, and the identity type is `UserAssigned`.
         /// </summary>
         public readonly string UserAssignedIdentityId;
 
         [OutputConstructor]
         private AccountCustomerManagedKey(
-            string? keyVaultKeyId,
-
-            string? managedHsmKeyId,
+            string keyVaultKeyId,
 
             string userAssignedIdentityId)
         {
             KeyVaultKeyId = keyVaultKeyId;
-#pragma warning disable CS0618
-            ManagedHsmKeyId = managedHsmKeyId;
-#pragma warning restore CS0618
             UserAssignedIdentityId = userAssignedIdentityId;
         }
     }

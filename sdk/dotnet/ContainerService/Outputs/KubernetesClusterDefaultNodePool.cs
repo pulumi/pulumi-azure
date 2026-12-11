@@ -75,7 +75,7 @@ namespace Pulumi.Azure.ContainerService.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string>? NodeLabels;
         /// <summary>
-        /// A `NodeNetworkProfile` block as documented below.
+        /// A `NodeNetworkProfile` block as defined below.
         /// </summary>
         public readonly Outputs.KubernetesClusterDefaultNodePoolNodeNetworkProfile? NodeNetworkProfile;
         /// <summary>
@@ -91,7 +91,7 @@ namespace Pulumi.Azure.ContainerService.Outputs
         /// </summary>
         public readonly bool? OnlyCriticalAddonsEnabled;
         /// <summary>
-        /// Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `KubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/en-us/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
+        /// Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `KubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
         /// 
         /// &gt; **Note:** This version must be supported by the Kubernetes Cluster - as such the version of Kubernetes used on the Cluster/Control Plane may need to be upgraded first.
         /// </summary>
@@ -105,7 +105,7 @@ namespace Pulumi.Azure.ContainerService.Outputs
         /// </summary>
         public readonly string? OsDiskType;
         /// <summary>
-        /// Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019` and `Windows2022`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `TemporaryNameForRotation` must be specified when attempting a change.
+        /// Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019`, `Windows2022` and `Windows2025`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `TemporaryNameForRotation` must be specified when attempting a change.
         /// 
         /// &gt; **Note:** `Windows2019` is deprecated and not supported for Kubernetes version ≥1.33.
         /// </summary>
@@ -123,6 +123,12 @@ namespace Pulumi.Azure.ContainerService.Outputs
         /// </summary>
         public readonly string? ScaleDownMode;
         /// <summary>
+        /// A `Security` block as documented below.
+        /// 
+        /// &gt; **Note:** Changing either flag in `Security` reimages the nodes in this pool and can disrupt workloads.
+        /// </summary>
+        public readonly Outputs.KubernetesClusterDefaultNodePoolSecurity? Security;
+        /// <summary>
         /// The ID of the Snapshot which should be used to create this default Node Pool. `TemporaryNameForRotation` must be specified when changing this property.
         /// </summary>
         public readonly string? SnapshotId;
@@ -139,7 +145,7 @@ namespace Pulumi.Azure.ContainerService.Outputs
         /// <summary>
         /// The type of Node Pool which should be created. Possible values are `VirtualMachineScaleSets`. Defaults to `VirtualMachineScaleSets`. Changing this forces a new resource to be created.
         /// 
-        /// &gt; **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools#limitations).
+        /// &gt; **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/azure/aks/use-multiple-node-pools#limitations).
         /// </summary>
         public readonly string? Type;
         /// <summary>
@@ -147,7 +153,7 @@ namespace Pulumi.Azure.ContainerService.Outputs
         /// </summary>
         public readonly bool? UltraSsdEnabled;
         /// <summary>
-        /// A `UpgradeSettings` block as documented below.
+        /// A `UpgradeSettings` block as defined below.
         /// </summary>
         public readonly Outputs.KubernetesClusterDefaultNodePoolUpgradeSettings? UpgradeSettings;
         /// <summary>
@@ -229,6 +235,8 @@ namespace Pulumi.Azure.ContainerService.Outputs
 
             string? scaleDownMode,
 
+            Outputs.KubernetesClusterDefaultNodePoolSecurity? security,
+
             string? snapshotId,
 
             ImmutableDictionary<string, string>? tags,
@@ -276,6 +284,7 @@ namespace Pulumi.Azure.ContainerService.Outputs
             PodSubnetId = podSubnetId;
             ProximityPlacementGroupId = proximityPlacementGroupId;
             ScaleDownMode = scaleDownMode;
+            Security = security;
             SnapshotId = snapshotId;
             Tags = tags;
             TemporaryNameForRotation = temporaryNameForRotation;

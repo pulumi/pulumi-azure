@@ -36,10 +36,6 @@ namespace Pulumi.Azure.ContainerService.Inputs
         [Input("transparentHugePageDefrag")]
         public Input<string>? TransparentHugePageDefrag { get; set; }
 
-        [Input("transparentHugePageEnabled")]
-        [Obsolete(@"this property has been deprecated in favour of `TransparentHugePage` and will be removed in version 5.0 of the Provider.")]
-        public Input<string>? TransparentHugePageEnabled { get; set; }
-
         public KubernetesClusterNodePoolLinuxOsConfigArgs()
         {
         }
