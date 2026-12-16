@@ -675,6 +675,8 @@ class ServicePlan(pulumi.CustomResource):
             __props__.__dict__["zone_balancing_enabled"] = zone_balancing_enabled
             __props__.__dict__["kind"] = None
             __props__.__dict__["reserved"] = None
+        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="azure:appservice/plan:Plan")])
+        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(ServicePlan, __self__).__init__(
             'azure:appservice/servicePlan:ServicePlan',
             resource_name,

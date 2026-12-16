@@ -30,8 +30,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.appservice.Plan;
  * import com.pulumi.azure.appservice.PlanArgs;
  * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
- * import com.pulumi.azurerm.AppService;
- * import com.pulumi.azurerm.AppServiceArgs;
+ * import com.pulumi.azure.appservice.AppService;
+ * import com.pulumi.azure.appservice.AppServiceArgs;
  * import com.pulumi.azurerm.AppServiceSlot;
  * import com.pulumi.azurerm.AppServiceSlotArgs;
  * import com.pulumi.azure.appservice.SlotCustomHostnameBinding;
@@ -75,7 +75,7 @@ import javax.annotation.Nullable;
  *             .name("staging")
  *             .location(example.location())
  *             .resourceGroupName(example.name())
- *             .appServiceName(exampleAppService.get("name"))
+ *             .appServiceName(exampleAppService.name())
  *             .appServicePlanId(examplePlan.id())
  *             .build());
  * 

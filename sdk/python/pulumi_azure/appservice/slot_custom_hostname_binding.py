@@ -224,8 +224,8 @@ class SlotCustomHostnameBinding(pulumi.CustomResource):
                 "tier": "Standard",
                 "size": "S1",
             })
-        example_app_service = azurerm.AppService("example",
-            name=some-app-service,
+        example_app_service = azure.appservice.AppService("example",
+            name="some-app-service",
             location=example.location,
             resource_group_name=example.name,
             app_service_plan_id=example_plan.id)
@@ -294,8 +294,8 @@ class SlotCustomHostnameBinding(pulumi.CustomResource):
                 "tier": "Standard",
                 "size": "S1",
             })
-        example_app_service = azurerm.AppService("example",
-            name=some-app-service,
+        example_app_service = azure.appservice.AppService("example",
+            name="some-app-service",
             location=example.location,
             resource_group_name=example.name,
             app_service_plan_id=example_plan.id)

@@ -42,7 +42,7 @@ export interface IoTHubFunctionArgs extends GetIoTHubFunctionArgs {
     iotHub: IoTHub;
 }
 
-export interface IoTHubSubscriptionArgs extends GetIoTHubFunctionArgs, appservice.CallbackFunctionAppArgs<EventHubContext, any, appservice.FunctionDefaultResponse> {
+export interface IoTHubSubscriptionArgs<OS extends appservice.FunctionAppOS | undefined = undefined> extends GetIoTHubFunctionArgs, appservice.CallbackFunctionAppArgs<EventHubContext, any, appservice.FunctionDefaultResponse, OS> {
     /**
      * The name of the resource group in which to create the event subscription. [resourceGroup] takes precedence
      * over [resourceGroupName]. If none of the two is supplied, the IoT Hub's resource group will be used.
@@ -56,8 +56,8 @@ declare module "./ioTHub" {
          * Subscribes to events logged to this Event Hub to the handler provided, along
          * with options to control the behavior of the subscription.
          */
-        onEvent(
-            name: string, args: EventHubCallback | IoTHubSubscriptionArgs, opts?: pulumi.ComponentResourceOptions): IoTHubEventSubscription;
+        onEvent<OS extends appservice.FunctionAppOS | undefined = undefined>(
+            name: string, args: EventHubCallback | IoTHubSubscriptionArgs<OS>, opts?: pulumi.ComponentResourceOptions): IoTHubEventSubscription<OS>;
 
         /**
          * Creates a new Function triggered by events in the given IoT Hub using the callback provided.
@@ -69,7 +69,7 @@ declare module "./ioTHub" {
 
 IoTHub.prototype.onEvent = function(this: IoTHub, name, args, opts) {
     const functionArgs = args instanceof Function
-        ? <IoTHubSubscriptionArgs>{ callback: args }
+        ? <IoTHubSubscriptionArgs<any>>{ callback: args }
         : args;
 
     return new IoTHubEventSubscription(name, this, functionArgs, opts);
@@ -83,12 +83,12 @@ IoTHub.prototype.getEventFunction = function(this: IoTHub, name, args) {
     return new IoTHubFunction(name, functionArgs);
 };
 
-export class IoTHubEventSubscription extends appservice.EventSubscription<EventHubContext, string, appservice.FunctionDefaultResponse> {
+export class IoTHubEventSubscription<OS extends appservice.FunctionAppOS | undefined = undefined> extends appservice.EventSubscription<EventHubContext, string, appservice.FunctionDefaultResponse, OS> {
     readonly iotHub: IoTHub;
 
     constructor(
         name: string, iotHub: IoTHub,
-        args: IoTHubSubscriptionArgs, opts: pulumi.ComponentResourceOptions = {}) {
+        args: IoTHubSubscriptionArgs<OS>, opts: pulumi.ComponentResourceOptions = {}) {
         const resourceGroupName = appservice.getResourceGroupName(args, iotHub.resourceGroupName);
 
         super("azure:eventhub:IoTHubEventSubscription",

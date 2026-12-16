@@ -15,6 +15,11 @@ export type AppFlexConsumption = import("./appFlexConsumption").AppFlexConsumpti
 export const AppFlexConsumption: typeof import("./appFlexConsumption").AppFlexConsumption = null as any;
 utilities.lazyLoad(exports, ["AppFlexConsumption"], () => require("./appFlexConsumption"));
 
+export { AppServiceArgs, AppServiceState } from "./appService";
+export type AppService = import("./appService").AppService;
+export const AppService: typeof import("./appService").AppService = null as any;
+utilities.lazyLoad(exports, ["AppService"], () => require("./appService"));
+
 export { CertificateArgs, CertificateState } from "./certificate";
 export type Certificate = import("./certificate").Certificate;
 export const Certificate: typeof import("./certificate").Certificate = null as any;
@@ -44,6 +49,11 @@ export { EnvironmentV3Args, EnvironmentV3State } from "./environmentV3";
 export type EnvironmentV3 = import("./environmentV3").EnvironmentV3;
 export const EnvironmentV3: typeof import("./environmentV3").EnvironmentV3 = null as any;
 utilities.lazyLoad(exports, ["EnvironmentV3"], () => require("./environmentV3"));
+
+export { FunctionAppArgs, FunctionAppState } from "./functionApp";
+export type FunctionApp = import("./functionApp").FunctionApp;
+export const FunctionApp: typeof import("./functionApp").FunctionApp = null as any;
+utilities.lazyLoad(exports, ["FunctionApp"], () => require("./functionApp"));
 
 export { FunctionAppActiveSlotArgs, FunctionAppActiveSlotState } from "./functionAppActiveSlot";
 export type FunctionAppActiveSlot = import("./functionAppActiveSlot").FunctionAppActiveSlot;
@@ -244,6 +254,8 @@ const _module = {
                 return new AppConnection(name, <any>undefined, { urn })
             case "azure:appservice/appFlexConsumption:AppFlexConsumption":
                 return new AppFlexConsumption(name, <any>undefined, { urn })
+            case "azure:appservice/appService:AppService":
+                return new AppService(name, <any>undefined, { urn })
             case "azure:appservice/certificate:Certificate":
                 return new Certificate(name, <any>undefined, { urn })
             case "azure:appservice/certificateBinding:CertificateBinding":
@@ -256,6 +268,8 @@ const _module = {
                 return new CustomHostnameBinding(name, <any>undefined, { urn })
             case "azure:appservice/environmentV3:EnvironmentV3":
                 return new EnvironmentV3(name, <any>undefined, { urn })
+            case "azure:appservice/functionApp:FunctionApp":
+                return new FunctionApp(name, <any>undefined, { urn })
             case "azure:appservice/functionAppActiveSlot:FunctionAppActiveSlot":
                 return new FunctionAppActiveSlot(name, <any>undefined, { urn })
             case "azure:appservice/functionAppFunction:FunctionAppFunction":
@@ -315,12 +329,14 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("azure", "appservice/appConnection", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/appFlexConsumption", _module)
+pulumi.runtime.registerResourceModule("azure", "appservice/appService", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/certificate", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/certificateBinding", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/certificateOrder", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/connection", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/customHostnameBinding", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/environmentV3", _module)
+pulumi.runtime.registerResourceModule("azure", "appservice/functionApp", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/functionAppActiveSlot", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/functionAppFunction", _module)
 pulumi.runtime.registerResourceModule("azure", "appservice/functionAppHybridConnection", _module)

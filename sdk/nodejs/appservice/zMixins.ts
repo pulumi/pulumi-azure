@@ -17,6 +17,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as azurefunctions from "@azure/functions";
 import { AzureServiceClient } from "@azure/ms-rest-azure-js";
 
+import { FunctionApp } from "./functionApp";
 import { LinuxFunctionApp } from "./linuxFunctionApp";
 import { WindowsFunctionApp } from "./windowsFunctionApp";
 
@@ -36,33 +37,52 @@ import * as inputs from "../types/input";
 export type Result = string | Buffer | ArrayBufferView | number | object | void;
 
 /**
- * A Linux or Windows Function App resource, whichever `CallbackFunctionApp` (and friends) created
- * based on their `os` type parameter. `azurerm_function_app` was split into OS-specific resources
- * upstream; this union covers the members shared by both (`id`, `defaultHostname`, etc.).
- */
-export type FunctionApp = LinuxFunctionApp | WindowsFunctionApp;
-
-/**
- * The two Function App flavors available since `azurerm_function_app` was split upstream.
- * `CallbackFunctionApp` and friends are generic over this so that OS-specific arguments
- * (`siteConfig`, `identity`, `authSettings`) are fully typed rather than `any`.
+ * The operating system of the Function App that `CallbackFunctionApp`, `ArchiveFunctionApp`,
+ * `MultiCallbackFunctionApp` and the event subscriptions (`onBlobEvent`, `onEvent`, ...) create.
+ *
+ * Leave `os` unset to get a `FunctionApp` on an App Service `Plan`, the same resources as v6, so
+ * that existing programs upgrade without changes. `FunctionApp` and `Plan` are deprecated: set `os`
+ * to `"linux"` or `"windows"` to get a `LinuxFunctionApp` or `WindowsFunctionApp` on a
+ * `ServicePlan` instead. Changing `os` on an existing program replaces the Function App.
  */
 export type FunctionAppOS = "linux" | "windows";
 
-/** The concrete resource class corresponding to a given {@link FunctionAppOS}. */
-export type ConcreteFunctionApp<OS extends FunctionAppOS> = OS extends "windows" ? WindowsFunctionApp : LinuxFunctionApp;
+/**
+ * The Function App resource created for a given `os`: `FunctionApp` when it is unset,
+ * `LinuxFunctionApp` or `WindowsFunctionApp` otherwise.
+ */
+export type ConcreteFunctionApp<OS extends FunctionAppOS | undefined> =
+    OS extends undefined ? FunctionApp : OS extends "windows" ? WindowsFunctionApp : LinuxFunctionApp;
 
-/** The `siteConfig` shape corresponding to a given {@link FunctionAppOS}. */
-export type SiteConfigFor<OS extends FunctionAppOS> =
+/** The plan type used for a given `os`: `Plan` when it is unset, `ServicePlan` otherwise. */
+export type PlanFor<OS extends FunctionAppOS | undefined> =
+    OS extends undefined ? appservice.Plan : appservice.ServicePlan;
+
+/** The `siteConfig` shape for a given `os`. */
+export type SiteConfigFor<OS extends FunctionAppOS | undefined> =
+    OS extends undefined ? inputs.appservice.FunctionAppSiteConfig :
     OS extends "windows" ? inputs.appservice.WindowsFunctionAppSiteConfig : inputs.appservice.LinuxFunctionAppSiteConfig;
 
-/** The `identity` shape corresponding to a given {@link FunctionAppOS}. */
-export type IdentityFor<OS extends FunctionAppOS> =
+/** The `identity` shape for a given `os`. */
+export type IdentityFor<OS extends FunctionAppOS | undefined> =
+    OS extends undefined ? inputs.appservice.FunctionAppIdentity :
     OS extends "windows" ? inputs.appservice.WindowsFunctionAppIdentity : inputs.appservice.LinuxFunctionAppIdentity;
 
-/** The `authSettings` shape corresponding to a given {@link FunctionAppOS}. */
-export type AuthSettingsFor<OS extends FunctionAppOS> =
+/** The `authSettings` shape for a given `os`. */
+export type AuthSettingsFor<OS extends FunctionAppOS | undefined> =
+    OS extends undefined ? inputs.appservice.FunctionAppAuthSettings :
     OS extends "windows" ? inputs.appservice.WindowsFunctionAppAuthSettings : inputs.appservice.LinuxFunctionAppAuthSettings;
+
+/**
+ * The callback Function App component created for a given `os`: `CallbackFunctionApp` when it is
+ * unset, `LinuxCallbackFunctionApp` or `WindowsCallbackFunctionApp` otherwise.
+ */
+export type CallbackFunctionAppFor<C extends Context<R>, E, R extends Result, OS extends FunctionAppOS | undefined> =
+    OS extends undefined ? CallbackFunctionApp<C, E, R> :
+    OS extends "windows" ? WindowsCallbackFunctionApp<C, E, R> : LinuxCallbackFunctionApp<C, E, R>;
+
+/** Any of the Function App resources the helpers in this module can create. */
+type AnyFunctionApp = FunctionApp | LinuxFunctionApp | WindowsFunctionApp;
 
 export interface Context<R extends Result> extends azurefunctions.Context {
     /**
@@ -124,7 +144,7 @@ export interface CallbackArgs<C extends Context<R>, E, R extends Result> {
     callbackFactory?: CallbackFactory<C, E, R>;
 }
 
-interface FunctionAppArgsBase<OS extends FunctionAppOS = "linux"> {
+interface FunctionAppArgsBase<OS extends FunctionAppOS | undefined = undefined> {
     /**
      * The storage account to use where the zip-file blob for the FunctionApp will be located. If
      * not provided, a new storage account will create. It will be a 'Standard', 'LRS', 'StorageV2'
@@ -141,6 +161,11 @@ interface FunctionAppArgsBase<OS extends FunctionAppOS = "linux"> {
      * A `authSettings` block as defined below.
      */
     readonly authSettings?: pulumi.Input<AuthSettingsFor<OS>>;
+
+    /**
+     * Should the Function App send session affinity cookies, which route client requests in the same session to the same instance?
+     */
+    readonly clientAffinityEnabled?: pulumi.Input<boolean>;
 
     /**
      * Options to control which files and packages are included with the serialized FunctionApp code.
@@ -169,12 +194,13 @@ interface FunctionAppArgsBase<OS extends FunctionAppOS = "linux"> {
     readonly enableBuiltinLogging?: pulumi.Input<boolean>;
 
     /**
-     * The operating system the Function App runs on. Determines whether a `LinuxFunctionApp` or a
-     * `WindowsFunctionApp` is created (and, correspondingly, the OS of the default Consumption
-     * plan created when [plan] is not supplied). Defaults to `"linux"`.
+     * The operating system the Function App runs on: `"linux"` creates a `LinuxFunctionApp` and
+     * `"windows"` a `WindowsFunctionApp`, each on a Consumption `ServicePlan` for that OS unless
+     * [plan] is supplied. When unset, a `FunctionApp` on an App Service `Plan` is created, as in v6.
+     * `FunctionApp` and `Plan` are deprecated, so set this for new Function Apps. Setting it on an
+     * existing program replaces the Function App.
      *
-     * Must match the `OS` type parameter used to instantiate this class/interface, which in turn
-     * determines the shape required for [siteConfig], [identity] and [authSettings].
+     * It also determines the shape of [siteConfig], [identity], [authSettings] and [plan].
      */
     readonly os?: OS;
 
@@ -209,11 +235,18 @@ interface FunctionAppArgsBase<OS extends FunctionAppOS = "linux"> {
     readonly name?: pulumi.Input<string>;
 
     /**
-     * Controls the Node.js runtime version (`site_config.application_stack.node_version`). Accepts
-     * either the classic App Service format (e.g. `~22`) or a bare version number. If not provided,
-     * defaults to `~14`.
+     * The Node.js runtime version, in the App Service format (e.g. `~22`). If not provided, defaults
+     * to `~14`. When [os] is unset this sets `WEBSITE_NODE_DEFAULT_VERSION` in `appSettings`;
+     * otherwise it sets `siteConfig.applicationStack.nodeVersion`, where a bare version (e.g. `22`)
+     * is also accepted.
      */
     readonly nodeVersion?: pulumi.Input<string>;
+
+    /**
+     * A string indicating the Operating System type for this function app. Only used when [os] is
+     * unset.
+     */
+    readonly osType?: pulumi.Input<string>;
 
     /**
      * The App Service Plan within which to create this Function App. Changing this forces a new
@@ -222,8 +255,10 @@ interface FunctionAppArgsBase<OS extends FunctionAppOS = "linux"> {
      * If not provided, a default "Consumption" plan will be created.  See:
      * https://docs.microsoft.com/en-us/azure/azure-functions/functions-scale#consumption-plan for
      * more details.
+     *
+     * An `appservice.Plan` when [os] is unset, an `appservice.ServicePlan` otherwise.
      */
-    readonly plan?: appservice.ServicePlan;
+    readonly plan?: PlanFor<OS>;
 
     /**
      * The resource group in which to create the event subscription. [resourceGroup] takes precedence over [resourceGroupName].
@@ -261,7 +296,7 @@ export interface CallbackFunctionArgs<C extends Context<R>, E, R extends Result>
 /**
  * Base arguments for all single-Function subscription apps.
  */
-export interface CallbackFunctionAppArgs<C extends Context<R>, E, R extends Result, OS extends FunctionAppOS = "linux">
+export interface CallbackFunctionAppArgs<C extends Context<R>, E, R extends Result, OS extends FunctionAppOS | undefined = undefined>
     extends CallbackFunctionArgs<C, E, R>, FunctionAppArgsBase<OS> {
 }
 
@@ -566,7 +601,7 @@ export abstract class Function<C extends Context<R>, E, R extends Result> {
 /**
  * Arguments to create a Function App component with multiple callback functions in it.
  */
-export interface MultiCallbackFunctionAppArgs<OS extends FunctionAppOS = "linux"> extends FunctionAppArgsBase<OS> {
+export interface MultiCallbackFunctionAppArgs<OS extends FunctionAppOS | undefined = undefined> extends FunctionAppArgsBase<OS> {
     /**
      * The functions to deploy as parts of this application. At least 1 function is required.
      */
@@ -576,33 +611,52 @@ export interface MultiCallbackFunctionAppArgs<OS extends FunctionAppOS = "linux"
 /**
  * Arguments to create a Function App component and deploy the specified raw archive package.
  */
-export interface ArchiveFunctionAppArgs<OS extends FunctionAppOS = "linux"> extends FunctionAppArgsBase<OS> {
+export interface ArchiveFunctionAppArgs<OS extends FunctionAppOS | undefined = undefined> extends FunctionAppArgsBase<OS> {
     /**
      * The deployment package of a Function App to deploy as-is.
      */
     archive: pulumi.Input<pulumi.asset.Archive>;
 };
 
-function createFunctionAppParts<OS extends FunctionAppOS = "linux">(name: string,
+function checkOS(os: unknown) {
+    if (os !== undefined && os !== "linux" && os !== "windows") {
+        throw new Error(`[os] must be "linux", "windows" or unset, not ${JSON.stringify(os)}.`);
+    }
+}
+
+function createFunctionAppParts<OS extends FunctionAppOS | undefined>(name: string,
                                 args: ArchiveFunctionAppArgs<OS>,
-                                opts: pulumi.CustomResourceOptions = {}) {
+                                opts: pulumi.CustomResourceOptions = {},
+                                planOpts: pulumi.CustomResourceOptions = opts) {
 
     if (!args.archive) {
         throw new Error("Deployment [archive] must be provided.");
     }
+    checkOS(args.os);
 
     const resourceGroupName = getResourceGroupName(args, undefined);
 
     const resourceGroupArgs = { resourceGroupName, location: args.location };
 
-    const os = args.os ?? "linux";
+    // Without [os], create the same Plan and FunctionApp as v6 so that existing programs upgrade
+    // without changes. Both are deprecated upstream; [os] opts into the split resources.
+    const plan: appservice.Plan | appservice.ServicePlan = args.plan || (args.os === undefined
+        ? new appservice.Plan(name, {
+            ...resourceGroupArgs,
 
-    const plan = args.plan || new appservice.ServicePlan(name, {
-        ...resourceGroupArgs,
+            kind: "FunctionApp",
 
-        osType: os === "windows" ? "Windows" : "Linux",
-        skuName: "Y1",
-    }, opts);
+            sku: {
+                tier: "Dynamic",
+                size: "Y1",
+            },
+        }, opts)
+        : new appservice.ServicePlan(name, {
+            ...resourceGroupArgs,
+
+            osType: args.os === "windows" ? "Windows" : "Linux",
+            skuName: "Y1",
+        }, planOpts));
 
     const storageMod = <typeof storageForTypesOnly>require("../storage");
     const account = args.account || new storageMod.Account(makeSafeStorageAccountName(name), {
@@ -626,42 +680,65 @@ function createFunctionAppParts<OS extends FunctionAppOS = "linux">(name: string
 
     const codeBlobUrl = storageMod.signedBlobReadUrl(zipBlob, account);
 
-    // Azure Functions on Linux/Windows Function Apps read the Node runtime version from
-    // `site_config.application_stack.node_version`, not from a `WEBSITE_NODE_DEFAULT_VERSION` app
-    // setting (that only applied to the pre-v5.0 unified Function App resource, and is silently
-    // dropped by the split Linux/WindowsFunctionApp resources - setting it produces a perpetual,
-    // never-resolving diff). [nodeVersion] here uses the classic "~14"/"~22" App Service format;
-    // the site config field expects a bare version number, so the leading "~" is stripped.
-    const nodeVersion = pulumi.output(args.nodeVersion).apply(v => (v ?? "~14").replace(/^~/, ""));
-    const siteConfig = pulumi.all([args.siteConfig, nodeVersion]).apply(([config, resolvedNodeVersion]: [any, string]) => ({
-        ...(config ?? {}),
-        applicationStack: {
-            ...(config?.applicationStack ?? {}),
-            nodeVersion: resolvedNodeVersion,
-        },
-    }));
+    // The args are shaped for FunctionApp, LinuxFunctionApp or WindowsFunctionApp depending on [os]
+    // at runtime, so they are loosely typed here. The arguments callers provide stay fully typed
+    // through FunctionAppArgsBase<OS>.
+    let functionArgs: any;
+    if (args.os === undefined) {
+        functionArgs = {
+            ...args,
+            ...resourceGroupArgs,
 
-    // `siteConfig` differs in shape between Linux and Windows Function Apps (see [os]), so this is
-    // deliberately loosely typed here and cast to the right shape at each `new ...FunctionApp(...)`
-    // call site in the callers of createFunctionAppParts below.
-    const functionArgs: any = {
-        ...args,
-        ...resourceGroupArgs,
+            appServicePlanId: plan.id,
+            storageAccountName: account.name,
+            storageAccountAccessKey: account.primaryAccessKey,
+            version: args.version || "~4",
 
-        servicePlanId: plan.id,
-        storageAccountName: account.name,
-        storageAccountAccessKey: account.primaryAccessKey,
-        functionsExtensionVersion: args.version || "~4",
-        builtinLoggingEnabled: args.enableBuiltinLogging,
-        siteConfig,
+            appSettings: pulumi.output(args.appSettings).apply(settings => {
+                return {
+                    ...settings,
+                    WEBSITE_RUN_FROM_PACKAGE: codeBlobUrl,
+                    WEBSITE_NODE_DEFAULT_VERSION: util.ifUndefined(args.nodeVersion, "~14"),
+                };
+            }),
+        };
+    } else {
+        // Linux and Windows Function Apps read the Node.js version from
+        // `site_config.application_stack.node_version`, not from a `WEBSITE_NODE_DEFAULT_VERSION` app
+        // setting (which they drop, so setting it produces a perpetual diff). Linux expects a bare
+        // version ("22") and Windows the App Service format ("~22"); [nodeVersion] accepts either.
+        const os = args.os;
+        const nodeVersion = pulumi.output(args.nodeVersion).apply(v => {
+            const bare = (v ?? "~14").replace(/^~/, "");
+            return os === "windows" ? `~${bare}` : bare;
+        });
+        const siteConfig = pulumi.all([args.siteConfig, nodeVersion]).apply(([config, resolvedNodeVersion]: [any, string]) => ({
+            ...(config ?? {}),
+            applicationStack: {
+                ...(config?.applicationStack ?? {}),
+                nodeVersion: resolvedNodeVersion,
+            },
+        }));
 
-        appSettings: pulumi.output(args.appSettings).apply(settings => {
-            return {
-                ...settings,
-                WEBSITE_RUN_FROM_PACKAGE: codeBlobUrl,
-            };
-        }),
-    };
+        functionArgs = {
+            ...args,
+            ...resourceGroupArgs,
+
+            servicePlanId: plan.id,
+            storageAccountName: account.name,
+            storageAccountAccessKey: account.primaryAccessKey,
+            functionsExtensionVersion: args.version || "~4",
+            builtinLoggingEnabled: args.enableBuiltinLogging,
+            siteConfig,
+
+            appSettings: pulumi.output(args.appSettings).apply(settings => {
+                return {
+                    ...settings,
+                    WEBSITE_RUN_FROM_PACKAGE: codeBlobUrl,
+                };
+            }),
+        };
+    }
 
     const routePrefix = args.hostSettings
         && args.hostSettings.extensions
@@ -669,29 +746,83 @@ function createFunctionAppParts<OS extends FunctionAppOS = "linux">(name: string
         && args.hostSettings.extensions.http.routePrefix;
     const rootPath = routePrefix === "" ? "" : `${routePrefix === undefined ? "api" : routePrefix}/`;
 
-    return { account, container, plan, zipBlob, functionArgs, rootPath };
+    return { account, container, plan: <PlanFor<OS>>plan, zipBlob, functionArgs, rootPath };
 }
 
-// `args` is loosely typed here as an implementation detail: `functionArgs` (built above) is shaped
-// according to `os` at runtime, but its precise static shape (LinuxFunctionAppArgs vs.
-// WindowsFunctionAppArgs) isn't tracked through `createFunctionAppParts`. The public-facing
-// `os`/`siteConfig`/`identity`/`authSettings` arguments callers provide remain fully typed via
-// `FunctionAppArgsBase<OS>`; only this internal wiring uses `any`.
-function createFunctionApp<OS extends FunctionAppOS>(name: string, os: OS | undefined, args: any, opts?: pulumi.CustomResourceOptions): ConcreteFunctionApp<OS> {
-    return (os === "windows"
-        ? new WindowsFunctionApp(name, args, opts)
-        : new LinuxFunctionApp(name, args, opts)) as ConcreteFunctionApp<OS>;
+function createFunctionApp<OS extends FunctionAppOS | undefined>(name: string, os: OS, args: any, opts?: pulumi.CustomResourceOptions): ConcreteFunctionApp<OS> {
+    const app = os === undefined ? new FunctionApp(name, args, opts)
+        : os === "windows" ? new WindowsFunctionApp(name, args, opts)
+        : new LinuxFunctionApp(name, args, opts);
+    return <ConcreteFunctionApp<OS>><unknown>app;
 }
 
 /**
-  * A CallbackFunctionApp is a component that wraps a `LinuxFunctionApp` or `WindowsFunctionApp`
-  * (selected via [os], default `"linux"`) that can be created out of an actual JavaScript function
-  * instance.  The function instance will be analyzed and packaged up (including dependencies) into
-  * a form that can be used by Azure Functions. See
+  * A CallbackFunctionApp is a special type of azure.appservice.FunctionApp that can be created out
+  * of an actual JavaScript function instance.  The function instance will be analyzed and packaged
+  * up (including dependencies) into a form that can be used by Azure Functions. See
   * https://github.com/pulumi/docs/blob/master/reference/serializing-functions.md for additional
   * details on this process.
+  *
+  * `FunctionApp` is deprecated: use `LinuxCallbackFunctionApp` or `WindowsCallbackFunctionApp` for new
+  * Function Apps. Switching an existing CallbackFunctionApp to them replaces the Function App.
  */
-export class CallbackFunctionApp<C extends Context<R>, E, R extends Result, OS extends FunctionAppOS = "linux"> extends pulumi.ComponentResource {
+export class CallbackFunctionApp<C extends Context<R>, E, R extends Result> extends FunctionApp {
+    /**
+     * Storage account where the FunctionApp's zipBlob is uploaded to.
+     */
+    public readonly account: storageForTypesOnly.Account;
+    /**
+     * Storage container where the FunctionApp's zipBlob is uploaded to.
+     */
+    public readonly container: storageForTypesOnly.Container;
+    /**
+     * The blob containing all the code for this FunctionApp.
+     */
+    public readonly zipBlob: storageForTypesOnly.Blob;
+    /**
+     * The plan this Function App runs under.
+     */
+    public readonly plan: appservice.Plan;
+    /**
+     * Root HTTP endpoint of the Function App.
+     */
+    public readonly endpoint: pulumi.Output<string>;
+
+    constructor(name: string, bindingsOrFunc: pulumi.Input<BindingDefinition[]> | Function<C, E, R>,
+                args: CallbackFunctionAppArgs<C, E, R>, opts: pulumi.CustomResourceOptions = {}) {
+
+        if ((<{ os?: unknown }>args).os !== undefined) {
+            throw new Error("CallbackFunctionApp always creates a FunctionApp and does not take [os]: " +
+                "use LinuxCallbackFunctionApp or WindowsCallbackFunctionApp instead.");
+        }
+
+        const functions = bindingsOrFunc instanceof Function ? [bindingsOrFunc] : [<Function<C, E, R>>{ name, bindings: bindingsOrFunc, callback: args }];
+        const parts = createFunctionAppParts(name, {
+            ...args,
+            resourceGroupName: args.resourceGroupName ?? args.account?.resourceGroupName,
+            archive: produceDeploymentArchive({ ...args, functions }),
+            appSettings: combineFunctionAppSettings({ ...args, functions }),
+        }, opts);
+
+        super(name, parts.functionArgs, opts);
+
+        this.account = parts.account;
+        this.container = parts.container;
+        this.plan = parts.plan;
+        this.zipBlob = parts.zipBlob;
+        this.endpoint = getEndpoint(this, parts.rootPath);
+    }
+}
+
+/**
+ * The base of `LinuxCallbackFunctionApp` and `WindowsCallbackFunctionApp`: a component that wraps a
+ * `LinuxFunctionApp` or `WindowsFunctionApp` created out of an actual JavaScript function instance.
+ * The function instance will be analyzed and packaged up (including dependencies) into a form that
+ * can be used by Azure Functions. See
+ * https://github.com/pulumi/docs/blob/master/reference/serializing-functions.md for additional
+ * details on this process.
+ */
+export abstract class OSCallbackFunctionApp<C extends Context<R>, E, R extends Result, OS extends FunctionAppOS> extends pulumi.ComponentResource {
     /**
      * Storage account where the FunctionApp's zipBlob is uploaded to.
      */
@@ -709,7 +840,7 @@ export class CallbackFunctionApp<C extends Context<R>, E, R extends Result, OS e
      */
     public readonly plan: appservice.ServicePlan;
     /**
-     * The underlying Linux or Windows Function App resource, per the `OS` type parameter.
+     * The underlying Linux or Windows Function App resource.
      */
     public readonly app: ConcreteFunctionApp<OS>;
     /**
@@ -717,8 +848,7 @@ export class CallbackFunctionApp<C extends Context<R>, E, R extends Result, OS e
      */
     public readonly endpoint: pulumi.Output<string>;
 
-    /** Pass-through of `this.app.id`, kept for source compatibility with code written against
-     * the pre-v5.0 unified `FunctionApp` resource. */
+    /** Pass-through of `this.app.id`, so this can be used where a `CallbackFunctionApp` was. */
     public readonly id: pulumi.Output<string>;
     /** Pass-through of `this.app.defaultHostname`. */
     public readonly defaultHostname: pulumi.Output<string>;
@@ -727,7 +857,26 @@ export class CallbackFunctionApp<C extends Context<R>, E, R extends Result, OS e
                 args: CallbackFunctionAppArgs<C, E, R, OS>, opts: pulumi.ComponentResourceOptions = {}) {
 
         super("azure:appservice:CallbackFunctionApp", name, undefined, opts);
-        const parentOpts = { parent: this };
+        // A program that moves from CallbackFunctionApp (or from an event subscription without [os])
+        // to this keeps the names of the resources it creates, but they move under this component.
+        // Aliasing them to their previous parent keeps them. The plan and the Function App also
+        // change type, from Plan and FunctionApp: ServicePlan and the Function Apps alias those
+        // types, but only under their own parent, so these aliases change both at once. The
+        // provider translates the old state, and the app keeps its name and URL. An app that moves
+        // between Windows and Linux is still replaced.
+        const previousParent = opts.parent ?? pulumi.rootStackResource;
+        const parentOpts: pulumi.CustomResourceOptions = {
+            parent: this,
+            aliases: [{ parent: previousParent }],
+        };
+        const planOpts: pulumi.CustomResourceOptions = {
+            parent: this,
+            aliases: [{ parent: previousParent, type: "azure:appservice/plan:Plan" }],
+        };
+        const appOpts: pulumi.CustomResourceOptions = {
+            parent: this,
+            aliases: [{ parent: previousParent, type: "azure:appservice/functionApp:FunctionApp" }],
+        };
 
         const functions = bindingsOrFunc instanceof Function ? [bindingsOrFunc] : [<Function<C, E, R>>{ name, bindings: bindingsOrFunc, callback: args }];
         const parts = createFunctionAppParts(name, {
@@ -735,13 +884,13 @@ export class CallbackFunctionApp<C extends Context<R>, E, R extends Result, OS e
             resourceGroupName: args.resourceGroupName ?? args.account?.resourceGroupName,
             archive: produceDeploymentArchive({ ...args, functions }),
             appSettings: combineFunctionAppSettings({ ...args, functions }),
-        }, parentOpts);
+        }, parentOpts, planOpts);
 
         this.account = parts.account;
         this.container = parts.container;
         this.plan = parts.plan;
         this.zipBlob = parts.zipBlob;
-        this.app = createFunctionApp(name, args.os, parts.functionArgs, parentOpts);
+        this.app = createFunctionApp(name, <OS>args.os, parts.functionArgs, appOpts);
         this.id = this.app.id;
         this.defaultHostname = this.app.defaultHostname;
         this.endpoint = getEndpoint(this.app, parts.rootPath);
@@ -761,10 +910,10 @@ export class CallbackFunctionApp<C extends Context<R>, E, R extends Result, OS e
 }
 
 /**
- * Convenience subclass of `CallbackFunctionApp` that always targets Linux, so callers don't need
- * to write `CallbackFunctionApp<C, E, R, "linux">` or pass `os: "linux"` themselves.
+ * A component that wraps a `LinuxFunctionApp` created out of an actual JavaScript function
+ * instance. The Linux counterpart of `CallbackFunctionApp`.
  */
-export class LinuxCallbackFunctionApp<C extends Context<R>, E, R extends Result> extends CallbackFunctionApp<C, E, R, "linux"> {
+export class LinuxCallbackFunctionApp<C extends Context<R>, E, R extends Result> extends OSCallbackFunctionApp<C, E, R, "linux"> {
     constructor(name: string, bindingsOrFunc: pulumi.Input<BindingDefinition[]> | Function<C, E, R>,
                 args: Omit<CallbackFunctionAppArgs<C, E, R, "linux">, "os">, opts: pulumi.ComponentResourceOptions = {}) {
         super(name, bindingsOrFunc, { ...args, os: "linux" }, opts);
@@ -772,17 +921,28 @@ export class LinuxCallbackFunctionApp<C extends Context<R>, E, R extends Result>
 }
 
 /**
- * Convenience subclass of `CallbackFunctionApp` that always targets Windows, so callers don't need
- * to write `CallbackFunctionApp<C, E, R, "windows">` or pass `os: "windows"` themselves.
+ * A component that wraps a `WindowsFunctionApp` created out of an actual JavaScript function
+ * instance. The Windows counterpart of `CallbackFunctionApp`.
  */
-export class WindowsCallbackFunctionApp<C extends Context<R>, E, R extends Result> extends CallbackFunctionApp<C, E, R, "windows"> {
+export class WindowsCallbackFunctionApp<C extends Context<R>, E, R extends Result> extends OSCallbackFunctionApp<C, E, R, "windows"> {
     constructor(name: string, bindingsOrFunc: pulumi.Input<BindingDefinition[]> | Function<C, E, R>,
                 args: Omit<CallbackFunctionAppArgs<C, E, R, "windows">, "os">, opts: pulumi.ComponentResourceOptions = {}) {
         super(name, bindingsOrFunc, { ...args, os: "windows" }, opts);
     }
 }
 
-function getEndpoint(app: FunctionApp, rootPath: string) {
+function createCallbackFunctionApp<C extends Context<R>, E, R extends Result, OS extends FunctionAppOS | undefined>(
+        name: string, bindingsOrFunc: pulumi.Input<BindingDefinition[]> | Function<C, E, R>,
+        args: CallbackFunctionAppArgs<C, E, R, OS>, opts: pulumi.ComponentResourceOptions): CallbackFunctionAppFor<C, E, R, OS> {
+    checkOS(args.os);
+    const loose = <any>args;
+    const app = args.os === undefined ? new CallbackFunctionApp<C, E, R>(name, bindingsOrFunc, loose, opts)
+        : args.os === "windows" ? new WindowsCallbackFunctionApp<C, E, R>(name, bindingsOrFunc, loose, opts)
+        : new LinuxCallbackFunctionApp<C, E, R>(name, bindingsOrFunc, loose, opts);
+    return <CallbackFunctionAppFor<C, E, R, OS>><unknown>app;
+}
+
+function getEndpoint(app: AnyFunctionApp, rootPath: string) {
     return pulumi.interpolate`https://${app.defaultHostname}/${rootPath}`;
 }
 
@@ -791,7 +951,7 @@ function getEndpoint(app: FunctionApp, rootPath: string) {
  * for all resources, so that they are logically grouped under the same root in the Pulumi resource
  * tree.
  */
-export abstract class PackagedFunctionApp<OS extends FunctionAppOS = "linux"> extends pulumi.ComponentResource {
+export abstract class PackagedFunctionApp<OS extends FunctionAppOS | undefined = undefined> extends pulumi.ComponentResource {
     /**
      * Storage account where the FunctionApp's zipbBlob is uploaded to.
      */
@@ -805,11 +965,13 @@ export abstract class PackagedFunctionApp<OS extends FunctionAppOS = "linux"> ex
      */
     public readonly zipBlob: storageForTypesOnly.Blob;
     /**
-     * The plan this Function App runs under.
+     * The plan this Function App runs under: an `appservice.Plan` when [os] is unset, an
+     * `appservice.ServicePlan` otherwise.
      */
-    public readonly plan: appservice.ServicePlan;
+    public readonly plan: PlanFor<OS>;
     /**
-     * The Function App which contains the functions from the archive.
+     * The Function App which contains the functions from the archive: a `FunctionApp` when [os] is
+     * unset, a `LinuxFunctionApp` or `WindowsFunctionApp` otherwise.
      */
     public readonly functionApp: ConcreteFunctionApp<OS>;
     /**
@@ -830,7 +992,7 @@ export abstract class PackagedFunctionApp<OS extends FunctionAppOS = "linux"> ex
         this.container = parts.container;
         this.zipBlob = parts.zipBlob;
         this.plan = parts.plan;
-        this.functionApp = createFunctionApp(name, args.os, parts.functionArgs, parentOpts);
+        this.functionApp = createFunctionApp(name, <OS>args.os, parts.functionArgs, parentOpts);
         this.endpoint = getEndpoint(this.functionApp, parts.rootPath);
     }
 }
@@ -839,8 +1001,11 @@ export abstract class PackagedFunctionApp<OS extends FunctionAppOS = "linux"> ex
   * A ArchiveFunctionApp is a component that instantiates a azure.appservice.FunctionApp and all the required
   * dependencies and deploys the specified archive into it. The archive must contain the full artifact to be deployed
   * into the Function App.
+  *
+  * Set [os] (or use `LinuxArchiveFunctionApp` or `WindowsArchiveFunctionApp`) to create a
+  * `LinuxFunctionApp` or `WindowsFunctionApp` instead of the deprecated `FunctionApp`.
  */
-export class ArchiveFunctionApp<OS extends FunctionAppOS = "linux"> extends PackagedFunctionApp<OS> {
+export class ArchiveFunctionApp<OS extends FunctionAppOS | undefined = undefined> extends PackagedFunctionApp<OS> {
     constructor(name: string,
                 args: ArchiveFunctionAppArgs<OS>,
                 opts: pulumi.ComponentResourceOptions = {}) {
@@ -869,8 +1034,11 @@ export class WindowsArchiveFunctionApp extends ArchiveFunctionApp<"windows"> {
   * will be analyzed and packaged up (including dependencies) into a form that can be used by Azure Functions. See
   * https://github.com/pulumi/docs/blob/master/reference/serializing-functions.md for additional
   * details on this process.
+  *
+  * Set [os] (or use `LinuxMultiCallbackFunctionApp` or `WindowsMultiCallbackFunctionApp`) to create a
+  * `LinuxFunctionApp` or `WindowsFunctionApp` instead of the deprecated `FunctionApp`.
  */
-export class MultiCallbackFunctionApp<OS extends FunctionAppOS = "linux"> extends PackagedFunctionApp<OS> {
+export class MultiCallbackFunctionApp<OS extends FunctionAppOS | undefined = undefined> extends PackagedFunctionApp<OS> {
     constructor(name: string,
                 args: MultiCallbackFunctionAppArgs<OS>,
                 opts: pulumi.ComponentResourceOptions = {}) {
@@ -913,9 +1081,12 @@ export class WindowsMultiCallbackFunctionApp extends MultiCallbackFunctionApp<"w
 /**
  * Base type for all subscription types.  An event subscription represents a connection between some
  * azure resource an an FunctionApp that will be triggered when something happens to that resource.
+ *
+ * Its [functionApp] is a `CallbackFunctionApp` when [os] is unset, a `LinuxCallbackFunctionApp` or
+ * `WindowsCallbackFunctionApp` otherwise.
  */
-export abstract class EventSubscription<C extends Context<R>, E, R extends Result, OS extends FunctionAppOS = "linux"> extends pulumi.ComponentResource {
-    public readonly functionApp: CallbackFunctionApp<C, E, R, OS>;
+export abstract class EventSubscription<C extends Context<R>, E, R extends Result, OS extends FunctionAppOS | undefined = undefined> extends pulumi.ComponentResource {
+    public readonly functionApp: CallbackFunctionAppFor<C, E, R, OS>;
 
     constructor(type: string, name: string,
                 bindingsOrFunc: pulumi.Input<BindingDefinition[]> | Function<C, E, R>,
@@ -923,7 +1094,7 @@ export abstract class EventSubscription<C extends Context<R>, E, R extends Resul
                 opts: pulumi.ComponentResourceOptions = {}) {
         super(type, name, undefined, opts);
 
-        this.functionApp = new CallbackFunctionApp(name, bindingsOrFunc, args, { parent: this });
+        this.functionApp = createCallbackFunctionApp(name, bindingsOrFunc, args, { parent: this });
     }
 }
 
@@ -996,6 +1167,20 @@ export interface FunctionKeys {
     [key: string]: string;
 }
 
+declare module "./functionApp" {
+    interface FunctionApp {
+        /**
+         * Retrieve the keys associated with the Function App.
+         */
+        getHostKeys(): pulumi.Output<FunctionHostKeys>;
+
+        /**
+         * Retrieve the keys associated with the given Function.
+         */
+        getFunctionKeys(functionName: pulumi.Input<string>): pulumi.Output<FunctionKeys>;
+    }
+}
+
 declare module "./linuxFunctionApp" {
     interface LinuxFunctionApp {
         /**
@@ -1045,11 +1230,11 @@ async function getHostKeysWithRetries(functionAppId: string, retryAttempts: numb
         return getHostKeysWithRetries(functionAppId, retryAttempts - 1);
 }
 
-function getHostKeysImpl(this: FunctionApp) {
+function getHostKeysImpl(this: AnyFunctionApp) {
     return this.id.apply(async id => await getHostKeysWithRetries(id, 5));
 }
 
-function getFunctionKeysImpl(this: FunctionApp, functionName: pulumi.Input<string>) {
+function getFunctionKeysImpl(this: AnyFunctionApp, functionName: pulumi.Input<string>) {
     return pulumi.all([this.id, functionName]).apply(async ([id, functionName]) => {
         const credentials = await core.getServiceClientCredentials();
         const client = new AzureServiceClient(credentials);
@@ -1069,6 +1254,8 @@ function getFunctionKeysImpl(this: FunctionApp, functionName: pulumi.Input<strin
     });
 }
 
+FunctionApp.prototype.getHostKeys = getHostKeysImpl;
+FunctionApp.prototype.getFunctionKeys = getFunctionKeysImpl;
 LinuxFunctionApp.prototype.getHostKeys = getHostKeysImpl;
 LinuxFunctionApp.prototype.getFunctionKeys = getFunctionKeysImpl;
 WindowsFunctionApp.prototype.getHostKeys = getHostKeysImpl;

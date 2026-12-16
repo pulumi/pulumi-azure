@@ -25,7 +25,6 @@ import (
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/storage"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/streamanalytics"
-//	"github.com/pulumi/pulumi-azurerm/sdk/go/azurerm"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -63,15 +62,15 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleFunctionApp, err := azurerm.NewFunctionApp(ctx, "example", &azurerm.FunctionAppArgs{
-//				Name:                    "examplefunctionapp",
+//			exampleFunctionApp, err := appservice.NewFunctionApp(ctx, "example", &appservice.FunctionAppArgs{
+//				Name:                    pulumi.String("examplefunctionapp"),
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
 //				AppServicePlanId:        examplePlan.ID(),
 //				StorageAccountName:      exampleAccount.Name,
 //				StorageAccountAccessKey: exampleAccount.PrimaryAccessKey,
-//				OsType:                  "linux",
-//				Version:                 "~3",
+//				OsType:                  pulumi.String("linux"),
+//				Version:                 pulumi.String("~3"),
 //			})
 //			if err != nil {
 //				return err

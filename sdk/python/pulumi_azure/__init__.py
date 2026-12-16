@@ -1268,6 +1268,14 @@ _utilities.register(
  },
  {
   "pkg": "azure",
+  "mod": "appservice/appService",
+  "fqn": "pulumi_azure.appservice",
+  "classes": {
+   "azure:appservice/appService:AppService": "AppService"
+  }
+ },
+ {
+  "pkg": "azure",
   "mod": "appservice/certificate",
   "fqn": "pulumi_azure.appservice",
   "classes": {
@@ -1312,6 +1320,14 @@ _utilities.register(
   "fqn": "pulumi_azure.appservice",
   "classes": {
    "azure:appservice/environmentV3:EnvironmentV3": "EnvironmentV3"
+  }
+ },
+ {
+  "pkg": "azure",
+  "mod": "appservice/functionApp",
+  "fqn": "pulumi_azure.appservice",
+  "classes": {
+   "azure:appservice/functionApp:FunctionApp": "FunctionApp"
   }
  },
  {

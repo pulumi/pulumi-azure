@@ -19,7 +19,6 @@ namespace Pulumi.Azure.AppService
     /// using System.Linq;
     /// using Pulumi;
     /// using Azure = Pulumi.Azure;
-    /// using Azurerm = Pulumi.Azurerm;
     /// using Std = Pulumi.Std;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
@@ -42,7 +41,7 @@ namespace Pulumi.Azure.AppService
     ///         },
     ///     });
     /// 
-    ///     var exampleAppService = new Azurerm.AppService("example", new()
+    ///     var exampleAppService = new Azure.AppService.AppService("example", new()
     ///     {
     ///         Name = "example-app-service",
     ///         Location = example.Location,

@@ -837,10 +837,39 @@ func Provider() tfbridge.ProviderInfo {
 			"azurerm_application_insights_standard_web_test":    {Tok: azureResource(azureAppInsights, "StandardWebTest")},
 
 			// App Service
+			// Upstream removed azurerm_app_service in v5.0. Patch 0012 restores it so that
+			// programs using azure.appservice.AppService keep working on v7.
+			"azurerm_app_service": {
+				Tok: azureResource(azureAppService, "AppService"),
+				DeprecationMessage: "azure.appservice.AppService has been deprecated in favor of " +
+					"azure.appservice.LinuxWebApp and azure.appservice.WindowsWebApp " +
+					"and will be removed in a future major version of the provider.",
+				Fields: map[string]*tfbridge.SchemaInfo{
+					// Max length of an app service name is 60.
+					// Source: https://docs.microsoft.com/en-us/azure/architecture/best-practices/naming-conventions#general
+					azureName: tfbridge.AutoNameWithCustomOptions(azureName, tfbridge.AutoNameOptions{
+						Separator: "",
+						Maxlen:    60,
+						Randlen:   8,
+						Transform: strings.ToLower,
+					}),
+					"site_config": {
+						Elem: &tfbridge.SchemaInfo{
+							Fields: map[string]*tfbridge.SchemaInfo{
+								"use_32_bit_worker_process": {
+									Name: "use32BitWorkerProcess",
+								},
+							},
+						},
+					},
+				},
+			},
 			// Upstream removed azurerm_app_service_plan in v5.0. Patch 0010 restores it
 			// so that programs using azure.appservice.Plan keep working on v7.
 			"azurerm_app_service_plan": {
 				Tok: azureResource(azureAppService, "Plan"),
+				DeprecationMessage: "azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan " +
+					"and will be removed in a future major version of the provider.",
 				Fields: map[string]*tfbridge.SchemaInfo{
 					// Max length of an app service plan name is 40.
 					// This was discovered directly through the portal.
@@ -870,21 +899,69 @@ func Provider() tfbridge.ProviderInfo {
 				},
 			},
 
+			// Upstream removed azurerm_function_app in v5.0. Patch 0011 restores it so that
+			// programs using azure.appservice.FunctionApp, and the Node.js callback helpers
+			// built on it, keep working on v7.
+			"azurerm_function_app": {
+				Tok: azureResource(azureAppService, "FunctionApp"),
+				DeprecationMessage: "azure.appservice.FunctionApp has been deprecated in favor of " +
+					"azure.appservice.LinuxFunctionApp and azure.appservice.WindowsFunctionApp " +
+					"and will be removed in a future major version of the provider.",
+				Fields: map[string]*tfbridge.SchemaInfo{
+					// Max length of a functionapp name is 60.
+					// Source: https://docs.microsoft.com/en-us/azure/architecture/best-practices/naming-conventions#compute
+					azureName: tfbridge.AutoNameWithCustomOptions(azureName, tfbridge.AutoNameOptions{
+						Separator: "",
+						Maxlen:    60,
+						Randlen:   8,
+						Transform: strings.ToLower,
+					}),
+					"site_config": {
+						Elem: &tfbridge.SchemaInfo{
+							Fields: map[string]*tfbridge.SchemaInfo{
+								"use_32_bit_worker_process": {
+									Name: "use32BitWorkerProcess",
+								},
+							},
+						},
+					},
+				},
+			},
 			"azurerm_function_app_active_slot":       {Tok: azureResource(azureAppService, "FunctionAppActiveSlot")},
 			"azurerm_function_app_function":          {Tok: azureResource(azureAppService, "FunctionAppFunction")},
 			"azurerm_function_app_hybrid_connection": {Tok: azureResource(azureAppService, "FunctionAppHybridConnection")},
-			"azurerm_linux_function_app":             {Tok: azureResource(azureAppService, "LinuxFunctionApp")},
-			"azurerm_linux_function_app_slot":        {Tok: azureResource(azureAppService, "LinuxFunctionAppSlot")},
-			"azurerm_linux_web_app":                  {Tok: azureResource(azureAppService, "LinuxWebApp")},
-			"azurerm_linux_web_app_slot":             {Tok: azureResource(azureAppService, "LinuxWebAppSlot")},
-			"azurerm_web_app_active_slot":            {Tok: azureResource(azureAppService, "WebAppActiveSlot")},
-			"azurerm_web_app_hybrid_connection":      {Tok: azureResource(azureAppService, "WebAppHybridConnection")},
-			"azurerm_windows_function_app":           {Tok: azureResource(azureAppService, "WindowsFunctionApp")},
-			"azurerm_windows_function_app_slot":      {Tok: azureResource(azureAppService, "WindowsFunctionAppSlot")},
-			"azurerm_windows_web_app":                {Tok: azureResource(azureAppService, "WindowsWebApp")},
-			"azurerm_windows_web_app_slot":           {Tok: azureResource(azureAppService, "WindowsWebAppSlot")},
-			"azurerm_app_service_certificate":        {Tok: azureResource(azureAppService, "Certificate")},
-			"azurerm_app_service_certificate_order":  {Tok: azureResource(azureAppService, "CertificateOrder")},
+			// The kept azure.appservice.Plan, AppService and FunctionApp (patches 0010-0012) are
+			// aliased by the resources that supersede them, so a program can change a resource's
+			// type to its replacement, keeping its name, without replacing it in Azure. The
+			// transforms in legacy_appservice_state.go translate the old resource's state.
+			"azurerm_linux_function_app": {
+				Tok:                azureResource(azureAppService, "LinuxFunctionApp"),
+				Aliases:            []tfbridge.AliasInfo{{Type: ref("azure:appservice/functionApp:FunctionApp")}},
+				TransformFromState: functionAppFromFunctionApp(true).transform,
+			},
+			"azurerm_linux_function_app_slot": {Tok: azureResource(azureAppService, "LinuxFunctionAppSlot")},
+			"azurerm_linux_web_app": {
+				Tok:                azureResource(azureAppService, "LinuxWebApp"),
+				Aliases:            []tfbridge.AliasInfo{{Type: ref("azure:appservice/appService:AppService")}},
+				TransformFromState: webAppFromAppService(true).transform,
+			},
+			"azurerm_linux_web_app_slot":        {Tok: azureResource(azureAppService, "LinuxWebAppSlot")},
+			"azurerm_web_app_active_slot":       {Tok: azureResource(azureAppService, "WebAppActiveSlot")},
+			"azurerm_web_app_hybrid_connection": {Tok: azureResource(azureAppService, "WebAppHybridConnection")},
+			"azurerm_windows_function_app": {
+				Tok:                azureResource(azureAppService, "WindowsFunctionApp"),
+				Aliases:            []tfbridge.AliasInfo{{Type: ref("azure:appservice/functionApp:FunctionApp")}},
+				TransformFromState: functionAppFromFunctionApp(false).transform,
+			},
+			"azurerm_windows_function_app_slot": {Tok: azureResource(azureAppService, "WindowsFunctionAppSlot")},
+			"azurerm_windows_web_app": {
+				Tok:                azureResource(azureAppService, "WindowsWebApp"),
+				Aliases:            []tfbridge.AliasInfo{{Type: ref("azure:appservice/appService:AppService")}},
+				TransformFromState: webAppFromAppService(false).transform,
+			},
+			"azurerm_windows_web_app_slot":          {Tok: azureResource(azureAppService, "WindowsWebAppSlot")},
+			"azurerm_app_service_certificate":       {Tok: azureResource(azureAppService, "Certificate")},
+			"azurerm_app_service_certificate_order": {Tok: azureResource(azureAppService, "CertificateOrder")},
 			"azurerm_app_service_virtual_network_swift_connection": {
 				Tok: azureResource(azureAppService, "VirtualNetworkSwiftConnection"),
 			},
@@ -901,8 +978,12 @@ func Provider() tfbridge.ProviderInfo {
 			"azurerm_app_service_slot_custom_hostname_binding": {Tok: azureResource(azureAppService, "SlotCustomHostnameBinding")},
 			"azurerm_app_service_source_control":               {Tok: azureResource(azureAppService, "SourceControl")},
 			"azurerm_app_service_source_control_slot":          {Tok: azureResource(azureAppService, "SourceControlSlot")},
-			"azurerm_service_plan":                             {Tok: azureResource(azureAppService, "ServicePlan")},
-			"azurerm_source_control_token":                     {Tok: azureResource(azureAppService, "SourceControlToken")},
+			"azurerm_service_plan": {
+				Tok:                azureResource(azureAppService, "ServicePlan"),
+				Aliases:            []tfbridge.AliasInfo{{Type: ref("azure:appservice/plan:Plan")}},
+				TransformFromState: servicePlanFromPlan.transform,
+			},
+			"azurerm_source_control_token": {Tok: azureResource(azureAppService, "SourceControlToken")},
 
 			// AppPlatform
 			"azurerm_spring_cloud_app_cosmosdb_association": {Tok: azureResource(azureAppPlatform, "SpringCloudAppCosmosDBAssociation")},

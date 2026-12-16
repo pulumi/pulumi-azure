@@ -48,12 +48,53 @@ __all__ = [
     'AppFlexConsumptionSiteConfigScmIpRestrictionHeaders',
     'AppFlexConsumptionSiteCredential',
     'AppFlexConsumptionStickySettings',
+    'AppServiceAuthSettings',
+    'AppServiceAuthSettingsActiveDirectory',
+    'AppServiceAuthSettingsFacebook',
+    'AppServiceAuthSettingsGoogle',
+    'AppServiceAuthSettingsMicrosoft',
+    'AppServiceAuthSettingsTwitter',
+    'AppServiceBackup',
+    'AppServiceBackupSchedule',
+    'AppServiceConnectionString',
+    'AppServiceIdentity',
+    'AppServiceLogs',
+    'AppServiceLogsApplicationLogs',
+    'AppServiceLogsApplicationLogsAzureBlobStorage',
+    'AppServiceLogsHttpLogs',
+    'AppServiceLogsHttpLogsAzureBlobStorage',
+    'AppServiceLogsHttpLogsFileSystem',
+    'AppServiceSiteConfig',
+    'AppServiceSiteConfigCors',
+    'AppServiceSiteConfigIpRestriction',
+    'AppServiceSiteConfigIpRestrictionHeaders',
+    'AppServiceSiteConfigScmIpRestriction',
+    'AppServiceSiteConfigScmIpRestrictionHeaders',
+    'AppServiceSiteCredential',
+    'AppServiceSourceControl',
+    'AppServiceStorageAccount',
     'CertificateOrderCertificate',
     'ConnectionAuthentication',
     'ConnectionSecretStore',
     'EnvironmentV3ClusterSetting',
     'EnvironmentV3InboundNetworkDependency',
+    'FunctionAppAuthSettings',
+    'FunctionAppAuthSettingsActiveDirectory',
+    'FunctionAppAuthSettingsFacebook',
+    'FunctionAppAuthSettingsGoogle',
+    'FunctionAppAuthSettingsMicrosoft',
+    'FunctionAppAuthSettingsTwitter',
+    'FunctionAppConnectionString',
     'FunctionAppFunctionFile',
+    'FunctionAppIdentity',
+    'FunctionAppSiteConfig',
+    'FunctionAppSiteConfigCors',
+    'FunctionAppSiteConfigIpRestriction',
+    'FunctionAppSiteConfigIpRestrictionHeaders',
+    'FunctionAppSiteConfigScmIpRestriction',
+    'FunctionAppSiteConfigScmIpRestrictionHeaders',
+    'FunctionAppSiteCredential',
+    'FunctionAppSourceControl',
     'LinuxFunctionAppAuthSettings',
     'LinuxFunctionAppAuthSettingsActiveDirectory',
     'LinuxFunctionAppAuthSettingsFacebook',
@@ -3965,6 +4006,2276 @@ class AppFlexConsumptionStickySettings(dict):
 
 
 @pulumi.output_type
+class AppServiceAuthSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "activeDirectory":
+            suggest = "active_directory"
+        elif key == "additionalLoginParams":
+            suggest = "additional_login_params"
+        elif key == "allowedExternalRedirectUrls":
+            suggest = "allowed_external_redirect_urls"
+        elif key == "defaultProvider":
+            suggest = "default_provider"
+        elif key == "runtimeVersion":
+            suggest = "runtime_version"
+        elif key == "tokenRefreshExtensionHours":
+            suggest = "token_refresh_extension_hours"
+        elif key == "tokenStoreEnabled":
+            suggest = "token_store_enabled"
+        elif key == "unauthenticatedClientAction":
+            suggest = "unauthenticated_client_action"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceAuthSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceAuthSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceAuthSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 active_directory: Optional['outputs.AppServiceAuthSettingsActiveDirectory'] = None,
+                 additional_login_params: Optional[Mapping[str, _builtins.str]] = None,
+                 allowed_external_redirect_urls: Optional[Sequence[_builtins.str]] = None,
+                 default_provider: Optional[_builtins.str] = None,
+                 facebook: Optional['outputs.AppServiceAuthSettingsFacebook'] = None,
+                 google: Optional['outputs.AppServiceAuthSettingsGoogle'] = None,
+                 issuer: Optional[_builtins.str] = None,
+                 microsoft: Optional['outputs.AppServiceAuthSettingsMicrosoft'] = None,
+                 runtime_version: Optional[_builtins.str] = None,
+                 token_refresh_extension_hours: Optional[_builtins.float] = None,
+                 token_store_enabled: Optional[_builtins.bool] = None,
+                 twitter: Optional['outputs.AppServiceAuthSettingsTwitter'] = None,
+                 unauthenticated_client_action: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool enabled: Is Authentication enabled?
+        :param 'AppServiceAuthSettingsActiveDirectoryArgs' active_directory: A `active_directory` block as defined below.
+        :param Mapping[str, _builtins.str] additional_login_params: Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+        :param Sequence[_builtins.str] allowed_external_redirect_urls: External URLs that can be redirected to as part of logging in or logging out of the app.
+        :param _builtins.str default_provider: The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+               
+               > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticated_client_action` to work.
+        :param 'AppServiceAuthSettingsFacebookArgs' facebook: A `facebook` block as defined below.
+        :param 'AppServiceAuthSettingsGoogleArgs' google: A `google` block as defined below.
+        :param _builtins.str issuer: Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+        :param 'AppServiceAuthSettingsMicrosoftArgs' microsoft: A `microsoft` block as defined below.
+        :param _builtins.str runtime_version: The runtime version of the Authentication/Authorization module.
+        :param _builtins.float token_refresh_extension_hours: The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+        :param _builtins.bool token_store_enabled: If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+        :param 'AppServiceAuthSettingsTwitterArgs' twitter: A `twitter` block as defined below.
+        :param _builtins.str unauthenticated_client_action: The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if active_directory is not None:
+            pulumi.set(__self__, "active_directory", active_directory)
+        if additional_login_params is not None:
+            pulumi.set(__self__, "additional_login_params", additional_login_params)
+        if allowed_external_redirect_urls is not None:
+            pulumi.set(__self__, "allowed_external_redirect_urls", allowed_external_redirect_urls)
+        if default_provider is not None:
+            pulumi.set(__self__, "default_provider", default_provider)
+        if facebook is not None:
+            pulumi.set(__self__, "facebook", facebook)
+        if google is not None:
+            pulumi.set(__self__, "google", google)
+        if issuer is not None:
+            pulumi.set(__self__, "issuer", issuer)
+        if microsoft is not None:
+            pulumi.set(__self__, "microsoft", microsoft)
+        if runtime_version is not None:
+            pulumi.set(__self__, "runtime_version", runtime_version)
+        if token_refresh_extension_hours is not None:
+            pulumi.set(__self__, "token_refresh_extension_hours", token_refresh_extension_hours)
+        if token_store_enabled is not None:
+            pulumi.set(__self__, "token_store_enabled", token_store_enabled)
+        if twitter is not None:
+            pulumi.set(__self__, "twitter", twitter)
+        if unauthenticated_client_action is not None:
+            pulumi.set(__self__, "unauthenticated_client_action", unauthenticated_client_action)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Is Authentication enabled?
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="activeDirectory")
+    def active_directory(self) -> Optional['outputs.AppServiceAuthSettingsActiveDirectory']:
+        """
+        A `active_directory` block as defined below.
+        """
+        return pulumi.get(self, "active_directory")
+
+    @_builtins.property
+    @pulumi.getter(name="additionalLoginParams")
+    def additional_login_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+        """
+        return pulumi.get(self, "additional_login_params")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedExternalRedirectUrls")
+    def allowed_external_redirect_urls(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        External URLs that can be redirected to as part of logging in or logging out of the app.
+        """
+        return pulumi.get(self, "allowed_external_redirect_urls")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultProvider")
+    def default_provider(self) -> Optional[_builtins.str]:
+        """
+        The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+
+        > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticated_client_action` to work.
+        """
+        return pulumi.get(self, "default_provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def facebook(self) -> Optional['outputs.AppServiceAuthSettingsFacebook']:
+        """
+        A `facebook` block as defined below.
+        """
+        return pulumi.get(self, "facebook")
+
+    @_builtins.property
+    @pulumi.getter
+    def google(self) -> Optional['outputs.AppServiceAuthSettingsGoogle']:
+        """
+        A `google` block as defined below.
+        """
+        return pulumi.get(self, "google")
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> Optional[_builtins.str]:
+        """
+        Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+        """
+        return pulumi.get(self, "issuer")
+
+    @_builtins.property
+    @pulumi.getter
+    def microsoft(self) -> Optional['outputs.AppServiceAuthSettingsMicrosoft']:
+        """
+        A `microsoft` block as defined below.
+        """
+        return pulumi.get(self, "microsoft")
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeVersion")
+    def runtime_version(self) -> Optional[_builtins.str]:
+        """
+        The runtime version of the Authentication/Authorization module.
+        """
+        return pulumi.get(self, "runtime_version")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenRefreshExtensionHours")
+    def token_refresh_extension_hours(self) -> Optional[_builtins.float]:
+        """
+        The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+        """
+        return pulumi.get(self, "token_refresh_extension_hours")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenStoreEnabled")
+    def token_store_enabled(self) -> Optional[_builtins.bool]:
+        """
+        If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+        """
+        return pulumi.get(self, "token_store_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def twitter(self) -> Optional['outputs.AppServiceAuthSettingsTwitter']:
+        """
+        A `twitter` block as defined below.
+        """
+        return pulumi.get(self, "twitter")
+
+    @_builtins.property
+    @pulumi.getter(name="unauthenticatedClientAction")
+    def unauthenticated_client_action(self) -> Optional[_builtins.str]:
+        """
+        The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+        """
+        return pulumi.get(self, "unauthenticated_client_action")
+
+
+@pulumi.output_type
+class AppServiceAuthSettingsActiveDirectory(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientId":
+            suggest = "client_id"
+        elif key == "allowedAudiences":
+            suggest = "allowed_audiences"
+        elif key == "clientSecret":
+            suggest = "client_secret"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceAuthSettingsActiveDirectory. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceAuthSettingsActiveDirectory.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceAuthSettingsActiveDirectory.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_id: _builtins.str,
+                 allowed_audiences: Optional[Sequence[_builtins.str]] = None,
+                 client_secret: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str client_id: The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+        :param Sequence[_builtins.str] allowed_audiences: Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+        :param _builtins.str client_secret: The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        if allowed_audiences is not None:
+            pulumi.set(__self__, "allowed_audiences", allowed_audiences)
+        if client_secret is not None:
+            pulumi.set(__self__, "client_secret", client_secret)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedAudiences")
+    def allowed_audiences(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+        """
+        return pulumi.get(self, "allowed_audiences")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> Optional[_builtins.str]:
+        """
+        The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+        """
+        return pulumi.get(self, "client_secret")
+
+
+@pulumi.output_type
+class AppServiceAuthSettingsFacebook(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "appId":
+            suggest = "app_id"
+        elif key == "appSecret":
+            suggest = "app_secret"
+        elif key == "oauthScopes":
+            suggest = "oauth_scopes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceAuthSettingsFacebook. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceAuthSettingsFacebook.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceAuthSettingsFacebook.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 app_id: _builtins.str,
+                 app_secret: _builtins.str,
+                 oauth_scopes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str app_id: The App ID of the Facebook app used for login
+        :param _builtins.str app_secret: The App Secret of the Facebook app used for Facebook login.
+        :param Sequence[_builtins.str] oauth_scopes: The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+        """
+        pulumi.set(__self__, "app_id", app_id)
+        pulumi.set(__self__, "app_secret", app_secret)
+        if oauth_scopes is not None:
+            pulumi.set(__self__, "oauth_scopes", oauth_scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="appId")
+    def app_id(self) -> _builtins.str:
+        """
+        The App ID of the Facebook app used for login
+        """
+        return pulumi.get(self, "app_id")
+
+    @_builtins.property
+    @pulumi.getter(name="appSecret")
+    def app_secret(self) -> _builtins.str:
+        """
+        The App Secret of the Facebook app used for Facebook login.
+        """
+        return pulumi.get(self, "app_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthScopes")
+    def oauth_scopes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+        """
+        return pulumi.get(self, "oauth_scopes")
+
+
+@pulumi.output_type
+class AppServiceAuthSettingsGoogle(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientId":
+            suggest = "client_id"
+        elif key == "clientSecret":
+            suggest = "client_secret"
+        elif key == "oauthScopes":
+            suggest = "oauth_scopes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceAuthSettingsGoogle. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceAuthSettingsGoogle.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceAuthSettingsGoogle.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_id: _builtins.str,
+                 client_secret: _builtins.str,
+                 oauth_scopes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str client_id: The OpenID Connect Client ID for the Google web application.
+        :param _builtins.str client_secret: The client secret associated with the Google web application.
+        :param Sequence[_builtins.str] oauth_scopes: The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "client_secret", client_secret)
+        if oauth_scopes is not None:
+            pulumi.set(__self__, "oauth_scopes", oauth_scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        The OpenID Connect Client ID for the Google web application.
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> _builtins.str:
+        """
+        The client secret associated with the Google web application.
+        """
+        return pulumi.get(self, "client_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthScopes")
+    def oauth_scopes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+        """
+        return pulumi.get(self, "oauth_scopes")
+
+
+@pulumi.output_type
+class AppServiceAuthSettingsMicrosoft(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientId":
+            suggest = "client_id"
+        elif key == "clientSecret":
+            suggest = "client_secret"
+        elif key == "oauthScopes":
+            suggest = "oauth_scopes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceAuthSettingsMicrosoft. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceAuthSettingsMicrosoft.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceAuthSettingsMicrosoft.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_id: _builtins.str,
+                 client_secret: _builtins.str,
+                 oauth_scopes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str client_id: The OAuth 2.0 client ID that was created for the app used for authentication.
+        :param _builtins.str client_secret: The OAuth 2.0 client secret that was created for the app used for authentication.
+        :param Sequence[_builtins.str] oauth_scopes: The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "client_secret", client_secret)
+        if oauth_scopes is not None:
+            pulumi.set(__self__, "oauth_scopes", oauth_scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        The OAuth 2.0 client ID that was created for the app used for authentication.
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> _builtins.str:
+        """
+        The OAuth 2.0 client secret that was created for the app used for authentication.
+        """
+        return pulumi.get(self, "client_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthScopes")
+    def oauth_scopes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+        """
+        return pulumi.get(self, "oauth_scopes")
+
+
+@pulumi.output_type
+class AppServiceAuthSettingsTwitter(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "consumerKey":
+            suggest = "consumer_key"
+        elif key == "consumerSecret":
+            suggest = "consumer_secret"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceAuthSettingsTwitter. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceAuthSettingsTwitter.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceAuthSettingsTwitter.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 consumer_key: _builtins.str,
+                 consumer_secret: _builtins.str):
+        """
+        :param _builtins.str consumer_key: The consumer key of the Twitter app used for login
+        :param _builtins.str consumer_secret: The consumer secret of the Twitter app used for login.
+        """
+        pulumi.set(__self__, "consumer_key", consumer_key)
+        pulumi.set(__self__, "consumer_secret", consumer_secret)
+
+    @_builtins.property
+    @pulumi.getter(name="consumerKey")
+    def consumer_key(self) -> _builtins.str:
+        """
+        The consumer key of the Twitter app used for login
+        """
+        return pulumi.get(self, "consumer_key")
+
+    @_builtins.property
+    @pulumi.getter(name="consumerSecret")
+    def consumer_secret(self) -> _builtins.str:
+        """
+        The consumer secret of the Twitter app used for login.
+        """
+        return pulumi.get(self, "consumer_secret")
+
+
+@pulumi.output_type
+class AppServiceBackup(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "storageAccountUrl":
+            suggest = "storage_account_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceBackup. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceBackup.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceBackup.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 schedule: 'outputs.AppServiceBackupSchedule',
+                 storage_account_url: _builtins.str,
+                 enabled: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str name: Specifies the name for this Backup.
+        :param 'AppServiceBackupScheduleArgs' schedule: A `schedule` block as defined below.
+        :param _builtins.str storage_account_url: The SAS URL to a Storage Container where Backups should be saved.
+        :param _builtins.bool enabled: Is this Backup enabled? Defaults to `true`.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "schedule", schedule)
+        pulumi.set(__self__, "storage_account_url", storage_account_url)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Specifies the name for this Backup.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def schedule(self) -> 'outputs.AppServiceBackupSchedule':
+        """
+        A `schedule` block as defined below.
+        """
+        return pulumi.get(self, "schedule")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAccountUrl")
+    def storage_account_url(self) -> _builtins.str:
+        """
+        The SAS URL to a Storage Container where Backups should be saved.
+        """
+        return pulumi.get(self, "storage_account_url")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Is this Backup enabled? Defaults to `true`.
+        """
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class AppServiceBackupSchedule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "frequencyInterval":
+            suggest = "frequency_interval"
+        elif key == "frequencyUnit":
+            suggest = "frequency_unit"
+        elif key == "keepAtLeastOneBackup":
+            suggest = "keep_at_least_one_backup"
+        elif key == "retentionPeriodInDays":
+            suggest = "retention_period_in_days"
+        elif key == "startTime":
+            suggest = "start_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceBackupSchedule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceBackupSchedule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceBackupSchedule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 frequency_interval: _builtins.int,
+                 frequency_unit: _builtins.str,
+                 keep_at_least_one_backup: Optional[_builtins.bool] = None,
+                 retention_period_in_days: Optional[_builtins.int] = None,
+                 start_time: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int frequency_interval: Sets how often the backup should be executed.
+        :param _builtins.str frequency_unit: Sets the unit of time for how often the backup should be executed. Possible values are `Day` or `Hour`.
+        :param _builtins.bool keep_at_least_one_backup: Should at least one backup always be kept in the Storage Account by the Retention Policy, regardless of how old it is?
+        :param _builtins.int retention_period_in_days: Specifies the number of days after which Backups should be deleted. Defaults to `30`.
+        :param _builtins.str start_time: Sets when the schedule should start working.
+        """
+        pulumi.set(__self__, "frequency_interval", frequency_interval)
+        pulumi.set(__self__, "frequency_unit", frequency_unit)
+        if keep_at_least_one_backup is not None:
+            pulumi.set(__self__, "keep_at_least_one_backup", keep_at_least_one_backup)
+        if retention_period_in_days is not None:
+            pulumi.set(__self__, "retention_period_in_days", retention_period_in_days)
+        if start_time is not None:
+            pulumi.set(__self__, "start_time", start_time)
+
+    @_builtins.property
+    @pulumi.getter(name="frequencyInterval")
+    def frequency_interval(self) -> _builtins.int:
+        """
+        Sets how often the backup should be executed.
+        """
+        return pulumi.get(self, "frequency_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="frequencyUnit")
+    def frequency_unit(self) -> _builtins.str:
+        """
+        Sets the unit of time for how often the backup should be executed. Possible values are `Day` or `Hour`.
+        """
+        return pulumi.get(self, "frequency_unit")
+
+    @_builtins.property
+    @pulumi.getter(name="keepAtLeastOneBackup")
+    def keep_at_least_one_backup(self) -> Optional[_builtins.bool]:
+        """
+        Should at least one backup always be kept in the Storage Account by the Retention Policy, regardless of how old it is?
+        """
+        return pulumi.get(self, "keep_at_least_one_backup")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionPeriodInDays")
+    def retention_period_in_days(self) -> Optional[_builtins.int]:
+        """
+        Specifies the number of days after which Backups should be deleted. Defaults to `30`.
+        """
+        return pulumi.get(self, "retention_period_in_days")
+
+    @_builtins.property
+    @pulumi.getter(name="startTime")
+    def start_time(self) -> Optional[_builtins.str]:
+        """
+        Sets when the schedule should start working.
+        """
+        return pulumi.get(self, "start_time")
+
+
+@pulumi.output_type
+class AppServiceConnectionString(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: The name of the Connection String.
+        :param _builtins.str type: The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+        :param _builtins.str value: The value for the Connection String.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the Connection String.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The value for the Connection String.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class AppServiceIdentity(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "identityIds":
+            suggest = "identity_ids"
+        elif key == "principalId":
+            suggest = "principal_id"
+        elif key == "tenantId":
+            suggest = "tenant_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceIdentity. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceIdentity.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceIdentity.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 type: _builtins.str,
+                 identity_ids: Optional[Sequence[_builtins.str]] = None,
+                 principal_id: Optional[_builtins.str] = None,
+                 tenant_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str type: Specifies the identity type of the App Service. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identity_ids` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+               
+               > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principal_id` and `tenant_id` can be retrieved after the App Service has been created. More details are available below.
+        :param Sequence[_builtins.str] identity_ids: Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+        :param _builtins.str principal_id: The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+        :param _builtins.str tenant_id: The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+        """
+        pulumi.set(__self__, "type", type)
+        if identity_ids is not None:
+            pulumi.set(__self__, "identity_ids", identity_ids)
+        if principal_id is not None:
+            pulumi.set(__self__, "principal_id", principal_id)
+        if tenant_id is not None:
+            pulumi.set(__self__, "tenant_id", tenant_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Specifies the identity type of the App Service. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identity_ids` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+
+        > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principal_id` and `tenant_id` can be retrieved after the App Service has been created. More details are available below.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="identityIds")
+    def identity_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+        """
+        return pulumi.get(self, "identity_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="principalId")
+    def principal_id(self) -> Optional[_builtins.str]:
+        """
+        The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+        """
+        return pulumi.get(self, "principal_id")
+
+    @_builtins.property
+    @pulumi.getter(name="tenantId")
+    def tenant_id(self) -> Optional[_builtins.str]:
+        """
+        The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+        """
+        return pulumi.get(self, "tenant_id")
+
+
+@pulumi.output_type
+class AppServiceLogs(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "applicationLogs":
+            suggest = "application_logs"
+        elif key == "detailedErrorMessagesEnabled":
+            suggest = "detailed_error_messages_enabled"
+        elif key == "failedRequestTracingEnabled":
+            suggest = "failed_request_tracing_enabled"
+        elif key == "httpLogs":
+            suggest = "http_logs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceLogs. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceLogs.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceLogs.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 application_logs: Optional['outputs.AppServiceLogsApplicationLogs'] = None,
+                 detailed_error_messages_enabled: Optional[_builtins.bool] = None,
+                 failed_request_tracing_enabled: Optional[_builtins.bool] = None,
+                 http_logs: Optional['outputs.AppServiceLogsHttpLogs'] = None):
+        """
+        :param 'AppServiceLogsApplicationLogsArgs' application_logs: An `application_logs` block as defined below.
+        :param _builtins.bool detailed_error_messages_enabled: Should `Detailed error messages` be enabled on this App Service? Defaults to `false`.
+        :param _builtins.bool failed_request_tracing_enabled: Should `Failed request tracing` be enabled on this App Service? Defaults to `false`.
+        :param 'AppServiceLogsHttpLogsArgs' http_logs: An `http_logs` block as defined below.
+        """
+        if application_logs is not None:
+            pulumi.set(__self__, "application_logs", application_logs)
+        if detailed_error_messages_enabled is not None:
+            pulumi.set(__self__, "detailed_error_messages_enabled", detailed_error_messages_enabled)
+        if failed_request_tracing_enabled is not None:
+            pulumi.set(__self__, "failed_request_tracing_enabled", failed_request_tracing_enabled)
+        if http_logs is not None:
+            pulumi.set(__self__, "http_logs", http_logs)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationLogs")
+    def application_logs(self) -> Optional['outputs.AppServiceLogsApplicationLogs']:
+        """
+        An `application_logs` block as defined below.
+        """
+        return pulumi.get(self, "application_logs")
+
+    @_builtins.property
+    @pulumi.getter(name="detailedErrorMessagesEnabled")
+    def detailed_error_messages_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Should `Detailed error messages` be enabled on this App Service? Defaults to `false`.
+        """
+        return pulumi.get(self, "detailed_error_messages_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="failedRequestTracingEnabled")
+    def failed_request_tracing_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Should `Failed request tracing` be enabled on this App Service? Defaults to `false`.
+        """
+        return pulumi.get(self, "failed_request_tracing_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="httpLogs")
+    def http_logs(self) -> Optional['outputs.AppServiceLogsHttpLogs']:
+        """
+        An `http_logs` block as defined below.
+        """
+        return pulumi.get(self, "http_logs")
+
+
+@pulumi.output_type
+class AppServiceLogsApplicationLogs(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "azureBlobStorage":
+            suggest = "azure_blob_storage"
+        elif key == "fileSystemLevel":
+            suggest = "file_system_level"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceLogsApplicationLogs. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceLogsApplicationLogs.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceLogsApplicationLogs.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 azure_blob_storage: Optional['outputs.AppServiceLogsApplicationLogsAzureBlobStorage'] = None,
+                 file_system_level: Optional[_builtins.str] = None):
+        """
+        :param 'AppServiceLogsApplicationLogsAzureBlobStorageArgs' azure_blob_storage: An `azure_blob_storage` block as defined below.
+        :param _builtins.str file_system_level: Log level for filesystem based logging. Supported values are `Error`, `Information`, `Verbose`, `Warning` and `Off`. Defaults to `Off`.
+        """
+        if azure_blob_storage is not None:
+            pulumi.set(__self__, "azure_blob_storage", azure_blob_storage)
+        if file_system_level is not None:
+            pulumi.set(__self__, "file_system_level", file_system_level)
+
+    @_builtins.property
+    @pulumi.getter(name="azureBlobStorage")
+    def azure_blob_storage(self) -> Optional['outputs.AppServiceLogsApplicationLogsAzureBlobStorage']:
+        """
+        An `azure_blob_storage` block as defined below.
+        """
+        return pulumi.get(self, "azure_blob_storage")
+
+    @_builtins.property
+    @pulumi.getter(name="fileSystemLevel")
+    def file_system_level(self) -> Optional[_builtins.str]:
+        """
+        Log level for filesystem based logging. Supported values are `Error`, `Information`, `Verbose`, `Warning` and `Off`. Defaults to `Off`.
+        """
+        return pulumi.get(self, "file_system_level")
+
+
+@pulumi.output_type
+class AppServiceLogsApplicationLogsAzureBlobStorage(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "retentionInDays":
+            suggest = "retention_in_days"
+        elif key == "sasUrl":
+            suggest = "sas_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceLogsApplicationLogsAzureBlobStorage. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceLogsApplicationLogsAzureBlobStorage.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceLogsApplicationLogsAzureBlobStorage.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 level: _builtins.str,
+                 retention_in_days: _builtins.int,
+                 sas_url: _builtins.str):
+        """
+        :param _builtins.str level: The level at which to log. Possible values include `Error`, `Warning`, `Information`, `Verbose` and `Off`. **NOTE:** this field is not available for `http_logs`
+        :param _builtins.int retention_in_days: The number of days to retain logs for.
+        :param _builtins.str sas_url: The URL to the storage container with a shared access signature token appended.
+               
+               > **Note:** There isn't enough information to for the provider to generate the `sas_url` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+        """
+        pulumi.set(__self__, "level", level)
+        pulumi.set(__self__, "retention_in_days", retention_in_days)
+        pulumi.set(__self__, "sas_url", sas_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> _builtins.str:
+        """
+        The level at which to log. Possible values include `Error`, `Warning`, `Information`, `Verbose` and `Off`. **NOTE:** this field is not available for `http_logs`
+        """
+        return pulumi.get(self, "level")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionInDays")
+    def retention_in_days(self) -> _builtins.int:
+        """
+        The number of days to retain logs for.
+        """
+        return pulumi.get(self, "retention_in_days")
+
+    @_builtins.property
+    @pulumi.getter(name="sasUrl")
+    def sas_url(self) -> _builtins.str:
+        """
+        The URL to the storage container with a shared access signature token appended.
+
+        > **Note:** There isn't enough information to for the provider to generate the `sas_url` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+        """
+        return pulumi.get(self, "sas_url")
+
+
+@pulumi.output_type
+class AppServiceLogsHttpLogs(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "azureBlobStorage":
+            suggest = "azure_blob_storage"
+        elif key == "fileSystem":
+            suggest = "file_system"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceLogsHttpLogs. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceLogsHttpLogs.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceLogsHttpLogs.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 azure_blob_storage: Optional['outputs.AppServiceLogsHttpLogsAzureBlobStorage'] = None,
+                 file_system: Optional['outputs.AppServiceLogsHttpLogsFileSystem'] = None):
+        """
+        :param 'AppServiceLogsHttpLogsAzureBlobStorageArgs' azure_blob_storage: An `azure_blob_storage` block as defined below.
+        :param 'AppServiceLogsHttpLogsFileSystemArgs' file_system: A `file_system` block as defined below.
+        """
+        if azure_blob_storage is not None:
+            pulumi.set(__self__, "azure_blob_storage", azure_blob_storage)
+        if file_system is not None:
+            pulumi.set(__self__, "file_system", file_system)
+
+    @_builtins.property
+    @pulumi.getter(name="azureBlobStorage")
+    def azure_blob_storage(self) -> Optional['outputs.AppServiceLogsHttpLogsAzureBlobStorage']:
+        """
+        An `azure_blob_storage` block as defined below.
+        """
+        return pulumi.get(self, "azure_blob_storage")
+
+    @_builtins.property
+    @pulumi.getter(name="fileSystem")
+    def file_system(self) -> Optional['outputs.AppServiceLogsHttpLogsFileSystem']:
+        """
+        A `file_system` block as defined below.
+        """
+        return pulumi.get(self, "file_system")
+
+
+@pulumi.output_type
+class AppServiceLogsHttpLogsAzureBlobStorage(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "retentionInDays":
+            suggest = "retention_in_days"
+        elif key == "sasUrl":
+            suggest = "sas_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceLogsHttpLogsAzureBlobStorage. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceLogsHttpLogsAzureBlobStorage.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceLogsHttpLogsAzureBlobStorage.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 retention_in_days: _builtins.int,
+                 sas_url: _builtins.str):
+        """
+        :param _builtins.int retention_in_days: The number of days to retain logs for.
+        :param _builtins.str sas_url: The URL to the storage container with a shared access signature token appended.
+               
+               > **Note:** There isn't enough information to for the provider to generate the `sas_url` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+        """
+        pulumi.set(__self__, "retention_in_days", retention_in_days)
+        pulumi.set(__self__, "sas_url", sas_url)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionInDays")
+    def retention_in_days(self) -> _builtins.int:
+        """
+        The number of days to retain logs for.
+        """
+        return pulumi.get(self, "retention_in_days")
+
+    @_builtins.property
+    @pulumi.getter(name="sasUrl")
+    def sas_url(self) -> _builtins.str:
+        """
+        The URL to the storage container with a shared access signature token appended.
+
+        > **Note:** There isn't enough information to for the provider to generate the `sas_url` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+        """
+        return pulumi.get(self, "sas_url")
+
+
+@pulumi.output_type
+class AppServiceLogsHttpLogsFileSystem(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "retentionInDays":
+            suggest = "retention_in_days"
+        elif key == "retentionInMb":
+            suggest = "retention_in_mb"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceLogsHttpLogsFileSystem. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceLogsHttpLogsFileSystem.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceLogsHttpLogsFileSystem.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 retention_in_days: _builtins.int,
+                 retention_in_mb: _builtins.int):
+        """
+        :param _builtins.int retention_in_days: The number of days to retain logs for.
+        :param _builtins.int retention_in_mb: The maximum size in megabytes that HTTP log files can use before being removed.
+        """
+        pulumi.set(__self__, "retention_in_days", retention_in_days)
+        pulumi.set(__self__, "retention_in_mb", retention_in_mb)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionInDays")
+    def retention_in_days(self) -> _builtins.int:
+        """
+        The number of days to retain logs for.
+        """
+        return pulumi.get(self, "retention_in_days")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionInMb")
+    def retention_in_mb(self) -> _builtins.int:
+        """
+        The maximum size in megabytes that HTTP log files can use before being removed.
+        """
+        return pulumi.get(self, "retention_in_mb")
+
+
+@pulumi.output_type
+class AppServiceSiteConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "acrUseManagedIdentityCredentials":
+            suggest = "acr_use_managed_identity_credentials"
+        elif key == "acrUserManagedIdentityClientId":
+            suggest = "acr_user_managed_identity_client_id"
+        elif key == "alwaysOn":
+            suggest = "always_on"
+        elif key == "appCommandLine":
+            suggest = "app_command_line"
+        elif key == "autoSwapSlotName":
+            suggest = "auto_swap_slot_name"
+        elif key == "defaultDocuments":
+            suggest = "default_documents"
+        elif key == "dotnetFrameworkVersion":
+            suggest = "dotnet_framework_version"
+        elif key == "ftpsState":
+            suggest = "ftps_state"
+        elif key == "healthCheckPath":
+            suggest = "health_check_path"
+        elif key == "http2Enabled":
+            suggest = "http2_enabled"
+        elif key == "ipRestrictions":
+            suggest = "ip_restrictions"
+        elif key == "javaContainer":
+            suggest = "java_container"
+        elif key == "javaContainerVersion":
+            suggest = "java_container_version"
+        elif key == "javaVersion":
+            suggest = "java_version"
+        elif key == "linuxFxVersion":
+            suggest = "linux_fx_version"
+        elif key == "localMysqlEnabled":
+            suggest = "local_mysql_enabled"
+        elif key == "managedPipelineMode":
+            suggest = "managed_pipeline_mode"
+        elif key == "minTlsVersion":
+            suggest = "min_tls_version"
+        elif key == "numberOfWorkers":
+            suggest = "number_of_workers"
+        elif key == "phpVersion":
+            suggest = "php_version"
+        elif key == "pythonVersion":
+            suggest = "python_version"
+        elif key == "remoteDebuggingEnabled":
+            suggest = "remote_debugging_enabled"
+        elif key == "remoteDebuggingVersion":
+            suggest = "remote_debugging_version"
+        elif key == "scmIpRestrictions":
+            suggest = "scm_ip_restrictions"
+        elif key == "scmType":
+            suggest = "scm_type"
+        elif key == "scmUseMainIpRestriction":
+            suggest = "scm_use_main_ip_restriction"
+        elif key == "use32BitWorkerProcess":
+            suggest = "use32_bit_worker_process"
+        elif key == "vnetRouteAllEnabled":
+            suggest = "vnet_route_all_enabled"
+        elif key == "websocketsEnabled":
+            suggest = "websockets_enabled"
+        elif key == "windowsFxVersion":
+            suggest = "windows_fx_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceSiteConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceSiteConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceSiteConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 acr_use_managed_identity_credentials: Optional[_builtins.bool] = None,
+                 acr_user_managed_identity_client_id: Optional[_builtins.str] = None,
+                 always_on: Optional[_builtins.bool] = None,
+                 app_command_line: Optional[_builtins.str] = None,
+                 auto_swap_slot_name: Optional[_builtins.str] = None,
+                 cors: Optional['outputs.AppServiceSiteConfigCors'] = None,
+                 default_documents: Optional[Sequence[_builtins.str]] = None,
+                 dotnet_framework_version: Optional[_builtins.str] = None,
+                 ftps_state: Optional[_builtins.str] = None,
+                 health_check_path: Optional[_builtins.str] = None,
+                 http2_enabled: Optional[_builtins.bool] = None,
+                 ip_restrictions: Optional[Sequence['outputs.AppServiceSiteConfigIpRestriction']] = None,
+                 java_container: Optional[_builtins.str] = None,
+                 java_container_version: Optional[_builtins.str] = None,
+                 java_version: Optional[_builtins.str] = None,
+                 linux_fx_version: Optional[_builtins.str] = None,
+                 local_mysql_enabled: Optional[_builtins.bool] = None,
+                 managed_pipeline_mode: Optional[_builtins.str] = None,
+                 min_tls_version: Optional[_builtins.str] = None,
+                 number_of_workers: Optional[_builtins.int] = None,
+                 php_version: Optional[_builtins.str] = None,
+                 python_version: Optional[_builtins.str] = None,
+                 remote_debugging_enabled: Optional[_builtins.bool] = None,
+                 remote_debugging_version: Optional[_builtins.str] = None,
+                 scm_ip_restrictions: Optional[Sequence['outputs.AppServiceSiteConfigScmIpRestriction']] = None,
+                 scm_type: Optional[_builtins.str] = None,
+                 scm_use_main_ip_restriction: Optional[_builtins.bool] = None,
+                 use32_bit_worker_process: Optional[_builtins.bool] = None,
+                 vnet_route_all_enabled: Optional[_builtins.bool] = None,
+                 websockets_enabled: Optional[_builtins.bool] = None,
+                 windows_fx_version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool acr_use_managed_identity_credentials: Are Managed Identity Credentials used for Azure Container Registry pull
+        :param _builtins.str acr_user_managed_identity_client_id: If using User Managed Identity, the User Managed Identity Client Id
+               
+               > **NOTE:** When using User Managed Identity with Azure Container Registry the Identity will need to have the [ACRPull role assigned](https://docs.microsoft.com/azure/container-registry/container-registry-authentication-managed-identity#example-1-access-with-a-user-assigned-identity)
+        :param _builtins.bool always_on: Should the app be loaded at all times? Defaults to `false`.
+               
+               > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `always_on` must be set to `false`.
+        :param _builtins.str app_command_line: App command line to launch, e.g. `/sbin/myserver -b 0.0.0.0`.
+        :param _builtins.str auto_swap_slot_name: The name of the slot to automatically swap to during deployment
+        :param 'AppServiceSiteConfigCorsArgs' cors: A `cors` block as defined below.
+        :param Sequence[_builtins.str] default_documents: The ordering of default documents to load, if an address isn't specified.
+        :param _builtins.str dotnet_framework_version: The version of the .NET framework's CLR used in this App Service. Possible values are `v2.0` (which will use the latest version of the .NET framework for the .NET CLR v2 - currently `.net 3.5`), `v4.0` (which corresponds to the latest version of the .NET CLR v4 - which at the time of writing is `.net 4.7.1`), `v5.0` and `v6.0`. [For more information on which .NET CLR version to use based on the .NET framework you're targeting - please see this table](https://en.wikipedia.org/wiki/.NET_Framework_version_history#Overview). Defaults to `v4.0`.
+        :param _builtins.str ftps_state: State of FTP / FTPS service for this App Service. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`.
+        :param _builtins.str health_check_path: The health check path to be pinged by App Service. [For more information - please see App Service health check announcement](https://azure.github.io/AppService/2020/08/24/healthcheck-on-app-service.html).
+        :param _builtins.bool http2_enabled: Is HTTP2 Enabled on this App Service? Defaults to `false`.
+        :param Sequence['AppServiceSiteConfigIpRestrictionArgs'] ip_restrictions: A list of objects representing ip restrictions as defined below.
+               
+               > **NOTE** User has to explicitly set `ip_restriction` to empty slice (`[]`) to remove it.
+        :param _builtins.str java_container: The Java Container to use. If specified `java_version` and `java_container_version` must also be specified. Possible values are `JAVA`, `JETTY`, and `TOMCAT`.
+        :param _builtins.str java_container_version: The version of the Java Container to use. If specified `java_version` and `java_container` must also be specified.
+        :param _builtins.str java_version: The version of Java to use. If specified `java_container` and `java_container_version` must also be specified. Possible values are `1.7`, `1.8` and `11` and their specific versions - except for Java 11 (e.g. `1.7.0_80`, `1.8.0_181`, `11`)
+        :param _builtins.str linux_fx_version: Linux App Framework and version for the App Service. Possible options are a Docker container (`DOCKER|<user/image:tag>`), a base-64 encoded Docker Compose file (`COMPOSE|${filebase64("compose.yml")}`) or a base-64 encoded Kubernetes Manifest (`KUBE|${filebase64("kubernetes.yml")}`).
+               
+               > **NOTE:** To set this property the App Service Plan to which the App belongs must be configured with `kind = "Linux"`, and `reserved = true` or the API will reject any value supplied.
+        :param _builtins.bool local_mysql_enabled: Is "MySQL In App" Enabled? This runs a local MySQL instance with your app and shares resources from the App Service plan.
+               
+               > **NOTE:** MySQL In App is not intended for production environments and will not scale beyond a single instance. Instead you may wish to use Azure Database for MySQL.
+        :param _builtins.str managed_pipeline_mode: The Managed Pipeline Mode. Possible values are `Integrated` and `Classic`. Defaults to `Integrated`.
+        :param _builtins.str min_tls_version: The minimum supported TLS version for the app service. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new app services.
+        :param _builtins.int number_of_workers: The scaled number of workers (for per site scaling) of this App Service. Requires that `per_site_scaling` is enabled on the `appservice.Plan`. [For more information - please see Microsoft documentation on high-density hosting](https://docs.microsoft.com/azure/app-service/manage-scale-per-app).
+        :param _builtins.str php_version: The version of PHP to use in this App Service. Possible values are `5.5`, `5.6`, `7.0`, `7.1`, `7.2`, `7.3` and `7.4`.
+        :param _builtins.str python_version: The version of Python to use in this App Service. Possible values are `2.7` and `3.4`.
+        :param _builtins.bool remote_debugging_enabled: Is Remote Debugging Enabled? Defaults to `false`.
+        :param _builtins.str remote_debugging_version: Which version of Visual Studio should the Remote Debugger be compatible with? Currently only `VS2022` is supported.
+        :param Sequence['AppServiceSiteConfigScmIpRestrictionArgs'] scm_ip_restrictions: A list of `scm_ip_restriction` objects representing IP restrictions as defined below.
+               
+               > **NOTE** User has to explicitly set `scm_ip_restriction` to empty slice (`[]`) to remove it.
+        :param _builtins.str scm_type: The type of Source Control enabled for this App Service. Defaults to `None`. Possible values are: `BitbucketGit`, `BitbucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None`, `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`
+        :param _builtins.bool scm_use_main_ip_restriction: IP security restrictions for scm to use main. Defaults to `false`.
+               
+               > **NOTE** Any `scm_ip_restriction` blocks configured are ignored by the service when `scm_use_main_ip_restriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+        :param _builtins.bool use32_bit_worker_process: Should the App Service run in 32 bit mode, rather than 64 bit mode?
+               
+               > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `use_32_bit_worker_process` must be set to `true`.
+        :param _builtins.bool vnet_route_all_enabled: Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+               
+               > **NOTE:** This setting supersedes the previous mechanism of setting the `app_settings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+        :param _builtins.bool websockets_enabled: Should WebSockets be enabled?
+        :param _builtins.str windows_fx_version: The Windows Docker container image (`DOCKER|<user/image:tag>`)
+        """
+        if acr_use_managed_identity_credentials is not None:
+            pulumi.set(__self__, "acr_use_managed_identity_credentials", acr_use_managed_identity_credentials)
+        if acr_user_managed_identity_client_id is not None:
+            pulumi.set(__self__, "acr_user_managed_identity_client_id", acr_user_managed_identity_client_id)
+        if always_on is not None:
+            pulumi.set(__self__, "always_on", always_on)
+        if app_command_line is not None:
+            pulumi.set(__self__, "app_command_line", app_command_line)
+        if auto_swap_slot_name is not None:
+            pulumi.set(__self__, "auto_swap_slot_name", auto_swap_slot_name)
+        if cors is not None:
+            pulumi.set(__self__, "cors", cors)
+        if default_documents is not None:
+            pulumi.set(__self__, "default_documents", default_documents)
+        if dotnet_framework_version is not None:
+            pulumi.set(__self__, "dotnet_framework_version", dotnet_framework_version)
+        if ftps_state is not None:
+            pulumi.set(__self__, "ftps_state", ftps_state)
+        if health_check_path is not None:
+            pulumi.set(__self__, "health_check_path", health_check_path)
+        if http2_enabled is not None:
+            pulumi.set(__self__, "http2_enabled", http2_enabled)
+        if ip_restrictions is not None:
+            pulumi.set(__self__, "ip_restrictions", ip_restrictions)
+        if java_container is not None:
+            pulumi.set(__self__, "java_container", java_container)
+        if java_container_version is not None:
+            pulumi.set(__self__, "java_container_version", java_container_version)
+        if java_version is not None:
+            pulumi.set(__self__, "java_version", java_version)
+        if linux_fx_version is not None:
+            pulumi.set(__self__, "linux_fx_version", linux_fx_version)
+        if local_mysql_enabled is not None:
+            pulumi.set(__self__, "local_mysql_enabled", local_mysql_enabled)
+        if managed_pipeline_mode is not None:
+            pulumi.set(__self__, "managed_pipeline_mode", managed_pipeline_mode)
+        if min_tls_version is not None:
+            pulumi.set(__self__, "min_tls_version", min_tls_version)
+        if number_of_workers is not None:
+            pulumi.set(__self__, "number_of_workers", number_of_workers)
+        if php_version is not None:
+            pulumi.set(__self__, "php_version", php_version)
+        if python_version is not None:
+            pulumi.set(__self__, "python_version", python_version)
+        if remote_debugging_enabled is not None:
+            pulumi.set(__self__, "remote_debugging_enabled", remote_debugging_enabled)
+        if remote_debugging_version is not None:
+            pulumi.set(__self__, "remote_debugging_version", remote_debugging_version)
+        if scm_ip_restrictions is not None:
+            pulumi.set(__self__, "scm_ip_restrictions", scm_ip_restrictions)
+        if scm_type is not None:
+            pulumi.set(__self__, "scm_type", scm_type)
+        if scm_use_main_ip_restriction is not None:
+            pulumi.set(__self__, "scm_use_main_ip_restriction", scm_use_main_ip_restriction)
+        if use32_bit_worker_process is not None:
+            pulumi.set(__self__, "use32_bit_worker_process", use32_bit_worker_process)
+        if vnet_route_all_enabled is not None:
+            pulumi.set(__self__, "vnet_route_all_enabled", vnet_route_all_enabled)
+        if websockets_enabled is not None:
+            pulumi.set(__self__, "websockets_enabled", websockets_enabled)
+        if windows_fx_version is not None:
+            pulumi.set(__self__, "windows_fx_version", windows_fx_version)
+
+    @_builtins.property
+    @pulumi.getter(name="acrUseManagedIdentityCredentials")
+    def acr_use_managed_identity_credentials(self) -> Optional[_builtins.bool]:
+        """
+        Are Managed Identity Credentials used for Azure Container Registry pull
+        """
+        return pulumi.get(self, "acr_use_managed_identity_credentials")
+
+    @_builtins.property
+    @pulumi.getter(name="acrUserManagedIdentityClientId")
+    def acr_user_managed_identity_client_id(self) -> Optional[_builtins.str]:
+        """
+        If using User Managed Identity, the User Managed Identity Client Id
+
+        > **NOTE:** When using User Managed Identity with Azure Container Registry the Identity will need to have the [ACRPull role assigned](https://docs.microsoft.com/azure/container-registry/container-registry-authentication-managed-identity#example-1-access-with-a-user-assigned-identity)
+        """
+        return pulumi.get(self, "acr_user_managed_identity_client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysOn")
+    def always_on(self) -> Optional[_builtins.bool]:
+        """
+        Should the app be loaded at all times? Defaults to `false`.
+
+        > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `always_on` must be set to `false`.
+        """
+        return pulumi.get(self, "always_on")
+
+    @_builtins.property
+    @pulumi.getter(name="appCommandLine")
+    def app_command_line(self) -> Optional[_builtins.str]:
+        """
+        App command line to launch, e.g. `/sbin/myserver -b 0.0.0.0`.
+        """
+        return pulumi.get(self, "app_command_line")
+
+    @_builtins.property
+    @pulumi.getter(name="autoSwapSlotName")
+    def auto_swap_slot_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the slot to automatically swap to during deployment
+        """
+        return pulumi.get(self, "auto_swap_slot_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def cors(self) -> Optional['outputs.AppServiceSiteConfigCors']:
+        """
+        A `cors` block as defined below.
+        """
+        return pulumi.get(self, "cors")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultDocuments")
+    def default_documents(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The ordering of default documents to load, if an address isn't specified.
+        """
+        return pulumi.get(self, "default_documents")
+
+    @_builtins.property
+    @pulumi.getter(name="dotnetFrameworkVersion")
+    def dotnet_framework_version(self) -> Optional[_builtins.str]:
+        """
+        The version of the .NET framework's CLR used in this App Service. Possible values are `v2.0` (which will use the latest version of the .NET framework for the .NET CLR v2 - currently `.net 3.5`), `v4.0` (which corresponds to the latest version of the .NET CLR v4 - which at the time of writing is `.net 4.7.1`), `v5.0` and `v6.0`. [For more information on which .NET CLR version to use based on the .NET framework you're targeting - please see this table](https://en.wikipedia.org/wiki/.NET_Framework_version_history#Overview). Defaults to `v4.0`.
+        """
+        return pulumi.get(self, "dotnet_framework_version")
+
+    @_builtins.property
+    @pulumi.getter(name="ftpsState")
+    def ftps_state(self) -> Optional[_builtins.str]:
+        """
+        State of FTP / FTPS service for this App Service. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`.
+        """
+        return pulumi.get(self, "ftps_state")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckPath")
+    def health_check_path(self) -> Optional[_builtins.str]:
+        """
+        The health check path to be pinged by App Service. [For more information - please see App Service health check announcement](https://azure.github.io/AppService/2020/08/24/healthcheck-on-app-service.html).
+        """
+        return pulumi.get(self, "health_check_path")
+
+    @_builtins.property
+    @pulumi.getter(name="http2Enabled")
+    def http2_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Is HTTP2 Enabled on this App Service? Defaults to `false`.
+        """
+        return pulumi.get(self, "http2_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="ipRestrictions")
+    def ip_restrictions(self) -> Optional[Sequence['outputs.AppServiceSiteConfigIpRestriction']]:
+        """
+        A list of objects representing ip restrictions as defined below.
+
+        > **NOTE** User has to explicitly set `ip_restriction` to empty slice (`[]`) to remove it.
+        """
+        return pulumi.get(self, "ip_restrictions")
+
+    @_builtins.property
+    @pulumi.getter(name="javaContainer")
+    def java_container(self) -> Optional[_builtins.str]:
+        """
+        The Java Container to use. If specified `java_version` and `java_container_version` must also be specified. Possible values are `JAVA`, `JETTY`, and `TOMCAT`.
+        """
+        return pulumi.get(self, "java_container")
+
+    @_builtins.property
+    @pulumi.getter(name="javaContainerVersion")
+    def java_container_version(self) -> Optional[_builtins.str]:
+        """
+        The version of the Java Container to use. If specified `java_version` and `java_container` must also be specified.
+        """
+        return pulumi.get(self, "java_container_version")
+
+    @_builtins.property
+    @pulumi.getter(name="javaVersion")
+    def java_version(self) -> Optional[_builtins.str]:
+        """
+        The version of Java to use. If specified `java_container` and `java_container_version` must also be specified. Possible values are `1.7`, `1.8` and `11` and their specific versions - except for Java 11 (e.g. `1.7.0_80`, `1.8.0_181`, `11`)
+        """
+        return pulumi.get(self, "java_version")
+
+    @_builtins.property
+    @pulumi.getter(name="linuxFxVersion")
+    def linux_fx_version(self) -> Optional[_builtins.str]:
+        """
+        Linux App Framework and version for the App Service. Possible options are a Docker container (`DOCKER|<user/image:tag>`), a base-64 encoded Docker Compose file (`COMPOSE|${filebase64("compose.yml")}`) or a base-64 encoded Kubernetes Manifest (`KUBE|${filebase64("kubernetes.yml")}`).
+
+        > **NOTE:** To set this property the App Service Plan to which the App belongs must be configured with `kind = "Linux"`, and `reserved = true` or the API will reject any value supplied.
+        """
+        return pulumi.get(self, "linux_fx_version")
+
+    @_builtins.property
+    @pulumi.getter(name="localMysqlEnabled")
+    def local_mysql_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Is "MySQL In App" Enabled? This runs a local MySQL instance with your app and shares resources from the App Service plan.
+
+        > **NOTE:** MySQL In App is not intended for production environments and will not scale beyond a single instance. Instead you may wish to use Azure Database for MySQL.
+        """
+        return pulumi.get(self, "local_mysql_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="managedPipelineMode")
+    def managed_pipeline_mode(self) -> Optional[_builtins.str]:
+        """
+        The Managed Pipeline Mode. Possible values are `Integrated` and `Classic`. Defaults to `Integrated`.
+        """
+        return pulumi.get(self, "managed_pipeline_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="minTlsVersion")
+    def min_tls_version(self) -> Optional[_builtins.str]:
+        """
+        The minimum supported TLS version for the app service. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new app services.
+        """
+        return pulumi.get(self, "min_tls_version")
+
+    @_builtins.property
+    @pulumi.getter(name="numberOfWorkers")
+    def number_of_workers(self) -> Optional[_builtins.int]:
+        """
+        The scaled number of workers (for per site scaling) of this App Service. Requires that `per_site_scaling` is enabled on the `appservice.Plan`. [For more information - please see Microsoft documentation on high-density hosting](https://docs.microsoft.com/azure/app-service/manage-scale-per-app).
+        """
+        return pulumi.get(self, "number_of_workers")
+
+    @_builtins.property
+    @pulumi.getter(name="phpVersion")
+    def php_version(self) -> Optional[_builtins.str]:
+        """
+        The version of PHP to use in this App Service. Possible values are `5.5`, `5.6`, `7.0`, `7.1`, `7.2`, `7.3` and `7.4`.
+        """
+        return pulumi.get(self, "php_version")
+
+    @_builtins.property
+    @pulumi.getter(name="pythonVersion")
+    def python_version(self) -> Optional[_builtins.str]:
+        """
+        The version of Python to use in this App Service. Possible values are `2.7` and `3.4`.
+        """
+        return pulumi.get(self, "python_version")
+
+    @_builtins.property
+    @pulumi.getter(name="remoteDebuggingEnabled")
+    def remote_debugging_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Is Remote Debugging Enabled? Defaults to `false`.
+        """
+        return pulumi.get(self, "remote_debugging_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="remoteDebuggingVersion")
+    def remote_debugging_version(self) -> Optional[_builtins.str]:
+        """
+        Which version of Visual Studio should the Remote Debugger be compatible with? Currently only `VS2022` is supported.
+        """
+        return pulumi.get(self, "remote_debugging_version")
+
+    @_builtins.property
+    @pulumi.getter(name="scmIpRestrictions")
+    def scm_ip_restrictions(self) -> Optional[Sequence['outputs.AppServiceSiteConfigScmIpRestriction']]:
+        """
+        A list of `scm_ip_restriction` objects representing IP restrictions as defined below.
+
+        > **NOTE** User has to explicitly set `scm_ip_restriction` to empty slice (`[]`) to remove it.
+        """
+        return pulumi.get(self, "scm_ip_restrictions")
+
+    @_builtins.property
+    @pulumi.getter(name="scmType")
+    def scm_type(self) -> Optional[_builtins.str]:
+        """
+        The type of Source Control enabled for this App Service. Defaults to `None`. Possible values are: `BitbucketGit`, `BitbucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None`, `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`
+        """
+        return pulumi.get(self, "scm_type")
+
+    @_builtins.property
+    @pulumi.getter(name="scmUseMainIpRestriction")
+    def scm_use_main_ip_restriction(self) -> Optional[_builtins.bool]:
+        """
+        IP security restrictions for scm to use main. Defaults to `false`.
+
+        > **NOTE** Any `scm_ip_restriction` blocks configured are ignored by the service when `scm_use_main_ip_restriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+        """
+        return pulumi.get(self, "scm_use_main_ip_restriction")
+
+    @_builtins.property
+    @pulumi.getter(name="use32BitWorkerProcess")
+    def use32_bit_worker_process(self) -> Optional[_builtins.bool]:
+        """
+        Should the App Service run in 32 bit mode, rather than 64 bit mode?
+
+        > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `use_32_bit_worker_process` must be set to `true`.
+        """
+        return pulumi.get(self, "use32_bit_worker_process")
+
+    @_builtins.property
+    @pulumi.getter(name="vnetRouteAllEnabled")
+    def vnet_route_all_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+
+        > **NOTE:** This setting supersedes the previous mechanism of setting the `app_settings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+        """
+        return pulumi.get(self, "vnet_route_all_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="websocketsEnabled")
+    def websockets_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Should WebSockets be enabled?
+        """
+        return pulumi.get(self, "websockets_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="windowsFxVersion")
+    def windows_fx_version(self) -> Optional[_builtins.str]:
+        """
+        The Windows Docker container image (`DOCKER|<user/image:tag>`)
+        """
+        return pulumi.get(self, "windows_fx_version")
+
+
+@pulumi.output_type
+class AppServiceSiteConfigCors(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowedOrigins":
+            suggest = "allowed_origins"
+        elif key == "supportCredentials":
+            suggest = "support_credentials"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceSiteConfigCors. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceSiteConfigCors.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceSiteConfigCors.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowed_origins: Sequence[_builtins.str],
+                 support_credentials: Optional[_builtins.bool] = None):
+        """
+        :param Sequence[_builtins.str] allowed_origins: A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+        :param _builtins.bool support_credentials: Are credentials supported?
+        """
+        pulumi.set(__self__, "allowed_origins", allowed_origins)
+        if support_credentials is not None:
+            pulumi.set(__self__, "support_credentials", support_credentials)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedOrigins")
+    def allowed_origins(self) -> Sequence[_builtins.str]:
+        """
+        A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+        """
+        return pulumi.get(self, "allowed_origins")
+
+    @_builtins.property
+    @pulumi.getter(name="supportCredentials")
+    def support_credentials(self) -> Optional[_builtins.bool]:
+        """
+        Are credentials supported?
+        """
+        return pulumi.get(self, "support_credentials")
+
+
+@pulumi.output_type
+class AppServiceSiteConfigIpRestriction(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "ipAddress":
+            suggest = "ip_address"
+        elif key == "serviceTag":
+            suggest = "service_tag"
+        elif key == "virtualNetworkSubnetId":
+            suggest = "virtual_network_subnet_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceSiteConfigIpRestriction. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceSiteConfigIpRestriction.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceSiteConfigIpRestriction.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 action: Optional[_builtins.str] = None,
+                 headers: Optional['outputs.AppServiceSiteConfigIpRestrictionHeaders'] = None,
+                 ip_address: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 priority: Optional[_builtins.int] = None,
+                 service_tag: Optional[_builtins.str] = None,
+                 virtual_network_subnet_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str action: Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+        :param 'AppServiceSiteConfigIpRestrictionHeadersArgs' headers: The `headers` block for this specific `ip_restriction` as defined below.
+        :param _builtins.str ip_address: The IP Address used for this IP Restriction in CIDR notation.
+        :param _builtins.str name: The name for this IP Restriction.
+        :param _builtins.int priority: The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+        :param _builtins.str service_tag: The Service Tag used for this IP Restriction.
+        :param _builtins.str virtual_network_subnet_id: The Virtual Network Subnet ID used for this IP Restriction.
+               
+               > **NOTE:** One of either `ip_address`, `service_tag` or `virtual_network_subnet_id` must be specified
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if headers is not None:
+            pulumi.set(__self__, "headers", headers)
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if priority is not None:
+            pulumi.set(__self__, "priority", priority)
+        if service_tag is not None:
+            pulumi.set(__self__, "service_tag", service_tag)
+        if virtual_network_subnet_id is not None:
+            pulumi.set(__self__, "virtual_network_subnet_id", virtual_network_subnet_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> Optional[_builtins.str]:
+        """
+        Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter
+    def headers(self) -> Optional['outputs.AppServiceSiteConfigIpRestrictionHeaders']:
+        """
+        The `headers` block for this specific `ip_restriction` as defined below.
+        """
+        return pulumi.get(self, "headers")
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> Optional[_builtins.str]:
+        """
+        The IP Address used for this IP Restriction in CIDR notation.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name for this IP Restriction.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> Optional[_builtins.int]:
+        """
+        The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+        """
+        return pulumi.get(self, "priority")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceTag")
+    def service_tag(self) -> Optional[_builtins.str]:
+        """
+        The Service Tag used for this IP Restriction.
+        """
+        return pulumi.get(self, "service_tag")
+
+    @_builtins.property
+    @pulumi.getter(name="virtualNetworkSubnetId")
+    def virtual_network_subnet_id(self) -> Optional[_builtins.str]:
+        """
+        The Virtual Network Subnet ID used for this IP Restriction.
+
+        > **NOTE:** One of either `ip_address`, `service_tag` or `virtual_network_subnet_id` must be specified
+        """
+        return pulumi.get(self, "virtual_network_subnet_id")
+
+
+@pulumi.output_type
+class AppServiceSiteConfigIpRestrictionHeaders(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "xAzureFdids":
+            suggest = "x_azure_fdids"
+        elif key == "xFdHealthProbe":
+            suggest = "x_fd_health_probe"
+        elif key == "xForwardedFors":
+            suggest = "x_forwarded_fors"
+        elif key == "xForwardedHosts":
+            suggest = "x_forwarded_hosts"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceSiteConfigIpRestrictionHeaders. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceSiteConfigIpRestrictionHeaders.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceSiteConfigIpRestrictionHeaders.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 x_azure_fdids: Optional[Sequence[_builtins.str]] = None,
+                 x_fd_health_probe: Optional[_builtins.str] = None,
+                 x_forwarded_fors: Optional[Sequence[_builtins.str]] = None,
+                 x_forwarded_hosts: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] x_azure_fdids: A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+        :param _builtins.str x_fd_health_probe: A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+        :param Sequence[_builtins.str] x_forwarded_fors: A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+        :param Sequence[_builtins.str] x_forwarded_hosts: A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+        """
+        if x_azure_fdids is not None:
+            pulumi.set(__self__, "x_azure_fdids", x_azure_fdids)
+        if x_fd_health_probe is not None:
+            pulumi.set(__self__, "x_fd_health_probe", x_fd_health_probe)
+        if x_forwarded_fors is not None:
+            pulumi.set(__self__, "x_forwarded_fors", x_forwarded_fors)
+        if x_forwarded_hosts is not None:
+            pulumi.set(__self__, "x_forwarded_hosts", x_forwarded_hosts)
+
+    @_builtins.property
+    @pulumi.getter(name="xAzureFdids")
+    def x_azure_fdids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+        """
+        return pulumi.get(self, "x_azure_fdids")
+
+    @_builtins.property
+    @pulumi.getter(name="xFdHealthProbe")
+    def x_fd_health_probe(self) -> Optional[_builtins.str]:
+        """
+        A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+        """
+        return pulumi.get(self, "x_fd_health_probe")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedFors")
+    def x_forwarded_fors(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+        """
+        return pulumi.get(self, "x_forwarded_fors")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedHosts")
+    def x_forwarded_hosts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+        """
+        return pulumi.get(self, "x_forwarded_hosts")
+
+
+@pulumi.output_type
+class AppServiceSiteConfigScmIpRestriction(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "ipAddress":
+            suggest = "ip_address"
+        elif key == "serviceTag":
+            suggest = "service_tag"
+        elif key == "virtualNetworkSubnetId":
+            suggest = "virtual_network_subnet_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceSiteConfigScmIpRestriction. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceSiteConfigScmIpRestriction.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceSiteConfigScmIpRestriction.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 action: Optional[_builtins.str] = None,
+                 headers: Optional['outputs.AppServiceSiteConfigScmIpRestrictionHeaders'] = None,
+                 ip_address: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 priority: Optional[_builtins.int] = None,
+                 service_tag: Optional[_builtins.str] = None,
+                 virtual_network_subnet_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str action: Allow or Deny access for this IP range. Defaults to `Allow`.
+        :param 'AppServiceSiteConfigScmIpRestrictionHeadersArgs' headers: The `headers` block for this specific `scm_ip_restriction` as defined below.
+        :param _builtins.str ip_address: The IP Address used for this IP Restriction in CIDR notation.
+        :param _builtins.str name: The name for this IP Restriction.
+        :param _builtins.int priority: The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+        :param _builtins.str service_tag: The Service Tag used for this IP Restriction.
+        :param _builtins.str virtual_network_subnet_id: The Virtual Network Subnet ID used for this IP Restriction.
+               
+               > **NOTE:** One of either `ip_address`, `service_tag` or `virtual_network_subnet_id` must be specified
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if headers is not None:
+            pulumi.set(__self__, "headers", headers)
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if priority is not None:
+            pulumi.set(__self__, "priority", priority)
+        if service_tag is not None:
+            pulumi.set(__self__, "service_tag", service_tag)
+        if virtual_network_subnet_id is not None:
+            pulumi.set(__self__, "virtual_network_subnet_id", virtual_network_subnet_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> Optional[_builtins.str]:
+        """
+        Allow or Deny access for this IP range. Defaults to `Allow`.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter
+    def headers(self) -> Optional['outputs.AppServiceSiteConfigScmIpRestrictionHeaders']:
+        """
+        The `headers` block for this specific `scm_ip_restriction` as defined below.
+        """
+        return pulumi.get(self, "headers")
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> Optional[_builtins.str]:
+        """
+        The IP Address used for this IP Restriction in CIDR notation.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name for this IP Restriction.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> Optional[_builtins.int]:
+        """
+        The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+        """
+        return pulumi.get(self, "priority")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceTag")
+    def service_tag(self) -> Optional[_builtins.str]:
+        """
+        The Service Tag used for this IP Restriction.
+        """
+        return pulumi.get(self, "service_tag")
+
+    @_builtins.property
+    @pulumi.getter(name="virtualNetworkSubnetId")
+    def virtual_network_subnet_id(self) -> Optional[_builtins.str]:
+        """
+        The Virtual Network Subnet ID used for this IP Restriction.
+
+        > **NOTE:** One of either `ip_address`, `service_tag` or `virtual_network_subnet_id` must be specified
+        """
+        return pulumi.get(self, "virtual_network_subnet_id")
+
+
+@pulumi.output_type
+class AppServiceSiteConfigScmIpRestrictionHeaders(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "xAzureFdids":
+            suggest = "x_azure_fdids"
+        elif key == "xFdHealthProbe":
+            suggest = "x_fd_health_probe"
+        elif key == "xForwardedFors":
+            suggest = "x_forwarded_fors"
+        elif key == "xForwardedHosts":
+            suggest = "x_forwarded_hosts"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceSiteConfigScmIpRestrictionHeaders. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceSiteConfigScmIpRestrictionHeaders.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceSiteConfigScmIpRestrictionHeaders.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 x_azure_fdids: Optional[Sequence[_builtins.str]] = None,
+                 x_fd_health_probe: Optional[_builtins.str] = None,
+                 x_forwarded_fors: Optional[Sequence[_builtins.str]] = None,
+                 x_forwarded_hosts: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] x_azure_fdids: A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+        :param _builtins.str x_fd_health_probe: A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+        :param Sequence[_builtins.str] x_forwarded_fors: A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+        :param Sequence[_builtins.str] x_forwarded_hosts: A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+        """
+        if x_azure_fdids is not None:
+            pulumi.set(__self__, "x_azure_fdids", x_azure_fdids)
+        if x_fd_health_probe is not None:
+            pulumi.set(__self__, "x_fd_health_probe", x_fd_health_probe)
+        if x_forwarded_fors is not None:
+            pulumi.set(__self__, "x_forwarded_fors", x_forwarded_fors)
+        if x_forwarded_hosts is not None:
+            pulumi.set(__self__, "x_forwarded_hosts", x_forwarded_hosts)
+
+    @_builtins.property
+    @pulumi.getter(name="xAzureFdids")
+    def x_azure_fdids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+        """
+        return pulumi.get(self, "x_azure_fdids")
+
+    @_builtins.property
+    @pulumi.getter(name="xFdHealthProbe")
+    def x_fd_health_probe(self) -> Optional[_builtins.str]:
+        """
+        A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+        """
+        return pulumi.get(self, "x_fd_health_probe")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedFors")
+    def x_forwarded_fors(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+        """
+        return pulumi.get(self, "x_forwarded_fors")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedHosts")
+    def x_forwarded_hosts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+        """
+        return pulumi.get(self, "x_forwarded_hosts")
+
+
+@pulumi.output_type
+class AppServiceSiteCredential(dict):
+    def __init__(__self__, *,
+                 password: Optional[_builtins.str] = None,
+                 username: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str password: The password associated with the username, which can be used to publish to this App Service.
+        :param _builtins.str username: The username which can be used to publish to this App Service
+        """
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The password associated with the username, which can be used to publish to this App Service.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> Optional[_builtins.str]:
+        """
+        The username which can be used to publish to this App Service
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class AppServiceSourceControl(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "manualIntegration":
+            suggest = "manual_integration"
+        elif key == "repoUrl":
+            suggest = "repo_url"
+        elif key == "rollbackEnabled":
+            suggest = "rollback_enabled"
+        elif key == "useMercurial":
+            suggest = "use_mercurial"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceSourceControl. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceSourceControl.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceSourceControl.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 branch: Optional[_builtins.str] = None,
+                 manual_integration: Optional[_builtins.bool] = None,
+                 repo_url: Optional[_builtins.str] = None,
+                 rollback_enabled: Optional[_builtins.bool] = None,
+                 use_mercurial: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str branch: The branch of the remote repository to use. Defaults to 'master'.
+        :param _builtins.bool manual_integration: Limits to manual integration. Defaults to `false` if not specified.
+        :param _builtins.str repo_url: The URL of the source code repository.
+        :param _builtins.bool rollback_enabled: Enable roll-back for the repository. Defaults to `false` if not specified.
+        :param _builtins.bool use_mercurial: Use Mercurial if `true`, otherwise uses Git.
+        """
+        if branch is not None:
+            pulumi.set(__self__, "branch", branch)
+        if manual_integration is not None:
+            pulumi.set(__self__, "manual_integration", manual_integration)
+        if repo_url is not None:
+            pulumi.set(__self__, "repo_url", repo_url)
+        if rollback_enabled is not None:
+            pulumi.set(__self__, "rollback_enabled", rollback_enabled)
+        if use_mercurial is not None:
+            pulumi.set(__self__, "use_mercurial", use_mercurial)
+
+    @_builtins.property
+    @pulumi.getter
+    def branch(self) -> Optional[_builtins.str]:
+        """
+        The branch of the remote repository to use. Defaults to 'master'.
+        """
+        return pulumi.get(self, "branch")
+
+    @_builtins.property
+    @pulumi.getter(name="manualIntegration")
+    def manual_integration(self) -> Optional[_builtins.bool]:
+        """
+        Limits to manual integration. Defaults to `false` if not specified.
+        """
+        return pulumi.get(self, "manual_integration")
+
+    @_builtins.property
+    @pulumi.getter(name="repoUrl")
+    def repo_url(self) -> Optional[_builtins.str]:
+        """
+        The URL of the source code repository.
+        """
+        return pulumi.get(self, "repo_url")
+
+    @_builtins.property
+    @pulumi.getter(name="rollbackEnabled")
+    def rollback_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Enable roll-back for the repository. Defaults to `false` if not specified.
+        """
+        return pulumi.get(self, "rollback_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="useMercurial")
+    def use_mercurial(self) -> Optional[_builtins.bool]:
+        """
+        Use Mercurial if `true`, otherwise uses Git.
+        """
+        return pulumi.get(self, "use_mercurial")
+
+
+@pulumi.output_type
+class AppServiceStorageAccount(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "accessKey":
+            suggest = "access_key"
+        elif key == "accountName":
+            suggest = "account_name"
+        elif key == "shareName":
+            suggest = "share_name"
+        elif key == "mountPath":
+            suggest = "mount_path"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppServiceStorageAccount. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppServiceStorageAccount.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppServiceStorageAccount.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 access_key: _builtins.str,
+                 account_name: _builtins.str,
+                 name: _builtins.str,
+                 share_name: _builtins.str,
+                 type: _builtins.str,
+                 mount_path: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str access_key: The access key for the storage account.
+        :param _builtins.str account_name: The name of the storage account.
+        :param _builtins.str name: The name of the storage account identifier.
+        :param _builtins.str share_name: The name of the file share (container name, for Blob storage).
+        :param _builtins.str type: The type of storage. Possible values are `AzureBlob` and `AzureFiles`.
+        :param _builtins.str mount_path: The path to mount the storage within the site's runtime environment.
+        """
+        pulumi.set(__self__, "access_key", access_key)
+        pulumi.set(__self__, "account_name", account_name)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "share_name", share_name)
+        pulumi.set(__self__, "type", type)
+        if mount_path is not None:
+            pulumi.set(__self__, "mount_path", mount_path)
+
+    @_builtins.property
+    @pulumi.getter(name="accessKey")
+    def access_key(self) -> _builtins.str:
+        """
+        The access key for the storage account.
+        """
+        return pulumi.get(self, "access_key")
+
+    @_builtins.property
+    @pulumi.getter(name="accountName")
+    def account_name(self) -> _builtins.str:
+        """
+        The name of the storage account.
+        """
+        return pulumi.get(self, "account_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the storage account identifier.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="shareName")
+    def share_name(self) -> _builtins.str:
+        """
+        The name of the file share (container name, for Blob storage).
+        """
+        return pulumi.get(self, "share_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type of storage. Possible values are `AzureBlob` and `AzureFiles`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="mountPath")
+    def mount_path(self) -> Optional[_builtins.str]:
+        """
+        The path to mount the storage within the site's runtime environment.
+        """
+        return pulumi.get(self, "mount_path")
+
+
+@pulumi.output_type
 class CertificateOrderCertificate(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -4278,6 +6589,552 @@ class EnvironmentV3InboundNetworkDependency(dict):
 
 
 @pulumi.output_type
+class FunctionAppAuthSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "activeDirectory":
+            suggest = "active_directory"
+        elif key == "additionalLoginParams":
+            suggest = "additional_login_params"
+        elif key == "allowedExternalRedirectUrls":
+            suggest = "allowed_external_redirect_urls"
+        elif key == "defaultProvider":
+            suggest = "default_provider"
+        elif key == "runtimeVersion":
+            suggest = "runtime_version"
+        elif key == "tokenRefreshExtensionHours":
+            suggest = "token_refresh_extension_hours"
+        elif key == "tokenStoreEnabled":
+            suggest = "token_store_enabled"
+        elif key == "unauthenticatedClientAction":
+            suggest = "unauthenticated_client_action"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppAuthSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppAuthSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppAuthSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 active_directory: Optional['outputs.FunctionAppAuthSettingsActiveDirectory'] = None,
+                 additional_login_params: Optional[Mapping[str, _builtins.str]] = None,
+                 allowed_external_redirect_urls: Optional[Sequence[_builtins.str]] = None,
+                 default_provider: Optional[_builtins.str] = None,
+                 facebook: Optional['outputs.FunctionAppAuthSettingsFacebook'] = None,
+                 google: Optional['outputs.FunctionAppAuthSettingsGoogle'] = None,
+                 issuer: Optional[_builtins.str] = None,
+                 microsoft: Optional['outputs.FunctionAppAuthSettingsMicrosoft'] = None,
+                 runtime_version: Optional[_builtins.str] = None,
+                 token_refresh_extension_hours: Optional[_builtins.float] = None,
+                 token_store_enabled: Optional[_builtins.bool] = None,
+                 twitter: Optional['outputs.FunctionAppAuthSettingsTwitter'] = None,
+                 unauthenticated_client_action: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool enabled: Is Authentication enabled?
+        :param 'FunctionAppAuthSettingsActiveDirectoryArgs' active_directory: A `active_directory` block as defined below.
+        :param Mapping[str, _builtins.str] additional_login_params: Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+        :param Sequence[_builtins.str] allowed_external_redirect_urls: External URLs that can be redirected to as part of logging in or logging out of the app.
+        :param _builtins.str default_provider: The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+               
+               > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticated_client_action` to work.
+        :param 'FunctionAppAuthSettingsFacebookArgs' facebook: A `facebook` block as defined below.
+        :param 'FunctionAppAuthSettingsGoogleArgs' google: A `google` block as defined below.
+        :param _builtins.str issuer: Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+        :param 'FunctionAppAuthSettingsMicrosoftArgs' microsoft: A `microsoft` block as defined below.
+        :param _builtins.str runtime_version: The runtime version of the Authentication/Authorization module.
+        :param _builtins.float token_refresh_extension_hours: The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+        :param _builtins.bool token_store_enabled: If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+        :param 'FunctionAppAuthSettingsTwitterArgs' twitter: A `twitter` block as defined below.
+        :param _builtins.str unauthenticated_client_action: The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if active_directory is not None:
+            pulumi.set(__self__, "active_directory", active_directory)
+        if additional_login_params is not None:
+            pulumi.set(__self__, "additional_login_params", additional_login_params)
+        if allowed_external_redirect_urls is not None:
+            pulumi.set(__self__, "allowed_external_redirect_urls", allowed_external_redirect_urls)
+        if default_provider is not None:
+            pulumi.set(__self__, "default_provider", default_provider)
+        if facebook is not None:
+            pulumi.set(__self__, "facebook", facebook)
+        if google is not None:
+            pulumi.set(__self__, "google", google)
+        if issuer is not None:
+            pulumi.set(__self__, "issuer", issuer)
+        if microsoft is not None:
+            pulumi.set(__self__, "microsoft", microsoft)
+        if runtime_version is not None:
+            pulumi.set(__self__, "runtime_version", runtime_version)
+        if token_refresh_extension_hours is not None:
+            pulumi.set(__self__, "token_refresh_extension_hours", token_refresh_extension_hours)
+        if token_store_enabled is not None:
+            pulumi.set(__self__, "token_store_enabled", token_store_enabled)
+        if twitter is not None:
+            pulumi.set(__self__, "twitter", twitter)
+        if unauthenticated_client_action is not None:
+            pulumi.set(__self__, "unauthenticated_client_action", unauthenticated_client_action)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Is Authentication enabled?
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="activeDirectory")
+    def active_directory(self) -> Optional['outputs.FunctionAppAuthSettingsActiveDirectory']:
+        """
+        A `active_directory` block as defined below.
+        """
+        return pulumi.get(self, "active_directory")
+
+    @_builtins.property
+    @pulumi.getter(name="additionalLoginParams")
+    def additional_login_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+        """
+        return pulumi.get(self, "additional_login_params")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedExternalRedirectUrls")
+    def allowed_external_redirect_urls(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        External URLs that can be redirected to as part of logging in or logging out of the app.
+        """
+        return pulumi.get(self, "allowed_external_redirect_urls")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultProvider")
+    def default_provider(self) -> Optional[_builtins.str]:
+        """
+        The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+
+        > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticated_client_action` to work.
+        """
+        return pulumi.get(self, "default_provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def facebook(self) -> Optional['outputs.FunctionAppAuthSettingsFacebook']:
+        """
+        A `facebook` block as defined below.
+        """
+        return pulumi.get(self, "facebook")
+
+    @_builtins.property
+    @pulumi.getter
+    def google(self) -> Optional['outputs.FunctionAppAuthSettingsGoogle']:
+        """
+        A `google` block as defined below.
+        """
+        return pulumi.get(self, "google")
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> Optional[_builtins.str]:
+        """
+        Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+        """
+        return pulumi.get(self, "issuer")
+
+    @_builtins.property
+    @pulumi.getter
+    def microsoft(self) -> Optional['outputs.FunctionAppAuthSettingsMicrosoft']:
+        """
+        A `microsoft` block as defined below.
+        """
+        return pulumi.get(self, "microsoft")
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeVersion")
+    def runtime_version(self) -> Optional[_builtins.str]:
+        """
+        The runtime version of the Authentication/Authorization module.
+        """
+        return pulumi.get(self, "runtime_version")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenRefreshExtensionHours")
+    def token_refresh_extension_hours(self) -> Optional[_builtins.float]:
+        """
+        The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+        """
+        return pulumi.get(self, "token_refresh_extension_hours")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenStoreEnabled")
+    def token_store_enabled(self) -> Optional[_builtins.bool]:
+        """
+        If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+        """
+        return pulumi.get(self, "token_store_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def twitter(self) -> Optional['outputs.FunctionAppAuthSettingsTwitter']:
+        """
+        A `twitter` block as defined below.
+        """
+        return pulumi.get(self, "twitter")
+
+    @_builtins.property
+    @pulumi.getter(name="unauthenticatedClientAction")
+    def unauthenticated_client_action(self) -> Optional[_builtins.str]:
+        """
+        The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+        """
+        return pulumi.get(self, "unauthenticated_client_action")
+
+
+@pulumi.output_type
+class FunctionAppAuthSettingsActiveDirectory(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientId":
+            suggest = "client_id"
+        elif key == "allowedAudiences":
+            suggest = "allowed_audiences"
+        elif key == "clientSecret":
+            suggest = "client_secret"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppAuthSettingsActiveDirectory. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppAuthSettingsActiveDirectory.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppAuthSettingsActiveDirectory.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_id: _builtins.str,
+                 allowed_audiences: Optional[Sequence[_builtins.str]] = None,
+                 client_secret: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str client_id: The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+        :param Sequence[_builtins.str] allowed_audiences: Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+        :param _builtins.str client_secret: The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        if allowed_audiences is not None:
+            pulumi.set(__self__, "allowed_audiences", allowed_audiences)
+        if client_secret is not None:
+            pulumi.set(__self__, "client_secret", client_secret)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedAudiences")
+    def allowed_audiences(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+        """
+        return pulumi.get(self, "allowed_audiences")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> Optional[_builtins.str]:
+        """
+        The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+        """
+        return pulumi.get(self, "client_secret")
+
+
+@pulumi.output_type
+class FunctionAppAuthSettingsFacebook(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "appId":
+            suggest = "app_id"
+        elif key == "appSecret":
+            suggest = "app_secret"
+        elif key == "oauthScopes":
+            suggest = "oauth_scopes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppAuthSettingsFacebook. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppAuthSettingsFacebook.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppAuthSettingsFacebook.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 app_id: _builtins.str,
+                 app_secret: _builtins.str,
+                 oauth_scopes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str app_id: The App ID of the Facebook app used for login
+        :param _builtins.str app_secret: The App Secret of the Facebook app used for Facebook login.
+        :param Sequence[_builtins.str] oauth_scopes: The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+        """
+        pulumi.set(__self__, "app_id", app_id)
+        pulumi.set(__self__, "app_secret", app_secret)
+        if oauth_scopes is not None:
+            pulumi.set(__self__, "oauth_scopes", oauth_scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="appId")
+    def app_id(self) -> _builtins.str:
+        """
+        The App ID of the Facebook app used for login
+        """
+        return pulumi.get(self, "app_id")
+
+    @_builtins.property
+    @pulumi.getter(name="appSecret")
+    def app_secret(self) -> _builtins.str:
+        """
+        The App Secret of the Facebook app used for Facebook login.
+        """
+        return pulumi.get(self, "app_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthScopes")
+    def oauth_scopes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+        """
+        return pulumi.get(self, "oauth_scopes")
+
+
+@pulumi.output_type
+class FunctionAppAuthSettingsGoogle(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientId":
+            suggest = "client_id"
+        elif key == "clientSecret":
+            suggest = "client_secret"
+        elif key == "oauthScopes":
+            suggest = "oauth_scopes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppAuthSettingsGoogle. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppAuthSettingsGoogle.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppAuthSettingsGoogle.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_id: _builtins.str,
+                 client_secret: _builtins.str,
+                 oauth_scopes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str client_id: The OpenID Connect Client ID for the Google web application.
+        :param _builtins.str client_secret: The client secret associated with the Google web application.
+        :param Sequence[_builtins.str] oauth_scopes: The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "client_secret", client_secret)
+        if oauth_scopes is not None:
+            pulumi.set(__self__, "oauth_scopes", oauth_scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        The OpenID Connect Client ID for the Google web application.
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> _builtins.str:
+        """
+        The client secret associated with the Google web application.
+        """
+        return pulumi.get(self, "client_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthScopes")
+    def oauth_scopes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+        """
+        return pulumi.get(self, "oauth_scopes")
+
+
+@pulumi.output_type
+class FunctionAppAuthSettingsMicrosoft(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientId":
+            suggest = "client_id"
+        elif key == "clientSecret":
+            suggest = "client_secret"
+        elif key == "oauthScopes":
+            suggest = "oauth_scopes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppAuthSettingsMicrosoft. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppAuthSettingsMicrosoft.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppAuthSettingsMicrosoft.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_id: _builtins.str,
+                 client_secret: _builtins.str,
+                 oauth_scopes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str client_id: The OAuth 2.0 client ID that was created for the app used for authentication.
+        :param _builtins.str client_secret: The OAuth 2.0 client secret that was created for the app used for authentication.
+        :param Sequence[_builtins.str] oauth_scopes: The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "client_secret", client_secret)
+        if oauth_scopes is not None:
+            pulumi.set(__self__, "oauth_scopes", oauth_scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        The OAuth 2.0 client ID that was created for the app used for authentication.
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> _builtins.str:
+        """
+        The OAuth 2.0 client secret that was created for the app used for authentication.
+        """
+        return pulumi.get(self, "client_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthScopes")
+    def oauth_scopes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+        """
+        return pulumi.get(self, "oauth_scopes")
+
+
+@pulumi.output_type
+class FunctionAppAuthSettingsTwitter(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "consumerKey":
+            suggest = "consumer_key"
+        elif key == "consumerSecret":
+            suggest = "consumer_secret"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppAuthSettingsTwitter. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppAuthSettingsTwitter.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppAuthSettingsTwitter.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 consumer_key: _builtins.str,
+                 consumer_secret: _builtins.str):
+        """
+        :param _builtins.str consumer_key: The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+        :param _builtins.str consumer_secret: The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+        """
+        pulumi.set(__self__, "consumer_key", consumer_key)
+        pulumi.set(__self__, "consumer_secret", consumer_secret)
+
+    @_builtins.property
+    @pulumi.getter(name="consumerKey")
+    def consumer_key(self) -> _builtins.str:
+        """
+        The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+        """
+        return pulumi.get(self, "consumer_key")
+
+    @_builtins.property
+    @pulumi.getter(name="consumerSecret")
+    def consumer_secret(self) -> _builtins.str:
+        """
+        The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+        """
+        return pulumi.get(self, "consumer_secret")
+
+
+@pulumi.output_type
+class FunctionAppConnectionString(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: The name of the Connection String.
+        :param _builtins.str type: The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+        :param _builtins.str value: The value for the Connection String.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the Connection String.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The value for the Connection String.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
 class FunctionAppFunctionFile(dict):
     def __init__(__self__, *,
                  content: _builtins.str,
@@ -4304,6 +7161,985 @@ class FunctionAppFunctionFile(dict):
         The filename of the file to be uploaded. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class FunctionAppIdentity(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "identityIds":
+            suggest = "identity_ids"
+        elif key == "principalId":
+            suggest = "principal_id"
+        elif key == "tenantId":
+            suggest = "tenant_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppIdentity. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppIdentity.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppIdentity.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 type: _builtins.str,
+                 identity_ids: Optional[Sequence[_builtins.str]] = None,
+                 principal_id: Optional[_builtins.str] = None,
+                 tenant_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str type: Specifies the identity type of the Function App. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identity_ids` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+               
+               > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principal_id` and `tenant_id` can be retrieved after the Function App has been created. More details are available below.
+        :param Sequence[_builtins.str] identity_ids: Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+        :param _builtins.str principal_id: The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+        :param _builtins.str tenant_id: The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+        """
+        pulumi.set(__self__, "type", type)
+        if identity_ids is not None:
+            pulumi.set(__self__, "identity_ids", identity_ids)
+        if principal_id is not None:
+            pulumi.set(__self__, "principal_id", principal_id)
+        if tenant_id is not None:
+            pulumi.set(__self__, "tenant_id", tenant_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Specifies the identity type of the Function App. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identity_ids` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+
+        > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principal_id` and `tenant_id` can be retrieved after the Function App has been created. More details are available below.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="identityIds")
+    def identity_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+        """
+        return pulumi.get(self, "identity_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="principalId")
+    def principal_id(self) -> Optional[_builtins.str]:
+        """
+        The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+        """
+        return pulumi.get(self, "principal_id")
+
+    @_builtins.property
+    @pulumi.getter(name="tenantId")
+    def tenant_id(self) -> Optional[_builtins.str]:
+        """
+        The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+        """
+        return pulumi.get(self, "tenant_id")
+
+
+@pulumi.output_type
+class FunctionAppSiteConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "alwaysOn":
+            suggest = "always_on"
+        elif key == "appScaleLimit":
+            suggest = "app_scale_limit"
+        elif key == "autoSwapSlotName":
+            suggest = "auto_swap_slot_name"
+        elif key == "dotnetFrameworkVersion":
+            suggest = "dotnet_framework_version"
+        elif key == "elasticInstanceMinimum":
+            suggest = "elastic_instance_minimum"
+        elif key == "ftpsState":
+            suggest = "ftps_state"
+        elif key == "healthCheckPath":
+            suggest = "health_check_path"
+        elif key == "http2Enabled":
+            suggest = "http2_enabled"
+        elif key == "ipRestrictions":
+            suggest = "ip_restrictions"
+        elif key == "javaVersion":
+            suggest = "java_version"
+        elif key == "linuxFxVersion":
+            suggest = "linux_fx_version"
+        elif key == "minTlsVersion":
+            suggest = "min_tls_version"
+        elif key == "preWarmedInstanceCount":
+            suggest = "pre_warmed_instance_count"
+        elif key == "runtimeScaleMonitoringEnabled":
+            suggest = "runtime_scale_monitoring_enabled"
+        elif key == "scmIpRestrictions":
+            suggest = "scm_ip_restrictions"
+        elif key == "scmType":
+            suggest = "scm_type"
+        elif key == "scmUseMainIpRestriction":
+            suggest = "scm_use_main_ip_restriction"
+        elif key == "use32BitWorkerProcess":
+            suggest = "use32_bit_worker_process"
+        elif key == "vnetRouteAllEnabled":
+            suggest = "vnet_route_all_enabled"
+        elif key == "websocketsEnabled":
+            suggest = "websockets_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppSiteConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppSiteConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppSiteConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 always_on: Optional[_builtins.bool] = None,
+                 app_scale_limit: Optional[_builtins.int] = None,
+                 auto_swap_slot_name: Optional[_builtins.str] = None,
+                 cors: Optional['outputs.FunctionAppSiteConfigCors'] = None,
+                 dotnet_framework_version: Optional[_builtins.str] = None,
+                 elastic_instance_minimum: Optional[_builtins.int] = None,
+                 ftps_state: Optional[_builtins.str] = None,
+                 health_check_path: Optional[_builtins.str] = None,
+                 http2_enabled: Optional[_builtins.bool] = None,
+                 ip_restrictions: Optional[Sequence['outputs.FunctionAppSiteConfigIpRestriction']] = None,
+                 java_version: Optional[_builtins.str] = None,
+                 linux_fx_version: Optional[_builtins.str] = None,
+                 min_tls_version: Optional[_builtins.str] = None,
+                 pre_warmed_instance_count: Optional[_builtins.int] = None,
+                 runtime_scale_monitoring_enabled: Optional[_builtins.bool] = None,
+                 scm_ip_restrictions: Optional[Sequence['outputs.FunctionAppSiteConfigScmIpRestriction']] = None,
+                 scm_type: Optional[_builtins.str] = None,
+                 scm_use_main_ip_restriction: Optional[_builtins.bool] = None,
+                 use32_bit_worker_process: Optional[_builtins.bool] = None,
+                 vnet_route_all_enabled: Optional[_builtins.bool] = None,
+                 websockets_enabled: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool always_on: Should the Function App be loaded at all times? Defaults to `false`.
+        :param _builtins.int app_scale_limit: The number of workers this function app can scale out to. Only applicable to apps on the Consumption and Premium plan.
+        :param _builtins.str auto_swap_slot_name: The name of the slot to automatically swap to during deployment
+               
+               > **NOTE:** This attribute is only used for slots.
+        :param 'FunctionAppSiteConfigCorsArgs' cors: A `cors` block as defined below.
+        :param _builtins.str dotnet_framework_version: The version of the .NET framework's CLR used in this function app. Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0` and `v6.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
+        :param _builtins.int elastic_instance_minimum: The number of minimum instances for this function app. Only affects apps on the Premium plan. Possible values are between `1` and `20`.
+        :param _builtins.str ftps_state: State of FTP / FTPS service for this function app. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`. Defaults to `AllAllowed`.
+        :param _builtins.str health_check_path: Path which will be checked for this function app health.
+        :param _builtins.bool http2_enabled: Specifies whether or not the HTTP2 protocol should be enabled. Defaults to `false`.
+        :param Sequence['FunctionAppSiteConfigIpRestrictionArgs'] ip_restrictions: A list of `ip_restriction` objects representing IP restrictions as defined below.
+               
+               > **NOTE** User has to explicitly set `ip_restriction` to empty slice (`[]`) to remove it.
+        :param _builtins.str java_version: Java version hosted by the function app in Azure. Possible values are `1.8`, `11` & `17` (In-Preview).
+        :param _builtins.str linux_fx_version: Linux App Framework and version for the AppService, e.g. `DOCKER|(golang:latest)`.
+        :param _builtins.str min_tls_version: The minimum supported TLS version for the function app. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new function apps.
+        :param _builtins.int pre_warmed_instance_count: The number of pre-warmed instances for this function app. Only affects apps on the Premium plan.
+        :param _builtins.bool runtime_scale_monitoring_enabled: Should Runtime Scale Monitoring be enabled?. Only applicable to apps on the Premium plan. Defaults to `false`.
+        :param Sequence['FunctionAppSiteConfigScmIpRestrictionArgs'] scm_ip_restrictions: A list of `scm_ip_restriction` objects representing IP restrictions as defined below.
+               
+               > **NOTE** User has to explicitly set `scm_ip_restriction` to empty slice (`[]`) to remove it.
+        :param _builtins.str scm_type: The type of Source Control used by the Function App. Valid values include: `BitBucketGit`, `BitBucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None` (default), `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`.
+               
+               > **NOTE:** This setting is incompatible with the `source_control` block which updates this value based on the setting provided.
+        :param _builtins.bool scm_use_main_ip_restriction: IP security restrictions for scm to use main. Defaults to `false`.
+               
+               > **NOTE** Any `scm_ip_restriction` blocks configured are ignored by the service when `scm_use_main_ip_restriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+        :param _builtins.bool use32_bit_worker_process: Should the Function App run in 32 bit mode, rather than 64 bit mode? Defaults to `true`.
+               
+               > **Note:** when using an App Service Plan in the `Free` or `Shared` Tiers `use_32_bit_worker_process` must be set to `true`.
+        :param _builtins.bool vnet_route_all_enabled: Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+               
+               > **NOTE:** This setting supersedes the previous mechanism of setting the `app_settings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+        :param _builtins.bool websockets_enabled: Should WebSockets be enabled?
+        """
+        if always_on is not None:
+            pulumi.set(__self__, "always_on", always_on)
+        if app_scale_limit is not None:
+            pulumi.set(__self__, "app_scale_limit", app_scale_limit)
+        if auto_swap_slot_name is not None:
+            pulumi.set(__self__, "auto_swap_slot_name", auto_swap_slot_name)
+        if cors is not None:
+            pulumi.set(__self__, "cors", cors)
+        if dotnet_framework_version is not None:
+            pulumi.set(__self__, "dotnet_framework_version", dotnet_framework_version)
+        if elastic_instance_minimum is not None:
+            pulumi.set(__self__, "elastic_instance_minimum", elastic_instance_minimum)
+        if ftps_state is not None:
+            pulumi.set(__self__, "ftps_state", ftps_state)
+        if health_check_path is not None:
+            pulumi.set(__self__, "health_check_path", health_check_path)
+        if http2_enabled is not None:
+            pulumi.set(__self__, "http2_enabled", http2_enabled)
+        if ip_restrictions is not None:
+            pulumi.set(__self__, "ip_restrictions", ip_restrictions)
+        if java_version is not None:
+            pulumi.set(__self__, "java_version", java_version)
+        if linux_fx_version is not None:
+            pulumi.set(__self__, "linux_fx_version", linux_fx_version)
+        if min_tls_version is not None:
+            pulumi.set(__self__, "min_tls_version", min_tls_version)
+        if pre_warmed_instance_count is not None:
+            pulumi.set(__self__, "pre_warmed_instance_count", pre_warmed_instance_count)
+        if runtime_scale_monitoring_enabled is not None:
+            pulumi.set(__self__, "runtime_scale_monitoring_enabled", runtime_scale_monitoring_enabled)
+        if scm_ip_restrictions is not None:
+            pulumi.set(__self__, "scm_ip_restrictions", scm_ip_restrictions)
+        if scm_type is not None:
+            pulumi.set(__self__, "scm_type", scm_type)
+        if scm_use_main_ip_restriction is not None:
+            pulumi.set(__self__, "scm_use_main_ip_restriction", scm_use_main_ip_restriction)
+        if use32_bit_worker_process is not None:
+            pulumi.set(__self__, "use32_bit_worker_process", use32_bit_worker_process)
+        if vnet_route_all_enabled is not None:
+            pulumi.set(__self__, "vnet_route_all_enabled", vnet_route_all_enabled)
+        if websockets_enabled is not None:
+            pulumi.set(__self__, "websockets_enabled", websockets_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysOn")
+    def always_on(self) -> Optional[_builtins.bool]:
+        """
+        Should the Function App be loaded at all times? Defaults to `false`.
+        """
+        return pulumi.get(self, "always_on")
+
+    @_builtins.property
+    @pulumi.getter(name="appScaleLimit")
+    def app_scale_limit(self) -> Optional[_builtins.int]:
+        """
+        The number of workers this function app can scale out to. Only applicable to apps on the Consumption and Premium plan.
+        """
+        return pulumi.get(self, "app_scale_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="autoSwapSlotName")
+    def auto_swap_slot_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the slot to automatically swap to during deployment
+
+        > **NOTE:** This attribute is only used for slots.
+        """
+        return pulumi.get(self, "auto_swap_slot_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def cors(self) -> Optional['outputs.FunctionAppSiteConfigCors']:
+        """
+        A `cors` block as defined below.
+        """
+        return pulumi.get(self, "cors")
+
+    @_builtins.property
+    @pulumi.getter(name="dotnetFrameworkVersion")
+    def dotnet_framework_version(self) -> Optional[_builtins.str]:
+        """
+        The version of the .NET framework's CLR used in this function app. Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0` and `v6.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
+        """
+        return pulumi.get(self, "dotnet_framework_version")
+
+    @_builtins.property
+    @pulumi.getter(name="elasticInstanceMinimum")
+    def elastic_instance_minimum(self) -> Optional[_builtins.int]:
+        """
+        The number of minimum instances for this function app. Only affects apps on the Premium plan. Possible values are between `1` and `20`.
+        """
+        return pulumi.get(self, "elastic_instance_minimum")
+
+    @_builtins.property
+    @pulumi.getter(name="ftpsState")
+    def ftps_state(self) -> Optional[_builtins.str]:
+        """
+        State of FTP / FTPS service for this function app. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`. Defaults to `AllAllowed`.
+        """
+        return pulumi.get(self, "ftps_state")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckPath")
+    def health_check_path(self) -> Optional[_builtins.str]:
+        """
+        Path which will be checked for this function app health.
+        """
+        return pulumi.get(self, "health_check_path")
+
+    @_builtins.property
+    @pulumi.getter(name="http2Enabled")
+    def http2_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether or not the HTTP2 protocol should be enabled. Defaults to `false`.
+        """
+        return pulumi.get(self, "http2_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="ipRestrictions")
+    def ip_restrictions(self) -> Optional[Sequence['outputs.FunctionAppSiteConfigIpRestriction']]:
+        """
+        A list of `ip_restriction` objects representing IP restrictions as defined below.
+
+        > **NOTE** User has to explicitly set `ip_restriction` to empty slice (`[]`) to remove it.
+        """
+        return pulumi.get(self, "ip_restrictions")
+
+    @_builtins.property
+    @pulumi.getter(name="javaVersion")
+    def java_version(self) -> Optional[_builtins.str]:
+        """
+        Java version hosted by the function app in Azure. Possible values are `1.8`, `11` & `17` (In-Preview).
+        """
+        return pulumi.get(self, "java_version")
+
+    @_builtins.property
+    @pulumi.getter(name="linuxFxVersion")
+    def linux_fx_version(self) -> Optional[_builtins.str]:
+        """
+        Linux App Framework and version for the AppService, e.g. `DOCKER|(golang:latest)`.
+        """
+        return pulumi.get(self, "linux_fx_version")
+
+    @_builtins.property
+    @pulumi.getter(name="minTlsVersion")
+    def min_tls_version(self) -> Optional[_builtins.str]:
+        """
+        The minimum supported TLS version for the function app. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new function apps.
+        """
+        return pulumi.get(self, "min_tls_version")
+
+    @_builtins.property
+    @pulumi.getter(name="preWarmedInstanceCount")
+    def pre_warmed_instance_count(self) -> Optional[_builtins.int]:
+        """
+        The number of pre-warmed instances for this function app. Only affects apps on the Premium plan.
+        """
+        return pulumi.get(self, "pre_warmed_instance_count")
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeScaleMonitoringEnabled")
+    def runtime_scale_monitoring_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Should Runtime Scale Monitoring be enabled?. Only applicable to apps on the Premium plan. Defaults to `false`.
+        """
+        return pulumi.get(self, "runtime_scale_monitoring_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="scmIpRestrictions")
+    def scm_ip_restrictions(self) -> Optional[Sequence['outputs.FunctionAppSiteConfigScmIpRestriction']]:
+        """
+        A list of `scm_ip_restriction` objects representing IP restrictions as defined below.
+
+        > **NOTE** User has to explicitly set `scm_ip_restriction` to empty slice (`[]`) to remove it.
+        """
+        return pulumi.get(self, "scm_ip_restrictions")
+
+    @_builtins.property
+    @pulumi.getter(name="scmType")
+    def scm_type(self) -> Optional[_builtins.str]:
+        """
+        The type of Source Control used by the Function App. Valid values include: `BitBucketGit`, `BitBucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None` (default), `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`.
+
+        > **NOTE:** This setting is incompatible with the `source_control` block which updates this value based on the setting provided.
+        """
+        return pulumi.get(self, "scm_type")
+
+    @_builtins.property
+    @pulumi.getter(name="scmUseMainIpRestriction")
+    def scm_use_main_ip_restriction(self) -> Optional[_builtins.bool]:
+        """
+        IP security restrictions for scm to use main. Defaults to `false`.
+
+        > **NOTE** Any `scm_ip_restriction` blocks configured are ignored by the service when `scm_use_main_ip_restriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+        """
+        return pulumi.get(self, "scm_use_main_ip_restriction")
+
+    @_builtins.property
+    @pulumi.getter(name="use32BitWorkerProcess")
+    def use32_bit_worker_process(self) -> Optional[_builtins.bool]:
+        """
+        Should the Function App run in 32 bit mode, rather than 64 bit mode? Defaults to `true`.
+
+        > **Note:** when using an App Service Plan in the `Free` or `Shared` Tiers `use_32_bit_worker_process` must be set to `true`.
+        """
+        return pulumi.get(self, "use32_bit_worker_process")
+
+    @_builtins.property
+    @pulumi.getter(name="vnetRouteAllEnabled")
+    def vnet_route_all_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+
+        > **NOTE:** This setting supersedes the previous mechanism of setting the `app_settings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+        """
+        return pulumi.get(self, "vnet_route_all_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="websocketsEnabled")
+    def websockets_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Should WebSockets be enabled?
+        """
+        return pulumi.get(self, "websockets_enabled")
+
+
+@pulumi.output_type
+class FunctionAppSiteConfigCors(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowedOrigins":
+            suggest = "allowed_origins"
+        elif key == "supportCredentials":
+            suggest = "support_credentials"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppSiteConfigCors. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppSiteConfigCors.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppSiteConfigCors.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowed_origins: Sequence[_builtins.str],
+                 support_credentials: Optional[_builtins.bool] = None):
+        """
+        :param Sequence[_builtins.str] allowed_origins: A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+        :param _builtins.bool support_credentials: Are credentials supported?
+        """
+        pulumi.set(__self__, "allowed_origins", allowed_origins)
+        if support_credentials is not None:
+            pulumi.set(__self__, "support_credentials", support_credentials)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedOrigins")
+    def allowed_origins(self) -> Sequence[_builtins.str]:
+        """
+        A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+        """
+        return pulumi.get(self, "allowed_origins")
+
+    @_builtins.property
+    @pulumi.getter(name="supportCredentials")
+    def support_credentials(self) -> Optional[_builtins.bool]:
+        """
+        Are credentials supported?
+        """
+        return pulumi.get(self, "support_credentials")
+
+
+@pulumi.output_type
+class FunctionAppSiteConfigIpRestriction(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "ipAddress":
+            suggest = "ip_address"
+        elif key == "serviceTag":
+            suggest = "service_tag"
+        elif key == "virtualNetworkSubnetId":
+            suggest = "virtual_network_subnet_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppSiteConfigIpRestriction. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppSiteConfigIpRestriction.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppSiteConfigIpRestriction.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 action: Optional[_builtins.str] = None,
+                 headers: Optional['outputs.FunctionAppSiteConfigIpRestrictionHeaders'] = None,
+                 ip_address: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 priority: Optional[_builtins.int] = None,
+                 service_tag: Optional[_builtins.str] = None,
+                 virtual_network_subnet_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str action: Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+        :param 'FunctionAppSiteConfigIpRestrictionHeadersArgs' headers: The `headers` block for this specific `ip_restriction` as defined below.
+        :param _builtins.str ip_address: The IP Address used for this IP Restriction in CIDR notation.
+        :param _builtins.str name: The name for this IP Restriction.
+        :param _builtins.int priority: The priority for this IP Restriction. Restrictions are enforced in priority order. By default, the priority is set to 65000 if not specified.
+        :param _builtins.str service_tag: The Service Tag used for this IP Restriction.
+        :param _builtins.str virtual_network_subnet_id: The Virtual Network Subnet ID used for this IP Restriction.
+               
+               > **NOTE:** One of either `ip_address`, `service_tag` or `virtual_network_subnet_id` must be specified
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if headers is not None:
+            pulumi.set(__self__, "headers", headers)
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if priority is not None:
+            pulumi.set(__self__, "priority", priority)
+        if service_tag is not None:
+            pulumi.set(__self__, "service_tag", service_tag)
+        if virtual_network_subnet_id is not None:
+            pulumi.set(__self__, "virtual_network_subnet_id", virtual_network_subnet_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> Optional[_builtins.str]:
+        """
+        Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter
+    def headers(self) -> Optional['outputs.FunctionAppSiteConfigIpRestrictionHeaders']:
+        """
+        The `headers` block for this specific `ip_restriction` as defined below.
+        """
+        return pulumi.get(self, "headers")
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> Optional[_builtins.str]:
+        """
+        The IP Address used for this IP Restriction in CIDR notation.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name for this IP Restriction.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> Optional[_builtins.int]:
+        """
+        The priority for this IP Restriction. Restrictions are enforced in priority order. By default, the priority is set to 65000 if not specified.
+        """
+        return pulumi.get(self, "priority")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceTag")
+    def service_tag(self) -> Optional[_builtins.str]:
+        """
+        The Service Tag used for this IP Restriction.
+        """
+        return pulumi.get(self, "service_tag")
+
+    @_builtins.property
+    @pulumi.getter(name="virtualNetworkSubnetId")
+    def virtual_network_subnet_id(self) -> Optional[_builtins.str]:
+        """
+        The Virtual Network Subnet ID used for this IP Restriction.
+
+        > **NOTE:** One of either `ip_address`, `service_tag` or `virtual_network_subnet_id` must be specified
+        """
+        return pulumi.get(self, "virtual_network_subnet_id")
+
+
+@pulumi.output_type
+class FunctionAppSiteConfigIpRestrictionHeaders(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "xAzureFdids":
+            suggest = "x_azure_fdids"
+        elif key == "xFdHealthProbe":
+            suggest = "x_fd_health_probe"
+        elif key == "xForwardedFors":
+            suggest = "x_forwarded_fors"
+        elif key == "xForwardedHosts":
+            suggest = "x_forwarded_hosts"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppSiteConfigIpRestrictionHeaders. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppSiteConfigIpRestrictionHeaders.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppSiteConfigIpRestrictionHeaders.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 x_azure_fdids: Optional[Sequence[_builtins.str]] = None,
+                 x_fd_health_probe: Optional[_builtins.str] = None,
+                 x_forwarded_fors: Optional[Sequence[_builtins.str]] = None,
+                 x_forwarded_hosts: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] x_azure_fdids: A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+        :param _builtins.str x_fd_health_probe: A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+        :param Sequence[_builtins.str] x_forwarded_fors: A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+        :param Sequence[_builtins.str] x_forwarded_hosts: A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+        """
+        if x_azure_fdids is not None:
+            pulumi.set(__self__, "x_azure_fdids", x_azure_fdids)
+        if x_fd_health_probe is not None:
+            pulumi.set(__self__, "x_fd_health_probe", x_fd_health_probe)
+        if x_forwarded_fors is not None:
+            pulumi.set(__self__, "x_forwarded_fors", x_forwarded_fors)
+        if x_forwarded_hosts is not None:
+            pulumi.set(__self__, "x_forwarded_hosts", x_forwarded_hosts)
+
+    @_builtins.property
+    @pulumi.getter(name="xAzureFdids")
+    def x_azure_fdids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+        """
+        return pulumi.get(self, "x_azure_fdids")
+
+    @_builtins.property
+    @pulumi.getter(name="xFdHealthProbe")
+    def x_fd_health_probe(self) -> Optional[_builtins.str]:
+        """
+        A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+        """
+        return pulumi.get(self, "x_fd_health_probe")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedFors")
+    def x_forwarded_fors(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+        """
+        return pulumi.get(self, "x_forwarded_fors")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedHosts")
+    def x_forwarded_hosts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+        """
+        return pulumi.get(self, "x_forwarded_hosts")
+
+
+@pulumi.output_type
+class FunctionAppSiteConfigScmIpRestriction(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "ipAddress":
+            suggest = "ip_address"
+        elif key == "serviceTag":
+            suggest = "service_tag"
+        elif key == "virtualNetworkSubnetId":
+            suggest = "virtual_network_subnet_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppSiteConfigScmIpRestriction. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppSiteConfigScmIpRestriction.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppSiteConfigScmIpRestriction.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 action: Optional[_builtins.str] = None,
+                 headers: Optional['outputs.FunctionAppSiteConfigScmIpRestrictionHeaders'] = None,
+                 ip_address: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 priority: Optional[_builtins.int] = None,
+                 service_tag: Optional[_builtins.str] = None,
+                 virtual_network_subnet_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str action: Allow or Deny access for this IP range. Defaults to `Allow`.
+        :param 'FunctionAppSiteConfigScmIpRestrictionHeadersArgs' headers: The `headers` block for this specific `scm_ip_restriction` as defined below.
+        :param _builtins.str ip_address: The IP Address used for this IP Restriction in CIDR notation.
+        :param _builtins.str name: The name for this IP Restriction.
+        :param _builtins.int priority: The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+        :param _builtins.str service_tag: The Service Tag used for this IP Restriction.
+        :param _builtins.str virtual_network_subnet_id: The Virtual Network Subnet ID used for this IP Restriction.
+               
+               > **NOTE:** One of either `ip_address`, `service_tag` or `virtual_network_subnet_id` must be specified
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if headers is not None:
+            pulumi.set(__self__, "headers", headers)
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if priority is not None:
+            pulumi.set(__self__, "priority", priority)
+        if service_tag is not None:
+            pulumi.set(__self__, "service_tag", service_tag)
+        if virtual_network_subnet_id is not None:
+            pulumi.set(__self__, "virtual_network_subnet_id", virtual_network_subnet_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> Optional[_builtins.str]:
+        """
+        Allow or Deny access for this IP range. Defaults to `Allow`.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter
+    def headers(self) -> Optional['outputs.FunctionAppSiteConfigScmIpRestrictionHeaders']:
+        """
+        The `headers` block for this specific `scm_ip_restriction` as defined below.
+        """
+        return pulumi.get(self, "headers")
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> Optional[_builtins.str]:
+        """
+        The IP Address used for this IP Restriction in CIDR notation.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name for this IP Restriction.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> Optional[_builtins.int]:
+        """
+        The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+        """
+        return pulumi.get(self, "priority")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceTag")
+    def service_tag(self) -> Optional[_builtins.str]:
+        """
+        The Service Tag used for this IP Restriction.
+        """
+        return pulumi.get(self, "service_tag")
+
+    @_builtins.property
+    @pulumi.getter(name="virtualNetworkSubnetId")
+    def virtual_network_subnet_id(self) -> Optional[_builtins.str]:
+        """
+        The Virtual Network Subnet ID used for this IP Restriction.
+
+        > **NOTE:** One of either `ip_address`, `service_tag` or `virtual_network_subnet_id` must be specified
+        """
+        return pulumi.get(self, "virtual_network_subnet_id")
+
+
+@pulumi.output_type
+class FunctionAppSiteConfigScmIpRestrictionHeaders(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "xAzureFdids":
+            suggest = "x_azure_fdids"
+        elif key == "xFdHealthProbe":
+            suggest = "x_fd_health_probe"
+        elif key == "xForwardedFors":
+            suggest = "x_forwarded_fors"
+        elif key == "xForwardedHosts":
+            suggest = "x_forwarded_hosts"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppSiteConfigScmIpRestrictionHeaders. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppSiteConfigScmIpRestrictionHeaders.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppSiteConfigScmIpRestrictionHeaders.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 x_azure_fdids: Optional[Sequence[_builtins.str]] = None,
+                 x_fd_health_probe: Optional[_builtins.str] = None,
+                 x_forwarded_fors: Optional[Sequence[_builtins.str]] = None,
+                 x_forwarded_hosts: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] x_azure_fdids: A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+        :param _builtins.str x_fd_health_probe: A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+        :param Sequence[_builtins.str] x_forwarded_fors: A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+        :param Sequence[_builtins.str] x_forwarded_hosts: A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+        """
+        if x_azure_fdids is not None:
+            pulumi.set(__self__, "x_azure_fdids", x_azure_fdids)
+        if x_fd_health_probe is not None:
+            pulumi.set(__self__, "x_fd_health_probe", x_fd_health_probe)
+        if x_forwarded_fors is not None:
+            pulumi.set(__self__, "x_forwarded_fors", x_forwarded_fors)
+        if x_forwarded_hosts is not None:
+            pulumi.set(__self__, "x_forwarded_hosts", x_forwarded_hosts)
+
+    @_builtins.property
+    @pulumi.getter(name="xAzureFdids")
+    def x_azure_fdids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+        """
+        return pulumi.get(self, "x_azure_fdids")
+
+    @_builtins.property
+    @pulumi.getter(name="xFdHealthProbe")
+    def x_fd_health_probe(self) -> Optional[_builtins.str]:
+        """
+        A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+        """
+        return pulumi.get(self, "x_fd_health_probe")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedFors")
+    def x_forwarded_fors(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+        """
+        return pulumi.get(self, "x_forwarded_fors")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedHosts")
+    def x_forwarded_hosts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+        """
+        return pulumi.get(self, "x_forwarded_hosts")
+
+
+@pulumi.output_type
+class FunctionAppSiteCredential(dict):
+    def __init__(__self__, *,
+                 password: Optional[_builtins.str] = None,
+                 username: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str password: The password associated with the username, which can be used to publish to this App Service.
+        :param _builtins.str username: The username which can be used to publish to this App Service
+        """
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The password associated with the username, which can be used to publish to this App Service.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> Optional[_builtins.str]:
+        """
+        The username which can be used to publish to this App Service
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class FunctionAppSourceControl(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "manualIntegration":
+            suggest = "manual_integration"
+        elif key == "repoUrl":
+            suggest = "repo_url"
+        elif key == "rollbackEnabled":
+            suggest = "rollback_enabled"
+        elif key == "useMercurial":
+            suggest = "use_mercurial"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAppSourceControl. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAppSourceControl.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAppSourceControl.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 branch: Optional[_builtins.str] = None,
+                 manual_integration: Optional[_builtins.bool] = None,
+                 repo_url: Optional[_builtins.str] = None,
+                 rollback_enabled: Optional[_builtins.bool] = None,
+                 use_mercurial: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str branch: The branch of the remote repository to use. Defaults to 'master'.
+        :param _builtins.bool manual_integration: Limits to manual integration. Defaults to `false` if not specified.
+        :param _builtins.str repo_url: The URL of the source code repository.
+        :param _builtins.bool rollback_enabled: Enable roll-back for the repository. Defaults to `false` if not specified.
+        :param _builtins.bool use_mercurial: Use Mercurial if `true`, otherwise uses Git.
+        """
+        if branch is not None:
+            pulumi.set(__self__, "branch", branch)
+        if manual_integration is not None:
+            pulumi.set(__self__, "manual_integration", manual_integration)
+        if repo_url is not None:
+            pulumi.set(__self__, "repo_url", repo_url)
+        if rollback_enabled is not None:
+            pulumi.set(__self__, "rollback_enabled", rollback_enabled)
+        if use_mercurial is not None:
+            pulumi.set(__self__, "use_mercurial", use_mercurial)
+
+    @_builtins.property
+    @pulumi.getter
+    def branch(self) -> Optional[_builtins.str]:
+        """
+        The branch of the remote repository to use. Defaults to 'master'.
+        """
+        return pulumi.get(self, "branch")
+
+    @_builtins.property
+    @pulumi.getter(name="manualIntegration")
+    def manual_integration(self) -> Optional[_builtins.bool]:
+        """
+        Limits to manual integration. Defaults to `false` if not specified.
+        """
+        return pulumi.get(self, "manual_integration")
+
+    @_builtins.property
+    @pulumi.getter(name="repoUrl")
+    def repo_url(self) -> Optional[_builtins.str]:
+        """
+        The URL of the source code repository.
+        """
+        return pulumi.get(self, "repo_url")
+
+    @_builtins.property
+    @pulumi.getter(name="rollbackEnabled")
+    def rollback_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Enable roll-back for the repository. Defaults to `false` if not specified.
+        """
+        return pulumi.get(self, "rollback_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="useMercurial")
+    def use_mercurial(self) -> Optional[_builtins.bool]:
+        """
+        Use Mercurial if `true`, otherwise uses Git.
+        """
+        return pulumi.get(self, "use_mercurial")
 
 
 @pulumi.output_type

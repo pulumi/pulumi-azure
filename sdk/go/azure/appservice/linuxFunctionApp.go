@@ -232,6 +232,12 @@ func NewLinuxFunctionApp(ctx *pulumi.Context,
 	if args.SiteConfig == nil {
 		return nil, errors.New("invalid value for required argument 'SiteConfig'")
 	}
+	aliases := pulumi.Aliases([]pulumi.Alias{
+		{
+			Type: pulumi.String("azure:appservice/functionApp:FunctionApp"),
+		},
+	})
+	opts = append(opts, aliases)
 	if args.StorageAccountAccessKey != nil {
 		args.StorageAccountAccessKey = pulumi.ToSecret(args.StorageAccountAccessKey).(pulumi.StringPtrInput)
 	}

@@ -49,8 +49,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleAppService, err := azurerm.NewAppService(ctx, "example", &azurerm.AppServiceArgs{
-//				Name:              "some-app-service",
+//			exampleAppService, err := appservice.NewAppService(ctx, "example", &appservice.AppServiceArgs{
+//				Name:              pulumi.String("some-app-service"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				AppServicePlanId:  examplePlan.ID(),

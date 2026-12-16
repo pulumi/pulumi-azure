@@ -19,7 +19,6 @@ namespace Pulumi.Azure.StreamAnalytics
     /// using System.Linq;
     /// using Pulumi;
     /// using Azure = Pulumi.Azure;
-    /// using Azurerm = Pulumi.Azurerm;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
@@ -52,7 +51,7 @@ namespace Pulumi.Azure.StreamAnalytics
     ///         },
     ///     });
     /// 
-    ///     var exampleFunctionApp = new Azurerm.FunctionApp("example", new()
+    ///     var exampleFunctionApp = new Azure.AppService.FunctionApp("example", new()
     ///     {
     ///         Name = "examplefunctionapp",
     ///         Location = example.Location,

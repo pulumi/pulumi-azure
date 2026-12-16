@@ -83,8 +83,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleAppService, err := azurerm.NewAppService(ctx, "example", &azurerm.AppServiceArgs{
-//				Name:              "example-app-service",
+//			exampleAppService, err := appservice.NewAppService(ctx, "example", &appservice.AppServiceArgs{
+//				Name:              pulumi.String("example-app-service"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				AppServicePlanId:  examplePlan.ID(),
@@ -104,7 +104,7 @@ import (
 //			}
 //			_, err = appservice.NewSlotVirtualNetworkSwiftConnection(ctx, "example", &appservice.SlotVirtualNetworkSwiftConnectionArgs{
 //				SlotName:     example_staging.Name,
-//				AppServiceId: exampleAppService.Id,
+//				AppServiceId: exampleAppService.ID(),
 //				SubnetId:     exampleSubnet.ID(),
 //			})
 //			if err != nil {

@@ -338,6 +338,10 @@ namespace Pulumi.Azure.AppService
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                Aliases =
+                {
+                    new global::Pulumi.Alias { Type = "azure:appservice/appService:AppService" },
+                },
                 AdditionalSecretOutputs =
                 {
                     "customDomainVerificationId",

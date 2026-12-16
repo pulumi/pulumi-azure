@@ -8,7 +8,7 @@ Version 7 of the Azure Classic provider is based on version 5 of the Terraform A
 
 This guide covers resources and data sources that still exist in v7. It does not yet cover the resources that were removed.
 
-`appservice.Plan` is an exception: upstream removed it, but v7 keeps it unchanged, so programs that use it need no changes. It remains deprecated in favor of `appservice.ServicePlan`. The new `LinuxWebApp`, `WindowsWebApp`, `LinuxFunctionApp` and `WindowsFunctionApp` resources accept a `Plan`'s `id` as their `servicePlanId`.
+`appservice.Plan`, `appservice.AppService` and `appservice.FunctionApp` are exceptions: upstream removed them, but v7 keeps them unchanged, so programs that use them need no changes. They remain deprecated in favor of `appservice.ServicePlan`, of `appservice.LinuxWebApp` and `appservice.WindowsWebApp`, and of `appservice.LinuxFunctionApp` and `appservice.WindowsFunctionApp`. v7 also marks them deprecated in the SDKs: `@deprecated` in TypeScript, `[Obsolete]` in .NET, `@Deprecated` in Java, a `Deprecated:` comment in Go (reported by staticcheck as SA1019), and a `DeprecationWarning` in Python. In .NET this raises compiler warning CS0618, so a project that treats warnings as errors must suppress CS0618 to keep building. To clear the warnings, change each resource to the type that supersedes it: Pulumi keeps the resource in Azure, as [Moving off Plan, AppService and FunctionApp](#moving-off-plan-appservice-and-functionapp) describes. The Node.js helpers that build a Function App from code also keep working: see [Function Apps built from code](#function-apps-built-from-code-nodejs).
 
 Each section shows a v6 program and the same program after migrating to v7. The examples are in TypeScript. Property names translate to the other languages with the usual casing rules: `storageAccountId` becomes `storage_account_id` in Python and `StorageAccountId` in .NET and Go.
 
@@ -29,6 +29,12 @@ Many sections below are marked **Can be applied on v6**. For those, the v7 form 
 | Go | `github.com/pulumi/pulumi-azure/sdk/v7/go/azure` |
 | .NET | `Pulumi.Azure` `7.*` |
 | Java | `com.pulumi:azure:7.+` |
+
+### Refresh with the v7 provider
+
+Once your program compiles against v7, run `pulumi refresh --run-program` before the first `pulumi up`. It runs your program, so every resource is read with the v7 provider and its state is stored in v7's shape. The next `pulumi preview` then shows only the changes your program makes.
+
+A plain `pulumi refresh` reads each resource with the v6 provider recorded in the state, and warns that `refresh operation is using an older version of package 'azure'`. Without a refresh with the program, the first `pulumi up` updates every `storage.Account` in place to record `publicNetworkAccess` and `smbOauthEnabled`, which v7 adds.
 
 In Go, update every import path from `sdk/v6` to `sdk/v7`.
 
@@ -109,6 +115,77 @@ config:
       locations: true
       resourceProviders: true
 ```
+
+## Moving off Plan, AppService and FunctionApp
+
+`ServicePlan` aliases `Plan`, `LinuxWebApp` and `WindowsWebApp` alias `AppService`, and `LinuxFunctionApp` and `WindowsFunctionApp` alias `FunctionApp`. Change a resource's type to the one that supersedes it and keep its name, and Pulumi updates the existing resource in place: the plan and the app stay in Azure, and the app keeps its URL.
+
+1. Change the type and its properties, using the table below. Pick the type for the operating system the app already runs on.
+2. Run `pulumi refresh --run-program`. It reads each resource as its new type. Without it, the next preview lists every property the old type didn't have.
+3. Run `pulumi preview`, then `pulumi up`. The preview shows updates where the new type's defaults differ from the app's settings, such as `siteConfig.use32BitWorker`, which defaults to `true`. Set those properties to keep the current values.
+
+```typescript
+// v6, and v7 unchanged
+const plan = new azure.appservice.Plan("web", {
+    resourceGroupName: resourceGroup.name,
+    location: resourceGroup.location,
+    sku: { tier: "Basic", size: "B1" },
+});
+const app = new azure.appservice.AppService("web", {
+    resourceGroupName: resourceGroup.name,
+    location: resourceGroup.location,
+    appServicePlanId: plan.id,
+    siteConfig: { dotnetFrameworkVersion: "v6.0", minTlsVersion: "1.2" },
+});
+
+// v7: the same plan and app, updated in place
+const plan = new azure.appservice.ServicePlan("web", {
+    resourceGroupName: resourceGroup.name,
+    location: resourceGroup.location,
+    osType: "Windows",
+    skuName: "B1",
+});
+const app = new azure.appservice.WindowsWebApp("web", {
+    resourceGroupName: resourceGroup.name,
+    location: resourceGroup.location,
+    servicePlanId: plan.id,
+    siteConfig: {
+        applicationStack: { currentStack: "dotnet", dotnetVersion: "v6.0" },
+        minimumTlsVersion: "1.2",
+    },
+});
+```
+
+| v6 | v7 |
+| :---- | :---- |
+| `Plan` `sku.size` | `ServicePlan` `skuName` |
+| `Plan` `kind` and `reserved` | `ServicePlan` `osType`: `Windows`, `Linux` (`reserved: true`) or `WindowsContainer` |
+| `Plan` `sku.capacity`, `perSiteScaling`, `zoneRedundant` | `ServicePlan` `workerCount`, `perSiteScalingEnabled`, `zoneBalancingEnabled` |
+| `AppService`, `FunctionApp` `appServicePlanId` | `servicePlanId` |
+| `AppService` `siteConfig.dotnetFrameworkVersion`, `linuxFxVersion` and similar | `siteConfig.applicationStack` |
+| `FunctionApp` `appSettings.FUNCTIONS_WORKER_RUNTIME`, `WEBSITE_NODE_DEFAULT_VERSION` | `siteConfig.applicationStack` |
+| `FunctionApp` `version` | `functionsExtensionVersion` |
+| `siteConfig.minTlsVersion`, `use32BitWorkerProcess` | `siteConfig.minimumTlsVersion`, `use32BitWorker` |
+| `clientCertEnabled`, `clientCertMode` | `clientCertificateEnabled`, `clientCertificateMode` |
+| `AppService` output `defaultSiteHostname` | `defaultHostname` |
+
+An app can't move between Windows and Linux. A Windows `AppService` or `FunctionApp` changed to `LinuxWebApp` or `LinuxFunctionApp`, or the reverse, is replaced: the new app gets a new generated name, so its URL changes. Likewise, a `ServicePlan` whose `osType` doesn't match the plan is replaced.
+
+## Function Apps built from code (Node.js)
+
+The Node.js helpers that build a Function App from your code (`CallbackFunctionApp`, `ArchiveFunctionApp`, `MultiCallbackFunctionApp`, and the event subscriptions such as `HttpEventSubscription`, `TimerSubscription`, `container.onBlobEvent` and `queue.onEvent`) also need no changes. Without the new `os` argument they create a `FunctionApp` on a `Plan`, as in v6, and print the deprecation warnings for both resources.
+
+To move one to the new resources, set `os` to `"linux"` or `"windows"`. Alternatively, use `LinuxCallbackFunctionApp`, `WindowsCallbackFunctionApp`, `LinuxArchiveFunctionApp`, `WindowsArchiveFunctionApp`, `LinuxMultiCallbackFunctionApp` or `WindowsMultiCallbackFunctionApp`.
+
+```typescript
+// v6, and v7 unchanged: a FunctionApp on a Plan
+const api = new azure.appservice.HttpEventSubscription("api", { resourceGroup, callback });
+
+// v7: the same app as a WindowsFunctionApp on a ServicePlan
+const api = new azure.appservice.HttpEventSubscription("api", { os: "windows", resourceGroup, callback });
+```
+
+Setting `os` to the operating system the app already runs on keeps every resource: the `FunctionApp` and its `Plan` become a `WindowsFunctionApp` or `LinuxFunctionApp` on a `ServicePlan`, updated in place, and the app keeps its URL. Apps that v6 created without `osType: "linux"` run on Windows. As for the resources above, run `pulumi refresh --run-program` before `pulumi up`. Setting the other operating system replaces the Function App and its plan, and the new app gets a new generated name, so its URL changes. With `os` set, `siteConfig`, `identity` and `authSettings` take the shapes of the new resources, and `plan` takes a `ServicePlan` instead of a `Plan`.
 
 ## Storage
 

@@ -8,12 +8,14 @@ import typing
 # Export this package's modules as members:
 from .app_connection import *
 from .app_flex_consumption import *
+from .app_service import *
 from .certificate import *
 from .certificate_binding import *
 from .certificate_order import *
 from .connection import *
 from .custom_hostname_binding import *
 from .environment_v3 import *
+from .function_app import *
 from .function_app_active_slot import *
 from .function_app_function import *
 from .function_app_hybrid_connection import *

@@ -46,7 +46,7 @@ import * as utilities from "../utilities";
  *         size: "S1",
  *     },
  * });
- * const exampleAppService = new azurerm.index.AppService("example", {
+ * const exampleAppService = new azure.appservice.AppService("example", {
  *     name: "example-app-service",
  *     location: example.location,
  *     resourceGroupName: example.name,

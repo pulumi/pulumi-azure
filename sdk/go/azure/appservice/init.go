@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AppConnection{}
 	case "azure:appservice/appFlexConsumption:AppFlexConsumption":
 		r = &AppFlexConsumption{}
+	case "azure:appservice/appService:AppService":
+		r = &AppService{}
 	case "azure:appservice/certificate:Certificate":
 		r = &Certificate{}
 	case "azure:appservice/certificateBinding:CertificateBinding":
@@ -37,6 +39,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &CustomHostnameBinding{}
 	case "azure:appservice/environmentV3:EnvironmentV3":
 		r = &EnvironmentV3{}
+	case "azure:appservice/functionApp:FunctionApp":
+		r = &FunctionApp{}
 	case "azure:appservice/functionAppActiveSlot:FunctionAppActiveSlot":
 		r = &FunctionAppActiveSlot{}
 	case "azure:appservice/functionAppFunction:FunctionAppFunction":
@@ -114,6 +118,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"azure",
+		"appservice/appService",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"azure",
 		"appservice/certificate",
 		&module{version},
 	)
@@ -140,6 +149,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"azure",
 		"appservice/environmentV3",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"azure",
+		"appservice/functionApp",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -203,6 +203,8 @@ export class ServicePlan extends pulumi.CustomResource {
             resourceInputs["reserved"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const aliasOpts = { aliases: [{ type: "azure:appservice/plan:Plan" }] };
+        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(ServicePlan.__pulumiType, name, resourceInputs, opts);
     }
 }

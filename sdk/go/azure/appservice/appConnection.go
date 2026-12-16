@@ -25,7 +25,6 @@ import (
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/cosmosdb"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/storage"
-//	"github.com/pulumi/pulumi-azurerm/sdk/go/azurerm"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -99,13 +98,13 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			_, err = azurerm.NewFunctionApp(ctx, "test", &azurerm.FunctionAppArgs{
-//				Name:                    "example-function-app",
-//				Location:                testAzurermResourceGroup.Location,
-//				ResourceGroupName:       testAzurermResourceGroup.Name,
-//				AppServicePlanId:        testAzurermAppServicePlan.Id,
-//				StorageAccountName:      testAzurermStorageAccount.Name,
-//				StorageAccountAccessKey: testAzurermStorageAccount.PrimaryAccessKey,
+//			_, err = appservice.NewFunctionApp(ctx, "test", &appservice.FunctionAppArgs{
+//				Name:                    pulumi.String("example-function-app"),
+//				Location:                pulumi.Any(testAzurermResourceGroup.Location),
+//				ResourceGroupName:       pulumi.Any(testAzurermResourceGroup.Name),
+//				AppServicePlanId:        pulumi.Any(testAzurermAppServicePlan.Id),
+//				StorageAccountName:      pulumi.Any(testAzurermStorageAccount.Name),
+//				StorageAccountAccessKey: pulumi.Any(testAzurermStorageAccount.PrimaryAccessKey),
 //			})
 //			if err != nil {
 //				return err

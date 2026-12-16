@@ -4615,6 +4615,619 @@ export namespace appservice {
         connectionStringNames?: string[];
     }
 
+    export interface AppServiceAuthSettings {
+        /**
+         * A `activeDirectory` block as defined below.
+         */
+        activeDirectory?: outputs.appservice.AppServiceAuthSettingsActiveDirectory;
+        /**
+         * Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+         */
+        additionalLoginParams?: {[key: string]: string};
+        /**
+         * External URLs that can be redirected to as part of logging in or logging out of the app.
+         */
+        allowedExternalRedirectUrls?: string[];
+        /**
+         * The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+         *
+         * > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticatedClientAction` to work.
+         */
+        defaultProvider?: string;
+        /**
+         * Is Authentication enabled?
+         */
+        enabled: boolean;
+        /**
+         * A `facebook` block as defined below.
+         */
+        facebook?: outputs.appservice.AppServiceAuthSettingsFacebook;
+        /**
+         * A `google` block as defined below.
+         */
+        google?: outputs.appservice.AppServiceAuthSettingsGoogle;
+        /**
+         * Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+         */
+        issuer?: string;
+        /**
+         * A `microsoft` block as defined below.
+         */
+        microsoft?: outputs.appservice.AppServiceAuthSettingsMicrosoft;
+        /**
+         * The runtime version of the Authentication/Authorization module.
+         */
+        runtimeVersion?: string;
+        /**
+         * The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+         */
+        tokenRefreshExtensionHours?: number;
+        /**
+         * If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+         */
+        tokenStoreEnabled?: boolean;
+        /**
+         * A `twitter` block as defined below.
+         */
+        twitter?: outputs.appservice.AppServiceAuthSettingsTwitter;
+        /**
+         * The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+         */
+        unauthenticatedClientAction?: string;
+    }
+
+    export interface AppServiceAuthSettingsActiveDirectory {
+        /**
+         * Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+         */
+        allowedAudiences?: string[];
+        /**
+         * The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+         */
+        clientId: string;
+        /**
+         * The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+         */
+        clientSecret?: string;
+    }
+
+    export interface AppServiceAuthSettingsFacebook {
+        /**
+         * The App ID of the Facebook app used for login
+         */
+        appId: string;
+        /**
+         * The App Secret of the Facebook app used for Facebook login.
+         */
+        appSecret: string;
+        /**
+         * The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+         */
+        oauthScopes?: string[];
+    }
+
+    export interface AppServiceAuthSettingsGoogle {
+        /**
+         * The OpenID Connect Client ID for the Google web application.
+         */
+        clientId: string;
+        /**
+         * The client secret associated with the Google web application.
+         */
+        clientSecret: string;
+        /**
+         * The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+         */
+        oauthScopes?: string[];
+    }
+
+    export interface AppServiceAuthSettingsMicrosoft {
+        /**
+         * The OAuth 2.0 client ID that was created for the app used for authentication.
+         */
+        clientId: string;
+        /**
+         * The OAuth 2.0 client secret that was created for the app used for authentication.
+         */
+        clientSecret: string;
+        /**
+         * The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+         */
+        oauthScopes?: string[];
+    }
+
+    export interface AppServiceAuthSettingsTwitter {
+        /**
+         * The consumer key of the Twitter app used for login
+         */
+        consumerKey: string;
+        /**
+         * The consumer secret of the Twitter app used for login.
+         */
+        consumerSecret: string;
+    }
+
+    export interface AppServiceBackup {
+        /**
+         * Is this Backup enabled? Defaults to `true`.
+         */
+        enabled?: boolean;
+        /**
+         * Specifies the name for this Backup.
+         */
+        name: string;
+        /**
+         * A `schedule` block as defined below.
+         */
+        schedule: outputs.appservice.AppServiceBackupSchedule;
+        /**
+         * The SAS URL to a Storage Container where Backups should be saved.
+         */
+        storageAccountUrl: string;
+    }
+
+    export interface AppServiceBackupSchedule {
+        /**
+         * Sets how often the backup should be executed.
+         */
+        frequencyInterval: number;
+        /**
+         * Sets the unit of time for how often the backup should be executed. Possible values are `Day` or `Hour`.
+         */
+        frequencyUnit: string;
+        /**
+         * Should at least one backup always be kept in the Storage Account by the Retention Policy, regardless of how old it is?
+         */
+        keepAtLeastOneBackup?: boolean;
+        /**
+         * Specifies the number of days after which Backups should be deleted. Defaults to `30`.
+         */
+        retentionPeriodInDays?: number;
+        /**
+         * Sets when the schedule should start working.
+         */
+        startTime?: string;
+    }
+
+    export interface AppServiceConnectionString {
+        /**
+         * The name of the Connection String.
+         */
+        name: string;
+        /**
+         * The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+         */
+        type: string;
+        /**
+         * The value for the Connection String.
+         */
+        value: string;
+    }
+
+    export interface AppServiceIdentity {
+        /**
+         * Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+         */
+        identityIds?: string[];
+        /**
+         * The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+         */
+        principalId: string;
+        /**
+         * The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+         */
+        tenantId: string;
+        /**
+         * Specifies the identity type of the App Service. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identityIds` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+         *
+         * > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principalId` and `tenantId` can be retrieved after the App Service has been created. More details are available below.
+         */
+        type: string;
+    }
+
+    export interface AppServiceLogs {
+        /**
+         * An `applicationLogs` block as defined below.
+         */
+        applicationLogs: outputs.appservice.AppServiceLogsApplicationLogs;
+        /**
+         * Should `Detailed error messages` be enabled on this App Service? Defaults to `false`.
+         */
+        detailedErrorMessagesEnabled?: boolean;
+        /**
+         * Should `Failed request tracing` be enabled on this App Service? Defaults to `false`.
+         */
+        failedRequestTracingEnabled?: boolean;
+        /**
+         * An `httpLogs` block as defined below.
+         */
+        httpLogs: outputs.appservice.AppServiceLogsHttpLogs;
+    }
+
+    export interface AppServiceLogsApplicationLogs {
+        /**
+         * An `azureBlobStorage` block as defined below.
+         */
+        azureBlobStorage?: outputs.appservice.AppServiceLogsApplicationLogsAzureBlobStorage;
+        /**
+         * Log level for filesystem based logging. Supported values are `Error`, `Information`, `Verbose`, `Warning` and `Off`. Defaults to `Off`.
+         */
+        fileSystemLevel?: string;
+    }
+
+    export interface AppServiceLogsApplicationLogsAzureBlobStorage {
+        /**
+         * The level at which to log. Possible values include `Error`, `Warning`, `Information`, `Verbose` and `Off`. **NOTE:** this field is not available for `httpLogs`
+         */
+        level: string;
+        /**
+         * The number of days to retain logs for.
+         */
+        retentionInDays: number;
+        /**
+         * The URL to the storage container with a shared access signature token appended.
+         *
+         * > **Note:** There isn't enough information to for the provider to generate the `sasUrl` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+         */
+        sasUrl: string;
+    }
+
+    export interface AppServiceLogsHttpLogs {
+        /**
+         * An `azureBlobStorage` block as defined below.
+         */
+        azureBlobStorage?: outputs.appservice.AppServiceLogsHttpLogsAzureBlobStorage;
+        /**
+         * A `fileSystem` block as defined below.
+         */
+        fileSystem?: outputs.appservice.AppServiceLogsHttpLogsFileSystem;
+    }
+
+    export interface AppServiceLogsHttpLogsAzureBlobStorage {
+        /**
+         * The number of days to retain logs for.
+         */
+        retentionInDays: number;
+        /**
+         * The URL to the storage container with a shared access signature token appended.
+         *
+         * > **Note:** There isn't enough information to for the provider to generate the `sasUrl` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+         */
+        sasUrl: string;
+    }
+
+    export interface AppServiceLogsHttpLogsFileSystem {
+        /**
+         * The number of days to retain logs for.
+         */
+        retentionInDays: number;
+        /**
+         * The maximum size in megabytes that HTTP log files can use before being removed.
+         */
+        retentionInMb: number;
+    }
+
+    export interface AppServiceSiteConfig {
+        /**
+         * Are Managed Identity Credentials used for Azure Container Registry pull
+         */
+        acrUseManagedIdentityCredentials?: boolean;
+        /**
+         * If using User Managed Identity, the User Managed Identity Client Id
+         *
+         * > **NOTE:** When using User Managed Identity with Azure Container Registry the Identity will need to have the [ACRPull role assigned](https://docs.microsoft.com/azure/container-registry/container-registry-authentication-managed-identity#example-1-access-with-a-user-assigned-identity)
+         */
+        acrUserManagedIdentityClientId?: string;
+        /**
+         * Should the app be loaded at all times? Defaults to `false`.
+         *
+         * > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `alwaysOn` must be set to `false`.
+         */
+        alwaysOn?: boolean;
+        /**
+         * App command line to launch, e.g. `/sbin/myserver -b 0.0.0.0`.
+         */
+        appCommandLine?: string;
+        /**
+         * The name of the slot to automatically swap to during deployment
+         */
+        autoSwapSlotName?: string;
+        /**
+         * A `cors` block as defined below.
+         */
+        cors: outputs.appservice.AppServiceSiteConfigCors;
+        /**
+         * The ordering of default documents to load, if an address isn't specified.
+         */
+        defaultDocuments?: string[];
+        /**
+         * The version of the .NET framework's CLR used in this App Service. Possible values are `v2.0` (which will use the latest version of the .NET framework for the .NET CLR v2 - currently `.net 3.5`), `v4.0` (which corresponds to the latest version of the .NET CLR v4 - which at the time of writing is `.net 4.7.1`), `v5.0` and `v6.0`. [For more information on which .NET CLR version to use based on the .NET framework you're targeting - please see this table](https://en.wikipedia.org/wiki/.NET_Framework_version_history#Overview). Defaults to `v4.0`.
+         */
+        dotnetFrameworkVersion?: string;
+        /**
+         * State of FTP / FTPS service for this App Service. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`.
+         */
+        ftpsState: string;
+        /**
+         * The health check path to be pinged by App Service. [For more information - please see App Service health check announcement](https://azure.github.io/AppService/2020/08/24/healthcheck-on-app-service.html).
+         */
+        healthCheckPath?: string;
+        /**
+         * Is HTTP2 Enabled on this App Service? Defaults to `false`.
+         */
+        http2Enabled?: boolean;
+        /**
+         * A list of objects representing ip restrictions as defined below.
+         *
+         * > **NOTE** User has to explicitly set `ipRestriction` to empty slice (`[]`) to remove it.
+         */
+        ipRestrictions: outputs.appservice.AppServiceSiteConfigIpRestriction[];
+        /**
+         * The Java Container to use. If specified `javaVersion` and `javaContainerVersion` must also be specified. Possible values are `JAVA`, `JETTY`, and `TOMCAT`.
+         */
+        javaContainer?: string;
+        /**
+         * The version of the Java Container to use. If specified `javaVersion` and `javaContainer` must also be specified.
+         */
+        javaContainerVersion?: string;
+        /**
+         * The version of Java to use. If specified `javaContainer` and `javaContainerVersion` must also be specified. Possible values are `1.7`, `1.8` and `11` and their specific versions - except for Java 11 (e.g. `1.7.0_80`, `1.8.0_181`, `11`)
+         */
+        javaVersion?: string;
+        /**
+         * Linux App Framework and version for the App Service. Possible options are a Docker container (`DOCKER|<user/image:tag>`), a base-64 encoded Docker Compose file (`COMPOSE|${filebase64("compose.yml")}`) or a base-64 encoded Kubernetes Manifest (`KUBE|${filebase64("kubernetes.yml")}`).
+         *
+         * > **NOTE:** To set this property the App Service Plan to which the App belongs must be configured with `kind = "Linux"`, and `reserved = true` or the API will reject any value supplied.
+         */
+        linuxFxVersion: string;
+        /**
+         * Is "MySQL In App" Enabled? This runs a local MySQL instance with your app and shares resources from the App Service plan.
+         *
+         * > **NOTE:** MySQL In App is not intended for production environments and will not scale beyond a single instance. Instead you may wish to use Azure Database for MySQL.
+         */
+        localMysqlEnabled: boolean;
+        /**
+         * The Managed Pipeline Mode. Possible values are `Integrated` and `Classic`. Defaults to `Integrated`.
+         */
+        managedPipelineMode: string;
+        /**
+         * The minimum supported TLS version for the app service. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new app services.
+         */
+        minTlsVersion: string;
+        /**
+         * The scaled number of workers (for per site scaling) of this App Service. Requires that `perSiteScaling` is enabled on the `azure.appservice.Plan`. [For more information - please see Microsoft documentation on high-density hosting](https://docs.microsoft.com/azure/app-service/manage-scale-per-app).
+         */
+        numberOfWorkers: number;
+        /**
+         * The version of PHP to use in this App Service. Possible values are `5.5`, `5.6`, `7.0`, `7.1`, `7.2`, `7.3` and `7.4`.
+         */
+        phpVersion?: string;
+        /**
+         * The version of Python to use in this App Service. Possible values are `2.7` and `3.4`.
+         */
+        pythonVersion?: string;
+        /**
+         * Is Remote Debugging Enabled? Defaults to `false`.
+         */
+        remoteDebuggingEnabled?: boolean;
+        /**
+         * Which version of Visual Studio should the Remote Debugger be compatible with? Currently only `VS2022` is supported.
+         */
+        remoteDebuggingVersion: string;
+        /**
+         * A list of `scmIpRestriction` objects representing IP restrictions as defined below.
+         *
+         * > **NOTE** User has to explicitly set `scmIpRestriction` to empty slice (`[]`) to remove it.
+         */
+        scmIpRestrictions: outputs.appservice.AppServiceSiteConfigScmIpRestriction[];
+        /**
+         * The type of Source Control enabled for this App Service. Defaults to `None`. Possible values are: `BitbucketGit`, `BitbucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None`, `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`
+         */
+        scmType: string;
+        /**
+         * IP security restrictions for scm to use main. Defaults to `false`.
+         *
+         * > **NOTE** Any `scmIpRestriction` blocks configured are ignored by the service when `scmUseMainIpRestriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+         */
+        scmUseMainIpRestriction?: boolean;
+        /**
+         * Should the App Service run in 32 bit mode, rather than 64 bit mode?
+         *
+         * > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `use32BitWorkerProcess` must be set to `true`.
+         */
+        use32BitWorkerProcess?: boolean;
+        /**
+         * Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+         *
+         * > **NOTE:** This setting supersedes the previous mechanism of setting the `appSettings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+         */
+        vnetRouteAllEnabled: boolean;
+        /**
+         * Should WebSockets be enabled?
+         */
+        websocketsEnabled: boolean;
+        /**
+         * The Windows Docker container image (`DOCKER|<user/image:tag>`)
+         */
+        windowsFxVersion: string;
+    }
+
+    export interface AppServiceSiteConfigCors {
+        /**
+         * A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+         */
+        allowedOrigins: string[];
+        /**
+         * Are credentials supported?
+         */
+        supportCredentials?: boolean;
+    }
+
+    export interface AppServiceSiteConfigIpRestriction {
+        /**
+         * Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+         */
+        action?: string;
+        /**
+         * The `headers` block for this specific `ipRestriction` as defined below.
+         */
+        headers: outputs.appservice.AppServiceSiteConfigIpRestrictionHeaders;
+        /**
+         * The IP Address used for this IP Restriction in CIDR notation.
+         */
+        ipAddress?: string;
+        /**
+         * The name for this IP Restriction.
+         */
+        name: string;
+        /**
+         * The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+         */
+        priority?: number;
+        /**
+         * The Service Tag used for this IP Restriction.
+         */
+        serviceTag?: string;
+        /**
+         * The Virtual Network Subnet ID used for this IP Restriction.
+         *
+         * > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+         */
+        virtualNetworkSubnetId?: string;
+    }
+
+    export interface AppServiceSiteConfigIpRestrictionHeaders {
+        /**
+         * A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+         */
+        xAzureFdids?: string[];
+        /**
+         * A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+         */
+        xFdHealthProbe?: string;
+        /**
+         * A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+         */
+        xForwardedFors?: string[];
+        /**
+         * A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+         */
+        xForwardedHosts?: string[];
+    }
+
+    export interface AppServiceSiteConfigScmIpRestriction {
+        /**
+         * Allow or Deny access for this IP range. Defaults to `Allow`.
+         */
+        action?: string;
+        /**
+         * The `headers` block for this specific `scmIpRestriction` as defined below.
+         */
+        headers: outputs.appservice.AppServiceSiteConfigScmIpRestrictionHeaders;
+        /**
+         * The IP Address used for this IP Restriction in CIDR notation.
+         */
+        ipAddress?: string;
+        /**
+         * The name for this IP Restriction.
+         */
+        name: string;
+        /**
+         * The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+         */
+        priority?: number;
+        /**
+         * The Service Tag used for this IP Restriction.
+         */
+        serviceTag?: string;
+        /**
+         * The Virtual Network Subnet ID used for this IP Restriction.
+         *
+         * > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+         */
+        virtualNetworkSubnetId?: string;
+    }
+
+    export interface AppServiceSiteConfigScmIpRestrictionHeaders {
+        /**
+         * A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+         */
+        xAzureFdids?: string[];
+        /**
+         * A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+         */
+        xFdHealthProbe?: string;
+        /**
+         * A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+         */
+        xForwardedFors?: string[];
+        /**
+         * A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+         */
+        xForwardedHosts?: string[];
+    }
+
+    export interface AppServiceSiteCredential {
+        /**
+         * The password associated with the username, which can be used to publish to this App Service.
+         */
+        password: string;
+        /**
+         * The username which can be used to publish to this App Service
+         */
+        username: string;
+    }
+
+    export interface AppServiceSourceControl {
+        /**
+         * The branch of the remote repository to use. Defaults to 'master'.
+         */
+        branch: string;
+        /**
+         * Limits to manual integration. Defaults to `false` if not specified.
+         */
+        manualIntegration: boolean;
+        /**
+         * The URL of the source code repository.
+         */
+        repoUrl: string;
+        /**
+         * Enable roll-back for the repository. Defaults to `false` if not specified.
+         */
+        rollbackEnabled: boolean;
+        /**
+         * Use Mercurial if `true`, otherwise uses Git.
+         */
+        useMercurial: boolean;
+    }
+
+    export interface AppServiceStorageAccount {
+        /**
+         * The access key for the storage account.
+         */
+        accessKey: string;
+        /**
+         * The name of the storage account.
+         */
+        accountName: string;
+        /**
+         * The path to mount the storage within the site's runtime environment.
+         */
+        mountPath?: string;
+        /**
+         * The name of the storage account identifier.
+         */
+        name: string;
+        /**
+         * The name of the file share (container name, for Blob storage).
+         */
+        shareName: string;
+        /**
+         * The type of storage. Possible values are `AzureBlob` and `AzureFiles`.
+         */
+        type: string;
+    }
+
     export interface CertificateOrderCertificate {
         /**
          * The name of the App Service Certificate.
@@ -4698,6 +5311,153 @@ export namespace appservice {
         ports: string[];
     }
 
+    export interface FunctionAppAuthSettings {
+        /**
+         * A `activeDirectory` block as defined below.
+         */
+        activeDirectory?: outputs.appservice.FunctionAppAuthSettingsActiveDirectory;
+        /**
+         * Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+         */
+        additionalLoginParams?: {[key: string]: string};
+        /**
+         * External URLs that can be redirected to as part of logging in or logging out of the app.
+         */
+        allowedExternalRedirectUrls?: string[];
+        /**
+         * The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+         *
+         * > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticatedClientAction` to work.
+         */
+        defaultProvider?: string;
+        /**
+         * Is Authentication enabled?
+         */
+        enabled: boolean;
+        /**
+         * A `facebook` block as defined below.
+         */
+        facebook?: outputs.appservice.FunctionAppAuthSettingsFacebook;
+        /**
+         * A `google` block as defined below.
+         */
+        google?: outputs.appservice.FunctionAppAuthSettingsGoogle;
+        /**
+         * Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+         */
+        issuer?: string;
+        /**
+         * A `microsoft` block as defined below.
+         */
+        microsoft?: outputs.appservice.FunctionAppAuthSettingsMicrosoft;
+        /**
+         * The runtime version of the Authentication/Authorization module.
+         */
+        runtimeVersion?: string;
+        /**
+         * The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+         */
+        tokenRefreshExtensionHours?: number;
+        /**
+         * If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+         */
+        tokenStoreEnabled?: boolean;
+        /**
+         * A `twitter` block as defined below.
+         */
+        twitter?: outputs.appservice.FunctionAppAuthSettingsTwitter;
+        /**
+         * The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+         */
+        unauthenticatedClientAction?: string;
+    }
+
+    export interface FunctionAppAuthSettingsActiveDirectory {
+        /**
+         * Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+         */
+        allowedAudiences?: string[];
+        /**
+         * The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+         */
+        clientId: string;
+        /**
+         * The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+         */
+        clientSecret?: string;
+    }
+
+    export interface FunctionAppAuthSettingsFacebook {
+        /**
+         * The App ID of the Facebook app used for login
+         */
+        appId: string;
+        /**
+         * The App Secret of the Facebook app used for Facebook login.
+         */
+        appSecret: string;
+        /**
+         * The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+         */
+        oauthScopes?: string[];
+    }
+
+    export interface FunctionAppAuthSettingsGoogle {
+        /**
+         * The OpenID Connect Client ID for the Google web application.
+         */
+        clientId: string;
+        /**
+         * The client secret associated with the Google web application.
+         */
+        clientSecret: string;
+        /**
+         * The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+         */
+        oauthScopes?: string[];
+    }
+
+    export interface FunctionAppAuthSettingsMicrosoft {
+        /**
+         * The OAuth 2.0 client ID that was created for the app used for authentication.
+         */
+        clientId: string;
+        /**
+         * The OAuth 2.0 client secret that was created for the app used for authentication.
+         */
+        clientSecret: string;
+        /**
+         * The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+         */
+        oauthScopes?: string[];
+    }
+
+    export interface FunctionAppAuthSettingsTwitter {
+        /**
+         * The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+         */
+        consumerKey: string;
+        /**
+         * The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+         */
+        consumerSecret: string;
+    }
+
+    export interface FunctionAppConnectionString {
+        /**
+         * The name of the Connection String.
+         */
+        name: string;
+        /**
+         * The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+         */
+        type: string;
+        /**
+         * The value for the Connection String.
+         */
+        value: string;
+    }
+
     export interface FunctionAppFunctionFile {
         /**
          * The content of the file. Changing this forces a new resource to be created.
@@ -4707,6 +5467,277 @@ export namespace appservice {
          * The filename of the file to be uploaded. Changing this forces a new resource to be created.
          */
         name: string;
+    }
+
+    export interface FunctionAppIdentity {
+        /**
+         * Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+         */
+        identityIds?: string[];
+        /**
+         * The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+         */
+        principalId: string;
+        /**
+         * The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+         */
+        tenantId: string;
+        /**
+         * Specifies the identity type of the Function App. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identityIds` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+         *
+         * > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principalId` and `tenantId` can be retrieved after the Function App has been created. More details are available below.
+         */
+        type: string;
+    }
+
+    export interface FunctionAppSiteConfig {
+        /**
+         * Should the Function App be loaded at all times? Defaults to `false`.
+         */
+        alwaysOn?: boolean;
+        /**
+         * The number of workers this function app can scale out to. Only applicable to apps on the Consumption and Premium plan.
+         */
+        appScaleLimit: number;
+        /**
+         * The name of the slot to automatically swap to during deployment
+         *
+         * > **NOTE:** This attribute is only used for slots.
+         */
+        autoSwapSlotName?: string;
+        /**
+         * A `cors` block as defined below.
+         */
+        cors: outputs.appservice.FunctionAppSiteConfigCors;
+        /**
+         * The version of the .NET framework's CLR used in this function app. Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0` and `v6.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
+         */
+        dotnetFrameworkVersion?: string;
+        /**
+         * The number of minimum instances for this function app. Only affects apps on the Premium plan. Possible values are between `1` and `20`.
+         */
+        elasticInstanceMinimum: number;
+        /**
+         * State of FTP / FTPS service for this function app. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`. Defaults to `AllAllowed`.
+         */
+        ftpsState: string;
+        /**
+         * Path which will be checked for this function app health.
+         */
+        healthCheckPath?: string;
+        /**
+         * Specifies whether or not the HTTP2 protocol should be enabled. Defaults to `false`.
+         */
+        http2Enabled?: boolean;
+        /**
+         * A list of `ipRestriction` objects representing IP restrictions as defined below.
+         *
+         * > **NOTE** User has to explicitly set `ipRestriction` to empty slice (`[]`) to remove it.
+         */
+        ipRestrictions: outputs.appservice.FunctionAppSiteConfigIpRestriction[];
+        /**
+         * Java version hosted by the function app in Azure. Possible values are `1.8`, `11` & `17` (In-Preview).
+         */
+        javaVersion?: string;
+        /**
+         * Linux App Framework and version for the AppService, e.g. `DOCKER|(golang:latest)`.
+         */
+        linuxFxVersion: string;
+        /**
+         * The minimum supported TLS version for the function app. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new function apps.
+         */
+        minTlsVersion: string;
+        /**
+         * The number of pre-warmed instances for this function app. Only affects apps on the Premium plan.
+         */
+        preWarmedInstanceCount: number;
+        /**
+         * Should Runtime Scale Monitoring be enabled?. Only applicable to apps on the Premium plan. Defaults to `false`.
+         */
+        runtimeScaleMonitoringEnabled?: boolean;
+        /**
+         * A list of `scmIpRestriction` objects representing IP restrictions as defined below.
+         *
+         * > **NOTE** User has to explicitly set `scmIpRestriction` to empty slice (`[]`) to remove it.
+         */
+        scmIpRestrictions: outputs.appservice.FunctionAppSiteConfigScmIpRestriction[];
+        /**
+         * The type of Source Control used by the Function App. Valid values include: `BitBucketGit`, `BitBucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None` (default), `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`.
+         *
+         * > **NOTE:** This setting is incompatible with the `sourceControl` block which updates this value based on the setting provided.
+         */
+        scmType: string;
+        /**
+         * IP security restrictions for scm to use main. Defaults to `false`.
+         *
+         * > **NOTE** Any `scmIpRestriction` blocks configured are ignored by the service when `scmUseMainIpRestriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+         */
+        scmUseMainIpRestriction?: boolean;
+        /**
+         * Should the Function App run in 32 bit mode, rather than 64 bit mode? Defaults to `true`.
+         *
+         * > **Note:** when using an App Service Plan in the `Free` or `Shared` Tiers `use32BitWorkerProcess` must be set to `true`.
+         */
+        use32BitWorkerProcess?: boolean;
+        /**
+         * Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+         *
+         * > **NOTE:** This setting supersedes the previous mechanism of setting the `appSettings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+         */
+        vnetRouteAllEnabled: boolean;
+        /**
+         * Should WebSockets be enabled?
+         */
+        websocketsEnabled?: boolean;
+    }
+
+    export interface FunctionAppSiteConfigCors {
+        /**
+         * A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+         */
+        allowedOrigins: string[];
+        /**
+         * Are credentials supported?
+         */
+        supportCredentials?: boolean;
+    }
+
+    export interface FunctionAppSiteConfigIpRestriction {
+        /**
+         * Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+         */
+        action?: string;
+        /**
+         * The `headers` block for this specific `ipRestriction` as defined below.
+         */
+        headers: outputs.appservice.FunctionAppSiteConfigIpRestrictionHeaders;
+        /**
+         * The IP Address used for this IP Restriction in CIDR notation.
+         */
+        ipAddress?: string;
+        /**
+         * The name for this IP Restriction.
+         */
+        name: string;
+        /**
+         * The priority for this IP Restriction. Restrictions are enforced in priority order. By default, the priority is set to 65000 if not specified.
+         */
+        priority?: number;
+        /**
+         * The Service Tag used for this IP Restriction.
+         */
+        serviceTag?: string;
+        /**
+         * The Virtual Network Subnet ID used for this IP Restriction.
+         *
+         * > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+         */
+        virtualNetworkSubnetId?: string;
+    }
+
+    export interface FunctionAppSiteConfigIpRestrictionHeaders {
+        /**
+         * A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+         */
+        xAzureFdids?: string[];
+        /**
+         * A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+         */
+        xFdHealthProbe?: string;
+        /**
+         * A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+         */
+        xForwardedFors?: string[];
+        /**
+         * A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+         */
+        xForwardedHosts?: string[];
+    }
+
+    export interface FunctionAppSiteConfigScmIpRestriction {
+        /**
+         * Allow or Deny access for this IP range. Defaults to `Allow`.
+         */
+        action?: string;
+        /**
+         * The `headers` block for this specific `scmIpRestriction` as defined below.
+         */
+        headers: outputs.appservice.FunctionAppSiteConfigScmIpRestrictionHeaders;
+        /**
+         * The IP Address used for this IP Restriction in CIDR notation.
+         */
+        ipAddress?: string;
+        /**
+         * The name for this IP Restriction.
+         */
+        name: string;
+        /**
+         * The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+         */
+        priority?: number;
+        /**
+         * The Service Tag used for this IP Restriction.
+         */
+        serviceTag?: string;
+        /**
+         * The Virtual Network Subnet ID used for this IP Restriction.
+         *
+         * > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+         */
+        virtualNetworkSubnetId?: string;
+    }
+
+    export interface FunctionAppSiteConfigScmIpRestrictionHeaders {
+        /**
+         * A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+         */
+        xAzureFdids?: string[];
+        /**
+         * A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+         */
+        xFdHealthProbe?: string;
+        /**
+         * A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+         */
+        xForwardedFors?: string[];
+        /**
+         * A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+         */
+        xForwardedHosts?: string[];
+    }
+
+    export interface FunctionAppSiteCredential {
+        /**
+         * The password associated with the username, which can be used to publish to this App Service.
+         */
+        password: string;
+        /**
+         * The username which can be used to publish to this App Service
+         */
+        username: string;
+    }
+
+    export interface FunctionAppSourceControl {
+        /**
+         * The branch of the remote repository to use. Defaults to 'master'.
+         */
+        branch: string;
+        /**
+         * Limits to manual integration. Defaults to `false` if not specified.
+         */
+        manualIntegration: boolean;
+        /**
+         * The URL of the source code repository.
+         */
+        repoUrl: string;
+        /**
+         * Enable roll-back for the repository. Defaults to `false` if not specified.
+         */
+        rollbackEnabled: boolean;
+        /**
+         * Use Mercurial if `true`, otherwise uses Git.
+         */
+        useMercurial: boolean;
     }
 
     export interface GetCertificateOrderCertificate {

@@ -958,6 +958,205 @@
                 "current": "azure:appconfiguration/configurationKey:ConfigurationKey",
                 "majorVersion": 7
             },
+            "azurerm_app_service": {
+                "current": "azure:appservice/appService:AppService",
+                "majorVersion": 7,
+                "fields": {
+                    "auth_settings": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "active_directory": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "allowed_audiences": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "allowed_external_redirect_urls": {
+                                    "maxItemsOne": false
+                                },
+                                "facebook": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "oauth_scopes": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "google": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "oauth_scopes": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "microsoft": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "oauth_scopes": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "twitter": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    },
+                    "backup": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "schedule": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    },
+                    "connection_string": {
+                        "maxItemsOne": false
+                    },
+                    "identity": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "identity_ids": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "logs": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "application_logs": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "azure_blob_storage": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
+                                },
+                                "http_logs": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "azure_blob_storage": {
+                                                "maxItemsOne": true
+                                            },
+                                            "file_system": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "outbound_ip_address_list": {
+                        "maxItemsOne": false
+                    },
+                    "possible_outbound_ip_address_list": {
+                        "maxItemsOne": false
+                    },
+                    "site_config": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "cors": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "allowed_origins": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "default_documents": {
+                                    "maxItemsOne": false
+                                },
+                                "ip_restriction": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "headers": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "x_azure_fdid": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "x_fd_health_probe": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "x_forwarded_for": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "x_forwarded_host": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "scm_ip_restriction": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "headers": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "x_azure_fdid": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "x_fd_health_probe": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "x_forwarded_for": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "x_forwarded_host": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "site_credential": {
+                        "maxItemsOne": false
+                    },
+                    "source_control": {
+                        "maxItemsOne": true
+                    },
+                    "storage_account": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "azurerm_app_service_certificate": {
                 "current": "azure:appservice/certificate:Certificate",
                 "majorVersion": 7,
@@ -8488,6 +8687,153 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "azurerm_function_app": {
+                "current": "azure:appservice/functionApp:FunctionApp",
+                "majorVersion": 7,
+                "fields": {
+                    "auth_settings": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "active_directory": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "allowed_audiences": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "allowed_external_redirect_urls": {
+                                    "maxItemsOne": false
+                                },
+                                "facebook": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "oauth_scopes": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "google": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "oauth_scopes": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "microsoft": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "oauth_scopes": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "twitter": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    },
+                    "connection_string": {
+                        "maxItemsOne": false
+                    },
+                    "identity": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "identity_ids": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "site_config": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "cors": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "allowed_origins": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "ip_restriction": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "headers": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "x_azure_fdid": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "x_fd_health_probe": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "x_forwarded_for": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "x_forwarded_host": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "scm_ip_restriction": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "headers": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "x_azure_fdid": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "x_fd_health_probe": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "x_forwarded_for": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "x_forwarded_host": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "site_credential": {
+                        "maxItemsOne": false
+                    },
+                    "source_control": {
+                        "maxItemsOne": true
                     }
                 }
             },

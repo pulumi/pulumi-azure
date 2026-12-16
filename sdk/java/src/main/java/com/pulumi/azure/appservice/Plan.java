@@ -226,7 +226,10 @@ import javax.annotation.Nullable;
  * $ pulumi import azure:appservice/plan:Plan instance1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Web/serverFarms/instance1
  * ```
  * 
+ * @deprecated azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan and will be removed in a future major version of the provider.
+ * 
  */
+@Deprecated
 @ResourceType(type="azure:appservice/plan:Plan")
 public class Plan extends com.pulumi.resources.CustomResource {
     /**

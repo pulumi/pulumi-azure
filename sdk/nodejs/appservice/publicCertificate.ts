@@ -12,7 +12,6 @@ import * as utilities from "../utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as azure from "@pulumi/azure";
- * import * as azurerm from "@pulumi/azurerm";
  * import * as std from "@pulumi/std";
  *
  * const example = new azure.core.ResourceGroup("example", {
@@ -28,7 +27,7 @@ import * as utilities from "../utilities";
  *         size: "S1",
  *     },
  * });
- * const exampleAppService = new azurerm.index.AppService("example", {
+ * const exampleAppService = new azure.appservice.AppService("example", {
  *     name: "example-app-service",
  *     location: example.location,
  *     resourceGroupName: example.name,

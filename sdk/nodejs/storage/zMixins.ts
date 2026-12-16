@@ -187,8 +187,8 @@ export interface BlobFunctionArgs extends GetBlobFunctionArgs {
     container: Container;
 }
 
-export interface BlobEventSubscriptionArgs extends GetBlobFunctionArgs,
-    appservice.CallbackFunctionAppArgs<BlobContext, Buffer, appservice.FunctionDefaultResponse> {
+export interface BlobEventSubscriptionArgs<OS extends appservice.FunctionAppOS | undefined = undefined> extends GetBlobFunctionArgs,
+    appservice.CallbackFunctionAppArgs<BlobContext, Buffer, appservice.FunctionDefaultResponse, OS> {
     /**
      * The name of the resource group in which to create the event subscription. [resourceGroup] takes precedence over [resourceGroupName].
      * If none of the two is supplied, the resource group of the Storage Account will be used.
@@ -204,9 +204,9 @@ declare module "./container" {
          * A dedicated Function App is created behind the scenes with a single Azure Function in it.
          * Use [getEventFunction] if you want to compose multiple Functions into the same App manually.
          */
-        onBlobEvent(name: string,
-                    args: BlobCallback | BlobEventSubscriptionArgs,
-                    opts?: pulumi.ComponentResourceOptions): BlobEventSubscription;
+        onBlobEvent<OS extends appservice.FunctionAppOS | undefined = undefined>(name: string,
+                    args: BlobCallback | BlobEventSubscriptionArgs<OS>,
+                    opts?: pulumi.ComponentResourceOptions): BlobEventSubscription<OS>;
 
         /**
          * Creates a new Function triggered by events in the given Container using the callback provided.
@@ -224,7 +224,7 @@ declare module "./container" {
 
 Container.prototype.onBlobEvent = function(this: Container, name, args, opts) {
     const functionArgs = args instanceof Function
-        ? <BlobEventSubscriptionArgs>{ callback: args }
+        ? <BlobEventSubscriptionArgs<any>>{ callback: args }
         : args;
 
     return new BlobEventSubscription(name, this, functionArgs, opts);
@@ -242,10 +242,10 @@ Container.prototype.getEventFunction = function(this: Container, name, args) {
     return new BlobFunction(name, functionArgs);
 }
 
-export class BlobEventSubscription extends appservice.EventSubscription<BlobContext, Buffer, appservice.FunctionDefaultResponse> {
+export class BlobEventSubscription<OS extends appservice.FunctionAppOS | undefined = undefined> extends appservice.EventSubscription<BlobContext, Buffer, appservice.FunctionDefaultResponse, OS> {
     constructor(
         name: string, container: storage.Container,
-        args: BlobEventSubscriptionArgs, opts: pulumi.ComponentResourceOptions = {}) {
+        args: BlobEventSubscriptionArgs<OS>, opts: pulumi.ComponentResourceOptions = {}) {
 
         const resourceGroupName = resolveResourceGroupNameOfStorageAccount(container);
 
@@ -443,7 +443,7 @@ export interface QueueFunctionArgs extends appservice.CallbackFunctionArgs<Queue
     dataType?: "binary" | "string";
 }
 
-export interface QueueEventSubscriptionArgs extends appservice.CallbackFunctionAppArgs<QueueContext, any, appservice.FunctionDefaultResponse> {
+export interface QueueEventSubscriptionArgs<OS extends appservice.FunctionAppOS | undefined = undefined> extends appservice.CallbackFunctionAppArgs<QueueContext, any, appservice.FunctionDefaultResponse, OS> {
     /**
      * The resource group in which to create the event subscription.  If not supplied, the
      * Queue's resource group will be used.
@@ -478,9 +478,9 @@ declare module "./queue" {
          * A dedicated Function App is created behind the scenes with a single Azure Function in it.
          * Use [getEventFunction] if you want to compose multiple Functions into the same App manually.
          */
-        onEvent(name: string,
-                args: QueueCallback | QueueEventSubscriptionArgs,
-                opts?: pulumi.ComponentResourceOptions): QueueEventSubscription;
+        onEvent<OS extends appservice.FunctionAppOS | undefined = undefined>(name: string,
+                args: QueueCallback | QueueEventSubscriptionArgs<OS>,
+                opts?: pulumi.ComponentResourceOptions): QueueEventSubscription<OS>;
 
         /**
          * Creates a new Function triggered by messages in the given queue using the callback provided.
@@ -502,7 +502,7 @@ Queue.prototype.output = function(this: Queue, name) {
 
 Queue.prototype.onEvent = function(this: Queue, name, args, opts) {
     const functionArgs = args instanceof Function
-        ? <QueueEventSubscriptionArgs>{ callback: args }
+        ? <QueueEventSubscriptionArgs<any>>{ callback: args }
         : args;
 
     return new QueueEventSubscription(name, this, functionArgs, opts);
@@ -516,10 +516,10 @@ Queue.prototype.getEventFunction = function(this: Queue, name, args) {
     return new QueueFunction(name, functionArgs);
 }
 
-export class QueueEventSubscription extends appservice.EventSubscription<QueueContext, any, appservice.FunctionDefaultResponse> {
+export class QueueEventSubscription<OS extends appservice.FunctionAppOS | undefined = undefined> extends appservice.EventSubscription<QueueContext, any, appservice.FunctionDefaultResponse, OS> {
     constructor(
         name: string, queue: Queue,
-        args: QueueEventSubscriptionArgs, opts: pulumi.ComponentResourceOptions = {}) {
+        args: QueueEventSubscriptionArgs<OS>, opts: pulumi.ComponentResourceOptions = {}) {
 
         opts = { parent: queue, ...opts };
 

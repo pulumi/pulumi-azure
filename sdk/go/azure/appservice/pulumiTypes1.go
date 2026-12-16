@@ -13,6 +13,5934 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2 struct {
+	// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
+	AuthorisationEndpoint string `pulumi:"authorisationEndpoint"`
+	// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
+	CertificationUri string `pulumi:"certificationUri"`
+	// The Client Credential Method used.
+	ClientCredentialMethod string `pulumi:"clientCredentialMethod"`
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
+	IssuerEndpoint string `pulumi:"issuerEndpoint"`
+	// The name of this Windows Function App.
+	Name string `pulumi:"name"`
+	// The name of the claim that contains the users name.
+	NameClaimType string `pulumi:"nameClaimType"`
+	// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
+	OpenidConfigurationEndpoint string `pulumi:"openidConfigurationEndpoint"`
+	// The list of the scopes that are requested while authenticating.
+	Scopes []string `pulumi:"scopes"`
+	// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
+	TokenEndpoint string `pulumi:"tokenEndpoint"`
+}
+
+// GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args and GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Input` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args{...}
+type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output
+	ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output
+}
+
+type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args struct {
+	// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
+	AuthorisationEndpoint pulumi.StringInput `pulumi:"authorisationEndpoint"`
+	// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
+	CertificationUri pulumi.StringInput `pulumi:"certificationUri"`
+	// The Client Credential Method used.
+	ClientCredentialMethod pulumi.StringInput `pulumi:"clientCredentialMethod"`
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
+	IssuerEndpoint pulumi.StringInput `pulumi:"issuerEndpoint"`
+	// The name of this Windows Function App.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The name of the claim that contains the users name.
+	NameClaimType pulumi.StringInput `pulumi:"nameClaimType"`
+	// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
+	OpenidConfigurationEndpoint pulumi.StringInput `pulumi:"openidConfigurationEndpoint"`
+	// The list of the scopes that are requested while authenticating.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+	// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
+	TokenEndpoint pulumi.StringInput `pulumi:"tokenEndpoint"`
+}
+
+func (GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output)
+}
+
+// GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array and GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayInput` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array{ GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args{...} }
+type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput
+	ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput
+}
+
+type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array []GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Input
+
+func (GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output {
+	return o
+}
+
+// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) AuthorisationEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.AuthorisationEndpoint }).(pulumi.StringOutput)
+}
+
+// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) CertificationUri() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.CertificationUri }).(pulumi.StringOutput)
+}
+
+// The Client Credential Method used.
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ClientCredentialMethod() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.ClientCredentialMethod }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client ID that was created for the app used for authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) IssuerEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.IssuerEndpoint }).(pulumi.StringOutput)
+}
+
+// The name of this Windows Function App.
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The name of the claim that contains the users name.
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) NameClaimType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.NameClaimType }).(pulumi.StringOutput)
+}
+
+// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) OpenidConfigurationEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.OpenidConfigurationEndpoint }).(pulumi.StringOutput)
+}
+
+// The list of the scopes that are requested while authenticating.
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) TokenEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.TokenEndpoint }).(pulumi.StringOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2 {
+		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2CustomOidcV2)[vs[1].(int)]
+	}).(GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2FacebookV2 struct {
+	// The App ID of the Facebook app used for login.
+	AppId string `pulumi:"appId"`
+	// The app setting name that contains the `appSecret` value used for Facebook Login.
+	AppSecretSettingName string `pulumi:"appSecretSettingName"`
+	// The version of the Facebook API to be used while logging in.
+	GraphApiVersion string `pulumi:"graphApiVersion"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes []string `pulumi:"loginScopes"`
+}
+
+// GetWindowsFunctionAppAuthSettingsV2FacebookV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2FacebookV2Args and GetWindowsFunctionAppAuthSettingsV2FacebookV2Output values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2FacebookV2Input` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2FacebookV2Args{...}
+type GetWindowsFunctionAppAuthSettingsV2FacebookV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2FacebookV2Output() GetWindowsFunctionAppAuthSettingsV2FacebookV2Output
+	ToGetWindowsFunctionAppAuthSettingsV2FacebookV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2Output
+}
+
+type GetWindowsFunctionAppAuthSettingsV2FacebookV2Args struct {
+	// The App ID of the Facebook app used for login.
+	AppId pulumi.StringInput `pulumi:"appId"`
+	// The app setting name that contains the `appSecret` value used for Facebook Login.
+	AppSecretSettingName pulumi.StringInput `pulumi:"appSecretSettingName"`
+	// The version of the Facebook API to be used while logging in.
+	GraphApiVersion pulumi.StringInput `pulumi:"graphApiVersion"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
+}
+
+func (GetWindowsFunctionAppAuthSettingsV2FacebookV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2FacebookV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2FacebookV2Args) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2Output() GetWindowsFunctionAppAuthSettingsV2FacebookV2Output {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2FacebookV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2FacebookV2Args) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2FacebookV2Output)
+}
+
+// GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2FacebookV2Array and GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayInput` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2FacebookV2Array{ GetWindowsFunctionAppAuthSettingsV2FacebookV2Args{...} }
+type GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput
+	ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput
+}
+
+type GetWindowsFunctionAppAuthSettingsV2FacebookV2Array []GetWindowsFunctionAppAuthSettingsV2FacebookV2Input
+
+func (GetWindowsFunctionAppAuthSettingsV2FacebookV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2FacebookV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2FacebookV2Array) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2FacebookV2Array) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2FacebookV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2FacebookV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2Output() GetWindowsFunctionAppAuthSettingsV2FacebookV2Output {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2Output {
+	return o
+}
+
+// The App ID of the Facebook app used for login.
+func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) AppId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2FacebookV2) string { return v.AppId }).(pulumi.StringOutput)
+}
+
+// The app setting name that contains the `appSecret` value used for Facebook Login.
+func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) AppSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2FacebookV2) string { return v.AppSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The version of the Facebook API to be used while logging in.
+func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) GraphApiVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2FacebookV2) string { return v.GraphApiVersion }).(pulumi.StringOutput)
+}
+
+// The list of Login scopes that are requested as part of Microsoft Account authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) LoginScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2FacebookV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2FacebookV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2FacebookV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2FacebookV2 {
+		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2FacebookV2)[vs[1].(int)]
+	}).(GetWindowsFunctionAppAuthSettingsV2FacebookV2Output)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2GithubV2 struct {
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes []string `pulumi:"loginScopes"`
+}
+
+// GetWindowsFunctionAppAuthSettingsV2GithubV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2GithubV2Args and GetWindowsFunctionAppAuthSettingsV2GithubV2Output values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2GithubV2Input` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2GithubV2Args{...}
+type GetWindowsFunctionAppAuthSettingsV2GithubV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2GithubV2Output() GetWindowsFunctionAppAuthSettingsV2GithubV2Output
+	ToGetWindowsFunctionAppAuthSettingsV2GithubV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2Output
+}
+
+type GetWindowsFunctionAppAuthSettingsV2GithubV2Args struct {
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
+}
+
+func (GetWindowsFunctionAppAuthSettingsV2GithubV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GithubV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2GithubV2Args) ToGetWindowsFunctionAppAuthSettingsV2GithubV2Output() GetWindowsFunctionAppAuthSettingsV2GithubV2Output {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2GithubV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2GithubV2Args) ToGetWindowsFunctionAppAuthSettingsV2GithubV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2GithubV2Output)
+}
+
+// GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2GithubV2Array and GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayInput` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2GithubV2Array{ GetWindowsFunctionAppAuthSettingsV2GithubV2Args{...} }
+type GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput
+	ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput
+}
+
+type GetWindowsFunctionAppAuthSettingsV2GithubV2Array []GetWindowsFunctionAppAuthSettingsV2GithubV2Input
+
+func (GetWindowsFunctionAppAuthSettingsV2GithubV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2GithubV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2GithubV2Array) ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2GithubV2Array) ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2GithubV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2GithubV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GithubV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2GithubV2Output) ToGetWindowsFunctionAppAuthSettingsV2GithubV2Output() GetWindowsFunctionAppAuthSettingsV2GithubV2Output {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2GithubV2Output) ToGetWindowsFunctionAppAuthSettingsV2GithubV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2Output {
+	return o
+}
+
+// The OAuth 2.0 client ID that was created for the app used for authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2GithubV2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GithubV2) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2GithubV2Output) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GithubV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The list of Login scopes that are requested as part of Microsoft Account authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2GithubV2Output) LoginScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GithubV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2GithubV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2GithubV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2GithubV2 {
+		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2GithubV2)[vs[1].(int)]
+	}).(GetWindowsFunctionAppAuthSettingsV2GithubV2Output)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2GoogleV2 struct {
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences []string `pulumi:"allowedAudiences"`
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes []string `pulumi:"loginScopes"`
+}
+
+// GetWindowsFunctionAppAuthSettingsV2GoogleV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2GoogleV2Args and GetWindowsFunctionAppAuthSettingsV2GoogleV2Output values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2GoogleV2Input` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2GoogleV2Args{...}
+type GetWindowsFunctionAppAuthSettingsV2GoogleV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2GoogleV2Output() GetWindowsFunctionAppAuthSettingsV2GoogleV2Output
+	ToGetWindowsFunctionAppAuthSettingsV2GoogleV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2Output
+}
+
+type GetWindowsFunctionAppAuthSettingsV2GoogleV2Args struct {
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
+}
+
+func (GetWindowsFunctionAppAuthSettingsV2GoogleV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GoogleV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2GoogleV2Args) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2Output() GetWindowsFunctionAppAuthSettingsV2GoogleV2Output {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2GoogleV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2GoogleV2Args) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2GoogleV2Output)
+}
+
+// GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2GoogleV2Array and GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayInput` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2GoogleV2Array{ GetWindowsFunctionAppAuthSettingsV2GoogleV2Args{...} }
+type GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput
+	ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput
+}
+
+type GetWindowsFunctionAppAuthSettingsV2GoogleV2Array []GetWindowsFunctionAppAuthSettingsV2GoogleV2Input
+
+func (GetWindowsFunctionAppAuthSettingsV2GoogleV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2GoogleV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2GoogleV2Array) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2GoogleV2Array) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2GoogleV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GoogleV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2Output() GetWindowsFunctionAppAuthSettingsV2GoogleV2Output {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2Output {
+	return o
+}
+
+// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) AllowedAudiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GoogleV2) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
+}
+
+// The OAuth 2.0 client ID that was created for the app used for authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GoogleV2) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GoogleV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The list of Login scopes that are requested as part of Microsoft Account authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) LoginScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GoogleV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2GoogleV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2GoogleV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2GoogleV2 {
+		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2GoogleV2)[vs[1].(int)]
+	}).(GetWindowsFunctionAppAuthSettingsV2GoogleV2Output)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2Login struct {
+	// External URLs that can be redirected to as part of logging in or logging out of the app.
+	AllowedExternalRedirectUrls []string `pulumi:"allowedExternalRedirectUrls"`
+	// The method by which cookies expire.
+	CookieExpirationConvention string `pulumi:"cookieExpirationConvention"`
+	// The time after the request is made when the session cookie should expire.
+	CookieExpirationTime string `pulumi:"cookieExpirationTime"`
+	// The endpoint to which logout requests are made.
+	LogoutEndpoint string `pulumi:"logoutEndpoint"`
+	// The time after the request is made when the nonce should expire.
+	NonceExpirationTime string `pulumi:"nonceExpirationTime"`
+	// Are the fragments from the request preserved after the login request is made.
+	PreserveUrlFragmentsForLogins bool `pulumi:"preserveUrlFragmentsForLogins"`
+	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
+	TokenRefreshExtensionTime float64 `pulumi:"tokenRefreshExtensionTime"`
+	// Is the Token Store configuration Enabled.
+	TokenStoreEnabled bool `pulumi:"tokenStoreEnabled"`
+	// The directory path in the App Filesystem in which the tokens are stored.
+	TokenStorePath string `pulumi:"tokenStorePath"`
+	// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
+	TokenStoreSasSettingName string `pulumi:"tokenStoreSasSettingName"`
+	// Is the nonce validated while completing the login flow.
+	ValidateNonce bool `pulumi:"validateNonce"`
+}
+
+// GetWindowsFunctionAppAuthSettingsV2LoginInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2LoginArgs and GetWindowsFunctionAppAuthSettingsV2LoginOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2LoginInput` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2LoginArgs{...}
+type GetWindowsFunctionAppAuthSettingsV2LoginInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2LoginOutput() GetWindowsFunctionAppAuthSettingsV2LoginOutput
+	ToGetWindowsFunctionAppAuthSettingsV2LoginOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2LoginOutput
+}
+
+type GetWindowsFunctionAppAuthSettingsV2LoginArgs struct {
+	// External URLs that can be redirected to as part of logging in or logging out of the app.
+	AllowedExternalRedirectUrls pulumi.StringArrayInput `pulumi:"allowedExternalRedirectUrls"`
+	// The method by which cookies expire.
+	CookieExpirationConvention pulumi.StringInput `pulumi:"cookieExpirationConvention"`
+	// The time after the request is made when the session cookie should expire.
+	CookieExpirationTime pulumi.StringInput `pulumi:"cookieExpirationTime"`
+	// The endpoint to which logout requests are made.
+	LogoutEndpoint pulumi.StringInput `pulumi:"logoutEndpoint"`
+	// The time after the request is made when the nonce should expire.
+	NonceExpirationTime pulumi.StringInput `pulumi:"nonceExpirationTime"`
+	// Are the fragments from the request preserved after the login request is made.
+	PreserveUrlFragmentsForLogins pulumi.BoolInput `pulumi:"preserveUrlFragmentsForLogins"`
+	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
+	TokenRefreshExtensionTime pulumi.Float64Input `pulumi:"tokenRefreshExtensionTime"`
+	// Is the Token Store configuration Enabled.
+	TokenStoreEnabled pulumi.BoolInput `pulumi:"tokenStoreEnabled"`
+	// The directory path in the App Filesystem in which the tokens are stored.
+	TokenStorePath pulumi.StringInput `pulumi:"tokenStorePath"`
+	// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
+	TokenStoreSasSettingName pulumi.StringInput `pulumi:"tokenStoreSasSettingName"`
+	// Is the nonce validated while completing the login flow.
+	ValidateNonce pulumi.BoolInput `pulumi:"validateNonce"`
+}
+
+func (GetWindowsFunctionAppAuthSettingsV2LoginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2Login)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2LoginArgs) ToGetWindowsFunctionAppAuthSettingsV2LoginOutput() GetWindowsFunctionAppAuthSettingsV2LoginOutput {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2LoginOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2LoginArgs) ToGetWindowsFunctionAppAuthSettingsV2LoginOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2LoginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2LoginOutput)
+}
+
+// GetWindowsFunctionAppAuthSettingsV2LoginArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2LoginArray and GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2LoginArrayInput` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2LoginArray{ GetWindowsFunctionAppAuthSettingsV2LoginArgs{...} }
+type GetWindowsFunctionAppAuthSettingsV2LoginArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutput() GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput
+	ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput
+}
+
+type GetWindowsFunctionAppAuthSettingsV2LoginArray []GetWindowsFunctionAppAuthSettingsV2LoginInput
+
+func (GetWindowsFunctionAppAuthSettingsV2LoginArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2Login)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2LoginArray) ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutput() GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2LoginArray) ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2LoginOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2LoginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2Login)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) ToGetWindowsFunctionAppAuthSettingsV2LoginOutput() GetWindowsFunctionAppAuthSettingsV2LoginOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) ToGetWindowsFunctionAppAuthSettingsV2LoginOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2LoginOutput {
+	return o
+}
+
+// External URLs that can be redirected to as part of logging in or logging out of the app.
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) AllowedExternalRedirectUrls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) []string { return v.AllowedExternalRedirectUrls }).(pulumi.StringArrayOutput)
+}
+
+// The method by which cookies expire.
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) CookieExpirationConvention() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.CookieExpirationConvention }).(pulumi.StringOutput)
+}
+
+// The time after the request is made when the session cookie should expire.
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) CookieExpirationTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.CookieExpirationTime }).(pulumi.StringOutput)
+}
+
+// The endpoint to which logout requests are made.
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) LogoutEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.LogoutEndpoint }).(pulumi.StringOutput)
+}
+
+// The time after the request is made when the nonce should expire.
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) NonceExpirationTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.NonceExpirationTime }).(pulumi.StringOutput)
+}
+
+// Are the fragments from the request preserved after the login request is made.
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) PreserveUrlFragmentsForLogins() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) bool { return v.PreserveUrlFragmentsForLogins }).(pulumi.BoolOutput)
+}
+
+// The number of hours after session token expiration that a session token can be used to call the token refresh API.
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) TokenRefreshExtensionTime() pulumi.Float64Output {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) float64 { return v.TokenRefreshExtensionTime }).(pulumi.Float64Output)
+}
+
+// Is the Token Store configuration Enabled.
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) TokenStoreEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) bool { return v.TokenStoreEnabled }).(pulumi.BoolOutput)
+}
+
+// The directory path in the App Filesystem in which the tokens are stored.
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) TokenStorePath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.TokenStorePath }).(pulumi.StringOutput)
+}
+
+// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) TokenStoreSasSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.TokenStoreSasSettingName }).(pulumi.StringOutput)
+}
+
+// Is the nonce validated while completing the login flow.
+func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) ValidateNonce() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) bool { return v.ValidateNonce }).(pulumi.BoolOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2Login)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutput() GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2LoginOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2Login {
+		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2Login)[vs[1].(int)]
+	}).(GetWindowsFunctionAppAuthSettingsV2LoginOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2 struct {
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences []string `pulumi:"allowedAudiences"`
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes []string `pulumi:"loginScopes"`
+}
+
+// GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args and GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Input` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args{...}
+type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output
+	ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output
+}
+
+type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args struct {
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
+}
+
+func (GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output)
+}
+
+// GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array and GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayInput` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array{ GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args{...} }
+type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput
+	ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput
+}
+
+type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array []GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Input
+
+func (GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output {
+	return o
+}
+
+// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) AllowedAudiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2MicrosoftV2) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
+}
+
+// The OAuth 2.0 client ID that was created for the app used for authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2MicrosoftV2) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2MicrosoftV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The list of Login scopes that are requested as part of Microsoft Account authentication.
+func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) LoginScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2MicrosoftV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2 {
+		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2MicrosoftV2)[vs[1].(int)]
+	}).(GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2TwitterV2 struct {
+	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+	ConsumerKey string `pulumi:"consumerKey"`
+	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+	ConsumerSecretSettingName string `pulumi:"consumerSecretSettingName"`
+}
+
+// GetWindowsFunctionAppAuthSettingsV2TwitterV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2TwitterV2Args and GetWindowsFunctionAppAuthSettingsV2TwitterV2Output values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2TwitterV2Input` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2TwitterV2Args{...}
+type GetWindowsFunctionAppAuthSettingsV2TwitterV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2TwitterV2Output() GetWindowsFunctionAppAuthSettingsV2TwitterV2Output
+	ToGetWindowsFunctionAppAuthSettingsV2TwitterV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2Output
+}
+
+type GetWindowsFunctionAppAuthSettingsV2TwitterV2Args struct {
+	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+	ConsumerKey pulumi.StringInput `pulumi:"consumerKey"`
+	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+	ConsumerSecretSettingName pulumi.StringInput `pulumi:"consumerSecretSettingName"`
+}
+
+func (GetWindowsFunctionAppAuthSettingsV2TwitterV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2TwitterV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2TwitterV2Args) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2Output() GetWindowsFunctionAppAuthSettingsV2TwitterV2Output {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2TwitterV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2TwitterV2Args) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2TwitterV2Output)
+}
+
+// GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2TwitterV2Array and GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayInput` via:
+//
+//	GetWindowsFunctionAppAuthSettingsV2TwitterV2Array{ GetWindowsFunctionAppAuthSettingsV2TwitterV2Args{...} }
+type GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput
+	ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput
+}
+
+type GetWindowsFunctionAppAuthSettingsV2TwitterV2Array []GetWindowsFunctionAppAuthSettingsV2TwitterV2Input
+
+func (GetWindowsFunctionAppAuthSettingsV2TwitterV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2TwitterV2)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2TwitterV2Array) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput {
+	return i.ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppAuthSettingsV2TwitterV2Array) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2TwitterV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2TwitterV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2TwitterV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2Output) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2Output() GetWindowsFunctionAppAuthSettingsV2TwitterV2Output {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2Output) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2Output {
+	return o
+}
+
+// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2Output) ConsumerKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2TwitterV2) string { return v.ConsumerKey }).(pulumi.StringOutput)
+}
+
+// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2Output) ConsumerSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2TwitterV2) string { return v.ConsumerSecretSettingName }).(pulumi.StringOutput)
+}
+
+type GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2TwitterV2)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2TwitterV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2TwitterV2 {
+		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2TwitterV2)[vs[1].(int)]
+	}).(GetWindowsFunctionAppAuthSettingsV2TwitterV2Output)
+}
+
+type GetWindowsFunctionAppBackup struct {
+	// Is the Backup Job enabled?
+	Enabled bool `pulumi:"enabled"`
+	// The name of this Windows Function App.
+	Name string `pulumi:"name"`
+	// A `schedule` block as defined below.
+	Schedules []GetWindowsFunctionAppBackupSchedule `pulumi:"schedules"`
+	// The SAS URL to the container.
+	StorageAccountUrl string `pulumi:"storageAccountUrl"`
+}
+
+// GetWindowsFunctionAppBackupInput is an input type that accepts GetWindowsFunctionAppBackupArgs and GetWindowsFunctionAppBackupOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppBackupInput` via:
+//
+//	GetWindowsFunctionAppBackupArgs{...}
+type GetWindowsFunctionAppBackupInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppBackupOutput() GetWindowsFunctionAppBackupOutput
+	ToGetWindowsFunctionAppBackupOutputWithContext(context.Context) GetWindowsFunctionAppBackupOutput
+}
+
+type GetWindowsFunctionAppBackupArgs struct {
+	// Is the Backup Job enabled?
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The name of this Windows Function App.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A `schedule` block as defined below.
+	Schedules GetWindowsFunctionAppBackupScheduleArrayInput `pulumi:"schedules"`
+	// The SAS URL to the container.
+	StorageAccountUrl pulumi.StringInput `pulumi:"storageAccountUrl"`
+}
+
+func (GetWindowsFunctionAppBackupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppBackup)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppBackupArgs) ToGetWindowsFunctionAppBackupOutput() GetWindowsFunctionAppBackupOutput {
+	return i.ToGetWindowsFunctionAppBackupOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppBackupArgs) ToGetWindowsFunctionAppBackupOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppBackupOutput)
+}
+
+// GetWindowsFunctionAppBackupArrayInput is an input type that accepts GetWindowsFunctionAppBackupArray and GetWindowsFunctionAppBackupArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppBackupArrayInput` via:
+//
+//	GetWindowsFunctionAppBackupArray{ GetWindowsFunctionAppBackupArgs{...} }
+type GetWindowsFunctionAppBackupArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppBackupArrayOutput() GetWindowsFunctionAppBackupArrayOutput
+	ToGetWindowsFunctionAppBackupArrayOutputWithContext(context.Context) GetWindowsFunctionAppBackupArrayOutput
+}
+
+type GetWindowsFunctionAppBackupArray []GetWindowsFunctionAppBackupInput
+
+func (GetWindowsFunctionAppBackupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppBackup)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppBackupArray) ToGetWindowsFunctionAppBackupArrayOutput() GetWindowsFunctionAppBackupArrayOutput {
+	return i.ToGetWindowsFunctionAppBackupArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppBackupArray) ToGetWindowsFunctionAppBackupArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppBackupArrayOutput)
+}
+
+type GetWindowsFunctionAppBackupOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppBackupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppBackup)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppBackupOutput) ToGetWindowsFunctionAppBackupOutput() GetWindowsFunctionAppBackupOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppBackupOutput) ToGetWindowsFunctionAppBackupOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupOutput {
+	return o
+}
+
+// Is the Backup Job enabled?
+func (o GetWindowsFunctionAppBackupOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppBackup) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The name of this Windows Function App.
+func (o GetWindowsFunctionAppBackupOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppBackup) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A `schedule` block as defined below.
+func (o GetWindowsFunctionAppBackupOutput) Schedules() GetWindowsFunctionAppBackupScheduleArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppBackup) []GetWindowsFunctionAppBackupSchedule { return v.Schedules }).(GetWindowsFunctionAppBackupScheduleArrayOutput)
+}
+
+// The SAS URL to the container.
+func (o GetWindowsFunctionAppBackupOutput) StorageAccountUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppBackup) string { return v.StorageAccountUrl }).(pulumi.StringOutput)
+}
+
+type GetWindowsFunctionAppBackupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppBackupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppBackup)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppBackupArrayOutput) ToGetWindowsFunctionAppBackupArrayOutput() GetWindowsFunctionAppBackupArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppBackupArrayOutput) ToGetWindowsFunctionAppBackupArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppBackupArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppBackupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppBackup {
+		return vs[0].([]GetWindowsFunctionAppBackup)[vs[1].(int)]
+	}).(GetWindowsFunctionAppBackupOutput)
+}
+
+type GetWindowsFunctionAppBackupSchedule struct {
+	// How often the backup is executed.
+	FrequencyInterval int `pulumi:"frequencyInterval"`
+	// The unit of time the backup should take place.
+	FrequencyUnit string `pulumi:"frequencyUnit"`
+	// Should the service keep at least one backup.
+	KeepAtLeastOneBackup bool `pulumi:"keepAtLeastOneBackup"`
+	// The time the backup was last attempted.
+	LastExecutionTime string `pulumi:"lastExecutionTime"`
+	// After how many days backups is deleted.
+	RetentionPeriodDays int `pulumi:"retentionPeriodDays"`
+	// When the schedule should start working in RFC-3339 format.
+	StartTime string `pulumi:"startTime"`
+}
+
+// GetWindowsFunctionAppBackupScheduleInput is an input type that accepts GetWindowsFunctionAppBackupScheduleArgs and GetWindowsFunctionAppBackupScheduleOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppBackupScheduleInput` via:
+//
+//	GetWindowsFunctionAppBackupScheduleArgs{...}
+type GetWindowsFunctionAppBackupScheduleInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppBackupScheduleOutput() GetWindowsFunctionAppBackupScheduleOutput
+	ToGetWindowsFunctionAppBackupScheduleOutputWithContext(context.Context) GetWindowsFunctionAppBackupScheduleOutput
+}
+
+type GetWindowsFunctionAppBackupScheduleArgs struct {
+	// How often the backup is executed.
+	FrequencyInterval pulumi.IntInput `pulumi:"frequencyInterval"`
+	// The unit of time the backup should take place.
+	FrequencyUnit pulumi.StringInput `pulumi:"frequencyUnit"`
+	// Should the service keep at least one backup.
+	KeepAtLeastOneBackup pulumi.BoolInput `pulumi:"keepAtLeastOneBackup"`
+	// The time the backup was last attempted.
+	LastExecutionTime pulumi.StringInput `pulumi:"lastExecutionTime"`
+	// After how many days backups is deleted.
+	RetentionPeriodDays pulumi.IntInput `pulumi:"retentionPeriodDays"`
+	// When the schedule should start working in RFC-3339 format.
+	StartTime pulumi.StringInput `pulumi:"startTime"`
+}
+
+func (GetWindowsFunctionAppBackupScheduleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppBackupSchedule)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppBackupScheduleArgs) ToGetWindowsFunctionAppBackupScheduleOutput() GetWindowsFunctionAppBackupScheduleOutput {
+	return i.ToGetWindowsFunctionAppBackupScheduleOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppBackupScheduleArgs) ToGetWindowsFunctionAppBackupScheduleOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupScheduleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppBackupScheduleOutput)
+}
+
+// GetWindowsFunctionAppBackupScheduleArrayInput is an input type that accepts GetWindowsFunctionAppBackupScheduleArray and GetWindowsFunctionAppBackupScheduleArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppBackupScheduleArrayInput` via:
+//
+//	GetWindowsFunctionAppBackupScheduleArray{ GetWindowsFunctionAppBackupScheduleArgs{...} }
+type GetWindowsFunctionAppBackupScheduleArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppBackupScheduleArrayOutput() GetWindowsFunctionAppBackupScheduleArrayOutput
+	ToGetWindowsFunctionAppBackupScheduleArrayOutputWithContext(context.Context) GetWindowsFunctionAppBackupScheduleArrayOutput
+}
+
+type GetWindowsFunctionAppBackupScheduleArray []GetWindowsFunctionAppBackupScheduleInput
+
+func (GetWindowsFunctionAppBackupScheduleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppBackupSchedule)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppBackupScheduleArray) ToGetWindowsFunctionAppBackupScheduleArrayOutput() GetWindowsFunctionAppBackupScheduleArrayOutput {
+	return i.ToGetWindowsFunctionAppBackupScheduleArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppBackupScheduleArray) ToGetWindowsFunctionAppBackupScheduleArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupScheduleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppBackupScheduleArrayOutput)
+}
+
+type GetWindowsFunctionAppBackupScheduleOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppBackupScheduleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppBackupSchedule)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppBackupScheduleOutput) ToGetWindowsFunctionAppBackupScheduleOutput() GetWindowsFunctionAppBackupScheduleOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppBackupScheduleOutput) ToGetWindowsFunctionAppBackupScheduleOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupScheduleOutput {
+	return o
+}
+
+// How often the backup is executed.
+func (o GetWindowsFunctionAppBackupScheduleOutput) FrequencyInterval() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) int { return v.FrequencyInterval }).(pulumi.IntOutput)
+}
+
+// The unit of time the backup should take place.
+func (o GetWindowsFunctionAppBackupScheduleOutput) FrequencyUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) string { return v.FrequencyUnit }).(pulumi.StringOutput)
+}
+
+// Should the service keep at least one backup.
+func (o GetWindowsFunctionAppBackupScheduleOutput) KeepAtLeastOneBackup() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) bool { return v.KeepAtLeastOneBackup }).(pulumi.BoolOutput)
+}
+
+// The time the backup was last attempted.
+func (o GetWindowsFunctionAppBackupScheduleOutput) LastExecutionTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) string { return v.LastExecutionTime }).(pulumi.StringOutput)
+}
+
+// After how many days backups is deleted.
+func (o GetWindowsFunctionAppBackupScheduleOutput) RetentionPeriodDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) int { return v.RetentionPeriodDays }).(pulumi.IntOutput)
+}
+
+// When the schedule should start working in RFC-3339 format.
+func (o GetWindowsFunctionAppBackupScheduleOutput) StartTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) string { return v.StartTime }).(pulumi.StringOutput)
+}
+
+type GetWindowsFunctionAppBackupScheduleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppBackupScheduleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppBackupSchedule)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppBackupScheduleArrayOutput) ToGetWindowsFunctionAppBackupScheduleArrayOutput() GetWindowsFunctionAppBackupScheduleArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppBackupScheduleArrayOutput) ToGetWindowsFunctionAppBackupScheduleArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupScheduleArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppBackupScheduleArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppBackupScheduleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppBackupSchedule {
+		return vs[0].([]GetWindowsFunctionAppBackupSchedule)[vs[1].(int)]
+	}).(GetWindowsFunctionAppBackupScheduleOutput)
+}
+
+type GetWindowsFunctionAppConnectionString struct {
+	// The name of this Windows Function App.
+	Name string `pulumi:"name"`
+	// The type of Managed Service Identity that is configured on this Windows Function App.
+	Type string `pulumi:"type"`
+	// The connection string value.
+	Value string `pulumi:"value"`
+}
+
+// GetWindowsFunctionAppConnectionStringInput is an input type that accepts GetWindowsFunctionAppConnectionStringArgs and GetWindowsFunctionAppConnectionStringOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppConnectionStringInput` via:
+//
+//	GetWindowsFunctionAppConnectionStringArgs{...}
+type GetWindowsFunctionAppConnectionStringInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppConnectionStringOutput() GetWindowsFunctionAppConnectionStringOutput
+	ToGetWindowsFunctionAppConnectionStringOutputWithContext(context.Context) GetWindowsFunctionAppConnectionStringOutput
+}
+
+type GetWindowsFunctionAppConnectionStringArgs struct {
+	// The name of this Windows Function App.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The type of Managed Service Identity that is configured on this Windows Function App.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The connection string value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetWindowsFunctionAppConnectionStringArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppConnectionString)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppConnectionStringArgs) ToGetWindowsFunctionAppConnectionStringOutput() GetWindowsFunctionAppConnectionStringOutput {
+	return i.ToGetWindowsFunctionAppConnectionStringOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppConnectionStringArgs) ToGetWindowsFunctionAppConnectionStringOutputWithContext(ctx context.Context) GetWindowsFunctionAppConnectionStringOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppConnectionStringOutput)
+}
+
+// GetWindowsFunctionAppConnectionStringArrayInput is an input type that accepts GetWindowsFunctionAppConnectionStringArray and GetWindowsFunctionAppConnectionStringArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppConnectionStringArrayInput` via:
+//
+//	GetWindowsFunctionAppConnectionStringArray{ GetWindowsFunctionAppConnectionStringArgs{...} }
+type GetWindowsFunctionAppConnectionStringArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppConnectionStringArrayOutput() GetWindowsFunctionAppConnectionStringArrayOutput
+	ToGetWindowsFunctionAppConnectionStringArrayOutputWithContext(context.Context) GetWindowsFunctionAppConnectionStringArrayOutput
+}
+
+type GetWindowsFunctionAppConnectionStringArray []GetWindowsFunctionAppConnectionStringInput
+
+func (GetWindowsFunctionAppConnectionStringArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppConnectionString)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppConnectionStringArray) ToGetWindowsFunctionAppConnectionStringArrayOutput() GetWindowsFunctionAppConnectionStringArrayOutput {
+	return i.ToGetWindowsFunctionAppConnectionStringArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppConnectionStringArray) ToGetWindowsFunctionAppConnectionStringArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppConnectionStringArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppConnectionStringArrayOutput)
+}
+
+type GetWindowsFunctionAppConnectionStringOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppConnectionStringOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppConnectionString)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppConnectionStringOutput) ToGetWindowsFunctionAppConnectionStringOutput() GetWindowsFunctionAppConnectionStringOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppConnectionStringOutput) ToGetWindowsFunctionAppConnectionStringOutputWithContext(ctx context.Context) GetWindowsFunctionAppConnectionStringOutput {
+	return o
+}
+
+// The name of this Windows Function App.
+func (o GetWindowsFunctionAppConnectionStringOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppConnectionString) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The type of Managed Service Identity that is configured on this Windows Function App.
+func (o GetWindowsFunctionAppConnectionStringOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppConnectionString) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The connection string value.
+func (o GetWindowsFunctionAppConnectionStringOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppConnectionString) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetWindowsFunctionAppConnectionStringArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppConnectionStringArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppConnectionString)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppConnectionStringArrayOutput) ToGetWindowsFunctionAppConnectionStringArrayOutput() GetWindowsFunctionAppConnectionStringArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppConnectionStringArrayOutput) ToGetWindowsFunctionAppConnectionStringArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppConnectionStringArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppConnectionStringArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppConnectionStringOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppConnectionString {
+		return vs[0].([]GetWindowsFunctionAppConnectionString)[vs[1].(int)]
+	}).(GetWindowsFunctionAppConnectionStringOutput)
+}
+
+type GetWindowsFunctionAppIdentity struct {
+	// The list of User Assigned Managed Identity IDs assigned to this Windows Function App.
+	IdentityIds []string `pulumi:"identityIds"`
+	// The Principal ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
+	PrincipalId string `pulumi:"principalId"`
+	// The Tenant ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
+	TenantId string `pulumi:"tenantId"`
+	// The type of Managed Service Identity that is configured on this Windows Function App.
+	Type string `pulumi:"type"`
+}
+
+// GetWindowsFunctionAppIdentityInput is an input type that accepts GetWindowsFunctionAppIdentityArgs and GetWindowsFunctionAppIdentityOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppIdentityInput` via:
+//
+//	GetWindowsFunctionAppIdentityArgs{...}
+type GetWindowsFunctionAppIdentityInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppIdentityOutput() GetWindowsFunctionAppIdentityOutput
+	ToGetWindowsFunctionAppIdentityOutputWithContext(context.Context) GetWindowsFunctionAppIdentityOutput
+}
+
+type GetWindowsFunctionAppIdentityArgs struct {
+	// The list of User Assigned Managed Identity IDs assigned to this Windows Function App.
+	IdentityIds pulumi.StringArrayInput `pulumi:"identityIds"`
+	// The Principal ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
+	PrincipalId pulumi.StringInput `pulumi:"principalId"`
+	// The Tenant ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
+	TenantId pulumi.StringInput `pulumi:"tenantId"`
+	// The type of Managed Service Identity that is configured on this Windows Function App.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetWindowsFunctionAppIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppIdentity)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppIdentityArgs) ToGetWindowsFunctionAppIdentityOutput() GetWindowsFunctionAppIdentityOutput {
+	return i.ToGetWindowsFunctionAppIdentityOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppIdentityArgs) ToGetWindowsFunctionAppIdentityOutputWithContext(ctx context.Context) GetWindowsFunctionAppIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppIdentityOutput)
+}
+
+// GetWindowsFunctionAppIdentityArrayInput is an input type that accepts GetWindowsFunctionAppIdentityArray and GetWindowsFunctionAppIdentityArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppIdentityArrayInput` via:
+//
+//	GetWindowsFunctionAppIdentityArray{ GetWindowsFunctionAppIdentityArgs{...} }
+type GetWindowsFunctionAppIdentityArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppIdentityArrayOutput() GetWindowsFunctionAppIdentityArrayOutput
+	ToGetWindowsFunctionAppIdentityArrayOutputWithContext(context.Context) GetWindowsFunctionAppIdentityArrayOutput
+}
+
+type GetWindowsFunctionAppIdentityArray []GetWindowsFunctionAppIdentityInput
+
+func (GetWindowsFunctionAppIdentityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppIdentity)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppIdentityArray) ToGetWindowsFunctionAppIdentityArrayOutput() GetWindowsFunctionAppIdentityArrayOutput {
+	return i.ToGetWindowsFunctionAppIdentityArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppIdentityArray) ToGetWindowsFunctionAppIdentityArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppIdentityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppIdentityArrayOutput)
+}
+
+type GetWindowsFunctionAppIdentityOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppIdentity)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppIdentityOutput) ToGetWindowsFunctionAppIdentityOutput() GetWindowsFunctionAppIdentityOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppIdentityOutput) ToGetWindowsFunctionAppIdentityOutputWithContext(ctx context.Context) GetWindowsFunctionAppIdentityOutput {
+	return o
+}
+
+// The list of User Assigned Managed Identity IDs assigned to this Windows Function App.
+func (o GetWindowsFunctionAppIdentityOutput) IdentityIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppIdentity) []string { return v.IdentityIds }).(pulumi.StringArrayOutput)
+}
+
+// The Principal ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
+func (o GetWindowsFunctionAppIdentityOutput) PrincipalId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppIdentity) string { return v.PrincipalId }).(pulumi.StringOutput)
+}
+
+// The Tenant ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
+func (o GetWindowsFunctionAppIdentityOutput) TenantId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppIdentity) string { return v.TenantId }).(pulumi.StringOutput)
+}
+
+// The type of Managed Service Identity that is configured on this Windows Function App.
+func (o GetWindowsFunctionAppIdentityOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppIdentity) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWindowsFunctionAppIdentityArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppIdentityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppIdentity)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppIdentityArrayOutput) ToGetWindowsFunctionAppIdentityArrayOutput() GetWindowsFunctionAppIdentityArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppIdentityArrayOutput) ToGetWindowsFunctionAppIdentityArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppIdentityArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppIdentityArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppIdentityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppIdentity {
+		return vs[0].([]GetWindowsFunctionAppIdentity)[vs[1].(int)]
+	}).(GetWindowsFunctionAppIdentityOutput)
+}
+
+type GetWindowsFunctionAppSiteConfig struct {
+	// Is this Windows Function App Always On?.
+	AlwaysOn bool `pulumi:"alwaysOn"`
+	// The URL of the API definition that describes this Windows Function App.
+	ApiDefinitionUrl string `pulumi:"apiDefinitionUrl"`
+	// The ID of the API Management API for this Windows Function App.
+	ApiManagementApiId string `pulumi:"apiManagementApiId"`
+	// The App command line to launch.
+	AppCommandLine string `pulumi:"appCommandLine"`
+	// The number of workers this function app can scale out to.
+	AppScaleLimit int `pulumi:"appScaleLimit"`
+	// A `appServiceLogs` block as defined above.
+	AppServiceLogs []GetWindowsFunctionAppSiteConfigAppServiceLog `pulumi:"appServiceLogs"`
+	// The Connection String for linking the Windows Function App to Application Insights.
+	ApplicationInsightsConnectionString string `pulumi:"applicationInsightsConnectionString"`
+	// The Instrumentation Key for connecting the Windows Function App to Application Insights.
+	ApplicationInsightsKey string `pulumi:"applicationInsightsKey"`
+	// A `applicationStack` block as defined above.
+	ApplicationStacks []GetWindowsFunctionAppSiteConfigApplicationStack `pulumi:"applicationStacks"`
+	// A `cors` block as defined above.
+	Cors []GetWindowsFunctionAppSiteConfigCor `pulumi:"cors"`
+	// A list of Default Documents for the Windows Web App.
+	DefaultDocuments []string `pulumi:"defaultDocuments"`
+	// Is detailed error logging enabled?
+	DetailedErrorLoggingEnabled bool `pulumi:"detailedErrorLoggingEnabled"`
+	// The number of minimum instances for this Windows Function App.
+	ElasticInstanceMinimum int `pulumi:"elasticInstanceMinimum"`
+	// State of FTP / FTPS service for this Windows Function App.
+	FtpsState string `pulumi:"ftpsState"`
+	// The amount of time in minutes that a node can be unhealthy before being removed from the load balancer.
+	HealthCheckEvictionTimeInMin int `pulumi:"healthCheckEvictionTimeInMin"`
+	// The path to be checked for this Windows Function App health.
+	HealthCheckPath string `pulumi:"healthCheckPath"`
+	// Is the HTTP2 protocol enabled?
+	Http2Enabled bool `pulumi:"http2Enabled"`
+	// The Default action for traffic that does not match any `ipRestriction` rule.
+	IpRestrictionDefaultAction string `pulumi:"ipRestrictionDefaultAction"`
+	// One or more `ipRestriction` blocks as defined above.
+	IpRestrictions []GetWindowsFunctionAppSiteConfigIpRestriction `pulumi:"ipRestrictions"`
+	// The Site load balancing mode.
+	LoadBalancingMode string `pulumi:"loadBalancingMode"`
+	// The Managed pipeline mode.
+	ManagedPipelineMode   string `pulumi:"managedPipelineMode"`
+	MinimumTlsCipherSuite string `pulumi:"minimumTlsCipherSuite"`
+	// The minimum version of TLS required for SSL requests.
+	MinimumTlsVersion string `pulumi:"minimumTlsVersion"`
+	// The number of pre-warmed instances for this Windows Function App.
+	PreWarmedInstanceCount int `pulumi:"preWarmedInstanceCount"`
+	// Is Remote Debugging enabled?
+	RemoteDebuggingEnabled bool `pulumi:"remoteDebuggingEnabled"`
+	// The Remote Debugging Version.
+	RemoteDebuggingVersion string `pulumi:"remoteDebuggingVersion"`
+	// Is Scale Monitoring of the Functions Runtime enabled?
+	RuntimeScaleMonitoringEnabled bool `pulumi:"runtimeScaleMonitoringEnabled"`
+	// The Default action for traffic that does not match any `scmIpRestriction` rule.
+	ScmIpRestrictionDefaultAction string `pulumi:"scmIpRestrictionDefaultAction"`
+	// One or more `scmIpRestriction` blocks as defined above.
+	ScmIpRestrictions []GetWindowsFunctionAppSiteConfigScmIpRestriction `pulumi:"scmIpRestrictions"`
+	// The minimum version of TLS required for SSL requests to the SCM site.
+	ScmMinimumTlsVersion string `pulumi:"scmMinimumTlsVersion"`
+	// The SCM type.
+	ScmType string `pulumi:"scmType"`
+	// Is the `ipRestriction` configuration used for the SCM?.
+	ScmUseMainIpRestriction bool `pulumi:"scmUseMainIpRestriction"`
+	// Is the Windows Function App using a 32-bit worker process?
+	Use32BitWorker bool `pulumi:"use32BitWorker"`
+	// Are all outbound traffic to NAT Gateways, Network Security Groups and User Defined Routes applied?
+	VnetRouteAllEnabled bool `pulumi:"vnetRouteAllEnabled"`
+	// Are Web Sockets enabled?
+	WebsocketsEnabled bool `pulumi:"websocketsEnabled"`
+	// The Windows FX version.
+	WindowsFxVersion string `pulumi:"windowsFxVersion"`
+	// The number of Workers for this Windows Function App.
+	WorkerCount int `pulumi:"workerCount"`
+}
+
+// GetWindowsFunctionAppSiteConfigInput is an input type that accepts GetWindowsFunctionAppSiteConfigArgs and GetWindowsFunctionAppSiteConfigOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigArgs{...}
+type GetWindowsFunctionAppSiteConfigInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigOutput() GetWindowsFunctionAppSiteConfigOutput
+	ToGetWindowsFunctionAppSiteConfigOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigOutput
+}
+
+type GetWindowsFunctionAppSiteConfigArgs struct {
+	// Is this Windows Function App Always On?.
+	AlwaysOn pulumi.BoolInput `pulumi:"alwaysOn"`
+	// The URL of the API definition that describes this Windows Function App.
+	ApiDefinitionUrl pulumi.StringInput `pulumi:"apiDefinitionUrl"`
+	// The ID of the API Management API for this Windows Function App.
+	ApiManagementApiId pulumi.StringInput `pulumi:"apiManagementApiId"`
+	// The App command line to launch.
+	AppCommandLine pulumi.StringInput `pulumi:"appCommandLine"`
+	// The number of workers this function app can scale out to.
+	AppScaleLimit pulumi.IntInput `pulumi:"appScaleLimit"`
+	// A `appServiceLogs` block as defined above.
+	AppServiceLogs GetWindowsFunctionAppSiteConfigAppServiceLogArrayInput `pulumi:"appServiceLogs"`
+	// The Connection String for linking the Windows Function App to Application Insights.
+	ApplicationInsightsConnectionString pulumi.StringInput `pulumi:"applicationInsightsConnectionString"`
+	// The Instrumentation Key for connecting the Windows Function App to Application Insights.
+	ApplicationInsightsKey pulumi.StringInput `pulumi:"applicationInsightsKey"`
+	// A `applicationStack` block as defined above.
+	ApplicationStacks GetWindowsFunctionAppSiteConfigApplicationStackArrayInput `pulumi:"applicationStacks"`
+	// A `cors` block as defined above.
+	Cors GetWindowsFunctionAppSiteConfigCorArrayInput `pulumi:"cors"`
+	// A list of Default Documents for the Windows Web App.
+	DefaultDocuments pulumi.StringArrayInput `pulumi:"defaultDocuments"`
+	// Is detailed error logging enabled?
+	DetailedErrorLoggingEnabled pulumi.BoolInput `pulumi:"detailedErrorLoggingEnabled"`
+	// The number of minimum instances for this Windows Function App.
+	ElasticInstanceMinimum pulumi.IntInput `pulumi:"elasticInstanceMinimum"`
+	// State of FTP / FTPS service for this Windows Function App.
+	FtpsState pulumi.StringInput `pulumi:"ftpsState"`
+	// The amount of time in minutes that a node can be unhealthy before being removed from the load balancer.
+	HealthCheckEvictionTimeInMin pulumi.IntInput `pulumi:"healthCheckEvictionTimeInMin"`
+	// The path to be checked for this Windows Function App health.
+	HealthCheckPath pulumi.StringInput `pulumi:"healthCheckPath"`
+	// Is the HTTP2 protocol enabled?
+	Http2Enabled pulumi.BoolInput `pulumi:"http2Enabled"`
+	// The Default action for traffic that does not match any `ipRestriction` rule.
+	IpRestrictionDefaultAction pulumi.StringInput `pulumi:"ipRestrictionDefaultAction"`
+	// One or more `ipRestriction` blocks as defined above.
+	IpRestrictions GetWindowsFunctionAppSiteConfigIpRestrictionArrayInput `pulumi:"ipRestrictions"`
+	// The Site load balancing mode.
+	LoadBalancingMode pulumi.StringInput `pulumi:"loadBalancingMode"`
+	// The Managed pipeline mode.
+	ManagedPipelineMode   pulumi.StringInput `pulumi:"managedPipelineMode"`
+	MinimumTlsCipherSuite pulumi.StringInput `pulumi:"minimumTlsCipherSuite"`
+	// The minimum version of TLS required for SSL requests.
+	MinimumTlsVersion pulumi.StringInput `pulumi:"minimumTlsVersion"`
+	// The number of pre-warmed instances for this Windows Function App.
+	PreWarmedInstanceCount pulumi.IntInput `pulumi:"preWarmedInstanceCount"`
+	// Is Remote Debugging enabled?
+	RemoteDebuggingEnabled pulumi.BoolInput `pulumi:"remoteDebuggingEnabled"`
+	// The Remote Debugging Version.
+	RemoteDebuggingVersion pulumi.StringInput `pulumi:"remoteDebuggingVersion"`
+	// Is Scale Monitoring of the Functions Runtime enabled?
+	RuntimeScaleMonitoringEnabled pulumi.BoolInput `pulumi:"runtimeScaleMonitoringEnabled"`
+	// The Default action for traffic that does not match any `scmIpRestriction` rule.
+	ScmIpRestrictionDefaultAction pulumi.StringInput `pulumi:"scmIpRestrictionDefaultAction"`
+	// One or more `scmIpRestriction` blocks as defined above.
+	ScmIpRestrictions GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayInput `pulumi:"scmIpRestrictions"`
+	// The minimum version of TLS required for SSL requests to the SCM site.
+	ScmMinimumTlsVersion pulumi.StringInput `pulumi:"scmMinimumTlsVersion"`
+	// The SCM type.
+	ScmType pulumi.StringInput `pulumi:"scmType"`
+	// Is the `ipRestriction` configuration used for the SCM?.
+	ScmUseMainIpRestriction pulumi.BoolInput `pulumi:"scmUseMainIpRestriction"`
+	// Is the Windows Function App using a 32-bit worker process?
+	Use32BitWorker pulumi.BoolInput `pulumi:"use32BitWorker"`
+	// Are all outbound traffic to NAT Gateways, Network Security Groups and User Defined Routes applied?
+	VnetRouteAllEnabled pulumi.BoolInput `pulumi:"vnetRouteAllEnabled"`
+	// Are Web Sockets enabled?
+	WebsocketsEnabled pulumi.BoolInput `pulumi:"websocketsEnabled"`
+	// The Windows FX version.
+	WindowsFxVersion pulumi.StringInput `pulumi:"windowsFxVersion"`
+	// The number of Workers for this Windows Function App.
+	WorkerCount pulumi.IntInput `pulumi:"workerCount"`
+}
+
+func (GetWindowsFunctionAppSiteConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfig)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigArgs) ToGetWindowsFunctionAppSiteConfigOutput() GetWindowsFunctionAppSiteConfigOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigArgs) ToGetWindowsFunctionAppSiteConfigOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigOutput)
+}
+
+// GetWindowsFunctionAppSiteConfigArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigArray and GetWindowsFunctionAppSiteConfigArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigArrayInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigArray{ GetWindowsFunctionAppSiteConfigArgs{...} }
+type GetWindowsFunctionAppSiteConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigArrayOutput() GetWindowsFunctionAppSiteConfigArrayOutput
+	ToGetWindowsFunctionAppSiteConfigArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigArrayOutput
+}
+
+type GetWindowsFunctionAppSiteConfigArray []GetWindowsFunctionAppSiteConfigInput
+
+func (GetWindowsFunctionAppSiteConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfig)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigArray) ToGetWindowsFunctionAppSiteConfigArrayOutput() GetWindowsFunctionAppSiteConfigArrayOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigArray) ToGetWindowsFunctionAppSiteConfigArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigArrayOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfig)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigOutput) ToGetWindowsFunctionAppSiteConfigOutput() GetWindowsFunctionAppSiteConfigOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigOutput) ToGetWindowsFunctionAppSiteConfigOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigOutput {
+	return o
+}
+
+// Is this Windows Function App Always On?.
+func (o GetWindowsFunctionAppSiteConfigOutput) AlwaysOn() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.AlwaysOn }).(pulumi.BoolOutput)
+}
+
+// The URL of the API definition that describes this Windows Function App.
+func (o GetWindowsFunctionAppSiteConfigOutput) ApiDefinitionUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ApiDefinitionUrl }).(pulumi.StringOutput)
+}
+
+// The ID of the API Management API for this Windows Function App.
+func (o GetWindowsFunctionAppSiteConfigOutput) ApiManagementApiId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ApiManagementApiId }).(pulumi.StringOutput)
+}
+
+// The App command line to launch.
+func (o GetWindowsFunctionAppSiteConfigOutput) AppCommandLine() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.AppCommandLine }).(pulumi.StringOutput)
+}
+
+// The number of workers this function app can scale out to.
+func (o GetWindowsFunctionAppSiteConfigOutput) AppScaleLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) int { return v.AppScaleLimit }).(pulumi.IntOutput)
+}
+
+// A `appServiceLogs` block as defined above.
+func (o GetWindowsFunctionAppSiteConfigOutput) AppServiceLogs() GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []GetWindowsFunctionAppSiteConfigAppServiceLog {
+		return v.AppServiceLogs
+	}).(GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput)
+}
+
+// The Connection String for linking the Windows Function App to Application Insights.
+func (o GetWindowsFunctionAppSiteConfigOutput) ApplicationInsightsConnectionString() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ApplicationInsightsConnectionString }).(pulumi.StringOutput)
+}
+
+// The Instrumentation Key for connecting the Windows Function App to Application Insights.
+func (o GetWindowsFunctionAppSiteConfigOutput) ApplicationInsightsKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ApplicationInsightsKey }).(pulumi.StringOutput)
+}
+
+// A `applicationStack` block as defined above.
+func (o GetWindowsFunctionAppSiteConfigOutput) ApplicationStacks() GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []GetWindowsFunctionAppSiteConfigApplicationStack {
+		return v.ApplicationStacks
+	}).(GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput)
+}
+
+// A `cors` block as defined above.
+func (o GetWindowsFunctionAppSiteConfigOutput) Cors() GetWindowsFunctionAppSiteConfigCorArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []GetWindowsFunctionAppSiteConfigCor { return v.Cors }).(GetWindowsFunctionAppSiteConfigCorArrayOutput)
+}
+
+// A list of Default Documents for the Windows Web App.
+func (o GetWindowsFunctionAppSiteConfigOutput) DefaultDocuments() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []string { return v.DefaultDocuments }).(pulumi.StringArrayOutput)
+}
+
+// Is detailed error logging enabled?
+func (o GetWindowsFunctionAppSiteConfigOutput) DetailedErrorLoggingEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.DetailedErrorLoggingEnabled }).(pulumi.BoolOutput)
+}
+
+// The number of minimum instances for this Windows Function App.
+func (o GetWindowsFunctionAppSiteConfigOutput) ElasticInstanceMinimum() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) int { return v.ElasticInstanceMinimum }).(pulumi.IntOutput)
+}
+
+// State of FTP / FTPS service for this Windows Function App.
+func (o GetWindowsFunctionAppSiteConfigOutput) FtpsState() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.FtpsState }).(pulumi.StringOutput)
+}
+
+// The amount of time in minutes that a node can be unhealthy before being removed from the load balancer.
+func (o GetWindowsFunctionAppSiteConfigOutput) HealthCheckEvictionTimeInMin() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) int { return v.HealthCheckEvictionTimeInMin }).(pulumi.IntOutput)
+}
+
+// The path to be checked for this Windows Function App health.
+func (o GetWindowsFunctionAppSiteConfigOutput) HealthCheckPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.HealthCheckPath }).(pulumi.StringOutput)
+}
+
+// Is the HTTP2 protocol enabled?
+func (o GetWindowsFunctionAppSiteConfigOutput) Http2Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.Http2Enabled }).(pulumi.BoolOutput)
+}
+
+// The Default action for traffic that does not match any `ipRestriction` rule.
+func (o GetWindowsFunctionAppSiteConfigOutput) IpRestrictionDefaultAction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.IpRestrictionDefaultAction }).(pulumi.StringOutput)
+}
+
+// One or more `ipRestriction` blocks as defined above.
+func (o GetWindowsFunctionAppSiteConfigOutput) IpRestrictions() GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []GetWindowsFunctionAppSiteConfigIpRestriction {
+		return v.IpRestrictions
+	}).(GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput)
+}
+
+// The Site load balancing mode.
+func (o GetWindowsFunctionAppSiteConfigOutput) LoadBalancingMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.LoadBalancingMode }).(pulumi.StringOutput)
+}
+
+// The Managed pipeline mode.
+func (o GetWindowsFunctionAppSiteConfigOutput) ManagedPipelineMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ManagedPipelineMode }).(pulumi.StringOutput)
+}
+
+func (o GetWindowsFunctionAppSiteConfigOutput) MinimumTlsCipherSuite() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.MinimumTlsCipherSuite }).(pulumi.StringOutput)
+}
+
+// The minimum version of TLS required for SSL requests.
+func (o GetWindowsFunctionAppSiteConfigOutput) MinimumTlsVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.MinimumTlsVersion }).(pulumi.StringOutput)
+}
+
+// The number of pre-warmed instances for this Windows Function App.
+func (o GetWindowsFunctionAppSiteConfigOutput) PreWarmedInstanceCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) int { return v.PreWarmedInstanceCount }).(pulumi.IntOutput)
+}
+
+// Is Remote Debugging enabled?
+func (o GetWindowsFunctionAppSiteConfigOutput) RemoteDebuggingEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.RemoteDebuggingEnabled }).(pulumi.BoolOutput)
+}
+
+// The Remote Debugging Version.
+func (o GetWindowsFunctionAppSiteConfigOutput) RemoteDebuggingVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.RemoteDebuggingVersion }).(pulumi.StringOutput)
+}
+
+// Is Scale Monitoring of the Functions Runtime enabled?
+func (o GetWindowsFunctionAppSiteConfigOutput) RuntimeScaleMonitoringEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.RuntimeScaleMonitoringEnabled }).(pulumi.BoolOutput)
+}
+
+// The Default action for traffic that does not match any `scmIpRestriction` rule.
+func (o GetWindowsFunctionAppSiteConfigOutput) ScmIpRestrictionDefaultAction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ScmIpRestrictionDefaultAction }).(pulumi.StringOutput)
+}
+
+// One or more `scmIpRestriction` blocks as defined above.
+func (o GetWindowsFunctionAppSiteConfigOutput) ScmIpRestrictions() GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []GetWindowsFunctionAppSiteConfigScmIpRestriction {
+		return v.ScmIpRestrictions
+	}).(GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput)
+}
+
+// The minimum version of TLS required for SSL requests to the SCM site.
+func (o GetWindowsFunctionAppSiteConfigOutput) ScmMinimumTlsVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ScmMinimumTlsVersion }).(pulumi.StringOutput)
+}
+
+// The SCM type.
+func (o GetWindowsFunctionAppSiteConfigOutput) ScmType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ScmType }).(pulumi.StringOutput)
+}
+
+// Is the `ipRestriction` configuration used for the SCM?.
+func (o GetWindowsFunctionAppSiteConfigOutput) ScmUseMainIpRestriction() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.ScmUseMainIpRestriction }).(pulumi.BoolOutput)
+}
+
+// Is the Windows Function App using a 32-bit worker process?
+func (o GetWindowsFunctionAppSiteConfigOutput) Use32BitWorker() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.Use32BitWorker }).(pulumi.BoolOutput)
+}
+
+// Are all outbound traffic to NAT Gateways, Network Security Groups and User Defined Routes applied?
+func (o GetWindowsFunctionAppSiteConfigOutput) VnetRouteAllEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.VnetRouteAllEnabled }).(pulumi.BoolOutput)
+}
+
+// Are Web Sockets enabled?
+func (o GetWindowsFunctionAppSiteConfigOutput) WebsocketsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.WebsocketsEnabled }).(pulumi.BoolOutput)
+}
+
+// The Windows FX version.
+func (o GetWindowsFunctionAppSiteConfigOutput) WindowsFxVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.WindowsFxVersion }).(pulumi.StringOutput)
+}
+
+// The number of Workers for this Windows Function App.
+func (o GetWindowsFunctionAppSiteConfigOutput) WorkerCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) int { return v.WorkerCount }).(pulumi.IntOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfig)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigArrayOutput) ToGetWindowsFunctionAppSiteConfigArrayOutput() GetWindowsFunctionAppSiteConfigArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigArrayOutput) ToGetWindowsFunctionAppSiteConfigArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfig {
+		return vs[0].([]GetWindowsFunctionAppSiteConfig)[vs[1].(int)]
+	}).(GetWindowsFunctionAppSiteConfigOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigAppServiceLog struct {
+	// The amount of disk space to use for logs.
+	DiskQuotaMb int `pulumi:"diskQuotaMb"`
+	// After how many days backups is deleted.
+	RetentionPeriodDays int `pulumi:"retentionPeriodDays"`
+}
+
+// GetWindowsFunctionAppSiteConfigAppServiceLogInput is an input type that accepts GetWindowsFunctionAppSiteConfigAppServiceLogArgs and GetWindowsFunctionAppSiteConfigAppServiceLogOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigAppServiceLogInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigAppServiceLogArgs{...}
+type GetWindowsFunctionAppSiteConfigAppServiceLogInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigAppServiceLogOutput() GetWindowsFunctionAppSiteConfigAppServiceLogOutput
+	ToGetWindowsFunctionAppSiteConfigAppServiceLogOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogOutput
+}
+
+type GetWindowsFunctionAppSiteConfigAppServiceLogArgs struct {
+	// The amount of disk space to use for logs.
+	DiskQuotaMb pulumi.IntInput `pulumi:"diskQuotaMb"`
+	// After how many days backups is deleted.
+	RetentionPeriodDays pulumi.IntInput `pulumi:"retentionPeriodDays"`
+}
+
+func (GetWindowsFunctionAppSiteConfigAppServiceLogArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigAppServiceLog)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigAppServiceLogArgs) ToGetWindowsFunctionAppSiteConfigAppServiceLogOutput() GetWindowsFunctionAppSiteConfigAppServiceLogOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigAppServiceLogOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigAppServiceLogArgs) ToGetWindowsFunctionAppSiteConfigAppServiceLogOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigAppServiceLogOutput)
+}
+
+// GetWindowsFunctionAppSiteConfigAppServiceLogArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigAppServiceLogArray and GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigAppServiceLogArrayInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigAppServiceLogArray{ GetWindowsFunctionAppSiteConfigAppServiceLogArgs{...} }
+type GetWindowsFunctionAppSiteConfigAppServiceLogArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput() GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput
+	ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput
+}
+
+type GetWindowsFunctionAppSiteConfigAppServiceLogArray []GetWindowsFunctionAppSiteConfigAppServiceLogInput
+
+func (GetWindowsFunctionAppSiteConfigAppServiceLogArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigAppServiceLog)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigAppServiceLogArray) ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput() GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigAppServiceLogArray) ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigAppServiceLogOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigAppServiceLogOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigAppServiceLog)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigAppServiceLogOutput) ToGetWindowsFunctionAppSiteConfigAppServiceLogOutput() GetWindowsFunctionAppSiteConfigAppServiceLogOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigAppServiceLogOutput) ToGetWindowsFunctionAppSiteConfigAppServiceLogOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogOutput {
+	return o
+}
+
+// The amount of disk space to use for logs.
+func (o GetWindowsFunctionAppSiteConfigAppServiceLogOutput) DiskQuotaMb() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigAppServiceLog) int { return v.DiskQuotaMb }).(pulumi.IntOutput)
+}
+
+// After how many days backups is deleted.
+func (o GetWindowsFunctionAppSiteConfigAppServiceLogOutput) RetentionPeriodDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigAppServiceLog) int { return v.RetentionPeriodDays }).(pulumi.IntOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigAppServiceLog)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput) ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput() GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput) ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigAppServiceLogOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigAppServiceLog {
+		return vs[0].([]GetWindowsFunctionAppSiteConfigAppServiceLog)[vs[1].(int)]
+	}).(GetWindowsFunctionAppSiteConfigAppServiceLogOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigApplicationStack struct {
+	// The version of .Net to use.
+	DotnetVersion string `pulumi:"dotnetVersion"`
+	// The version of Java to use.
+	JavaVersion string `pulumi:"javaVersion"`
+	// The version of Node to use.
+	NodeVersion string `pulumi:"nodeVersion"`
+	// The version of PowerShell Core to use.
+	PowershellCoreVersion string `pulumi:"powershellCoreVersion"`
+	// Is the Windows Function App using a custom runtime?.
+	UseCustomRuntime         bool `pulumi:"useCustomRuntime"`
+	UseDotnetIsolatedRuntime bool `pulumi:"useDotnetIsolatedRuntime"`
+}
+
+// GetWindowsFunctionAppSiteConfigApplicationStackInput is an input type that accepts GetWindowsFunctionAppSiteConfigApplicationStackArgs and GetWindowsFunctionAppSiteConfigApplicationStackOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigApplicationStackInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigApplicationStackArgs{...}
+type GetWindowsFunctionAppSiteConfigApplicationStackInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigApplicationStackOutput() GetWindowsFunctionAppSiteConfigApplicationStackOutput
+	ToGetWindowsFunctionAppSiteConfigApplicationStackOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigApplicationStackOutput
+}
+
+type GetWindowsFunctionAppSiteConfigApplicationStackArgs struct {
+	// The version of .Net to use.
+	DotnetVersion pulumi.StringInput `pulumi:"dotnetVersion"`
+	// The version of Java to use.
+	JavaVersion pulumi.StringInput `pulumi:"javaVersion"`
+	// The version of Node to use.
+	NodeVersion pulumi.StringInput `pulumi:"nodeVersion"`
+	// The version of PowerShell Core to use.
+	PowershellCoreVersion pulumi.StringInput `pulumi:"powershellCoreVersion"`
+	// Is the Windows Function App using a custom runtime?.
+	UseCustomRuntime         pulumi.BoolInput `pulumi:"useCustomRuntime"`
+	UseDotnetIsolatedRuntime pulumi.BoolInput `pulumi:"useDotnetIsolatedRuntime"`
+}
+
+func (GetWindowsFunctionAppSiteConfigApplicationStackArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigApplicationStack)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigApplicationStackArgs) ToGetWindowsFunctionAppSiteConfigApplicationStackOutput() GetWindowsFunctionAppSiteConfigApplicationStackOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigApplicationStackOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigApplicationStackArgs) ToGetWindowsFunctionAppSiteConfigApplicationStackOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigApplicationStackOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigApplicationStackOutput)
+}
+
+// GetWindowsFunctionAppSiteConfigApplicationStackArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigApplicationStackArray and GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigApplicationStackArrayInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigApplicationStackArray{ GetWindowsFunctionAppSiteConfigApplicationStackArgs{...} }
+type GetWindowsFunctionAppSiteConfigApplicationStackArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutput() GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput
+	ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput
+}
+
+type GetWindowsFunctionAppSiteConfigApplicationStackArray []GetWindowsFunctionAppSiteConfigApplicationStackInput
+
+func (GetWindowsFunctionAppSiteConfigApplicationStackArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigApplicationStack)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigApplicationStackArray) ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutput() GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigApplicationStackArray) ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigApplicationStackOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigApplicationStackOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigApplicationStack)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) ToGetWindowsFunctionAppSiteConfigApplicationStackOutput() GetWindowsFunctionAppSiteConfigApplicationStackOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) ToGetWindowsFunctionAppSiteConfigApplicationStackOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigApplicationStackOutput {
+	return o
+}
+
+// The version of .Net to use.
+func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) DotnetVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) string { return v.DotnetVersion }).(pulumi.StringOutput)
+}
+
+// The version of Java to use.
+func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) JavaVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) string { return v.JavaVersion }).(pulumi.StringOutput)
+}
+
+// The version of Node to use.
+func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) NodeVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) string { return v.NodeVersion }).(pulumi.StringOutput)
+}
+
+// The version of PowerShell Core to use.
+func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) PowershellCoreVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) string { return v.PowershellCoreVersion }).(pulumi.StringOutput)
+}
+
+// Is the Windows Function App using a custom runtime?.
+func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) UseCustomRuntime() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) bool { return v.UseCustomRuntime }).(pulumi.BoolOutput)
+}
+
+func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) UseDotnetIsolatedRuntime() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) bool { return v.UseDotnetIsolatedRuntime }).(pulumi.BoolOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigApplicationStack)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput) ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutput() GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput) ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigApplicationStackOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigApplicationStack {
+		return vs[0].([]GetWindowsFunctionAppSiteConfigApplicationStack)[vs[1].(int)]
+	}).(GetWindowsFunctionAppSiteConfigApplicationStackOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigCor struct {
+	// A list of origins that should be allowed to make cross-origin calls.
+	AllowedOrigins []string `pulumi:"allowedOrigins"`
+	// Are credentials allows in CORS requests?.
+	SupportCredentials bool `pulumi:"supportCredentials"`
+}
+
+// GetWindowsFunctionAppSiteConfigCorInput is an input type that accepts GetWindowsFunctionAppSiteConfigCorArgs and GetWindowsFunctionAppSiteConfigCorOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigCorInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigCorArgs{...}
+type GetWindowsFunctionAppSiteConfigCorInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigCorOutput() GetWindowsFunctionAppSiteConfigCorOutput
+	ToGetWindowsFunctionAppSiteConfigCorOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigCorOutput
+}
+
+type GetWindowsFunctionAppSiteConfigCorArgs struct {
+	// A list of origins that should be allowed to make cross-origin calls.
+	AllowedOrigins pulumi.StringArrayInput `pulumi:"allowedOrigins"`
+	// Are credentials allows in CORS requests?.
+	SupportCredentials pulumi.BoolInput `pulumi:"supportCredentials"`
+}
+
+func (GetWindowsFunctionAppSiteConfigCorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigCor)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigCorArgs) ToGetWindowsFunctionAppSiteConfigCorOutput() GetWindowsFunctionAppSiteConfigCorOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigCorOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigCorArgs) ToGetWindowsFunctionAppSiteConfigCorOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigCorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigCorOutput)
+}
+
+// GetWindowsFunctionAppSiteConfigCorArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigCorArray and GetWindowsFunctionAppSiteConfigCorArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigCorArrayInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigCorArray{ GetWindowsFunctionAppSiteConfigCorArgs{...} }
+type GetWindowsFunctionAppSiteConfigCorArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigCorArrayOutput() GetWindowsFunctionAppSiteConfigCorArrayOutput
+	ToGetWindowsFunctionAppSiteConfigCorArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigCorArrayOutput
+}
+
+type GetWindowsFunctionAppSiteConfigCorArray []GetWindowsFunctionAppSiteConfigCorInput
+
+func (GetWindowsFunctionAppSiteConfigCorArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigCor)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigCorArray) ToGetWindowsFunctionAppSiteConfigCorArrayOutput() GetWindowsFunctionAppSiteConfigCorArrayOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigCorArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigCorArray) ToGetWindowsFunctionAppSiteConfigCorArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigCorArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigCorArrayOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigCorOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigCorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigCor)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigCorOutput) ToGetWindowsFunctionAppSiteConfigCorOutput() GetWindowsFunctionAppSiteConfigCorOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigCorOutput) ToGetWindowsFunctionAppSiteConfigCorOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigCorOutput {
+	return o
+}
+
+// A list of origins that should be allowed to make cross-origin calls.
+func (o GetWindowsFunctionAppSiteConfigCorOutput) AllowedOrigins() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigCor) []string { return v.AllowedOrigins }).(pulumi.StringArrayOutput)
+}
+
+// Are credentials allows in CORS requests?.
+func (o GetWindowsFunctionAppSiteConfigCorOutput) SupportCredentials() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigCor) bool { return v.SupportCredentials }).(pulumi.BoolOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigCorArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigCorArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigCor)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigCorArrayOutput) ToGetWindowsFunctionAppSiteConfigCorArrayOutput() GetWindowsFunctionAppSiteConfigCorArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigCorArrayOutput) ToGetWindowsFunctionAppSiteConfigCorArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigCorArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigCorArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigCorOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigCor {
+		return vs[0].([]GetWindowsFunctionAppSiteConfigCor)[vs[1].(int)]
+	}).(GetWindowsFunctionAppSiteConfigCorOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigIpRestriction struct {
+	// The action to take.
+	Action string `pulumi:"action"`
+	// The description of the IP restriction rule.
+	Description string                                               `pulumi:"description"`
+	Headers     []GetWindowsFunctionAppSiteConfigIpRestrictionHeader `pulumi:"headers"`
+	// The CIDR notation of the IP or IP Range to match.
+	IpAddress string `pulumi:"ipAddress"`
+	// The name of this Windows Function App.
+	Name string `pulumi:"name"`
+	// The priority value of this `ipRestriction`.
+	Priority int `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag string `pulumi:"serviceTag"`
+	// The subnet id which the Windows Function App is vNet Integrated with.
+	VirtualNetworkSubnetId string `pulumi:"virtualNetworkSubnetId"`
+}
+
+// GetWindowsFunctionAppSiteConfigIpRestrictionInput is an input type that accepts GetWindowsFunctionAppSiteConfigIpRestrictionArgs and GetWindowsFunctionAppSiteConfigIpRestrictionOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigIpRestrictionInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigIpRestrictionArgs{...}
+type GetWindowsFunctionAppSiteConfigIpRestrictionInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigIpRestrictionOutput() GetWindowsFunctionAppSiteConfigIpRestrictionOutput
+	ToGetWindowsFunctionAppSiteConfigIpRestrictionOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionOutput
+}
+
+type GetWindowsFunctionAppSiteConfigIpRestrictionArgs struct {
+	// The action to take.
+	Action pulumi.StringInput `pulumi:"action"`
+	// The description of the IP restriction rule.
+	Description pulumi.StringInput                                           `pulumi:"description"`
+	Headers     GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayInput `pulumi:"headers"`
+	// The CIDR notation of the IP or IP Range to match.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	// The name of this Windows Function App.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The priority value of this `ipRestriction`.
+	Priority pulumi.IntInput `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag pulumi.StringInput `pulumi:"serviceTag"`
+	// The subnet id which the Windows Function App is vNet Integrated with.
+	VirtualNetworkSubnetId pulumi.StringInput `pulumi:"virtualNetworkSubnetId"`
+}
+
+func (GetWindowsFunctionAppSiteConfigIpRestrictionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigIpRestrictionArgs) ToGetWindowsFunctionAppSiteConfigIpRestrictionOutput() GetWindowsFunctionAppSiteConfigIpRestrictionOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigIpRestrictionOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigIpRestrictionArgs) ToGetWindowsFunctionAppSiteConfigIpRestrictionOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigIpRestrictionOutput)
+}
+
+// GetWindowsFunctionAppSiteConfigIpRestrictionArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigIpRestrictionArray and GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigIpRestrictionArrayInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigIpRestrictionArray{ GetWindowsFunctionAppSiteConfigIpRestrictionArgs{...} }
+type GetWindowsFunctionAppSiteConfigIpRestrictionArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput
+	ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput
+}
+
+type GetWindowsFunctionAppSiteConfigIpRestrictionArray []GetWindowsFunctionAppSiteConfigIpRestrictionInput
+
+func (GetWindowsFunctionAppSiteConfigIpRestrictionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigIpRestrictionArray) ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigIpRestrictionArray) ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigIpRestrictionOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigIpRestrictionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionOutput() GetWindowsFunctionAppSiteConfigIpRestrictionOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionOutput {
+	return o
+}
+
+// The action to take.
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.Action }).(pulumi.StringOutput)
+}
+
+// The description of the IP restriction rule.
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.Description }).(pulumi.StringOutput)
+}
+
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) Headers() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) []GetWindowsFunctionAppSiteConfigIpRestrictionHeader {
+		return v.Headers
+	}).(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput)
+}
+
+// The CIDR notation of the IP or IP Range to match.
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+// The name of this Windows Function App.
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The priority value of this `ipRestriction`.
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) Priority() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) int { return v.Priority }).(pulumi.IntOutput)
+}
+
+// The Service Tag used for this IP Restriction.
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) ServiceTag() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.ServiceTag }).(pulumi.StringOutput)
+}
+
+// The subnet id which the Windows Function App is vNet Integrated with.
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) VirtualNetworkSubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.VirtualNetworkSubnetId }).(pulumi.StringOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigIpRestrictionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigIpRestriction {
+		return vs[0].([]GetWindowsFunctionAppSiteConfigIpRestriction)[vs[1].(int)]
+	}).(GetWindowsFunctionAppSiteConfigIpRestrictionOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigIpRestrictionHeader struct {
+	// The list of Azure Front Door IDs.
+	XAzureFdids []string `pulumi:"xAzureFdids"`
+	// Whether a Front Door Health Probe is expected.
+	XFdHealthProbes []string `pulumi:"xFdHealthProbes"`
+	// The list of addresses for which matching is applied.
+	XForwardedFors []string `pulumi:"xForwardedFors"`
+	// The list of Hosts for which matching will be applied.
+	XForwardedHosts []string `pulumi:"xForwardedHosts"`
+}
+
+// GetWindowsFunctionAppSiteConfigIpRestrictionHeaderInput is an input type that accepts GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs and GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigIpRestrictionHeaderInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs{...}
+type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput
+	ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput
+}
+
+type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs struct {
+	// The list of Azure Front Door IDs.
+	XAzureFdids pulumi.StringArrayInput `pulumi:"xAzureFdids"`
+	// Whether a Front Door Health Probe is expected.
+	XFdHealthProbes pulumi.StringArrayInput `pulumi:"xFdHealthProbes"`
+	// The list of addresses for which matching is applied.
+	XForwardedFors pulumi.StringArrayInput `pulumi:"xForwardedFors"`
+	// The list of Hosts for which matching will be applied.
+	XForwardedHosts pulumi.StringArrayInput `pulumi:"xForwardedHosts"`
+}
+
+func (GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionHeader)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput)
+}
+
+// GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray and GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray{ GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs{...} }
+type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput
+	ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput
+}
+
+type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray []GetWindowsFunctionAppSiteConfigIpRestrictionHeaderInput
+
+func (GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigIpRestrictionHeader)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionHeader)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput {
+	return o
+}
+
+// The list of Azure Front Door IDs.
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) XAzureFdids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestrictionHeader) []string { return v.XAzureFdids }).(pulumi.StringArrayOutput)
+}
+
+// Whether a Front Door Health Probe is expected.
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) XFdHealthProbes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestrictionHeader) []string { return v.XFdHealthProbes }).(pulumi.StringArrayOutput)
+}
+
+// The list of addresses for which matching is applied.
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) XForwardedFors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestrictionHeader) []string { return v.XForwardedFors }).(pulumi.StringArrayOutput)
+}
+
+// The list of Hosts for which matching will be applied.
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) XForwardedHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestrictionHeader) []string { return v.XForwardedHosts }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigIpRestrictionHeader)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigIpRestrictionHeader {
+		return vs[0].([]GetWindowsFunctionAppSiteConfigIpRestrictionHeader)[vs[1].(int)]
+	}).(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigScmIpRestriction struct {
+	// The action to take.
+	Action string `pulumi:"action"`
+	// The description of the IP restriction rule.
+	Description string                                                  `pulumi:"description"`
+	Headers     []GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader `pulumi:"headers"`
+	// The CIDR notation of the IP or IP Range to match.
+	IpAddress string `pulumi:"ipAddress"`
+	// The name of this Windows Function App.
+	Name string `pulumi:"name"`
+	// The priority value of this `ipRestriction`.
+	Priority int `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag string `pulumi:"serviceTag"`
+	// The subnet id which the Windows Function App is vNet Integrated with.
+	VirtualNetworkSubnetId string `pulumi:"virtualNetworkSubnetId"`
+}
+
+// GetWindowsFunctionAppSiteConfigScmIpRestrictionInput is an input type that accepts GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs and GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigScmIpRestrictionInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs{...}
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput
+	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput
+}
+
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs struct {
+	// The action to take.
+	Action pulumi.StringInput `pulumi:"action"`
+	// The description of the IP restriction rule.
+	Description pulumi.StringInput                                              `pulumi:"description"`
+	Headers     GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayInput `pulumi:"headers"`
+	// The CIDR notation of the IP or IP Range to match.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	// The name of this Windows Function App.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The priority value of this `ipRestriction`.
+	Priority pulumi.IntInput `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag pulumi.StringInput `pulumi:"serviceTag"`
+	// The subnet id which the Windows Function App is vNet Integrated with.
+	VirtualNetworkSubnetId pulumi.StringInput `pulumi:"virtualNetworkSubnetId"`
+}
+
+func (GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput)
+}
+
+// GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigScmIpRestrictionArray and GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigScmIpRestrictionArray{ GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs{...} }
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput
+	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput
+}
+
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionArray []GetWindowsFunctionAppSiteConfigScmIpRestrictionInput
+
+func (GetWindowsFunctionAppSiteConfigScmIpRestrictionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionArray) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionArray) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput {
+	return o
+}
+
+// The action to take.
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.Action }).(pulumi.StringOutput)
+}
+
+// The description of the IP restriction rule.
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.Description }).(pulumi.StringOutput)
+}
+
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) Headers() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) []GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader {
+		return v.Headers
+	}).(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput)
+}
+
+// The CIDR notation of the IP or IP Range to match.
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+// The name of this Windows Function App.
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The priority value of this `ipRestriction`.
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) Priority() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) int { return v.Priority }).(pulumi.IntOutput)
+}
+
+// The Service Tag used for this IP Restriction.
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) ServiceTag() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.ServiceTag }).(pulumi.StringOutput)
+}
+
+// The subnet id which the Windows Function App is vNet Integrated with.
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) VirtualNetworkSubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.VirtualNetworkSubnetId }).(pulumi.StringOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigScmIpRestriction {
+		return vs[0].([]GetWindowsFunctionAppSiteConfigScmIpRestriction)[vs[1].(int)]
+	}).(GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader struct {
+	// The list of Azure Front Door IDs.
+	XAzureFdids []string `pulumi:"xAzureFdids"`
+	// Whether a Front Door Health Probe is expected.
+	XFdHealthProbes []string `pulumi:"xFdHealthProbes"`
+	// The list of addresses for which matching is applied.
+	XForwardedFors []string `pulumi:"xForwardedFors"`
+	// The list of Hosts for which matching will be applied.
+	XForwardedHosts []string `pulumi:"xForwardedHosts"`
+}
+
+// GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderInput is an input type that accepts GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs and GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs{...}
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput
+	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput
+}
+
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs struct {
+	// The list of Azure Front Door IDs.
+	XAzureFdids pulumi.StringArrayInput `pulumi:"xAzureFdids"`
+	// Whether a Front Door Health Probe is expected.
+	XFdHealthProbes pulumi.StringArrayInput `pulumi:"xFdHealthProbes"`
+	// The list of addresses for which matching is applied.
+	XForwardedFors pulumi.StringArrayInput `pulumi:"xForwardedFors"`
+	// The list of Hosts for which matching will be applied.
+	XForwardedHosts pulumi.StringArrayInput `pulumi:"xForwardedHosts"`
+}
+
+func (GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput)
+}
+
+// GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray and GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayInput` via:
+//
+//	GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray{ GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs{...} }
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput
+	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput
+}
+
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray []GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderInput
+
+func (GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput {
+	return i.ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput {
+	return o
+}
+
+// The list of Azure Front Door IDs.
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) XAzureFdids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader) []string { return v.XAzureFdids }).(pulumi.StringArrayOutput)
+}
+
+// Whether a Front Door Health Probe is expected.
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) XFdHealthProbes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader) []string { return v.XFdHealthProbes }).(pulumi.StringArrayOutput)
+}
+
+// The list of addresses for which matching is applied.
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) XForwardedFors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader) []string { return v.XForwardedFors }).(pulumi.StringArrayOutput)
+}
+
+// The list of Hosts for which matching will be applied.
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) XForwardedHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader) []string { return v.XForwardedHosts }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader {
+		return vs[0].([]GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader)[vs[1].(int)]
+	}).(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput)
+}
+
+type GetWindowsFunctionAppSiteCredential struct {
+	// The name of this Windows Function App.
+	Name string `pulumi:"name"`
+	// The Site Credentials Password used for publishing.
+	Password string `pulumi:"password"`
+}
+
+// GetWindowsFunctionAppSiteCredentialInput is an input type that accepts GetWindowsFunctionAppSiteCredentialArgs and GetWindowsFunctionAppSiteCredentialOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteCredentialInput` via:
+//
+//	GetWindowsFunctionAppSiteCredentialArgs{...}
+type GetWindowsFunctionAppSiteCredentialInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteCredentialOutput() GetWindowsFunctionAppSiteCredentialOutput
+	ToGetWindowsFunctionAppSiteCredentialOutputWithContext(context.Context) GetWindowsFunctionAppSiteCredentialOutput
+}
+
+type GetWindowsFunctionAppSiteCredentialArgs struct {
+	// The name of this Windows Function App.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The Site Credentials Password used for publishing.
+	Password pulumi.StringInput `pulumi:"password"`
+}
+
+func (GetWindowsFunctionAppSiteCredentialArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteCredential)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteCredentialArgs) ToGetWindowsFunctionAppSiteCredentialOutput() GetWindowsFunctionAppSiteCredentialOutput {
+	return i.ToGetWindowsFunctionAppSiteCredentialOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteCredentialArgs) ToGetWindowsFunctionAppSiteCredentialOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteCredentialOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteCredentialOutput)
+}
+
+// GetWindowsFunctionAppSiteCredentialArrayInput is an input type that accepts GetWindowsFunctionAppSiteCredentialArray and GetWindowsFunctionAppSiteCredentialArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppSiteCredentialArrayInput` via:
+//
+//	GetWindowsFunctionAppSiteCredentialArray{ GetWindowsFunctionAppSiteCredentialArgs{...} }
+type GetWindowsFunctionAppSiteCredentialArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppSiteCredentialArrayOutput() GetWindowsFunctionAppSiteCredentialArrayOutput
+	ToGetWindowsFunctionAppSiteCredentialArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteCredentialArrayOutput
+}
+
+type GetWindowsFunctionAppSiteCredentialArray []GetWindowsFunctionAppSiteCredentialInput
+
+func (GetWindowsFunctionAppSiteCredentialArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteCredential)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppSiteCredentialArray) ToGetWindowsFunctionAppSiteCredentialArrayOutput() GetWindowsFunctionAppSiteCredentialArrayOutput {
+	return i.ToGetWindowsFunctionAppSiteCredentialArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppSiteCredentialArray) ToGetWindowsFunctionAppSiteCredentialArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteCredentialArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteCredentialArrayOutput)
+}
+
+type GetWindowsFunctionAppSiteCredentialOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteCredentialOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppSiteCredential)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteCredentialOutput) ToGetWindowsFunctionAppSiteCredentialOutput() GetWindowsFunctionAppSiteCredentialOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteCredentialOutput) ToGetWindowsFunctionAppSiteCredentialOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteCredentialOutput {
+	return o
+}
+
+// The name of this Windows Function App.
+func (o GetWindowsFunctionAppSiteCredentialOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteCredential) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The Site Credentials Password used for publishing.
+func (o GetWindowsFunctionAppSiteCredentialOutput) Password() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppSiteCredential) string { return v.Password }).(pulumi.StringOutput)
+}
+
+type GetWindowsFunctionAppSiteCredentialArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppSiteCredentialArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteCredential)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppSiteCredentialArrayOutput) ToGetWindowsFunctionAppSiteCredentialArrayOutput() GetWindowsFunctionAppSiteCredentialArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteCredentialArrayOutput) ToGetWindowsFunctionAppSiteCredentialArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteCredentialArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppSiteCredentialArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteCredentialOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteCredential {
+		return vs[0].([]GetWindowsFunctionAppSiteCredential)[vs[1].(int)]
+	}).(GetWindowsFunctionAppSiteCredentialOutput)
+}
+
+type GetWindowsFunctionAppStickySetting struct {
+	// A list of `appSetting` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
+	AppSettingNames []string `pulumi:"appSettingNames"`
+	// A list of `connectionString` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
+	ConnectionStringNames []string `pulumi:"connectionStringNames"`
+}
+
+// GetWindowsFunctionAppStickySettingInput is an input type that accepts GetWindowsFunctionAppStickySettingArgs and GetWindowsFunctionAppStickySettingOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppStickySettingInput` via:
+//
+//	GetWindowsFunctionAppStickySettingArgs{...}
+type GetWindowsFunctionAppStickySettingInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppStickySettingOutput() GetWindowsFunctionAppStickySettingOutput
+	ToGetWindowsFunctionAppStickySettingOutputWithContext(context.Context) GetWindowsFunctionAppStickySettingOutput
+}
+
+type GetWindowsFunctionAppStickySettingArgs struct {
+	// A list of `appSetting` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
+	AppSettingNames pulumi.StringArrayInput `pulumi:"appSettingNames"`
+	// A list of `connectionString` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
+	ConnectionStringNames pulumi.StringArrayInput `pulumi:"connectionStringNames"`
+}
+
+func (GetWindowsFunctionAppStickySettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppStickySetting)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppStickySettingArgs) ToGetWindowsFunctionAppStickySettingOutput() GetWindowsFunctionAppStickySettingOutput {
+	return i.ToGetWindowsFunctionAppStickySettingOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppStickySettingArgs) ToGetWindowsFunctionAppStickySettingOutputWithContext(ctx context.Context) GetWindowsFunctionAppStickySettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppStickySettingOutput)
+}
+
+// GetWindowsFunctionAppStickySettingArrayInput is an input type that accepts GetWindowsFunctionAppStickySettingArray and GetWindowsFunctionAppStickySettingArrayOutput values.
+// You can construct a concrete instance of `GetWindowsFunctionAppStickySettingArrayInput` via:
+//
+//	GetWindowsFunctionAppStickySettingArray{ GetWindowsFunctionAppStickySettingArgs{...} }
+type GetWindowsFunctionAppStickySettingArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsFunctionAppStickySettingArrayOutput() GetWindowsFunctionAppStickySettingArrayOutput
+	ToGetWindowsFunctionAppStickySettingArrayOutputWithContext(context.Context) GetWindowsFunctionAppStickySettingArrayOutput
+}
+
+type GetWindowsFunctionAppStickySettingArray []GetWindowsFunctionAppStickySettingInput
+
+func (GetWindowsFunctionAppStickySettingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppStickySetting)(nil)).Elem()
+}
+
+func (i GetWindowsFunctionAppStickySettingArray) ToGetWindowsFunctionAppStickySettingArrayOutput() GetWindowsFunctionAppStickySettingArrayOutput {
+	return i.ToGetWindowsFunctionAppStickySettingArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsFunctionAppStickySettingArray) ToGetWindowsFunctionAppStickySettingArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppStickySettingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppStickySettingArrayOutput)
+}
+
+type GetWindowsFunctionAppStickySettingOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppStickySettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsFunctionAppStickySetting)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppStickySettingOutput) ToGetWindowsFunctionAppStickySettingOutput() GetWindowsFunctionAppStickySettingOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppStickySettingOutput) ToGetWindowsFunctionAppStickySettingOutputWithContext(ctx context.Context) GetWindowsFunctionAppStickySettingOutput {
+	return o
+}
+
+// A list of `appSetting` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
+func (o GetWindowsFunctionAppStickySettingOutput) AppSettingNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppStickySetting) []string { return v.AppSettingNames }).(pulumi.StringArrayOutput)
+}
+
+// A list of `connectionString` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
+func (o GetWindowsFunctionAppStickySettingOutput) ConnectionStringNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsFunctionAppStickySetting) []string { return v.ConnectionStringNames }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsFunctionAppStickySettingArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsFunctionAppStickySettingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsFunctionAppStickySetting)(nil)).Elem()
+}
+
+func (o GetWindowsFunctionAppStickySettingArrayOutput) ToGetWindowsFunctionAppStickySettingArrayOutput() GetWindowsFunctionAppStickySettingArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppStickySettingArrayOutput) ToGetWindowsFunctionAppStickySettingArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppStickySettingArrayOutput {
+	return o
+}
+
+func (o GetWindowsFunctionAppStickySettingArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppStickySettingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppStickySetting {
+		return vs[0].([]GetWindowsFunctionAppStickySetting)[vs[1].(int)]
+	}).(GetWindowsFunctionAppStickySettingOutput)
+}
+
+type GetWindowsWebAppAuthSetting struct {
+	// A `activeDirectory` block as defined above.
+	ActiveDirectories []GetWindowsWebAppAuthSettingActiveDirectory `pulumi:"activeDirectories"`
+	// A `additionalLoginParameters` block as defined above.
+	AdditionalLoginParameters map[string]string `pulumi:"additionalLoginParameters"`
+	// External URLs that can be redirected to as part of logging in or logging out of the app.
+	AllowedExternalRedirectUrls []string `pulumi:"allowedExternalRedirectUrls"`
+	// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
+	DefaultProvider string `pulumi:"defaultProvider"`
+	// Is the Backup enabled?
+	Enabled bool `pulumi:"enabled"`
+	// A `facebook` block as defined below.
+	Facebooks []GetWindowsWebAppAuthSettingFacebook `pulumi:"facebooks"`
+	// A `github` block as defined below.
+	Githubs []GetWindowsWebAppAuthSettingGithub `pulumi:"githubs"`
+	// A `google` block as defined below.
+	Googles []GetWindowsWebAppAuthSettingGoogle `pulumi:"googles"`
+	// The OpenID Connect Issuer URI that represents the entity which issues access tokens for this Windows Web App.
+	Issuer string `pulumi:"issuer"`
+	// A `microsoft` block as defined below.
+	Microsofts []GetWindowsWebAppAuthSettingMicrosoft `pulumi:"microsofts"`
+	// The Runtime Version of the Authentication and Authorisation feature of this App.
+	RuntimeVersion string `pulumi:"runtimeVersion"`
+	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
+	TokenRefreshExtensionHours float64 `pulumi:"tokenRefreshExtensionHours"`
+	// Is the Token Store configuration Enabled.
+	TokenStoreEnabled bool `pulumi:"tokenStoreEnabled"`
+	// A `twitter` block as defined below.
+	Twitters []GetWindowsWebAppAuthSettingTwitter `pulumi:"twitters"`
+	// The action to take when an unauthenticated client attempts to access the app.
+	UnauthenticatedClientAction string `pulumi:"unauthenticatedClientAction"`
+}
+
+// GetWindowsWebAppAuthSettingInput is an input type that accepts GetWindowsWebAppAuthSettingArgs and GetWindowsWebAppAuthSettingOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingInput` via:
+//
+//	GetWindowsWebAppAuthSettingArgs{...}
+type GetWindowsWebAppAuthSettingInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingOutput() GetWindowsWebAppAuthSettingOutput
+	ToGetWindowsWebAppAuthSettingOutputWithContext(context.Context) GetWindowsWebAppAuthSettingOutput
+}
+
+type GetWindowsWebAppAuthSettingArgs struct {
+	// A `activeDirectory` block as defined above.
+	ActiveDirectories GetWindowsWebAppAuthSettingActiveDirectoryArrayInput `pulumi:"activeDirectories"`
+	// A `additionalLoginParameters` block as defined above.
+	AdditionalLoginParameters pulumi.StringMapInput `pulumi:"additionalLoginParameters"`
+	// External URLs that can be redirected to as part of logging in or logging out of the app.
+	AllowedExternalRedirectUrls pulumi.StringArrayInput `pulumi:"allowedExternalRedirectUrls"`
+	// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
+	DefaultProvider pulumi.StringInput `pulumi:"defaultProvider"`
+	// Is the Backup enabled?
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// A `facebook` block as defined below.
+	Facebooks GetWindowsWebAppAuthSettingFacebookArrayInput `pulumi:"facebooks"`
+	// A `github` block as defined below.
+	Githubs GetWindowsWebAppAuthSettingGithubArrayInput `pulumi:"githubs"`
+	// A `google` block as defined below.
+	Googles GetWindowsWebAppAuthSettingGoogleArrayInput `pulumi:"googles"`
+	// The OpenID Connect Issuer URI that represents the entity which issues access tokens for this Windows Web App.
+	Issuer pulumi.StringInput `pulumi:"issuer"`
+	// A `microsoft` block as defined below.
+	Microsofts GetWindowsWebAppAuthSettingMicrosoftArrayInput `pulumi:"microsofts"`
+	// The Runtime Version of the Authentication and Authorisation feature of this App.
+	RuntimeVersion pulumi.StringInput `pulumi:"runtimeVersion"`
+	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
+	TokenRefreshExtensionHours pulumi.Float64Input `pulumi:"tokenRefreshExtensionHours"`
+	// Is the Token Store configuration Enabled.
+	TokenStoreEnabled pulumi.BoolInput `pulumi:"tokenStoreEnabled"`
+	// A `twitter` block as defined below.
+	Twitters GetWindowsWebAppAuthSettingTwitterArrayInput `pulumi:"twitters"`
+	// The action to take when an unauthenticated client attempts to access the app.
+	UnauthenticatedClientAction pulumi.StringInput `pulumi:"unauthenticatedClientAction"`
+}
+
+func (GetWindowsWebAppAuthSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSetting)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingArgs) ToGetWindowsWebAppAuthSettingOutput() GetWindowsWebAppAuthSettingOutput {
+	return i.ToGetWindowsWebAppAuthSettingOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingArgs) ToGetWindowsWebAppAuthSettingOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingOutput)
+}
+
+// GetWindowsWebAppAuthSettingArrayInput is an input type that accepts GetWindowsWebAppAuthSettingArray and GetWindowsWebAppAuthSettingArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingArray{ GetWindowsWebAppAuthSettingArgs{...} }
+type GetWindowsWebAppAuthSettingArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingArrayOutput() GetWindowsWebAppAuthSettingArrayOutput
+	ToGetWindowsWebAppAuthSettingArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingArray []GetWindowsWebAppAuthSettingInput
+
+func (GetWindowsWebAppAuthSettingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSetting)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingArray) ToGetWindowsWebAppAuthSettingArrayOutput() GetWindowsWebAppAuthSettingArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingArray) ToGetWindowsWebAppAuthSettingArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSetting)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingOutput) ToGetWindowsWebAppAuthSettingOutput() GetWindowsWebAppAuthSettingOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingOutput) ToGetWindowsWebAppAuthSettingOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingOutput {
+	return o
+}
+
+// A `activeDirectory` block as defined above.
+func (o GetWindowsWebAppAuthSettingOutput) ActiveDirectories() GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingActiveDirectory {
+		return v.ActiveDirectories
+	}).(GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput)
+}
+
+// A `additionalLoginParameters` block as defined above.
+func (o GetWindowsWebAppAuthSettingOutput) AdditionalLoginParameters() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) map[string]string { return v.AdditionalLoginParameters }).(pulumi.StringMapOutput)
+}
+
+// External URLs that can be redirected to as part of logging in or logging out of the app.
+func (o GetWindowsWebAppAuthSettingOutput) AllowedExternalRedirectUrls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []string { return v.AllowedExternalRedirectUrls }).(pulumi.StringArrayOutput)
+}
+
+// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
+func (o GetWindowsWebAppAuthSettingOutput) DefaultProvider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) string { return v.DefaultProvider }).(pulumi.StringOutput)
+}
+
+// Is the Backup enabled?
+func (o GetWindowsWebAppAuthSettingOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// A `facebook` block as defined below.
+func (o GetWindowsWebAppAuthSettingOutput) Facebooks() GetWindowsWebAppAuthSettingFacebookArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingFacebook { return v.Facebooks }).(GetWindowsWebAppAuthSettingFacebookArrayOutput)
+}
+
+// A `github` block as defined below.
+func (o GetWindowsWebAppAuthSettingOutput) Githubs() GetWindowsWebAppAuthSettingGithubArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingGithub { return v.Githubs }).(GetWindowsWebAppAuthSettingGithubArrayOutput)
+}
+
+// A `google` block as defined below.
+func (o GetWindowsWebAppAuthSettingOutput) Googles() GetWindowsWebAppAuthSettingGoogleArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingGoogle { return v.Googles }).(GetWindowsWebAppAuthSettingGoogleArrayOutput)
+}
+
+// The OpenID Connect Issuer URI that represents the entity which issues access tokens for this Windows Web App.
+func (o GetWindowsWebAppAuthSettingOutput) Issuer() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) string { return v.Issuer }).(pulumi.StringOutput)
+}
+
+// A `microsoft` block as defined below.
+func (o GetWindowsWebAppAuthSettingOutput) Microsofts() GetWindowsWebAppAuthSettingMicrosoftArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingMicrosoft { return v.Microsofts }).(GetWindowsWebAppAuthSettingMicrosoftArrayOutput)
+}
+
+// The Runtime Version of the Authentication and Authorisation feature of this App.
+func (o GetWindowsWebAppAuthSettingOutput) RuntimeVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) string { return v.RuntimeVersion }).(pulumi.StringOutput)
+}
+
+// The number of hours after session token expiration that a session token can be used to call the token refresh API.
+func (o GetWindowsWebAppAuthSettingOutput) TokenRefreshExtensionHours() pulumi.Float64Output {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) float64 { return v.TokenRefreshExtensionHours }).(pulumi.Float64Output)
+}
+
+// Is the Token Store configuration Enabled.
+func (o GetWindowsWebAppAuthSettingOutput) TokenStoreEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) bool { return v.TokenStoreEnabled }).(pulumi.BoolOutput)
+}
+
+// A `twitter` block as defined below.
+func (o GetWindowsWebAppAuthSettingOutput) Twitters() GetWindowsWebAppAuthSettingTwitterArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingTwitter { return v.Twitters }).(GetWindowsWebAppAuthSettingTwitterArrayOutput)
+}
+
+// The action to take when an unauthenticated client attempts to access the app.
+func (o GetWindowsWebAppAuthSettingOutput) UnauthenticatedClientAction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) string { return v.UnauthenticatedClientAction }).(pulumi.StringOutput)
+}
+
+type GetWindowsWebAppAuthSettingArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSetting)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingArrayOutput) ToGetWindowsWebAppAuthSettingArrayOutput() GetWindowsWebAppAuthSettingArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingArrayOutput) ToGetWindowsWebAppAuthSettingArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSetting {
+		return vs[0].([]GetWindowsWebAppAuthSetting)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingOutput)
+}
+
+type GetWindowsWebAppAuthSettingActiveDirectory struct {
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences []string `pulumi:"allowedAudiences"`
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used by the app for authentication.
+	ClientSecret string `pulumi:"clientSecret"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+}
+
+// GetWindowsWebAppAuthSettingActiveDirectoryInput is an input type that accepts GetWindowsWebAppAuthSettingActiveDirectoryArgs and GetWindowsWebAppAuthSettingActiveDirectoryOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingActiveDirectoryInput` via:
+//
+//	GetWindowsWebAppAuthSettingActiveDirectoryArgs{...}
+type GetWindowsWebAppAuthSettingActiveDirectoryInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingActiveDirectoryOutput() GetWindowsWebAppAuthSettingActiveDirectoryOutput
+	ToGetWindowsWebAppAuthSettingActiveDirectoryOutputWithContext(context.Context) GetWindowsWebAppAuthSettingActiveDirectoryOutput
+}
+
+type GetWindowsWebAppAuthSettingActiveDirectoryArgs struct {
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used by the app for authentication.
+	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+}
+
+func (GetWindowsWebAppAuthSettingActiveDirectoryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingActiveDirectory)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingActiveDirectoryArgs) ToGetWindowsWebAppAuthSettingActiveDirectoryOutput() GetWindowsWebAppAuthSettingActiveDirectoryOutput {
+	return i.ToGetWindowsWebAppAuthSettingActiveDirectoryOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingActiveDirectoryArgs) ToGetWindowsWebAppAuthSettingActiveDirectoryOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingActiveDirectoryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingActiveDirectoryOutput)
+}
+
+// GetWindowsWebAppAuthSettingActiveDirectoryArrayInput is an input type that accepts GetWindowsWebAppAuthSettingActiveDirectoryArray and GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingActiveDirectoryArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingActiveDirectoryArray{ GetWindowsWebAppAuthSettingActiveDirectoryArgs{...} }
+type GetWindowsWebAppAuthSettingActiveDirectoryArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutput() GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput
+	ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingActiveDirectoryArray []GetWindowsWebAppAuthSettingActiveDirectoryInput
+
+func (GetWindowsWebAppAuthSettingActiveDirectoryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingActiveDirectory)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingActiveDirectoryArray) ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutput() GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingActiveDirectoryArray) ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingActiveDirectoryOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingActiveDirectoryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingActiveDirectory)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) ToGetWindowsWebAppAuthSettingActiveDirectoryOutput() GetWindowsWebAppAuthSettingActiveDirectoryOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) ToGetWindowsWebAppAuthSettingActiveDirectoryOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingActiveDirectoryOutput {
+	return o
+}
+
+// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) AllowedAudiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingActiveDirectory) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
+}
+
+// The OAuth 2.0 client ID used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingActiveDirectory) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) ClientSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingActiveDirectory) string { return v.ClientSecret }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingActiveDirectory) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+type GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingActiveDirectory)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput) ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutput() GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput) ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingActiveDirectoryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingActiveDirectory {
+		return vs[0].([]GetWindowsWebAppAuthSettingActiveDirectory)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingActiveDirectoryOutput)
+}
+
+type GetWindowsWebAppAuthSettingFacebook struct {
+	// The App ID of the Facebook app used for login.
+	AppId string `pulumi:"appId"`
+	// The App Secret of the Facebook app used for Facebook login.
+	AppSecret string `pulumi:"appSecret"`
+	// The app setting name that contains the `appSecret` value used for Facebook login.
+	AppSecretSettingName string `pulumi:"appSecretSettingName"`
+	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+	OauthScopes []string `pulumi:"oauthScopes"`
+}
+
+// GetWindowsWebAppAuthSettingFacebookInput is an input type that accepts GetWindowsWebAppAuthSettingFacebookArgs and GetWindowsWebAppAuthSettingFacebookOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingFacebookInput` via:
+//
+//	GetWindowsWebAppAuthSettingFacebookArgs{...}
+type GetWindowsWebAppAuthSettingFacebookInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingFacebookOutput() GetWindowsWebAppAuthSettingFacebookOutput
+	ToGetWindowsWebAppAuthSettingFacebookOutputWithContext(context.Context) GetWindowsWebAppAuthSettingFacebookOutput
+}
+
+type GetWindowsWebAppAuthSettingFacebookArgs struct {
+	// The App ID of the Facebook app used for login.
+	AppId pulumi.StringInput `pulumi:"appId"`
+	// The App Secret of the Facebook app used for Facebook login.
+	AppSecret pulumi.StringInput `pulumi:"appSecret"`
+	// The app setting name that contains the `appSecret` value used for Facebook login.
+	AppSecretSettingName pulumi.StringInput `pulumi:"appSecretSettingName"`
+	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
+}
+
+func (GetWindowsWebAppAuthSettingFacebookArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingFacebook)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingFacebookArgs) ToGetWindowsWebAppAuthSettingFacebookOutput() GetWindowsWebAppAuthSettingFacebookOutput {
+	return i.ToGetWindowsWebAppAuthSettingFacebookOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingFacebookArgs) ToGetWindowsWebAppAuthSettingFacebookOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingFacebookOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingFacebookOutput)
+}
+
+// GetWindowsWebAppAuthSettingFacebookArrayInput is an input type that accepts GetWindowsWebAppAuthSettingFacebookArray and GetWindowsWebAppAuthSettingFacebookArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingFacebookArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingFacebookArray{ GetWindowsWebAppAuthSettingFacebookArgs{...} }
+type GetWindowsWebAppAuthSettingFacebookArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingFacebookArrayOutput() GetWindowsWebAppAuthSettingFacebookArrayOutput
+	ToGetWindowsWebAppAuthSettingFacebookArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingFacebookArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingFacebookArray []GetWindowsWebAppAuthSettingFacebookInput
+
+func (GetWindowsWebAppAuthSettingFacebookArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingFacebook)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingFacebookArray) ToGetWindowsWebAppAuthSettingFacebookArrayOutput() GetWindowsWebAppAuthSettingFacebookArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingFacebookArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingFacebookArray) ToGetWindowsWebAppAuthSettingFacebookArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingFacebookArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingFacebookArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingFacebookOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingFacebookOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingFacebook)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingFacebookOutput) ToGetWindowsWebAppAuthSettingFacebookOutput() GetWindowsWebAppAuthSettingFacebookOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingFacebookOutput) ToGetWindowsWebAppAuthSettingFacebookOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingFacebookOutput {
+	return o
+}
+
+// The App ID of the Facebook app used for login.
+func (o GetWindowsWebAppAuthSettingFacebookOutput) AppId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingFacebook) string { return v.AppId }).(pulumi.StringOutput)
+}
+
+// The App Secret of the Facebook app used for Facebook login.
+func (o GetWindowsWebAppAuthSettingFacebookOutput) AppSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingFacebook) string { return v.AppSecret }).(pulumi.StringOutput)
+}
+
+// The app setting name that contains the `appSecret` value used for Facebook login.
+func (o GetWindowsWebAppAuthSettingFacebookOutput) AppSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingFacebook) string { return v.AppSecretSettingName }).(pulumi.StringOutput)
+}
+
+// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+func (o GetWindowsWebAppAuthSettingFacebookOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingFacebook) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingFacebookArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingFacebookArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingFacebook)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingFacebookArrayOutput) ToGetWindowsWebAppAuthSettingFacebookArrayOutput() GetWindowsWebAppAuthSettingFacebookArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingFacebookArrayOutput) ToGetWindowsWebAppAuthSettingFacebookArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingFacebookArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingFacebookArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingFacebookOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingFacebook {
+		return vs[0].([]GetWindowsWebAppAuthSettingFacebook)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingFacebookOutput)
+}
+
+type GetWindowsWebAppAuthSettingGithub struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used by the app for authentication.
+	ClientSecret string `pulumi:"clientSecret"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+	OauthScopes []string `pulumi:"oauthScopes"`
+}
+
+// GetWindowsWebAppAuthSettingGithubInput is an input type that accepts GetWindowsWebAppAuthSettingGithubArgs and GetWindowsWebAppAuthSettingGithubOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingGithubInput` via:
+//
+//	GetWindowsWebAppAuthSettingGithubArgs{...}
+type GetWindowsWebAppAuthSettingGithubInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingGithubOutput() GetWindowsWebAppAuthSettingGithubOutput
+	ToGetWindowsWebAppAuthSettingGithubOutputWithContext(context.Context) GetWindowsWebAppAuthSettingGithubOutput
+}
+
+type GetWindowsWebAppAuthSettingGithubArgs struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used by the app for authentication.
+	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
+}
+
+func (GetWindowsWebAppAuthSettingGithubArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingGithub)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingGithubArgs) ToGetWindowsWebAppAuthSettingGithubOutput() GetWindowsWebAppAuthSettingGithubOutput {
+	return i.ToGetWindowsWebAppAuthSettingGithubOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingGithubArgs) ToGetWindowsWebAppAuthSettingGithubOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGithubOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingGithubOutput)
+}
+
+// GetWindowsWebAppAuthSettingGithubArrayInput is an input type that accepts GetWindowsWebAppAuthSettingGithubArray and GetWindowsWebAppAuthSettingGithubArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingGithubArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingGithubArray{ GetWindowsWebAppAuthSettingGithubArgs{...} }
+type GetWindowsWebAppAuthSettingGithubArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingGithubArrayOutput() GetWindowsWebAppAuthSettingGithubArrayOutput
+	ToGetWindowsWebAppAuthSettingGithubArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingGithubArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingGithubArray []GetWindowsWebAppAuthSettingGithubInput
+
+func (GetWindowsWebAppAuthSettingGithubArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingGithub)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingGithubArray) ToGetWindowsWebAppAuthSettingGithubArrayOutput() GetWindowsWebAppAuthSettingGithubArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingGithubArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingGithubArray) ToGetWindowsWebAppAuthSettingGithubArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGithubArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingGithubArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingGithubOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingGithubOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingGithub)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingGithubOutput) ToGetWindowsWebAppAuthSettingGithubOutput() GetWindowsWebAppAuthSettingGithubOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingGithubOutput) ToGetWindowsWebAppAuthSettingGithubOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGithubOutput {
+	return o
+}
+
+// The OAuth 2.0 client ID used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingGithubOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGithub) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingGithubOutput) ClientSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGithub) string { return v.ClientSecret }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingGithubOutput) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGithub) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+func (o GetWindowsWebAppAuthSettingGithubOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGithub) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingGithubArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingGithubArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingGithub)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingGithubArrayOutput) ToGetWindowsWebAppAuthSettingGithubArrayOutput() GetWindowsWebAppAuthSettingGithubArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingGithubArrayOutput) ToGetWindowsWebAppAuthSettingGithubArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGithubArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingGithubArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingGithubOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingGithub {
+		return vs[0].([]GetWindowsWebAppAuthSettingGithub)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingGithubOutput)
+}
+
+type GetWindowsWebAppAuthSettingGoogle struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used by the app for authentication.
+	ClientSecret string `pulumi:"clientSecret"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+	OauthScopes []string `pulumi:"oauthScopes"`
+}
+
+// GetWindowsWebAppAuthSettingGoogleInput is an input type that accepts GetWindowsWebAppAuthSettingGoogleArgs and GetWindowsWebAppAuthSettingGoogleOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingGoogleInput` via:
+//
+//	GetWindowsWebAppAuthSettingGoogleArgs{...}
+type GetWindowsWebAppAuthSettingGoogleInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingGoogleOutput() GetWindowsWebAppAuthSettingGoogleOutput
+	ToGetWindowsWebAppAuthSettingGoogleOutputWithContext(context.Context) GetWindowsWebAppAuthSettingGoogleOutput
+}
+
+type GetWindowsWebAppAuthSettingGoogleArgs struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used by the app for authentication.
+	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
+}
+
+func (GetWindowsWebAppAuthSettingGoogleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingGoogle)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingGoogleArgs) ToGetWindowsWebAppAuthSettingGoogleOutput() GetWindowsWebAppAuthSettingGoogleOutput {
+	return i.ToGetWindowsWebAppAuthSettingGoogleOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingGoogleArgs) ToGetWindowsWebAppAuthSettingGoogleOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGoogleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingGoogleOutput)
+}
+
+// GetWindowsWebAppAuthSettingGoogleArrayInput is an input type that accepts GetWindowsWebAppAuthSettingGoogleArray and GetWindowsWebAppAuthSettingGoogleArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingGoogleArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingGoogleArray{ GetWindowsWebAppAuthSettingGoogleArgs{...} }
+type GetWindowsWebAppAuthSettingGoogleArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingGoogleArrayOutput() GetWindowsWebAppAuthSettingGoogleArrayOutput
+	ToGetWindowsWebAppAuthSettingGoogleArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingGoogleArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingGoogleArray []GetWindowsWebAppAuthSettingGoogleInput
+
+func (GetWindowsWebAppAuthSettingGoogleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingGoogle)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingGoogleArray) ToGetWindowsWebAppAuthSettingGoogleArrayOutput() GetWindowsWebAppAuthSettingGoogleArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingGoogleArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingGoogleArray) ToGetWindowsWebAppAuthSettingGoogleArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGoogleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingGoogleArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingGoogleOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingGoogleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingGoogle)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingGoogleOutput) ToGetWindowsWebAppAuthSettingGoogleOutput() GetWindowsWebAppAuthSettingGoogleOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingGoogleOutput) ToGetWindowsWebAppAuthSettingGoogleOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGoogleOutput {
+	return o
+}
+
+// The OAuth 2.0 client ID used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingGoogleOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGoogle) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingGoogleOutput) ClientSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGoogle) string { return v.ClientSecret }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingGoogleOutput) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGoogle) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+func (o GetWindowsWebAppAuthSettingGoogleOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGoogle) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingGoogleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingGoogleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingGoogle)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingGoogleArrayOutput) ToGetWindowsWebAppAuthSettingGoogleArrayOutput() GetWindowsWebAppAuthSettingGoogleArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingGoogleArrayOutput) ToGetWindowsWebAppAuthSettingGoogleArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGoogleArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingGoogleArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingGoogleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingGoogle {
+		return vs[0].([]GetWindowsWebAppAuthSettingGoogle)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingGoogleOutput)
+}
+
+type GetWindowsWebAppAuthSettingMicrosoft struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used by the app for authentication.
+	ClientSecret string `pulumi:"clientSecret"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+	OauthScopes []string `pulumi:"oauthScopes"`
+}
+
+// GetWindowsWebAppAuthSettingMicrosoftInput is an input type that accepts GetWindowsWebAppAuthSettingMicrosoftArgs and GetWindowsWebAppAuthSettingMicrosoftOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingMicrosoftInput` via:
+//
+//	GetWindowsWebAppAuthSettingMicrosoftArgs{...}
+type GetWindowsWebAppAuthSettingMicrosoftInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingMicrosoftOutput() GetWindowsWebAppAuthSettingMicrosoftOutput
+	ToGetWindowsWebAppAuthSettingMicrosoftOutputWithContext(context.Context) GetWindowsWebAppAuthSettingMicrosoftOutput
+}
+
+type GetWindowsWebAppAuthSettingMicrosoftArgs struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used by the app for authentication.
+	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
+}
+
+func (GetWindowsWebAppAuthSettingMicrosoftArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingMicrosoft)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingMicrosoftArgs) ToGetWindowsWebAppAuthSettingMicrosoftOutput() GetWindowsWebAppAuthSettingMicrosoftOutput {
+	return i.ToGetWindowsWebAppAuthSettingMicrosoftOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingMicrosoftArgs) ToGetWindowsWebAppAuthSettingMicrosoftOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingMicrosoftOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingMicrosoftOutput)
+}
+
+// GetWindowsWebAppAuthSettingMicrosoftArrayInput is an input type that accepts GetWindowsWebAppAuthSettingMicrosoftArray and GetWindowsWebAppAuthSettingMicrosoftArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingMicrosoftArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingMicrosoftArray{ GetWindowsWebAppAuthSettingMicrosoftArgs{...} }
+type GetWindowsWebAppAuthSettingMicrosoftArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingMicrosoftArrayOutput() GetWindowsWebAppAuthSettingMicrosoftArrayOutput
+	ToGetWindowsWebAppAuthSettingMicrosoftArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingMicrosoftArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingMicrosoftArray []GetWindowsWebAppAuthSettingMicrosoftInput
+
+func (GetWindowsWebAppAuthSettingMicrosoftArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingMicrosoft)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingMicrosoftArray) ToGetWindowsWebAppAuthSettingMicrosoftArrayOutput() GetWindowsWebAppAuthSettingMicrosoftArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingMicrosoftArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingMicrosoftArray) ToGetWindowsWebAppAuthSettingMicrosoftArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingMicrosoftArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingMicrosoftArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingMicrosoftOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingMicrosoftOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingMicrosoft)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingMicrosoftOutput) ToGetWindowsWebAppAuthSettingMicrosoftOutput() GetWindowsWebAppAuthSettingMicrosoftOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingMicrosoftOutput) ToGetWindowsWebAppAuthSettingMicrosoftOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingMicrosoftOutput {
+	return o
+}
+
+// The OAuth 2.0 client ID used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingMicrosoftOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingMicrosoft) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingMicrosoftOutput) ClientSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingMicrosoft) string { return v.ClientSecret }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingMicrosoftOutput) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingMicrosoft) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
+func (o GetWindowsWebAppAuthSettingMicrosoftOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingMicrosoft) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingMicrosoftArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingMicrosoftArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingMicrosoft)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingMicrosoftArrayOutput) ToGetWindowsWebAppAuthSettingMicrosoftArrayOutput() GetWindowsWebAppAuthSettingMicrosoftArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingMicrosoftArrayOutput) ToGetWindowsWebAppAuthSettingMicrosoftArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingMicrosoftArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingMicrosoftArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingMicrosoftOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingMicrosoft {
+		return vs[0].([]GetWindowsWebAppAuthSettingMicrosoft)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingMicrosoftOutput)
+}
+
+type GetWindowsWebAppAuthSettingTwitter struct {
+	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+	ConsumerKey string `pulumi:"consumerKey"`
+	// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+	ConsumerSecret string `pulumi:"consumerSecret"`
+	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+	ConsumerSecretSettingName string `pulumi:"consumerSecretSettingName"`
+}
+
+// GetWindowsWebAppAuthSettingTwitterInput is an input type that accepts GetWindowsWebAppAuthSettingTwitterArgs and GetWindowsWebAppAuthSettingTwitterOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingTwitterInput` via:
+//
+//	GetWindowsWebAppAuthSettingTwitterArgs{...}
+type GetWindowsWebAppAuthSettingTwitterInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingTwitterOutput() GetWindowsWebAppAuthSettingTwitterOutput
+	ToGetWindowsWebAppAuthSettingTwitterOutputWithContext(context.Context) GetWindowsWebAppAuthSettingTwitterOutput
+}
+
+type GetWindowsWebAppAuthSettingTwitterArgs struct {
+	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+	ConsumerKey pulumi.StringInput `pulumi:"consumerKey"`
+	// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+	ConsumerSecret pulumi.StringInput `pulumi:"consumerSecret"`
+	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+	ConsumerSecretSettingName pulumi.StringInput `pulumi:"consumerSecretSettingName"`
+}
+
+func (GetWindowsWebAppAuthSettingTwitterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingTwitter)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingTwitterArgs) ToGetWindowsWebAppAuthSettingTwitterOutput() GetWindowsWebAppAuthSettingTwitterOutput {
+	return i.ToGetWindowsWebAppAuthSettingTwitterOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingTwitterArgs) ToGetWindowsWebAppAuthSettingTwitterOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingTwitterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingTwitterOutput)
+}
+
+// GetWindowsWebAppAuthSettingTwitterArrayInput is an input type that accepts GetWindowsWebAppAuthSettingTwitterArray and GetWindowsWebAppAuthSettingTwitterArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingTwitterArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingTwitterArray{ GetWindowsWebAppAuthSettingTwitterArgs{...} }
+type GetWindowsWebAppAuthSettingTwitterArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingTwitterArrayOutput() GetWindowsWebAppAuthSettingTwitterArrayOutput
+	ToGetWindowsWebAppAuthSettingTwitterArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingTwitterArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingTwitterArray []GetWindowsWebAppAuthSettingTwitterInput
+
+func (GetWindowsWebAppAuthSettingTwitterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingTwitter)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingTwitterArray) ToGetWindowsWebAppAuthSettingTwitterArrayOutput() GetWindowsWebAppAuthSettingTwitterArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingTwitterArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingTwitterArray) ToGetWindowsWebAppAuthSettingTwitterArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingTwitterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingTwitterArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingTwitterOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingTwitterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingTwitter)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingTwitterOutput) ToGetWindowsWebAppAuthSettingTwitterOutput() GetWindowsWebAppAuthSettingTwitterOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingTwitterOutput) ToGetWindowsWebAppAuthSettingTwitterOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingTwitterOutput {
+	return o
+}
+
+// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+func (o GetWindowsWebAppAuthSettingTwitterOutput) ConsumerKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingTwitter) string { return v.ConsumerKey }).(pulumi.StringOutput)
+}
+
+// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+func (o GetWindowsWebAppAuthSettingTwitterOutput) ConsumerSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingTwitter) string { return v.ConsumerSecret }).(pulumi.StringOutput)
+}
+
+// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+func (o GetWindowsWebAppAuthSettingTwitterOutput) ConsumerSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingTwitter) string { return v.ConsumerSecretSettingName }).(pulumi.StringOutput)
+}
+
+type GetWindowsWebAppAuthSettingTwitterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingTwitterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingTwitter)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingTwitterArrayOutput) ToGetWindowsWebAppAuthSettingTwitterArrayOutput() GetWindowsWebAppAuthSettingTwitterArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingTwitterArrayOutput) ToGetWindowsWebAppAuthSettingTwitterArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingTwitterArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingTwitterArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingTwitterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingTwitter {
+		return vs[0].([]GetWindowsWebAppAuthSettingTwitter)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingTwitterOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2 struct {
+	// An `activeDirectoryV2` block as defined below.
+	ActiveDirectoryV2s []GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2 `pulumi:"activeDirectoryV2s"`
+	// An `appleV2` block as defined below.
+	AppleV2s []GetWindowsWebAppAuthSettingsV2AppleV2 `pulumi:"appleV2s"`
+	// Are the AuthV2 Settings enabled.
+	AuthEnabled bool `pulumi:"authEnabled"`
+	// An `azureStaticWebAppV2` block as defined below.
+	AzureStaticWebAppV2s []GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2 `pulumi:"azureStaticWebAppV2s"`
+	// The path to the App Auth settings.
+	ConfigFilePath string `pulumi:"configFilePath"`
+	// Zero or more `customOidcV2` blocks as defined below.
+	CustomOidcV2s []GetWindowsWebAppAuthSettingsV2CustomOidcV2 `pulumi:"customOidcV2s"`
+	// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
+	DefaultProvider string `pulumi:"defaultProvider"`
+	// The paths which should be excluded from the `unauthenticatedAction` when it is set to `RedirectToLoginPage`.
+	ExcludedPaths []string `pulumi:"excludedPaths"`
+	// A `facebookV2` block as defined below.
+	FacebookV2s []GetWindowsWebAppAuthSettingsV2FacebookV2 `pulumi:"facebookV2s"`
+	// The convention used to determine the url of the request made.
+	ForwardProxyConvention string `pulumi:"forwardProxyConvention"`
+	// The name of the custom header containing the host of the request.
+	ForwardProxyCustomHostHeaderName string `pulumi:"forwardProxyCustomHostHeaderName"`
+	// The name of the custom header containing the scheme of the request.
+	ForwardProxyCustomSchemeHeaderName string `pulumi:"forwardProxyCustomSchemeHeaderName"`
+	// A `githubV2` block as defined below.
+	GithubV2s []GetWindowsWebAppAuthSettingsV2GithubV2 `pulumi:"githubV2s"`
+	// A `googleV2` block as defined below.
+	GoogleV2s []GetWindowsWebAppAuthSettingsV2GoogleV2 `pulumi:"googleV2s"`
+	// The prefix that should precede all the authentication and authorisation paths.
+	HttpRouteApiPrefix string `pulumi:"httpRouteApiPrefix"`
+	// A `login` block as defined below.
+	Logins []GetWindowsWebAppAuthSettingsV2Login `pulumi:"logins"`
+	// A `microsoftV2` block as defined below.
+	MicrosoftV2s []GetWindowsWebAppAuthSettingsV2MicrosoftV2 `pulumi:"microsoftV2s"`
+	// Is the authentication flow used for all requests.
+	RequireAuthentication bool `pulumi:"requireAuthentication"`
+	// Is HTTPS required on connections?
+	RequireHttps bool `pulumi:"requireHttps"`
+	// The Runtime Version of the Authentication and Authorisation feature of this App.
+	RuntimeVersion string `pulumi:"runtimeVersion"`
+	// A `twitterV2` block as defined below.
+	TwitterV2s []GetWindowsWebAppAuthSettingsV2TwitterV2 `pulumi:"twitterV2s"`
+	// The action to take for requests made without authentication.
+	UnauthenticatedAction string `pulumi:"unauthenticatedAction"`
+}
+
+// GetWindowsWebAppAuthSettingsV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2Args and GetWindowsWebAppAuthSettingsV2Output values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2Input` via:
+//
+//	GetWindowsWebAppAuthSettingsV2Args{...}
+type GetWindowsWebAppAuthSettingsV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2Output() GetWindowsWebAppAuthSettingsV2Output
+	ToGetWindowsWebAppAuthSettingsV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2Output
+}
+
+type GetWindowsWebAppAuthSettingsV2Args struct {
+	// An `activeDirectoryV2` block as defined below.
+	ActiveDirectoryV2s GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayInput `pulumi:"activeDirectoryV2s"`
+	// An `appleV2` block as defined below.
+	AppleV2s GetWindowsWebAppAuthSettingsV2AppleV2ArrayInput `pulumi:"appleV2s"`
+	// Are the AuthV2 Settings enabled.
+	AuthEnabled pulumi.BoolInput `pulumi:"authEnabled"`
+	// An `azureStaticWebAppV2` block as defined below.
+	AzureStaticWebAppV2s GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayInput `pulumi:"azureStaticWebAppV2s"`
+	// The path to the App Auth settings.
+	ConfigFilePath pulumi.StringInput `pulumi:"configFilePath"`
+	// Zero or more `customOidcV2` blocks as defined below.
+	CustomOidcV2s GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayInput `pulumi:"customOidcV2s"`
+	// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
+	DefaultProvider pulumi.StringInput `pulumi:"defaultProvider"`
+	// The paths which should be excluded from the `unauthenticatedAction` when it is set to `RedirectToLoginPage`.
+	ExcludedPaths pulumi.StringArrayInput `pulumi:"excludedPaths"`
+	// A `facebookV2` block as defined below.
+	FacebookV2s GetWindowsWebAppAuthSettingsV2FacebookV2ArrayInput `pulumi:"facebookV2s"`
+	// The convention used to determine the url of the request made.
+	ForwardProxyConvention pulumi.StringInput `pulumi:"forwardProxyConvention"`
+	// The name of the custom header containing the host of the request.
+	ForwardProxyCustomHostHeaderName pulumi.StringInput `pulumi:"forwardProxyCustomHostHeaderName"`
+	// The name of the custom header containing the scheme of the request.
+	ForwardProxyCustomSchemeHeaderName pulumi.StringInput `pulumi:"forwardProxyCustomSchemeHeaderName"`
+	// A `githubV2` block as defined below.
+	GithubV2s GetWindowsWebAppAuthSettingsV2GithubV2ArrayInput `pulumi:"githubV2s"`
+	// A `googleV2` block as defined below.
+	GoogleV2s GetWindowsWebAppAuthSettingsV2GoogleV2ArrayInput `pulumi:"googleV2s"`
+	// The prefix that should precede all the authentication and authorisation paths.
+	HttpRouteApiPrefix pulumi.StringInput `pulumi:"httpRouteApiPrefix"`
+	// A `login` block as defined below.
+	Logins GetWindowsWebAppAuthSettingsV2LoginArrayInput `pulumi:"logins"`
+	// A `microsoftV2` block as defined below.
+	MicrosoftV2s GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayInput `pulumi:"microsoftV2s"`
+	// Is the authentication flow used for all requests.
+	RequireAuthentication pulumi.BoolInput `pulumi:"requireAuthentication"`
+	// Is HTTPS required on connections?
+	RequireHttps pulumi.BoolInput `pulumi:"requireHttps"`
+	// The Runtime Version of the Authentication and Authorisation feature of this App.
+	RuntimeVersion pulumi.StringInput `pulumi:"runtimeVersion"`
+	// A `twitterV2` block as defined below.
+	TwitterV2s GetWindowsWebAppAuthSettingsV2TwitterV2ArrayInput `pulumi:"twitterV2s"`
+	// The action to take for requests made without authentication.
+	UnauthenticatedAction pulumi.StringInput `pulumi:"unauthenticatedAction"`
+}
+
+func (GetWindowsWebAppAuthSettingsV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2Args) ToGetWindowsWebAppAuthSettingsV2Output() GetWindowsWebAppAuthSettingsV2Output {
+	return i.ToGetWindowsWebAppAuthSettingsV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2Args) ToGetWindowsWebAppAuthSettingsV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2Output)
+}
+
+// GetWindowsWebAppAuthSettingsV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2Array and GetWindowsWebAppAuthSettingsV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2ArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2Array{ GetWindowsWebAppAuthSettingsV2Args{...} }
+type GetWindowsWebAppAuthSettingsV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ArrayOutput
+	ToGetWindowsWebAppAuthSettingsV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2ArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2Array []GetWindowsWebAppAuthSettingsV2Input
+
+func (GetWindowsWebAppAuthSettingsV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2Array) ToGetWindowsWebAppAuthSettingsV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2Array) ToGetWindowsWebAppAuthSettingsV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2ArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2Output) ToGetWindowsWebAppAuthSettingsV2Output() GetWindowsWebAppAuthSettingsV2Output {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2Output) ToGetWindowsWebAppAuthSettingsV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2Output {
+	return o
+}
+
+// An `activeDirectoryV2` block as defined below.
+func (o GetWindowsWebAppAuthSettingsV2Output) ActiveDirectoryV2s() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2 {
+		return v.ActiveDirectoryV2s
+	}).(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput)
+}
+
+// An `appleV2` block as defined below.
+func (o GetWindowsWebAppAuthSettingsV2Output) AppleV2s() GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2AppleV2 { return v.AppleV2s }).(GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput)
+}
+
+// Are the AuthV2 Settings enabled.
+func (o GetWindowsWebAppAuthSettingsV2Output) AuthEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) bool { return v.AuthEnabled }).(pulumi.BoolOutput)
+}
+
+// An `azureStaticWebAppV2` block as defined below.
+func (o GetWindowsWebAppAuthSettingsV2Output) AzureStaticWebAppV2s() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2 {
+		return v.AzureStaticWebAppV2s
+	}).(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput)
+}
+
+// The path to the App Auth settings.
+func (o GetWindowsWebAppAuthSettingsV2Output) ConfigFilePath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.ConfigFilePath }).(pulumi.StringOutput)
+}
+
+// Zero or more `customOidcV2` blocks as defined below.
+func (o GetWindowsWebAppAuthSettingsV2Output) CustomOidcV2s() GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2CustomOidcV2 {
+		return v.CustomOidcV2s
+	}).(GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput)
+}
+
+// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
+func (o GetWindowsWebAppAuthSettingsV2Output) DefaultProvider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.DefaultProvider }).(pulumi.StringOutput)
+}
+
+// The paths which should be excluded from the `unauthenticatedAction` when it is set to `RedirectToLoginPage`.
+func (o GetWindowsWebAppAuthSettingsV2Output) ExcludedPaths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []string { return v.ExcludedPaths }).(pulumi.StringArrayOutput)
+}
+
+// A `facebookV2` block as defined below.
+func (o GetWindowsWebAppAuthSettingsV2Output) FacebookV2s() GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2FacebookV2 {
+		return v.FacebookV2s
+	}).(GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput)
+}
+
+// The convention used to determine the url of the request made.
+func (o GetWindowsWebAppAuthSettingsV2Output) ForwardProxyConvention() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.ForwardProxyConvention }).(pulumi.StringOutput)
+}
+
+// The name of the custom header containing the host of the request.
+func (o GetWindowsWebAppAuthSettingsV2Output) ForwardProxyCustomHostHeaderName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.ForwardProxyCustomHostHeaderName }).(pulumi.StringOutput)
+}
+
+// The name of the custom header containing the scheme of the request.
+func (o GetWindowsWebAppAuthSettingsV2Output) ForwardProxyCustomSchemeHeaderName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.ForwardProxyCustomSchemeHeaderName }).(pulumi.StringOutput)
+}
+
+// A `githubV2` block as defined below.
+func (o GetWindowsWebAppAuthSettingsV2Output) GithubV2s() GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2GithubV2 { return v.GithubV2s }).(GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput)
+}
+
+// A `googleV2` block as defined below.
+func (o GetWindowsWebAppAuthSettingsV2Output) GoogleV2s() GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2GoogleV2 { return v.GoogleV2s }).(GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput)
+}
+
+// The prefix that should precede all the authentication and authorisation paths.
+func (o GetWindowsWebAppAuthSettingsV2Output) HttpRouteApiPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.HttpRouteApiPrefix }).(pulumi.StringOutput)
+}
+
+// A `login` block as defined below.
+func (o GetWindowsWebAppAuthSettingsV2Output) Logins() GetWindowsWebAppAuthSettingsV2LoginArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2Login { return v.Logins }).(GetWindowsWebAppAuthSettingsV2LoginArrayOutput)
+}
+
+// A `microsoftV2` block as defined below.
+func (o GetWindowsWebAppAuthSettingsV2Output) MicrosoftV2s() GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2MicrosoftV2 {
+		return v.MicrosoftV2s
+	}).(GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput)
+}
+
+// Is the authentication flow used for all requests.
+func (o GetWindowsWebAppAuthSettingsV2Output) RequireAuthentication() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) bool { return v.RequireAuthentication }).(pulumi.BoolOutput)
+}
+
+// Is HTTPS required on connections?
+func (o GetWindowsWebAppAuthSettingsV2Output) RequireHttps() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) bool { return v.RequireHttps }).(pulumi.BoolOutput)
+}
+
+// The Runtime Version of the Authentication and Authorisation feature of this App.
+func (o GetWindowsWebAppAuthSettingsV2Output) RuntimeVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.RuntimeVersion }).(pulumi.StringOutput)
+}
+
+// A `twitterV2` block as defined below.
+func (o GetWindowsWebAppAuthSettingsV2Output) TwitterV2s() GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2TwitterV2 { return v.TwitterV2s }).(GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput)
+}
+
+// The action to take for requests made without authentication.
+func (o GetWindowsWebAppAuthSettingsV2Output) UnauthenticatedAction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.UnauthenticatedAction }).(pulumi.StringOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2 {
+		return vs[0].([]GetWindowsWebAppAuthSettingsV2)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingsV2Output)
+}
+
+type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2 struct {
+	// The list of allowed Applications for the Default Authorisation Policy.
+	AllowedApplications []string `pulumi:"allowedApplications"`
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences []string `pulumi:"allowedAudiences"`
+	// The list of allowed Group Names for the Default Authorisation Policy.
+	AllowedGroups []string `pulumi:"allowedGroups"`
+	// The list of allowed Identities for the Default Authorisation Policy.
+	AllowedIdentities []string `pulumi:"allowedIdentities"`
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The thumbprint of the certificate used for signing purposes.
+	ClientSecretCertificateThumbprint string `pulumi:"clientSecretCertificateThumbprint"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// The list of Allowed Client Applications in the JWT Claim.
+	JwtAllowedClientApplications []string `pulumi:"jwtAllowedClientApplications"`
+	// The list of Allowed Groups in the JWT Claim.
+	JwtAllowedGroups []string `pulumi:"jwtAllowedGroups"`
+	// A map of key-value pairs sent to the Authorisation Endpoint when a user logs in.
+	LoginParameters map[string]string `pulumi:"loginParameters"`
+	// The Azure Tenant Endpoint for the Authenticating Tenant. e.g. `https://login.microsoftonline.com/{tenant-guid}/v2.0/`
+	TenantAuthEndpoint string `pulumi:"tenantAuthEndpoint"`
+	// Is the www-authenticate provider omitted from the request?
+	WwwAuthenticationDisabled bool `pulumi:"wwwAuthenticationDisabled"`
+}
+
+// GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args and GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Input` via:
+//
+//	GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args{...}
+type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output
+	ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output
+}
+
+type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args struct {
+	// The list of allowed Applications for the Default Authorisation Policy.
+	AllowedApplications pulumi.StringArrayInput `pulumi:"allowedApplications"`
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
+	// The list of allowed Group Names for the Default Authorisation Policy.
+	AllowedGroups pulumi.StringArrayInput `pulumi:"allowedGroups"`
+	// The list of allowed Identities for the Default Authorisation Policy.
+	AllowedIdentities pulumi.StringArrayInput `pulumi:"allowedIdentities"`
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The thumbprint of the certificate used for signing purposes.
+	ClientSecretCertificateThumbprint pulumi.StringInput `pulumi:"clientSecretCertificateThumbprint"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// The list of Allowed Client Applications in the JWT Claim.
+	JwtAllowedClientApplications pulumi.StringArrayInput `pulumi:"jwtAllowedClientApplications"`
+	// The list of Allowed Groups in the JWT Claim.
+	JwtAllowedGroups pulumi.StringArrayInput `pulumi:"jwtAllowedGroups"`
+	// A map of key-value pairs sent to the Authorisation Endpoint when a user logs in.
+	LoginParameters pulumi.StringMapInput `pulumi:"loginParameters"`
+	// The Azure Tenant Endpoint for the Authenticating Tenant. e.g. `https://login.microsoftonline.com/{tenant-guid}/v2.0/`
+	TenantAuthEndpoint pulumi.StringInput `pulumi:"tenantAuthEndpoint"`
+	// Is the www-authenticate provider omitted from the request?
+	WwwAuthenticationDisabled pulumi.BoolInput `pulumi:"wwwAuthenticationDisabled"`
+}
+
+func (GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output {
+	return i.ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output)
+}
+
+// GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array and GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array{ GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args{...} }
+type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput
+	ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array []GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Input
+
+func (GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output {
+	return o
+}
+
+// The list of allowed Applications for the Default Authorisation Policy.
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) AllowedApplications() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string { return v.AllowedApplications }).(pulumi.StringArrayOutput)
+}
+
+// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) AllowedAudiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
+}
+
+// The list of allowed Group Names for the Default Authorisation Policy.
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) AllowedGroups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string { return v.AllowedGroups }).(pulumi.StringArrayOutput)
+}
+
+// The list of allowed Identities for the Default Authorisation Policy.
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) AllowedIdentities() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string { return v.AllowedIdentities }).(pulumi.StringArrayOutput)
+}
+
+// The OAuth 2.0 client ID used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The thumbprint of the certificate used for signing purposes.
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ClientSecretCertificateThumbprint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) string {
+		return v.ClientSecretCertificateThumbprint
+	}).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The list of Allowed Client Applications in the JWT Claim.
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) JwtAllowedClientApplications() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string {
+		return v.JwtAllowedClientApplications
+	}).(pulumi.StringArrayOutput)
+}
+
+// The list of Allowed Groups in the JWT Claim.
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) JwtAllowedGroups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string { return v.JwtAllowedGroups }).(pulumi.StringArrayOutput)
+}
+
+// A map of key-value pairs sent to the Authorisation Endpoint when a user logs in.
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) LoginParameters() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) map[string]string { return v.LoginParameters }).(pulumi.StringMapOutput)
+}
+
+// The Azure Tenant Endpoint for the Authenticating Tenant. e.g. `https://login.microsoftonline.com/{tenant-guid}/v2.0/`
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) TenantAuthEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) string { return v.TenantAuthEndpoint }).(pulumi.StringOutput)
+}
+
+// Is the www-authenticate provider omitted from the request?
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) WwwAuthenticationDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) bool { return v.WwwAuthenticationDisabled }).(pulumi.BoolOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2 {
+		return vs[0].([]GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output)
+}
+
+type GetWindowsWebAppAuthSettingsV2AppleV2 struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes []string `pulumi:"loginScopes"`
+}
+
+// GetWindowsWebAppAuthSettingsV2AppleV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2AppleV2Args and GetWindowsWebAppAuthSettingsV2AppleV2Output values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2AppleV2Input` via:
+//
+//	GetWindowsWebAppAuthSettingsV2AppleV2Args{...}
+type GetWindowsWebAppAuthSettingsV2AppleV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2AppleV2Output() GetWindowsWebAppAuthSettingsV2AppleV2Output
+	ToGetWindowsWebAppAuthSettingsV2AppleV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2AppleV2Output
+}
+
+type GetWindowsWebAppAuthSettingsV2AppleV2Args struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
+}
+
+func (GetWindowsWebAppAuthSettingsV2AppleV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AppleV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2AppleV2Args) ToGetWindowsWebAppAuthSettingsV2AppleV2Output() GetWindowsWebAppAuthSettingsV2AppleV2Output {
+	return i.ToGetWindowsWebAppAuthSettingsV2AppleV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2AppleV2Args) ToGetWindowsWebAppAuthSettingsV2AppleV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AppleV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2AppleV2Output)
+}
+
+// GetWindowsWebAppAuthSettingsV2AppleV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2AppleV2Array and GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2AppleV2ArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2AppleV2Array{ GetWindowsWebAppAuthSettingsV2AppleV2Args{...} }
+type GetWindowsWebAppAuthSettingsV2AppleV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput
+	ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2AppleV2Array []GetWindowsWebAppAuthSettingsV2AppleV2Input
+
+func (GetWindowsWebAppAuthSettingsV2AppleV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2AppleV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2AppleV2Array) ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2AppleV2Array) ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2AppleV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2AppleV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AppleV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2AppleV2Output) ToGetWindowsWebAppAuthSettingsV2AppleV2Output() GetWindowsWebAppAuthSettingsV2AppleV2Output {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2AppleV2Output) ToGetWindowsWebAppAuthSettingsV2AppleV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AppleV2Output {
+	return o
+}
+
+// The OAuth 2.0 client ID used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2AppleV2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2AppleV2) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2AppleV2Output) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2AppleV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The list of Login scopes that are requested as part of Microsoft Account authentication.
+func (o GetWindowsWebAppAuthSettingsV2AppleV2Output) LoginScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2AppleV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2AppleV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2AppleV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2AppleV2 {
+		return vs[0].([]GetWindowsWebAppAuthSettingsV2AppleV2)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingsV2AppleV2Output)
+}
+
+type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2 struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId string `pulumi:"clientId"`
+}
+
+// GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args and GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Input` via:
+//
+//	GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args{...}
+type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output
+	ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output
+}
+
+type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+}
+
+func (GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output {
+	return i.ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output)
+}
+
+// GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array and GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array{ GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args{...} }
+type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput
+	ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array []GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Input
+
+func (GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output {
+	return o
+}
+
+// The OAuth 2.0 client ID used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2 {
+		return vs[0].([]GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output)
+}
+
+type GetWindowsWebAppAuthSettingsV2CustomOidcV2 struct {
+	// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
+	AuthorisationEndpoint string `pulumi:"authorisationEndpoint"`
+	// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
+	CertificationUri string `pulumi:"certificationUri"`
+	// The Client Credential Method used.
+	ClientCredentialMethod string `pulumi:"clientCredentialMethod"`
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
+	IssuerEndpoint string `pulumi:"issuerEndpoint"`
+	// The name of this Windows Web App.
+	Name string `pulumi:"name"`
+	// The name of the claim that contains the users name.
+	NameClaimType string `pulumi:"nameClaimType"`
+	// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
+	OpenidConfigurationEndpoint string `pulumi:"openidConfigurationEndpoint"`
+	// The list of the scopes that are requested while authenticating.
+	Scopes []string `pulumi:"scopes"`
+	// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
+	TokenEndpoint string `pulumi:"tokenEndpoint"`
+}
+
+// GetWindowsWebAppAuthSettingsV2CustomOidcV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2CustomOidcV2Args and GetWindowsWebAppAuthSettingsV2CustomOidcV2Output values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2CustomOidcV2Input` via:
+//
+//	GetWindowsWebAppAuthSettingsV2CustomOidcV2Args{...}
+type GetWindowsWebAppAuthSettingsV2CustomOidcV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2CustomOidcV2Output() GetWindowsWebAppAuthSettingsV2CustomOidcV2Output
+	ToGetWindowsWebAppAuthSettingsV2CustomOidcV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2Output
+}
+
+type GetWindowsWebAppAuthSettingsV2CustomOidcV2Args struct {
+	// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
+	AuthorisationEndpoint pulumi.StringInput `pulumi:"authorisationEndpoint"`
+	// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
+	CertificationUri pulumi.StringInput `pulumi:"certificationUri"`
+	// The Client Credential Method used.
+	ClientCredentialMethod pulumi.StringInput `pulumi:"clientCredentialMethod"`
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
+	IssuerEndpoint pulumi.StringInput `pulumi:"issuerEndpoint"`
+	// The name of this Windows Web App.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The name of the claim that contains the users name.
+	NameClaimType pulumi.StringInput `pulumi:"nameClaimType"`
+	// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
+	OpenidConfigurationEndpoint pulumi.StringInput `pulumi:"openidConfigurationEndpoint"`
+	// The list of the scopes that are requested while authenticating.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+	// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
+	TokenEndpoint pulumi.StringInput `pulumi:"tokenEndpoint"`
+}
+
+func (GetWindowsWebAppAuthSettingsV2CustomOidcV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2CustomOidcV2Args) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2Output() GetWindowsWebAppAuthSettingsV2CustomOidcV2Output {
+	return i.ToGetWindowsWebAppAuthSettingsV2CustomOidcV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2CustomOidcV2Args) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2CustomOidcV2Output)
+}
+
+// GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2CustomOidcV2Array and GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2CustomOidcV2Array{ GetWindowsWebAppAuthSettingsV2CustomOidcV2Args{...} }
+type GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput
+	ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2CustomOidcV2Array []GetWindowsWebAppAuthSettingsV2CustomOidcV2Input
+
+func (GetWindowsWebAppAuthSettingsV2CustomOidcV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2CustomOidcV2Array) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2CustomOidcV2Array) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2CustomOidcV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2Output() GetWindowsWebAppAuthSettingsV2CustomOidcV2Output {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2Output {
+	return o
+}
+
+// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) AuthorisationEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.AuthorisationEndpoint }).(pulumi.StringOutput)
+}
+
+// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) CertificationUri() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.CertificationUri }).(pulumi.StringOutput)
+}
+
+// The Client Credential Method used.
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ClientCredentialMethod() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.ClientCredentialMethod }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client ID used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) IssuerEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.IssuerEndpoint }).(pulumi.StringOutput)
+}
+
+// The name of this Windows Web App.
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The name of the claim that contains the users name.
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) NameClaimType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.NameClaimType }).(pulumi.StringOutput)
+}
+
+// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) OpenidConfigurationEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.OpenidConfigurationEndpoint }).(pulumi.StringOutput)
+}
+
+// The list of the scopes that are requested while authenticating.
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) TokenEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.TokenEndpoint }).(pulumi.StringOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2CustomOidcV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2CustomOidcV2 {
+		return vs[0].([]GetWindowsWebAppAuthSettingsV2CustomOidcV2)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingsV2CustomOidcV2Output)
+}
+
+type GetWindowsWebAppAuthSettingsV2FacebookV2 struct {
+	// The App ID of the Facebook app used for login.
+	AppId string `pulumi:"appId"`
+	// The app setting name that contains the `appSecret` value used for Facebook login.
+	AppSecretSettingName string `pulumi:"appSecretSettingName"`
+	// The version of the Facebook API to be used while logging in.
+	GraphApiVersion string `pulumi:"graphApiVersion"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes []string `pulumi:"loginScopes"`
+}
+
+// GetWindowsWebAppAuthSettingsV2FacebookV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2FacebookV2Args and GetWindowsWebAppAuthSettingsV2FacebookV2Output values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2FacebookV2Input` via:
+//
+//	GetWindowsWebAppAuthSettingsV2FacebookV2Args{...}
+type GetWindowsWebAppAuthSettingsV2FacebookV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2FacebookV2Output() GetWindowsWebAppAuthSettingsV2FacebookV2Output
+	ToGetWindowsWebAppAuthSettingsV2FacebookV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2Output
+}
+
+type GetWindowsWebAppAuthSettingsV2FacebookV2Args struct {
+	// The App ID of the Facebook app used for login.
+	AppId pulumi.StringInput `pulumi:"appId"`
+	// The app setting name that contains the `appSecret` value used for Facebook login.
+	AppSecretSettingName pulumi.StringInput `pulumi:"appSecretSettingName"`
+	// The version of the Facebook API to be used while logging in.
+	GraphApiVersion pulumi.StringInput `pulumi:"graphApiVersion"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
+}
+
+func (GetWindowsWebAppAuthSettingsV2FacebookV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2FacebookV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2FacebookV2Args) ToGetWindowsWebAppAuthSettingsV2FacebookV2Output() GetWindowsWebAppAuthSettingsV2FacebookV2Output {
+	return i.ToGetWindowsWebAppAuthSettingsV2FacebookV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2FacebookV2Args) ToGetWindowsWebAppAuthSettingsV2FacebookV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2FacebookV2Output)
+}
+
+// GetWindowsWebAppAuthSettingsV2FacebookV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2FacebookV2Array and GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2FacebookV2ArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2FacebookV2Array{ GetWindowsWebAppAuthSettingsV2FacebookV2Args{...} }
+type GetWindowsWebAppAuthSettingsV2FacebookV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput
+	ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2FacebookV2Array []GetWindowsWebAppAuthSettingsV2FacebookV2Input
+
+func (GetWindowsWebAppAuthSettingsV2FacebookV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2FacebookV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2FacebookV2Array) ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2FacebookV2Array) ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2FacebookV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2FacebookV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2FacebookV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) ToGetWindowsWebAppAuthSettingsV2FacebookV2Output() GetWindowsWebAppAuthSettingsV2FacebookV2Output {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) ToGetWindowsWebAppAuthSettingsV2FacebookV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2Output {
+	return o
+}
+
+// The App ID of the Facebook app used for login.
+func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) AppId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2FacebookV2) string { return v.AppId }).(pulumi.StringOutput)
+}
+
+// The app setting name that contains the `appSecret` value used for Facebook login.
+func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) AppSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2FacebookV2) string { return v.AppSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The version of the Facebook API to be used while logging in.
+func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) GraphApiVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2FacebookV2) string { return v.GraphApiVersion }).(pulumi.StringOutput)
+}
+
+// The list of Login scopes that are requested as part of Microsoft Account authentication.
+func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) LoginScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2FacebookV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2FacebookV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2FacebookV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2FacebookV2 {
+		return vs[0].([]GetWindowsWebAppAuthSettingsV2FacebookV2)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingsV2FacebookV2Output)
+}
+
+type GetWindowsWebAppAuthSettingsV2GithubV2 struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes []string `pulumi:"loginScopes"`
+}
+
+// GetWindowsWebAppAuthSettingsV2GithubV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2GithubV2Args and GetWindowsWebAppAuthSettingsV2GithubV2Output values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2GithubV2Input` via:
+//
+//	GetWindowsWebAppAuthSettingsV2GithubV2Args{...}
+type GetWindowsWebAppAuthSettingsV2GithubV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2GithubV2Output() GetWindowsWebAppAuthSettingsV2GithubV2Output
+	ToGetWindowsWebAppAuthSettingsV2GithubV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2GithubV2Output
+}
+
+type GetWindowsWebAppAuthSettingsV2GithubV2Args struct {
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
+}
+
+func (GetWindowsWebAppAuthSettingsV2GithubV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GithubV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2GithubV2Args) ToGetWindowsWebAppAuthSettingsV2GithubV2Output() GetWindowsWebAppAuthSettingsV2GithubV2Output {
+	return i.ToGetWindowsWebAppAuthSettingsV2GithubV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2GithubV2Args) ToGetWindowsWebAppAuthSettingsV2GithubV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GithubV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2GithubV2Output)
+}
+
+// GetWindowsWebAppAuthSettingsV2GithubV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2GithubV2Array and GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2GithubV2ArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2GithubV2Array{ GetWindowsWebAppAuthSettingsV2GithubV2Args{...} }
+type GetWindowsWebAppAuthSettingsV2GithubV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput
+	ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2GithubV2Array []GetWindowsWebAppAuthSettingsV2GithubV2Input
+
+func (GetWindowsWebAppAuthSettingsV2GithubV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2GithubV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2GithubV2Array) ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2GithubV2Array) ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2GithubV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2GithubV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GithubV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2GithubV2Output) ToGetWindowsWebAppAuthSettingsV2GithubV2Output() GetWindowsWebAppAuthSettingsV2GithubV2Output {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2GithubV2Output) ToGetWindowsWebAppAuthSettingsV2GithubV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GithubV2Output {
+	return o
+}
+
+// The OAuth 2.0 client ID used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2GithubV2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GithubV2) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2GithubV2Output) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GithubV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The list of Login scopes that are requested as part of Microsoft Account authentication.
+func (o GetWindowsWebAppAuthSettingsV2GithubV2Output) LoginScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GithubV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2GithubV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2GithubV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2GithubV2 {
+		return vs[0].([]GetWindowsWebAppAuthSettingsV2GithubV2)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingsV2GithubV2Output)
+}
+
+type GetWindowsWebAppAuthSettingsV2GoogleV2 struct {
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences []string `pulumi:"allowedAudiences"`
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes []string `pulumi:"loginScopes"`
+}
+
+// GetWindowsWebAppAuthSettingsV2GoogleV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2GoogleV2Args and GetWindowsWebAppAuthSettingsV2GoogleV2Output values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2GoogleV2Input` via:
+//
+//	GetWindowsWebAppAuthSettingsV2GoogleV2Args{...}
+type GetWindowsWebAppAuthSettingsV2GoogleV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2GoogleV2Output() GetWindowsWebAppAuthSettingsV2GoogleV2Output
+	ToGetWindowsWebAppAuthSettingsV2GoogleV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2Output
+}
+
+type GetWindowsWebAppAuthSettingsV2GoogleV2Args struct {
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
+}
+
+func (GetWindowsWebAppAuthSettingsV2GoogleV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GoogleV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2GoogleV2Args) ToGetWindowsWebAppAuthSettingsV2GoogleV2Output() GetWindowsWebAppAuthSettingsV2GoogleV2Output {
+	return i.ToGetWindowsWebAppAuthSettingsV2GoogleV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2GoogleV2Args) ToGetWindowsWebAppAuthSettingsV2GoogleV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2GoogleV2Output)
+}
+
+// GetWindowsWebAppAuthSettingsV2GoogleV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2GoogleV2Array and GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2GoogleV2ArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2GoogleV2Array{ GetWindowsWebAppAuthSettingsV2GoogleV2Args{...} }
+type GetWindowsWebAppAuthSettingsV2GoogleV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput
+	ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2GoogleV2Array []GetWindowsWebAppAuthSettingsV2GoogleV2Input
+
+func (GetWindowsWebAppAuthSettingsV2GoogleV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2GoogleV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2GoogleV2Array) ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2GoogleV2Array) ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2GoogleV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2GoogleV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GoogleV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) ToGetWindowsWebAppAuthSettingsV2GoogleV2Output() GetWindowsWebAppAuthSettingsV2GoogleV2Output {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) ToGetWindowsWebAppAuthSettingsV2GoogleV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2Output {
+	return o
+}
+
+// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) AllowedAudiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GoogleV2) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
+}
+
+// The OAuth 2.0 client ID used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GoogleV2) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GoogleV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The list of Login scopes that are requested as part of Microsoft Account authentication.
+func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) LoginScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GoogleV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2GoogleV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2GoogleV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2GoogleV2 {
+		return vs[0].([]GetWindowsWebAppAuthSettingsV2GoogleV2)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingsV2GoogleV2Output)
+}
+
+type GetWindowsWebAppAuthSettingsV2Login struct {
+	// External URLs that can be redirected to as part of logging in or logging out of the app.
+	AllowedExternalRedirectUrls []string `pulumi:"allowedExternalRedirectUrls"`
+	// The method by which cookies expire.
+	CookieExpirationConvention string `pulumi:"cookieExpirationConvention"`
+	// The time after the request is made when the session cookie should expire.
+	CookieExpirationTime string `pulumi:"cookieExpirationTime"`
+	// The endpoint to which logout requests are made.
+	LogoutEndpoint string `pulumi:"logoutEndpoint"`
+	// The time after the request is made when the nonce should expire.
+	NonceExpirationTime string `pulumi:"nonceExpirationTime"`
+	// Are the fragments from the request preserved after the login request is made.
+	PreserveUrlFragmentsForLogins bool `pulumi:"preserveUrlFragmentsForLogins"`
+	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
+	TokenRefreshExtensionTime float64 `pulumi:"tokenRefreshExtensionTime"`
+	// Is the Token Store configuration Enabled.
+	TokenStoreEnabled bool `pulumi:"tokenStoreEnabled"`
+	// The directory path in the App Filesystem in which the tokens are stored.
+	TokenStorePath string `pulumi:"tokenStorePath"`
+	// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
+	TokenStoreSasSettingName string `pulumi:"tokenStoreSasSettingName"`
+	// Is the nonce validated while completing the login flow.
+	ValidateNonce bool `pulumi:"validateNonce"`
+}
+
+// GetWindowsWebAppAuthSettingsV2LoginInput is an input type that accepts GetWindowsWebAppAuthSettingsV2LoginArgs and GetWindowsWebAppAuthSettingsV2LoginOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2LoginInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2LoginArgs{...}
+type GetWindowsWebAppAuthSettingsV2LoginInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2LoginOutput() GetWindowsWebAppAuthSettingsV2LoginOutput
+	ToGetWindowsWebAppAuthSettingsV2LoginOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2LoginOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2LoginArgs struct {
+	// External URLs that can be redirected to as part of logging in or logging out of the app.
+	AllowedExternalRedirectUrls pulumi.StringArrayInput `pulumi:"allowedExternalRedirectUrls"`
+	// The method by which cookies expire.
+	CookieExpirationConvention pulumi.StringInput `pulumi:"cookieExpirationConvention"`
+	// The time after the request is made when the session cookie should expire.
+	CookieExpirationTime pulumi.StringInput `pulumi:"cookieExpirationTime"`
+	// The endpoint to which logout requests are made.
+	LogoutEndpoint pulumi.StringInput `pulumi:"logoutEndpoint"`
+	// The time after the request is made when the nonce should expire.
+	NonceExpirationTime pulumi.StringInput `pulumi:"nonceExpirationTime"`
+	// Are the fragments from the request preserved after the login request is made.
+	PreserveUrlFragmentsForLogins pulumi.BoolInput `pulumi:"preserveUrlFragmentsForLogins"`
+	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
+	TokenRefreshExtensionTime pulumi.Float64Input `pulumi:"tokenRefreshExtensionTime"`
+	// Is the Token Store configuration Enabled.
+	TokenStoreEnabled pulumi.BoolInput `pulumi:"tokenStoreEnabled"`
+	// The directory path in the App Filesystem in which the tokens are stored.
+	TokenStorePath pulumi.StringInput `pulumi:"tokenStorePath"`
+	// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
+	TokenStoreSasSettingName pulumi.StringInput `pulumi:"tokenStoreSasSettingName"`
+	// Is the nonce validated while completing the login flow.
+	ValidateNonce pulumi.BoolInput `pulumi:"validateNonce"`
+}
+
+func (GetWindowsWebAppAuthSettingsV2LoginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2Login)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2LoginArgs) ToGetWindowsWebAppAuthSettingsV2LoginOutput() GetWindowsWebAppAuthSettingsV2LoginOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2LoginOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2LoginArgs) ToGetWindowsWebAppAuthSettingsV2LoginOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2LoginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2LoginOutput)
+}
+
+// GetWindowsWebAppAuthSettingsV2LoginArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2LoginArray and GetWindowsWebAppAuthSettingsV2LoginArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2LoginArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2LoginArray{ GetWindowsWebAppAuthSettingsV2LoginArgs{...} }
+type GetWindowsWebAppAuthSettingsV2LoginArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2LoginArrayOutput() GetWindowsWebAppAuthSettingsV2LoginArrayOutput
+	ToGetWindowsWebAppAuthSettingsV2LoginArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2LoginArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2LoginArray []GetWindowsWebAppAuthSettingsV2LoginInput
+
+func (GetWindowsWebAppAuthSettingsV2LoginArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2Login)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2LoginArray) ToGetWindowsWebAppAuthSettingsV2LoginArrayOutput() GetWindowsWebAppAuthSettingsV2LoginArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2LoginArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2LoginArray) ToGetWindowsWebAppAuthSettingsV2LoginArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2LoginArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2LoginArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2LoginOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2LoginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2Login)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) ToGetWindowsWebAppAuthSettingsV2LoginOutput() GetWindowsWebAppAuthSettingsV2LoginOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) ToGetWindowsWebAppAuthSettingsV2LoginOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2LoginOutput {
+	return o
+}
+
+// External URLs that can be redirected to as part of logging in or logging out of the app.
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) AllowedExternalRedirectUrls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) []string { return v.AllowedExternalRedirectUrls }).(pulumi.StringArrayOutput)
+}
+
+// The method by which cookies expire.
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) CookieExpirationConvention() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.CookieExpirationConvention }).(pulumi.StringOutput)
+}
+
+// The time after the request is made when the session cookie should expire.
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) CookieExpirationTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.CookieExpirationTime }).(pulumi.StringOutput)
+}
+
+// The endpoint to which logout requests are made.
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) LogoutEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.LogoutEndpoint }).(pulumi.StringOutput)
+}
+
+// The time after the request is made when the nonce should expire.
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) NonceExpirationTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.NonceExpirationTime }).(pulumi.StringOutput)
+}
+
+// Are the fragments from the request preserved after the login request is made.
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) PreserveUrlFragmentsForLogins() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) bool { return v.PreserveUrlFragmentsForLogins }).(pulumi.BoolOutput)
+}
+
+// The number of hours after session token expiration that a session token can be used to call the token refresh API.
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) TokenRefreshExtensionTime() pulumi.Float64Output {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) float64 { return v.TokenRefreshExtensionTime }).(pulumi.Float64Output)
+}
+
+// Is the Token Store configuration Enabled.
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) TokenStoreEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) bool { return v.TokenStoreEnabled }).(pulumi.BoolOutput)
+}
+
+// The directory path in the App Filesystem in which the tokens are stored.
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) TokenStorePath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.TokenStorePath }).(pulumi.StringOutput)
+}
+
+// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) TokenStoreSasSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.TokenStoreSasSettingName }).(pulumi.StringOutput)
+}
+
+// Is the nonce validated while completing the login flow.
+func (o GetWindowsWebAppAuthSettingsV2LoginOutput) ValidateNonce() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) bool { return v.ValidateNonce }).(pulumi.BoolOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2LoginArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2LoginArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2Login)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2LoginArrayOutput) ToGetWindowsWebAppAuthSettingsV2LoginArrayOutput() GetWindowsWebAppAuthSettingsV2LoginArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2LoginArrayOutput) ToGetWindowsWebAppAuthSettingsV2LoginArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2LoginArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2LoginArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2LoginOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2Login {
+		return vs[0].([]GetWindowsWebAppAuthSettingsV2Login)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingsV2LoginOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2MicrosoftV2 struct {
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences []string `pulumi:"allowedAudiences"`
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes []string `pulumi:"loginScopes"`
+}
+
+// GetWindowsWebAppAuthSettingsV2MicrosoftV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2MicrosoftV2Args and GetWindowsWebAppAuthSettingsV2MicrosoftV2Output values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2MicrosoftV2Input` via:
+//
+//	GetWindowsWebAppAuthSettingsV2MicrosoftV2Args{...}
+type GetWindowsWebAppAuthSettingsV2MicrosoftV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2MicrosoftV2Output() GetWindowsWebAppAuthSettingsV2MicrosoftV2Output
+	ToGetWindowsWebAppAuthSettingsV2MicrosoftV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2Output
+}
+
+type GetWindowsWebAppAuthSettingsV2MicrosoftV2Args struct {
+	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
+	// The OAuth 2.0 client ID used by the app for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
+	// The list of Login scopes that are requested as part of Microsoft Account authentication.
+	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
+}
+
+func (GetWindowsWebAppAuthSettingsV2MicrosoftV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2MicrosoftV2Args) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2Output() GetWindowsWebAppAuthSettingsV2MicrosoftV2Output {
+	return i.ToGetWindowsWebAppAuthSettingsV2MicrosoftV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2MicrosoftV2Args) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2MicrosoftV2Output)
+}
+
+// GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2MicrosoftV2Array and GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2MicrosoftV2Array{ GetWindowsWebAppAuthSettingsV2MicrosoftV2Args{...} }
+type GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput
+	ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2MicrosoftV2Array []GetWindowsWebAppAuthSettingsV2MicrosoftV2Input
+
+func (GetWindowsWebAppAuthSettingsV2MicrosoftV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2MicrosoftV2Array) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2MicrosoftV2Array) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2MicrosoftV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2Output() GetWindowsWebAppAuthSettingsV2MicrosoftV2Output {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2Output {
+	return o
+}
+
+// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
+func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) AllowedAudiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2MicrosoftV2) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
+}
+
+// The OAuth 2.0 client ID used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2MicrosoftV2) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
+func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) ClientSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2MicrosoftV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
+}
+
+// The list of Login scopes that are requested as part of Microsoft Account authentication.
+func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) LoginScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2MicrosoftV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2MicrosoftV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2MicrosoftV2 {
+		return vs[0].([]GetWindowsWebAppAuthSettingsV2MicrosoftV2)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingsV2MicrosoftV2Output)
+}
+
+type GetWindowsWebAppAuthSettingsV2TwitterV2 struct {
+	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+	ConsumerKey string `pulumi:"consumerKey"`
+	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+	ConsumerSecretSettingName string `pulumi:"consumerSecretSettingName"`
+}
+
+// GetWindowsWebAppAuthSettingsV2TwitterV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2TwitterV2Args and GetWindowsWebAppAuthSettingsV2TwitterV2Output values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2TwitterV2Input` via:
+//
+//	GetWindowsWebAppAuthSettingsV2TwitterV2Args{...}
+type GetWindowsWebAppAuthSettingsV2TwitterV2Input interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2TwitterV2Output() GetWindowsWebAppAuthSettingsV2TwitterV2Output
+	ToGetWindowsWebAppAuthSettingsV2TwitterV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2Output
+}
+
+type GetWindowsWebAppAuthSettingsV2TwitterV2Args struct {
+	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+	ConsumerKey pulumi.StringInput `pulumi:"consumerKey"`
+	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+	ConsumerSecretSettingName pulumi.StringInput `pulumi:"consumerSecretSettingName"`
+}
+
+func (GetWindowsWebAppAuthSettingsV2TwitterV2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2TwitterV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2TwitterV2Args) ToGetWindowsWebAppAuthSettingsV2TwitterV2Output() GetWindowsWebAppAuthSettingsV2TwitterV2Output {
+	return i.ToGetWindowsWebAppAuthSettingsV2TwitterV2OutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2TwitterV2Args) ToGetWindowsWebAppAuthSettingsV2TwitterV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2TwitterV2Output)
+}
+
+// GetWindowsWebAppAuthSettingsV2TwitterV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2TwitterV2Array and GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2TwitterV2ArrayInput` via:
+//
+//	GetWindowsWebAppAuthSettingsV2TwitterV2Array{ GetWindowsWebAppAuthSettingsV2TwitterV2Args{...} }
+type GetWindowsWebAppAuthSettingsV2TwitterV2ArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput
+	ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput
+}
+
+type GetWindowsWebAppAuthSettingsV2TwitterV2Array []GetWindowsWebAppAuthSettingsV2TwitterV2Input
+
+func (GetWindowsWebAppAuthSettingsV2TwitterV2Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2TwitterV2)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppAuthSettingsV2TwitterV2Array) ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput {
+	return i.ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppAuthSettingsV2TwitterV2Array) ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2TwitterV2Output struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2TwitterV2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2TwitterV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2TwitterV2Output) ToGetWindowsWebAppAuthSettingsV2TwitterV2Output() GetWindowsWebAppAuthSettingsV2TwitterV2Output {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2TwitterV2Output) ToGetWindowsWebAppAuthSettingsV2TwitterV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2Output {
+	return o
+}
+
+// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+func (o GetWindowsWebAppAuthSettingsV2TwitterV2Output) ConsumerKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2TwitterV2) string { return v.ConsumerKey }).(pulumi.StringOutput)
+}
+
+// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+func (o GetWindowsWebAppAuthSettingsV2TwitterV2Output) ConsumerSecretSettingName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2TwitterV2) string { return v.ConsumerSecretSettingName }).(pulumi.StringOutput)
+}
+
+type GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2TwitterV2)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2TwitterV2Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2TwitterV2 {
+		return vs[0].([]GetWindowsWebAppAuthSettingsV2TwitterV2)[vs[1].(int)]
+	}).(GetWindowsWebAppAuthSettingsV2TwitterV2Output)
+}
+
+type GetWindowsWebAppBackup struct {
+	// Is the Backup enabled?
+	Enabled bool `pulumi:"enabled"`
+	// The name of this Windows Web App.
+	Name string `pulumi:"name"`
+	// A `schedule` block as defined below.
+	Schedules []GetWindowsWebAppBackupSchedule `pulumi:"schedules"`
+	// The SAS URL to the container.
+	StorageAccountUrl string `pulumi:"storageAccountUrl"`
+}
+
+// GetWindowsWebAppBackupInput is an input type that accepts GetWindowsWebAppBackupArgs and GetWindowsWebAppBackupOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppBackupInput` via:
+//
+//	GetWindowsWebAppBackupArgs{...}
+type GetWindowsWebAppBackupInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppBackupOutput() GetWindowsWebAppBackupOutput
+	ToGetWindowsWebAppBackupOutputWithContext(context.Context) GetWindowsWebAppBackupOutput
+}
+
+type GetWindowsWebAppBackupArgs struct {
+	// Is the Backup enabled?
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The name of this Windows Web App.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A `schedule` block as defined below.
+	Schedules GetWindowsWebAppBackupScheduleArrayInput `pulumi:"schedules"`
+	// The SAS URL to the container.
+	StorageAccountUrl pulumi.StringInput `pulumi:"storageAccountUrl"`
+}
+
+func (GetWindowsWebAppBackupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppBackup)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppBackupArgs) ToGetWindowsWebAppBackupOutput() GetWindowsWebAppBackupOutput {
+	return i.ToGetWindowsWebAppBackupOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppBackupArgs) ToGetWindowsWebAppBackupOutputWithContext(ctx context.Context) GetWindowsWebAppBackupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppBackupOutput)
+}
+
+// GetWindowsWebAppBackupArrayInput is an input type that accepts GetWindowsWebAppBackupArray and GetWindowsWebAppBackupArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppBackupArrayInput` via:
+//
+//	GetWindowsWebAppBackupArray{ GetWindowsWebAppBackupArgs{...} }
+type GetWindowsWebAppBackupArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppBackupArrayOutput() GetWindowsWebAppBackupArrayOutput
+	ToGetWindowsWebAppBackupArrayOutputWithContext(context.Context) GetWindowsWebAppBackupArrayOutput
+}
+
+type GetWindowsWebAppBackupArray []GetWindowsWebAppBackupInput
+
+func (GetWindowsWebAppBackupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppBackup)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppBackupArray) ToGetWindowsWebAppBackupArrayOutput() GetWindowsWebAppBackupArrayOutput {
+	return i.ToGetWindowsWebAppBackupArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppBackupArray) ToGetWindowsWebAppBackupArrayOutputWithContext(ctx context.Context) GetWindowsWebAppBackupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppBackupArrayOutput)
+}
+
+type GetWindowsWebAppBackupOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppBackupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppBackup)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppBackupOutput) ToGetWindowsWebAppBackupOutput() GetWindowsWebAppBackupOutput {
+	return o
+}
+
+func (o GetWindowsWebAppBackupOutput) ToGetWindowsWebAppBackupOutputWithContext(ctx context.Context) GetWindowsWebAppBackupOutput {
+	return o
+}
+
+// Is the Backup enabled?
+func (o GetWindowsWebAppBackupOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsWebAppBackup) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The name of this Windows Web App.
+func (o GetWindowsWebAppBackupOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppBackup) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A `schedule` block as defined below.
+func (o GetWindowsWebAppBackupOutput) Schedules() GetWindowsWebAppBackupScheduleArrayOutput {
+	return o.ApplyT(func(v GetWindowsWebAppBackup) []GetWindowsWebAppBackupSchedule { return v.Schedules }).(GetWindowsWebAppBackupScheduleArrayOutput)
+}
+
+// The SAS URL to the container.
+func (o GetWindowsWebAppBackupOutput) StorageAccountUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppBackup) string { return v.StorageAccountUrl }).(pulumi.StringOutput)
+}
+
+type GetWindowsWebAppBackupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppBackupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppBackup)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppBackupArrayOutput) ToGetWindowsWebAppBackupArrayOutput() GetWindowsWebAppBackupArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppBackupArrayOutput) ToGetWindowsWebAppBackupArrayOutputWithContext(ctx context.Context) GetWindowsWebAppBackupArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppBackupArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppBackupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppBackup {
+		return vs[0].([]GetWindowsWebAppBackup)[vs[1].(int)]
+	}).(GetWindowsWebAppBackupOutput)
+}
+
+type GetWindowsWebAppBackupSchedule struct {
+	// How often the backup will be executed.
+	FrequencyInterval int `pulumi:"frequencyInterval"`
+	// The unit of time for how often the backup should take place.
+	FrequencyUnit string `pulumi:"frequencyUnit"`
+	// Will the service keep at least one backup, regardless of age of backup.
+	KeepAtLeastOneBackup bool `pulumi:"keepAtLeastOneBackup"`
+	// The time of the last backup attempt.
+	LastExecutionTime string `pulumi:"lastExecutionTime"`
+	// After how many days backups should be deleted.
+	RetentionPeriodDays int `pulumi:"retentionPeriodDays"`
+	// When the schedule should start in RFC-3339 format.
+	StartTime string `pulumi:"startTime"`
+}
+
+// GetWindowsWebAppBackupScheduleInput is an input type that accepts GetWindowsWebAppBackupScheduleArgs and GetWindowsWebAppBackupScheduleOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppBackupScheduleInput` via:
+//
+//	GetWindowsWebAppBackupScheduleArgs{...}
+type GetWindowsWebAppBackupScheduleInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppBackupScheduleOutput() GetWindowsWebAppBackupScheduleOutput
+	ToGetWindowsWebAppBackupScheduleOutputWithContext(context.Context) GetWindowsWebAppBackupScheduleOutput
+}
+
+type GetWindowsWebAppBackupScheduleArgs struct {
+	// How often the backup will be executed.
+	FrequencyInterval pulumi.IntInput `pulumi:"frequencyInterval"`
+	// The unit of time for how often the backup should take place.
+	FrequencyUnit pulumi.StringInput `pulumi:"frequencyUnit"`
+	// Will the service keep at least one backup, regardless of age of backup.
+	KeepAtLeastOneBackup pulumi.BoolInput `pulumi:"keepAtLeastOneBackup"`
+	// The time of the last backup attempt.
+	LastExecutionTime pulumi.StringInput `pulumi:"lastExecutionTime"`
+	// After how many days backups should be deleted.
+	RetentionPeriodDays pulumi.IntInput `pulumi:"retentionPeriodDays"`
+	// When the schedule should start in RFC-3339 format.
+	StartTime pulumi.StringInput `pulumi:"startTime"`
+}
+
+func (GetWindowsWebAppBackupScheduleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppBackupSchedule)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppBackupScheduleArgs) ToGetWindowsWebAppBackupScheduleOutput() GetWindowsWebAppBackupScheduleOutput {
+	return i.ToGetWindowsWebAppBackupScheduleOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppBackupScheduleArgs) ToGetWindowsWebAppBackupScheduleOutputWithContext(ctx context.Context) GetWindowsWebAppBackupScheduleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppBackupScheduleOutput)
+}
+
+// GetWindowsWebAppBackupScheduleArrayInput is an input type that accepts GetWindowsWebAppBackupScheduleArray and GetWindowsWebAppBackupScheduleArrayOutput values.
+// You can construct a concrete instance of `GetWindowsWebAppBackupScheduleArrayInput` via:
+//
+//	GetWindowsWebAppBackupScheduleArray{ GetWindowsWebAppBackupScheduleArgs{...} }
+type GetWindowsWebAppBackupScheduleArrayInput interface {
+	pulumi.Input
+
+	ToGetWindowsWebAppBackupScheduleArrayOutput() GetWindowsWebAppBackupScheduleArrayOutput
+	ToGetWindowsWebAppBackupScheduleArrayOutputWithContext(context.Context) GetWindowsWebAppBackupScheduleArrayOutput
+}
+
+type GetWindowsWebAppBackupScheduleArray []GetWindowsWebAppBackupScheduleInput
+
+func (GetWindowsWebAppBackupScheduleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppBackupSchedule)(nil)).Elem()
+}
+
+func (i GetWindowsWebAppBackupScheduleArray) ToGetWindowsWebAppBackupScheduleArrayOutput() GetWindowsWebAppBackupScheduleArrayOutput {
+	return i.ToGetWindowsWebAppBackupScheduleArrayOutputWithContext(context.Background())
+}
+
+func (i GetWindowsWebAppBackupScheduleArray) ToGetWindowsWebAppBackupScheduleArrayOutputWithContext(ctx context.Context) GetWindowsWebAppBackupScheduleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppBackupScheduleArrayOutput)
+}
+
+type GetWindowsWebAppBackupScheduleOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppBackupScheduleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWindowsWebAppBackupSchedule)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppBackupScheduleOutput) ToGetWindowsWebAppBackupScheduleOutput() GetWindowsWebAppBackupScheduleOutput {
+	return o
+}
+
+func (o GetWindowsWebAppBackupScheduleOutput) ToGetWindowsWebAppBackupScheduleOutputWithContext(ctx context.Context) GetWindowsWebAppBackupScheduleOutput {
+	return o
+}
+
+// How often the backup will be executed.
+func (o GetWindowsWebAppBackupScheduleOutput) FrequencyInterval() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) int { return v.FrequencyInterval }).(pulumi.IntOutput)
+}
+
+// The unit of time for how often the backup should take place.
+func (o GetWindowsWebAppBackupScheduleOutput) FrequencyUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) string { return v.FrequencyUnit }).(pulumi.StringOutput)
+}
+
+// Will the service keep at least one backup, regardless of age of backup.
+func (o GetWindowsWebAppBackupScheduleOutput) KeepAtLeastOneBackup() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) bool { return v.KeepAtLeastOneBackup }).(pulumi.BoolOutput)
+}
+
+// The time of the last backup attempt.
+func (o GetWindowsWebAppBackupScheduleOutput) LastExecutionTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) string { return v.LastExecutionTime }).(pulumi.StringOutput)
+}
+
+// After how many days backups should be deleted.
+func (o GetWindowsWebAppBackupScheduleOutput) RetentionPeriodDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) int { return v.RetentionPeriodDays }).(pulumi.IntOutput)
+}
+
+// When the schedule should start in RFC-3339 format.
+func (o GetWindowsWebAppBackupScheduleOutput) StartTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) string { return v.StartTime }).(pulumi.StringOutput)
+}
+
+type GetWindowsWebAppBackupScheduleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWindowsWebAppBackupScheduleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWindowsWebAppBackupSchedule)(nil)).Elem()
+}
+
+func (o GetWindowsWebAppBackupScheduleArrayOutput) ToGetWindowsWebAppBackupScheduleArrayOutput() GetWindowsWebAppBackupScheduleArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppBackupScheduleArrayOutput) ToGetWindowsWebAppBackupScheduleArrayOutputWithContext(ctx context.Context) GetWindowsWebAppBackupScheduleArrayOutput {
+	return o
+}
+
+func (o GetWindowsWebAppBackupScheduleArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppBackupScheduleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppBackupSchedule {
+		return vs[0].([]GetWindowsWebAppBackupSchedule)[vs[1].(int)]
+	}).(GetWindowsWebAppBackupScheduleOutput)
+}
+
 type GetWindowsWebAppConnectionString struct {
 	// The name of this Windows Web App.
 	Name string `pulumi:"name"`
@@ -3890,6 +9818,88 @@ func (o GetWindowsWebAppStorageAccountArrayOutput) Index(i pulumi.IntInput) GetW
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2FacebookV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2FacebookV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2FacebookV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GithubV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2GithubV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2GithubV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GoogleV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2GoogleV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2GoogleV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2LoginInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2LoginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2LoginArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2LoginArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2TwitterV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2TwitterV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2TwitterV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppBackupInput)(nil)).Elem(), GetWindowsFunctionAppBackupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppBackupArrayInput)(nil)).Elem(), GetWindowsFunctionAppBackupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppBackupScheduleInput)(nil)).Elem(), GetWindowsFunctionAppBackupScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppBackupScheduleArrayInput)(nil)).Elem(), GetWindowsFunctionAppBackupScheduleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppConnectionStringInput)(nil)).Elem(), GetWindowsFunctionAppConnectionStringArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppConnectionStringArrayInput)(nil)).Elem(), GetWindowsFunctionAppConnectionStringArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppIdentityInput)(nil)).Elem(), GetWindowsFunctionAppIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppIdentityArrayInput)(nil)).Elem(), GetWindowsFunctionAppIdentityArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigAppServiceLogInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigAppServiceLogArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigAppServiceLogArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigAppServiceLogArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigApplicationStackInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigApplicationStackArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigApplicationStackArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigApplicationStackArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigCorInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigCorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigCorArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigCorArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigIpRestrictionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigIpRestrictionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionHeaderInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigScmIpRestrictionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteCredentialInput)(nil)).Elem(), GetWindowsFunctionAppSiteCredentialArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteCredentialArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteCredentialArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppStickySettingInput)(nil)).Elem(), GetWindowsFunctionAppStickySettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppStickySettingArrayInput)(nil)).Elem(), GetWindowsFunctionAppStickySettingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingInput)(nil)).Elem(), GetWindowsWebAppAuthSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingActiveDirectoryInput)(nil)).Elem(), GetWindowsWebAppAuthSettingActiveDirectoryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingActiveDirectoryArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingActiveDirectoryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingFacebookInput)(nil)).Elem(), GetWindowsWebAppAuthSettingFacebookArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingFacebookArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingFacebookArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingGithubInput)(nil)).Elem(), GetWindowsWebAppAuthSettingGithubArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingGithubArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingGithubArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingGoogleInput)(nil)).Elem(), GetWindowsWebAppAuthSettingGoogleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingGoogleArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingGoogleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingMicrosoftInput)(nil)).Elem(), GetWindowsWebAppAuthSettingMicrosoftArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingMicrosoftArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingMicrosoftArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingTwitterInput)(nil)).Elem(), GetWindowsWebAppAuthSettingTwitterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingTwitterArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingTwitterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AppleV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2AppleV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AppleV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2AppleV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2CustomOidcV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2CustomOidcV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2CustomOidcV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2FacebookV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2FacebookV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2FacebookV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2FacebookV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GithubV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2GithubV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GithubV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2GithubV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GoogleV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2GoogleV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GoogleV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2GoogleV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2LoginInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2LoginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2LoginArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2LoginArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2MicrosoftV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2MicrosoftV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2MicrosoftV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2TwitterV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2TwitterV2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2TwitterV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2TwitterV2Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppBackupInput)(nil)).Elem(), GetWindowsWebAppBackupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppBackupArrayInput)(nil)).Elem(), GetWindowsWebAppBackupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppBackupScheduleInput)(nil)).Elem(), GetWindowsWebAppBackupScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppBackupScheduleArrayInput)(nil)).Elem(), GetWindowsWebAppBackupScheduleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppConnectionStringInput)(nil)).Elem(), GetWindowsWebAppConnectionStringArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppConnectionStringArrayInput)(nil)).Elem(), GetWindowsWebAppConnectionStringArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppIdentityInput)(nil)).Elem(), GetWindowsWebAppIdentityArgs{})
@@ -3948,6 +9958,88 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppStickySettingArrayInput)(nil)).Elem(), GetWindowsWebAppStickySettingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppStorageAccountInput)(nil)).Elem(), GetWindowsWebAppStorageAccountArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppStorageAccountArrayInput)(nil)).Elem(), GetWindowsWebAppStorageAccountArray{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2FacebookV2Output{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2GithubV2Output{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2GoogleV2Output{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2LoginOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2TwitterV2Output{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppBackupOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppBackupArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppBackupScheduleOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppBackupScheduleArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppConnectionStringOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppConnectionStringArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppIdentityOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppIdentityArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigAppServiceLogOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigApplicationStackOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigCorOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigCorArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigIpRestrictionOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteCredentialOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteCredentialArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppStickySettingOutput{})
+	pulumi.RegisterOutputType(GetWindowsFunctionAppStickySettingArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingActiveDirectoryOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingFacebookOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingFacebookArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingGithubOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingGithubArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingGoogleOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingGoogleArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingMicrosoftOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingMicrosoftArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingTwitterOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingTwitterArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2Output{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2AppleV2Output{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2CustomOidcV2Output{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2FacebookV2Output{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2GithubV2Output{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2GoogleV2Output{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2LoginOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2LoginArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2MicrosoftV2Output{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2TwitterV2Output{})
+	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppBackupOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppBackupArrayOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppBackupScheduleOutput{})
+	pulumi.RegisterOutputType(GetWindowsWebAppBackupScheduleArrayOutput{})
 	pulumi.RegisterOutputType(GetWindowsWebAppConnectionStringOutput{})
 	pulumi.RegisterOutputType(GetWindowsWebAppConnectionStringArrayOutput{})
 	pulumi.RegisterOutputType(GetWindowsWebAppIdentityOutput{})

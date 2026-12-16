@@ -16,6 +16,7 @@ import com.pulumi.azure.appservice.outputs.LinuxWebAppSiteConfig;
 import com.pulumi.azure.appservice.outputs.LinuxWebAppSiteCredential;
 import com.pulumi.azure.appservice.outputs.LinuxWebAppStickySettings;
 import com.pulumi.azure.appservice.outputs.LinuxWebAppStorageAccount;
+import com.pulumi.core.Alias;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -718,6 +719,9 @@ public class LinuxWebApp extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .aliases(List.of(
+                Output.of(Alias.builder().type("azure:appservice/appService:AppService").build())
+            ))
             .additionalSecretOutputs(List.of(
                 "customDomainVerificationId",
                 "siteCredentials"

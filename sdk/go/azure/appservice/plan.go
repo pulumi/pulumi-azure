@@ -190,6 +190,8 @@ import (
 // ```sh
 // $ pulumi import azure:appservice/plan:Plan instance1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Web/serverFarms/instance1
 // ```
+//
+// Deprecated: azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan and will be removed in a future major version of the provider.
 type Plan struct {
 	pulumi.CustomResourceState
 

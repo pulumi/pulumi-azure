@@ -78,7 +78,7 @@ namespace Pulumi.Azure.AppService
     ///         },
     ///     });
     /// 
-    ///     var exampleAppService = new Azurerm.AppService("example", new()
+    ///     var exampleAppService = new Azure.AppService.AppService("example", new()
     ///     {
     ///         Name = "example-app-service",
     ///         Location = example.Location,

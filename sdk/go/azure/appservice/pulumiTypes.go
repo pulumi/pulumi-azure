@@ -7207,6 +7207,5089 @@ func (o AppFlexConsumptionStickySettingsPtrOutput) ConnectionStringNames() pulum
 	}).(pulumi.StringArrayOutput)
 }
 
+type AppServiceAuthSettings struct {
+	// A `activeDirectory` block as defined below.
+	ActiveDirectory *AppServiceAuthSettingsActiveDirectory `pulumi:"activeDirectory"`
+	// Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+	AdditionalLoginParams map[string]string `pulumi:"additionalLoginParams"`
+	// External URLs that can be redirected to as part of logging in or logging out of the app.
+	AllowedExternalRedirectUrls []string `pulumi:"allowedExternalRedirectUrls"`
+	// The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+	//
+	// > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticatedClientAction` to work.
+	DefaultProvider *string `pulumi:"defaultProvider"`
+	// Is Authentication enabled?
+	Enabled bool `pulumi:"enabled"`
+	// A `facebook` block as defined below.
+	Facebook *AppServiceAuthSettingsFacebook `pulumi:"facebook"`
+	// A `google` block as defined below.
+	Google *AppServiceAuthSettingsGoogle `pulumi:"google"`
+	// Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+	Issuer *string `pulumi:"issuer"`
+	// A `microsoft` block as defined below.
+	Microsoft *AppServiceAuthSettingsMicrosoft `pulumi:"microsoft"`
+	// The runtime version of the Authentication/Authorization module.
+	RuntimeVersion *string `pulumi:"runtimeVersion"`
+	// The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+	TokenRefreshExtensionHours *float64 `pulumi:"tokenRefreshExtensionHours"`
+	// If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+	TokenStoreEnabled *bool `pulumi:"tokenStoreEnabled"`
+	// A `twitter` block as defined below.
+	Twitter *AppServiceAuthSettingsTwitter `pulumi:"twitter"`
+	// The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+	UnauthenticatedClientAction *string `pulumi:"unauthenticatedClientAction"`
+}
+
+// AppServiceAuthSettingsInput is an input type that accepts AppServiceAuthSettingsArgs and AppServiceAuthSettingsOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsInput` via:
+//
+//	AppServiceAuthSettingsArgs{...}
+type AppServiceAuthSettingsInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsOutput() AppServiceAuthSettingsOutput
+	ToAppServiceAuthSettingsOutputWithContext(context.Context) AppServiceAuthSettingsOutput
+}
+
+type AppServiceAuthSettingsArgs struct {
+	// A `activeDirectory` block as defined below.
+	ActiveDirectory AppServiceAuthSettingsActiveDirectoryPtrInput `pulumi:"activeDirectory"`
+	// Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+	AdditionalLoginParams pulumi.StringMapInput `pulumi:"additionalLoginParams"`
+	// External URLs that can be redirected to as part of logging in or logging out of the app.
+	AllowedExternalRedirectUrls pulumi.StringArrayInput `pulumi:"allowedExternalRedirectUrls"`
+	// The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+	//
+	// > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticatedClientAction` to work.
+	DefaultProvider pulumi.StringPtrInput `pulumi:"defaultProvider"`
+	// Is Authentication enabled?
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// A `facebook` block as defined below.
+	Facebook AppServiceAuthSettingsFacebookPtrInput `pulumi:"facebook"`
+	// A `google` block as defined below.
+	Google AppServiceAuthSettingsGooglePtrInput `pulumi:"google"`
+	// Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+	Issuer pulumi.StringPtrInput `pulumi:"issuer"`
+	// A `microsoft` block as defined below.
+	Microsoft AppServiceAuthSettingsMicrosoftPtrInput `pulumi:"microsoft"`
+	// The runtime version of the Authentication/Authorization module.
+	RuntimeVersion pulumi.StringPtrInput `pulumi:"runtimeVersion"`
+	// The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+	TokenRefreshExtensionHours pulumi.Float64PtrInput `pulumi:"tokenRefreshExtensionHours"`
+	// If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+	TokenStoreEnabled pulumi.BoolPtrInput `pulumi:"tokenStoreEnabled"`
+	// A `twitter` block as defined below.
+	Twitter AppServiceAuthSettingsTwitterPtrInput `pulumi:"twitter"`
+	// The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+	UnauthenticatedClientAction pulumi.StringPtrInput `pulumi:"unauthenticatedClientAction"`
+}
+
+func (AppServiceAuthSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettings)(nil)).Elem()
+}
+
+func (i AppServiceAuthSettingsArgs) ToAppServiceAuthSettingsOutput() AppServiceAuthSettingsOutput {
+	return i.ToAppServiceAuthSettingsOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsArgs) ToAppServiceAuthSettingsOutputWithContext(ctx context.Context) AppServiceAuthSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsOutput)
+}
+
+func (i AppServiceAuthSettingsArgs) ToAppServiceAuthSettingsPtrOutput() AppServiceAuthSettingsPtrOutput {
+	return i.ToAppServiceAuthSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsArgs) ToAppServiceAuthSettingsPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsOutput).ToAppServiceAuthSettingsPtrOutputWithContext(ctx)
+}
+
+// AppServiceAuthSettingsPtrInput is an input type that accepts AppServiceAuthSettingsArgs, AppServiceAuthSettingsPtr and AppServiceAuthSettingsPtrOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsPtrInput` via:
+//
+//	        AppServiceAuthSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceAuthSettingsPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsPtrOutput() AppServiceAuthSettingsPtrOutput
+	ToAppServiceAuthSettingsPtrOutputWithContext(context.Context) AppServiceAuthSettingsPtrOutput
+}
+
+type appServiceAuthSettingsPtrType AppServiceAuthSettingsArgs
+
+func AppServiceAuthSettingsPtr(v *AppServiceAuthSettingsArgs) AppServiceAuthSettingsPtrInput {
+	return (*appServiceAuthSettingsPtrType)(v)
+}
+
+func (*appServiceAuthSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettings)(nil)).Elem()
+}
+
+func (i *appServiceAuthSettingsPtrType) ToAppServiceAuthSettingsPtrOutput() AppServiceAuthSettingsPtrOutput {
+	return i.ToAppServiceAuthSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceAuthSettingsPtrType) ToAppServiceAuthSettingsPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsPtrOutput)
+}
+
+type AppServiceAuthSettingsOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettings)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsOutput) ToAppServiceAuthSettingsOutput() AppServiceAuthSettingsOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsOutput) ToAppServiceAuthSettingsOutputWithContext(ctx context.Context) AppServiceAuthSettingsOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsOutput) ToAppServiceAuthSettingsPtrOutput() AppServiceAuthSettingsPtrOutput {
+	return o.ToAppServiceAuthSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceAuthSettingsOutput) ToAppServiceAuthSettingsPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceAuthSettings) *AppServiceAuthSettings {
+		return &v
+	}).(AppServiceAuthSettingsPtrOutput)
+}
+
+// A `activeDirectory` block as defined below.
+func (o AppServiceAuthSettingsOutput) ActiveDirectory() AppServiceAuthSettingsActiveDirectoryPtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) *AppServiceAuthSettingsActiveDirectory { return v.ActiveDirectory }).(AppServiceAuthSettingsActiveDirectoryPtrOutput)
+}
+
+// Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+func (o AppServiceAuthSettingsOutput) AdditionalLoginParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) map[string]string { return v.AdditionalLoginParams }).(pulumi.StringMapOutput)
+}
+
+// External URLs that can be redirected to as part of logging in or logging out of the app.
+func (o AppServiceAuthSettingsOutput) AllowedExternalRedirectUrls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) []string { return v.AllowedExternalRedirectUrls }).(pulumi.StringArrayOutput)
+}
+
+// The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+//
+// > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticatedClientAction` to work.
+func (o AppServiceAuthSettingsOutput) DefaultProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) *string { return v.DefaultProvider }).(pulumi.StringPtrOutput)
+}
+
+// Is Authentication enabled?
+func (o AppServiceAuthSettingsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// A `facebook` block as defined below.
+func (o AppServiceAuthSettingsOutput) Facebook() AppServiceAuthSettingsFacebookPtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) *AppServiceAuthSettingsFacebook { return v.Facebook }).(AppServiceAuthSettingsFacebookPtrOutput)
+}
+
+// A `google` block as defined below.
+func (o AppServiceAuthSettingsOutput) Google() AppServiceAuthSettingsGooglePtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) *AppServiceAuthSettingsGoogle { return v.Google }).(AppServiceAuthSettingsGooglePtrOutput)
+}
+
+// Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+func (o AppServiceAuthSettingsOutput) Issuer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) *string { return v.Issuer }).(pulumi.StringPtrOutput)
+}
+
+// A `microsoft` block as defined below.
+func (o AppServiceAuthSettingsOutput) Microsoft() AppServiceAuthSettingsMicrosoftPtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) *AppServiceAuthSettingsMicrosoft { return v.Microsoft }).(AppServiceAuthSettingsMicrosoftPtrOutput)
+}
+
+// The runtime version of the Authentication/Authorization module.
+func (o AppServiceAuthSettingsOutput) RuntimeVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) *string { return v.RuntimeVersion }).(pulumi.StringPtrOutput)
+}
+
+// The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+func (o AppServiceAuthSettingsOutput) TokenRefreshExtensionHours() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) *float64 { return v.TokenRefreshExtensionHours }).(pulumi.Float64PtrOutput)
+}
+
+// If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+func (o AppServiceAuthSettingsOutput) TokenStoreEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) *bool { return v.TokenStoreEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// A `twitter` block as defined below.
+func (o AppServiceAuthSettingsOutput) Twitter() AppServiceAuthSettingsTwitterPtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) *AppServiceAuthSettingsTwitter { return v.Twitter }).(AppServiceAuthSettingsTwitterPtrOutput)
+}
+
+// The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+func (o AppServiceAuthSettingsOutput) UnauthenticatedClientAction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettings) *string { return v.UnauthenticatedClientAction }).(pulumi.StringPtrOutput)
+}
+
+type AppServiceAuthSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettings)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsPtrOutput) ToAppServiceAuthSettingsPtrOutput() AppServiceAuthSettingsPtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsPtrOutput) ToAppServiceAuthSettingsPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsPtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsPtrOutput) Elem() AppServiceAuthSettingsOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) AppServiceAuthSettings {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceAuthSettings
+		return ret
+	}).(AppServiceAuthSettingsOutput)
+}
+
+// A `activeDirectory` block as defined below.
+func (o AppServiceAuthSettingsPtrOutput) ActiveDirectory() AppServiceAuthSettingsActiveDirectoryPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *AppServiceAuthSettingsActiveDirectory {
+		if v == nil {
+			return nil
+		}
+		return v.ActiveDirectory
+	}).(AppServiceAuthSettingsActiveDirectoryPtrOutput)
+}
+
+// Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+func (o AppServiceAuthSettingsPtrOutput) AdditionalLoginParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalLoginParams
+	}).(pulumi.StringMapOutput)
+}
+
+// External URLs that can be redirected to as part of logging in or logging out of the app.
+func (o AppServiceAuthSettingsPtrOutput) AllowedExternalRedirectUrls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedExternalRedirectUrls
+	}).(pulumi.StringArrayOutput)
+}
+
+// The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+//
+// > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticatedClientAction` to work.
+func (o AppServiceAuthSettingsPtrOutput) DefaultProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultProvider
+	}).(pulumi.StringPtrOutput)
+}
+
+// Is Authentication enabled?
+func (o AppServiceAuthSettingsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A `facebook` block as defined below.
+func (o AppServiceAuthSettingsPtrOutput) Facebook() AppServiceAuthSettingsFacebookPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *AppServiceAuthSettingsFacebook {
+		if v == nil {
+			return nil
+		}
+		return v.Facebook
+	}).(AppServiceAuthSettingsFacebookPtrOutput)
+}
+
+// A `google` block as defined below.
+func (o AppServiceAuthSettingsPtrOutput) Google() AppServiceAuthSettingsGooglePtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *AppServiceAuthSettingsGoogle {
+		if v == nil {
+			return nil
+		}
+		return v.Google
+	}).(AppServiceAuthSettingsGooglePtrOutput)
+}
+
+// Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+func (o AppServiceAuthSettingsPtrOutput) Issuer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Issuer
+	}).(pulumi.StringPtrOutput)
+}
+
+// A `microsoft` block as defined below.
+func (o AppServiceAuthSettingsPtrOutput) Microsoft() AppServiceAuthSettingsMicrosoftPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *AppServiceAuthSettingsMicrosoft {
+		if v == nil {
+			return nil
+		}
+		return v.Microsoft
+	}).(AppServiceAuthSettingsMicrosoftPtrOutput)
+}
+
+// The runtime version of the Authentication/Authorization module.
+func (o AppServiceAuthSettingsPtrOutput) RuntimeVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RuntimeVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+func (o AppServiceAuthSettingsPtrOutput) TokenRefreshExtensionHours() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.TokenRefreshExtensionHours
+	}).(pulumi.Float64PtrOutput)
+}
+
+// If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+func (o AppServiceAuthSettingsPtrOutput) TokenStoreEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.TokenStoreEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A `twitter` block as defined below.
+func (o AppServiceAuthSettingsPtrOutput) Twitter() AppServiceAuthSettingsTwitterPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *AppServiceAuthSettingsTwitter {
+		if v == nil {
+			return nil
+		}
+		return v.Twitter
+	}).(AppServiceAuthSettingsTwitterPtrOutput)
+}
+
+// The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+func (o AppServiceAuthSettingsPtrOutput) UnauthenticatedClientAction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UnauthenticatedClientAction
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppServiceAuthSettingsActiveDirectory struct {
+	// Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+	AllowedAudiences []string `pulumi:"allowedAudiences"`
+	// The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+	ClientId string `pulumi:"clientId"`
+	// The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+	ClientSecret *string `pulumi:"clientSecret"`
+}
+
+// AppServiceAuthSettingsActiveDirectoryInput is an input type that accepts AppServiceAuthSettingsActiveDirectoryArgs and AppServiceAuthSettingsActiveDirectoryOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsActiveDirectoryInput` via:
+//
+//	AppServiceAuthSettingsActiveDirectoryArgs{...}
+type AppServiceAuthSettingsActiveDirectoryInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsActiveDirectoryOutput() AppServiceAuthSettingsActiveDirectoryOutput
+	ToAppServiceAuthSettingsActiveDirectoryOutputWithContext(context.Context) AppServiceAuthSettingsActiveDirectoryOutput
+}
+
+type AppServiceAuthSettingsActiveDirectoryArgs struct {
+	// Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
+	// The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+	ClientSecret pulumi.StringPtrInput `pulumi:"clientSecret"`
+}
+
+func (AppServiceAuthSettingsActiveDirectoryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettingsActiveDirectory)(nil)).Elem()
+}
+
+func (i AppServiceAuthSettingsActiveDirectoryArgs) ToAppServiceAuthSettingsActiveDirectoryOutput() AppServiceAuthSettingsActiveDirectoryOutput {
+	return i.ToAppServiceAuthSettingsActiveDirectoryOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsActiveDirectoryArgs) ToAppServiceAuthSettingsActiveDirectoryOutputWithContext(ctx context.Context) AppServiceAuthSettingsActiveDirectoryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsActiveDirectoryOutput)
+}
+
+func (i AppServiceAuthSettingsActiveDirectoryArgs) ToAppServiceAuthSettingsActiveDirectoryPtrOutput() AppServiceAuthSettingsActiveDirectoryPtrOutput {
+	return i.ToAppServiceAuthSettingsActiveDirectoryPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsActiveDirectoryArgs) ToAppServiceAuthSettingsActiveDirectoryPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsActiveDirectoryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsActiveDirectoryOutput).ToAppServiceAuthSettingsActiveDirectoryPtrOutputWithContext(ctx)
+}
+
+// AppServiceAuthSettingsActiveDirectoryPtrInput is an input type that accepts AppServiceAuthSettingsActiveDirectoryArgs, AppServiceAuthSettingsActiveDirectoryPtr and AppServiceAuthSettingsActiveDirectoryPtrOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsActiveDirectoryPtrInput` via:
+//
+//	        AppServiceAuthSettingsActiveDirectoryArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceAuthSettingsActiveDirectoryPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsActiveDirectoryPtrOutput() AppServiceAuthSettingsActiveDirectoryPtrOutput
+	ToAppServiceAuthSettingsActiveDirectoryPtrOutputWithContext(context.Context) AppServiceAuthSettingsActiveDirectoryPtrOutput
+}
+
+type appServiceAuthSettingsActiveDirectoryPtrType AppServiceAuthSettingsActiveDirectoryArgs
+
+func AppServiceAuthSettingsActiveDirectoryPtr(v *AppServiceAuthSettingsActiveDirectoryArgs) AppServiceAuthSettingsActiveDirectoryPtrInput {
+	return (*appServiceAuthSettingsActiveDirectoryPtrType)(v)
+}
+
+func (*appServiceAuthSettingsActiveDirectoryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettingsActiveDirectory)(nil)).Elem()
+}
+
+func (i *appServiceAuthSettingsActiveDirectoryPtrType) ToAppServiceAuthSettingsActiveDirectoryPtrOutput() AppServiceAuthSettingsActiveDirectoryPtrOutput {
+	return i.ToAppServiceAuthSettingsActiveDirectoryPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceAuthSettingsActiveDirectoryPtrType) ToAppServiceAuthSettingsActiveDirectoryPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsActiveDirectoryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsActiveDirectoryPtrOutput)
+}
+
+type AppServiceAuthSettingsActiveDirectoryOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsActiveDirectoryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettingsActiveDirectory)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsActiveDirectoryOutput) ToAppServiceAuthSettingsActiveDirectoryOutput() AppServiceAuthSettingsActiveDirectoryOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsActiveDirectoryOutput) ToAppServiceAuthSettingsActiveDirectoryOutputWithContext(ctx context.Context) AppServiceAuthSettingsActiveDirectoryOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsActiveDirectoryOutput) ToAppServiceAuthSettingsActiveDirectoryPtrOutput() AppServiceAuthSettingsActiveDirectoryPtrOutput {
+	return o.ToAppServiceAuthSettingsActiveDirectoryPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceAuthSettingsActiveDirectoryOutput) ToAppServiceAuthSettingsActiveDirectoryPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsActiveDirectoryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceAuthSettingsActiveDirectory) *AppServiceAuthSettingsActiveDirectory {
+		return &v
+	}).(AppServiceAuthSettingsActiveDirectoryPtrOutput)
+}
+
+// Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+func (o AppServiceAuthSettingsActiveDirectoryOutput) AllowedAudiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsActiveDirectory) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
+}
+
+// The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+func (o AppServiceAuthSettingsActiveDirectoryOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsActiveDirectory) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+func (o AppServiceAuthSettingsActiveDirectoryOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsActiveDirectory) *string { return v.ClientSecret }).(pulumi.StringPtrOutput)
+}
+
+type AppServiceAuthSettingsActiveDirectoryPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsActiveDirectoryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettingsActiveDirectory)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsActiveDirectoryPtrOutput) ToAppServiceAuthSettingsActiveDirectoryPtrOutput() AppServiceAuthSettingsActiveDirectoryPtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsActiveDirectoryPtrOutput) ToAppServiceAuthSettingsActiveDirectoryPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsActiveDirectoryPtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsActiveDirectoryPtrOutput) Elem() AppServiceAuthSettingsActiveDirectoryOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsActiveDirectory) AppServiceAuthSettingsActiveDirectory {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceAuthSettingsActiveDirectory
+		return ret
+	}).(AppServiceAuthSettingsActiveDirectoryOutput)
+}
+
+// Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+func (o AppServiceAuthSettingsActiveDirectoryPtrOutput) AllowedAudiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsActiveDirectory) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedAudiences
+	}).(pulumi.StringArrayOutput)
+}
+
+// The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+func (o AppServiceAuthSettingsActiveDirectoryPtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsActiveDirectory) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+func (o AppServiceAuthSettingsActiveDirectoryPtrOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsActiveDirectory) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppServiceAuthSettingsFacebook struct {
+	// The App ID of the Facebook app used for login
+	AppId string `pulumi:"appId"`
+	// The App Secret of the Facebook app used for Facebook login.
+	AppSecret string `pulumi:"appSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+	OauthScopes []string `pulumi:"oauthScopes"`
+}
+
+// AppServiceAuthSettingsFacebookInput is an input type that accepts AppServiceAuthSettingsFacebookArgs and AppServiceAuthSettingsFacebookOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsFacebookInput` via:
+//
+//	AppServiceAuthSettingsFacebookArgs{...}
+type AppServiceAuthSettingsFacebookInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsFacebookOutput() AppServiceAuthSettingsFacebookOutput
+	ToAppServiceAuthSettingsFacebookOutputWithContext(context.Context) AppServiceAuthSettingsFacebookOutput
+}
+
+type AppServiceAuthSettingsFacebookArgs struct {
+	// The App ID of the Facebook app used for login
+	AppId pulumi.StringInput `pulumi:"appId"`
+	// The App Secret of the Facebook app used for Facebook login.
+	AppSecret pulumi.StringInput `pulumi:"appSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
+}
+
+func (AppServiceAuthSettingsFacebookArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettingsFacebook)(nil)).Elem()
+}
+
+func (i AppServiceAuthSettingsFacebookArgs) ToAppServiceAuthSettingsFacebookOutput() AppServiceAuthSettingsFacebookOutput {
+	return i.ToAppServiceAuthSettingsFacebookOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsFacebookArgs) ToAppServiceAuthSettingsFacebookOutputWithContext(ctx context.Context) AppServiceAuthSettingsFacebookOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsFacebookOutput)
+}
+
+func (i AppServiceAuthSettingsFacebookArgs) ToAppServiceAuthSettingsFacebookPtrOutput() AppServiceAuthSettingsFacebookPtrOutput {
+	return i.ToAppServiceAuthSettingsFacebookPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsFacebookArgs) ToAppServiceAuthSettingsFacebookPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsFacebookPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsFacebookOutput).ToAppServiceAuthSettingsFacebookPtrOutputWithContext(ctx)
+}
+
+// AppServiceAuthSettingsFacebookPtrInput is an input type that accepts AppServiceAuthSettingsFacebookArgs, AppServiceAuthSettingsFacebookPtr and AppServiceAuthSettingsFacebookPtrOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsFacebookPtrInput` via:
+//
+//	        AppServiceAuthSettingsFacebookArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceAuthSettingsFacebookPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsFacebookPtrOutput() AppServiceAuthSettingsFacebookPtrOutput
+	ToAppServiceAuthSettingsFacebookPtrOutputWithContext(context.Context) AppServiceAuthSettingsFacebookPtrOutput
+}
+
+type appServiceAuthSettingsFacebookPtrType AppServiceAuthSettingsFacebookArgs
+
+func AppServiceAuthSettingsFacebookPtr(v *AppServiceAuthSettingsFacebookArgs) AppServiceAuthSettingsFacebookPtrInput {
+	return (*appServiceAuthSettingsFacebookPtrType)(v)
+}
+
+func (*appServiceAuthSettingsFacebookPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettingsFacebook)(nil)).Elem()
+}
+
+func (i *appServiceAuthSettingsFacebookPtrType) ToAppServiceAuthSettingsFacebookPtrOutput() AppServiceAuthSettingsFacebookPtrOutput {
+	return i.ToAppServiceAuthSettingsFacebookPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceAuthSettingsFacebookPtrType) ToAppServiceAuthSettingsFacebookPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsFacebookPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsFacebookPtrOutput)
+}
+
+type AppServiceAuthSettingsFacebookOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsFacebookOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettingsFacebook)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsFacebookOutput) ToAppServiceAuthSettingsFacebookOutput() AppServiceAuthSettingsFacebookOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsFacebookOutput) ToAppServiceAuthSettingsFacebookOutputWithContext(ctx context.Context) AppServiceAuthSettingsFacebookOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsFacebookOutput) ToAppServiceAuthSettingsFacebookPtrOutput() AppServiceAuthSettingsFacebookPtrOutput {
+	return o.ToAppServiceAuthSettingsFacebookPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceAuthSettingsFacebookOutput) ToAppServiceAuthSettingsFacebookPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsFacebookPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceAuthSettingsFacebook) *AppServiceAuthSettingsFacebook {
+		return &v
+	}).(AppServiceAuthSettingsFacebookPtrOutput)
+}
+
+// The App ID of the Facebook app used for login
+func (o AppServiceAuthSettingsFacebookOutput) AppId() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsFacebook) string { return v.AppId }).(pulumi.StringOutput)
+}
+
+// The App Secret of the Facebook app used for Facebook login.
+func (o AppServiceAuthSettingsFacebookOutput) AppSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsFacebook) string { return v.AppSecret }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+func (o AppServiceAuthSettingsFacebookOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsFacebook) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
+}
+
+type AppServiceAuthSettingsFacebookPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsFacebookPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettingsFacebook)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsFacebookPtrOutput) ToAppServiceAuthSettingsFacebookPtrOutput() AppServiceAuthSettingsFacebookPtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsFacebookPtrOutput) ToAppServiceAuthSettingsFacebookPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsFacebookPtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsFacebookPtrOutput) Elem() AppServiceAuthSettingsFacebookOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsFacebook) AppServiceAuthSettingsFacebook {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceAuthSettingsFacebook
+		return ret
+	}).(AppServiceAuthSettingsFacebookOutput)
+}
+
+// The App ID of the Facebook app used for login
+func (o AppServiceAuthSettingsFacebookPtrOutput) AppId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsFacebook) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AppId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The App Secret of the Facebook app used for Facebook login.
+func (o AppServiceAuthSettingsFacebookPtrOutput) AppSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsFacebook) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AppSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+func (o AppServiceAuthSettingsFacebookPtrOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsFacebook) []string {
+		if v == nil {
+			return nil
+		}
+		return v.OauthScopes
+	}).(pulumi.StringArrayOutput)
+}
+
+type AppServiceAuthSettingsGoogle struct {
+	// The OpenID Connect Client ID for the Google web application.
+	ClientId string `pulumi:"clientId"`
+	// The client secret associated with the Google web application.
+	ClientSecret string `pulumi:"clientSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+	OauthScopes []string `pulumi:"oauthScopes"`
+}
+
+// AppServiceAuthSettingsGoogleInput is an input type that accepts AppServiceAuthSettingsGoogleArgs and AppServiceAuthSettingsGoogleOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsGoogleInput` via:
+//
+//	AppServiceAuthSettingsGoogleArgs{...}
+type AppServiceAuthSettingsGoogleInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsGoogleOutput() AppServiceAuthSettingsGoogleOutput
+	ToAppServiceAuthSettingsGoogleOutputWithContext(context.Context) AppServiceAuthSettingsGoogleOutput
+}
+
+type AppServiceAuthSettingsGoogleArgs struct {
+	// The OpenID Connect Client ID for the Google web application.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The client secret associated with the Google web application.
+	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
+}
+
+func (AppServiceAuthSettingsGoogleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettingsGoogle)(nil)).Elem()
+}
+
+func (i AppServiceAuthSettingsGoogleArgs) ToAppServiceAuthSettingsGoogleOutput() AppServiceAuthSettingsGoogleOutput {
+	return i.ToAppServiceAuthSettingsGoogleOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsGoogleArgs) ToAppServiceAuthSettingsGoogleOutputWithContext(ctx context.Context) AppServiceAuthSettingsGoogleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsGoogleOutput)
+}
+
+func (i AppServiceAuthSettingsGoogleArgs) ToAppServiceAuthSettingsGooglePtrOutput() AppServiceAuthSettingsGooglePtrOutput {
+	return i.ToAppServiceAuthSettingsGooglePtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsGoogleArgs) ToAppServiceAuthSettingsGooglePtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsGooglePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsGoogleOutput).ToAppServiceAuthSettingsGooglePtrOutputWithContext(ctx)
+}
+
+// AppServiceAuthSettingsGooglePtrInput is an input type that accepts AppServiceAuthSettingsGoogleArgs, AppServiceAuthSettingsGooglePtr and AppServiceAuthSettingsGooglePtrOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsGooglePtrInput` via:
+//
+//	        AppServiceAuthSettingsGoogleArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceAuthSettingsGooglePtrInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsGooglePtrOutput() AppServiceAuthSettingsGooglePtrOutput
+	ToAppServiceAuthSettingsGooglePtrOutputWithContext(context.Context) AppServiceAuthSettingsGooglePtrOutput
+}
+
+type appServiceAuthSettingsGooglePtrType AppServiceAuthSettingsGoogleArgs
+
+func AppServiceAuthSettingsGooglePtr(v *AppServiceAuthSettingsGoogleArgs) AppServiceAuthSettingsGooglePtrInput {
+	return (*appServiceAuthSettingsGooglePtrType)(v)
+}
+
+func (*appServiceAuthSettingsGooglePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettingsGoogle)(nil)).Elem()
+}
+
+func (i *appServiceAuthSettingsGooglePtrType) ToAppServiceAuthSettingsGooglePtrOutput() AppServiceAuthSettingsGooglePtrOutput {
+	return i.ToAppServiceAuthSettingsGooglePtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceAuthSettingsGooglePtrType) ToAppServiceAuthSettingsGooglePtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsGooglePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsGooglePtrOutput)
+}
+
+type AppServiceAuthSettingsGoogleOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsGoogleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettingsGoogle)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsGoogleOutput) ToAppServiceAuthSettingsGoogleOutput() AppServiceAuthSettingsGoogleOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsGoogleOutput) ToAppServiceAuthSettingsGoogleOutputWithContext(ctx context.Context) AppServiceAuthSettingsGoogleOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsGoogleOutput) ToAppServiceAuthSettingsGooglePtrOutput() AppServiceAuthSettingsGooglePtrOutput {
+	return o.ToAppServiceAuthSettingsGooglePtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceAuthSettingsGoogleOutput) ToAppServiceAuthSettingsGooglePtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsGooglePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceAuthSettingsGoogle) *AppServiceAuthSettingsGoogle {
+		return &v
+	}).(AppServiceAuthSettingsGooglePtrOutput)
+}
+
+// The OpenID Connect Client ID for the Google web application.
+func (o AppServiceAuthSettingsGoogleOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsGoogle) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The client secret associated with the Google web application.
+func (o AppServiceAuthSettingsGoogleOutput) ClientSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsGoogle) string { return v.ClientSecret }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+func (o AppServiceAuthSettingsGoogleOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsGoogle) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
+}
+
+type AppServiceAuthSettingsGooglePtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsGooglePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettingsGoogle)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsGooglePtrOutput) ToAppServiceAuthSettingsGooglePtrOutput() AppServiceAuthSettingsGooglePtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsGooglePtrOutput) ToAppServiceAuthSettingsGooglePtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsGooglePtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsGooglePtrOutput) Elem() AppServiceAuthSettingsGoogleOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsGoogle) AppServiceAuthSettingsGoogle {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceAuthSettingsGoogle
+		return ret
+	}).(AppServiceAuthSettingsGoogleOutput)
+}
+
+// The OpenID Connect Client ID for the Google web application.
+func (o AppServiceAuthSettingsGooglePtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsGoogle) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The client secret associated with the Google web application.
+func (o AppServiceAuthSettingsGooglePtrOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsGoogle) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+func (o AppServiceAuthSettingsGooglePtrOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsGoogle) []string {
+		if v == nil {
+			return nil
+		}
+		return v.OauthScopes
+	}).(pulumi.StringArrayOutput)
+}
+
+type AppServiceAuthSettingsMicrosoft struct {
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecret string `pulumi:"clientSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+	OauthScopes []string `pulumi:"oauthScopes"`
+}
+
+// AppServiceAuthSettingsMicrosoftInput is an input type that accepts AppServiceAuthSettingsMicrosoftArgs and AppServiceAuthSettingsMicrosoftOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsMicrosoftInput` via:
+//
+//	AppServiceAuthSettingsMicrosoftArgs{...}
+type AppServiceAuthSettingsMicrosoftInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsMicrosoftOutput() AppServiceAuthSettingsMicrosoftOutput
+	ToAppServiceAuthSettingsMicrosoftOutputWithContext(context.Context) AppServiceAuthSettingsMicrosoftOutput
+}
+
+type AppServiceAuthSettingsMicrosoftArgs struct {
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
+}
+
+func (AppServiceAuthSettingsMicrosoftArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettingsMicrosoft)(nil)).Elem()
+}
+
+func (i AppServiceAuthSettingsMicrosoftArgs) ToAppServiceAuthSettingsMicrosoftOutput() AppServiceAuthSettingsMicrosoftOutput {
+	return i.ToAppServiceAuthSettingsMicrosoftOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsMicrosoftArgs) ToAppServiceAuthSettingsMicrosoftOutputWithContext(ctx context.Context) AppServiceAuthSettingsMicrosoftOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsMicrosoftOutput)
+}
+
+func (i AppServiceAuthSettingsMicrosoftArgs) ToAppServiceAuthSettingsMicrosoftPtrOutput() AppServiceAuthSettingsMicrosoftPtrOutput {
+	return i.ToAppServiceAuthSettingsMicrosoftPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsMicrosoftArgs) ToAppServiceAuthSettingsMicrosoftPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsMicrosoftPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsMicrosoftOutput).ToAppServiceAuthSettingsMicrosoftPtrOutputWithContext(ctx)
+}
+
+// AppServiceAuthSettingsMicrosoftPtrInput is an input type that accepts AppServiceAuthSettingsMicrosoftArgs, AppServiceAuthSettingsMicrosoftPtr and AppServiceAuthSettingsMicrosoftPtrOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsMicrosoftPtrInput` via:
+//
+//	        AppServiceAuthSettingsMicrosoftArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceAuthSettingsMicrosoftPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsMicrosoftPtrOutput() AppServiceAuthSettingsMicrosoftPtrOutput
+	ToAppServiceAuthSettingsMicrosoftPtrOutputWithContext(context.Context) AppServiceAuthSettingsMicrosoftPtrOutput
+}
+
+type appServiceAuthSettingsMicrosoftPtrType AppServiceAuthSettingsMicrosoftArgs
+
+func AppServiceAuthSettingsMicrosoftPtr(v *AppServiceAuthSettingsMicrosoftArgs) AppServiceAuthSettingsMicrosoftPtrInput {
+	return (*appServiceAuthSettingsMicrosoftPtrType)(v)
+}
+
+func (*appServiceAuthSettingsMicrosoftPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettingsMicrosoft)(nil)).Elem()
+}
+
+func (i *appServiceAuthSettingsMicrosoftPtrType) ToAppServiceAuthSettingsMicrosoftPtrOutput() AppServiceAuthSettingsMicrosoftPtrOutput {
+	return i.ToAppServiceAuthSettingsMicrosoftPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceAuthSettingsMicrosoftPtrType) ToAppServiceAuthSettingsMicrosoftPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsMicrosoftPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsMicrosoftPtrOutput)
+}
+
+type AppServiceAuthSettingsMicrosoftOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsMicrosoftOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettingsMicrosoft)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsMicrosoftOutput) ToAppServiceAuthSettingsMicrosoftOutput() AppServiceAuthSettingsMicrosoftOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsMicrosoftOutput) ToAppServiceAuthSettingsMicrosoftOutputWithContext(ctx context.Context) AppServiceAuthSettingsMicrosoftOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsMicrosoftOutput) ToAppServiceAuthSettingsMicrosoftPtrOutput() AppServiceAuthSettingsMicrosoftPtrOutput {
+	return o.ToAppServiceAuthSettingsMicrosoftPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceAuthSettingsMicrosoftOutput) ToAppServiceAuthSettingsMicrosoftPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsMicrosoftPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceAuthSettingsMicrosoft) *AppServiceAuthSettingsMicrosoft {
+		return &v
+	}).(AppServiceAuthSettingsMicrosoftPtrOutput)
+}
+
+// The OAuth 2.0 client ID that was created for the app used for authentication.
+func (o AppServiceAuthSettingsMicrosoftOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsMicrosoft) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client secret that was created for the app used for authentication.
+func (o AppServiceAuthSettingsMicrosoftOutput) ClientSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsMicrosoft) string { return v.ClientSecret }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+func (o AppServiceAuthSettingsMicrosoftOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsMicrosoft) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
+}
+
+type AppServiceAuthSettingsMicrosoftPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsMicrosoftPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettingsMicrosoft)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsMicrosoftPtrOutput) ToAppServiceAuthSettingsMicrosoftPtrOutput() AppServiceAuthSettingsMicrosoftPtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsMicrosoftPtrOutput) ToAppServiceAuthSettingsMicrosoftPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsMicrosoftPtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsMicrosoftPtrOutput) Elem() AppServiceAuthSettingsMicrosoftOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsMicrosoft) AppServiceAuthSettingsMicrosoft {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceAuthSettingsMicrosoft
+		return ret
+	}).(AppServiceAuthSettingsMicrosoftOutput)
+}
+
+// The OAuth 2.0 client ID that was created for the app used for authentication.
+func (o AppServiceAuthSettingsMicrosoftPtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsMicrosoft) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 client secret that was created for the app used for authentication.
+func (o AppServiceAuthSettingsMicrosoftPtrOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsMicrosoft) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+func (o AppServiceAuthSettingsMicrosoftPtrOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsMicrosoft) []string {
+		if v == nil {
+			return nil
+		}
+		return v.OauthScopes
+	}).(pulumi.StringArrayOutput)
+}
+
+type AppServiceAuthSettingsTwitter struct {
+	// The consumer key of the Twitter app used for login
+	ConsumerKey string `pulumi:"consumerKey"`
+	// The consumer secret of the Twitter app used for login.
+	ConsumerSecret string `pulumi:"consumerSecret"`
+}
+
+// AppServiceAuthSettingsTwitterInput is an input type that accepts AppServiceAuthSettingsTwitterArgs and AppServiceAuthSettingsTwitterOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsTwitterInput` via:
+//
+//	AppServiceAuthSettingsTwitterArgs{...}
+type AppServiceAuthSettingsTwitterInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsTwitterOutput() AppServiceAuthSettingsTwitterOutput
+	ToAppServiceAuthSettingsTwitterOutputWithContext(context.Context) AppServiceAuthSettingsTwitterOutput
+}
+
+type AppServiceAuthSettingsTwitterArgs struct {
+	// The consumer key of the Twitter app used for login
+	ConsumerKey pulumi.StringInput `pulumi:"consumerKey"`
+	// The consumer secret of the Twitter app used for login.
+	ConsumerSecret pulumi.StringInput `pulumi:"consumerSecret"`
+}
+
+func (AppServiceAuthSettingsTwitterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettingsTwitter)(nil)).Elem()
+}
+
+func (i AppServiceAuthSettingsTwitterArgs) ToAppServiceAuthSettingsTwitterOutput() AppServiceAuthSettingsTwitterOutput {
+	return i.ToAppServiceAuthSettingsTwitterOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsTwitterArgs) ToAppServiceAuthSettingsTwitterOutputWithContext(ctx context.Context) AppServiceAuthSettingsTwitterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsTwitterOutput)
+}
+
+func (i AppServiceAuthSettingsTwitterArgs) ToAppServiceAuthSettingsTwitterPtrOutput() AppServiceAuthSettingsTwitterPtrOutput {
+	return i.ToAppServiceAuthSettingsTwitterPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceAuthSettingsTwitterArgs) ToAppServiceAuthSettingsTwitterPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsTwitterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsTwitterOutput).ToAppServiceAuthSettingsTwitterPtrOutputWithContext(ctx)
+}
+
+// AppServiceAuthSettingsTwitterPtrInput is an input type that accepts AppServiceAuthSettingsTwitterArgs, AppServiceAuthSettingsTwitterPtr and AppServiceAuthSettingsTwitterPtrOutput values.
+// You can construct a concrete instance of `AppServiceAuthSettingsTwitterPtrInput` via:
+//
+//	        AppServiceAuthSettingsTwitterArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceAuthSettingsTwitterPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceAuthSettingsTwitterPtrOutput() AppServiceAuthSettingsTwitterPtrOutput
+	ToAppServiceAuthSettingsTwitterPtrOutputWithContext(context.Context) AppServiceAuthSettingsTwitterPtrOutput
+}
+
+type appServiceAuthSettingsTwitterPtrType AppServiceAuthSettingsTwitterArgs
+
+func AppServiceAuthSettingsTwitterPtr(v *AppServiceAuthSettingsTwitterArgs) AppServiceAuthSettingsTwitterPtrInput {
+	return (*appServiceAuthSettingsTwitterPtrType)(v)
+}
+
+func (*appServiceAuthSettingsTwitterPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettingsTwitter)(nil)).Elem()
+}
+
+func (i *appServiceAuthSettingsTwitterPtrType) ToAppServiceAuthSettingsTwitterPtrOutput() AppServiceAuthSettingsTwitterPtrOutput {
+	return i.ToAppServiceAuthSettingsTwitterPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceAuthSettingsTwitterPtrType) ToAppServiceAuthSettingsTwitterPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsTwitterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceAuthSettingsTwitterPtrOutput)
+}
+
+type AppServiceAuthSettingsTwitterOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsTwitterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceAuthSettingsTwitter)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsTwitterOutput) ToAppServiceAuthSettingsTwitterOutput() AppServiceAuthSettingsTwitterOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsTwitterOutput) ToAppServiceAuthSettingsTwitterOutputWithContext(ctx context.Context) AppServiceAuthSettingsTwitterOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsTwitterOutput) ToAppServiceAuthSettingsTwitterPtrOutput() AppServiceAuthSettingsTwitterPtrOutput {
+	return o.ToAppServiceAuthSettingsTwitterPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceAuthSettingsTwitterOutput) ToAppServiceAuthSettingsTwitterPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsTwitterPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceAuthSettingsTwitter) *AppServiceAuthSettingsTwitter {
+		return &v
+	}).(AppServiceAuthSettingsTwitterPtrOutput)
+}
+
+// The consumer key of the Twitter app used for login
+func (o AppServiceAuthSettingsTwitterOutput) ConsumerKey() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsTwitter) string { return v.ConsumerKey }).(pulumi.StringOutput)
+}
+
+// The consumer secret of the Twitter app used for login.
+func (o AppServiceAuthSettingsTwitterOutput) ConsumerSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceAuthSettingsTwitter) string { return v.ConsumerSecret }).(pulumi.StringOutput)
+}
+
+type AppServiceAuthSettingsTwitterPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceAuthSettingsTwitterPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceAuthSettingsTwitter)(nil)).Elem()
+}
+
+func (o AppServiceAuthSettingsTwitterPtrOutput) ToAppServiceAuthSettingsTwitterPtrOutput() AppServiceAuthSettingsTwitterPtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsTwitterPtrOutput) ToAppServiceAuthSettingsTwitterPtrOutputWithContext(ctx context.Context) AppServiceAuthSettingsTwitterPtrOutput {
+	return o
+}
+
+func (o AppServiceAuthSettingsTwitterPtrOutput) Elem() AppServiceAuthSettingsTwitterOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsTwitter) AppServiceAuthSettingsTwitter {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceAuthSettingsTwitter
+		return ret
+	}).(AppServiceAuthSettingsTwitterOutput)
+}
+
+// The consumer key of the Twitter app used for login
+func (o AppServiceAuthSettingsTwitterPtrOutput) ConsumerKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsTwitter) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ConsumerKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// The consumer secret of the Twitter app used for login.
+func (o AppServiceAuthSettingsTwitterPtrOutput) ConsumerSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceAuthSettingsTwitter) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ConsumerSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppServiceBackup struct {
+	// Is this Backup enabled? Defaults to `true`.
+	Enabled *bool `pulumi:"enabled"`
+	// Specifies the name for this Backup.
+	Name string `pulumi:"name"`
+	// A `schedule` block as defined below.
+	Schedule AppServiceBackupSchedule `pulumi:"schedule"`
+	// The SAS URL to a Storage Container where Backups should be saved.
+	StorageAccountUrl string `pulumi:"storageAccountUrl"`
+}
+
+// AppServiceBackupInput is an input type that accepts AppServiceBackupArgs and AppServiceBackupOutput values.
+// You can construct a concrete instance of `AppServiceBackupInput` via:
+//
+//	AppServiceBackupArgs{...}
+type AppServiceBackupInput interface {
+	pulumi.Input
+
+	ToAppServiceBackupOutput() AppServiceBackupOutput
+	ToAppServiceBackupOutputWithContext(context.Context) AppServiceBackupOutput
+}
+
+type AppServiceBackupArgs struct {
+	// Is this Backup enabled? Defaults to `true`.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Specifies the name for this Backup.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A `schedule` block as defined below.
+	Schedule AppServiceBackupScheduleInput `pulumi:"schedule"`
+	// The SAS URL to a Storage Container where Backups should be saved.
+	StorageAccountUrl pulumi.StringInput `pulumi:"storageAccountUrl"`
+}
+
+func (AppServiceBackupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceBackup)(nil)).Elem()
+}
+
+func (i AppServiceBackupArgs) ToAppServiceBackupOutput() AppServiceBackupOutput {
+	return i.ToAppServiceBackupOutputWithContext(context.Background())
+}
+
+func (i AppServiceBackupArgs) ToAppServiceBackupOutputWithContext(ctx context.Context) AppServiceBackupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceBackupOutput)
+}
+
+func (i AppServiceBackupArgs) ToAppServiceBackupPtrOutput() AppServiceBackupPtrOutput {
+	return i.ToAppServiceBackupPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceBackupArgs) ToAppServiceBackupPtrOutputWithContext(ctx context.Context) AppServiceBackupPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceBackupOutput).ToAppServiceBackupPtrOutputWithContext(ctx)
+}
+
+// AppServiceBackupPtrInput is an input type that accepts AppServiceBackupArgs, AppServiceBackupPtr and AppServiceBackupPtrOutput values.
+// You can construct a concrete instance of `AppServiceBackupPtrInput` via:
+//
+//	        AppServiceBackupArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceBackupPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceBackupPtrOutput() AppServiceBackupPtrOutput
+	ToAppServiceBackupPtrOutputWithContext(context.Context) AppServiceBackupPtrOutput
+}
+
+type appServiceBackupPtrType AppServiceBackupArgs
+
+func AppServiceBackupPtr(v *AppServiceBackupArgs) AppServiceBackupPtrInput {
+	return (*appServiceBackupPtrType)(v)
+}
+
+func (*appServiceBackupPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceBackup)(nil)).Elem()
+}
+
+func (i *appServiceBackupPtrType) ToAppServiceBackupPtrOutput() AppServiceBackupPtrOutput {
+	return i.ToAppServiceBackupPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceBackupPtrType) ToAppServiceBackupPtrOutputWithContext(ctx context.Context) AppServiceBackupPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceBackupPtrOutput)
+}
+
+type AppServiceBackupOutput struct{ *pulumi.OutputState }
+
+func (AppServiceBackupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceBackup)(nil)).Elem()
+}
+
+func (o AppServiceBackupOutput) ToAppServiceBackupOutput() AppServiceBackupOutput {
+	return o
+}
+
+func (o AppServiceBackupOutput) ToAppServiceBackupOutputWithContext(ctx context.Context) AppServiceBackupOutput {
+	return o
+}
+
+func (o AppServiceBackupOutput) ToAppServiceBackupPtrOutput() AppServiceBackupPtrOutput {
+	return o.ToAppServiceBackupPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceBackupOutput) ToAppServiceBackupPtrOutputWithContext(ctx context.Context) AppServiceBackupPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceBackup) *AppServiceBackup {
+		return &v
+	}).(AppServiceBackupPtrOutput)
+}
+
+// Is this Backup enabled? Defaults to `true`.
+func (o AppServiceBackupOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceBackup) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Specifies the name for this Backup.
+func (o AppServiceBackupOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceBackup) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A `schedule` block as defined below.
+func (o AppServiceBackupOutput) Schedule() AppServiceBackupScheduleOutput {
+	return o.ApplyT(func(v AppServiceBackup) AppServiceBackupSchedule { return v.Schedule }).(AppServiceBackupScheduleOutput)
+}
+
+// The SAS URL to a Storage Container where Backups should be saved.
+func (o AppServiceBackupOutput) StorageAccountUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceBackup) string { return v.StorageAccountUrl }).(pulumi.StringOutput)
+}
+
+type AppServiceBackupPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceBackupPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceBackup)(nil)).Elem()
+}
+
+func (o AppServiceBackupPtrOutput) ToAppServiceBackupPtrOutput() AppServiceBackupPtrOutput {
+	return o
+}
+
+func (o AppServiceBackupPtrOutput) ToAppServiceBackupPtrOutputWithContext(ctx context.Context) AppServiceBackupPtrOutput {
+	return o
+}
+
+func (o AppServiceBackupPtrOutput) Elem() AppServiceBackupOutput {
+	return o.ApplyT(func(v *AppServiceBackup) AppServiceBackup {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceBackup
+		return ret
+	}).(AppServiceBackupOutput)
+}
+
+// Is this Backup enabled? Defaults to `true`.
+func (o AppServiceBackupPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceBackup) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Specifies the name for this Backup.
+func (o AppServiceBackupPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceBackup) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// A `schedule` block as defined below.
+func (o AppServiceBackupPtrOutput) Schedule() AppServiceBackupSchedulePtrOutput {
+	return o.ApplyT(func(v *AppServiceBackup) *AppServiceBackupSchedule {
+		if v == nil {
+			return nil
+		}
+		return &v.Schedule
+	}).(AppServiceBackupSchedulePtrOutput)
+}
+
+// The SAS URL to a Storage Container where Backups should be saved.
+func (o AppServiceBackupPtrOutput) StorageAccountUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceBackup) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.StorageAccountUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppServiceBackupSchedule struct {
+	// Sets how often the backup should be executed.
+	FrequencyInterval int `pulumi:"frequencyInterval"`
+	// Sets the unit of time for how often the backup should be executed. Possible values are `Day` or `Hour`.
+	FrequencyUnit string `pulumi:"frequencyUnit"`
+	// Should at least one backup always be kept in the Storage Account by the Retention Policy, regardless of how old it is?
+	KeepAtLeastOneBackup *bool `pulumi:"keepAtLeastOneBackup"`
+	// Specifies the number of days after which Backups should be deleted. Defaults to `30`.
+	RetentionPeriodInDays *int `pulumi:"retentionPeriodInDays"`
+	// Sets when the schedule should start working.
+	StartTime *string `pulumi:"startTime"`
+}
+
+// AppServiceBackupScheduleInput is an input type that accepts AppServiceBackupScheduleArgs and AppServiceBackupScheduleOutput values.
+// You can construct a concrete instance of `AppServiceBackupScheduleInput` via:
+//
+//	AppServiceBackupScheduleArgs{...}
+type AppServiceBackupScheduleInput interface {
+	pulumi.Input
+
+	ToAppServiceBackupScheduleOutput() AppServiceBackupScheduleOutput
+	ToAppServiceBackupScheduleOutputWithContext(context.Context) AppServiceBackupScheduleOutput
+}
+
+type AppServiceBackupScheduleArgs struct {
+	// Sets how often the backup should be executed.
+	FrequencyInterval pulumi.IntInput `pulumi:"frequencyInterval"`
+	// Sets the unit of time for how often the backup should be executed. Possible values are `Day` or `Hour`.
+	FrequencyUnit pulumi.StringInput `pulumi:"frequencyUnit"`
+	// Should at least one backup always be kept in the Storage Account by the Retention Policy, regardless of how old it is?
+	KeepAtLeastOneBackup pulumi.BoolPtrInput `pulumi:"keepAtLeastOneBackup"`
+	// Specifies the number of days after which Backups should be deleted. Defaults to `30`.
+	RetentionPeriodInDays pulumi.IntPtrInput `pulumi:"retentionPeriodInDays"`
+	// Sets when the schedule should start working.
+	StartTime pulumi.StringPtrInput `pulumi:"startTime"`
+}
+
+func (AppServiceBackupScheduleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceBackupSchedule)(nil)).Elem()
+}
+
+func (i AppServiceBackupScheduleArgs) ToAppServiceBackupScheduleOutput() AppServiceBackupScheduleOutput {
+	return i.ToAppServiceBackupScheduleOutputWithContext(context.Background())
+}
+
+func (i AppServiceBackupScheduleArgs) ToAppServiceBackupScheduleOutputWithContext(ctx context.Context) AppServiceBackupScheduleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceBackupScheduleOutput)
+}
+
+func (i AppServiceBackupScheduleArgs) ToAppServiceBackupSchedulePtrOutput() AppServiceBackupSchedulePtrOutput {
+	return i.ToAppServiceBackupSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceBackupScheduleArgs) ToAppServiceBackupSchedulePtrOutputWithContext(ctx context.Context) AppServiceBackupSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceBackupScheduleOutput).ToAppServiceBackupSchedulePtrOutputWithContext(ctx)
+}
+
+// AppServiceBackupSchedulePtrInput is an input type that accepts AppServiceBackupScheduleArgs, AppServiceBackupSchedulePtr and AppServiceBackupSchedulePtrOutput values.
+// You can construct a concrete instance of `AppServiceBackupSchedulePtrInput` via:
+//
+//	        AppServiceBackupScheduleArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceBackupSchedulePtrInput interface {
+	pulumi.Input
+
+	ToAppServiceBackupSchedulePtrOutput() AppServiceBackupSchedulePtrOutput
+	ToAppServiceBackupSchedulePtrOutputWithContext(context.Context) AppServiceBackupSchedulePtrOutput
+}
+
+type appServiceBackupSchedulePtrType AppServiceBackupScheduleArgs
+
+func AppServiceBackupSchedulePtr(v *AppServiceBackupScheduleArgs) AppServiceBackupSchedulePtrInput {
+	return (*appServiceBackupSchedulePtrType)(v)
+}
+
+func (*appServiceBackupSchedulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceBackupSchedule)(nil)).Elem()
+}
+
+func (i *appServiceBackupSchedulePtrType) ToAppServiceBackupSchedulePtrOutput() AppServiceBackupSchedulePtrOutput {
+	return i.ToAppServiceBackupSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceBackupSchedulePtrType) ToAppServiceBackupSchedulePtrOutputWithContext(ctx context.Context) AppServiceBackupSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceBackupSchedulePtrOutput)
+}
+
+type AppServiceBackupScheduleOutput struct{ *pulumi.OutputState }
+
+func (AppServiceBackupScheduleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceBackupSchedule)(nil)).Elem()
+}
+
+func (o AppServiceBackupScheduleOutput) ToAppServiceBackupScheduleOutput() AppServiceBackupScheduleOutput {
+	return o
+}
+
+func (o AppServiceBackupScheduleOutput) ToAppServiceBackupScheduleOutputWithContext(ctx context.Context) AppServiceBackupScheduleOutput {
+	return o
+}
+
+func (o AppServiceBackupScheduleOutput) ToAppServiceBackupSchedulePtrOutput() AppServiceBackupSchedulePtrOutput {
+	return o.ToAppServiceBackupSchedulePtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceBackupScheduleOutput) ToAppServiceBackupSchedulePtrOutputWithContext(ctx context.Context) AppServiceBackupSchedulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceBackupSchedule) *AppServiceBackupSchedule {
+		return &v
+	}).(AppServiceBackupSchedulePtrOutput)
+}
+
+// Sets how often the backup should be executed.
+func (o AppServiceBackupScheduleOutput) FrequencyInterval() pulumi.IntOutput {
+	return o.ApplyT(func(v AppServiceBackupSchedule) int { return v.FrequencyInterval }).(pulumi.IntOutput)
+}
+
+// Sets the unit of time for how often the backup should be executed. Possible values are `Day` or `Hour`.
+func (o AppServiceBackupScheduleOutput) FrequencyUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceBackupSchedule) string { return v.FrequencyUnit }).(pulumi.StringOutput)
+}
+
+// Should at least one backup always be kept in the Storage Account by the Retention Policy, regardless of how old it is?
+func (o AppServiceBackupScheduleOutput) KeepAtLeastOneBackup() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceBackupSchedule) *bool { return v.KeepAtLeastOneBackup }).(pulumi.BoolPtrOutput)
+}
+
+// Specifies the number of days after which Backups should be deleted. Defaults to `30`.
+func (o AppServiceBackupScheduleOutput) RetentionPeriodInDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppServiceBackupSchedule) *int { return v.RetentionPeriodInDays }).(pulumi.IntPtrOutput)
+}
+
+// Sets when the schedule should start working.
+func (o AppServiceBackupScheduleOutput) StartTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceBackupSchedule) *string { return v.StartTime }).(pulumi.StringPtrOutput)
+}
+
+type AppServiceBackupSchedulePtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceBackupSchedulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceBackupSchedule)(nil)).Elem()
+}
+
+func (o AppServiceBackupSchedulePtrOutput) ToAppServiceBackupSchedulePtrOutput() AppServiceBackupSchedulePtrOutput {
+	return o
+}
+
+func (o AppServiceBackupSchedulePtrOutput) ToAppServiceBackupSchedulePtrOutputWithContext(ctx context.Context) AppServiceBackupSchedulePtrOutput {
+	return o
+}
+
+func (o AppServiceBackupSchedulePtrOutput) Elem() AppServiceBackupScheduleOutput {
+	return o.ApplyT(func(v *AppServiceBackupSchedule) AppServiceBackupSchedule {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceBackupSchedule
+		return ret
+	}).(AppServiceBackupScheduleOutput)
+}
+
+// Sets how often the backup should be executed.
+func (o AppServiceBackupSchedulePtrOutput) FrequencyInterval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppServiceBackupSchedule) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.FrequencyInterval
+	}).(pulumi.IntPtrOutput)
+}
+
+// Sets the unit of time for how often the backup should be executed. Possible values are `Day` or `Hour`.
+func (o AppServiceBackupSchedulePtrOutput) FrequencyUnit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceBackupSchedule) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.FrequencyUnit
+	}).(pulumi.StringPtrOutput)
+}
+
+// Should at least one backup always be kept in the Storage Account by the Retention Policy, regardless of how old it is?
+func (o AppServiceBackupSchedulePtrOutput) KeepAtLeastOneBackup() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceBackupSchedule) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.KeepAtLeastOneBackup
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Specifies the number of days after which Backups should be deleted. Defaults to `30`.
+func (o AppServiceBackupSchedulePtrOutput) RetentionPeriodInDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppServiceBackupSchedule) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RetentionPeriodInDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// Sets when the schedule should start working.
+func (o AppServiceBackupSchedulePtrOutput) StartTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceBackupSchedule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StartTime
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppServiceConnectionString struct {
+	// The name of the Connection String.
+	Name string `pulumi:"name"`
+	// The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+	Type string `pulumi:"type"`
+	// The value for the Connection String.
+	Value string `pulumi:"value"`
+}
+
+// AppServiceConnectionStringInput is an input type that accepts AppServiceConnectionStringArgs and AppServiceConnectionStringOutput values.
+// You can construct a concrete instance of `AppServiceConnectionStringInput` via:
+//
+//	AppServiceConnectionStringArgs{...}
+type AppServiceConnectionStringInput interface {
+	pulumi.Input
+
+	ToAppServiceConnectionStringOutput() AppServiceConnectionStringOutput
+	ToAppServiceConnectionStringOutputWithContext(context.Context) AppServiceConnectionStringOutput
+}
+
+type AppServiceConnectionStringArgs struct {
+	// The name of the Connection String.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The value for the Connection String.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (AppServiceConnectionStringArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceConnectionString)(nil)).Elem()
+}
+
+func (i AppServiceConnectionStringArgs) ToAppServiceConnectionStringOutput() AppServiceConnectionStringOutput {
+	return i.ToAppServiceConnectionStringOutputWithContext(context.Background())
+}
+
+func (i AppServiceConnectionStringArgs) ToAppServiceConnectionStringOutputWithContext(ctx context.Context) AppServiceConnectionStringOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceConnectionStringOutput)
+}
+
+// AppServiceConnectionStringArrayInput is an input type that accepts AppServiceConnectionStringArray and AppServiceConnectionStringArrayOutput values.
+// You can construct a concrete instance of `AppServiceConnectionStringArrayInput` via:
+//
+//	AppServiceConnectionStringArray{ AppServiceConnectionStringArgs{...} }
+type AppServiceConnectionStringArrayInput interface {
+	pulumi.Input
+
+	ToAppServiceConnectionStringArrayOutput() AppServiceConnectionStringArrayOutput
+	ToAppServiceConnectionStringArrayOutputWithContext(context.Context) AppServiceConnectionStringArrayOutput
+}
+
+type AppServiceConnectionStringArray []AppServiceConnectionStringInput
+
+func (AppServiceConnectionStringArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppServiceConnectionString)(nil)).Elem()
+}
+
+func (i AppServiceConnectionStringArray) ToAppServiceConnectionStringArrayOutput() AppServiceConnectionStringArrayOutput {
+	return i.ToAppServiceConnectionStringArrayOutputWithContext(context.Background())
+}
+
+func (i AppServiceConnectionStringArray) ToAppServiceConnectionStringArrayOutputWithContext(ctx context.Context) AppServiceConnectionStringArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceConnectionStringArrayOutput)
+}
+
+type AppServiceConnectionStringOutput struct{ *pulumi.OutputState }
+
+func (AppServiceConnectionStringOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceConnectionString)(nil)).Elem()
+}
+
+func (o AppServiceConnectionStringOutput) ToAppServiceConnectionStringOutput() AppServiceConnectionStringOutput {
+	return o
+}
+
+func (o AppServiceConnectionStringOutput) ToAppServiceConnectionStringOutputWithContext(ctx context.Context) AppServiceConnectionStringOutput {
+	return o
+}
+
+// The name of the Connection String.
+func (o AppServiceConnectionStringOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceConnectionString) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+func (o AppServiceConnectionStringOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceConnectionString) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The value for the Connection String.
+func (o AppServiceConnectionStringOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceConnectionString) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type AppServiceConnectionStringArrayOutput struct{ *pulumi.OutputState }
+
+func (AppServiceConnectionStringArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppServiceConnectionString)(nil)).Elem()
+}
+
+func (o AppServiceConnectionStringArrayOutput) ToAppServiceConnectionStringArrayOutput() AppServiceConnectionStringArrayOutput {
+	return o
+}
+
+func (o AppServiceConnectionStringArrayOutput) ToAppServiceConnectionStringArrayOutputWithContext(ctx context.Context) AppServiceConnectionStringArrayOutput {
+	return o
+}
+
+func (o AppServiceConnectionStringArrayOutput) Index(i pulumi.IntInput) AppServiceConnectionStringOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppServiceConnectionString {
+		return vs[0].([]AppServiceConnectionString)[vs[1].(int)]
+	}).(AppServiceConnectionStringOutput)
+}
+
+type AppServiceIdentity struct {
+	// Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+	IdentityIds []string `pulumi:"identityIds"`
+	// The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+	PrincipalId *string `pulumi:"principalId"`
+	// The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+	TenantId *string `pulumi:"tenantId"`
+	// Specifies the identity type of the App Service. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identityIds` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+	//
+	// > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principalId` and `tenantId` can be retrieved after the App Service has been created. More details are available below.
+	Type string `pulumi:"type"`
+}
+
+// AppServiceIdentityInput is an input type that accepts AppServiceIdentityArgs and AppServiceIdentityOutput values.
+// You can construct a concrete instance of `AppServiceIdentityInput` via:
+//
+//	AppServiceIdentityArgs{...}
+type AppServiceIdentityInput interface {
+	pulumi.Input
+
+	ToAppServiceIdentityOutput() AppServiceIdentityOutput
+	ToAppServiceIdentityOutputWithContext(context.Context) AppServiceIdentityOutput
+}
+
+type AppServiceIdentityArgs struct {
+	// Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+	IdentityIds pulumi.StringArrayInput `pulumi:"identityIds"`
+	// The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+	PrincipalId pulumi.StringPtrInput `pulumi:"principalId"`
+	// The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+	TenantId pulumi.StringPtrInput `pulumi:"tenantId"`
+	// Specifies the identity type of the App Service. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identityIds` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+	//
+	// > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principalId` and `tenantId` can be retrieved after the App Service has been created. More details are available below.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (AppServiceIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceIdentity)(nil)).Elem()
+}
+
+func (i AppServiceIdentityArgs) ToAppServiceIdentityOutput() AppServiceIdentityOutput {
+	return i.ToAppServiceIdentityOutputWithContext(context.Background())
+}
+
+func (i AppServiceIdentityArgs) ToAppServiceIdentityOutputWithContext(ctx context.Context) AppServiceIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceIdentityOutput)
+}
+
+func (i AppServiceIdentityArgs) ToAppServiceIdentityPtrOutput() AppServiceIdentityPtrOutput {
+	return i.ToAppServiceIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceIdentityArgs) ToAppServiceIdentityPtrOutputWithContext(ctx context.Context) AppServiceIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceIdentityOutput).ToAppServiceIdentityPtrOutputWithContext(ctx)
+}
+
+// AppServiceIdentityPtrInput is an input type that accepts AppServiceIdentityArgs, AppServiceIdentityPtr and AppServiceIdentityPtrOutput values.
+// You can construct a concrete instance of `AppServiceIdentityPtrInput` via:
+//
+//	        AppServiceIdentityArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceIdentityPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceIdentityPtrOutput() AppServiceIdentityPtrOutput
+	ToAppServiceIdentityPtrOutputWithContext(context.Context) AppServiceIdentityPtrOutput
+}
+
+type appServiceIdentityPtrType AppServiceIdentityArgs
+
+func AppServiceIdentityPtr(v *AppServiceIdentityArgs) AppServiceIdentityPtrInput {
+	return (*appServiceIdentityPtrType)(v)
+}
+
+func (*appServiceIdentityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceIdentity)(nil)).Elem()
+}
+
+func (i *appServiceIdentityPtrType) ToAppServiceIdentityPtrOutput() AppServiceIdentityPtrOutput {
+	return i.ToAppServiceIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceIdentityPtrType) ToAppServiceIdentityPtrOutputWithContext(ctx context.Context) AppServiceIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceIdentityPtrOutput)
+}
+
+type AppServiceIdentityOutput struct{ *pulumi.OutputState }
+
+func (AppServiceIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceIdentity)(nil)).Elem()
+}
+
+func (o AppServiceIdentityOutput) ToAppServiceIdentityOutput() AppServiceIdentityOutput {
+	return o
+}
+
+func (o AppServiceIdentityOutput) ToAppServiceIdentityOutputWithContext(ctx context.Context) AppServiceIdentityOutput {
+	return o
+}
+
+func (o AppServiceIdentityOutput) ToAppServiceIdentityPtrOutput() AppServiceIdentityPtrOutput {
+	return o.ToAppServiceIdentityPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceIdentityOutput) ToAppServiceIdentityPtrOutputWithContext(ctx context.Context) AppServiceIdentityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceIdentity) *AppServiceIdentity {
+		return &v
+	}).(AppServiceIdentityPtrOutput)
+}
+
+// Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+func (o AppServiceIdentityOutput) IdentityIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceIdentity) []string { return v.IdentityIds }).(pulumi.StringArrayOutput)
+}
+
+// The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+func (o AppServiceIdentityOutput) PrincipalId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceIdentity) *string { return v.PrincipalId }).(pulumi.StringPtrOutput)
+}
+
+// The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+func (o AppServiceIdentityOutput) TenantId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceIdentity) *string { return v.TenantId }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the identity type of the App Service. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identityIds` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+//
+// > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principalId` and `tenantId` can be retrieved after the App Service has been created. More details are available below.
+func (o AppServiceIdentityOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceIdentity) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type AppServiceIdentityPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceIdentityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceIdentity)(nil)).Elem()
+}
+
+func (o AppServiceIdentityPtrOutput) ToAppServiceIdentityPtrOutput() AppServiceIdentityPtrOutput {
+	return o
+}
+
+func (o AppServiceIdentityPtrOutput) ToAppServiceIdentityPtrOutputWithContext(ctx context.Context) AppServiceIdentityPtrOutput {
+	return o
+}
+
+func (o AppServiceIdentityPtrOutput) Elem() AppServiceIdentityOutput {
+	return o.ApplyT(func(v *AppServiceIdentity) AppServiceIdentity {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceIdentity
+		return ret
+	}).(AppServiceIdentityOutput)
+}
+
+// Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+func (o AppServiceIdentityPtrOutput) IdentityIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceIdentity) []string {
+		if v == nil {
+			return nil
+		}
+		return v.IdentityIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+func (o AppServiceIdentityPtrOutput) PrincipalId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrincipalId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+func (o AppServiceIdentityPtrOutput) TenantId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TenantId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the identity type of the App Service. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identityIds` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+//
+// > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principalId` and `tenantId` can be retrieved after the App Service has been created. More details are available below.
+func (o AppServiceIdentityPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppServiceLogs struct {
+	// An `applicationLogs` block as defined below.
+	ApplicationLogs *AppServiceLogsApplicationLogs `pulumi:"applicationLogs"`
+	// Should `Detailed error messages` be enabled on this App Service? Defaults to `false`.
+	DetailedErrorMessagesEnabled *bool `pulumi:"detailedErrorMessagesEnabled"`
+	// Should `Failed request tracing` be enabled on this App Service? Defaults to `false`.
+	FailedRequestTracingEnabled *bool `pulumi:"failedRequestTracingEnabled"`
+	// An `httpLogs` block as defined below.
+	HttpLogs *AppServiceLogsHttpLogs `pulumi:"httpLogs"`
+}
+
+// AppServiceLogsInput is an input type that accepts AppServiceLogsArgs and AppServiceLogsOutput values.
+// You can construct a concrete instance of `AppServiceLogsInput` via:
+//
+//	AppServiceLogsArgs{...}
+type AppServiceLogsInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsOutput() AppServiceLogsOutput
+	ToAppServiceLogsOutputWithContext(context.Context) AppServiceLogsOutput
+}
+
+type AppServiceLogsArgs struct {
+	// An `applicationLogs` block as defined below.
+	ApplicationLogs AppServiceLogsApplicationLogsPtrInput `pulumi:"applicationLogs"`
+	// Should `Detailed error messages` be enabled on this App Service? Defaults to `false`.
+	DetailedErrorMessagesEnabled pulumi.BoolPtrInput `pulumi:"detailedErrorMessagesEnabled"`
+	// Should `Failed request tracing` be enabled on this App Service? Defaults to `false`.
+	FailedRequestTracingEnabled pulumi.BoolPtrInput `pulumi:"failedRequestTracingEnabled"`
+	// An `httpLogs` block as defined below.
+	HttpLogs AppServiceLogsHttpLogsPtrInput `pulumi:"httpLogs"`
+}
+
+func (AppServiceLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogs)(nil)).Elem()
+}
+
+func (i AppServiceLogsArgs) ToAppServiceLogsOutput() AppServiceLogsOutput {
+	return i.ToAppServiceLogsOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsArgs) ToAppServiceLogsOutputWithContext(ctx context.Context) AppServiceLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsOutput)
+}
+
+func (i AppServiceLogsArgs) ToAppServiceLogsPtrOutput() AppServiceLogsPtrOutput {
+	return i.ToAppServiceLogsPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsArgs) ToAppServiceLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsOutput).ToAppServiceLogsPtrOutputWithContext(ctx)
+}
+
+// AppServiceLogsPtrInput is an input type that accepts AppServiceLogsArgs, AppServiceLogsPtr and AppServiceLogsPtrOutput values.
+// You can construct a concrete instance of `AppServiceLogsPtrInput` via:
+//
+//	        AppServiceLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceLogsPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsPtrOutput() AppServiceLogsPtrOutput
+	ToAppServiceLogsPtrOutputWithContext(context.Context) AppServiceLogsPtrOutput
+}
+
+type appServiceLogsPtrType AppServiceLogsArgs
+
+func AppServiceLogsPtr(v *AppServiceLogsArgs) AppServiceLogsPtrInput {
+	return (*appServiceLogsPtrType)(v)
+}
+
+func (*appServiceLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogs)(nil)).Elem()
+}
+
+func (i *appServiceLogsPtrType) ToAppServiceLogsPtrOutput() AppServiceLogsPtrOutput {
+	return i.ToAppServiceLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceLogsPtrType) ToAppServiceLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsPtrOutput)
+}
+
+type AppServiceLogsOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogs)(nil)).Elem()
+}
+
+func (o AppServiceLogsOutput) ToAppServiceLogsOutput() AppServiceLogsOutput {
+	return o
+}
+
+func (o AppServiceLogsOutput) ToAppServiceLogsOutputWithContext(ctx context.Context) AppServiceLogsOutput {
+	return o
+}
+
+func (o AppServiceLogsOutput) ToAppServiceLogsPtrOutput() AppServiceLogsPtrOutput {
+	return o.ToAppServiceLogsPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceLogsOutput) ToAppServiceLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceLogs) *AppServiceLogs {
+		return &v
+	}).(AppServiceLogsPtrOutput)
+}
+
+// An `applicationLogs` block as defined below.
+func (o AppServiceLogsOutput) ApplicationLogs() AppServiceLogsApplicationLogsPtrOutput {
+	return o.ApplyT(func(v AppServiceLogs) *AppServiceLogsApplicationLogs { return v.ApplicationLogs }).(AppServiceLogsApplicationLogsPtrOutput)
+}
+
+// Should `Detailed error messages` be enabled on this App Service? Defaults to `false`.
+func (o AppServiceLogsOutput) DetailedErrorMessagesEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceLogs) *bool { return v.DetailedErrorMessagesEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Should `Failed request tracing` be enabled on this App Service? Defaults to `false`.
+func (o AppServiceLogsOutput) FailedRequestTracingEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceLogs) *bool { return v.FailedRequestTracingEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// An `httpLogs` block as defined below.
+func (o AppServiceLogsOutput) HttpLogs() AppServiceLogsHttpLogsPtrOutput {
+	return o.ApplyT(func(v AppServiceLogs) *AppServiceLogsHttpLogs { return v.HttpLogs }).(AppServiceLogsHttpLogsPtrOutput)
+}
+
+type AppServiceLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogs)(nil)).Elem()
+}
+
+func (o AppServiceLogsPtrOutput) ToAppServiceLogsPtrOutput() AppServiceLogsPtrOutput {
+	return o
+}
+
+func (o AppServiceLogsPtrOutput) ToAppServiceLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsPtrOutput {
+	return o
+}
+
+func (o AppServiceLogsPtrOutput) Elem() AppServiceLogsOutput {
+	return o.ApplyT(func(v *AppServiceLogs) AppServiceLogs {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceLogs
+		return ret
+	}).(AppServiceLogsOutput)
+}
+
+// An `applicationLogs` block as defined below.
+func (o AppServiceLogsPtrOutput) ApplicationLogs() AppServiceLogsApplicationLogsPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogs) *AppServiceLogsApplicationLogs {
+		if v == nil {
+			return nil
+		}
+		return v.ApplicationLogs
+	}).(AppServiceLogsApplicationLogsPtrOutput)
+}
+
+// Should `Detailed error messages` be enabled on this App Service? Defaults to `false`.
+func (o AppServiceLogsPtrOutput) DetailedErrorMessagesEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DetailedErrorMessagesEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Should `Failed request tracing` be enabled on this App Service? Defaults to `false`.
+func (o AppServiceLogsPtrOutput) FailedRequestTracingEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.FailedRequestTracingEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An `httpLogs` block as defined below.
+func (o AppServiceLogsPtrOutput) HttpLogs() AppServiceLogsHttpLogsPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogs) *AppServiceLogsHttpLogs {
+		if v == nil {
+			return nil
+		}
+		return v.HttpLogs
+	}).(AppServiceLogsHttpLogsPtrOutput)
+}
+
+type AppServiceLogsApplicationLogs struct {
+	// An `azureBlobStorage` block as defined below.
+	AzureBlobStorage *AppServiceLogsApplicationLogsAzureBlobStorage `pulumi:"azureBlobStorage"`
+	// Log level for filesystem based logging. Supported values are `Error`, `Information`, `Verbose`, `Warning` and `Off`. Defaults to `Off`.
+	FileSystemLevel *string `pulumi:"fileSystemLevel"`
+}
+
+// AppServiceLogsApplicationLogsInput is an input type that accepts AppServiceLogsApplicationLogsArgs and AppServiceLogsApplicationLogsOutput values.
+// You can construct a concrete instance of `AppServiceLogsApplicationLogsInput` via:
+//
+//	AppServiceLogsApplicationLogsArgs{...}
+type AppServiceLogsApplicationLogsInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsApplicationLogsOutput() AppServiceLogsApplicationLogsOutput
+	ToAppServiceLogsApplicationLogsOutputWithContext(context.Context) AppServiceLogsApplicationLogsOutput
+}
+
+type AppServiceLogsApplicationLogsArgs struct {
+	// An `azureBlobStorage` block as defined below.
+	AzureBlobStorage AppServiceLogsApplicationLogsAzureBlobStoragePtrInput `pulumi:"azureBlobStorage"`
+	// Log level for filesystem based logging. Supported values are `Error`, `Information`, `Verbose`, `Warning` and `Off`. Defaults to `Off`.
+	FileSystemLevel pulumi.StringPtrInput `pulumi:"fileSystemLevel"`
+}
+
+func (AppServiceLogsApplicationLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogsApplicationLogs)(nil)).Elem()
+}
+
+func (i AppServiceLogsApplicationLogsArgs) ToAppServiceLogsApplicationLogsOutput() AppServiceLogsApplicationLogsOutput {
+	return i.ToAppServiceLogsApplicationLogsOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsApplicationLogsArgs) ToAppServiceLogsApplicationLogsOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsApplicationLogsOutput)
+}
+
+func (i AppServiceLogsApplicationLogsArgs) ToAppServiceLogsApplicationLogsPtrOutput() AppServiceLogsApplicationLogsPtrOutput {
+	return i.ToAppServiceLogsApplicationLogsPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsApplicationLogsArgs) ToAppServiceLogsApplicationLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsApplicationLogsOutput).ToAppServiceLogsApplicationLogsPtrOutputWithContext(ctx)
+}
+
+// AppServiceLogsApplicationLogsPtrInput is an input type that accepts AppServiceLogsApplicationLogsArgs, AppServiceLogsApplicationLogsPtr and AppServiceLogsApplicationLogsPtrOutput values.
+// You can construct a concrete instance of `AppServiceLogsApplicationLogsPtrInput` via:
+//
+//	        AppServiceLogsApplicationLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceLogsApplicationLogsPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsApplicationLogsPtrOutput() AppServiceLogsApplicationLogsPtrOutput
+	ToAppServiceLogsApplicationLogsPtrOutputWithContext(context.Context) AppServiceLogsApplicationLogsPtrOutput
+}
+
+type appServiceLogsApplicationLogsPtrType AppServiceLogsApplicationLogsArgs
+
+func AppServiceLogsApplicationLogsPtr(v *AppServiceLogsApplicationLogsArgs) AppServiceLogsApplicationLogsPtrInput {
+	return (*appServiceLogsApplicationLogsPtrType)(v)
+}
+
+func (*appServiceLogsApplicationLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogsApplicationLogs)(nil)).Elem()
+}
+
+func (i *appServiceLogsApplicationLogsPtrType) ToAppServiceLogsApplicationLogsPtrOutput() AppServiceLogsApplicationLogsPtrOutput {
+	return i.ToAppServiceLogsApplicationLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceLogsApplicationLogsPtrType) ToAppServiceLogsApplicationLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsApplicationLogsPtrOutput)
+}
+
+type AppServiceLogsApplicationLogsOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsApplicationLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogsApplicationLogs)(nil)).Elem()
+}
+
+func (o AppServiceLogsApplicationLogsOutput) ToAppServiceLogsApplicationLogsOutput() AppServiceLogsApplicationLogsOutput {
+	return o
+}
+
+func (o AppServiceLogsApplicationLogsOutput) ToAppServiceLogsApplicationLogsOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsOutput {
+	return o
+}
+
+func (o AppServiceLogsApplicationLogsOutput) ToAppServiceLogsApplicationLogsPtrOutput() AppServiceLogsApplicationLogsPtrOutput {
+	return o.ToAppServiceLogsApplicationLogsPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceLogsApplicationLogsOutput) ToAppServiceLogsApplicationLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceLogsApplicationLogs) *AppServiceLogsApplicationLogs {
+		return &v
+	}).(AppServiceLogsApplicationLogsPtrOutput)
+}
+
+// An `azureBlobStorage` block as defined below.
+func (o AppServiceLogsApplicationLogsOutput) AzureBlobStorage() AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput {
+	return o.ApplyT(func(v AppServiceLogsApplicationLogs) *AppServiceLogsApplicationLogsAzureBlobStorage {
+		return v.AzureBlobStorage
+	}).(AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput)
+}
+
+// Log level for filesystem based logging. Supported values are `Error`, `Information`, `Verbose`, `Warning` and `Off`. Defaults to `Off`.
+func (o AppServiceLogsApplicationLogsOutput) FileSystemLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceLogsApplicationLogs) *string { return v.FileSystemLevel }).(pulumi.StringPtrOutput)
+}
+
+type AppServiceLogsApplicationLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsApplicationLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogsApplicationLogs)(nil)).Elem()
+}
+
+func (o AppServiceLogsApplicationLogsPtrOutput) ToAppServiceLogsApplicationLogsPtrOutput() AppServiceLogsApplicationLogsPtrOutput {
+	return o
+}
+
+func (o AppServiceLogsApplicationLogsPtrOutput) ToAppServiceLogsApplicationLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsPtrOutput {
+	return o
+}
+
+func (o AppServiceLogsApplicationLogsPtrOutput) Elem() AppServiceLogsApplicationLogsOutput {
+	return o.ApplyT(func(v *AppServiceLogsApplicationLogs) AppServiceLogsApplicationLogs {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceLogsApplicationLogs
+		return ret
+	}).(AppServiceLogsApplicationLogsOutput)
+}
+
+// An `azureBlobStorage` block as defined below.
+func (o AppServiceLogsApplicationLogsPtrOutput) AzureBlobStorage() AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput {
+	return o.ApplyT(func(v *AppServiceLogsApplicationLogs) *AppServiceLogsApplicationLogsAzureBlobStorage {
+		if v == nil {
+			return nil
+		}
+		return v.AzureBlobStorage
+	}).(AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput)
+}
+
+// Log level for filesystem based logging. Supported values are `Error`, `Information`, `Verbose`, `Warning` and `Off`. Defaults to `Off`.
+func (o AppServiceLogsApplicationLogsPtrOutput) FileSystemLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogsApplicationLogs) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FileSystemLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppServiceLogsApplicationLogsAzureBlobStorage struct {
+	// The level at which to log. Possible values include `Error`, `Warning`, `Information`, `Verbose` and `Off`. **NOTE:** this field is not available for `httpLogs`
+	Level string `pulumi:"level"`
+	// The number of days to retain logs for.
+	RetentionInDays int `pulumi:"retentionInDays"`
+	// The URL to the storage container with a shared access signature token appended.
+	//
+	// > **Note:** There isn't enough information to for the provider to generate the `sasUrl` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+	SasUrl string `pulumi:"sasUrl"`
+}
+
+// AppServiceLogsApplicationLogsAzureBlobStorageInput is an input type that accepts AppServiceLogsApplicationLogsAzureBlobStorageArgs and AppServiceLogsApplicationLogsAzureBlobStorageOutput values.
+// You can construct a concrete instance of `AppServiceLogsApplicationLogsAzureBlobStorageInput` via:
+//
+//	AppServiceLogsApplicationLogsAzureBlobStorageArgs{...}
+type AppServiceLogsApplicationLogsAzureBlobStorageInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsApplicationLogsAzureBlobStorageOutput() AppServiceLogsApplicationLogsAzureBlobStorageOutput
+	ToAppServiceLogsApplicationLogsAzureBlobStorageOutputWithContext(context.Context) AppServiceLogsApplicationLogsAzureBlobStorageOutput
+}
+
+type AppServiceLogsApplicationLogsAzureBlobStorageArgs struct {
+	// The level at which to log. Possible values include `Error`, `Warning`, `Information`, `Verbose` and `Off`. **NOTE:** this field is not available for `httpLogs`
+	Level pulumi.StringInput `pulumi:"level"`
+	// The number of days to retain logs for.
+	RetentionInDays pulumi.IntInput `pulumi:"retentionInDays"`
+	// The URL to the storage container with a shared access signature token appended.
+	//
+	// > **Note:** There isn't enough information to for the provider to generate the `sasUrl` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+	SasUrl pulumi.StringInput `pulumi:"sasUrl"`
+}
+
+func (AppServiceLogsApplicationLogsAzureBlobStorageArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogsApplicationLogsAzureBlobStorage)(nil)).Elem()
+}
+
+func (i AppServiceLogsApplicationLogsAzureBlobStorageArgs) ToAppServiceLogsApplicationLogsAzureBlobStorageOutput() AppServiceLogsApplicationLogsAzureBlobStorageOutput {
+	return i.ToAppServiceLogsApplicationLogsAzureBlobStorageOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsApplicationLogsAzureBlobStorageArgs) ToAppServiceLogsApplicationLogsAzureBlobStorageOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsAzureBlobStorageOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsApplicationLogsAzureBlobStorageOutput)
+}
+
+func (i AppServiceLogsApplicationLogsAzureBlobStorageArgs) ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutput() AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput {
+	return i.ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsApplicationLogsAzureBlobStorageArgs) ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsApplicationLogsAzureBlobStorageOutput).ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutputWithContext(ctx)
+}
+
+// AppServiceLogsApplicationLogsAzureBlobStoragePtrInput is an input type that accepts AppServiceLogsApplicationLogsAzureBlobStorageArgs, AppServiceLogsApplicationLogsAzureBlobStoragePtr and AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput values.
+// You can construct a concrete instance of `AppServiceLogsApplicationLogsAzureBlobStoragePtrInput` via:
+//
+//	        AppServiceLogsApplicationLogsAzureBlobStorageArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceLogsApplicationLogsAzureBlobStoragePtrInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutput() AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput
+	ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutputWithContext(context.Context) AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput
+}
+
+type appServiceLogsApplicationLogsAzureBlobStoragePtrType AppServiceLogsApplicationLogsAzureBlobStorageArgs
+
+func AppServiceLogsApplicationLogsAzureBlobStoragePtr(v *AppServiceLogsApplicationLogsAzureBlobStorageArgs) AppServiceLogsApplicationLogsAzureBlobStoragePtrInput {
+	return (*appServiceLogsApplicationLogsAzureBlobStoragePtrType)(v)
+}
+
+func (*appServiceLogsApplicationLogsAzureBlobStoragePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogsApplicationLogsAzureBlobStorage)(nil)).Elem()
+}
+
+func (i *appServiceLogsApplicationLogsAzureBlobStoragePtrType) ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutput() AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput {
+	return i.ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceLogsApplicationLogsAzureBlobStoragePtrType) ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput)
+}
+
+type AppServiceLogsApplicationLogsAzureBlobStorageOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsApplicationLogsAzureBlobStorageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogsApplicationLogsAzureBlobStorage)(nil)).Elem()
+}
+
+func (o AppServiceLogsApplicationLogsAzureBlobStorageOutput) ToAppServiceLogsApplicationLogsAzureBlobStorageOutput() AppServiceLogsApplicationLogsAzureBlobStorageOutput {
+	return o
+}
+
+func (o AppServiceLogsApplicationLogsAzureBlobStorageOutput) ToAppServiceLogsApplicationLogsAzureBlobStorageOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsAzureBlobStorageOutput {
+	return o
+}
+
+func (o AppServiceLogsApplicationLogsAzureBlobStorageOutput) ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutput() AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput {
+	return o.ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceLogsApplicationLogsAzureBlobStorageOutput) ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceLogsApplicationLogsAzureBlobStorage) *AppServiceLogsApplicationLogsAzureBlobStorage {
+		return &v
+	}).(AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput)
+}
+
+// The level at which to log. Possible values include `Error`, `Warning`, `Information`, `Verbose` and `Off`. **NOTE:** this field is not available for `httpLogs`
+func (o AppServiceLogsApplicationLogsAzureBlobStorageOutput) Level() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceLogsApplicationLogsAzureBlobStorage) string { return v.Level }).(pulumi.StringOutput)
+}
+
+// The number of days to retain logs for.
+func (o AppServiceLogsApplicationLogsAzureBlobStorageOutput) RetentionInDays() pulumi.IntOutput {
+	return o.ApplyT(func(v AppServiceLogsApplicationLogsAzureBlobStorage) int { return v.RetentionInDays }).(pulumi.IntOutput)
+}
+
+// The URL to the storage container with a shared access signature token appended.
+//
+// > **Note:** There isn't enough information to for the provider to generate the `sasUrl` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+func (o AppServiceLogsApplicationLogsAzureBlobStorageOutput) SasUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceLogsApplicationLogsAzureBlobStorage) string { return v.SasUrl }).(pulumi.StringOutput)
+}
+
+type AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogsApplicationLogsAzureBlobStorage)(nil)).Elem()
+}
+
+func (o AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput) ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutput() AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput {
+	return o
+}
+
+func (o AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput) ToAppServiceLogsApplicationLogsAzureBlobStoragePtrOutputWithContext(ctx context.Context) AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput {
+	return o
+}
+
+func (o AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput) Elem() AppServiceLogsApplicationLogsAzureBlobStorageOutput {
+	return o.ApplyT(func(v *AppServiceLogsApplicationLogsAzureBlobStorage) AppServiceLogsApplicationLogsAzureBlobStorage {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceLogsApplicationLogsAzureBlobStorage
+		return ret
+	}).(AppServiceLogsApplicationLogsAzureBlobStorageOutput)
+}
+
+// The level at which to log. Possible values include `Error`, `Warning`, `Information`, `Verbose` and `Off`. **NOTE:** this field is not available for `httpLogs`
+func (o AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput) Level() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogsApplicationLogsAzureBlobStorage) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Level
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of days to retain logs for.
+func (o AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput) RetentionInDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogsApplicationLogsAzureBlobStorage) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.RetentionInDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// The URL to the storage container with a shared access signature token appended.
+//
+// > **Note:** There isn't enough information to for the provider to generate the `sasUrl` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+func (o AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput) SasUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogsApplicationLogsAzureBlobStorage) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SasUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppServiceLogsHttpLogs struct {
+	// An `azureBlobStorage` block as defined below.
+	AzureBlobStorage *AppServiceLogsHttpLogsAzureBlobStorage `pulumi:"azureBlobStorage"`
+	// A `fileSystem` block as defined below.
+	FileSystem *AppServiceLogsHttpLogsFileSystem `pulumi:"fileSystem"`
+}
+
+// AppServiceLogsHttpLogsInput is an input type that accepts AppServiceLogsHttpLogsArgs and AppServiceLogsHttpLogsOutput values.
+// You can construct a concrete instance of `AppServiceLogsHttpLogsInput` via:
+//
+//	AppServiceLogsHttpLogsArgs{...}
+type AppServiceLogsHttpLogsInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsHttpLogsOutput() AppServiceLogsHttpLogsOutput
+	ToAppServiceLogsHttpLogsOutputWithContext(context.Context) AppServiceLogsHttpLogsOutput
+}
+
+type AppServiceLogsHttpLogsArgs struct {
+	// An `azureBlobStorage` block as defined below.
+	AzureBlobStorage AppServiceLogsHttpLogsAzureBlobStoragePtrInput `pulumi:"azureBlobStorage"`
+	// A `fileSystem` block as defined below.
+	FileSystem AppServiceLogsHttpLogsFileSystemPtrInput `pulumi:"fileSystem"`
+}
+
+func (AppServiceLogsHttpLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogsHttpLogs)(nil)).Elem()
+}
+
+func (i AppServiceLogsHttpLogsArgs) ToAppServiceLogsHttpLogsOutput() AppServiceLogsHttpLogsOutput {
+	return i.ToAppServiceLogsHttpLogsOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsHttpLogsArgs) ToAppServiceLogsHttpLogsOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsHttpLogsOutput)
+}
+
+func (i AppServiceLogsHttpLogsArgs) ToAppServiceLogsHttpLogsPtrOutput() AppServiceLogsHttpLogsPtrOutput {
+	return i.ToAppServiceLogsHttpLogsPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsHttpLogsArgs) ToAppServiceLogsHttpLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsHttpLogsOutput).ToAppServiceLogsHttpLogsPtrOutputWithContext(ctx)
+}
+
+// AppServiceLogsHttpLogsPtrInput is an input type that accepts AppServiceLogsHttpLogsArgs, AppServiceLogsHttpLogsPtr and AppServiceLogsHttpLogsPtrOutput values.
+// You can construct a concrete instance of `AppServiceLogsHttpLogsPtrInput` via:
+//
+//	        AppServiceLogsHttpLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceLogsHttpLogsPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsHttpLogsPtrOutput() AppServiceLogsHttpLogsPtrOutput
+	ToAppServiceLogsHttpLogsPtrOutputWithContext(context.Context) AppServiceLogsHttpLogsPtrOutput
+}
+
+type appServiceLogsHttpLogsPtrType AppServiceLogsHttpLogsArgs
+
+func AppServiceLogsHttpLogsPtr(v *AppServiceLogsHttpLogsArgs) AppServiceLogsHttpLogsPtrInput {
+	return (*appServiceLogsHttpLogsPtrType)(v)
+}
+
+func (*appServiceLogsHttpLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogsHttpLogs)(nil)).Elem()
+}
+
+func (i *appServiceLogsHttpLogsPtrType) ToAppServiceLogsHttpLogsPtrOutput() AppServiceLogsHttpLogsPtrOutput {
+	return i.ToAppServiceLogsHttpLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceLogsHttpLogsPtrType) ToAppServiceLogsHttpLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsHttpLogsPtrOutput)
+}
+
+type AppServiceLogsHttpLogsOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsHttpLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogsHttpLogs)(nil)).Elem()
+}
+
+func (o AppServiceLogsHttpLogsOutput) ToAppServiceLogsHttpLogsOutput() AppServiceLogsHttpLogsOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsOutput) ToAppServiceLogsHttpLogsOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsOutput) ToAppServiceLogsHttpLogsPtrOutput() AppServiceLogsHttpLogsPtrOutput {
+	return o.ToAppServiceLogsHttpLogsPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceLogsHttpLogsOutput) ToAppServiceLogsHttpLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceLogsHttpLogs) *AppServiceLogsHttpLogs {
+		return &v
+	}).(AppServiceLogsHttpLogsPtrOutput)
+}
+
+// An `azureBlobStorage` block as defined below.
+func (o AppServiceLogsHttpLogsOutput) AzureBlobStorage() AppServiceLogsHttpLogsAzureBlobStoragePtrOutput {
+	return o.ApplyT(func(v AppServiceLogsHttpLogs) *AppServiceLogsHttpLogsAzureBlobStorage { return v.AzureBlobStorage }).(AppServiceLogsHttpLogsAzureBlobStoragePtrOutput)
+}
+
+// A `fileSystem` block as defined below.
+func (o AppServiceLogsHttpLogsOutput) FileSystem() AppServiceLogsHttpLogsFileSystemPtrOutput {
+	return o.ApplyT(func(v AppServiceLogsHttpLogs) *AppServiceLogsHttpLogsFileSystem { return v.FileSystem }).(AppServiceLogsHttpLogsFileSystemPtrOutput)
+}
+
+type AppServiceLogsHttpLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsHttpLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogsHttpLogs)(nil)).Elem()
+}
+
+func (o AppServiceLogsHttpLogsPtrOutput) ToAppServiceLogsHttpLogsPtrOutput() AppServiceLogsHttpLogsPtrOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsPtrOutput) ToAppServiceLogsHttpLogsPtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsPtrOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsPtrOutput) Elem() AppServiceLogsHttpLogsOutput {
+	return o.ApplyT(func(v *AppServiceLogsHttpLogs) AppServiceLogsHttpLogs {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceLogsHttpLogs
+		return ret
+	}).(AppServiceLogsHttpLogsOutput)
+}
+
+// An `azureBlobStorage` block as defined below.
+func (o AppServiceLogsHttpLogsPtrOutput) AzureBlobStorage() AppServiceLogsHttpLogsAzureBlobStoragePtrOutput {
+	return o.ApplyT(func(v *AppServiceLogsHttpLogs) *AppServiceLogsHttpLogsAzureBlobStorage {
+		if v == nil {
+			return nil
+		}
+		return v.AzureBlobStorage
+	}).(AppServiceLogsHttpLogsAzureBlobStoragePtrOutput)
+}
+
+// A `fileSystem` block as defined below.
+func (o AppServiceLogsHttpLogsPtrOutput) FileSystem() AppServiceLogsHttpLogsFileSystemPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogsHttpLogs) *AppServiceLogsHttpLogsFileSystem {
+		if v == nil {
+			return nil
+		}
+		return v.FileSystem
+	}).(AppServiceLogsHttpLogsFileSystemPtrOutput)
+}
+
+type AppServiceLogsHttpLogsAzureBlobStorage struct {
+	// The number of days to retain logs for.
+	RetentionInDays int `pulumi:"retentionInDays"`
+	// The URL to the storage container with a shared access signature token appended.
+	//
+	// > **Note:** There isn't enough information to for the provider to generate the `sasUrl` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+	SasUrl string `pulumi:"sasUrl"`
+}
+
+// AppServiceLogsHttpLogsAzureBlobStorageInput is an input type that accepts AppServiceLogsHttpLogsAzureBlobStorageArgs and AppServiceLogsHttpLogsAzureBlobStorageOutput values.
+// You can construct a concrete instance of `AppServiceLogsHttpLogsAzureBlobStorageInput` via:
+//
+//	AppServiceLogsHttpLogsAzureBlobStorageArgs{...}
+type AppServiceLogsHttpLogsAzureBlobStorageInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsHttpLogsAzureBlobStorageOutput() AppServiceLogsHttpLogsAzureBlobStorageOutput
+	ToAppServiceLogsHttpLogsAzureBlobStorageOutputWithContext(context.Context) AppServiceLogsHttpLogsAzureBlobStorageOutput
+}
+
+type AppServiceLogsHttpLogsAzureBlobStorageArgs struct {
+	// The number of days to retain logs for.
+	RetentionInDays pulumi.IntInput `pulumi:"retentionInDays"`
+	// The URL to the storage container with a shared access signature token appended.
+	//
+	// > **Note:** There isn't enough information to for the provider to generate the `sasUrl` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+	SasUrl pulumi.StringInput `pulumi:"sasUrl"`
+}
+
+func (AppServiceLogsHttpLogsAzureBlobStorageArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogsHttpLogsAzureBlobStorage)(nil)).Elem()
+}
+
+func (i AppServiceLogsHttpLogsAzureBlobStorageArgs) ToAppServiceLogsHttpLogsAzureBlobStorageOutput() AppServiceLogsHttpLogsAzureBlobStorageOutput {
+	return i.ToAppServiceLogsHttpLogsAzureBlobStorageOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsHttpLogsAzureBlobStorageArgs) ToAppServiceLogsHttpLogsAzureBlobStorageOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsAzureBlobStorageOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsHttpLogsAzureBlobStorageOutput)
+}
+
+func (i AppServiceLogsHttpLogsAzureBlobStorageArgs) ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutput() AppServiceLogsHttpLogsAzureBlobStoragePtrOutput {
+	return i.ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsHttpLogsAzureBlobStorageArgs) ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsAzureBlobStoragePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsHttpLogsAzureBlobStorageOutput).ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutputWithContext(ctx)
+}
+
+// AppServiceLogsHttpLogsAzureBlobStoragePtrInput is an input type that accepts AppServiceLogsHttpLogsAzureBlobStorageArgs, AppServiceLogsHttpLogsAzureBlobStoragePtr and AppServiceLogsHttpLogsAzureBlobStoragePtrOutput values.
+// You can construct a concrete instance of `AppServiceLogsHttpLogsAzureBlobStoragePtrInput` via:
+//
+//	        AppServiceLogsHttpLogsAzureBlobStorageArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceLogsHttpLogsAzureBlobStoragePtrInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutput() AppServiceLogsHttpLogsAzureBlobStoragePtrOutput
+	ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutputWithContext(context.Context) AppServiceLogsHttpLogsAzureBlobStoragePtrOutput
+}
+
+type appServiceLogsHttpLogsAzureBlobStoragePtrType AppServiceLogsHttpLogsAzureBlobStorageArgs
+
+func AppServiceLogsHttpLogsAzureBlobStoragePtr(v *AppServiceLogsHttpLogsAzureBlobStorageArgs) AppServiceLogsHttpLogsAzureBlobStoragePtrInput {
+	return (*appServiceLogsHttpLogsAzureBlobStoragePtrType)(v)
+}
+
+func (*appServiceLogsHttpLogsAzureBlobStoragePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogsHttpLogsAzureBlobStorage)(nil)).Elem()
+}
+
+func (i *appServiceLogsHttpLogsAzureBlobStoragePtrType) ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutput() AppServiceLogsHttpLogsAzureBlobStoragePtrOutput {
+	return i.ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceLogsHttpLogsAzureBlobStoragePtrType) ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsAzureBlobStoragePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsHttpLogsAzureBlobStoragePtrOutput)
+}
+
+type AppServiceLogsHttpLogsAzureBlobStorageOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsHttpLogsAzureBlobStorageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogsHttpLogsAzureBlobStorage)(nil)).Elem()
+}
+
+func (o AppServiceLogsHttpLogsAzureBlobStorageOutput) ToAppServiceLogsHttpLogsAzureBlobStorageOutput() AppServiceLogsHttpLogsAzureBlobStorageOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsAzureBlobStorageOutput) ToAppServiceLogsHttpLogsAzureBlobStorageOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsAzureBlobStorageOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsAzureBlobStorageOutput) ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutput() AppServiceLogsHttpLogsAzureBlobStoragePtrOutput {
+	return o.ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceLogsHttpLogsAzureBlobStorageOutput) ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsAzureBlobStoragePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceLogsHttpLogsAzureBlobStorage) *AppServiceLogsHttpLogsAzureBlobStorage {
+		return &v
+	}).(AppServiceLogsHttpLogsAzureBlobStoragePtrOutput)
+}
+
+// The number of days to retain logs for.
+func (o AppServiceLogsHttpLogsAzureBlobStorageOutput) RetentionInDays() pulumi.IntOutput {
+	return o.ApplyT(func(v AppServiceLogsHttpLogsAzureBlobStorage) int { return v.RetentionInDays }).(pulumi.IntOutput)
+}
+
+// The URL to the storage container with a shared access signature token appended.
+//
+// > **Note:** There isn't enough information to for the provider to generate the `sasUrl` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+func (o AppServiceLogsHttpLogsAzureBlobStorageOutput) SasUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceLogsHttpLogsAzureBlobStorage) string { return v.SasUrl }).(pulumi.StringOutput)
+}
+
+type AppServiceLogsHttpLogsAzureBlobStoragePtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsHttpLogsAzureBlobStoragePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogsHttpLogsAzureBlobStorage)(nil)).Elem()
+}
+
+func (o AppServiceLogsHttpLogsAzureBlobStoragePtrOutput) ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutput() AppServiceLogsHttpLogsAzureBlobStoragePtrOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsAzureBlobStoragePtrOutput) ToAppServiceLogsHttpLogsAzureBlobStoragePtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsAzureBlobStoragePtrOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsAzureBlobStoragePtrOutput) Elem() AppServiceLogsHttpLogsAzureBlobStorageOutput {
+	return o.ApplyT(func(v *AppServiceLogsHttpLogsAzureBlobStorage) AppServiceLogsHttpLogsAzureBlobStorage {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceLogsHttpLogsAzureBlobStorage
+		return ret
+	}).(AppServiceLogsHttpLogsAzureBlobStorageOutput)
+}
+
+// The number of days to retain logs for.
+func (o AppServiceLogsHttpLogsAzureBlobStoragePtrOutput) RetentionInDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogsHttpLogsAzureBlobStorage) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.RetentionInDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// The URL to the storage container with a shared access signature token appended.
+//
+// > **Note:** There isn't enough information to for the provider to generate the `sasUrl` from `data.azurerm_storage_account_sas` and it should be built by hand (i.e. `https://${azurerm_storage_account.example.name}.blob.core.windows.net/${azurerm_storage_container.example.name}${data.azurerm_storage_account_sas.example.sas}&sr=b`).
+func (o AppServiceLogsHttpLogsAzureBlobStoragePtrOutput) SasUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogsHttpLogsAzureBlobStorage) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SasUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppServiceLogsHttpLogsFileSystem struct {
+	// The number of days to retain logs for.
+	RetentionInDays int `pulumi:"retentionInDays"`
+	// The maximum size in megabytes that HTTP log files can use before being removed.
+	RetentionInMb int `pulumi:"retentionInMb"`
+}
+
+// AppServiceLogsHttpLogsFileSystemInput is an input type that accepts AppServiceLogsHttpLogsFileSystemArgs and AppServiceLogsHttpLogsFileSystemOutput values.
+// You can construct a concrete instance of `AppServiceLogsHttpLogsFileSystemInput` via:
+//
+//	AppServiceLogsHttpLogsFileSystemArgs{...}
+type AppServiceLogsHttpLogsFileSystemInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsHttpLogsFileSystemOutput() AppServiceLogsHttpLogsFileSystemOutput
+	ToAppServiceLogsHttpLogsFileSystemOutputWithContext(context.Context) AppServiceLogsHttpLogsFileSystemOutput
+}
+
+type AppServiceLogsHttpLogsFileSystemArgs struct {
+	// The number of days to retain logs for.
+	RetentionInDays pulumi.IntInput `pulumi:"retentionInDays"`
+	// The maximum size in megabytes that HTTP log files can use before being removed.
+	RetentionInMb pulumi.IntInput `pulumi:"retentionInMb"`
+}
+
+func (AppServiceLogsHttpLogsFileSystemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogsHttpLogsFileSystem)(nil)).Elem()
+}
+
+func (i AppServiceLogsHttpLogsFileSystemArgs) ToAppServiceLogsHttpLogsFileSystemOutput() AppServiceLogsHttpLogsFileSystemOutput {
+	return i.ToAppServiceLogsHttpLogsFileSystemOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsHttpLogsFileSystemArgs) ToAppServiceLogsHttpLogsFileSystemOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsFileSystemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsHttpLogsFileSystemOutput)
+}
+
+func (i AppServiceLogsHttpLogsFileSystemArgs) ToAppServiceLogsHttpLogsFileSystemPtrOutput() AppServiceLogsHttpLogsFileSystemPtrOutput {
+	return i.ToAppServiceLogsHttpLogsFileSystemPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceLogsHttpLogsFileSystemArgs) ToAppServiceLogsHttpLogsFileSystemPtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsFileSystemPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsHttpLogsFileSystemOutput).ToAppServiceLogsHttpLogsFileSystemPtrOutputWithContext(ctx)
+}
+
+// AppServiceLogsHttpLogsFileSystemPtrInput is an input type that accepts AppServiceLogsHttpLogsFileSystemArgs, AppServiceLogsHttpLogsFileSystemPtr and AppServiceLogsHttpLogsFileSystemPtrOutput values.
+// You can construct a concrete instance of `AppServiceLogsHttpLogsFileSystemPtrInput` via:
+//
+//	        AppServiceLogsHttpLogsFileSystemArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceLogsHttpLogsFileSystemPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceLogsHttpLogsFileSystemPtrOutput() AppServiceLogsHttpLogsFileSystemPtrOutput
+	ToAppServiceLogsHttpLogsFileSystemPtrOutputWithContext(context.Context) AppServiceLogsHttpLogsFileSystemPtrOutput
+}
+
+type appServiceLogsHttpLogsFileSystemPtrType AppServiceLogsHttpLogsFileSystemArgs
+
+func AppServiceLogsHttpLogsFileSystemPtr(v *AppServiceLogsHttpLogsFileSystemArgs) AppServiceLogsHttpLogsFileSystemPtrInput {
+	return (*appServiceLogsHttpLogsFileSystemPtrType)(v)
+}
+
+func (*appServiceLogsHttpLogsFileSystemPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogsHttpLogsFileSystem)(nil)).Elem()
+}
+
+func (i *appServiceLogsHttpLogsFileSystemPtrType) ToAppServiceLogsHttpLogsFileSystemPtrOutput() AppServiceLogsHttpLogsFileSystemPtrOutput {
+	return i.ToAppServiceLogsHttpLogsFileSystemPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceLogsHttpLogsFileSystemPtrType) ToAppServiceLogsHttpLogsFileSystemPtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsFileSystemPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceLogsHttpLogsFileSystemPtrOutput)
+}
+
+type AppServiceLogsHttpLogsFileSystemOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsHttpLogsFileSystemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceLogsHttpLogsFileSystem)(nil)).Elem()
+}
+
+func (o AppServiceLogsHttpLogsFileSystemOutput) ToAppServiceLogsHttpLogsFileSystemOutput() AppServiceLogsHttpLogsFileSystemOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsFileSystemOutput) ToAppServiceLogsHttpLogsFileSystemOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsFileSystemOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsFileSystemOutput) ToAppServiceLogsHttpLogsFileSystemPtrOutput() AppServiceLogsHttpLogsFileSystemPtrOutput {
+	return o.ToAppServiceLogsHttpLogsFileSystemPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceLogsHttpLogsFileSystemOutput) ToAppServiceLogsHttpLogsFileSystemPtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsFileSystemPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceLogsHttpLogsFileSystem) *AppServiceLogsHttpLogsFileSystem {
+		return &v
+	}).(AppServiceLogsHttpLogsFileSystemPtrOutput)
+}
+
+// The number of days to retain logs for.
+func (o AppServiceLogsHttpLogsFileSystemOutput) RetentionInDays() pulumi.IntOutput {
+	return o.ApplyT(func(v AppServiceLogsHttpLogsFileSystem) int { return v.RetentionInDays }).(pulumi.IntOutput)
+}
+
+// The maximum size in megabytes that HTTP log files can use before being removed.
+func (o AppServiceLogsHttpLogsFileSystemOutput) RetentionInMb() pulumi.IntOutput {
+	return o.ApplyT(func(v AppServiceLogsHttpLogsFileSystem) int { return v.RetentionInMb }).(pulumi.IntOutput)
+}
+
+type AppServiceLogsHttpLogsFileSystemPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceLogsHttpLogsFileSystemPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceLogsHttpLogsFileSystem)(nil)).Elem()
+}
+
+func (o AppServiceLogsHttpLogsFileSystemPtrOutput) ToAppServiceLogsHttpLogsFileSystemPtrOutput() AppServiceLogsHttpLogsFileSystemPtrOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsFileSystemPtrOutput) ToAppServiceLogsHttpLogsFileSystemPtrOutputWithContext(ctx context.Context) AppServiceLogsHttpLogsFileSystemPtrOutput {
+	return o
+}
+
+func (o AppServiceLogsHttpLogsFileSystemPtrOutput) Elem() AppServiceLogsHttpLogsFileSystemOutput {
+	return o.ApplyT(func(v *AppServiceLogsHttpLogsFileSystem) AppServiceLogsHttpLogsFileSystem {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceLogsHttpLogsFileSystem
+		return ret
+	}).(AppServiceLogsHttpLogsFileSystemOutput)
+}
+
+// The number of days to retain logs for.
+func (o AppServiceLogsHttpLogsFileSystemPtrOutput) RetentionInDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogsHttpLogsFileSystem) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.RetentionInDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// The maximum size in megabytes that HTTP log files can use before being removed.
+func (o AppServiceLogsHttpLogsFileSystemPtrOutput) RetentionInMb() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppServiceLogsHttpLogsFileSystem) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.RetentionInMb
+	}).(pulumi.IntPtrOutput)
+}
+
+type AppServiceSiteConfig struct {
+	// Are Managed Identity Credentials used for Azure Container Registry pull
+	AcrUseManagedIdentityCredentials *bool `pulumi:"acrUseManagedIdentityCredentials"`
+	// If using User Managed Identity, the User Managed Identity Client Id
+	//
+	// > **NOTE:** When using User Managed Identity with Azure Container Registry the Identity will need to have the [ACRPull role assigned](https://docs.microsoft.com/azure/container-registry/container-registry-authentication-managed-identity#example-1-access-with-a-user-assigned-identity)
+	AcrUserManagedIdentityClientId *string `pulumi:"acrUserManagedIdentityClientId"`
+	// Should the app be loaded at all times? Defaults to `false`.
+	//
+	// > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `alwaysOn` must be set to `false`.
+	AlwaysOn *bool `pulumi:"alwaysOn"`
+	// App command line to launch, e.g. `/sbin/myserver -b 0.0.0.0`.
+	AppCommandLine *string `pulumi:"appCommandLine"`
+	// The name of the slot to automatically swap to during deployment
+	AutoSwapSlotName *string `pulumi:"autoSwapSlotName"`
+	// A `cors` block as defined below.
+	Cors *AppServiceSiteConfigCors `pulumi:"cors"`
+	// The ordering of default documents to load, if an address isn't specified.
+	DefaultDocuments []string `pulumi:"defaultDocuments"`
+	// The version of the .NET framework's CLR used in this App Service. Possible values are `v2.0` (which will use the latest version of the .NET framework for the .NET CLR v2 - currently `.net 3.5`), `v4.0` (which corresponds to the latest version of the .NET CLR v4 - which at the time of writing is `.net 4.7.1`), `v5.0` and `v6.0`. [For more information on which .NET CLR version to use based on the .NET framework you're targeting - please see this table](https://en.wikipedia.org/wiki/.NET_Framework_version_history#Overview). Defaults to `v4.0`.
+	DotnetFrameworkVersion *string `pulumi:"dotnetFrameworkVersion"`
+	// State of FTP / FTPS service for this App Service. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`.
+	FtpsState *string `pulumi:"ftpsState"`
+	// The health check path to be pinged by App Service. [For more information - please see App Service health check announcement](https://azure.github.io/AppService/2020/08/24/healthcheck-on-app-service.html).
+	HealthCheckPath *string `pulumi:"healthCheckPath"`
+	// Is HTTP2 Enabled on this App Service? Defaults to `false`.
+	Http2Enabled *bool `pulumi:"http2Enabled"`
+	// A list of objects representing ip restrictions as defined below.
+	//
+	// > **NOTE** User has to explicitly set `ipRestriction` to empty slice (`[]`) to remove it.
+	IpRestrictions []AppServiceSiteConfigIpRestriction `pulumi:"ipRestrictions"`
+	// The Java Container to use. If specified `javaVersion` and `javaContainerVersion` must also be specified. Possible values are `JAVA`, `JETTY`, and `TOMCAT`.
+	JavaContainer *string `pulumi:"javaContainer"`
+	// The version of the Java Container to use. If specified `javaVersion` and `javaContainer` must also be specified.
+	JavaContainerVersion *string `pulumi:"javaContainerVersion"`
+	// The version of Java to use. If specified `javaContainer` and `javaContainerVersion` must also be specified. Possible values are `1.7`, `1.8` and `11` and their specific versions - except for Java 11 (e.g. `1.7.0_80`, `1.8.0_181`, `11`)
+	JavaVersion *string `pulumi:"javaVersion"`
+	// Linux App Framework and version for the App Service. Possible options are a Docker container (`DOCKER|<user/image:tag>`), a base-64 encoded Docker Compose file (`COMPOSE|${filebase64("compose.yml")}`) or a base-64 encoded Kubernetes Manifest (`KUBE|${filebase64("kubernetes.yml")}`).
+	//
+	// > **NOTE:** To set this property the App Service Plan to which the App belongs must be configured with `kind = "Linux"`, and `reserved = true` or the API will reject any value supplied.
+	LinuxFxVersion *string `pulumi:"linuxFxVersion"`
+	// Is "MySQL In App" Enabled? This runs a local MySQL instance with your app and shares resources from the App Service plan.
+	//
+	// > **NOTE:** MySQL In App is not intended for production environments and will not scale beyond a single instance. Instead you may wish to use Azure Database for MySQL.
+	LocalMysqlEnabled *bool `pulumi:"localMysqlEnabled"`
+	// The Managed Pipeline Mode. Possible values are `Integrated` and `Classic`. Defaults to `Integrated`.
+	ManagedPipelineMode *string `pulumi:"managedPipelineMode"`
+	// The minimum supported TLS version for the app service. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new app services.
+	MinTlsVersion *string `pulumi:"minTlsVersion"`
+	// The scaled number of workers (for per site scaling) of this App Service. Requires that `perSiteScaling` is enabled on the `appservice.Plan`. [For more information - please see Microsoft documentation on high-density hosting](https://docs.microsoft.com/azure/app-service/manage-scale-per-app).
+	NumberOfWorkers *int `pulumi:"numberOfWorkers"`
+	// The version of PHP to use in this App Service. Possible values are `5.5`, `5.6`, `7.0`, `7.1`, `7.2`, `7.3` and `7.4`.
+	PhpVersion *string `pulumi:"phpVersion"`
+	// The version of Python to use in this App Service. Possible values are `2.7` and `3.4`.
+	PythonVersion *string `pulumi:"pythonVersion"`
+	// Is Remote Debugging Enabled? Defaults to `false`.
+	RemoteDebuggingEnabled *bool `pulumi:"remoteDebuggingEnabled"`
+	// Which version of Visual Studio should the Remote Debugger be compatible with? Currently only `VS2022` is supported.
+	RemoteDebuggingVersion *string `pulumi:"remoteDebuggingVersion"`
+	// A list of `scmIpRestriction` objects representing IP restrictions as defined below.
+	//
+	// > **NOTE** User has to explicitly set `scmIpRestriction` to empty slice (`[]`) to remove it.
+	ScmIpRestrictions []AppServiceSiteConfigScmIpRestriction `pulumi:"scmIpRestrictions"`
+	// The type of Source Control enabled for this App Service. Defaults to `None`. Possible values are: `BitbucketGit`, `BitbucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None`, `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`
+	ScmType *string `pulumi:"scmType"`
+	// IP security restrictions for scm to use main. Defaults to `false`.
+	//
+	// > **NOTE** Any `scmIpRestriction` blocks configured are ignored by the service when `scmUseMainIpRestriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+	ScmUseMainIpRestriction *bool `pulumi:"scmUseMainIpRestriction"`
+	// Should the App Service run in 32 bit mode, rather than 64 bit mode?
+	//
+	// > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `use32BitWorkerProcess` must be set to `true`.
+	Use32BitWorkerProcess *bool `pulumi:"use32BitWorkerProcess"`
+	// Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+	//
+	// > **NOTE:** This setting supersedes the previous mechanism of setting the `appSettings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+	VnetRouteAllEnabled *bool `pulumi:"vnetRouteAllEnabled"`
+	// Should WebSockets be enabled?
+	WebsocketsEnabled *bool `pulumi:"websocketsEnabled"`
+	// The Windows Docker container image (`DOCKER|<user/image:tag>`)
+	WindowsFxVersion *string `pulumi:"windowsFxVersion"`
+}
+
+// AppServiceSiteConfigInput is an input type that accepts AppServiceSiteConfigArgs and AppServiceSiteConfigOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigInput` via:
+//
+//	AppServiceSiteConfigArgs{...}
+type AppServiceSiteConfigInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigOutput() AppServiceSiteConfigOutput
+	ToAppServiceSiteConfigOutputWithContext(context.Context) AppServiceSiteConfigOutput
+}
+
+type AppServiceSiteConfigArgs struct {
+	// Are Managed Identity Credentials used for Azure Container Registry pull
+	AcrUseManagedIdentityCredentials pulumi.BoolPtrInput `pulumi:"acrUseManagedIdentityCredentials"`
+	// If using User Managed Identity, the User Managed Identity Client Id
+	//
+	// > **NOTE:** When using User Managed Identity with Azure Container Registry the Identity will need to have the [ACRPull role assigned](https://docs.microsoft.com/azure/container-registry/container-registry-authentication-managed-identity#example-1-access-with-a-user-assigned-identity)
+	AcrUserManagedIdentityClientId pulumi.StringPtrInput `pulumi:"acrUserManagedIdentityClientId"`
+	// Should the app be loaded at all times? Defaults to `false`.
+	//
+	// > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `alwaysOn` must be set to `false`.
+	AlwaysOn pulumi.BoolPtrInput `pulumi:"alwaysOn"`
+	// App command line to launch, e.g. `/sbin/myserver -b 0.0.0.0`.
+	AppCommandLine pulumi.StringPtrInput `pulumi:"appCommandLine"`
+	// The name of the slot to automatically swap to during deployment
+	AutoSwapSlotName pulumi.StringPtrInput `pulumi:"autoSwapSlotName"`
+	// A `cors` block as defined below.
+	Cors AppServiceSiteConfigCorsPtrInput `pulumi:"cors"`
+	// The ordering of default documents to load, if an address isn't specified.
+	DefaultDocuments pulumi.StringArrayInput `pulumi:"defaultDocuments"`
+	// The version of the .NET framework's CLR used in this App Service. Possible values are `v2.0` (which will use the latest version of the .NET framework for the .NET CLR v2 - currently `.net 3.5`), `v4.0` (which corresponds to the latest version of the .NET CLR v4 - which at the time of writing is `.net 4.7.1`), `v5.0` and `v6.0`. [For more information on which .NET CLR version to use based on the .NET framework you're targeting - please see this table](https://en.wikipedia.org/wiki/.NET_Framework_version_history#Overview). Defaults to `v4.0`.
+	DotnetFrameworkVersion pulumi.StringPtrInput `pulumi:"dotnetFrameworkVersion"`
+	// State of FTP / FTPS service for this App Service. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`.
+	FtpsState pulumi.StringPtrInput `pulumi:"ftpsState"`
+	// The health check path to be pinged by App Service. [For more information - please see App Service health check announcement](https://azure.github.io/AppService/2020/08/24/healthcheck-on-app-service.html).
+	HealthCheckPath pulumi.StringPtrInput `pulumi:"healthCheckPath"`
+	// Is HTTP2 Enabled on this App Service? Defaults to `false`.
+	Http2Enabled pulumi.BoolPtrInput `pulumi:"http2Enabled"`
+	// A list of objects representing ip restrictions as defined below.
+	//
+	// > **NOTE** User has to explicitly set `ipRestriction` to empty slice (`[]`) to remove it.
+	IpRestrictions AppServiceSiteConfigIpRestrictionArrayInput `pulumi:"ipRestrictions"`
+	// The Java Container to use. If specified `javaVersion` and `javaContainerVersion` must also be specified. Possible values are `JAVA`, `JETTY`, and `TOMCAT`.
+	JavaContainer pulumi.StringPtrInput `pulumi:"javaContainer"`
+	// The version of the Java Container to use. If specified `javaVersion` and `javaContainer` must also be specified.
+	JavaContainerVersion pulumi.StringPtrInput `pulumi:"javaContainerVersion"`
+	// The version of Java to use. If specified `javaContainer` and `javaContainerVersion` must also be specified. Possible values are `1.7`, `1.8` and `11` and their specific versions - except for Java 11 (e.g. `1.7.0_80`, `1.8.0_181`, `11`)
+	JavaVersion pulumi.StringPtrInput `pulumi:"javaVersion"`
+	// Linux App Framework and version for the App Service. Possible options are a Docker container (`DOCKER|<user/image:tag>`), a base-64 encoded Docker Compose file (`COMPOSE|${filebase64("compose.yml")}`) or a base-64 encoded Kubernetes Manifest (`KUBE|${filebase64("kubernetes.yml")}`).
+	//
+	// > **NOTE:** To set this property the App Service Plan to which the App belongs must be configured with `kind = "Linux"`, and `reserved = true` or the API will reject any value supplied.
+	LinuxFxVersion pulumi.StringPtrInput `pulumi:"linuxFxVersion"`
+	// Is "MySQL In App" Enabled? This runs a local MySQL instance with your app and shares resources from the App Service plan.
+	//
+	// > **NOTE:** MySQL In App is not intended for production environments and will not scale beyond a single instance. Instead you may wish to use Azure Database for MySQL.
+	LocalMysqlEnabled pulumi.BoolPtrInput `pulumi:"localMysqlEnabled"`
+	// The Managed Pipeline Mode. Possible values are `Integrated` and `Classic`. Defaults to `Integrated`.
+	ManagedPipelineMode pulumi.StringPtrInput `pulumi:"managedPipelineMode"`
+	// The minimum supported TLS version for the app service. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new app services.
+	MinTlsVersion pulumi.StringPtrInput `pulumi:"minTlsVersion"`
+	// The scaled number of workers (for per site scaling) of this App Service. Requires that `perSiteScaling` is enabled on the `appservice.Plan`. [For more information - please see Microsoft documentation on high-density hosting](https://docs.microsoft.com/azure/app-service/manage-scale-per-app).
+	NumberOfWorkers pulumi.IntPtrInput `pulumi:"numberOfWorkers"`
+	// The version of PHP to use in this App Service. Possible values are `5.5`, `5.6`, `7.0`, `7.1`, `7.2`, `7.3` and `7.4`.
+	PhpVersion pulumi.StringPtrInput `pulumi:"phpVersion"`
+	// The version of Python to use in this App Service. Possible values are `2.7` and `3.4`.
+	PythonVersion pulumi.StringPtrInput `pulumi:"pythonVersion"`
+	// Is Remote Debugging Enabled? Defaults to `false`.
+	RemoteDebuggingEnabled pulumi.BoolPtrInput `pulumi:"remoteDebuggingEnabled"`
+	// Which version of Visual Studio should the Remote Debugger be compatible with? Currently only `VS2022` is supported.
+	RemoteDebuggingVersion pulumi.StringPtrInput `pulumi:"remoteDebuggingVersion"`
+	// A list of `scmIpRestriction` objects representing IP restrictions as defined below.
+	//
+	// > **NOTE** User has to explicitly set `scmIpRestriction` to empty slice (`[]`) to remove it.
+	ScmIpRestrictions AppServiceSiteConfigScmIpRestrictionArrayInput `pulumi:"scmIpRestrictions"`
+	// The type of Source Control enabled for this App Service. Defaults to `None`. Possible values are: `BitbucketGit`, `BitbucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None`, `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`
+	ScmType pulumi.StringPtrInput `pulumi:"scmType"`
+	// IP security restrictions for scm to use main. Defaults to `false`.
+	//
+	// > **NOTE** Any `scmIpRestriction` blocks configured are ignored by the service when `scmUseMainIpRestriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+	ScmUseMainIpRestriction pulumi.BoolPtrInput `pulumi:"scmUseMainIpRestriction"`
+	// Should the App Service run in 32 bit mode, rather than 64 bit mode?
+	//
+	// > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `use32BitWorkerProcess` must be set to `true`.
+	Use32BitWorkerProcess pulumi.BoolPtrInput `pulumi:"use32BitWorkerProcess"`
+	// Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+	//
+	// > **NOTE:** This setting supersedes the previous mechanism of setting the `appSettings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+	VnetRouteAllEnabled pulumi.BoolPtrInput `pulumi:"vnetRouteAllEnabled"`
+	// Should WebSockets be enabled?
+	WebsocketsEnabled pulumi.BoolPtrInput `pulumi:"websocketsEnabled"`
+	// The Windows Docker container image (`DOCKER|<user/image:tag>`)
+	WindowsFxVersion pulumi.StringPtrInput `pulumi:"windowsFxVersion"`
+}
+
+func (AppServiceSiteConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfig)(nil)).Elem()
+}
+
+func (i AppServiceSiteConfigArgs) ToAppServiceSiteConfigOutput() AppServiceSiteConfigOutput {
+	return i.ToAppServiceSiteConfigOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigArgs) ToAppServiceSiteConfigOutputWithContext(ctx context.Context) AppServiceSiteConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigOutput)
+}
+
+func (i AppServiceSiteConfigArgs) ToAppServiceSiteConfigPtrOutput() AppServiceSiteConfigPtrOutput {
+	return i.ToAppServiceSiteConfigPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigArgs) ToAppServiceSiteConfigPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigOutput).ToAppServiceSiteConfigPtrOutputWithContext(ctx)
+}
+
+// AppServiceSiteConfigPtrInput is an input type that accepts AppServiceSiteConfigArgs, AppServiceSiteConfigPtr and AppServiceSiteConfigPtrOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigPtrInput` via:
+//
+//	        AppServiceSiteConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceSiteConfigPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigPtrOutput() AppServiceSiteConfigPtrOutput
+	ToAppServiceSiteConfigPtrOutputWithContext(context.Context) AppServiceSiteConfigPtrOutput
+}
+
+type appServiceSiteConfigPtrType AppServiceSiteConfigArgs
+
+func AppServiceSiteConfigPtr(v *AppServiceSiteConfigArgs) AppServiceSiteConfigPtrInput {
+	return (*appServiceSiteConfigPtrType)(v)
+}
+
+func (*appServiceSiteConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSiteConfig)(nil)).Elem()
+}
+
+func (i *appServiceSiteConfigPtrType) ToAppServiceSiteConfigPtrOutput() AppServiceSiteConfigPtrOutput {
+	return i.ToAppServiceSiteConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceSiteConfigPtrType) ToAppServiceSiteConfigPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigPtrOutput)
+}
+
+type AppServiceSiteConfigOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfig)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigOutput) ToAppServiceSiteConfigOutput() AppServiceSiteConfigOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigOutput) ToAppServiceSiteConfigOutputWithContext(ctx context.Context) AppServiceSiteConfigOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigOutput) ToAppServiceSiteConfigPtrOutput() AppServiceSiteConfigPtrOutput {
+	return o.ToAppServiceSiteConfigPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceSiteConfigOutput) ToAppServiceSiteConfigPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceSiteConfig) *AppServiceSiteConfig {
+		return &v
+	}).(AppServiceSiteConfigPtrOutput)
+}
+
+// Are Managed Identity Credentials used for Azure Container Registry pull
+func (o AppServiceSiteConfigOutput) AcrUseManagedIdentityCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *bool { return v.AcrUseManagedIdentityCredentials }).(pulumi.BoolPtrOutput)
+}
+
+// If using User Managed Identity, the User Managed Identity Client Id
+//
+// > **NOTE:** When using User Managed Identity with Azure Container Registry the Identity will need to have the [ACRPull role assigned](https://docs.microsoft.com/azure/container-registry/container-registry-authentication-managed-identity#example-1-access-with-a-user-assigned-identity)
+func (o AppServiceSiteConfigOutput) AcrUserManagedIdentityClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.AcrUserManagedIdentityClientId }).(pulumi.StringPtrOutput)
+}
+
+// Should the app be loaded at all times? Defaults to `false`.
+//
+// > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `alwaysOn` must be set to `false`.
+func (o AppServiceSiteConfigOutput) AlwaysOn() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *bool { return v.AlwaysOn }).(pulumi.BoolPtrOutput)
+}
+
+// App command line to launch, e.g. `/sbin/myserver -b 0.0.0.0`.
+func (o AppServiceSiteConfigOutput) AppCommandLine() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.AppCommandLine }).(pulumi.StringPtrOutput)
+}
+
+// The name of the slot to automatically swap to during deployment
+func (o AppServiceSiteConfigOutput) AutoSwapSlotName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.AutoSwapSlotName }).(pulumi.StringPtrOutput)
+}
+
+// A `cors` block as defined below.
+func (o AppServiceSiteConfigOutput) Cors() AppServiceSiteConfigCorsPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *AppServiceSiteConfigCors { return v.Cors }).(AppServiceSiteConfigCorsPtrOutput)
+}
+
+// The ordering of default documents to load, if an address isn't specified.
+func (o AppServiceSiteConfigOutput) DefaultDocuments() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) []string { return v.DefaultDocuments }).(pulumi.StringArrayOutput)
+}
+
+// The version of the .NET framework's CLR used in this App Service. Possible values are `v2.0` (which will use the latest version of the .NET framework for the .NET CLR v2 - currently `.net 3.5`), `v4.0` (which corresponds to the latest version of the .NET CLR v4 - which at the time of writing is `.net 4.7.1`), `v5.0` and `v6.0`. [For more information on which .NET CLR version to use based on the .NET framework you're targeting - please see this table](https://en.wikipedia.org/wiki/.NET_Framework_version_history#Overview). Defaults to `v4.0`.
+func (o AppServiceSiteConfigOutput) DotnetFrameworkVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.DotnetFrameworkVersion }).(pulumi.StringPtrOutput)
+}
+
+// State of FTP / FTPS service for this App Service. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`.
+func (o AppServiceSiteConfigOutput) FtpsState() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.FtpsState }).(pulumi.StringPtrOutput)
+}
+
+// The health check path to be pinged by App Service. [For more information - please see App Service health check announcement](https://azure.github.io/AppService/2020/08/24/healthcheck-on-app-service.html).
+func (o AppServiceSiteConfigOutput) HealthCheckPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.HealthCheckPath }).(pulumi.StringPtrOutput)
+}
+
+// Is HTTP2 Enabled on this App Service? Defaults to `false`.
+func (o AppServiceSiteConfigOutput) Http2Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *bool { return v.Http2Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// A list of objects representing ip restrictions as defined below.
+//
+// > **NOTE** User has to explicitly set `ipRestriction` to empty slice (`[]`) to remove it.
+func (o AppServiceSiteConfigOutput) IpRestrictions() AppServiceSiteConfigIpRestrictionArrayOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) []AppServiceSiteConfigIpRestriction { return v.IpRestrictions }).(AppServiceSiteConfigIpRestrictionArrayOutput)
+}
+
+// The Java Container to use. If specified `javaVersion` and `javaContainerVersion` must also be specified. Possible values are `JAVA`, `JETTY`, and `TOMCAT`.
+func (o AppServiceSiteConfigOutput) JavaContainer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.JavaContainer }).(pulumi.StringPtrOutput)
+}
+
+// The version of the Java Container to use. If specified `javaVersion` and `javaContainer` must also be specified.
+func (o AppServiceSiteConfigOutput) JavaContainerVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.JavaContainerVersion }).(pulumi.StringPtrOutput)
+}
+
+// The version of Java to use. If specified `javaContainer` and `javaContainerVersion` must also be specified. Possible values are `1.7`, `1.8` and `11` and their specific versions - except for Java 11 (e.g. `1.7.0_80`, `1.8.0_181`, `11`)
+func (o AppServiceSiteConfigOutput) JavaVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.JavaVersion }).(pulumi.StringPtrOutput)
+}
+
+// Linux App Framework and version for the App Service. Possible options are a Docker container (`DOCKER|<user/image:tag>`), a base-64 encoded Docker Compose file (`COMPOSE|${filebase64("compose.yml")}`) or a base-64 encoded Kubernetes Manifest (`KUBE|${filebase64("kubernetes.yml")}`).
+//
+// > **NOTE:** To set this property the App Service Plan to which the App belongs must be configured with `kind = "Linux"`, and `reserved = true` or the API will reject any value supplied.
+func (o AppServiceSiteConfigOutput) LinuxFxVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.LinuxFxVersion }).(pulumi.StringPtrOutput)
+}
+
+// Is "MySQL In App" Enabled? This runs a local MySQL instance with your app and shares resources from the App Service plan.
+//
+// > **NOTE:** MySQL In App is not intended for production environments and will not scale beyond a single instance. Instead you may wish to use Azure Database for MySQL.
+func (o AppServiceSiteConfigOutput) LocalMysqlEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *bool { return v.LocalMysqlEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// The Managed Pipeline Mode. Possible values are `Integrated` and `Classic`. Defaults to `Integrated`.
+func (o AppServiceSiteConfigOutput) ManagedPipelineMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.ManagedPipelineMode }).(pulumi.StringPtrOutput)
+}
+
+// The minimum supported TLS version for the app service. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new app services.
+func (o AppServiceSiteConfigOutput) MinTlsVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.MinTlsVersion }).(pulumi.StringPtrOutput)
+}
+
+// The scaled number of workers (for per site scaling) of this App Service. Requires that `perSiteScaling` is enabled on the `appservice.Plan`. [For more information - please see Microsoft documentation on high-density hosting](https://docs.microsoft.com/azure/app-service/manage-scale-per-app).
+func (o AppServiceSiteConfigOutput) NumberOfWorkers() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *int { return v.NumberOfWorkers }).(pulumi.IntPtrOutput)
+}
+
+// The version of PHP to use in this App Service. Possible values are `5.5`, `5.6`, `7.0`, `7.1`, `7.2`, `7.3` and `7.4`.
+func (o AppServiceSiteConfigOutput) PhpVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.PhpVersion }).(pulumi.StringPtrOutput)
+}
+
+// The version of Python to use in this App Service. Possible values are `2.7` and `3.4`.
+func (o AppServiceSiteConfigOutput) PythonVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.PythonVersion }).(pulumi.StringPtrOutput)
+}
+
+// Is Remote Debugging Enabled? Defaults to `false`.
+func (o AppServiceSiteConfigOutput) RemoteDebuggingEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *bool { return v.RemoteDebuggingEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Which version of Visual Studio should the Remote Debugger be compatible with? Currently only `VS2022` is supported.
+func (o AppServiceSiteConfigOutput) RemoteDebuggingVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.RemoteDebuggingVersion }).(pulumi.StringPtrOutput)
+}
+
+// A list of `scmIpRestriction` objects representing IP restrictions as defined below.
+//
+// > **NOTE** User has to explicitly set `scmIpRestriction` to empty slice (`[]`) to remove it.
+func (o AppServiceSiteConfigOutput) ScmIpRestrictions() AppServiceSiteConfigScmIpRestrictionArrayOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) []AppServiceSiteConfigScmIpRestriction { return v.ScmIpRestrictions }).(AppServiceSiteConfigScmIpRestrictionArrayOutput)
+}
+
+// The type of Source Control enabled for this App Service. Defaults to `None`. Possible values are: `BitbucketGit`, `BitbucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None`, `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`
+func (o AppServiceSiteConfigOutput) ScmType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.ScmType }).(pulumi.StringPtrOutput)
+}
+
+// IP security restrictions for scm to use main. Defaults to `false`.
+//
+// > **NOTE** Any `scmIpRestriction` blocks configured are ignored by the service when `scmUseMainIpRestriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+func (o AppServiceSiteConfigOutput) ScmUseMainIpRestriction() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *bool { return v.ScmUseMainIpRestriction }).(pulumi.BoolPtrOutput)
+}
+
+// Should the App Service run in 32 bit mode, rather than 64 bit mode?
+//
+// > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `use32BitWorkerProcess` must be set to `true`.
+func (o AppServiceSiteConfigOutput) Use32BitWorkerProcess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *bool { return v.Use32BitWorkerProcess }).(pulumi.BoolPtrOutput)
+}
+
+// Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+//
+// > **NOTE:** This setting supersedes the previous mechanism of setting the `appSettings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+func (o AppServiceSiteConfigOutput) VnetRouteAllEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *bool { return v.VnetRouteAllEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Should WebSockets be enabled?
+func (o AppServiceSiteConfigOutput) WebsocketsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *bool { return v.WebsocketsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// The Windows Docker container image (`DOCKER|<user/image:tag>`)
+func (o AppServiceSiteConfigOutput) WindowsFxVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfig) *string { return v.WindowsFxVersion }).(pulumi.StringPtrOutput)
+}
+
+type AppServiceSiteConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSiteConfig)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigPtrOutput) ToAppServiceSiteConfigPtrOutput() AppServiceSiteConfigPtrOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigPtrOutput) ToAppServiceSiteConfigPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigPtrOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigPtrOutput) Elem() AppServiceSiteConfigOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) AppServiceSiteConfig {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceSiteConfig
+		return ret
+	}).(AppServiceSiteConfigOutput)
+}
+
+// Are Managed Identity Credentials used for Azure Container Registry pull
+func (o AppServiceSiteConfigPtrOutput) AcrUseManagedIdentityCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AcrUseManagedIdentityCredentials
+	}).(pulumi.BoolPtrOutput)
+}
+
+// If using User Managed Identity, the User Managed Identity Client Id
+//
+// > **NOTE:** When using User Managed Identity with Azure Container Registry the Identity will need to have the [ACRPull role assigned](https://docs.microsoft.com/azure/container-registry/container-registry-authentication-managed-identity#example-1-access-with-a-user-assigned-identity)
+func (o AppServiceSiteConfigPtrOutput) AcrUserManagedIdentityClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AcrUserManagedIdentityClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Should the app be loaded at all times? Defaults to `false`.
+//
+// > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `alwaysOn` must be set to `false`.
+func (o AppServiceSiteConfigPtrOutput) AlwaysOn() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AlwaysOn
+	}).(pulumi.BoolPtrOutput)
+}
+
+// App command line to launch, e.g. `/sbin/myserver -b 0.0.0.0`.
+func (o AppServiceSiteConfigPtrOutput) AppCommandLine() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AppCommandLine
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of the slot to automatically swap to during deployment
+func (o AppServiceSiteConfigPtrOutput) AutoSwapSlotName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AutoSwapSlotName
+	}).(pulumi.StringPtrOutput)
+}
+
+// A `cors` block as defined below.
+func (o AppServiceSiteConfigPtrOutput) Cors() AppServiceSiteConfigCorsPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *AppServiceSiteConfigCors {
+		if v == nil {
+			return nil
+		}
+		return v.Cors
+	}).(AppServiceSiteConfigCorsPtrOutput)
+}
+
+// The ordering of default documents to load, if an address isn't specified.
+func (o AppServiceSiteConfigPtrOutput) DefaultDocuments() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultDocuments
+	}).(pulumi.StringArrayOutput)
+}
+
+// The version of the .NET framework's CLR used in this App Service. Possible values are `v2.0` (which will use the latest version of the .NET framework for the .NET CLR v2 - currently `.net 3.5`), `v4.0` (which corresponds to the latest version of the .NET CLR v4 - which at the time of writing is `.net 4.7.1`), `v5.0` and `v6.0`. [For more information on which .NET CLR version to use based on the .NET framework you're targeting - please see this table](https://en.wikipedia.org/wiki/.NET_Framework_version_history#Overview). Defaults to `v4.0`.
+func (o AppServiceSiteConfigPtrOutput) DotnetFrameworkVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DotnetFrameworkVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// State of FTP / FTPS service for this App Service. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`.
+func (o AppServiceSiteConfigPtrOutput) FtpsState() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FtpsState
+	}).(pulumi.StringPtrOutput)
+}
+
+// The health check path to be pinged by App Service. [For more information - please see App Service health check announcement](https://azure.github.io/AppService/2020/08/24/healthcheck-on-app-service.html).
+func (o AppServiceSiteConfigPtrOutput) HealthCheckPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckPath
+	}).(pulumi.StringPtrOutput)
+}
+
+// Is HTTP2 Enabled on this App Service? Defaults to `false`.
+func (o AppServiceSiteConfigPtrOutput) Http2Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Http2Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A list of objects representing ip restrictions as defined below.
+//
+// > **NOTE** User has to explicitly set `ipRestriction` to empty slice (`[]`) to remove it.
+func (o AppServiceSiteConfigPtrOutput) IpRestrictions() AppServiceSiteConfigIpRestrictionArrayOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) []AppServiceSiteConfigIpRestriction {
+		if v == nil {
+			return nil
+		}
+		return v.IpRestrictions
+	}).(AppServiceSiteConfigIpRestrictionArrayOutput)
+}
+
+// The Java Container to use. If specified `javaVersion` and `javaContainerVersion` must also be specified. Possible values are `JAVA`, `JETTY`, and `TOMCAT`.
+func (o AppServiceSiteConfigPtrOutput) JavaContainer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.JavaContainer
+	}).(pulumi.StringPtrOutput)
+}
+
+// The version of the Java Container to use. If specified `javaVersion` and `javaContainer` must also be specified.
+func (o AppServiceSiteConfigPtrOutput) JavaContainerVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.JavaContainerVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// The version of Java to use. If specified `javaContainer` and `javaContainerVersion` must also be specified. Possible values are `1.7`, `1.8` and `11` and their specific versions - except for Java 11 (e.g. `1.7.0_80`, `1.8.0_181`, `11`)
+func (o AppServiceSiteConfigPtrOutput) JavaVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.JavaVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// Linux App Framework and version for the App Service. Possible options are a Docker container (`DOCKER|<user/image:tag>`), a base-64 encoded Docker Compose file (`COMPOSE|${filebase64("compose.yml")}`) or a base-64 encoded Kubernetes Manifest (`KUBE|${filebase64("kubernetes.yml")}`).
+//
+// > **NOTE:** To set this property the App Service Plan to which the App belongs must be configured with `kind = "Linux"`, and `reserved = true` or the API will reject any value supplied.
+func (o AppServiceSiteConfigPtrOutput) LinuxFxVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LinuxFxVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// Is "MySQL In App" Enabled? This runs a local MySQL instance with your app and shares resources from the App Service plan.
+//
+// > **NOTE:** MySQL In App is not intended for production environments and will not scale beyond a single instance. Instead you may wish to use Azure Database for MySQL.
+func (o AppServiceSiteConfigPtrOutput) LocalMysqlEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.LocalMysqlEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The Managed Pipeline Mode. Possible values are `Integrated` and `Classic`. Defaults to `Integrated`.
+func (o AppServiceSiteConfigPtrOutput) ManagedPipelineMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ManagedPipelineMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// The minimum supported TLS version for the app service. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new app services.
+func (o AppServiceSiteConfigPtrOutput) MinTlsVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MinTlsVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// The scaled number of workers (for per site scaling) of this App Service. Requires that `perSiteScaling` is enabled on the `appservice.Plan`. [For more information - please see Microsoft documentation on high-density hosting](https://docs.microsoft.com/azure/app-service/manage-scale-per-app).
+func (o AppServiceSiteConfigPtrOutput) NumberOfWorkers() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.NumberOfWorkers
+	}).(pulumi.IntPtrOutput)
+}
+
+// The version of PHP to use in this App Service. Possible values are `5.5`, `5.6`, `7.0`, `7.1`, `7.2`, `7.3` and `7.4`.
+func (o AppServiceSiteConfigPtrOutput) PhpVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PhpVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// The version of Python to use in this App Service. Possible values are `2.7` and `3.4`.
+func (o AppServiceSiteConfigPtrOutput) PythonVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PythonVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// Is Remote Debugging Enabled? Defaults to `false`.
+func (o AppServiceSiteConfigPtrOutput) RemoteDebuggingEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RemoteDebuggingEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Which version of Visual Studio should the Remote Debugger be compatible with? Currently only `VS2022` is supported.
+func (o AppServiceSiteConfigPtrOutput) RemoteDebuggingVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RemoteDebuggingVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// A list of `scmIpRestriction` objects representing IP restrictions as defined below.
+//
+// > **NOTE** User has to explicitly set `scmIpRestriction` to empty slice (`[]`) to remove it.
+func (o AppServiceSiteConfigPtrOutput) ScmIpRestrictions() AppServiceSiteConfigScmIpRestrictionArrayOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) []AppServiceSiteConfigScmIpRestriction {
+		if v == nil {
+			return nil
+		}
+		return v.ScmIpRestrictions
+	}).(AppServiceSiteConfigScmIpRestrictionArrayOutput)
+}
+
+// The type of Source Control enabled for this App Service. Defaults to `None`. Possible values are: `BitbucketGit`, `BitbucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None`, `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`
+func (o AppServiceSiteConfigPtrOutput) ScmType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ScmType
+	}).(pulumi.StringPtrOutput)
+}
+
+// IP security restrictions for scm to use main. Defaults to `false`.
+//
+// > **NOTE** Any `scmIpRestriction` blocks configured are ignored by the service when `scmUseMainIpRestriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+func (o AppServiceSiteConfigPtrOutput) ScmUseMainIpRestriction() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ScmUseMainIpRestriction
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Should the App Service run in 32 bit mode, rather than 64 bit mode?
+//
+// > **NOTE:** when using an App Service Plan in the `Free` or `Shared` Tiers `use32BitWorkerProcess` must be set to `true`.
+func (o AppServiceSiteConfigPtrOutput) Use32BitWorkerProcess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Use32BitWorkerProcess
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+//
+// > **NOTE:** This setting supersedes the previous mechanism of setting the `appSettings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+func (o AppServiceSiteConfigPtrOutput) VnetRouteAllEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.VnetRouteAllEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Should WebSockets be enabled?
+func (o AppServiceSiteConfigPtrOutput) WebsocketsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.WebsocketsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The Windows Docker container image (`DOCKER|<user/image:tag>`)
+func (o AppServiceSiteConfigPtrOutput) WindowsFxVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.WindowsFxVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppServiceSiteConfigCors struct {
+	// A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+	AllowedOrigins []string `pulumi:"allowedOrigins"`
+	// Are credentials supported?
+	SupportCredentials *bool `pulumi:"supportCredentials"`
+}
+
+// AppServiceSiteConfigCorsInput is an input type that accepts AppServiceSiteConfigCorsArgs and AppServiceSiteConfigCorsOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigCorsInput` via:
+//
+//	AppServiceSiteConfigCorsArgs{...}
+type AppServiceSiteConfigCorsInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigCorsOutput() AppServiceSiteConfigCorsOutput
+	ToAppServiceSiteConfigCorsOutputWithContext(context.Context) AppServiceSiteConfigCorsOutput
+}
+
+type AppServiceSiteConfigCorsArgs struct {
+	// A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+	AllowedOrigins pulumi.StringArrayInput `pulumi:"allowedOrigins"`
+	// Are credentials supported?
+	SupportCredentials pulumi.BoolPtrInput `pulumi:"supportCredentials"`
+}
+
+func (AppServiceSiteConfigCorsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfigCors)(nil)).Elem()
+}
+
+func (i AppServiceSiteConfigCorsArgs) ToAppServiceSiteConfigCorsOutput() AppServiceSiteConfigCorsOutput {
+	return i.ToAppServiceSiteConfigCorsOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigCorsArgs) ToAppServiceSiteConfigCorsOutputWithContext(ctx context.Context) AppServiceSiteConfigCorsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigCorsOutput)
+}
+
+func (i AppServiceSiteConfigCorsArgs) ToAppServiceSiteConfigCorsPtrOutput() AppServiceSiteConfigCorsPtrOutput {
+	return i.ToAppServiceSiteConfigCorsPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigCorsArgs) ToAppServiceSiteConfigCorsPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigCorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigCorsOutput).ToAppServiceSiteConfigCorsPtrOutputWithContext(ctx)
+}
+
+// AppServiceSiteConfigCorsPtrInput is an input type that accepts AppServiceSiteConfigCorsArgs, AppServiceSiteConfigCorsPtr and AppServiceSiteConfigCorsPtrOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigCorsPtrInput` via:
+//
+//	        AppServiceSiteConfigCorsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceSiteConfigCorsPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigCorsPtrOutput() AppServiceSiteConfigCorsPtrOutput
+	ToAppServiceSiteConfigCorsPtrOutputWithContext(context.Context) AppServiceSiteConfigCorsPtrOutput
+}
+
+type appServiceSiteConfigCorsPtrType AppServiceSiteConfigCorsArgs
+
+func AppServiceSiteConfigCorsPtr(v *AppServiceSiteConfigCorsArgs) AppServiceSiteConfigCorsPtrInput {
+	return (*appServiceSiteConfigCorsPtrType)(v)
+}
+
+func (*appServiceSiteConfigCorsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSiteConfigCors)(nil)).Elem()
+}
+
+func (i *appServiceSiteConfigCorsPtrType) ToAppServiceSiteConfigCorsPtrOutput() AppServiceSiteConfigCorsPtrOutput {
+	return i.ToAppServiceSiteConfigCorsPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceSiteConfigCorsPtrType) ToAppServiceSiteConfigCorsPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigCorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigCorsPtrOutput)
+}
+
+type AppServiceSiteConfigCorsOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigCorsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfigCors)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigCorsOutput) ToAppServiceSiteConfigCorsOutput() AppServiceSiteConfigCorsOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigCorsOutput) ToAppServiceSiteConfigCorsOutputWithContext(ctx context.Context) AppServiceSiteConfigCorsOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigCorsOutput) ToAppServiceSiteConfigCorsPtrOutput() AppServiceSiteConfigCorsPtrOutput {
+	return o.ToAppServiceSiteConfigCorsPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceSiteConfigCorsOutput) ToAppServiceSiteConfigCorsPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigCorsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceSiteConfigCors) *AppServiceSiteConfigCors {
+		return &v
+	}).(AppServiceSiteConfigCorsPtrOutput)
+}
+
+// A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+func (o AppServiceSiteConfigCorsOutput) AllowedOrigins() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigCors) []string { return v.AllowedOrigins }).(pulumi.StringArrayOutput)
+}
+
+// Are credentials supported?
+func (o AppServiceSiteConfigCorsOutput) SupportCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigCors) *bool { return v.SupportCredentials }).(pulumi.BoolPtrOutput)
+}
+
+type AppServiceSiteConfigCorsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigCorsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSiteConfigCors)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigCorsPtrOutput) ToAppServiceSiteConfigCorsPtrOutput() AppServiceSiteConfigCorsPtrOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigCorsPtrOutput) ToAppServiceSiteConfigCorsPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigCorsPtrOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigCorsPtrOutput) Elem() AppServiceSiteConfigCorsOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigCors) AppServiceSiteConfigCors {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceSiteConfigCors
+		return ret
+	}).(AppServiceSiteConfigCorsOutput)
+}
+
+// A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+func (o AppServiceSiteConfigCorsPtrOutput) AllowedOrigins() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigCors) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedOrigins
+	}).(pulumi.StringArrayOutput)
+}
+
+// Are credentials supported?
+func (o AppServiceSiteConfigCorsPtrOutput) SupportCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigCors) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SupportCredentials
+	}).(pulumi.BoolPtrOutput)
+}
+
+type AppServiceSiteConfigIpRestriction struct {
+	// Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+	Action *string `pulumi:"action"`
+	// The `headers` block for this specific `ipRestriction` as defined below.
+	Headers *AppServiceSiteConfigIpRestrictionHeaders `pulumi:"headers"`
+	// The IP Address used for this IP Restriction in CIDR notation.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The name for this IP Restriction.
+	Name *string `pulumi:"name"`
+	// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+	Priority *int `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag *string `pulumi:"serviceTag"`
+	// The Virtual Network Subnet ID used for this IP Restriction.
+	//
+	// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+	VirtualNetworkSubnetId *string `pulumi:"virtualNetworkSubnetId"`
+}
+
+// AppServiceSiteConfigIpRestrictionInput is an input type that accepts AppServiceSiteConfigIpRestrictionArgs and AppServiceSiteConfigIpRestrictionOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigIpRestrictionInput` via:
+//
+//	AppServiceSiteConfigIpRestrictionArgs{...}
+type AppServiceSiteConfigIpRestrictionInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigIpRestrictionOutput() AppServiceSiteConfigIpRestrictionOutput
+	ToAppServiceSiteConfigIpRestrictionOutputWithContext(context.Context) AppServiceSiteConfigIpRestrictionOutput
+}
+
+type AppServiceSiteConfigIpRestrictionArgs struct {
+	// Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	// The `headers` block for this specific `ipRestriction` as defined below.
+	Headers AppServiceSiteConfigIpRestrictionHeadersPtrInput `pulumi:"headers"`
+	// The IP Address used for this IP Restriction in CIDR notation.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The name for this IP Restriction.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+	Priority pulumi.IntPtrInput `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag pulumi.StringPtrInput `pulumi:"serviceTag"`
+	// The Virtual Network Subnet ID used for this IP Restriction.
+	//
+	// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+	VirtualNetworkSubnetId pulumi.StringPtrInput `pulumi:"virtualNetworkSubnetId"`
+}
+
+func (AppServiceSiteConfigIpRestrictionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (i AppServiceSiteConfigIpRestrictionArgs) ToAppServiceSiteConfigIpRestrictionOutput() AppServiceSiteConfigIpRestrictionOutput {
+	return i.ToAppServiceSiteConfigIpRestrictionOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigIpRestrictionArgs) ToAppServiceSiteConfigIpRestrictionOutputWithContext(ctx context.Context) AppServiceSiteConfigIpRestrictionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigIpRestrictionOutput)
+}
+
+// AppServiceSiteConfigIpRestrictionArrayInput is an input type that accepts AppServiceSiteConfigIpRestrictionArray and AppServiceSiteConfigIpRestrictionArrayOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigIpRestrictionArrayInput` via:
+//
+//	AppServiceSiteConfigIpRestrictionArray{ AppServiceSiteConfigIpRestrictionArgs{...} }
+type AppServiceSiteConfigIpRestrictionArrayInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigIpRestrictionArrayOutput() AppServiceSiteConfigIpRestrictionArrayOutput
+	ToAppServiceSiteConfigIpRestrictionArrayOutputWithContext(context.Context) AppServiceSiteConfigIpRestrictionArrayOutput
+}
+
+type AppServiceSiteConfigIpRestrictionArray []AppServiceSiteConfigIpRestrictionInput
+
+func (AppServiceSiteConfigIpRestrictionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppServiceSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (i AppServiceSiteConfigIpRestrictionArray) ToAppServiceSiteConfigIpRestrictionArrayOutput() AppServiceSiteConfigIpRestrictionArrayOutput {
+	return i.ToAppServiceSiteConfigIpRestrictionArrayOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigIpRestrictionArray) ToAppServiceSiteConfigIpRestrictionArrayOutputWithContext(ctx context.Context) AppServiceSiteConfigIpRestrictionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigIpRestrictionArrayOutput)
+}
+
+type AppServiceSiteConfigIpRestrictionOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigIpRestrictionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigIpRestrictionOutput) ToAppServiceSiteConfigIpRestrictionOutput() AppServiceSiteConfigIpRestrictionOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigIpRestrictionOutput) ToAppServiceSiteConfigIpRestrictionOutputWithContext(ctx context.Context) AppServiceSiteConfigIpRestrictionOutput {
+	return o
+}
+
+// Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+func (o AppServiceSiteConfigIpRestrictionOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigIpRestriction) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+// The `headers` block for this specific `ipRestriction` as defined below.
+func (o AppServiceSiteConfigIpRestrictionOutput) Headers() AppServiceSiteConfigIpRestrictionHeadersPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigIpRestriction) *AppServiceSiteConfigIpRestrictionHeaders { return v.Headers }).(AppServiceSiteConfigIpRestrictionHeadersPtrOutput)
+}
+
+// The IP Address used for this IP Restriction in CIDR notation.
+func (o AppServiceSiteConfigIpRestrictionOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigIpRestriction) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The name for this IP Restriction.
+func (o AppServiceSiteConfigIpRestrictionOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigIpRestriction) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+func (o AppServiceSiteConfigIpRestrictionOutput) Priority() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigIpRestriction) *int { return v.Priority }).(pulumi.IntPtrOutput)
+}
+
+// The Service Tag used for this IP Restriction.
+func (o AppServiceSiteConfigIpRestrictionOutput) ServiceTag() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigIpRestriction) *string { return v.ServiceTag }).(pulumi.StringPtrOutput)
+}
+
+// The Virtual Network Subnet ID used for this IP Restriction.
+//
+// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+func (o AppServiceSiteConfigIpRestrictionOutput) VirtualNetworkSubnetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigIpRestriction) *string { return v.VirtualNetworkSubnetId }).(pulumi.StringPtrOutput)
+}
+
+type AppServiceSiteConfigIpRestrictionArrayOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigIpRestrictionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppServiceSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigIpRestrictionArrayOutput) ToAppServiceSiteConfigIpRestrictionArrayOutput() AppServiceSiteConfigIpRestrictionArrayOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigIpRestrictionArrayOutput) ToAppServiceSiteConfigIpRestrictionArrayOutputWithContext(ctx context.Context) AppServiceSiteConfigIpRestrictionArrayOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigIpRestrictionArrayOutput) Index(i pulumi.IntInput) AppServiceSiteConfigIpRestrictionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppServiceSiteConfigIpRestriction {
+		return vs[0].([]AppServiceSiteConfigIpRestriction)[vs[1].(int)]
+	}).(AppServiceSiteConfigIpRestrictionOutput)
+}
+
+type AppServiceSiteConfigIpRestrictionHeaders struct {
+	// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+	XAzureFdids []string `pulumi:"xAzureFdids"`
+	// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+	XFdHealthProbe *string `pulumi:"xFdHealthProbe"`
+	// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+	XForwardedFors []string `pulumi:"xForwardedFors"`
+	// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+	XForwardedHosts []string `pulumi:"xForwardedHosts"`
+}
+
+// AppServiceSiteConfigIpRestrictionHeadersInput is an input type that accepts AppServiceSiteConfigIpRestrictionHeadersArgs and AppServiceSiteConfigIpRestrictionHeadersOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigIpRestrictionHeadersInput` via:
+//
+//	AppServiceSiteConfigIpRestrictionHeadersArgs{...}
+type AppServiceSiteConfigIpRestrictionHeadersInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigIpRestrictionHeadersOutput() AppServiceSiteConfigIpRestrictionHeadersOutput
+	ToAppServiceSiteConfigIpRestrictionHeadersOutputWithContext(context.Context) AppServiceSiteConfigIpRestrictionHeadersOutput
+}
+
+type AppServiceSiteConfigIpRestrictionHeadersArgs struct {
+	// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+	XAzureFdids pulumi.StringArrayInput `pulumi:"xAzureFdids"`
+	// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+	XFdHealthProbe pulumi.StringPtrInput `pulumi:"xFdHealthProbe"`
+	// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+	XForwardedFors pulumi.StringArrayInput `pulumi:"xForwardedFors"`
+	// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+	XForwardedHosts pulumi.StringArrayInput `pulumi:"xForwardedHosts"`
+}
+
+func (AppServiceSiteConfigIpRestrictionHeadersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfigIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (i AppServiceSiteConfigIpRestrictionHeadersArgs) ToAppServiceSiteConfigIpRestrictionHeadersOutput() AppServiceSiteConfigIpRestrictionHeadersOutput {
+	return i.ToAppServiceSiteConfigIpRestrictionHeadersOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigIpRestrictionHeadersArgs) ToAppServiceSiteConfigIpRestrictionHeadersOutputWithContext(ctx context.Context) AppServiceSiteConfigIpRestrictionHeadersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigIpRestrictionHeadersOutput)
+}
+
+func (i AppServiceSiteConfigIpRestrictionHeadersArgs) ToAppServiceSiteConfigIpRestrictionHeadersPtrOutput() AppServiceSiteConfigIpRestrictionHeadersPtrOutput {
+	return i.ToAppServiceSiteConfigIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigIpRestrictionHeadersArgs) ToAppServiceSiteConfigIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigIpRestrictionHeadersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigIpRestrictionHeadersOutput).ToAppServiceSiteConfigIpRestrictionHeadersPtrOutputWithContext(ctx)
+}
+
+// AppServiceSiteConfigIpRestrictionHeadersPtrInput is an input type that accepts AppServiceSiteConfigIpRestrictionHeadersArgs, AppServiceSiteConfigIpRestrictionHeadersPtr and AppServiceSiteConfigIpRestrictionHeadersPtrOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigIpRestrictionHeadersPtrInput` via:
+//
+//	        AppServiceSiteConfigIpRestrictionHeadersArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceSiteConfigIpRestrictionHeadersPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigIpRestrictionHeadersPtrOutput() AppServiceSiteConfigIpRestrictionHeadersPtrOutput
+	ToAppServiceSiteConfigIpRestrictionHeadersPtrOutputWithContext(context.Context) AppServiceSiteConfigIpRestrictionHeadersPtrOutput
+}
+
+type appServiceSiteConfigIpRestrictionHeadersPtrType AppServiceSiteConfigIpRestrictionHeadersArgs
+
+func AppServiceSiteConfigIpRestrictionHeadersPtr(v *AppServiceSiteConfigIpRestrictionHeadersArgs) AppServiceSiteConfigIpRestrictionHeadersPtrInput {
+	return (*appServiceSiteConfigIpRestrictionHeadersPtrType)(v)
+}
+
+func (*appServiceSiteConfigIpRestrictionHeadersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSiteConfigIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (i *appServiceSiteConfigIpRestrictionHeadersPtrType) ToAppServiceSiteConfigIpRestrictionHeadersPtrOutput() AppServiceSiteConfigIpRestrictionHeadersPtrOutput {
+	return i.ToAppServiceSiteConfigIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceSiteConfigIpRestrictionHeadersPtrType) ToAppServiceSiteConfigIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigIpRestrictionHeadersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigIpRestrictionHeadersPtrOutput)
+}
+
+type AppServiceSiteConfigIpRestrictionHeadersOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigIpRestrictionHeadersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfigIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigIpRestrictionHeadersOutput) ToAppServiceSiteConfigIpRestrictionHeadersOutput() AppServiceSiteConfigIpRestrictionHeadersOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigIpRestrictionHeadersOutput) ToAppServiceSiteConfigIpRestrictionHeadersOutputWithContext(ctx context.Context) AppServiceSiteConfigIpRestrictionHeadersOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigIpRestrictionHeadersOutput) ToAppServiceSiteConfigIpRestrictionHeadersPtrOutput() AppServiceSiteConfigIpRestrictionHeadersPtrOutput {
+	return o.ToAppServiceSiteConfigIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceSiteConfigIpRestrictionHeadersOutput) ToAppServiceSiteConfigIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigIpRestrictionHeadersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceSiteConfigIpRestrictionHeaders) *AppServiceSiteConfigIpRestrictionHeaders {
+		return &v
+	}).(AppServiceSiteConfigIpRestrictionHeadersPtrOutput)
+}
+
+// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+func (o AppServiceSiteConfigIpRestrictionHeadersOutput) XAzureFdids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigIpRestrictionHeaders) []string { return v.XAzureFdids }).(pulumi.StringArrayOutput)
+}
+
+// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+func (o AppServiceSiteConfigIpRestrictionHeadersOutput) XFdHealthProbe() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigIpRestrictionHeaders) *string { return v.XFdHealthProbe }).(pulumi.StringPtrOutput)
+}
+
+// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+func (o AppServiceSiteConfigIpRestrictionHeadersOutput) XForwardedFors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigIpRestrictionHeaders) []string { return v.XForwardedFors }).(pulumi.StringArrayOutput)
+}
+
+// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+func (o AppServiceSiteConfigIpRestrictionHeadersOutput) XForwardedHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigIpRestrictionHeaders) []string { return v.XForwardedHosts }).(pulumi.StringArrayOutput)
+}
+
+type AppServiceSiteConfigIpRestrictionHeadersPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigIpRestrictionHeadersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSiteConfigIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigIpRestrictionHeadersPtrOutput) ToAppServiceSiteConfigIpRestrictionHeadersPtrOutput() AppServiceSiteConfigIpRestrictionHeadersPtrOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigIpRestrictionHeadersPtrOutput) ToAppServiceSiteConfigIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigIpRestrictionHeadersPtrOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigIpRestrictionHeadersPtrOutput) Elem() AppServiceSiteConfigIpRestrictionHeadersOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigIpRestrictionHeaders) AppServiceSiteConfigIpRestrictionHeaders {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceSiteConfigIpRestrictionHeaders
+		return ret
+	}).(AppServiceSiteConfigIpRestrictionHeadersOutput)
+}
+
+// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+func (o AppServiceSiteConfigIpRestrictionHeadersPtrOutput) XAzureFdids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XAzureFdids
+	}).(pulumi.StringArrayOutput)
+}
+
+// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+func (o AppServiceSiteConfigIpRestrictionHeadersPtrOutput) XFdHealthProbe() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigIpRestrictionHeaders) *string {
+		if v == nil {
+			return nil
+		}
+		return v.XFdHealthProbe
+	}).(pulumi.StringPtrOutput)
+}
+
+// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+func (o AppServiceSiteConfigIpRestrictionHeadersPtrOutput) XForwardedFors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedFors
+	}).(pulumi.StringArrayOutput)
+}
+
+// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+func (o AppServiceSiteConfigIpRestrictionHeadersPtrOutput) XForwardedHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedHosts
+	}).(pulumi.StringArrayOutput)
+}
+
+type AppServiceSiteConfigScmIpRestriction struct {
+	// Allow or Deny access for this IP range. Defaults to `Allow`.
+	Action *string `pulumi:"action"`
+	// The `headers` block for this specific `scmIpRestriction` as defined below.
+	Headers *AppServiceSiteConfigScmIpRestrictionHeaders `pulumi:"headers"`
+	// The IP Address used for this IP Restriction in CIDR notation.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The name for this IP Restriction.
+	Name *string `pulumi:"name"`
+	// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+	Priority *int `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag *string `pulumi:"serviceTag"`
+	// The Virtual Network Subnet ID used for this IP Restriction.
+	//
+	// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+	VirtualNetworkSubnetId *string `pulumi:"virtualNetworkSubnetId"`
+}
+
+// AppServiceSiteConfigScmIpRestrictionInput is an input type that accepts AppServiceSiteConfigScmIpRestrictionArgs and AppServiceSiteConfigScmIpRestrictionOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigScmIpRestrictionInput` via:
+//
+//	AppServiceSiteConfigScmIpRestrictionArgs{...}
+type AppServiceSiteConfigScmIpRestrictionInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigScmIpRestrictionOutput() AppServiceSiteConfigScmIpRestrictionOutput
+	ToAppServiceSiteConfigScmIpRestrictionOutputWithContext(context.Context) AppServiceSiteConfigScmIpRestrictionOutput
+}
+
+type AppServiceSiteConfigScmIpRestrictionArgs struct {
+	// Allow or Deny access for this IP range. Defaults to `Allow`.
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	// The `headers` block for this specific `scmIpRestriction` as defined below.
+	Headers AppServiceSiteConfigScmIpRestrictionHeadersPtrInput `pulumi:"headers"`
+	// The IP Address used for this IP Restriction in CIDR notation.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The name for this IP Restriction.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+	Priority pulumi.IntPtrInput `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag pulumi.StringPtrInput `pulumi:"serviceTag"`
+	// The Virtual Network Subnet ID used for this IP Restriction.
+	//
+	// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+	VirtualNetworkSubnetId pulumi.StringPtrInput `pulumi:"virtualNetworkSubnetId"`
+}
+
+func (AppServiceSiteConfigScmIpRestrictionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (i AppServiceSiteConfigScmIpRestrictionArgs) ToAppServiceSiteConfigScmIpRestrictionOutput() AppServiceSiteConfigScmIpRestrictionOutput {
+	return i.ToAppServiceSiteConfigScmIpRestrictionOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigScmIpRestrictionArgs) ToAppServiceSiteConfigScmIpRestrictionOutputWithContext(ctx context.Context) AppServiceSiteConfigScmIpRestrictionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigScmIpRestrictionOutput)
+}
+
+// AppServiceSiteConfigScmIpRestrictionArrayInput is an input type that accepts AppServiceSiteConfigScmIpRestrictionArray and AppServiceSiteConfigScmIpRestrictionArrayOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigScmIpRestrictionArrayInput` via:
+//
+//	AppServiceSiteConfigScmIpRestrictionArray{ AppServiceSiteConfigScmIpRestrictionArgs{...} }
+type AppServiceSiteConfigScmIpRestrictionArrayInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigScmIpRestrictionArrayOutput() AppServiceSiteConfigScmIpRestrictionArrayOutput
+	ToAppServiceSiteConfigScmIpRestrictionArrayOutputWithContext(context.Context) AppServiceSiteConfigScmIpRestrictionArrayOutput
+}
+
+type AppServiceSiteConfigScmIpRestrictionArray []AppServiceSiteConfigScmIpRestrictionInput
+
+func (AppServiceSiteConfigScmIpRestrictionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppServiceSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (i AppServiceSiteConfigScmIpRestrictionArray) ToAppServiceSiteConfigScmIpRestrictionArrayOutput() AppServiceSiteConfigScmIpRestrictionArrayOutput {
+	return i.ToAppServiceSiteConfigScmIpRestrictionArrayOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigScmIpRestrictionArray) ToAppServiceSiteConfigScmIpRestrictionArrayOutputWithContext(ctx context.Context) AppServiceSiteConfigScmIpRestrictionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigScmIpRestrictionArrayOutput)
+}
+
+type AppServiceSiteConfigScmIpRestrictionOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigScmIpRestrictionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionOutput) ToAppServiceSiteConfigScmIpRestrictionOutput() AppServiceSiteConfigScmIpRestrictionOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionOutput) ToAppServiceSiteConfigScmIpRestrictionOutputWithContext(ctx context.Context) AppServiceSiteConfigScmIpRestrictionOutput {
+	return o
+}
+
+// Allow or Deny access for this IP range. Defaults to `Allow`.
+func (o AppServiceSiteConfigScmIpRestrictionOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigScmIpRestriction) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+// The `headers` block for this specific `scmIpRestriction` as defined below.
+func (o AppServiceSiteConfigScmIpRestrictionOutput) Headers() AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigScmIpRestriction) *AppServiceSiteConfigScmIpRestrictionHeaders {
+		return v.Headers
+	}).(AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput)
+}
+
+// The IP Address used for this IP Restriction in CIDR notation.
+func (o AppServiceSiteConfigScmIpRestrictionOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigScmIpRestriction) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The name for this IP Restriction.
+func (o AppServiceSiteConfigScmIpRestrictionOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigScmIpRestriction) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+func (o AppServiceSiteConfigScmIpRestrictionOutput) Priority() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigScmIpRestriction) *int { return v.Priority }).(pulumi.IntPtrOutput)
+}
+
+// The Service Tag used for this IP Restriction.
+func (o AppServiceSiteConfigScmIpRestrictionOutput) ServiceTag() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigScmIpRestriction) *string { return v.ServiceTag }).(pulumi.StringPtrOutput)
+}
+
+// The Virtual Network Subnet ID used for this IP Restriction.
+//
+// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+func (o AppServiceSiteConfigScmIpRestrictionOutput) VirtualNetworkSubnetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigScmIpRestriction) *string { return v.VirtualNetworkSubnetId }).(pulumi.StringPtrOutput)
+}
+
+type AppServiceSiteConfigScmIpRestrictionArrayOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigScmIpRestrictionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppServiceSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionArrayOutput) ToAppServiceSiteConfigScmIpRestrictionArrayOutput() AppServiceSiteConfigScmIpRestrictionArrayOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionArrayOutput) ToAppServiceSiteConfigScmIpRestrictionArrayOutputWithContext(ctx context.Context) AppServiceSiteConfigScmIpRestrictionArrayOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionArrayOutput) Index(i pulumi.IntInput) AppServiceSiteConfigScmIpRestrictionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppServiceSiteConfigScmIpRestriction {
+		return vs[0].([]AppServiceSiteConfigScmIpRestriction)[vs[1].(int)]
+	}).(AppServiceSiteConfigScmIpRestrictionOutput)
+}
+
+type AppServiceSiteConfigScmIpRestrictionHeaders struct {
+	// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+	XAzureFdids []string `pulumi:"xAzureFdids"`
+	// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+	XFdHealthProbe *string `pulumi:"xFdHealthProbe"`
+	// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+	XForwardedFors []string `pulumi:"xForwardedFors"`
+	// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+	XForwardedHosts []string `pulumi:"xForwardedHosts"`
+}
+
+// AppServiceSiteConfigScmIpRestrictionHeadersInput is an input type that accepts AppServiceSiteConfigScmIpRestrictionHeadersArgs and AppServiceSiteConfigScmIpRestrictionHeadersOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigScmIpRestrictionHeadersInput` via:
+//
+//	AppServiceSiteConfigScmIpRestrictionHeadersArgs{...}
+type AppServiceSiteConfigScmIpRestrictionHeadersInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigScmIpRestrictionHeadersOutput() AppServiceSiteConfigScmIpRestrictionHeadersOutput
+	ToAppServiceSiteConfigScmIpRestrictionHeadersOutputWithContext(context.Context) AppServiceSiteConfigScmIpRestrictionHeadersOutput
+}
+
+type AppServiceSiteConfigScmIpRestrictionHeadersArgs struct {
+	// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+	XAzureFdids pulumi.StringArrayInput `pulumi:"xAzureFdids"`
+	// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+	XFdHealthProbe pulumi.StringPtrInput `pulumi:"xFdHealthProbe"`
+	// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+	XForwardedFors pulumi.StringArrayInput `pulumi:"xForwardedFors"`
+	// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+	XForwardedHosts pulumi.StringArrayInput `pulumi:"xForwardedHosts"`
+}
+
+func (AppServiceSiteConfigScmIpRestrictionHeadersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfigScmIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (i AppServiceSiteConfigScmIpRestrictionHeadersArgs) ToAppServiceSiteConfigScmIpRestrictionHeadersOutput() AppServiceSiteConfigScmIpRestrictionHeadersOutput {
+	return i.ToAppServiceSiteConfigScmIpRestrictionHeadersOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigScmIpRestrictionHeadersArgs) ToAppServiceSiteConfigScmIpRestrictionHeadersOutputWithContext(ctx context.Context) AppServiceSiteConfigScmIpRestrictionHeadersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigScmIpRestrictionHeadersOutput)
+}
+
+func (i AppServiceSiteConfigScmIpRestrictionHeadersArgs) ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutput() AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return i.ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteConfigScmIpRestrictionHeadersArgs) ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigScmIpRestrictionHeadersOutput).ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(ctx)
+}
+
+// AppServiceSiteConfigScmIpRestrictionHeadersPtrInput is an input type that accepts AppServiceSiteConfigScmIpRestrictionHeadersArgs, AppServiceSiteConfigScmIpRestrictionHeadersPtr and AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput values.
+// You can construct a concrete instance of `AppServiceSiteConfigScmIpRestrictionHeadersPtrInput` via:
+//
+//	        AppServiceSiteConfigScmIpRestrictionHeadersArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceSiteConfigScmIpRestrictionHeadersPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutput() AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput
+	ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(context.Context) AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput
+}
+
+type appServiceSiteConfigScmIpRestrictionHeadersPtrType AppServiceSiteConfigScmIpRestrictionHeadersArgs
+
+func AppServiceSiteConfigScmIpRestrictionHeadersPtr(v *AppServiceSiteConfigScmIpRestrictionHeadersArgs) AppServiceSiteConfigScmIpRestrictionHeadersPtrInput {
+	return (*appServiceSiteConfigScmIpRestrictionHeadersPtrType)(v)
+}
+
+func (*appServiceSiteConfigScmIpRestrictionHeadersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSiteConfigScmIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (i *appServiceSiteConfigScmIpRestrictionHeadersPtrType) ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutput() AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return i.ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceSiteConfigScmIpRestrictionHeadersPtrType) ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput)
+}
+
+type AppServiceSiteConfigScmIpRestrictionHeadersOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigScmIpRestrictionHeadersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteConfigScmIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionHeadersOutput) ToAppServiceSiteConfigScmIpRestrictionHeadersOutput() AppServiceSiteConfigScmIpRestrictionHeadersOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionHeadersOutput) ToAppServiceSiteConfigScmIpRestrictionHeadersOutputWithContext(ctx context.Context) AppServiceSiteConfigScmIpRestrictionHeadersOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionHeadersOutput) ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutput() AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return o.ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionHeadersOutput) ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceSiteConfigScmIpRestrictionHeaders) *AppServiceSiteConfigScmIpRestrictionHeaders {
+		return &v
+	}).(AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput)
+}
+
+// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+func (o AppServiceSiteConfigScmIpRestrictionHeadersOutput) XAzureFdids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigScmIpRestrictionHeaders) []string { return v.XAzureFdids }).(pulumi.StringArrayOutput)
+}
+
+// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+func (o AppServiceSiteConfigScmIpRestrictionHeadersOutput) XFdHealthProbe() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigScmIpRestrictionHeaders) *string { return v.XFdHealthProbe }).(pulumi.StringPtrOutput)
+}
+
+// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+func (o AppServiceSiteConfigScmIpRestrictionHeadersOutput) XForwardedFors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigScmIpRestrictionHeaders) []string { return v.XForwardedFors }).(pulumi.StringArrayOutput)
+}
+
+// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+func (o AppServiceSiteConfigScmIpRestrictionHeadersOutput) XForwardedHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceSiteConfigScmIpRestrictionHeaders) []string { return v.XForwardedHosts }).(pulumi.StringArrayOutput)
+}
+
+type AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSiteConfigScmIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput) ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutput() AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput) ToAppServiceSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return o
+}
+
+func (o AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput) Elem() AppServiceSiteConfigScmIpRestrictionHeadersOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigScmIpRestrictionHeaders) AppServiceSiteConfigScmIpRestrictionHeaders {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceSiteConfigScmIpRestrictionHeaders
+		return ret
+	}).(AppServiceSiteConfigScmIpRestrictionHeadersOutput)
+}
+
+// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+func (o AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput) XAzureFdids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigScmIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XAzureFdids
+	}).(pulumi.StringArrayOutput)
+}
+
+// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+func (o AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput) XFdHealthProbe() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigScmIpRestrictionHeaders) *string {
+		if v == nil {
+			return nil
+		}
+		return v.XFdHealthProbe
+	}).(pulumi.StringPtrOutput)
+}
+
+// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+func (o AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput) XForwardedFors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigScmIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedFors
+	}).(pulumi.StringArrayOutput)
+}
+
+// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+func (o AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput) XForwardedHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceSiteConfigScmIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedHosts
+	}).(pulumi.StringArrayOutput)
+}
+
+type AppServiceSiteCredential struct {
+	// The password associated with the username, which can be used to publish to this App Service.
+	Password *string `pulumi:"password"`
+	// The username which can be used to publish to this App Service
+	Username *string `pulumi:"username"`
+}
+
+// AppServiceSiteCredentialInput is an input type that accepts AppServiceSiteCredentialArgs and AppServiceSiteCredentialOutput values.
+// You can construct a concrete instance of `AppServiceSiteCredentialInput` via:
+//
+//	AppServiceSiteCredentialArgs{...}
+type AppServiceSiteCredentialInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteCredentialOutput() AppServiceSiteCredentialOutput
+	ToAppServiceSiteCredentialOutputWithContext(context.Context) AppServiceSiteCredentialOutput
+}
+
+type AppServiceSiteCredentialArgs struct {
+	// The password associated with the username, which can be used to publish to this App Service.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// The username which can be used to publish to this App Service
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (AppServiceSiteCredentialArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteCredential)(nil)).Elem()
+}
+
+func (i AppServiceSiteCredentialArgs) ToAppServiceSiteCredentialOutput() AppServiceSiteCredentialOutput {
+	return i.ToAppServiceSiteCredentialOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteCredentialArgs) ToAppServiceSiteCredentialOutputWithContext(ctx context.Context) AppServiceSiteCredentialOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteCredentialOutput)
+}
+
+// AppServiceSiteCredentialArrayInput is an input type that accepts AppServiceSiteCredentialArray and AppServiceSiteCredentialArrayOutput values.
+// You can construct a concrete instance of `AppServiceSiteCredentialArrayInput` via:
+//
+//	AppServiceSiteCredentialArray{ AppServiceSiteCredentialArgs{...} }
+type AppServiceSiteCredentialArrayInput interface {
+	pulumi.Input
+
+	ToAppServiceSiteCredentialArrayOutput() AppServiceSiteCredentialArrayOutput
+	ToAppServiceSiteCredentialArrayOutputWithContext(context.Context) AppServiceSiteCredentialArrayOutput
+}
+
+type AppServiceSiteCredentialArray []AppServiceSiteCredentialInput
+
+func (AppServiceSiteCredentialArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppServiceSiteCredential)(nil)).Elem()
+}
+
+func (i AppServiceSiteCredentialArray) ToAppServiceSiteCredentialArrayOutput() AppServiceSiteCredentialArrayOutput {
+	return i.ToAppServiceSiteCredentialArrayOutputWithContext(context.Background())
+}
+
+func (i AppServiceSiteCredentialArray) ToAppServiceSiteCredentialArrayOutputWithContext(ctx context.Context) AppServiceSiteCredentialArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSiteCredentialArrayOutput)
+}
+
+type AppServiceSiteCredentialOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteCredentialOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSiteCredential)(nil)).Elem()
+}
+
+func (o AppServiceSiteCredentialOutput) ToAppServiceSiteCredentialOutput() AppServiceSiteCredentialOutput {
+	return o
+}
+
+func (o AppServiceSiteCredentialOutput) ToAppServiceSiteCredentialOutputWithContext(ctx context.Context) AppServiceSiteCredentialOutput {
+	return o
+}
+
+// The password associated with the username, which can be used to publish to this App Service.
+func (o AppServiceSiteCredentialOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteCredential) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// The username which can be used to publish to this App Service
+func (o AppServiceSiteCredentialOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSiteCredential) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type AppServiceSiteCredentialArrayOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSiteCredentialArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppServiceSiteCredential)(nil)).Elem()
+}
+
+func (o AppServiceSiteCredentialArrayOutput) ToAppServiceSiteCredentialArrayOutput() AppServiceSiteCredentialArrayOutput {
+	return o
+}
+
+func (o AppServiceSiteCredentialArrayOutput) ToAppServiceSiteCredentialArrayOutputWithContext(ctx context.Context) AppServiceSiteCredentialArrayOutput {
+	return o
+}
+
+func (o AppServiceSiteCredentialArrayOutput) Index(i pulumi.IntInput) AppServiceSiteCredentialOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppServiceSiteCredential {
+		return vs[0].([]AppServiceSiteCredential)[vs[1].(int)]
+	}).(AppServiceSiteCredentialOutput)
+}
+
+type AppServiceSourceControl struct {
+	// The branch of the remote repository to use. Defaults to 'master'.
+	Branch *string `pulumi:"branch"`
+	// Limits to manual integration. Defaults to `false` if not specified.
+	ManualIntegration *bool `pulumi:"manualIntegration"`
+	// The URL of the source code repository.
+	RepoUrl *string `pulumi:"repoUrl"`
+	// Enable roll-back for the repository. Defaults to `false` if not specified.
+	RollbackEnabled *bool `pulumi:"rollbackEnabled"`
+	// Use Mercurial if `true`, otherwise uses Git.
+	UseMercurial *bool `pulumi:"useMercurial"`
+}
+
+// AppServiceSourceControlInput is an input type that accepts AppServiceSourceControlArgs and AppServiceSourceControlOutput values.
+// You can construct a concrete instance of `AppServiceSourceControlInput` via:
+//
+//	AppServiceSourceControlArgs{...}
+type AppServiceSourceControlInput interface {
+	pulumi.Input
+
+	ToAppServiceSourceControlOutput() AppServiceSourceControlOutput
+	ToAppServiceSourceControlOutputWithContext(context.Context) AppServiceSourceControlOutput
+}
+
+type AppServiceSourceControlArgs struct {
+	// The branch of the remote repository to use. Defaults to 'master'.
+	Branch pulumi.StringPtrInput `pulumi:"branch"`
+	// Limits to manual integration. Defaults to `false` if not specified.
+	ManualIntegration pulumi.BoolPtrInput `pulumi:"manualIntegration"`
+	// The URL of the source code repository.
+	RepoUrl pulumi.StringPtrInput `pulumi:"repoUrl"`
+	// Enable roll-back for the repository. Defaults to `false` if not specified.
+	RollbackEnabled pulumi.BoolPtrInput `pulumi:"rollbackEnabled"`
+	// Use Mercurial if `true`, otherwise uses Git.
+	UseMercurial pulumi.BoolPtrInput `pulumi:"useMercurial"`
+}
+
+func (AppServiceSourceControlArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSourceControl)(nil)).Elem()
+}
+
+func (i AppServiceSourceControlArgs) ToAppServiceSourceControlOutput() AppServiceSourceControlOutput {
+	return i.ToAppServiceSourceControlOutputWithContext(context.Background())
+}
+
+func (i AppServiceSourceControlArgs) ToAppServiceSourceControlOutputWithContext(ctx context.Context) AppServiceSourceControlOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSourceControlOutput)
+}
+
+func (i AppServiceSourceControlArgs) ToAppServiceSourceControlPtrOutput() AppServiceSourceControlPtrOutput {
+	return i.ToAppServiceSourceControlPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceSourceControlArgs) ToAppServiceSourceControlPtrOutputWithContext(ctx context.Context) AppServiceSourceControlPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSourceControlOutput).ToAppServiceSourceControlPtrOutputWithContext(ctx)
+}
+
+// AppServiceSourceControlPtrInput is an input type that accepts AppServiceSourceControlArgs, AppServiceSourceControlPtr and AppServiceSourceControlPtrOutput values.
+// You can construct a concrete instance of `AppServiceSourceControlPtrInput` via:
+//
+//	        AppServiceSourceControlArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceSourceControlPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceSourceControlPtrOutput() AppServiceSourceControlPtrOutput
+	ToAppServiceSourceControlPtrOutputWithContext(context.Context) AppServiceSourceControlPtrOutput
+}
+
+type appServiceSourceControlPtrType AppServiceSourceControlArgs
+
+func AppServiceSourceControlPtr(v *AppServiceSourceControlArgs) AppServiceSourceControlPtrInput {
+	return (*appServiceSourceControlPtrType)(v)
+}
+
+func (*appServiceSourceControlPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSourceControl)(nil)).Elem()
+}
+
+func (i *appServiceSourceControlPtrType) ToAppServiceSourceControlPtrOutput() AppServiceSourceControlPtrOutput {
+	return i.ToAppServiceSourceControlPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceSourceControlPtrType) ToAppServiceSourceControlPtrOutputWithContext(ctx context.Context) AppServiceSourceControlPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSourceControlPtrOutput)
+}
+
+type AppServiceSourceControlOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSourceControlOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSourceControl)(nil)).Elem()
+}
+
+func (o AppServiceSourceControlOutput) ToAppServiceSourceControlOutput() AppServiceSourceControlOutput {
+	return o
+}
+
+func (o AppServiceSourceControlOutput) ToAppServiceSourceControlOutputWithContext(ctx context.Context) AppServiceSourceControlOutput {
+	return o
+}
+
+func (o AppServiceSourceControlOutput) ToAppServiceSourceControlPtrOutput() AppServiceSourceControlPtrOutput {
+	return o.ToAppServiceSourceControlPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceSourceControlOutput) ToAppServiceSourceControlPtrOutputWithContext(ctx context.Context) AppServiceSourceControlPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceSourceControl) *AppServiceSourceControl {
+		return &v
+	}).(AppServiceSourceControlPtrOutput)
+}
+
+// The branch of the remote repository to use. Defaults to 'master'.
+func (o AppServiceSourceControlOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSourceControl) *string { return v.Branch }).(pulumi.StringPtrOutput)
+}
+
+// Limits to manual integration. Defaults to `false` if not specified.
+func (o AppServiceSourceControlOutput) ManualIntegration() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSourceControl) *bool { return v.ManualIntegration }).(pulumi.BoolPtrOutput)
+}
+
+// The URL of the source code repository.
+func (o AppServiceSourceControlOutput) RepoUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSourceControl) *string { return v.RepoUrl }).(pulumi.StringPtrOutput)
+}
+
+// Enable roll-back for the repository. Defaults to `false` if not specified.
+func (o AppServiceSourceControlOutput) RollbackEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSourceControl) *bool { return v.RollbackEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Use Mercurial if `true`, otherwise uses Git.
+func (o AppServiceSourceControlOutput) UseMercurial() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSourceControl) *bool { return v.UseMercurial }).(pulumi.BoolPtrOutput)
+}
+
+type AppServiceSourceControlPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSourceControlPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSourceControl)(nil)).Elem()
+}
+
+func (o AppServiceSourceControlPtrOutput) ToAppServiceSourceControlPtrOutput() AppServiceSourceControlPtrOutput {
+	return o
+}
+
+func (o AppServiceSourceControlPtrOutput) ToAppServiceSourceControlPtrOutputWithContext(ctx context.Context) AppServiceSourceControlPtrOutput {
+	return o
+}
+
+func (o AppServiceSourceControlPtrOutput) Elem() AppServiceSourceControlOutput {
+	return o.ApplyT(func(v *AppServiceSourceControl) AppServiceSourceControl {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceSourceControl
+		return ret
+	}).(AppServiceSourceControlOutput)
+}
+
+// The branch of the remote repository to use. Defaults to 'master'.
+func (o AppServiceSourceControlPtrOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSourceControl) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Branch
+	}).(pulumi.StringPtrOutput)
+}
+
+// Limits to manual integration. Defaults to `false` if not specified.
+func (o AppServiceSourceControlPtrOutput) ManualIntegration() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSourceControl) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ManualIntegration
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The URL of the source code repository.
+func (o AppServiceSourceControlPtrOutput) RepoUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSourceControl) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RepoUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// Enable roll-back for the repository. Defaults to `false` if not specified.
+func (o AppServiceSourceControlPtrOutput) RollbackEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSourceControl) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RollbackEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Use Mercurial if `true`, otherwise uses Git.
+func (o AppServiceSourceControlPtrOutput) UseMercurial() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSourceControl) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseMercurial
+	}).(pulumi.BoolPtrOutput)
+}
+
+type AppServiceStorageAccount struct {
+	// The access key for the storage account.
+	AccessKey string `pulumi:"accessKey"`
+	// The name of the storage account.
+	AccountName string `pulumi:"accountName"`
+	// The path to mount the storage within the site's runtime environment.
+	MountPath *string `pulumi:"mountPath"`
+	// The name of the storage account identifier.
+	Name string `pulumi:"name"`
+	// The name of the file share (container name, for Blob storage).
+	ShareName string `pulumi:"shareName"`
+	// The type of storage. Possible values are `AzureBlob` and `AzureFiles`.
+	Type string `pulumi:"type"`
+}
+
+// AppServiceStorageAccountInput is an input type that accepts AppServiceStorageAccountArgs and AppServiceStorageAccountOutput values.
+// You can construct a concrete instance of `AppServiceStorageAccountInput` via:
+//
+//	AppServiceStorageAccountArgs{...}
+type AppServiceStorageAccountInput interface {
+	pulumi.Input
+
+	ToAppServiceStorageAccountOutput() AppServiceStorageAccountOutput
+	ToAppServiceStorageAccountOutputWithContext(context.Context) AppServiceStorageAccountOutput
+}
+
+type AppServiceStorageAccountArgs struct {
+	// The access key for the storage account.
+	AccessKey pulumi.StringInput `pulumi:"accessKey"`
+	// The name of the storage account.
+	AccountName pulumi.StringInput `pulumi:"accountName"`
+	// The path to mount the storage within the site's runtime environment.
+	MountPath pulumi.StringPtrInput `pulumi:"mountPath"`
+	// The name of the storage account identifier.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The name of the file share (container name, for Blob storage).
+	ShareName pulumi.StringInput `pulumi:"shareName"`
+	// The type of storage. Possible values are `AzureBlob` and `AzureFiles`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (AppServiceStorageAccountArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceStorageAccount)(nil)).Elem()
+}
+
+func (i AppServiceStorageAccountArgs) ToAppServiceStorageAccountOutput() AppServiceStorageAccountOutput {
+	return i.ToAppServiceStorageAccountOutputWithContext(context.Background())
+}
+
+func (i AppServiceStorageAccountArgs) ToAppServiceStorageAccountOutputWithContext(ctx context.Context) AppServiceStorageAccountOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceStorageAccountOutput)
+}
+
+// AppServiceStorageAccountArrayInput is an input type that accepts AppServiceStorageAccountArray and AppServiceStorageAccountArrayOutput values.
+// You can construct a concrete instance of `AppServiceStorageAccountArrayInput` via:
+//
+//	AppServiceStorageAccountArray{ AppServiceStorageAccountArgs{...} }
+type AppServiceStorageAccountArrayInput interface {
+	pulumi.Input
+
+	ToAppServiceStorageAccountArrayOutput() AppServiceStorageAccountArrayOutput
+	ToAppServiceStorageAccountArrayOutputWithContext(context.Context) AppServiceStorageAccountArrayOutput
+}
+
+type AppServiceStorageAccountArray []AppServiceStorageAccountInput
+
+func (AppServiceStorageAccountArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppServiceStorageAccount)(nil)).Elem()
+}
+
+func (i AppServiceStorageAccountArray) ToAppServiceStorageAccountArrayOutput() AppServiceStorageAccountArrayOutput {
+	return i.ToAppServiceStorageAccountArrayOutputWithContext(context.Background())
+}
+
+func (i AppServiceStorageAccountArray) ToAppServiceStorageAccountArrayOutputWithContext(ctx context.Context) AppServiceStorageAccountArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceStorageAccountArrayOutput)
+}
+
+type AppServiceStorageAccountOutput struct{ *pulumi.OutputState }
+
+func (AppServiceStorageAccountOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceStorageAccount)(nil)).Elem()
+}
+
+func (o AppServiceStorageAccountOutput) ToAppServiceStorageAccountOutput() AppServiceStorageAccountOutput {
+	return o
+}
+
+func (o AppServiceStorageAccountOutput) ToAppServiceStorageAccountOutputWithContext(ctx context.Context) AppServiceStorageAccountOutput {
+	return o
+}
+
+// The access key for the storage account.
+func (o AppServiceStorageAccountOutput) AccessKey() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceStorageAccount) string { return v.AccessKey }).(pulumi.StringOutput)
+}
+
+// The name of the storage account.
+func (o AppServiceStorageAccountOutput) AccountName() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceStorageAccount) string { return v.AccountName }).(pulumi.StringOutput)
+}
+
+// The path to mount the storage within the site's runtime environment.
+func (o AppServiceStorageAccountOutput) MountPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceStorageAccount) *string { return v.MountPath }).(pulumi.StringPtrOutput)
+}
+
+// The name of the storage account identifier.
+func (o AppServiceStorageAccountOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceStorageAccount) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The name of the file share (container name, for Blob storage).
+func (o AppServiceStorageAccountOutput) ShareName() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceStorageAccount) string { return v.ShareName }).(pulumi.StringOutput)
+}
+
+// The type of storage. Possible values are `AzureBlob` and `AzureFiles`.
+func (o AppServiceStorageAccountOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v AppServiceStorageAccount) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type AppServiceStorageAccountArrayOutput struct{ *pulumi.OutputState }
+
+func (AppServiceStorageAccountArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppServiceStorageAccount)(nil)).Elem()
+}
+
+func (o AppServiceStorageAccountArrayOutput) ToAppServiceStorageAccountArrayOutput() AppServiceStorageAccountArrayOutput {
+	return o
+}
+
+func (o AppServiceStorageAccountArrayOutput) ToAppServiceStorageAccountArrayOutputWithContext(ctx context.Context) AppServiceStorageAccountArrayOutput {
+	return o
+}
+
+func (o AppServiceStorageAccountArrayOutput) Index(i pulumi.IntInput) AppServiceStorageAccountOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppServiceStorageAccount {
+		return vs[0].([]AppServiceStorageAccount)[vs[1].(int)]
+	}).(AppServiceStorageAccountOutput)
+}
+
 type CertificateOrderCertificate struct {
 	// The name of the App Service Certificate.
 	CertificateName *string `pulumi:"certificateName"`
@@ -7940,6 +13023,1369 @@ func (o EnvironmentV3InboundNetworkDependencyArrayOutput) Index(i pulumi.IntInpu
 	}).(EnvironmentV3InboundNetworkDependencyOutput)
 }
 
+type FunctionAppAuthSettings struct {
+	// A `activeDirectory` block as defined below.
+	ActiveDirectory *FunctionAppAuthSettingsActiveDirectory `pulumi:"activeDirectory"`
+	// Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+	AdditionalLoginParams map[string]string `pulumi:"additionalLoginParams"`
+	// External URLs that can be redirected to as part of logging in or logging out of the app.
+	AllowedExternalRedirectUrls []string `pulumi:"allowedExternalRedirectUrls"`
+	// The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+	//
+	// > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticatedClientAction` to work.
+	DefaultProvider *string `pulumi:"defaultProvider"`
+	// Is Authentication enabled?
+	Enabled bool `pulumi:"enabled"`
+	// A `facebook` block as defined below.
+	Facebook *FunctionAppAuthSettingsFacebook `pulumi:"facebook"`
+	// A `google` block as defined below.
+	Google *FunctionAppAuthSettingsGoogle `pulumi:"google"`
+	// Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+	Issuer *string `pulumi:"issuer"`
+	// A `microsoft` block as defined below.
+	Microsoft *FunctionAppAuthSettingsMicrosoft `pulumi:"microsoft"`
+	// The runtime version of the Authentication/Authorization module.
+	RuntimeVersion *string `pulumi:"runtimeVersion"`
+	// The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+	TokenRefreshExtensionHours *float64 `pulumi:"tokenRefreshExtensionHours"`
+	// If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+	TokenStoreEnabled *bool `pulumi:"tokenStoreEnabled"`
+	// A `twitter` block as defined below.
+	Twitter *FunctionAppAuthSettingsTwitter `pulumi:"twitter"`
+	// The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+	UnauthenticatedClientAction *string `pulumi:"unauthenticatedClientAction"`
+}
+
+// FunctionAppAuthSettingsInput is an input type that accepts FunctionAppAuthSettingsArgs and FunctionAppAuthSettingsOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsInput` via:
+//
+//	FunctionAppAuthSettingsArgs{...}
+type FunctionAppAuthSettingsInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsOutput() FunctionAppAuthSettingsOutput
+	ToFunctionAppAuthSettingsOutputWithContext(context.Context) FunctionAppAuthSettingsOutput
+}
+
+type FunctionAppAuthSettingsArgs struct {
+	// A `activeDirectory` block as defined below.
+	ActiveDirectory FunctionAppAuthSettingsActiveDirectoryPtrInput `pulumi:"activeDirectory"`
+	// Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+	AdditionalLoginParams pulumi.StringMapInput `pulumi:"additionalLoginParams"`
+	// External URLs that can be redirected to as part of logging in or logging out of the app.
+	AllowedExternalRedirectUrls pulumi.StringArrayInput `pulumi:"allowedExternalRedirectUrls"`
+	// The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+	//
+	// > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticatedClientAction` to work.
+	DefaultProvider pulumi.StringPtrInput `pulumi:"defaultProvider"`
+	// Is Authentication enabled?
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// A `facebook` block as defined below.
+	Facebook FunctionAppAuthSettingsFacebookPtrInput `pulumi:"facebook"`
+	// A `google` block as defined below.
+	Google FunctionAppAuthSettingsGooglePtrInput `pulumi:"google"`
+	// Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+	Issuer pulumi.StringPtrInput `pulumi:"issuer"`
+	// A `microsoft` block as defined below.
+	Microsoft FunctionAppAuthSettingsMicrosoftPtrInput `pulumi:"microsoft"`
+	// The runtime version of the Authentication/Authorization module.
+	RuntimeVersion pulumi.StringPtrInput `pulumi:"runtimeVersion"`
+	// The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+	TokenRefreshExtensionHours pulumi.Float64PtrInput `pulumi:"tokenRefreshExtensionHours"`
+	// If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+	TokenStoreEnabled pulumi.BoolPtrInput `pulumi:"tokenStoreEnabled"`
+	// A `twitter` block as defined below.
+	Twitter FunctionAppAuthSettingsTwitterPtrInput `pulumi:"twitter"`
+	// The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+	UnauthenticatedClientAction pulumi.StringPtrInput `pulumi:"unauthenticatedClientAction"`
+}
+
+func (FunctionAppAuthSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettings)(nil)).Elem()
+}
+
+func (i FunctionAppAuthSettingsArgs) ToFunctionAppAuthSettingsOutput() FunctionAppAuthSettingsOutput {
+	return i.ToFunctionAppAuthSettingsOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsArgs) ToFunctionAppAuthSettingsOutputWithContext(ctx context.Context) FunctionAppAuthSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsOutput)
+}
+
+func (i FunctionAppAuthSettingsArgs) ToFunctionAppAuthSettingsPtrOutput() FunctionAppAuthSettingsPtrOutput {
+	return i.ToFunctionAppAuthSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsArgs) ToFunctionAppAuthSettingsPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsOutput).ToFunctionAppAuthSettingsPtrOutputWithContext(ctx)
+}
+
+// FunctionAppAuthSettingsPtrInput is an input type that accepts FunctionAppAuthSettingsArgs, FunctionAppAuthSettingsPtr and FunctionAppAuthSettingsPtrOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsPtrInput` via:
+//
+//	        FunctionAppAuthSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppAuthSettingsPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsPtrOutput() FunctionAppAuthSettingsPtrOutput
+	ToFunctionAppAuthSettingsPtrOutputWithContext(context.Context) FunctionAppAuthSettingsPtrOutput
+}
+
+type functionAppAuthSettingsPtrType FunctionAppAuthSettingsArgs
+
+func FunctionAppAuthSettingsPtr(v *FunctionAppAuthSettingsArgs) FunctionAppAuthSettingsPtrInput {
+	return (*functionAppAuthSettingsPtrType)(v)
+}
+
+func (*functionAppAuthSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettings)(nil)).Elem()
+}
+
+func (i *functionAppAuthSettingsPtrType) ToFunctionAppAuthSettingsPtrOutput() FunctionAppAuthSettingsPtrOutput {
+	return i.ToFunctionAppAuthSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppAuthSettingsPtrType) ToFunctionAppAuthSettingsPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsPtrOutput)
+}
+
+type FunctionAppAuthSettingsOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettings)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsOutput) ToFunctionAppAuthSettingsOutput() FunctionAppAuthSettingsOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsOutput) ToFunctionAppAuthSettingsOutputWithContext(ctx context.Context) FunctionAppAuthSettingsOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsOutput) ToFunctionAppAuthSettingsPtrOutput() FunctionAppAuthSettingsPtrOutput {
+	return o.ToFunctionAppAuthSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppAuthSettingsOutput) ToFunctionAppAuthSettingsPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppAuthSettings) *FunctionAppAuthSettings {
+		return &v
+	}).(FunctionAppAuthSettingsPtrOutput)
+}
+
+// A `activeDirectory` block as defined below.
+func (o FunctionAppAuthSettingsOutput) ActiveDirectory() FunctionAppAuthSettingsActiveDirectoryPtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) *FunctionAppAuthSettingsActiveDirectory { return v.ActiveDirectory }).(FunctionAppAuthSettingsActiveDirectoryPtrOutput)
+}
+
+// Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+func (o FunctionAppAuthSettingsOutput) AdditionalLoginParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) map[string]string { return v.AdditionalLoginParams }).(pulumi.StringMapOutput)
+}
+
+// External URLs that can be redirected to as part of logging in or logging out of the app.
+func (o FunctionAppAuthSettingsOutput) AllowedExternalRedirectUrls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) []string { return v.AllowedExternalRedirectUrls }).(pulumi.StringArrayOutput)
+}
+
+// The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+//
+// > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticatedClientAction` to work.
+func (o FunctionAppAuthSettingsOutput) DefaultProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) *string { return v.DefaultProvider }).(pulumi.StringPtrOutput)
+}
+
+// Is Authentication enabled?
+func (o FunctionAppAuthSettingsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// A `facebook` block as defined below.
+func (o FunctionAppAuthSettingsOutput) Facebook() FunctionAppAuthSettingsFacebookPtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) *FunctionAppAuthSettingsFacebook { return v.Facebook }).(FunctionAppAuthSettingsFacebookPtrOutput)
+}
+
+// A `google` block as defined below.
+func (o FunctionAppAuthSettingsOutput) Google() FunctionAppAuthSettingsGooglePtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) *FunctionAppAuthSettingsGoogle { return v.Google }).(FunctionAppAuthSettingsGooglePtrOutput)
+}
+
+// Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+func (o FunctionAppAuthSettingsOutput) Issuer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) *string { return v.Issuer }).(pulumi.StringPtrOutput)
+}
+
+// A `microsoft` block as defined below.
+func (o FunctionAppAuthSettingsOutput) Microsoft() FunctionAppAuthSettingsMicrosoftPtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) *FunctionAppAuthSettingsMicrosoft { return v.Microsoft }).(FunctionAppAuthSettingsMicrosoftPtrOutput)
+}
+
+// The runtime version of the Authentication/Authorization module.
+func (o FunctionAppAuthSettingsOutput) RuntimeVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) *string { return v.RuntimeVersion }).(pulumi.StringPtrOutput)
+}
+
+// The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+func (o FunctionAppAuthSettingsOutput) TokenRefreshExtensionHours() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) *float64 { return v.TokenRefreshExtensionHours }).(pulumi.Float64PtrOutput)
+}
+
+// If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+func (o FunctionAppAuthSettingsOutput) TokenStoreEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) *bool { return v.TokenStoreEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// A `twitter` block as defined below.
+func (o FunctionAppAuthSettingsOutput) Twitter() FunctionAppAuthSettingsTwitterPtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) *FunctionAppAuthSettingsTwitter { return v.Twitter }).(FunctionAppAuthSettingsTwitterPtrOutput)
+}
+
+// The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+func (o FunctionAppAuthSettingsOutput) UnauthenticatedClientAction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettings) *string { return v.UnauthenticatedClientAction }).(pulumi.StringPtrOutput)
+}
+
+type FunctionAppAuthSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettings)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsPtrOutput) ToFunctionAppAuthSettingsPtrOutput() FunctionAppAuthSettingsPtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsPtrOutput) ToFunctionAppAuthSettingsPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsPtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsPtrOutput) Elem() FunctionAppAuthSettingsOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) FunctionAppAuthSettings {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppAuthSettings
+		return ret
+	}).(FunctionAppAuthSettingsOutput)
+}
+
+// A `activeDirectory` block as defined below.
+func (o FunctionAppAuthSettingsPtrOutput) ActiveDirectory() FunctionAppAuthSettingsActiveDirectoryPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *FunctionAppAuthSettingsActiveDirectory {
+		if v == nil {
+			return nil
+		}
+		return v.ActiveDirectory
+	}).(FunctionAppAuthSettingsActiveDirectoryPtrOutput)
+}
+
+// Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
+func (o FunctionAppAuthSettingsPtrOutput) AdditionalLoginParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalLoginParams
+	}).(pulumi.StringMapOutput)
+}
+
+// External URLs that can be redirected to as part of logging in or logging out of the app.
+func (o FunctionAppAuthSettingsPtrOutput) AllowedExternalRedirectUrls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedExternalRedirectUrls
+	}).(pulumi.StringArrayOutput)
+}
+
+// The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
+//
+// > **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticatedClientAction` to work.
+func (o FunctionAppAuthSettingsPtrOutput) DefaultProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultProvider
+	}).(pulumi.StringPtrOutput)
+}
+
+// Is Authentication enabled?
+func (o FunctionAppAuthSettingsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A `facebook` block as defined below.
+func (o FunctionAppAuthSettingsPtrOutput) Facebook() FunctionAppAuthSettingsFacebookPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *FunctionAppAuthSettingsFacebook {
+		if v == nil {
+			return nil
+		}
+		return v.Facebook
+	}).(FunctionAppAuthSettingsFacebookPtrOutput)
+}
+
+// A `google` block as defined below.
+func (o FunctionAppAuthSettingsPtrOutput) Google() FunctionAppAuthSettingsGooglePtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *FunctionAppAuthSettingsGoogle {
+		if v == nil {
+			return nil
+		}
+		return v.Google
+	}).(FunctionAppAuthSettingsGooglePtrOutput)
+}
+
+// Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
+func (o FunctionAppAuthSettingsPtrOutput) Issuer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Issuer
+	}).(pulumi.StringPtrOutput)
+}
+
+// A `microsoft` block as defined below.
+func (o FunctionAppAuthSettingsPtrOutput) Microsoft() FunctionAppAuthSettingsMicrosoftPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *FunctionAppAuthSettingsMicrosoft {
+		if v == nil {
+			return nil
+		}
+		return v.Microsoft
+	}).(FunctionAppAuthSettingsMicrosoftPtrOutput)
+}
+
+// The runtime version of the Authentication/Authorization module.
+func (o FunctionAppAuthSettingsPtrOutput) RuntimeVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RuntimeVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
+func (o FunctionAppAuthSettingsPtrOutput) TokenRefreshExtensionHours() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.TokenRefreshExtensionHours
+	}).(pulumi.Float64PtrOutput)
+}
+
+// If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
+func (o FunctionAppAuthSettingsPtrOutput) TokenStoreEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.TokenStoreEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A `twitter` block as defined below.
+func (o FunctionAppAuthSettingsPtrOutput) Twitter() FunctionAppAuthSettingsTwitterPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *FunctionAppAuthSettingsTwitter {
+		if v == nil {
+			return nil
+		}
+		return v.Twitter
+	}).(FunctionAppAuthSettingsTwitterPtrOutput)
+}
+
+// The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
+func (o FunctionAppAuthSettingsPtrOutput) UnauthenticatedClientAction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UnauthenticatedClientAction
+	}).(pulumi.StringPtrOutput)
+}
+
+type FunctionAppAuthSettingsActiveDirectory struct {
+	// Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+	AllowedAudiences []string `pulumi:"allowedAudiences"`
+	// The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+	ClientId string `pulumi:"clientId"`
+	// The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+	ClientSecret *string `pulumi:"clientSecret"`
+}
+
+// FunctionAppAuthSettingsActiveDirectoryInput is an input type that accepts FunctionAppAuthSettingsActiveDirectoryArgs and FunctionAppAuthSettingsActiveDirectoryOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsActiveDirectoryInput` via:
+//
+//	FunctionAppAuthSettingsActiveDirectoryArgs{...}
+type FunctionAppAuthSettingsActiveDirectoryInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsActiveDirectoryOutput() FunctionAppAuthSettingsActiveDirectoryOutput
+	ToFunctionAppAuthSettingsActiveDirectoryOutputWithContext(context.Context) FunctionAppAuthSettingsActiveDirectoryOutput
+}
+
+type FunctionAppAuthSettingsActiveDirectoryArgs struct {
+	// Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
+	// The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+	ClientSecret pulumi.StringPtrInput `pulumi:"clientSecret"`
+}
+
+func (FunctionAppAuthSettingsActiveDirectoryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettingsActiveDirectory)(nil)).Elem()
+}
+
+func (i FunctionAppAuthSettingsActiveDirectoryArgs) ToFunctionAppAuthSettingsActiveDirectoryOutput() FunctionAppAuthSettingsActiveDirectoryOutput {
+	return i.ToFunctionAppAuthSettingsActiveDirectoryOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsActiveDirectoryArgs) ToFunctionAppAuthSettingsActiveDirectoryOutputWithContext(ctx context.Context) FunctionAppAuthSettingsActiveDirectoryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsActiveDirectoryOutput)
+}
+
+func (i FunctionAppAuthSettingsActiveDirectoryArgs) ToFunctionAppAuthSettingsActiveDirectoryPtrOutput() FunctionAppAuthSettingsActiveDirectoryPtrOutput {
+	return i.ToFunctionAppAuthSettingsActiveDirectoryPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsActiveDirectoryArgs) ToFunctionAppAuthSettingsActiveDirectoryPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsActiveDirectoryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsActiveDirectoryOutput).ToFunctionAppAuthSettingsActiveDirectoryPtrOutputWithContext(ctx)
+}
+
+// FunctionAppAuthSettingsActiveDirectoryPtrInput is an input type that accepts FunctionAppAuthSettingsActiveDirectoryArgs, FunctionAppAuthSettingsActiveDirectoryPtr and FunctionAppAuthSettingsActiveDirectoryPtrOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsActiveDirectoryPtrInput` via:
+//
+//	        FunctionAppAuthSettingsActiveDirectoryArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppAuthSettingsActiveDirectoryPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsActiveDirectoryPtrOutput() FunctionAppAuthSettingsActiveDirectoryPtrOutput
+	ToFunctionAppAuthSettingsActiveDirectoryPtrOutputWithContext(context.Context) FunctionAppAuthSettingsActiveDirectoryPtrOutput
+}
+
+type functionAppAuthSettingsActiveDirectoryPtrType FunctionAppAuthSettingsActiveDirectoryArgs
+
+func FunctionAppAuthSettingsActiveDirectoryPtr(v *FunctionAppAuthSettingsActiveDirectoryArgs) FunctionAppAuthSettingsActiveDirectoryPtrInput {
+	return (*functionAppAuthSettingsActiveDirectoryPtrType)(v)
+}
+
+func (*functionAppAuthSettingsActiveDirectoryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettingsActiveDirectory)(nil)).Elem()
+}
+
+func (i *functionAppAuthSettingsActiveDirectoryPtrType) ToFunctionAppAuthSettingsActiveDirectoryPtrOutput() FunctionAppAuthSettingsActiveDirectoryPtrOutput {
+	return i.ToFunctionAppAuthSettingsActiveDirectoryPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppAuthSettingsActiveDirectoryPtrType) ToFunctionAppAuthSettingsActiveDirectoryPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsActiveDirectoryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsActiveDirectoryPtrOutput)
+}
+
+type FunctionAppAuthSettingsActiveDirectoryOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsActiveDirectoryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettingsActiveDirectory)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsActiveDirectoryOutput) ToFunctionAppAuthSettingsActiveDirectoryOutput() FunctionAppAuthSettingsActiveDirectoryOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsActiveDirectoryOutput) ToFunctionAppAuthSettingsActiveDirectoryOutputWithContext(ctx context.Context) FunctionAppAuthSettingsActiveDirectoryOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsActiveDirectoryOutput) ToFunctionAppAuthSettingsActiveDirectoryPtrOutput() FunctionAppAuthSettingsActiveDirectoryPtrOutput {
+	return o.ToFunctionAppAuthSettingsActiveDirectoryPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppAuthSettingsActiveDirectoryOutput) ToFunctionAppAuthSettingsActiveDirectoryPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsActiveDirectoryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppAuthSettingsActiveDirectory) *FunctionAppAuthSettingsActiveDirectory {
+		return &v
+	}).(FunctionAppAuthSettingsActiveDirectoryPtrOutput)
+}
+
+// Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+func (o FunctionAppAuthSettingsActiveDirectoryOutput) AllowedAudiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsActiveDirectory) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
+}
+
+// The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+func (o FunctionAppAuthSettingsActiveDirectoryOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsActiveDirectory) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+func (o FunctionAppAuthSettingsActiveDirectoryOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsActiveDirectory) *string { return v.ClientSecret }).(pulumi.StringPtrOutput)
+}
+
+type FunctionAppAuthSettingsActiveDirectoryPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsActiveDirectoryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettingsActiveDirectory)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsActiveDirectoryPtrOutput) ToFunctionAppAuthSettingsActiveDirectoryPtrOutput() FunctionAppAuthSettingsActiveDirectoryPtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsActiveDirectoryPtrOutput) ToFunctionAppAuthSettingsActiveDirectoryPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsActiveDirectoryPtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsActiveDirectoryPtrOutput) Elem() FunctionAppAuthSettingsActiveDirectoryOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsActiveDirectory) FunctionAppAuthSettingsActiveDirectory {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppAuthSettingsActiveDirectory
+		return ret
+	}).(FunctionAppAuthSettingsActiveDirectoryOutput)
+}
+
+// Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
+func (o FunctionAppAuthSettingsActiveDirectoryPtrOutput) AllowedAudiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsActiveDirectory) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedAudiences
+	}).(pulumi.StringArrayOutput)
+}
+
+// The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
+func (o FunctionAppAuthSettingsActiveDirectoryPtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsActiveDirectory) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
+func (o FunctionAppAuthSettingsActiveDirectoryPtrOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsActiveDirectory) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+type FunctionAppAuthSettingsFacebook struct {
+	// The App ID of the Facebook app used for login
+	AppId string `pulumi:"appId"`
+	// The App Secret of the Facebook app used for Facebook login.
+	AppSecret string `pulumi:"appSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+	OauthScopes []string `pulumi:"oauthScopes"`
+}
+
+// FunctionAppAuthSettingsFacebookInput is an input type that accepts FunctionAppAuthSettingsFacebookArgs and FunctionAppAuthSettingsFacebookOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsFacebookInput` via:
+//
+//	FunctionAppAuthSettingsFacebookArgs{...}
+type FunctionAppAuthSettingsFacebookInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsFacebookOutput() FunctionAppAuthSettingsFacebookOutput
+	ToFunctionAppAuthSettingsFacebookOutputWithContext(context.Context) FunctionAppAuthSettingsFacebookOutput
+}
+
+type FunctionAppAuthSettingsFacebookArgs struct {
+	// The App ID of the Facebook app used for login
+	AppId pulumi.StringInput `pulumi:"appId"`
+	// The App Secret of the Facebook app used for Facebook login.
+	AppSecret pulumi.StringInput `pulumi:"appSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
+}
+
+func (FunctionAppAuthSettingsFacebookArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettingsFacebook)(nil)).Elem()
+}
+
+func (i FunctionAppAuthSettingsFacebookArgs) ToFunctionAppAuthSettingsFacebookOutput() FunctionAppAuthSettingsFacebookOutput {
+	return i.ToFunctionAppAuthSettingsFacebookOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsFacebookArgs) ToFunctionAppAuthSettingsFacebookOutputWithContext(ctx context.Context) FunctionAppAuthSettingsFacebookOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsFacebookOutput)
+}
+
+func (i FunctionAppAuthSettingsFacebookArgs) ToFunctionAppAuthSettingsFacebookPtrOutput() FunctionAppAuthSettingsFacebookPtrOutput {
+	return i.ToFunctionAppAuthSettingsFacebookPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsFacebookArgs) ToFunctionAppAuthSettingsFacebookPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsFacebookPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsFacebookOutput).ToFunctionAppAuthSettingsFacebookPtrOutputWithContext(ctx)
+}
+
+// FunctionAppAuthSettingsFacebookPtrInput is an input type that accepts FunctionAppAuthSettingsFacebookArgs, FunctionAppAuthSettingsFacebookPtr and FunctionAppAuthSettingsFacebookPtrOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsFacebookPtrInput` via:
+//
+//	        FunctionAppAuthSettingsFacebookArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppAuthSettingsFacebookPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsFacebookPtrOutput() FunctionAppAuthSettingsFacebookPtrOutput
+	ToFunctionAppAuthSettingsFacebookPtrOutputWithContext(context.Context) FunctionAppAuthSettingsFacebookPtrOutput
+}
+
+type functionAppAuthSettingsFacebookPtrType FunctionAppAuthSettingsFacebookArgs
+
+func FunctionAppAuthSettingsFacebookPtr(v *FunctionAppAuthSettingsFacebookArgs) FunctionAppAuthSettingsFacebookPtrInput {
+	return (*functionAppAuthSettingsFacebookPtrType)(v)
+}
+
+func (*functionAppAuthSettingsFacebookPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettingsFacebook)(nil)).Elem()
+}
+
+func (i *functionAppAuthSettingsFacebookPtrType) ToFunctionAppAuthSettingsFacebookPtrOutput() FunctionAppAuthSettingsFacebookPtrOutput {
+	return i.ToFunctionAppAuthSettingsFacebookPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppAuthSettingsFacebookPtrType) ToFunctionAppAuthSettingsFacebookPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsFacebookPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsFacebookPtrOutput)
+}
+
+type FunctionAppAuthSettingsFacebookOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsFacebookOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettingsFacebook)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsFacebookOutput) ToFunctionAppAuthSettingsFacebookOutput() FunctionAppAuthSettingsFacebookOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsFacebookOutput) ToFunctionAppAuthSettingsFacebookOutputWithContext(ctx context.Context) FunctionAppAuthSettingsFacebookOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsFacebookOutput) ToFunctionAppAuthSettingsFacebookPtrOutput() FunctionAppAuthSettingsFacebookPtrOutput {
+	return o.ToFunctionAppAuthSettingsFacebookPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppAuthSettingsFacebookOutput) ToFunctionAppAuthSettingsFacebookPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsFacebookPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppAuthSettingsFacebook) *FunctionAppAuthSettingsFacebook {
+		return &v
+	}).(FunctionAppAuthSettingsFacebookPtrOutput)
+}
+
+// The App ID of the Facebook app used for login
+func (o FunctionAppAuthSettingsFacebookOutput) AppId() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsFacebook) string { return v.AppId }).(pulumi.StringOutput)
+}
+
+// The App Secret of the Facebook app used for Facebook login.
+func (o FunctionAppAuthSettingsFacebookOutput) AppSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsFacebook) string { return v.AppSecret }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+func (o FunctionAppAuthSettingsFacebookOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsFacebook) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
+}
+
+type FunctionAppAuthSettingsFacebookPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsFacebookPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettingsFacebook)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsFacebookPtrOutput) ToFunctionAppAuthSettingsFacebookPtrOutput() FunctionAppAuthSettingsFacebookPtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsFacebookPtrOutput) ToFunctionAppAuthSettingsFacebookPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsFacebookPtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsFacebookPtrOutput) Elem() FunctionAppAuthSettingsFacebookOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsFacebook) FunctionAppAuthSettingsFacebook {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppAuthSettingsFacebook
+		return ret
+	}).(FunctionAppAuthSettingsFacebookOutput)
+}
+
+// The App ID of the Facebook app used for login
+func (o FunctionAppAuthSettingsFacebookPtrOutput) AppId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsFacebook) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AppId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The App Secret of the Facebook app used for Facebook login.
+func (o FunctionAppAuthSettingsFacebookPtrOutput) AppSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsFacebook) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AppSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
+func (o FunctionAppAuthSettingsFacebookPtrOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsFacebook) []string {
+		if v == nil {
+			return nil
+		}
+		return v.OauthScopes
+	}).(pulumi.StringArrayOutput)
+}
+
+type FunctionAppAuthSettingsGoogle struct {
+	// The OpenID Connect Client ID for the Google web application.
+	ClientId string `pulumi:"clientId"`
+	// The client secret associated with the Google web application.
+	ClientSecret string `pulumi:"clientSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+	OauthScopes []string `pulumi:"oauthScopes"`
+}
+
+// FunctionAppAuthSettingsGoogleInput is an input type that accepts FunctionAppAuthSettingsGoogleArgs and FunctionAppAuthSettingsGoogleOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsGoogleInput` via:
+//
+//	FunctionAppAuthSettingsGoogleArgs{...}
+type FunctionAppAuthSettingsGoogleInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsGoogleOutput() FunctionAppAuthSettingsGoogleOutput
+	ToFunctionAppAuthSettingsGoogleOutputWithContext(context.Context) FunctionAppAuthSettingsGoogleOutput
+}
+
+type FunctionAppAuthSettingsGoogleArgs struct {
+	// The OpenID Connect Client ID for the Google web application.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The client secret associated with the Google web application.
+	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
+}
+
+func (FunctionAppAuthSettingsGoogleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettingsGoogle)(nil)).Elem()
+}
+
+func (i FunctionAppAuthSettingsGoogleArgs) ToFunctionAppAuthSettingsGoogleOutput() FunctionAppAuthSettingsGoogleOutput {
+	return i.ToFunctionAppAuthSettingsGoogleOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsGoogleArgs) ToFunctionAppAuthSettingsGoogleOutputWithContext(ctx context.Context) FunctionAppAuthSettingsGoogleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsGoogleOutput)
+}
+
+func (i FunctionAppAuthSettingsGoogleArgs) ToFunctionAppAuthSettingsGooglePtrOutput() FunctionAppAuthSettingsGooglePtrOutput {
+	return i.ToFunctionAppAuthSettingsGooglePtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsGoogleArgs) ToFunctionAppAuthSettingsGooglePtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsGooglePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsGoogleOutput).ToFunctionAppAuthSettingsGooglePtrOutputWithContext(ctx)
+}
+
+// FunctionAppAuthSettingsGooglePtrInput is an input type that accepts FunctionAppAuthSettingsGoogleArgs, FunctionAppAuthSettingsGooglePtr and FunctionAppAuthSettingsGooglePtrOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsGooglePtrInput` via:
+//
+//	        FunctionAppAuthSettingsGoogleArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppAuthSettingsGooglePtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsGooglePtrOutput() FunctionAppAuthSettingsGooglePtrOutput
+	ToFunctionAppAuthSettingsGooglePtrOutputWithContext(context.Context) FunctionAppAuthSettingsGooglePtrOutput
+}
+
+type functionAppAuthSettingsGooglePtrType FunctionAppAuthSettingsGoogleArgs
+
+func FunctionAppAuthSettingsGooglePtr(v *FunctionAppAuthSettingsGoogleArgs) FunctionAppAuthSettingsGooglePtrInput {
+	return (*functionAppAuthSettingsGooglePtrType)(v)
+}
+
+func (*functionAppAuthSettingsGooglePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettingsGoogle)(nil)).Elem()
+}
+
+func (i *functionAppAuthSettingsGooglePtrType) ToFunctionAppAuthSettingsGooglePtrOutput() FunctionAppAuthSettingsGooglePtrOutput {
+	return i.ToFunctionAppAuthSettingsGooglePtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppAuthSettingsGooglePtrType) ToFunctionAppAuthSettingsGooglePtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsGooglePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsGooglePtrOutput)
+}
+
+type FunctionAppAuthSettingsGoogleOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsGoogleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettingsGoogle)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsGoogleOutput) ToFunctionAppAuthSettingsGoogleOutput() FunctionAppAuthSettingsGoogleOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsGoogleOutput) ToFunctionAppAuthSettingsGoogleOutputWithContext(ctx context.Context) FunctionAppAuthSettingsGoogleOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsGoogleOutput) ToFunctionAppAuthSettingsGooglePtrOutput() FunctionAppAuthSettingsGooglePtrOutput {
+	return o.ToFunctionAppAuthSettingsGooglePtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppAuthSettingsGoogleOutput) ToFunctionAppAuthSettingsGooglePtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsGooglePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppAuthSettingsGoogle) *FunctionAppAuthSettingsGoogle {
+		return &v
+	}).(FunctionAppAuthSettingsGooglePtrOutput)
+}
+
+// The OpenID Connect Client ID for the Google web application.
+func (o FunctionAppAuthSettingsGoogleOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsGoogle) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The client secret associated with the Google web application.
+func (o FunctionAppAuthSettingsGoogleOutput) ClientSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsGoogle) string { return v.ClientSecret }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+func (o FunctionAppAuthSettingsGoogleOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsGoogle) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
+}
+
+type FunctionAppAuthSettingsGooglePtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsGooglePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettingsGoogle)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsGooglePtrOutput) ToFunctionAppAuthSettingsGooglePtrOutput() FunctionAppAuthSettingsGooglePtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsGooglePtrOutput) ToFunctionAppAuthSettingsGooglePtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsGooglePtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsGooglePtrOutput) Elem() FunctionAppAuthSettingsGoogleOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsGoogle) FunctionAppAuthSettingsGoogle {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppAuthSettingsGoogle
+		return ret
+	}).(FunctionAppAuthSettingsGoogleOutput)
+}
+
+// The OpenID Connect Client ID for the Google web application.
+func (o FunctionAppAuthSettingsGooglePtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsGoogle) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The client secret associated with the Google web application.
+func (o FunctionAppAuthSettingsGooglePtrOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsGoogle) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
+func (o FunctionAppAuthSettingsGooglePtrOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsGoogle) []string {
+		if v == nil {
+			return nil
+		}
+		return v.OauthScopes
+	}).(pulumi.StringArrayOutput)
+}
+
+type FunctionAppAuthSettingsMicrosoft struct {
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId string `pulumi:"clientId"`
+	// The OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecret string `pulumi:"clientSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+	OauthScopes []string `pulumi:"oauthScopes"`
+}
+
+// FunctionAppAuthSettingsMicrosoftInput is an input type that accepts FunctionAppAuthSettingsMicrosoftArgs and FunctionAppAuthSettingsMicrosoftOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsMicrosoftInput` via:
+//
+//	FunctionAppAuthSettingsMicrosoftArgs{...}
+type FunctionAppAuthSettingsMicrosoftInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsMicrosoftOutput() FunctionAppAuthSettingsMicrosoftOutput
+	ToFunctionAppAuthSettingsMicrosoftOutputWithContext(context.Context) FunctionAppAuthSettingsMicrosoftOutput
+}
+
+type FunctionAppAuthSettingsMicrosoftArgs struct {
+	// The OAuth 2.0 client ID that was created for the app used for authentication.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The OAuth 2.0 client secret that was created for the app used for authentication.
+	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
+	// The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
+}
+
+func (FunctionAppAuthSettingsMicrosoftArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettingsMicrosoft)(nil)).Elem()
+}
+
+func (i FunctionAppAuthSettingsMicrosoftArgs) ToFunctionAppAuthSettingsMicrosoftOutput() FunctionAppAuthSettingsMicrosoftOutput {
+	return i.ToFunctionAppAuthSettingsMicrosoftOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsMicrosoftArgs) ToFunctionAppAuthSettingsMicrosoftOutputWithContext(ctx context.Context) FunctionAppAuthSettingsMicrosoftOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsMicrosoftOutput)
+}
+
+func (i FunctionAppAuthSettingsMicrosoftArgs) ToFunctionAppAuthSettingsMicrosoftPtrOutput() FunctionAppAuthSettingsMicrosoftPtrOutput {
+	return i.ToFunctionAppAuthSettingsMicrosoftPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsMicrosoftArgs) ToFunctionAppAuthSettingsMicrosoftPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsMicrosoftPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsMicrosoftOutput).ToFunctionAppAuthSettingsMicrosoftPtrOutputWithContext(ctx)
+}
+
+// FunctionAppAuthSettingsMicrosoftPtrInput is an input type that accepts FunctionAppAuthSettingsMicrosoftArgs, FunctionAppAuthSettingsMicrosoftPtr and FunctionAppAuthSettingsMicrosoftPtrOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsMicrosoftPtrInput` via:
+//
+//	        FunctionAppAuthSettingsMicrosoftArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppAuthSettingsMicrosoftPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsMicrosoftPtrOutput() FunctionAppAuthSettingsMicrosoftPtrOutput
+	ToFunctionAppAuthSettingsMicrosoftPtrOutputWithContext(context.Context) FunctionAppAuthSettingsMicrosoftPtrOutput
+}
+
+type functionAppAuthSettingsMicrosoftPtrType FunctionAppAuthSettingsMicrosoftArgs
+
+func FunctionAppAuthSettingsMicrosoftPtr(v *FunctionAppAuthSettingsMicrosoftArgs) FunctionAppAuthSettingsMicrosoftPtrInput {
+	return (*functionAppAuthSettingsMicrosoftPtrType)(v)
+}
+
+func (*functionAppAuthSettingsMicrosoftPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettingsMicrosoft)(nil)).Elem()
+}
+
+func (i *functionAppAuthSettingsMicrosoftPtrType) ToFunctionAppAuthSettingsMicrosoftPtrOutput() FunctionAppAuthSettingsMicrosoftPtrOutput {
+	return i.ToFunctionAppAuthSettingsMicrosoftPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppAuthSettingsMicrosoftPtrType) ToFunctionAppAuthSettingsMicrosoftPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsMicrosoftPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsMicrosoftPtrOutput)
+}
+
+type FunctionAppAuthSettingsMicrosoftOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsMicrosoftOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettingsMicrosoft)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsMicrosoftOutput) ToFunctionAppAuthSettingsMicrosoftOutput() FunctionAppAuthSettingsMicrosoftOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsMicrosoftOutput) ToFunctionAppAuthSettingsMicrosoftOutputWithContext(ctx context.Context) FunctionAppAuthSettingsMicrosoftOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsMicrosoftOutput) ToFunctionAppAuthSettingsMicrosoftPtrOutput() FunctionAppAuthSettingsMicrosoftPtrOutput {
+	return o.ToFunctionAppAuthSettingsMicrosoftPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppAuthSettingsMicrosoftOutput) ToFunctionAppAuthSettingsMicrosoftPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsMicrosoftPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppAuthSettingsMicrosoft) *FunctionAppAuthSettingsMicrosoft {
+		return &v
+	}).(FunctionAppAuthSettingsMicrosoftPtrOutput)
+}
+
+// The OAuth 2.0 client ID that was created for the app used for authentication.
+func (o FunctionAppAuthSettingsMicrosoftOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsMicrosoft) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client secret that was created for the app used for authentication.
+func (o FunctionAppAuthSettingsMicrosoftOutput) ClientSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsMicrosoft) string { return v.ClientSecret }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+func (o FunctionAppAuthSettingsMicrosoftOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsMicrosoft) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
+}
+
+type FunctionAppAuthSettingsMicrosoftPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsMicrosoftPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettingsMicrosoft)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsMicrosoftPtrOutput) ToFunctionAppAuthSettingsMicrosoftPtrOutput() FunctionAppAuthSettingsMicrosoftPtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsMicrosoftPtrOutput) ToFunctionAppAuthSettingsMicrosoftPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsMicrosoftPtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsMicrosoftPtrOutput) Elem() FunctionAppAuthSettingsMicrosoftOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsMicrosoft) FunctionAppAuthSettingsMicrosoft {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppAuthSettingsMicrosoft
+		return ret
+	}).(FunctionAppAuthSettingsMicrosoftOutput)
+}
+
+// The OAuth 2.0 client ID that was created for the app used for authentication.
+func (o FunctionAppAuthSettingsMicrosoftPtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsMicrosoft) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 client secret that was created for the app used for authentication.
+func (o FunctionAppAuthSettingsMicrosoftPtrOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsMicrosoft) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
+func (o FunctionAppAuthSettingsMicrosoftPtrOutput) OauthScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsMicrosoft) []string {
+		if v == nil {
+			return nil
+		}
+		return v.OauthScopes
+	}).(pulumi.StringArrayOutput)
+}
+
+type FunctionAppAuthSettingsTwitter struct {
+	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+	ConsumerKey string `pulumi:"consumerKey"`
+	// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+	ConsumerSecret string `pulumi:"consumerSecret"`
+}
+
+// FunctionAppAuthSettingsTwitterInput is an input type that accepts FunctionAppAuthSettingsTwitterArgs and FunctionAppAuthSettingsTwitterOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsTwitterInput` via:
+//
+//	FunctionAppAuthSettingsTwitterArgs{...}
+type FunctionAppAuthSettingsTwitterInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsTwitterOutput() FunctionAppAuthSettingsTwitterOutput
+	ToFunctionAppAuthSettingsTwitterOutputWithContext(context.Context) FunctionAppAuthSettingsTwitterOutput
+}
+
+type FunctionAppAuthSettingsTwitterArgs struct {
+	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+	ConsumerKey pulumi.StringInput `pulumi:"consumerKey"`
+	// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+	ConsumerSecret pulumi.StringInput `pulumi:"consumerSecret"`
+}
+
+func (FunctionAppAuthSettingsTwitterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettingsTwitter)(nil)).Elem()
+}
+
+func (i FunctionAppAuthSettingsTwitterArgs) ToFunctionAppAuthSettingsTwitterOutput() FunctionAppAuthSettingsTwitterOutput {
+	return i.ToFunctionAppAuthSettingsTwitterOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsTwitterArgs) ToFunctionAppAuthSettingsTwitterOutputWithContext(ctx context.Context) FunctionAppAuthSettingsTwitterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsTwitterOutput)
+}
+
+func (i FunctionAppAuthSettingsTwitterArgs) ToFunctionAppAuthSettingsTwitterPtrOutput() FunctionAppAuthSettingsTwitterPtrOutput {
+	return i.ToFunctionAppAuthSettingsTwitterPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppAuthSettingsTwitterArgs) ToFunctionAppAuthSettingsTwitterPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsTwitterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsTwitterOutput).ToFunctionAppAuthSettingsTwitterPtrOutputWithContext(ctx)
+}
+
+// FunctionAppAuthSettingsTwitterPtrInput is an input type that accepts FunctionAppAuthSettingsTwitterArgs, FunctionAppAuthSettingsTwitterPtr and FunctionAppAuthSettingsTwitterPtrOutput values.
+// You can construct a concrete instance of `FunctionAppAuthSettingsTwitterPtrInput` via:
+//
+//	        FunctionAppAuthSettingsTwitterArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppAuthSettingsTwitterPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppAuthSettingsTwitterPtrOutput() FunctionAppAuthSettingsTwitterPtrOutput
+	ToFunctionAppAuthSettingsTwitterPtrOutputWithContext(context.Context) FunctionAppAuthSettingsTwitterPtrOutput
+}
+
+type functionAppAuthSettingsTwitterPtrType FunctionAppAuthSettingsTwitterArgs
+
+func FunctionAppAuthSettingsTwitterPtr(v *FunctionAppAuthSettingsTwitterArgs) FunctionAppAuthSettingsTwitterPtrInput {
+	return (*functionAppAuthSettingsTwitterPtrType)(v)
+}
+
+func (*functionAppAuthSettingsTwitterPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettingsTwitter)(nil)).Elem()
+}
+
+func (i *functionAppAuthSettingsTwitterPtrType) ToFunctionAppAuthSettingsTwitterPtrOutput() FunctionAppAuthSettingsTwitterPtrOutput {
+	return i.ToFunctionAppAuthSettingsTwitterPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppAuthSettingsTwitterPtrType) ToFunctionAppAuthSettingsTwitterPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsTwitterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppAuthSettingsTwitterPtrOutput)
+}
+
+type FunctionAppAuthSettingsTwitterOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsTwitterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppAuthSettingsTwitter)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsTwitterOutput) ToFunctionAppAuthSettingsTwitterOutput() FunctionAppAuthSettingsTwitterOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsTwitterOutput) ToFunctionAppAuthSettingsTwitterOutputWithContext(ctx context.Context) FunctionAppAuthSettingsTwitterOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsTwitterOutput) ToFunctionAppAuthSettingsTwitterPtrOutput() FunctionAppAuthSettingsTwitterPtrOutput {
+	return o.ToFunctionAppAuthSettingsTwitterPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppAuthSettingsTwitterOutput) ToFunctionAppAuthSettingsTwitterPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsTwitterPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppAuthSettingsTwitter) *FunctionAppAuthSettingsTwitter {
+		return &v
+	}).(FunctionAppAuthSettingsTwitterPtrOutput)
+}
+
+// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+func (o FunctionAppAuthSettingsTwitterOutput) ConsumerKey() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsTwitter) string { return v.ConsumerKey }).(pulumi.StringOutput)
+}
+
+// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+func (o FunctionAppAuthSettingsTwitterOutput) ConsumerSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppAuthSettingsTwitter) string { return v.ConsumerSecret }).(pulumi.StringOutput)
+}
+
+type FunctionAppAuthSettingsTwitterPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppAuthSettingsTwitterPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppAuthSettingsTwitter)(nil)).Elem()
+}
+
+func (o FunctionAppAuthSettingsTwitterPtrOutput) ToFunctionAppAuthSettingsTwitterPtrOutput() FunctionAppAuthSettingsTwitterPtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsTwitterPtrOutput) ToFunctionAppAuthSettingsTwitterPtrOutputWithContext(ctx context.Context) FunctionAppAuthSettingsTwitterPtrOutput {
+	return o
+}
+
+func (o FunctionAppAuthSettingsTwitterPtrOutput) Elem() FunctionAppAuthSettingsTwitterOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsTwitter) FunctionAppAuthSettingsTwitter {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppAuthSettingsTwitter
+		return ret
+	}).(FunctionAppAuthSettingsTwitterOutput)
+}
+
+// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+func (o FunctionAppAuthSettingsTwitterPtrOutput) ConsumerKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsTwitter) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ConsumerKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+func (o FunctionAppAuthSettingsTwitterPtrOutput) ConsumerSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppAuthSettingsTwitter) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ConsumerSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+type FunctionAppConnectionString struct {
+	// The name of the Connection String.
+	Name string `pulumi:"name"`
+	// The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+	Type string `pulumi:"type"`
+	// The value for the Connection String.
+	Value string `pulumi:"value"`
+}
+
+// FunctionAppConnectionStringInput is an input type that accepts FunctionAppConnectionStringArgs and FunctionAppConnectionStringOutput values.
+// You can construct a concrete instance of `FunctionAppConnectionStringInput` via:
+//
+//	FunctionAppConnectionStringArgs{...}
+type FunctionAppConnectionStringInput interface {
+	pulumi.Input
+
+	ToFunctionAppConnectionStringOutput() FunctionAppConnectionStringOutput
+	ToFunctionAppConnectionStringOutputWithContext(context.Context) FunctionAppConnectionStringOutput
+}
+
+type FunctionAppConnectionStringArgs struct {
+	// The name of the Connection String.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The value for the Connection String.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (FunctionAppConnectionStringArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppConnectionString)(nil)).Elem()
+}
+
+func (i FunctionAppConnectionStringArgs) ToFunctionAppConnectionStringOutput() FunctionAppConnectionStringOutput {
+	return i.ToFunctionAppConnectionStringOutputWithContext(context.Background())
+}
+
+func (i FunctionAppConnectionStringArgs) ToFunctionAppConnectionStringOutputWithContext(ctx context.Context) FunctionAppConnectionStringOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppConnectionStringOutput)
+}
+
+// FunctionAppConnectionStringArrayInput is an input type that accepts FunctionAppConnectionStringArray and FunctionAppConnectionStringArrayOutput values.
+// You can construct a concrete instance of `FunctionAppConnectionStringArrayInput` via:
+//
+//	FunctionAppConnectionStringArray{ FunctionAppConnectionStringArgs{...} }
+type FunctionAppConnectionStringArrayInput interface {
+	pulumi.Input
+
+	ToFunctionAppConnectionStringArrayOutput() FunctionAppConnectionStringArrayOutput
+	ToFunctionAppConnectionStringArrayOutputWithContext(context.Context) FunctionAppConnectionStringArrayOutput
+}
+
+type FunctionAppConnectionStringArray []FunctionAppConnectionStringInput
+
+func (FunctionAppConnectionStringArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FunctionAppConnectionString)(nil)).Elem()
+}
+
+func (i FunctionAppConnectionStringArray) ToFunctionAppConnectionStringArrayOutput() FunctionAppConnectionStringArrayOutput {
+	return i.ToFunctionAppConnectionStringArrayOutputWithContext(context.Background())
+}
+
+func (i FunctionAppConnectionStringArray) ToFunctionAppConnectionStringArrayOutputWithContext(ctx context.Context) FunctionAppConnectionStringArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppConnectionStringArrayOutput)
+}
+
+type FunctionAppConnectionStringOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppConnectionStringOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppConnectionString)(nil)).Elem()
+}
+
+func (o FunctionAppConnectionStringOutput) ToFunctionAppConnectionStringOutput() FunctionAppConnectionStringOutput {
+	return o
+}
+
+func (o FunctionAppConnectionStringOutput) ToFunctionAppConnectionStringOutputWithContext(ctx context.Context) FunctionAppConnectionStringOutput {
+	return o
+}
+
+// The name of the Connection String.
+func (o FunctionAppConnectionStringOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppConnectionString) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
+func (o FunctionAppConnectionStringOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppConnectionString) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The value for the Connection String.
+func (o FunctionAppConnectionStringOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppConnectionString) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type FunctionAppConnectionStringArrayOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppConnectionStringArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FunctionAppConnectionString)(nil)).Elem()
+}
+
+func (o FunctionAppConnectionStringArrayOutput) ToFunctionAppConnectionStringArrayOutput() FunctionAppConnectionStringArrayOutput {
+	return o
+}
+
+func (o FunctionAppConnectionStringArrayOutput) ToFunctionAppConnectionStringArrayOutputWithContext(ctx context.Context) FunctionAppConnectionStringArrayOutput {
+	return o
+}
+
+func (o FunctionAppConnectionStringArrayOutput) Index(i pulumi.IntInput) FunctionAppConnectionStringOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FunctionAppConnectionString {
+		return vs[0].([]FunctionAppConnectionString)[vs[1].(int)]
+	}).(FunctionAppConnectionStringOutput)
+}
+
 type FunctionAppFunctionFile struct {
 	// The content of the file. Changing this forces a new resource to be created.
 	Content string `pulumi:"content"`
@@ -8044,6 +14490,1962 @@ func (o FunctionAppFunctionFileArrayOutput) Index(i pulumi.IntInput) FunctionApp
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FunctionAppFunctionFile {
 		return vs[0].([]FunctionAppFunctionFile)[vs[1].(int)]
 	}).(FunctionAppFunctionFileOutput)
+}
+
+type FunctionAppIdentity struct {
+	// Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+	IdentityIds []string `pulumi:"identityIds"`
+	// The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+	PrincipalId *string `pulumi:"principalId"`
+	// The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+	TenantId *string `pulumi:"tenantId"`
+	// Specifies the identity type of the Function App. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identityIds` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+	//
+	// > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principalId` and `tenantId` can be retrieved after the Function App has been created. More details are available below.
+	Type string `pulumi:"type"`
+}
+
+// FunctionAppIdentityInput is an input type that accepts FunctionAppIdentityArgs and FunctionAppIdentityOutput values.
+// You can construct a concrete instance of `FunctionAppIdentityInput` via:
+//
+//	FunctionAppIdentityArgs{...}
+type FunctionAppIdentityInput interface {
+	pulumi.Input
+
+	ToFunctionAppIdentityOutput() FunctionAppIdentityOutput
+	ToFunctionAppIdentityOutputWithContext(context.Context) FunctionAppIdentityOutput
+}
+
+type FunctionAppIdentityArgs struct {
+	// Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+	IdentityIds pulumi.StringArrayInput `pulumi:"identityIds"`
+	// The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+	PrincipalId pulumi.StringPtrInput `pulumi:"principalId"`
+	// The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+	TenantId pulumi.StringPtrInput `pulumi:"tenantId"`
+	// Specifies the identity type of the Function App. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identityIds` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+	//
+	// > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principalId` and `tenantId` can be retrieved after the Function App has been created. More details are available below.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (FunctionAppIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppIdentity)(nil)).Elem()
+}
+
+func (i FunctionAppIdentityArgs) ToFunctionAppIdentityOutput() FunctionAppIdentityOutput {
+	return i.ToFunctionAppIdentityOutputWithContext(context.Background())
+}
+
+func (i FunctionAppIdentityArgs) ToFunctionAppIdentityOutputWithContext(ctx context.Context) FunctionAppIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppIdentityOutput)
+}
+
+func (i FunctionAppIdentityArgs) ToFunctionAppIdentityPtrOutput() FunctionAppIdentityPtrOutput {
+	return i.ToFunctionAppIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppIdentityArgs) ToFunctionAppIdentityPtrOutputWithContext(ctx context.Context) FunctionAppIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppIdentityOutput).ToFunctionAppIdentityPtrOutputWithContext(ctx)
+}
+
+// FunctionAppIdentityPtrInput is an input type that accepts FunctionAppIdentityArgs, FunctionAppIdentityPtr and FunctionAppIdentityPtrOutput values.
+// You can construct a concrete instance of `FunctionAppIdentityPtrInput` via:
+//
+//	        FunctionAppIdentityArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppIdentityPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppIdentityPtrOutput() FunctionAppIdentityPtrOutput
+	ToFunctionAppIdentityPtrOutputWithContext(context.Context) FunctionAppIdentityPtrOutput
+}
+
+type functionAppIdentityPtrType FunctionAppIdentityArgs
+
+func FunctionAppIdentityPtr(v *FunctionAppIdentityArgs) FunctionAppIdentityPtrInput {
+	return (*functionAppIdentityPtrType)(v)
+}
+
+func (*functionAppIdentityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppIdentity)(nil)).Elem()
+}
+
+func (i *functionAppIdentityPtrType) ToFunctionAppIdentityPtrOutput() FunctionAppIdentityPtrOutput {
+	return i.ToFunctionAppIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppIdentityPtrType) ToFunctionAppIdentityPtrOutputWithContext(ctx context.Context) FunctionAppIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppIdentityPtrOutput)
+}
+
+type FunctionAppIdentityOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppIdentity)(nil)).Elem()
+}
+
+func (o FunctionAppIdentityOutput) ToFunctionAppIdentityOutput() FunctionAppIdentityOutput {
+	return o
+}
+
+func (o FunctionAppIdentityOutput) ToFunctionAppIdentityOutputWithContext(ctx context.Context) FunctionAppIdentityOutput {
+	return o
+}
+
+func (o FunctionAppIdentityOutput) ToFunctionAppIdentityPtrOutput() FunctionAppIdentityPtrOutput {
+	return o.ToFunctionAppIdentityPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppIdentityOutput) ToFunctionAppIdentityPtrOutputWithContext(ctx context.Context) FunctionAppIdentityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppIdentity) *FunctionAppIdentity {
+		return &v
+	}).(FunctionAppIdentityPtrOutput)
+}
+
+// Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+func (o FunctionAppIdentityOutput) IdentityIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppIdentity) []string { return v.IdentityIds }).(pulumi.StringArrayOutput)
+}
+
+// The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+func (o FunctionAppIdentityOutput) PrincipalId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppIdentity) *string { return v.PrincipalId }).(pulumi.StringPtrOutput)
+}
+
+// The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+func (o FunctionAppIdentityOutput) TenantId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppIdentity) *string { return v.TenantId }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the identity type of the Function App. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identityIds` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+//
+// > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principalId` and `tenantId` can be retrieved after the Function App has been created. More details are available below.
+func (o FunctionAppIdentityOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v FunctionAppIdentity) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type FunctionAppIdentityPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppIdentityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppIdentity)(nil)).Elem()
+}
+
+func (o FunctionAppIdentityPtrOutput) ToFunctionAppIdentityPtrOutput() FunctionAppIdentityPtrOutput {
+	return o
+}
+
+func (o FunctionAppIdentityPtrOutput) ToFunctionAppIdentityPtrOutputWithContext(ctx context.Context) FunctionAppIdentityPtrOutput {
+	return o
+}
+
+func (o FunctionAppIdentityPtrOutput) Elem() FunctionAppIdentityOutput {
+	return o.ApplyT(func(v *FunctionAppIdentity) FunctionAppIdentity {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppIdentity
+		return ret
+	}).(FunctionAppIdentityOutput)
+}
+
+// Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
+func (o FunctionAppIdentityPtrOutput) IdentityIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppIdentity) []string {
+		if v == nil {
+			return nil
+		}
+		return v.IdentityIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
+func (o FunctionAppIdentityPtrOutput) PrincipalId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrincipalId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
+func (o FunctionAppIdentityPtrOutput) TenantId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TenantId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the identity type of the Function App. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identityIds` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
+//
+// > **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principalId` and `tenantId` can be retrieved after the Function App has been created. More details are available below.
+func (o FunctionAppIdentityPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type FunctionAppSiteConfig struct {
+	// Should the Function App be loaded at all times? Defaults to `false`.
+	AlwaysOn *bool `pulumi:"alwaysOn"`
+	// The number of workers this function app can scale out to. Only applicable to apps on the Consumption and Premium plan.
+	AppScaleLimit *int `pulumi:"appScaleLimit"`
+	// The name of the slot to automatically swap to during deployment
+	//
+	// > **NOTE:** This attribute is only used for slots.
+	AutoSwapSlotName *string `pulumi:"autoSwapSlotName"`
+	// A `cors` block as defined below.
+	Cors *FunctionAppSiteConfigCors `pulumi:"cors"`
+	// The version of the .NET framework's CLR used in this function app. Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0` and `v6.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
+	DotnetFrameworkVersion *string `pulumi:"dotnetFrameworkVersion"`
+	// The number of minimum instances for this function app. Only affects apps on the Premium plan. Possible values are between `1` and `20`.
+	ElasticInstanceMinimum *int `pulumi:"elasticInstanceMinimum"`
+	// State of FTP / FTPS service for this function app. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`. Defaults to `AllAllowed`.
+	FtpsState *string `pulumi:"ftpsState"`
+	// Path which will be checked for this function app health.
+	HealthCheckPath *string `pulumi:"healthCheckPath"`
+	// Specifies whether or not the HTTP2 protocol should be enabled. Defaults to `false`.
+	Http2Enabled *bool `pulumi:"http2Enabled"`
+	// A list of `ipRestriction` objects representing IP restrictions as defined below.
+	//
+	// > **NOTE** User has to explicitly set `ipRestriction` to empty slice (`[]`) to remove it.
+	IpRestrictions []FunctionAppSiteConfigIpRestriction `pulumi:"ipRestrictions"`
+	// Java version hosted by the function app in Azure. Possible values are `1.8`, `11` & `17` (In-Preview).
+	JavaVersion *string `pulumi:"javaVersion"`
+	// Linux App Framework and version for the AppService, e.g. `DOCKER|(golang:latest)`.
+	LinuxFxVersion *string `pulumi:"linuxFxVersion"`
+	// The minimum supported TLS version for the function app. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new function apps.
+	MinTlsVersion *string `pulumi:"minTlsVersion"`
+	// The number of pre-warmed instances for this function app. Only affects apps on the Premium plan.
+	PreWarmedInstanceCount *int `pulumi:"preWarmedInstanceCount"`
+	// Should Runtime Scale Monitoring be enabled?. Only applicable to apps on the Premium plan. Defaults to `false`.
+	RuntimeScaleMonitoringEnabled *bool `pulumi:"runtimeScaleMonitoringEnabled"`
+	// A list of `scmIpRestriction` objects representing IP restrictions as defined below.
+	//
+	// > **NOTE** User has to explicitly set `scmIpRestriction` to empty slice (`[]`) to remove it.
+	ScmIpRestrictions []FunctionAppSiteConfigScmIpRestriction `pulumi:"scmIpRestrictions"`
+	// The type of Source Control used by the Function App. Valid values include: `BitBucketGit`, `BitBucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None` (default), `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`.
+	//
+	// > **NOTE:** This setting is incompatible with the `sourceControl` block which updates this value based on the setting provided.
+	ScmType *string `pulumi:"scmType"`
+	// IP security restrictions for scm to use main. Defaults to `false`.
+	//
+	// > **NOTE** Any `scmIpRestriction` blocks configured are ignored by the service when `scmUseMainIpRestriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+	ScmUseMainIpRestriction *bool `pulumi:"scmUseMainIpRestriction"`
+	// Should the Function App run in 32 bit mode, rather than 64 bit mode? Defaults to `true`.
+	//
+	// > **Note:** when using an App Service Plan in the `Free` or `Shared` Tiers `use32BitWorkerProcess` must be set to `true`.
+	Use32BitWorkerProcess *bool `pulumi:"use32BitWorkerProcess"`
+	// Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+	//
+	// > **NOTE:** This setting supersedes the previous mechanism of setting the `appSettings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+	VnetRouteAllEnabled *bool `pulumi:"vnetRouteAllEnabled"`
+	// Should WebSockets be enabled?
+	WebsocketsEnabled *bool `pulumi:"websocketsEnabled"`
+}
+
+// FunctionAppSiteConfigInput is an input type that accepts FunctionAppSiteConfigArgs and FunctionAppSiteConfigOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigInput` via:
+//
+//	FunctionAppSiteConfigArgs{...}
+type FunctionAppSiteConfigInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigOutput() FunctionAppSiteConfigOutput
+	ToFunctionAppSiteConfigOutputWithContext(context.Context) FunctionAppSiteConfigOutput
+}
+
+type FunctionAppSiteConfigArgs struct {
+	// Should the Function App be loaded at all times? Defaults to `false`.
+	AlwaysOn pulumi.BoolPtrInput `pulumi:"alwaysOn"`
+	// The number of workers this function app can scale out to. Only applicable to apps on the Consumption and Premium plan.
+	AppScaleLimit pulumi.IntPtrInput `pulumi:"appScaleLimit"`
+	// The name of the slot to automatically swap to during deployment
+	//
+	// > **NOTE:** This attribute is only used for slots.
+	AutoSwapSlotName pulumi.StringPtrInput `pulumi:"autoSwapSlotName"`
+	// A `cors` block as defined below.
+	Cors FunctionAppSiteConfigCorsPtrInput `pulumi:"cors"`
+	// The version of the .NET framework's CLR used in this function app. Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0` and `v6.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
+	DotnetFrameworkVersion pulumi.StringPtrInput `pulumi:"dotnetFrameworkVersion"`
+	// The number of minimum instances for this function app. Only affects apps on the Premium plan. Possible values are between `1` and `20`.
+	ElasticInstanceMinimum pulumi.IntPtrInput `pulumi:"elasticInstanceMinimum"`
+	// State of FTP / FTPS service for this function app. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`. Defaults to `AllAllowed`.
+	FtpsState pulumi.StringPtrInput `pulumi:"ftpsState"`
+	// Path which will be checked for this function app health.
+	HealthCheckPath pulumi.StringPtrInput `pulumi:"healthCheckPath"`
+	// Specifies whether or not the HTTP2 protocol should be enabled. Defaults to `false`.
+	Http2Enabled pulumi.BoolPtrInput `pulumi:"http2Enabled"`
+	// A list of `ipRestriction` objects representing IP restrictions as defined below.
+	//
+	// > **NOTE** User has to explicitly set `ipRestriction` to empty slice (`[]`) to remove it.
+	IpRestrictions FunctionAppSiteConfigIpRestrictionArrayInput `pulumi:"ipRestrictions"`
+	// Java version hosted by the function app in Azure. Possible values are `1.8`, `11` & `17` (In-Preview).
+	JavaVersion pulumi.StringPtrInput `pulumi:"javaVersion"`
+	// Linux App Framework and version for the AppService, e.g. `DOCKER|(golang:latest)`.
+	LinuxFxVersion pulumi.StringPtrInput `pulumi:"linuxFxVersion"`
+	// The minimum supported TLS version for the function app. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new function apps.
+	MinTlsVersion pulumi.StringPtrInput `pulumi:"minTlsVersion"`
+	// The number of pre-warmed instances for this function app. Only affects apps on the Premium plan.
+	PreWarmedInstanceCount pulumi.IntPtrInput `pulumi:"preWarmedInstanceCount"`
+	// Should Runtime Scale Monitoring be enabled?. Only applicable to apps on the Premium plan. Defaults to `false`.
+	RuntimeScaleMonitoringEnabled pulumi.BoolPtrInput `pulumi:"runtimeScaleMonitoringEnabled"`
+	// A list of `scmIpRestriction` objects representing IP restrictions as defined below.
+	//
+	// > **NOTE** User has to explicitly set `scmIpRestriction` to empty slice (`[]`) to remove it.
+	ScmIpRestrictions FunctionAppSiteConfigScmIpRestrictionArrayInput `pulumi:"scmIpRestrictions"`
+	// The type of Source Control used by the Function App. Valid values include: `BitBucketGit`, `BitBucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None` (default), `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`.
+	//
+	// > **NOTE:** This setting is incompatible with the `sourceControl` block which updates this value based on the setting provided.
+	ScmType pulumi.StringPtrInput `pulumi:"scmType"`
+	// IP security restrictions for scm to use main. Defaults to `false`.
+	//
+	// > **NOTE** Any `scmIpRestriction` blocks configured are ignored by the service when `scmUseMainIpRestriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+	ScmUseMainIpRestriction pulumi.BoolPtrInput `pulumi:"scmUseMainIpRestriction"`
+	// Should the Function App run in 32 bit mode, rather than 64 bit mode? Defaults to `true`.
+	//
+	// > **Note:** when using an App Service Plan in the `Free` or `Shared` Tiers `use32BitWorkerProcess` must be set to `true`.
+	Use32BitWorkerProcess pulumi.BoolPtrInput `pulumi:"use32BitWorkerProcess"`
+	// Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+	//
+	// > **NOTE:** This setting supersedes the previous mechanism of setting the `appSettings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+	VnetRouteAllEnabled pulumi.BoolPtrInput `pulumi:"vnetRouteAllEnabled"`
+	// Should WebSockets be enabled?
+	WebsocketsEnabled pulumi.BoolPtrInput `pulumi:"websocketsEnabled"`
+}
+
+func (FunctionAppSiteConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfig)(nil)).Elem()
+}
+
+func (i FunctionAppSiteConfigArgs) ToFunctionAppSiteConfigOutput() FunctionAppSiteConfigOutput {
+	return i.ToFunctionAppSiteConfigOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigArgs) ToFunctionAppSiteConfigOutputWithContext(ctx context.Context) FunctionAppSiteConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigOutput)
+}
+
+func (i FunctionAppSiteConfigArgs) ToFunctionAppSiteConfigPtrOutput() FunctionAppSiteConfigPtrOutput {
+	return i.ToFunctionAppSiteConfigPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigArgs) ToFunctionAppSiteConfigPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigOutput).ToFunctionAppSiteConfigPtrOutputWithContext(ctx)
+}
+
+// FunctionAppSiteConfigPtrInput is an input type that accepts FunctionAppSiteConfigArgs, FunctionAppSiteConfigPtr and FunctionAppSiteConfigPtrOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigPtrInput` via:
+//
+//	        FunctionAppSiteConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppSiteConfigPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigPtrOutput() FunctionAppSiteConfigPtrOutput
+	ToFunctionAppSiteConfigPtrOutputWithContext(context.Context) FunctionAppSiteConfigPtrOutput
+}
+
+type functionAppSiteConfigPtrType FunctionAppSiteConfigArgs
+
+func FunctionAppSiteConfigPtr(v *FunctionAppSiteConfigArgs) FunctionAppSiteConfigPtrInput {
+	return (*functionAppSiteConfigPtrType)(v)
+}
+
+func (*functionAppSiteConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppSiteConfig)(nil)).Elem()
+}
+
+func (i *functionAppSiteConfigPtrType) ToFunctionAppSiteConfigPtrOutput() FunctionAppSiteConfigPtrOutput {
+	return i.ToFunctionAppSiteConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppSiteConfigPtrType) ToFunctionAppSiteConfigPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigPtrOutput)
+}
+
+type FunctionAppSiteConfigOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfig)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigOutput) ToFunctionAppSiteConfigOutput() FunctionAppSiteConfigOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigOutput) ToFunctionAppSiteConfigOutputWithContext(ctx context.Context) FunctionAppSiteConfigOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigOutput) ToFunctionAppSiteConfigPtrOutput() FunctionAppSiteConfigPtrOutput {
+	return o.ToFunctionAppSiteConfigPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppSiteConfigOutput) ToFunctionAppSiteConfigPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppSiteConfig) *FunctionAppSiteConfig {
+		return &v
+	}).(FunctionAppSiteConfigPtrOutput)
+}
+
+// Should the Function App be loaded at all times? Defaults to `false`.
+func (o FunctionAppSiteConfigOutput) AlwaysOn() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *bool { return v.AlwaysOn }).(pulumi.BoolPtrOutput)
+}
+
+// The number of workers this function app can scale out to. Only applicable to apps on the Consumption and Premium plan.
+func (o FunctionAppSiteConfigOutput) AppScaleLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *int { return v.AppScaleLimit }).(pulumi.IntPtrOutput)
+}
+
+// The name of the slot to automatically swap to during deployment
+//
+// > **NOTE:** This attribute is only used for slots.
+func (o FunctionAppSiteConfigOutput) AutoSwapSlotName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *string { return v.AutoSwapSlotName }).(pulumi.StringPtrOutput)
+}
+
+// A `cors` block as defined below.
+func (o FunctionAppSiteConfigOutput) Cors() FunctionAppSiteConfigCorsPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *FunctionAppSiteConfigCors { return v.Cors }).(FunctionAppSiteConfigCorsPtrOutput)
+}
+
+// The version of the .NET framework's CLR used in this function app. Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0` and `v6.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
+func (o FunctionAppSiteConfigOutput) DotnetFrameworkVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *string { return v.DotnetFrameworkVersion }).(pulumi.StringPtrOutput)
+}
+
+// The number of minimum instances for this function app. Only affects apps on the Premium plan. Possible values are between `1` and `20`.
+func (o FunctionAppSiteConfigOutput) ElasticInstanceMinimum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *int { return v.ElasticInstanceMinimum }).(pulumi.IntPtrOutput)
+}
+
+// State of FTP / FTPS service for this function app. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`. Defaults to `AllAllowed`.
+func (o FunctionAppSiteConfigOutput) FtpsState() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *string { return v.FtpsState }).(pulumi.StringPtrOutput)
+}
+
+// Path which will be checked for this function app health.
+func (o FunctionAppSiteConfigOutput) HealthCheckPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *string { return v.HealthCheckPath }).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether or not the HTTP2 protocol should be enabled. Defaults to `false`.
+func (o FunctionAppSiteConfigOutput) Http2Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *bool { return v.Http2Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// A list of `ipRestriction` objects representing IP restrictions as defined below.
+//
+// > **NOTE** User has to explicitly set `ipRestriction` to empty slice (`[]`) to remove it.
+func (o FunctionAppSiteConfigOutput) IpRestrictions() FunctionAppSiteConfigIpRestrictionArrayOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) []FunctionAppSiteConfigIpRestriction { return v.IpRestrictions }).(FunctionAppSiteConfigIpRestrictionArrayOutput)
+}
+
+// Java version hosted by the function app in Azure. Possible values are `1.8`, `11` & `17` (In-Preview).
+func (o FunctionAppSiteConfigOutput) JavaVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *string { return v.JavaVersion }).(pulumi.StringPtrOutput)
+}
+
+// Linux App Framework and version for the AppService, e.g. `DOCKER|(golang:latest)`.
+func (o FunctionAppSiteConfigOutput) LinuxFxVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *string { return v.LinuxFxVersion }).(pulumi.StringPtrOutput)
+}
+
+// The minimum supported TLS version for the function app. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new function apps.
+func (o FunctionAppSiteConfigOutput) MinTlsVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *string { return v.MinTlsVersion }).(pulumi.StringPtrOutput)
+}
+
+// The number of pre-warmed instances for this function app. Only affects apps on the Premium plan.
+func (o FunctionAppSiteConfigOutput) PreWarmedInstanceCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *int { return v.PreWarmedInstanceCount }).(pulumi.IntPtrOutput)
+}
+
+// Should Runtime Scale Monitoring be enabled?. Only applicable to apps on the Premium plan. Defaults to `false`.
+func (o FunctionAppSiteConfigOutput) RuntimeScaleMonitoringEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *bool { return v.RuntimeScaleMonitoringEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// A list of `scmIpRestriction` objects representing IP restrictions as defined below.
+//
+// > **NOTE** User has to explicitly set `scmIpRestriction` to empty slice (`[]`) to remove it.
+func (o FunctionAppSiteConfigOutput) ScmIpRestrictions() FunctionAppSiteConfigScmIpRestrictionArrayOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) []FunctionAppSiteConfigScmIpRestriction { return v.ScmIpRestrictions }).(FunctionAppSiteConfigScmIpRestrictionArrayOutput)
+}
+
+// The type of Source Control used by the Function App. Valid values include: `BitBucketGit`, `BitBucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None` (default), `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`.
+//
+// > **NOTE:** This setting is incompatible with the `sourceControl` block which updates this value based on the setting provided.
+func (o FunctionAppSiteConfigOutput) ScmType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *string { return v.ScmType }).(pulumi.StringPtrOutput)
+}
+
+// IP security restrictions for scm to use main. Defaults to `false`.
+//
+// > **NOTE** Any `scmIpRestriction` blocks configured are ignored by the service when `scmUseMainIpRestriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+func (o FunctionAppSiteConfigOutput) ScmUseMainIpRestriction() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *bool { return v.ScmUseMainIpRestriction }).(pulumi.BoolPtrOutput)
+}
+
+// Should the Function App run in 32 bit mode, rather than 64 bit mode? Defaults to `true`.
+//
+// > **Note:** when using an App Service Plan in the `Free` or `Shared` Tiers `use32BitWorkerProcess` must be set to `true`.
+func (o FunctionAppSiteConfigOutput) Use32BitWorkerProcess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *bool { return v.Use32BitWorkerProcess }).(pulumi.BoolPtrOutput)
+}
+
+// Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+//
+// > **NOTE:** This setting supersedes the previous mechanism of setting the `appSettings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+func (o FunctionAppSiteConfigOutput) VnetRouteAllEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *bool { return v.VnetRouteAllEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Should WebSockets be enabled?
+func (o FunctionAppSiteConfigOutput) WebsocketsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfig) *bool { return v.WebsocketsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+type FunctionAppSiteConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppSiteConfig)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigPtrOutput) ToFunctionAppSiteConfigPtrOutput() FunctionAppSiteConfigPtrOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigPtrOutput) ToFunctionAppSiteConfigPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigPtrOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigPtrOutput) Elem() FunctionAppSiteConfigOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) FunctionAppSiteConfig {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppSiteConfig
+		return ret
+	}).(FunctionAppSiteConfigOutput)
+}
+
+// Should the Function App be loaded at all times? Defaults to `false`.
+func (o FunctionAppSiteConfigPtrOutput) AlwaysOn() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AlwaysOn
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The number of workers this function app can scale out to. Only applicable to apps on the Consumption and Premium plan.
+func (o FunctionAppSiteConfigPtrOutput) AppScaleLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AppScaleLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+// The name of the slot to automatically swap to during deployment
+//
+// > **NOTE:** This attribute is only used for slots.
+func (o FunctionAppSiteConfigPtrOutput) AutoSwapSlotName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AutoSwapSlotName
+	}).(pulumi.StringPtrOutput)
+}
+
+// A `cors` block as defined below.
+func (o FunctionAppSiteConfigPtrOutput) Cors() FunctionAppSiteConfigCorsPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *FunctionAppSiteConfigCors {
+		if v == nil {
+			return nil
+		}
+		return v.Cors
+	}).(FunctionAppSiteConfigCorsPtrOutput)
+}
+
+// The version of the .NET framework's CLR used in this function app. Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0` and `v6.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
+func (o FunctionAppSiteConfigPtrOutput) DotnetFrameworkVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DotnetFrameworkVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of minimum instances for this function app. Only affects apps on the Premium plan. Possible values are between `1` and `20`.
+func (o FunctionAppSiteConfigPtrOutput) ElasticInstanceMinimum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ElasticInstanceMinimum
+	}).(pulumi.IntPtrOutput)
+}
+
+// State of FTP / FTPS service for this function app. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`. Defaults to `AllAllowed`.
+func (o FunctionAppSiteConfigPtrOutput) FtpsState() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FtpsState
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path which will be checked for this function app health.
+func (o FunctionAppSiteConfigPtrOutput) HealthCheckPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckPath
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether or not the HTTP2 protocol should be enabled. Defaults to `false`.
+func (o FunctionAppSiteConfigPtrOutput) Http2Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Http2Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A list of `ipRestriction` objects representing IP restrictions as defined below.
+//
+// > **NOTE** User has to explicitly set `ipRestriction` to empty slice (`[]`) to remove it.
+func (o FunctionAppSiteConfigPtrOutput) IpRestrictions() FunctionAppSiteConfigIpRestrictionArrayOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) []FunctionAppSiteConfigIpRestriction {
+		if v == nil {
+			return nil
+		}
+		return v.IpRestrictions
+	}).(FunctionAppSiteConfigIpRestrictionArrayOutput)
+}
+
+// Java version hosted by the function app in Azure. Possible values are `1.8`, `11` & `17` (In-Preview).
+func (o FunctionAppSiteConfigPtrOutput) JavaVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.JavaVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// Linux App Framework and version for the AppService, e.g. `DOCKER|(golang:latest)`.
+func (o FunctionAppSiteConfigPtrOutput) LinuxFxVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LinuxFxVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// The minimum supported TLS version for the function app. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new function apps.
+func (o FunctionAppSiteConfigPtrOutput) MinTlsVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MinTlsVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of pre-warmed instances for this function app. Only affects apps on the Premium plan.
+func (o FunctionAppSiteConfigPtrOutput) PreWarmedInstanceCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PreWarmedInstanceCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// Should Runtime Scale Monitoring be enabled?. Only applicable to apps on the Premium plan. Defaults to `false`.
+func (o FunctionAppSiteConfigPtrOutput) RuntimeScaleMonitoringEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RuntimeScaleMonitoringEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A list of `scmIpRestriction` objects representing IP restrictions as defined below.
+//
+// > **NOTE** User has to explicitly set `scmIpRestriction` to empty slice (`[]`) to remove it.
+func (o FunctionAppSiteConfigPtrOutput) ScmIpRestrictions() FunctionAppSiteConfigScmIpRestrictionArrayOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) []FunctionAppSiteConfigScmIpRestriction {
+		if v == nil {
+			return nil
+		}
+		return v.ScmIpRestrictions
+	}).(FunctionAppSiteConfigScmIpRestrictionArrayOutput)
+}
+
+// The type of Source Control used by the Function App. Valid values include: `BitBucketGit`, `BitBucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None` (default), `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`.
+//
+// > **NOTE:** This setting is incompatible with the `sourceControl` block which updates this value based on the setting provided.
+func (o FunctionAppSiteConfigPtrOutput) ScmType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ScmType
+	}).(pulumi.StringPtrOutput)
+}
+
+// IP security restrictions for scm to use main. Defaults to `false`.
+//
+// > **NOTE** Any `scmIpRestriction` blocks configured are ignored by the service when `scmUseMainIpRestriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
+func (o FunctionAppSiteConfigPtrOutput) ScmUseMainIpRestriction() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ScmUseMainIpRestriction
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Should the Function App run in 32 bit mode, rather than 64 bit mode? Defaults to `true`.
+//
+// > **Note:** when using an App Service Plan in the `Free` or `Shared` Tiers `use32BitWorkerProcess` must be set to `true`.
+func (o FunctionAppSiteConfigPtrOutput) Use32BitWorkerProcess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Use32BitWorkerProcess
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
+//
+// > **NOTE:** This setting supersedes the previous mechanism of setting the `appSettings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
+func (o FunctionAppSiteConfigPtrOutput) VnetRouteAllEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.VnetRouteAllEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Should WebSockets be enabled?
+func (o FunctionAppSiteConfigPtrOutput) WebsocketsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.WebsocketsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type FunctionAppSiteConfigCors struct {
+	// A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+	AllowedOrigins []string `pulumi:"allowedOrigins"`
+	// Are credentials supported?
+	SupportCredentials *bool `pulumi:"supportCredentials"`
+}
+
+// FunctionAppSiteConfigCorsInput is an input type that accepts FunctionAppSiteConfigCorsArgs and FunctionAppSiteConfigCorsOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigCorsInput` via:
+//
+//	FunctionAppSiteConfigCorsArgs{...}
+type FunctionAppSiteConfigCorsInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigCorsOutput() FunctionAppSiteConfigCorsOutput
+	ToFunctionAppSiteConfigCorsOutputWithContext(context.Context) FunctionAppSiteConfigCorsOutput
+}
+
+type FunctionAppSiteConfigCorsArgs struct {
+	// A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+	AllowedOrigins pulumi.StringArrayInput `pulumi:"allowedOrigins"`
+	// Are credentials supported?
+	SupportCredentials pulumi.BoolPtrInput `pulumi:"supportCredentials"`
+}
+
+func (FunctionAppSiteConfigCorsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfigCors)(nil)).Elem()
+}
+
+func (i FunctionAppSiteConfigCorsArgs) ToFunctionAppSiteConfigCorsOutput() FunctionAppSiteConfigCorsOutput {
+	return i.ToFunctionAppSiteConfigCorsOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigCorsArgs) ToFunctionAppSiteConfigCorsOutputWithContext(ctx context.Context) FunctionAppSiteConfigCorsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigCorsOutput)
+}
+
+func (i FunctionAppSiteConfigCorsArgs) ToFunctionAppSiteConfigCorsPtrOutput() FunctionAppSiteConfigCorsPtrOutput {
+	return i.ToFunctionAppSiteConfigCorsPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigCorsArgs) ToFunctionAppSiteConfigCorsPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigCorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigCorsOutput).ToFunctionAppSiteConfigCorsPtrOutputWithContext(ctx)
+}
+
+// FunctionAppSiteConfigCorsPtrInput is an input type that accepts FunctionAppSiteConfigCorsArgs, FunctionAppSiteConfigCorsPtr and FunctionAppSiteConfigCorsPtrOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigCorsPtrInput` via:
+//
+//	        FunctionAppSiteConfigCorsArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppSiteConfigCorsPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigCorsPtrOutput() FunctionAppSiteConfigCorsPtrOutput
+	ToFunctionAppSiteConfigCorsPtrOutputWithContext(context.Context) FunctionAppSiteConfigCorsPtrOutput
+}
+
+type functionAppSiteConfigCorsPtrType FunctionAppSiteConfigCorsArgs
+
+func FunctionAppSiteConfigCorsPtr(v *FunctionAppSiteConfigCorsArgs) FunctionAppSiteConfigCorsPtrInput {
+	return (*functionAppSiteConfigCorsPtrType)(v)
+}
+
+func (*functionAppSiteConfigCorsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppSiteConfigCors)(nil)).Elem()
+}
+
+func (i *functionAppSiteConfigCorsPtrType) ToFunctionAppSiteConfigCorsPtrOutput() FunctionAppSiteConfigCorsPtrOutput {
+	return i.ToFunctionAppSiteConfigCorsPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppSiteConfigCorsPtrType) ToFunctionAppSiteConfigCorsPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigCorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigCorsPtrOutput)
+}
+
+type FunctionAppSiteConfigCorsOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigCorsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfigCors)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigCorsOutput) ToFunctionAppSiteConfigCorsOutput() FunctionAppSiteConfigCorsOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigCorsOutput) ToFunctionAppSiteConfigCorsOutputWithContext(ctx context.Context) FunctionAppSiteConfigCorsOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigCorsOutput) ToFunctionAppSiteConfigCorsPtrOutput() FunctionAppSiteConfigCorsPtrOutput {
+	return o.ToFunctionAppSiteConfigCorsPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppSiteConfigCorsOutput) ToFunctionAppSiteConfigCorsPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigCorsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppSiteConfigCors) *FunctionAppSiteConfigCors {
+		return &v
+	}).(FunctionAppSiteConfigCorsPtrOutput)
+}
+
+// A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+func (o FunctionAppSiteConfigCorsOutput) AllowedOrigins() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigCors) []string { return v.AllowedOrigins }).(pulumi.StringArrayOutput)
+}
+
+// Are credentials supported?
+func (o FunctionAppSiteConfigCorsOutput) SupportCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigCors) *bool { return v.SupportCredentials }).(pulumi.BoolPtrOutput)
+}
+
+type FunctionAppSiteConfigCorsPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigCorsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppSiteConfigCors)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigCorsPtrOutput) ToFunctionAppSiteConfigCorsPtrOutput() FunctionAppSiteConfigCorsPtrOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigCorsPtrOutput) ToFunctionAppSiteConfigCorsPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigCorsPtrOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigCorsPtrOutput) Elem() FunctionAppSiteConfigCorsOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigCors) FunctionAppSiteConfigCors {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppSiteConfigCors
+		return ret
+	}).(FunctionAppSiteConfigCorsOutput)
+}
+
+// A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
+func (o FunctionAppSiteConfigCorsPtrOutput) AllowedOrigins() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigCors) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedOrigins
+	}).(pulumi.StringArrayOutput)
+}
+
+// Are credentials supported?
+func (o FunctionAppSiteConfigCorsPtrOutput) SupportCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigCors) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SupportCredentials
+	}).(pulumi.BoolPtrOutput)
+}
+
+type FunctionAppSiteConfigIpRestriction struct {
+	// Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+	Action *string `pulumi:"action"`
+	// The `headers` block for this specific `ipRestriction` as defined below.
+	Headers *FunctionAppSiteConfigIpRestrictionHeaders `pulumi:"headers"`
+	// The IP Address used for this IP Restriction in CIDR notation.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The name for this IP Restriction.
+	Name *string `pulumi:"name"`
+	// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, the priority is set to 65000 if not specified.
+	Priority *int `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag *string `pulumi:"serviceTag"`
+	// The Virtual Network Subnet ID used for this IP Restriction.
+	//
+	// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+	VirtualNetworkSubnetId *string `pulumi:"virtualNetworkSubnetId"`
+}
+
+// FunctionAppSiteConfigIpRestrictionInput is an input type that accepts FunctionAppSiteConfigIpRestrictionArgs and FunctionAppSiteConfigIpRestrictionOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigIpRestrictionInput` via:
+//
+//	FunctionAppSiteConfigIpRestrictionArgs{...}
+type FunctionAppSiteConfigIpRestrictionInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigIpRestrictionOutput() FunctionAppSiteConfigIpRestrictionOutput
+	ToFunctionAppSiteConfigIpRestrictionOutputWithContext(context.Context) FunctionAppSiteConfigIpRestrictionOutput
+}
+
+type FunctionAppSiteConfigIpRestrictionArgs struct {
+	// Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	// The `headers` block for this specific `ipRestriction` as defined below.
+	Headers FunctionAppSiteConfigIpRestrictionHeadersPtrInput `pulumi:"headers"`
+	// The IP Address used for this IP Restriction in CIDR notation.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The name for this IP Restriction.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, the priority is set to 65000 if not specified.
+	Priority pulumi.IntPtrInput `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag pulumi.StringPtrInput `pulumi:"serviceTag"`
+	// The Virtual Network Subnet ID used for this IP Restriction.
+	//
+	// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+	VirtualNetworkSubnetId pulumi.StringPtrInput `pulumi:"virtualNetworkSubnetId"`
+}
+
+func (FunctionAppSiteConfigIpRestrictionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (i FunctionAppSiteConfigIpRestrictionArgs) ToFunctionAppSiteConfigIpRestrictionOutput() FunctionAppSiteConfigIpRestrictionOutput {
+	return i.ToFunctionAppSiteConfigIpRestrictionOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigIpRestrictionArgs) ToFunctionAppSiteConfigIpRestrictionOutputWithContext(ctx context.Context) FunctionAppSiteConfigIpRestrictionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigIpRestrictionOutput)
+}
+
+// FunctionAppSiteConfigIpRestrictionArrayInput is an input type that accepts FunctionAppSiteConfigIpRestrictionArray and FunctionAppSiteConfigIpRestrictionArrayOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigIpRestrictionArrayInput` via:
+//
+//	FunctionAppSiteConfigIpRestrictionArray{ FunctionAppSiteConfigIpRestrictionArgs{...} }
+type FunctionAppSiteConfigIpRestrictionArrayInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigIpRestrictionArrayOutput() FunctionAppSiteConfigIpRestrictionArrayOutput
+	ToFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(context.Context) FunctionAppSiteConfigIpRestrictionArrayOutput
+}
+
+type FunctionAppSiteConfigIpRestrictionArray []FunctionAppSiteConfigIpRestrictionInput
+
+func (FunctionAppSiteConfigIpRestrictionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FunctionAppSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (i FunctionAppSiteConfigIpRestrictionArray) ToFunctionAppSiteConfigIpRestrictionArrayOutput() FunctionAppSiteConfigIpRestrictionArrayOutput {
+	return i.ToFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigIpRestrictionArray) ToFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(ctx context.Context) FunctionAppSiteConfigIpRestrictionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigIpRestrictionArrayOutput)
+}
+
+type FunctionAppSiteConfigIpRestrictionOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigIpRestrictionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigIpRestrictionOutput) ToFunctionAppSiteConfigIpRestrictionOutput() FunctionAppSiteConfigIpRestrictionOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigIpRestrictionOutput) ToFunctionAppSiteConfigIpRestrictionOutputWithContext(ctx context.Context) FunctionAppSiteConfigIpRestrictionOutput {
+	return o
+}
+
+// Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
+func (o FunctionAppSiteConfigIpRestrictionOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigIpRestriction) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+// The `headers` block for this specific `ipRestriction` as defined below.
+func (o FunctionAppSiteConfigIpRestrictionOutput) Headers() FunctionAppSiteConfigIpRestrictionHeadersPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigIpRestriction) *FunctionAppSiteConfigIpRestrictionHeaders {
+		return v.Headers
+	}).(FunctionAppSiteConfigIpRestrictionHeadersPtrOutput)
+}
+
+// The IP Address used for this IP Restriction in CIDR notation.
+func (o FunctionAppSiteConfigIpRestrictionOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigIpRestriction) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The name for this IP Restriction.
+func (o FunctionAppSiteConfigIpRestrictionOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigIpRestriction) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, the priority is set to 65000 if not specified.
+func (o FunctionAppSiteConfigIpRestrictionOutput) Priority() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigIpRestriction) *int { return v.Priority }).(pulumi.IntPtrOutput)
+}
+
+// The Service Tag used for this IP Restriction.
+func (o FunctionAppSiteConfigIpRestrictionOutput) ServiceTag() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigIpRestriction) *string { return v.ServiceTag }).(pulumi.StringPtrOutput)
+}
+
+// The Virtual Network Subnet ID used for this IP Restriction.
+//
+// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+func (o FunctionAppSiteConfigIpRestrictionOutput) VirtualNetworkSubnetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigIpRestriction) *string { return v.VirtualNetworkSubnetId }).(pulumi.StringPtrOutput)
+}
+
+type FunctionAppSiteConfigIpRestrictionArrayOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigIpRestrictionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FunctionAppSiteConfigIpRestriction)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigIpRestrictionArrayOutput) ToFunctionAppSiteConfigIpRestrictionArrayOutput() FunctionAppSiteConfigIpRestrictionArrayOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigIpRestrictionArrayOutput) ToFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(ctx context.Context) FunctionAppSiteConfigIpRestrictionArrayOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigIpRestrictionArrayOutput) Index(i pulumi.IntInput) FunctionAppSiteConfigIpRestrictionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FunctionAppSiteConfigIpRestriction {
+		return vs[0].([]FunctionAppSiteConfigIpRestriction)[vs[1].(int)]
+	}).(FunctionAppSiteConfigIpRestrictionOutput)
+}
+
+type FunctionAppSiteConfigIpRestrictionHeaders struct {
+	// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+	XAzureFdids []string `pulumi:"xAzureFdids"`
+	// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+	XFdHealthProbe *string `pulumi:"xFdHealthProbe"`
+	// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+	XForwardedFors []string `pulumi:"xForwardedFors"`
+	// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+	XForwardedHosts []string `pulumi:"xForwardedHosts"`
+}
+
+// FunctionAppSiteConfigIpRestrictionHeadersInput is an input type that accepts FunctionAppSiteConfigIpRestrictionHeadersArgs and FunctionAppSiteConfigIpRestrictionHeadersOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigIpRestrictionHeadersInput` via:
+//
+//	FunctionAppSiteConfigIpRestrictionHeadersArgs{...}
+type FunctionAppSiteConfigIpRestrictionHeadersInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigIpRestrictionHeadersOutput() FunctionAppSiteConfigIpRestrictionHeadersOutput
+	ToFunctionAppSiteConfigIpRestrictionHeadersOutputWithContext(context.Context) FunctionAppSiteConfigIpRestrictionHeadersOutput
+}
+
+type FunctionAppSiteConfigIpRestrictionHeadersArgs struct {
+	// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+	XAzureFdids pulumi.StringArrayInput `pulumi:"xAzureFdids"`
+	// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+	XFdHealthProbe pulumi.StringPtrInput `pulumi:"xFdHealthProbe"`
+	// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+	XForwardedFors pulumi.StringArrayInput `pulumi:"xForwardedFors"`
+	// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+	XForwardedHosts pulumi.StringArrayInput `pulumi:"xForwardedHosts"`
+}
+
+func (FunctionAppSiteConfigIpRestrictionHeadersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfigIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (i FunctionAppSiteConfigIpRestrictionHeadersArgs) ToFunctionAppSiteConfigIpRestrictionHeadersOutput() FunctionAppSiteConfigIpRestrictionHeadersOutput {
+	return i.ToFunctionAppSiteConfigIpRestrictionHeadersOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigIpRestrictionHeadersArgs) ToFunctionAppSiteConfigIpRestrictionHeadersOutputWithContext(ctx context.Context) FunctionAppSiteConfigIpRestrictionHeadersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigIpRestrictionHeadersOutput)
+}
+
+func (i FunctionAppSiteConfigIpRestrictionHeadersArgs) ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutput() FunctionAppSiteConfigIpRestrictionHeadersPtrOutput {
+	return i.ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigIpRestrictionHeadersArgs) ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigIpRestrictionHeadersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigIpRestrictionHeadersOutput).ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutputWithContext(ctx)
+}
+
+// FunctionAppSiteConfigIpRestrictionHeadersPtrInput is an input type that accepts FunctionAppSiteConfigIpRestrictionHeadersArgs, FunctionAppSiteConfigIpRestrictionHeadersPtr and FunctionAppSiteConfigIpRestrictionHeadersPtrOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigIpRestrictionHeadersPtrInput` via:
+//
+//	        FunctionAppSiteConfigIpRestrictionHeadersArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppSiteConfigIpRestrictionHeadersPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutput() FunctionAppSiteConfigIpRestrictionHeadersPtrOutput
+	ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutputWithContext(context.Context) FunctionAppSiteConfigIpRestrictionHeadersPtrOutput
+}
+
+type functionAppSiteConfigIpRestrictionHeadersPtrType FunctionAppSiteConfigIpRestrictionHeadersArgs
+
+func FunctionAppSiteConfigIpRestrictionHeadersPtr(v *FunctionAppSiteConfigIpRestrictionHeadersArgs) FunctionAppSiteConfigIpRestrictionHeadersPtrInput {
+	return (*functionAppSiteConfigIpRestrictionHeadersPtrType)(v)
+}
+
+func (*functionAppSiteConfigIpRestrictionHeadersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppSiteConfigIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (i *functionAppSiteConfigIpRestrictionHeadersPtrType) ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutput() FunctionAppSiteConfigIpRestrictionHeadersPtrOutput {
+	return i.ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppSiteConfigIpRestrictionHeadersPtrType) ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigIpRestrictionHeadersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigIpRestrictionHeadersPtrOutput)
+}
+
+type FunctionAppSiteConfigIpRestrictionHeadersOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigIpRestrictionHeadersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfigIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigIpRestrictionHeadersOutput) ToFunctionAppSiteConfigIpRestrictionHeadersOutput() FunctionAppSiteConfigIpRestrictionHeadersOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigIpRestrictionHeadersOutput) ToFunctionAppSiteConfigIpRestrictionHeadersOutputWithContext(ctx context.Context) FunctionAppSiteConfigIpRestrictionHeadersOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigIpRestrictionHeadersOutput) ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutput() FunctionAppSiteConfigIpRestrictionHeadersPtrOutput {
+	return o.ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppSiteConfigIpRestrictionHeadersOutput) ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigIpRestrictionHeadersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppSiteConfigIpRestrictionHeaders) *FunctionAppSiteConfigIpRestrictionHeaders {
+		return &v
+	}).(FunctionAppSiteConfigIpRestrictionHeadersPtrOutput)
+}
+
+// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+func (o FunctionAppSiteConfigIpRestrictionHeadersOutput) XAzureFdids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigIpRestrictionHeaders) []string { return v.XAzureFdids }).(pulumi.StringArrayOutput)
+}
+
+// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+func (o FunctionAppSiteConfigIpRestrictionHeadersOutput) XFdHealthProbe() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigIpRestrictionHeaders) *string { return v.XFdHealthProbe }).(pulumi.StringPtrOutput)
+}
+
+// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+func (o FunctionAppSiteConfigIpRestrictionHeadersOutput) XForwardedFors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigIpRestrictionHeaders) []string { return v.XForwardedFors }).(pulumi.StringArrayOutput)
+}
+
+// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+func (o FunctionAppSiteConfigIpRestrictionHeadersOutput) XForwardedHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigIpRestrictionHeaders) []string { return v.XForwardedHosts }).(pulumi.StringArrayOutput)
+}
+
+type FunctionAppSiteConfigIpRestrictionHeadersPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigIpRestrictionHeadersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppSiteConfigIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigIpRestrictionHeadersPtrOutput) ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutput() FunctionAppSiteConfigIpRestrictionHeadersPtrOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigIpRestrictionHeadersPtrOutput) ToFunctionAppSiteConfigIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigIpRestrictionHeadersPtrOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigIpRestrictionHeadersPtrOutput) Elem() FunctionAppSiteConfigIpRestrictionHeadersOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigIpRestrictionHeaders) FunctionAppSiteConfigIpRestrictionHeaders {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppSiteConfigIpRestrictionHeaders
+		return ret
+	}).(FunctionAppSiteConfigIpRestrictionHeadersOutput)
+}
+
+// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+func (o FunctionAppSiteConfigIpRestrictionHeadersPtrOutput) XAzureFdids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XAzureFdids
+	}).(pulumi.StringArrayOutput)
+}
+
+// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+func (o FunctionAppSiteConfigIpRestrictionHeadersPtrOutput) XFdHealthProbe() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigIpRestrictionHeaders) *string {
+		if v == nil {
+			return nil
+		}
+		return v.XFdHealthProbe
+	}).(pulumi.StringPtrOutput)
+}
+
+// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+func (o FunctionAppSiteConfigIpRestrictionHeadersPtrOutput) XForwardedFors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedFors
+	}).(pulumi.StringArrayOutput)
+}
+
+// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+func (o FunctionAppSiteConfigIpRestrictionHeadersPtrOutput) XForwardedHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedHosts
+	}).(pulumi.StringArrayOutput)
+}
+
+type FunctionAppSiteConfigScmIpRestriction struct {
+	// Allow or Deny access for this IP range. Defaults to `Allow`.
+	Action *string `pulumi:"action"`
+	// The `headers` block for this specific `scmIpRestriction` as defined below.
+	Headers *FunctionAppSiteConfigScmIpRestrictionHeaders `pulumi:"headers"`
+	// The IP Address used for this IP Restriction in CIDR notation.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The name for this IP Restriction.
+	Name *string `pulumi:"name"`
+	// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+	Priority *int `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag *string `pulumi:"serviceTag"`
+	// The Virtual Network Subnet ID used for this IP Restriction.
+	//
+	// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+	VirtualNetworkSubnetId *string `pulumi:"virtualNetworkSubnetId"`
+}
+
+// FunctionAppSiteConfigScmIpRestrictionInput is an input type that accepts FunctionAppSiteConfigScmIpRestrictionArgs and FunctionAppSiteConfigScmIpRestrictionOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigScmIpRestrictionInput` via:
+//
+//	FunctionAppSiteConfigScmIpRestrictionArgs{...}
+type FunctionAppSiteConfigScmIpRestrictionInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigScmIpRestrictionOutput() FunctionAppSiteConfigScmIpRestrictionOutput
+	ToFunctionAppSiteConfigScmIpRestrictionOutputWithContext(context.Context) FunctionAppSiteConfigScmIpRestrictionOutput
+}
+
+type FunctionAppSiteConfigScmIpRestrictionArgs struct {
+	// Allow or Deny access for this IP range. Defaults to `Allow`.
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	// The `headers` block for this specific `scmIpRestriction` as defined below.
+	Headers FunctionAppSiteConfigScmIpRestrictionHeadersPtrInput `pulumi:"headers"`
+	// The IP Address used for this IP Restriction in CIDR notation.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The name for this IP Restriction.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+	Priority pulumi.IntPtrInput `pulumi:"priority"`
+	// The Service Tag used for this IP Restriction.
+	ServiceTag pulumi.StringPtrInput `pulumi:"serviceTag"`
+	// The Virtual Network Subnet ID used for this IP Restriction.
+	//
+	// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+	VirtualNetworkSubnetId pulumi.StringPtrInput `pulumi:"virtualNetworkSubnetId"`
+}
+
+func (FunctionAppSiteConfigScmIpRestrictionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (i FunctionAppSiteConfigScmIpRestrictionArgs) ToFunctionAppSiteConfigScmIpRestrictionOutput() FunctionAppSiteConfigScmIpRestrictionOutput {
+	return i.ToFunctionAppSiteConfigScmIpRestrictionOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigScmIpRestrictionArgs) ToFunctionAppSiteConfigScmIpRestrictionOutputWithContext(ctx context.Context) FunctionAppSiteConfigScmIpRestrictionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigScmIpRestrictionOutput)
+}
+
+// FunctionAppSiteConfigScmIpRestrictionArrayInput is an input type that accepts FunctionAppSiteConfigScmIpRestrictionArray and FunctionAppSiteConfigScmIpRestrictionArrayOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigScmIpRestrictionArrayInput` via:
+//
+//	FunctionAppSiteConfigScmIpRestrictionArray{ FunctionAppSiteConfigScmIpRestrictionArgs{...} }
+type FunctionAppSiteConfigScmIpRestrictionArrayInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigScmIpRestrictionArrayOutput() FunctionAppSiteConfigScmIpRestrictionArrayOutput
+	ToFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(context.Context) FunctionAppSiteConfigScmIpRestrictionArrayOutput
+}
+
+type FunctionAppSiteConfigScmIpRestrictionArray []FunctionAppSiteConfigScmIpRestrictionInput
+
+func (FunctionAppSiteConfigScmIpRestrictionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (i FunctionAppSiteConfigScmIpRestrictionArray) ToFunctionAppSiteConfigScmIpRestrictionArrayOutput() FunctionAppSiteConfigScmIpRestrictionArrayOutput {
+	return i.ToFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigScmIpRestrictionArray) ToFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(ctx context.Context) FunctionAppSiteConfigScmIpRestrictionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigScmIpRestrictionArrayOutput)
+}
+
+type FunctionAppSiteConfigScmIpRestrictionOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigScmIpRestrictionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionOutput) ToFunctionAppSiteConfigScmIpRestrictionOutput() FunctionAppSiteConfigScmIpRestrictionOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionOutput) ToFunctionAppSiteConfigScmIpRestrictionOutputWithContext(ctx context.Context) FunctionAppSiteConfigScmIpRestrictionOutput {
+	return o
+}
+
+// Allow or Deny access for this IP range. Defaults to `Allow`.
+func (o FunctionAppSiteConfigScmIpRestrictionOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigScmIpRestriction) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+// The `headers` block for this specific `scmIpRestriction` as defined below.
+func (o FunctionAppSiteConfigScmIpRestrictionOutput) Headers() FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigScmIpRestriction) *FunctionAppSiteConfigScmIpRestrictionHeaders {
+		return v.Headers
+	}).(FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput)
+}
+
+// The IP Address used for this IP Restriction in CIDR notation.
+func (o FunctionAppSiteConfigScmIpRestrictionOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigScmIpRestriction) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The name for this IP Restriction.
+func (o FunctionAppSiteConfigScmIpRestrictionOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigScmIpRestriction) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
+func (o FunctionAppSiteConfigScmIpRestrictionOutput) Priority() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigScmIpRestriction) *int { return v.Priority }).(pulumi.IntPtrOutput)
+}
+
+// The Service Tag used for this IP Restriction.
+func (o FunctionAppSiteConfigScmIpRestrictionOutput) ServiceTag() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigScmIpRestriction) *string { return v.ServiceTag }).(pulumi.StringPtrOutput)
+}
+
+// The Virtual Network Subnet ID used for this IP Restriction.
+//
+// > **NOTE:** One of either `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified
+func (o FunctionAppSiteConfigScmIpRestrictionOutput) VirtualNetworkSubnetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigScmIpRestriction) *string { return v.VirtualNetworkSubnetId }).(pulumi.StringPtrOutput)
+}
+
+type FunctionAppSiteConfigScmIpRestrictionArrayOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigScmIpRestrictionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionArrayOutput) ToFunctionAppSiteConfigScmIpRestrictionArrayOutput() FunctionAppSiteConfigScmIpRestrictionArrayOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionArrayOutput) ToFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(ctx context.Context) FunctionAppSiteConfigScmIpRestrictionArrayOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionArrayOutput) Index(i pulumi.IntInput) FunctionAppSiteConfigScmIpRestrictionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FunctionAppSiteConfigScmIpRestriction {
+		return vs[0].([]FunctionAppSiteConfigScmIpRestriction)[vs[1].(int)]
+	}).(FunctionAppSiteConfigScmIpRestrictionOutput)
+}
+
+type FunctionAppSiteConfigScmIpRestrictionHeaders struct {
+	// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+	XAzureFdids []string `pulumi:"xAzureFdids"`
+	// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+	XFdHealthProbe *string `pulumi:"xFdHealthProbe"`
+	// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+	XForwardedFors []string `pulumi:"xForwardedFors"`
+	// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+	XForwardedHosts []string `pulumi:"xForwardedHosts"`
+}
+
+// FunctionAppSiteConfigScmIpRestrictionHeadersInput is an input type that accepts FunctionAppSiteConfigScmIpRestrictionHeadersArgs and FunctionAppSiteConfigScmIpRestrictionHeadersOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigScmIpRestrictionHeadersInput` via:
+//
+//	FunctionAppSiteConfigScmIpRestrictionHeadersArgs{...}
+type FunctionAppSiteConfigScmIpRestrictionHeadersInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigScmIpRestrictionHeadersOutput() FunctionAppSiteConfigScmIpRestrictionHeadersOutput
+	ToFunctionAppSiteConfigScmIpRestrictionHeadersOutputWithContext(context.Context) FunctionAppSiteConfigScmIpRestrictionHeadersOutput
+}
+
+type FunctionAppSiteConfigScmIpRestrictionHeadersArgs struct {
+	// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+	XAzureFdids pulumi.StringArrayInput `pulumi:"xAzureFdids"`
+	// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+	XFdHealthProbe pulumi.StringPtrInput `pulumi:"xFdHealthProbe"`
+	// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+	XForwardedFors pulumi.StringArrayInput `pulumi:"xForwardedFors"`
+	// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+	XForwardedHosts pulumi.StringArrayInput `pulumi:"xForwardedHosts"`
+}
+
+func (FunctionAppSiteConfigScmIpRestrictionHeadersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfigScmIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (i FunctionAppSiteConfigScmIpRestrictionHeadersArgs) ToFunctionAppSiteConfigScmIpRestrictionHeadersOutput() FunctionAppSiteConfigScmIpRestrictionHeadersOutput {
+	return i.ToFunctionAppSiteConfigScmIpRestrictionHeadersOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigScmIpRestrictionHeadersArgs) ToFunctionAppSiteConfigScmIpRestrictionHeadersOutputWithContext(ctx context.Context) FunctionAppSiteConfigScmIpRestrictionHeadersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigScmIpRestrictionHeadersOutput)
+}
+
+func (i FunctionAppSiteConfigScmIpRestrictionHeadersArgs) ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput() FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return i.ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteConfigScmIpRestrictionHeadersArgs) ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigScmIpRestrictionHeadersOutput).ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(ctx)
+}
+
+// FunctionAppSiteConfigScmIpRestrictionHeadersPtrInput is an input type that accepts FunctionAppSiteConfigScmIpRestrictionHeadersArgs, FunctionAppSiteConfigScmIpRestrictionHeadersPtr and FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput values.
+// You can construct a concrete instance of `FunctionAppSiteConfigScmIpRestrictionHeadersPtrInput` via:
+//
+//	        FunctionAppSiteConfigScmIpRestrictionHeadersArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppSiteConfigScmIpRestrictionHeadersPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput() FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput
+	ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(context.Context) FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput
+}
+
+type functionAppSiteConfigScmIpRestrictionHeadersPtrType FunctionAppSiteConfigScmIpRestrictionHeadersArgs
+
+func FunctionAppSiteConfigScmIpRestrictionHeadersPtr(v *FunctionAppSiteConfigScmIpRestrictionHeadersArgs) FunctionAppSiteConfigScmIpRestrictionHeadersPtrInput {
+	return (*functionAppSiteConfigScmIpRestrictionHeadersPtrType)(v)
+}
+
+func (*functionAppSiteConfigScmIpRestrictionHeadersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppSiteConfigScmIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (i *functionAppSiteConfigScmIpRestrictionHeadersPtrType) ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput() FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return i.ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppSiteConfigScmIpRestrictionHeadersPtrType) ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput)
+}
+
+type FunctionAppSiteConfigScmIpRestrictionHeadersOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigScmIpRestrictionHeadersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteConfigScmIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersOutput) ToFunctionAppSiteConfigScmIpRestrictionHeadersOutput() FunctionAppSiteConfigScmIpRestrictionHeadersOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersOutput) ToFunctionAppSiteConfigScmIpRestrictionHeadersOutputWithContext(ctx context.Context) FunctionAppSiteConfigScmIpRestrictionHeadersOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersOutput) ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput() FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return o.ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersOutput) ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppSiteConfigScmIpRestrictionHeaders) *FunctionAppSiteConfigScmIpRestrictionHeaders {
+		return &v
+	}).(FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput)
+}
+
+// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersOutput) XAzureFdids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigScmIpRestrictionHeaders) []string { return v.XAzureFdids }).(pulumi.StringArrayOutput)
+}
+
+// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersOutput) XFdHealthProbe() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigScmIpRestrictionHeaders) *string { return v.XFdHealthProbe }).(pulumi.StringPtrOutput)
+}
+
+// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersOutput) XForwardedFors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigScmIpRestrictionHeaders) []string { return v.XForwardedFors }).(pulumi.StringArrayOutput)
+}
+
+// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersOutput) XForwardedHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FunctionAppSiteConfigScmIpRestrictionHeaders) []string { return v.XForwardedHosts }).(pulumi.StringArrayOutput)
+}
+
+type FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppSiteConfigScmIpRestrictionHeaders)(nil)).Elem()
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput) ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput() FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput) ToFunctionAppSiteConfigScmIpRestrictionHeadersPtrOutputWithContext(ctx context.Context) FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput {
+	return o
+}
+
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput) Elem() FunctionAppSiteConfigScmIpRestrictionHeadersOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigScmIpRestrictionHeaders) FunctionAppSiteConfigScmIpRestrictionHeaders {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppSiteConfigScmIpRestrictionHeaders
+		return ret
+	}).(FunctionAppSiteConfigScmIpRestrictionHeadersOutput)
+}
+
+// A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput) XAzureFdids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigScmIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XAzureFdids
+	}).(pulumi.StringArrayOutput)
+}
+
+// A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput) XFdHealthProbe() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigScmIpRestrictionHeaders) *string {
+		if v == nil {
+			return nil
+		}
+		return v.XFdHealthProbe
+	}).(pulumi.StringPtrOutput)
+}
+
+// A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput) XForwardedFors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigScmIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedFors
+	}).(pulumi.StringArrayOutput)
+}
+
+// A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
+func (o FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput) XForwardedHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *FunctionAppSiteConfigScmIpRestrictionHeaders) []string {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedHosts
+	}).(pulumi.StringArrayOutput)
+}
+
+type FunctionAppSiteCredential struct {
+	// The password associated with the username, which can be used to publish to this App Service.
+	Password *string `pulumi:"password"`
+	// The username which can be used to publish to this App Service
+	Username *string `pulumi:"username"`
+}
+
+// FunctionAppSiteCredentialInput is an input type that accepts FunctionAppSiteCredentialArgs and FunctionAppSiteCredentialOutput values.
+// You can construct a concrete instance of `FunctionAppSiteCredentialInput` via:
+//
+//	FunctionAppSiteCredentialArgs{...}
+type FunctionAppSiteCredentialInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteCredentialOutput() FunctionAppSiteCredentialOutput
+	ToFunctionAppSiteCredentialOutputWithContext(context.Context) FunctionAppSiteCredentialOutput
+}
+
+type FunctionAppSiteCredentialArgs struct {
+	// The password associated with the username, which can be used to publish to this App Service.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// The username which can be used to publish to this App Service
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (FunctionAppSiteCredentialArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteCredential)(nil)).Elem()
+}
+
+func (i FunctionAppSiteCredentialArgs) ToFunctionAppSiteCredentialOutput() FunctionAppSiteCredentialOutput {
+	return i.ToFunctionAppSiteCredentialOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteCredentialArgs) ToFunctionAppSiteCredentialOutputWithContext(ctx context.Context) FunctionAppSiteCredentialOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteCredentialOutput)
+}
+
+// FunctionAppSiteCredentialArrayInput is an input type that accepts FunctionAppSiteCredentialArray and FunctionAppSiteCredentialArrayOutput values.
+// You can construct a concrete instance of `FunctionAppSiteCredentialArrayInput` via:
+//
+//	FunctionAppSiteCredentialArray{ FunctionAppSiteCredentialArgs{...} }
+type FunctionAppSiteCredentialArrayInput interface {
+	pulumi.Input
+
+	ToFunctionAppSiteCredentialArrayOutput() FunctionAppSiteCredentialArrayOutput
+	ToFunctionAppSiteCredentialArrayOutputWithContext(context.Context) FunctionAppSiteCredentialArrayOutput
+}
+
+type FunctionAppSiteCredentialArray []FunctionAppSiteCredentialInput
+
+func (FunctionAppSiteCredentialArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FunctionAppSiteCredential)(nil)).Elem()
+}
+
+func (i FunctionAppSiteCredentialArray) ToFunctionAppSiteCredentialArrayOutput() FunctionAppSiteCredentialArrayOutput {
+	return i.ToFunctionAppSiteCredentialArrayOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSiteCredentialArray) ToFunctionAppSiteCredentialArrayOutputWithContext(ctx context.Context) FunctionAppSiteCredentialArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSiteCredentialArrayOutput)
+}
+
+type FunctionAppSiteCredentialOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteCredentialOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSiteCredential)(nil)).Elem()
+}
+
+func (o FunctionAppSiteCredentialOutput) ToFunctionAppSiteCredentialOutput() FunctionAppSiteCredentialOutput {
+	return o
+}
+
+func (o FunctionAppSiteCredentialOutput) ToFunctionAppSiteCredentialOutputWithContext(ctx context.Context) FunctionAppSiteCredentialOutput {
+	return o
+}
+
+// The password associated with the username, which can be used to publish to this App Service.
+func (o FunctionAppSiteCredentialOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteCredential) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// The username which can be used to publish to this App Service
+func (o FunctionAppSiteCredentialOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSiteCredential) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type FunctionAppSiteCredentialArrayOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSiteCredentialArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FunctionAppSiteCredential)(nil)).Elem()
+}
+
+func (o FunctionAppSiteCredentialArrayOutput) ToFunctionAppSiteCredentialArrayOutput() FunctionAppSiteCredentialArrayOutput {
+	return o
+}
+
+func (o FunctionAppSiteCredentialArrayOutput) ToFunctionAppSiteCredentialArrayOutputWithContext(ctx context.Context) FunctionAppSiteCredentialArrayOutput {
+	return o
+}
+
+func (o FunctionAppSiteCredentialArrayOutput) Index(i pulumi.IntInput) FunctionAppSiteCredentialOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FunctionAppSiteCredential {
+		return vs[0].([]FunctionAppSiteCredential)[vs[1].(int)]
+	}).(FunctionAppSiteCredentialOutput)
+}
+
+type FunctionAppSourceControl struct {
+	// The branch of the remote repository to use. Defaults to 'master'.
+	Branch *string `pulumi:"branch"`
+	// Limits to manual integration. Defaults to `false` if not specified.
+	ManualIntegration *bool `pulumi:"manualIntegration"`
+	// The URL of the source code repository.
+	RepoUrl *string `pulumi:"repoUrl"`
+	// Enable roll-back for the repository. Defaults to `false` if not specified.
+	RollbackEnabled *bool `pulumi:"rollbackEnabled"`
+	// Use Mercurial if `true`, otherwise uses Git.
+	UseMercurial *bool `pulumi:"useMercurial"`
+}
+
+// FunctionAppSourceControlInput is an input type that accepts FunctionAppSourceControlArgs and FunctionAppSourceControlOutput values.
+// You can construct a concrete instance of `FunctionAppSourceControlInput` via:
+//
+//	FunctionAppSourceControlArgs{...}
+type FunctionAppSourceControlInput interface {
+	pulumi.Input
+
+	ToFunctionAppSourceControlOutput() FunctionAppSourceControlOutput
+	ToFunctionAppSourceControlOutputWithContext(context.Context) FunctionAppSourceControlOutput
+}
+
+type FunctionAppSourceControlArgs struct {
+	// The branch of the remote repository to use. Defaults to 'master'.
+	Branch pulumi.StringPtrInput `pulumi:"branch"`
+	// Limits to manual integration. Defaults to `false` if not specified.
+	ManualIntegration pulumi.BoolPtrInput `pulumi:"manualIntegration"`
+	// The URL of the source code repository.
+	RepoUrl pulumi.StringPtrInput `pulumi:"repoUrl"`
+	// Enable roll-back for the repository. Defaults to `false` if not specified.
+	RollbackEnabled pulumi.BoolPtrInput `pulumi:"rollbackEnabled"`
+	// Use Mercurial if `true`, otherwise uses Git.
+	UseMercurial pulumi.BoolPtrInput `pulumi:"useMercurial"`
+}
+
+func (FunctionAppSourceControlArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSourceControl)(nil)).Elem()
+}
+
+func (i FunctionAppSourceControlArgs) ToFunctionAppSourceControlOutput() FunctionAppSourceControlOutput {
+	return i.ToFunctionAppSourceControlOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSourceControlArgs) ToFunctionAppSourceControlOutputWithContext(ctx context.Context) FunctionAppSourceControlOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSourceControlOutput)
+}
+
+func (i FunctionAppSourceControlArgs) ToFunctionAppSourceControlPtrOutput() FunctionAppSourceControlPtrOutput {
+	return i.ToFunctionAppSourceControlPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAppSourceControlArgs) ToFunctionAppSourceControlPtrOutputWithContext(ctx context.Context) FunctionAppSourceControlPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSourceControlOutput).ToFunctionAppSourceControlPtrOutputWithContext(ctx)
+}
+
+// FunctionAppSourceControlPtrInput is an input type that accepts FunctionAppSourceControlArgs, FunctionAppSourceControlPtr and FunctionAppSourceControlPtrOutput values.
+// You can construct a concrete instance of `FunctionAppSourceControlPtrInput` via:
+//
+//	        FunctionAppSourceControlArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAppSourceControlPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAppSourceControlPtrOutput() FunctionAppSourceControlPtrOutput
+	ToFunctionAppSourceControlPtrOutputWithContext(context.Context) FunctionAppSourceControlPtrOutput
+}
+
+type functionAppSourceControlPtrType FunctionAppSourceControlArgs
+
+func FunctionAppSourceControlPtr(v *FunctionAppSourceControlArgs) FunctionAppSourceControlPtrInput {
+	return (*functionAppSourceControlPtrType)(v)
+}
+
+func (*functionAppSourceControlPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppSourceControl)(nil)).Elem()
+}
+
+func (i *functionAppSourceControlPtrType) ToFunctionAppSourceControlPtrOutput() FunctionAppSourceControlPtrOutput {
+	return i.ToFunctionAppSourceControlPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAppSourceControlPtrType) ToFunctionAppSourceControlPtrOutputWithContext(ctx context.Context) FunctionAppSourceControlPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAppSourceControlPtrOutput)
+}
+
+type FunctionAppSourceControlOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSourceControlOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAppSourceControl)(nil)).Elem()
+}
+
+func (o FunctionAppSourceControlOutput) ToFunctionAppSourceControlOutput() FunctionAppSourceControlOutput {
+	return o
+}
+
+func (o FunctionAppSourceControlOutput) ToFunctionAppSourceControlOutputWithContext(ctx context.Context) FunctionAppSourceControlOutput {
+	return o
+}
+
+func (o FunctionAppSourceControlOutput) ToFunctionAppSourceControlPtrOutput() FunctionAppSourceControlPtrOutput {
+	return o.ToFunctionAppSourceControlPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAppSourceControlOutput) ToFunctionAppSourceControlPtrOutputWithContext(ctx context.Context) FunctionAppSourceControlPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAppSourceControl) *FunctionAppSourceControl {
+		return &v
+	}).(FunctionAppSourceControlPtrOutput)
+}
+
+// The branch of the remote repository to use. Defaults to 'master'.
+func (o FunctionAppSourceControlOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSourceControl) *string { return v.Branch }).(pulumi.StringPtrOutput)
+}
+
+// Limits to manual integration. Defaults to `false` if not specified.
+func (o FunctionAppSourceControlOutput) ManualIntegration() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppSourceControl) *bool { return v.ManualIntegration }).(pulumi.BoolPtrOutput)
+}
+
+// The URL of the source code repository.
+func (o FunctionAppSourceControlOutput) RepoUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionAppSourceControl) *string { return v.RepoUrl }).(pulumi.StringPtrOutput)
+}
+
+// Enable roll-back for the repository. Defaults to `false` if not specified.
+func (o FunctionAppSourceControlOutput) RollbackEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppSourceControl) *bool { return v.RollbackEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Use Mercurial if `true`, otherwise uses Git.
+func (o FunctionAppSourceControlOutput) UseMercurial() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FunctionAppSourceControl) *bool { return v.UseMercurial }).(pulumi.BoolPtrOutput)
+}
+
+type FunctionAppSourceControlPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAppSourceControlPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAppSourceControl)(nil)).Elem()
+}
+
+func (o FunctionAppSourceControlPtrOutput) ToFunctionAppSourceControlPtrOutput() FunctionAppSourceControlPtrOutput {
+	return o
+}
+
+func (o FunctionAppSourceControlPtrOutput) ToFunctionAppSourceControlPtrOutputWithContext(ctx context.Context) FunctionAppSourceControlPtrOutput {
+	return o
+}
+
+func (o FunctionAppSourceControlPtrOutput) Elem() FunctionAppSourceControlOutput {
+	return o.ApplyT(func(v *FunctionAppSourceControl) FunctionAppSourceControl {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAppSourceControl
+		return ret
+	}).(FunctionAppSourceControlOutput)
+}
+
+// The branch of the remote repository to use. Defaults to 'master'.
+func (o FunctionAppSourceControlPtrOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSourceControl) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Branch
+	}).(pulumi.StringPtrOutput)
+}
+
+// Limits to manual integration. Defaults to `false` if not specified.
+func (o FunctionAppSourceControlPtrOutput) ManualIntegration() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSourceControl) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ManualIntegration
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The URL of the source code repository.
+func (o FunctionAppSourceControlPtrOutput) RepoUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSourceControl) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RepoUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// Enable roll-back for the repository. Defaults to `false` if not specified.
+func (o FunctionAppSourceControlPtrOutput) RollbackEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSourceControl) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RollbackEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Use Mercurial if `true`, otherwise uses Git.
+func (o FunctionAppSourceControlPtrOutput) UseMercurial() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FunctionAppSourceControl) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseMercurial
+	}).(pulumi.BoolPtrOutput)
 }
 
 type LinuxFunctionAppAuthSettings struct {
@@ -93401,5934 +101803,6 @@ func (o GetWindowsFunctionAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput) Index
 	}).(GetWindowsFunctionAppAuthSettingsV2AzureStaticWebAppV2Output)
 }
 
-type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2 struct {
-	// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
-	AuthorisationEndpoint string `pulumi:"authorisationEndpoint"`
-	// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
-	CertificationUri string `pulumi:"certificationUri"`
-	// The Client Credential Method used.
-	ClientCredentialMethod string `pulumi:"clientCredentialMethod"`
-	// The OAuth 2.0 client ID that was created for the app used for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
-	IssuerEndpoint string `pulumi:"issuerEndpoint"`
-	// The name of this Windows Function App.
-	Name string `pulumi:"name"`
-	// The name of the claim that contains the users name.
-	NameClaimType string `pulumi:"nameClaimType"`
-	// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
-	OpenidConfigurationEndpoint string `pulumi:"openidConfigurationEndpoint"`
-	// The list of the scopes that are requested while authenticating.
-	Scopes []string `pulumi:"scopes"`
-	// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
-	TokenEndpoint string `pulumi:"tokenEndpoint"`
-}
-
-// GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args and GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Input` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args{...}
-type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output
-	ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output
-}
-
-type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args struct {
-	// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
-	AuthorisationEndpoint pulumi.StringInput `pulumi:"authorisationEndpoint"`
-	// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
-	CertificationUri pulumi.StringInput `pulumi:"certificationUri"`
-	// The Client Credential Method used.
-	ClientCredentialMethod pulumi.StringInput `pulumi:"clientCredentialMethod"`
-	// The OAuth 2.0 client ID that was created for the app used for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
-	IssuerEndpoint pulumi.StringInput `pulumi:"issuerEndpoint"`
-	// The name of this Windows Function App.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The name of the claim that contains the users name.
-	NameClaimType pulumi.StringInput `pulumi:"nameClaimType"`
-	// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
-	OpenidConfigurationEndpoint pulumi.StringInput `pulumi:"openidConfigurationEndpoint"`
-	// The list of the scopes that are requested while authenticating.
-	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
-	// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
-	TokenEndpoint pulumi.StringInput `pulumi:"tokenEndpoint"`
-}
-
-func (GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output)
-}
-
-// GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array and GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayInput` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array{ GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args{...} }
-type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput
-	ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput
-}
-
-type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array []GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Input
-
-func (GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output {
-	return o
-}
-
-// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) AuthorisationEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.AuthorisationEndpoint }).(pulumi.StringOutput)
-}
-
-// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) CertificationUri() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.CertificationUri }).(pulumi.StringOutput)
-}
-
-// The Client Credential Method used.
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ClientCredentialMethod() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.ClientCredentialMethod }).(pulumi.StringOutput)
-}
-
-// The OAuth 2.0 client ID that was created for the app used for authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) IssuerEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.IssuerEndpoint }).(pulumi.StringOutput)
-}
-
-// The name of this Windows Function App.
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// The name of the claim that contains the users name.
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) NameClaimType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.NameClaimType }).(pulumi.StringOutput)
-}
-
-// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) OpenidConfigurationEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.OpenidConfigurationEndpoint }).(pulumi.StringOutput)
-}
-
-// The list of the scopes that are requested while authenticating.
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) Scopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) []string { return v.Scopes }).(pulumi.StringArrayOutput)
-}
-
-// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output) TokenEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2CustomOidcV2) string { return v.TokenEndpoint }).(pulumi.StringOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2CustomOidcV2 {
-		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2CustomOidcV2)[vs[1].(int)]
-	}).(GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2FacebookV2 struct {
-	// The App ID of the Facebook app used for login.
-	AppId string `pulumi:"appId"`
-	// The app setting name that contains the `appSecret` value used for Facebook Login.
-	AppSecretSettingName string `pulumi:"appSecretSettingName"`
-	// The version of the Facebook API to be used while logging in.
-	GraphApiVersion string `pulumi:"graphApiVersion"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes []string `pulumi:"loginScopes"`
-}
-
-// GetWindowsFunctionAppAuthSettingsV2FacebookV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2FacebookV2Args and GetWindowsFunctionAppAuthSettingsV2FacebookV2Output values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2FacebookV2Input` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2FacebookV2Args{...}
-type GetWindowsFunctionAppAuthSettingsV2FacebookV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2FacebookV2Output() GetWindowsFunctionAppAuthSettingsV2FacebookV2Output
-	ToGetWindowsFunctionAppAuthSettingsV2FacebookV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2Output
-}
-
-type GetWindowsFunctionAppAuthSettingsV2FacebookV2Args struct {
-	// The App ID of the Facebook app used for login.
-	AppId pulumi.StringInput `pulumi:"appId"`
-	// The app setting name that contains the `appSecret` value used for Facebook Login.
-	AppSecretSettingName pulumi.StringInput `pulumi:"appSecretSettingName"`
-	// The version of the Facebook API to be used while logging in.
-	GraphApiVersion pulumi.StringInput `pulumi:"graphApiVersion"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
-}
-
-func (GetWindowsFunctionAppAuthSettingsV2FacebookV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2FacebookV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2FacebookV2Args) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2Output() GetWindowsFunctionAppAuthSettingsV2FacebookV2Output {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2FacebookV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2FacebookV2Args) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2FacebookV2Output)
-}
-
-// GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2FacebookV2Array and GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayInput` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2FacebookV2Array{ GetWindowsFunctionAppAuthSettingsV2FacebookV2Args{...} }
-type GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput
-	ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput
-}
-
-type GetWindowsFunctionAppAuthSettingsV2FacebookV2Array []GetWindowsFunctionAppAuthSettingsV2FacebookV2Input
-
-func (GetWindowsFunctionAppAuthSettingsV2FacebookV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2FacebookV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2FacebookV2Array) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2FacebookV2Array) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2FacebookV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2FacebookV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2Output() GetWindowsFunctionAppAuthSettingsV2FacebookV2Output {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2Output {
-	return o
-}
-
-// The App ID of the Facebook app used for login.
-func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) AppId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2FacebookV2) string { return v.AppId }).(pulumi.StringOutput)
-}
-
-// The app setting name that contains the `appSecret` value used for Facebook Login.
-func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) AppSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2FacebookV2) string { return v.AppSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The version of the Facebook API to be used while logging in.
-func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) GraphApiVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2FacebookV2) string { return v.GraphApiVersion }).(pulumi.StringOutput)
-}
-
-// The list of Login scopes that are requested as part of Microsoft Account authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2Output) LoginScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2FacebookV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2FacebookV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2FacebookV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2FacebookV2 {
-		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2FacebookV2)[vs[1].(int)]
-	}).(GetWindowsFunctionAppAuthSettingsV2FacebookV2Output)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2GithubV2 struct {
-	// The OAuth 2.0 client ID that was created for the app used for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes []string `pulumi:"loginScopes"`
-}
-
-// GetWindowsFunctionAppAuthSettingsV2GithubV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2GithubV2Args and GetWindowsFunctionAppAuthSettingsV2GithubV2Output values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2GithubV2Input` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2GithubV2Args{...}
-type GetWindowsFunctionAppAuthSettingsV2GithubV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2GithubV2Output() GetWindowsFunctionAppAuthSettingsV2GithubV2Output
-	ToGetWindowsFunctionAppAuthSettingsV2GithubV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2Output
-}
-
-type GetWindowsFunctionAppAuthSettingsV2GithubV2Args struct {
-	// The OAuth 2.0 client ID that was created for the app used for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
-}
-
-func (GetWindowsFunctionAppAuthSettingsV2GithubV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GithubV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2GithubV2Args) ToGetWindowsFunctionAppAuthSettingsV2GithubV2Output() GetWindowsFunctionAppAuthSettingsV2GithubV2Output {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2GithubV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2GithubV2Args) ToGetWindowsFunctionAppAuthSettingsV2GithubV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2GithubV2Output)
-}
-
-// GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2GithubV2Array and GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayInput` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2GithubV2Array{ GetWindowsFunctionAppAuthSettingsV2GithubV2Args{...} }
-type GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput
-	ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput
-}
-
-type GetWindowsFunctionAppAuthSettingsV2GithubV2Array []GetWindowsFunctionAppAuthSettingsV2GithubV2Input
-
-func (GetWindowsFunctionAppAuthSettingsV2GithubV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2GithubV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2GithubV2Array) ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2GithubV2Array) ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2GithubV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2GithubV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GithubV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2GithubV2Output) ToGetWindowsFunctionAppAuthSettingsV2GithubV2Output() GetWindowsFunctionAppAuthSettingsV2GithubV2Output {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2GithubV2Output) ToGetWindowsFunctionAppAuthSettingsV2GithubV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2Output {
-	return o
-}
-
-// The OAuth 2.0 client ID that was created for the app used for authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2GithubV2Output) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GithubV2) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2GithubV2Output) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GithubV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The list of Login scopes that are requested as part of Microsoft Account authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2GithubV2Output) LoginScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GithubV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2GithubV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2GithubV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2GithubV2 {
-		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2GithubV2)[vs[1].(int)]
-	}).(GetWindowsFunctionAppAuthSettingsV2GithubV2Output)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2GoogleV2 struct {
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences []string `pulumi:"allowedAudiences"`
-	// The OAuth 2.0 client ID that was created for the app used for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes []string `pulumi:"loginScopes"`
-}
-
-// GetWindowsFunctionAppAuthSettingsV2GoogleV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2GoogleV2Args and GetWindowsFunctionAppAuthSettingsV2GoogleV2Output values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2GoogleV2Input` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2GoogleV2Args{...}
-type GetWindowsFunctionAppAuthSettingsV2GoogleV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2GoogleV2Output() GetWindowsFunctionAppAuthSettingsV2GoogleV2Output
-	ToGetWindowsFunctionAppAuthSettingsV2GoogleV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2Output
-}
-
-type GetWindowsFunctionAppAuthSettingsV2GoogleV2Args struct {
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
-	// The OAuth 2.0 client ID that was created for the app used for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
-}
-
-func (GetWindowsFunctionAppAuthSettingsV2GoogleV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GoogleV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2GoogleV2Args) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2Output() GetWindowsFunctionAppAuthSettingsV2GoogleV2Output {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2GoogleV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2GoogleV2Args) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2GoogleV2Output)
-}
-
-// GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2GoogleV2Array and GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayInput` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2GoogleV2Array{ GetWindowsFunctionAppAuthSettingsV2GoogleV2Args{...} }
-type GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput
-	ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput
-}
-
-type GetWindowsFunctionAppAuthSettingsV2GoogleV2Array []GetWindowsFunctionAppAuthSettingsV2GoogleV2Input
-
-func (GetWindowsFunctionAppAuthSettingsV2GoogleV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2GoogleV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2GoogleV2Array) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2GoogleV2Array) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2GoogleV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GoogleV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2Output() GetWindowsFunctionAppAuthSettingsV2GoogleV2Output {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2Output {
-	return o
-}
-
-// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) AllowedAudiences() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GoogleV2) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
-}
-
-// The OAuth 2.0 client ID that was created for the app used for authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GoogleV2) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GoogleV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The list of Login scopes that are requested as part of Microsoft Account authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2Output) LoginScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2GoogleV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2GoogleV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2GoogleV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2GoogleV2 {
-		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2GoogleV2)[vs[1].(int)]
-	}).(GetWindowsFunctionAppAuthSettingsV2GoogleV2Output)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2Login struct {
-	// External URLs that can be redirected to as part of logging in or logging out of the app.
-	AllowedExternalRedirectUrls []string `pulumi:"allowedExternalRedirectUrls"`
-	// The method by which cookies expire.
-	CookieExpirationConvention string `pulumi:"cookieExpirationConvention"`
-	// The time after the request is made when the session cookie should expire.
-	CookieExpirationTime string `pulumi:"cookieExpirationTime"`
-	// The endpoint to which logout requests are made.
-	LogoutEndpoint string `pulumi:"logoutEndpoint"`
-	// The time after the request is made when the nonce should expire.
-	NonceExpirationTime string `pulumi:"nonceExpirationTime"`
-	// Are the fragments from the request preserved after the login request is made.
-	PreserveUrlFragmentsForLogins bool `pulumi:"preserveUrlFragmentsForLogins"`
-	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
-	TokenRefreshExtensionTime float64 `pulumi:"tokenRefreshExtensionTime"`
-	// Is the Token Store configuration Enabled.
-	TokenStoreEnabled bool `pulumi:"tokenStoreEnabled"`
-	// The directory path in the App Filesystem in which the tokens are stored.
-	TokenStorePath string `pulumi:"tokenStorePath"`
-	// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
-	TokenStoreSasSettingName string `pulumi:"tokenStoreSasSettingName"`
-	// Is the nonce validated while completing the login flow.
-	ValidateNonce bool `pulumi:"validateNonce"`
-}
-
-// GetWindowsFunctionAppAuthSettingsV2LoginInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2LoginArgs and GetWindowsFunctionAppAuthSettingsV2LoginOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2LoginInput` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2LoginArgs{...}
-type GetWindowsFunctionAppAuthSettingsV2LoginInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2LoginOutput() GetWindowsFunctionAppAuthSettingsV2LoginOutput
-	ToGetWindowsFunctionAppAuthSettingsV2LoginOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2LoginOutput
-}
-
-type GetWindowsFunctionAppAuthSettingsV2LoginArgs struct {
-	// External URLs that can be redirected to as part of logging in or logging out of the app.
-	AllowedExternalRedirectUrls pulumi.StringArrayInput `pulumi:"allowedExternalRedirectUrls"`
-	// The method by which cookies expire.
-	CookieExpirationConvention pulumi.StringInput `pulumi:"cookieExpirationConvention"`
-	// The time after the request is made when the session cookie should expire.
-	CookieExpirationTime pulumi.StringInput `pulumi:"cookieExpirationTime"`
-	// The endpoint to which logout requests are made.
-	LogoutEndpoint pulumi.StringInput `pulumi:"logoutEndpoint"`
-	// The time after the request is made when the nonce should expire.
-	NonceExpirationTime pulumi.StringInput `pulumi:"nonceExpirationTime"`
-	// Are the fragments from the request preserved after the login request is made.
-	PreserveUrlFragmentsForLogins pulumi.BoolInput `pulumi:"preserveUrlFragmentsForLogins"`
-	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
-	TokenRefreshExtensionTime pulumi.Float64Input `pulumi:"tokenRefreshExtensionTime"`
-	// Is the Token Store configuration Enabled.
-	TokenStoreEnabled pulumi.BoolInput `pulumi:"tokenStoreEnabled"`
-	// The directory path in the App Filesystem in which the tokens are stored.
-	TokenStorePath pulumi.StringInput `pulumi:"tokenStorePath"`
-	// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
-	TokenStoreSasSettingName pulumi.StringInput `pulumi:"tokenStoreSasSettingName"`
-	// Is the nonce validated while completing the login flow.
-	ValidateNonce pulumi.BoolInput `pulumi:"validateNonce"`
-}
-
-func (GetWindowsFunctionAppAuthSettingsV2LoginArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2Login)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2LoginArgs) ToGetWindowsFunctionAppAuthSettingsV2LoginOutput() GetWindowsFunctionAppAuthSettingsV2LoginOutput {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2LoginOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2LoginArgs) ToGetWindowsFunctionAppAuthSettingsV2LoginOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2LoginOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2LoginOutput)
-}
-
-// GetWindowsFunctionAppAuthSettingsV2LoginArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2LoginArray and GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2LoginArrayInput` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2LoginArray{ GetWindowsFunctionAppAuthSettingsV2LoginArgs{...} }
-type GetWindowsFunctionAppAuthSettingsV2LoginArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutput() GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput
-	ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput
-}
-
-type GetWindowsFunctionAppAuthSettingsV2LoginArray []GetWindowsFunctionAppAuthSettingsV2LoginInput
-
-func (GetWindowsFunctionAppAuthSettingsV2LoginArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2Login)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2LoginArray) ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutput() GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2LoginArray) ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2LoginOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2LoginOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2Login)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) ToGetWindowsFunctionAppAuthSettingsV2LoginOutput() GetWindowsFunctionAppAuthSettingsV2LoginOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) ToGetWindowsFunctionAppAuthSettingsV2LoginOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2LoginOutput {
-	return o
-}
-
-// External URLs that can be redirected to as part of logging in or logging out of the app.
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) AllowedExternalRedirectUrls() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) []string { return v.AllowedExternalRedirectUrls }).(pulumi.StringArrayOutput)
-}
-
-// The method by which cookies expire.
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) CookieExpirationConvention() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.CookieExpirationConvention }).(pulumi.StringOutput)
-}
-
-// The time after the request is made when the session cookie should expire.
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) CookieExpirationTime() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.CookieExpirationTime }).(pulumi.StringOutput)
-}
-
-// The endpoint to which logout requests are made.
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) LogoutEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.LogoutEndpoint }).(pulumi.StringOutput)
-}
-
-// The time after the request is made when the nonce should expire.
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) NonceExpirationTime() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.NonceExpirationTime }).(pulumi.StringOutput)
-}
-
-// Are the fragments from the request preserved after the login request is made.
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) PreserveUrlFragmentsForLogins() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) bool { return v.PreserveUrlFragmentsForLogins }).(pulumi.BoolOutput)
-}
-
-// The number of hours after session token expiration that a session token can be used to call the token refresh API.
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) TokenRefreshExtensionTime() pulumi.Float64Output {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) float64 { return v.TokenRefreshExtensionTime }).(pulumi.Float64Output)
-}
-
-// Is the Token Store configuration Enabled.
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) TokenStoreEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) bool { return v.TokenStoreEnabled }).(pulumi.BoolOutput)
-}
-
-// The directory path in the App Filesystem in which the tokens are stored.
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) TokenStorePath() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.TokenStorePath }).(pulumi.StringOutput)
-}
-
-// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) TokenStoreSasSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) string { return v.TokenStoreSasSettingName }).(pulumi.StringOutput)
-}
-
-// Is the nonce validated while completing the login flow.
-func (o GetWindowsFunctionAppAuthSettingsV2LoginOutput) ValidateNonce() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2Login) bool { return v.ValidateNonce }).(pulumi.BoolOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2Login)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutput() GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2LoginArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2LoginOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2Login {
-		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2Login)[vs[1].(int)]
-	}).(GetWindowsFunctionAppAuthSettingsV2LoginOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2 struct {
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences []string `pulumi:"allowedAudiences"`
-	// The OAuth 2.0 client ID that was created for the app used for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes []string `pulumi:"loginScopes"`
-}
-
-// GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args and GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Input` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args{...}
-type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output
-	ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output
-}
-
-type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args struct {
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
-	// The OAuth 2.0 client ID that was created for the app used for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
-}
-
-func (GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output)
-}
-
-// GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array and GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayInput` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array{ GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args{...} }
-type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput
-	ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput
-}
-
-type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array []GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Input
-
-func (GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output {
-	return o
-}
-
-// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) AllowedAudiences() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2MicrosoftV2) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
-}
-
-// The OAuth 2.0 client ID that was created for the app used for authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2MicrosoftV2) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2MicrosoftV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The list of Login scopes that are requested as part of Microsoft Account authentication.
-func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output) LoginScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2MicrosoftV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2MicrosoftV2 {
-		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2MicrosoftV2)[vs[1].(int)]
-	}).(GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2TwitterV2 struct {
-	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-	ConsumerKey string `pulumi:"consumerKey"`
-	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-	ConsumerSecretSettingName string `pulumi:"consumerSecretSettingName"`
-}
-
-// GetWindowsFunctionAppAuthSettingsV2TwitterV2Input is an input type that accepts GetWindowsFunctionAppAuthSettingsV2TwitterV2Args and GetWindowsFunctionAppAuthSettingsV2TwitterV2Output values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2TwitterV2Input` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2TwitterV2Args{...}
-type GetWindowsFunctionAppAuthSettingsV2TwitterV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2TwitterV2Output() GetWindowsFunctionAppAuthSettingsV2TwitterV2Output
-	ToGetWindowsFunctionAppAuthSettingsV2TwitterV2OutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2Output
-}
-
-type GetWindowsFunctionAppAuthSettingsV2TwitterV2Args struct {
-	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-	ConsumerKey pulumi.StringInput `pulumi:"consumerKey"`
-	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-	ConsumerSecretSettingName pulumi.StringInput `pulumi:"consumerSecretSettingName"`
-}
-
-func (GetWindowsFunctionAppAuthSettingsV2TwitterV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2TwitterV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2TwitterV2Args) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2Output() GetWindowsFunctionAppAuthSettingsV2TwitterV2Output {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2TwitterV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2TwitterV2Args) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2TwitterV2Output)
-}
-
-// GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayInput is an input type that accepts GetWindowsFunctionAppAuthSettingsV2TwitterV2Array and GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayInput` via:
-//
-//	GetWindowsFunctionAppAuthSettingsV2TwitterV2Array{ GetWindowsFunctionAppAuthSettingsV2TwitterV2Args{...} }
-type GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput
-	ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutputWithContext(context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput
-}
-
-type GetWindowsFunctionAppAuthSettingsV2TwitterV2Array []GetWindowsFunctionAppAuthSettingsV2TwitterV2Input
-
-func (GetWindowsFunctionAppAuthSettingsV2TwitterV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2TwitterV2)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2TwitterV2Array) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput {
-	return i.ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppAuthSettingsV2TwitterV2Array) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2TwitterV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2TwitterV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2TwitterV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2Output) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2Output() GetWindowsFunctionAppAuthSettingsV2TwitterV2Output {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2Output) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2OutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2Output {
-	return o
-}
-
-// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2Output) ConsumerKey() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2TwitterV2) string { return v.ConsumerKey }).(pulumi.StringOutput)
-}
-
-// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2Output) ConsumerSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppAuthSettingsV2TwitterV2) string { return v.ConsumerSecretSettingName }).(pulumi.StringOutput)
-}
-
-type GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppAuthSettingsV2TwitterV2)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput) ToGetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppAuthSettingsV2TwitterV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppAuthSettingsV2TwitterV2 {
-		return vs[0].([]GetWindowsFunctionAppAuthSettingsV2TwitterV2)[vs[1].(int)]
-	}).(GetWindowsFunctionAppAuthSettingsV2TwitterV2Output)
-}
-
-type GetWindowsFunctionAppBackup struct {
-	// Is the Backup Job enabled?
-	Enabled bool `pulumi:"enabled"`
-	// The name of this Windows Function App.
-	Name string `pulumi:"name"`
-	// A `schedule` block as defined below.
-	Schedules []GetWindowsFunctionAppBackupSchedule `pulumi:"schedules"`
-	// The SAS URL to the container.
-	StorageAccountUrl string `pulumi:"storageAccountUrl"`
-}
-
-// GetWindowsFunctionAppBackupInput is an input type that accepts GetWindowsFunctionAppBackupArgs and GetWindowsFunctionAppBackupOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppBackupInput` via:
-//
-//	GetWindowsFunctionAppBackupArgs{...}
-type GetWindowsFunctionAppBackupInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppBackupOutput() GetWindowsFunctionAppBackupOutput
-	ToGetWindowsFunctionAppBackupOutputWithContext(context.Context) GetWindowsFunctionAppBackupOutput
-}
-
-type GetWindowsFunctionAppBackupArgs struct {
-	// Is the Backup Job enabled?
-	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The name of this Windows Function App.
-	Name pulumi.StringInput `pulumi:"name"`
-	// A `schedule` block as defined below.
-	Schedules GetWindowsFunctionAppBackupScheduleArrayInput `pulumi:"schedules"`
-	// The SAS URL to the container.
-	StorageAccountUrl pulumi.StringInput `pulumi:"storageAccountUrl"`
-}
-
-func (GetWindowsFunctionAppBackupArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppBackup)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppBackupArgs) ToGetWindowsFunctionAppBackupOutput() GetWindowsFunctionAppBackupOutput {
-	return i.ToGetWindowsFunctionAppBackupOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppBackupArgs) ToGetWindowsFunctionAppBackupOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppBackupOutput)
-}
-
-// GetWindowsFunctionAppBackupArrayInput is an input type that accepts GetWindowsFunctionAppBackupArray and GetWindowsFunctionAppBackupArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppBackupArrayInput` via:
-//
-//	GetWindowsFunctionAppBackupArray{ GetWindowsFunctionAppBackupArgs{...} }
-type GetWindowsFunctionAppBackupArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppBackupArrayOutput() GetWindowsFunctionAppBackupArrayOutput
-	ToGetWindowsFunctionAppBackupArrayOutputWithContext(context.Context) GetWindowsFunctionAppBackupArrayOutput
-}
-
-type GetWindowsFunctionAppBackupArray []GetWindowsFunctionAppBackupInput
-
-func (GetWindowsFunctionAppBackupArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppBackup)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppBackupArray) ToGetWindowsFunctionAppBackupArrayOutput() GetWindowsFunctionAppBackupArrayOutput {
-	return i.ToGetWindowsFunctionAppBackupArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppBackupArray) ToGetWindowsFunctionAppBackupArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppBackupArrayOutput)
-}
-
-type GetWindowsFunctionAppBackupOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppBackupOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppBackup)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppBackupOutput) ToGetWindowsFunctionAppBackupOutput() GetWindowsFunctionAppBackupOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppBackupOutput) ToGetWindowsFunctionAppBackupOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupOutput {
-	return o
-}
-
-// Is the Backup Job enabled?
-func (o GetWindowsFunctionAppBackupOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppBackup) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-// The name of this Windows Function App.
-func (o GetWindowsFunctionAppBackupOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppBackup) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// A `schedule` block as defined below.
-func (o GetWindowsFunctionAppBackupOutput) Schedules() GetWindowsFunctionAppBackupScheduleArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppBackup) []GetWindowsFunctionAppBackupSchedule { return v.Schedules }).(GetWindowsFunctionAppBackupScheduleArrayOutput)
-}
-
-// The SAS URL to the container.
-func (o GetWindowsFunctionAppBackupOutput) StorageAccountUrl() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppBackup) string { return v.StorageAccountUrl }).(pulumi.StringOutput)
-}
-
-type GetWindowsFunctionAppBackupArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppBackupArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppBackup)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppBackupArrayOutput) ToGetWindowsFunctionAppBackupArrayOutput() GetWindowsFunctionAppBackupArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppBackupArrayOutput) ToGetWindowsFunctionAppBackupArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppBackupArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppBackupOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppBackup {
-		return vs[0].([]GetWindowsFunctionAppBackup)[vs[1].(int)]
-	}).(GetWindowsFunctionAppBackupOutput)
-}
-
-type GetWindowsFunctionAppBackupSchedule struct {
-	// How often the backup is executed.
-	FrequencyInterval int `pulumi:"frequencyInterval"`
-	// The unit of time the backup should take place.
-	FrequencyUnit string `pulumi:"frequencyUnit"`
-	// Should the service keep at least one backup.
-	KeepAtLeastOneBackup bool `pulumi:"keepAtLeastOneBackup"`
-	// The time the backup was last attempted.
-	LastExecutionTime string `pulumi:"lastExecutionTime"`
-	// After how many days backups is deleted.
-	RetentionPeriodDays int `pulumi:"retentionPeriodDays"`
-	// When the schedule should start working in RFC-3339 format.
-	StartTime string `pulumi:"startTime"`
-}
-
-// GetWindowsFunctionAppBackupScheduleInput is an input type that accepts GetWindowsFunctionAppBackupScheduleArgs and GetWindowsFunctionAppBackupScheduleOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppBackupScheduleInput` via:
-//
-//	GetWindowsFunctionAppBackupScheduleArgs{...}
-type GetWindowsFunctionAppBackupScheduleInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppBackupScheduleOutput() GetWindowsFunctionAppBackupScheduleOutput
-	ToGetWindowsFunctionAppBackupScheduleOutputWithContext(context.Context) GetWindowsFunctionAppBackupScheduleOutput
-}
-
-type GetWindowsFunctionAppBackupScheduleArgs struct {
-	// How often the backup is executed.
-	FrequencyInterval pulumi.IntInput `pulumi:"frequencyInterval"`
-	// The unit of time the backup should take place.
-	FrequencyUnit pulumi.StringInput `pulumi:"frequencyUnit"`
-	// Should the service keep at least one backup.
-	KeepAtLeastOneBackup pulumi.BoolInput `pulumi:"keepAtLeastOneBackup"`
-	// The time the backup was last attempted.
-	LastExecutionTime pulumi.StringInput `pulumi:"lastExecutionTime"`
-	// After how many days backups is deleted.
-	RetentionPeriodDays pulumi.IntInput `pulumi:"retentionPeriodDays"`
-	// When the schedule should start working in RFC-3339 format.
-	StartTime pulumi.StringInput `pulumi:"startTime"`
-}
-
-func (GetWindowsFunctionAppBackupScheduleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppBackupSchedule)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppBackupScheduleArgs) ToGetWindowsFunctionAppBackupScheduleOutput() GetWindowsFunctionAppBackupScheduleOutput {
-	return i.ToGetWindowsFunctionAppBackupScheduleOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppBackupScheduleArgs) ToGetWindowsFunctionAppBackupScheduleOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupScheduleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppBackupScheduleOutput)
-}
-
-// GetWindowsFunctionAppBackupScheduleArrayInput is an input type that accepts GetWindowsFunctionAppBackupScheduleArray and GetWindowsFunctionAppBackupScheduleArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppBackupScheduleArrayInput` via:
-//
-//	GetWindowsFunctionAppBackupScheduleArray{ GetWindowsFunctionAppBackupScheduleArgs{...} }
-type GetWindowsFunctionAppBackupScheduleArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppBackupScheduleArrayOutput() GetWindowsFunctionAppBackupScheduleArrayOutput
-	ToGetWindowsFunctionAppBackupScheduleArrayOutputWithContext(context.Context) GetWindowsFunctionAppBackupScheduleArrayOutput
-}
-
-type GetWindowsFunctionAppBackupScheduleArray []GetWindowsFunctionAppBackupScheduleInput
-
-func (GetWindowsFunctionAppBackupScheduleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppBackupSchedule)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppBackupScheduleArray) ToGetWindowsFunctionAppBackupScheduleArrayOutput() GetWindowsFunctionAppBackupScheduleArrayOutput {
-	return i.ToGetWindowsFunctionAppBackupScheduleArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppBackupScheduleArray) ToGetWindowsFunctionAppBackupScheduleArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupScheduleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppBackupScheduleArrayOutput)
-}
-
-type GetWindowsFunctionAppBackupScheduleOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppBackupScheduleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppBackupSchedule)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppBackupScheduleOutput) ToGetWindowsFunctionAppBackupScheduleOutput() GetWindowsFunctionAppBackupScheduleOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppBackupScheduleOutput) ToGetWindowsFunctionAppBackupScheduleOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupScheduleOutput {
-	return o
-}
-
-// How often the backup is executed.
-func (o GetWindowsFunctionAppBackupScheduleOutput) FrequencyInterval() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) int { return v.FrequencyInterval }).(pulumi.IntOutput)
-}
-
-// The unit of time the backup should take place.
-func (o GetWindowsFunctionAppBackupScheduleOutput) FrequencyUnit() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) string { return v.FrequencyUnit }).(pulumi.StringOutput)
-}
-
-// Should the service keep at least one backup.
-func (o GetWindowsFunctionAppBackupScheduleOutput) KeepAtLeastOneBackup() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) bool { return v.KeepAtLeastOneBackup }).(pulumi.BoolOutput)
-}
-
-// The time the backup was last attempted.
-func (o GetWindowsFunctionAppBackupScheduleOutput) LastExecutionTime() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) string { return v.LastExecutionTime }).(pulumi.StringOutput)
-}
-
-// After how many days backups is deleted.
-func (o GetWindowsFunctionAppBackupScheduleOutput) RetentionPeriodDays() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) int { return v.RetentionPeriodDays }).(pulumi.IntOutput)
-}
-
-// When the schedule should start working in RFC-3339 format.
-func (o GetWindowsFunctionAppBackupScheduleOutput) StartTime() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppBackupSchedule) string { return v.StartTime }).(pulumi.StringOutput)
-}
-
-type GetWindowsFunctionAppBackupScheduleArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppBackupScheduleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppBackupSchedule)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppBackupScheduleArrayOutput) ToGetWindowsFunctionAppBackupScheduleArrayOutput() GetWindowsFunctionAppBackupScheduleArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppBackupScheduleArrayOutput) ToGetWindowsFunctionAppBackupScheduleArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppBackupScheduleArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppBackupScheduleArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppBackupScheduleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppBackupSchedule {
-		return vs[0].([]GetWindowsFunctionAppBackupSchedule)[vs[1].(int)]
-	}).(GetWindowsFunctionAppBackupScheduleOutput)
-}
-
-type GetWindowsFunctionAppConnectionString struct {
-	// The name of this Windows Function App.
-	Name string `pulumi:"name"`
-	// The type of Managed Service Identity that is configured on this Windows Function App.
-	Type string `pulumi:"type"`
-	// The connection string value.
-	Value string `pulumi:"value"`
-}
-
-// GetWindowsFunctionAppConnectionStringInput is an input type that accepts GetWindowsFunctionAppConnectionStringArgs and GetWindowsFunctionAppConnectionStringOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppConnectionStringInput` via:
-//
-//	GetWindowsFunctionAppConnectionStringArgs{...}
-type GetWindowsFunctionAppConnectionStringInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppConnectionStringOutput() GetWindowsFunctionAppConnectionStringOutput
-	ToGetWindowsFunctionAppConnectionStringOutputWithContext(context.Context) GetWindowsFunctionAppConnectionStringOutput
-}
-
-type GetWindowsFunctionAppConnectionStringArgs struct {
-	// The name of this Windows Function App.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The type of Managed Service Identity that is configured on this Windows Function App.
-	Type pulumi.StringInput `pulumi:"type"`
-	// The connection string value.
-	Value pulumi.StringInput `pulumi:"value"`
-}
-
-func (GetWindowsFunctionAppConnectionStringArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppConnectionString)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppConnectionStringArgs) ToGetWindowsFunctionAppConnectionStringOutput() GetWindowsFunctionAppConnectionStringOutput {
-	return i.ToGetWindowsFunctionAppConnectionStringOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppConnectionStringArgs) ToGetWindowsFunctionAppConnectionStringOutputWithContext(ctx context.Context) GetWindowsFunctionAppConnectionStringOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppConnectionStringOutput)
-}
-
-// GetWindowsFunctionAppConnectionStringArrayInput is an input type that accepts GetWindowsFunctionAppConnectionStringArray and GetWindowsFunctionAppConnectionStringArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppConnectionStringArrayInput` via:
-//
-//	GetWindowsFunctionAppConnectionStringArray{ GetWindowsFunctionAppConnectionStringArgs{...} }
-type GetWindowsFunctionAppConnectionStringArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppConnectionStringArrayOutput() GetWindowsFunctionAppConnectionStringArrayOutput
-	ToGetWindowsFunctionAppConnectionStringArrayOutputWithContext(context.Context) GetWindowsFunctionAppConnectionStringArrayOutput
-}
-
-type GetWindowsFunctionAppConnectionStringArray []GetWindowsFunctionAppConnectionStringInput
-
-func (GetWindowsFunctionAppConnectionStringArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppConnectionString)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppConnectionStringArray) ToGetWindowsFunctionAppConnectionStringArrayOutput() GetWindowsFunctionAppConnectionStringArrayOutput {
-	return i.ToGetWindowsFunctionAppConnectionStringArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppConnectionStringArray) ToGetWindowsFunctionAppConnectionStringArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppConnectionStringArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppConnectionStringArrayOutput)
-}
-
-type GetWindowsFunctionAppConnectionStringOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppConnectionStringOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppConnectionString)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppConnectionStringOutput) ToGetWindowsFunctionAppConnectionStringOutput() GetWindowsFunctionAppConnectionStringOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppConnectionStringOutput) ToGetWindowsFunctionAppConnectionStringOutputWithContext(ctx context.Context) GetWindowsFunctionAppConnectionStringOutput {
-	return o
-}
-
-// The name of this Windows Function App.
-func (o GetWindowsFunctionAppConnectionStringOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppConnectionString) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// The type of Managed Service Identity that is configured on this Windows Function App.
-func (o GetWindowsFunctionAppConnectionStringOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppConnectionString) string { return v.Type }).(pulumi.StringOutput)
-}
-
-// The connection string value.
-func (o GetWindowsFunctionAppConnectionStringOutput) Value() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppConnectionString) string { return v.Value }).(pulumi.StringOutput)
-}
-
-type GetWindowsFunctionAppConnectionStringArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppConnectionStringArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppConnectionString)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppConnectionStringArrayOutput) ToGetWindowsFunctionAppConnectionStringArrayOutput() GetWindowsFunctionAppConnectionStringArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppConnectionStringArrayOutput) ToGetWindowsFunctionAppConnectionStringArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppConnectionStringArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppConnectionStringArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppConnectionStringOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppConnectionString {
-		return vs[0].([]GetWindowsFunctionAppConnectionString)[vs[1].(int)]
-	}).(GetWindowsFunctionAppConnectionStringOutput)
-}
-
-type GetWindowsFunctionAppIdentity struct {
-	// The list of User Assigned Managed Identity IDs assigned to this Windows Function App.
-	IdentityIds []string `pulumi:"identityIds"`
-	// The Principal ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
-	PrincipalId string `pulumi:"principalId"`
-	// The Tenant ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
-	TenantId string `pulumi:"tenantId"`
-	// The type of Managed Service Identity that is configured on this Windows Function App.
-	Type string `pulumi:"type"`
-}
-
-// GetWindowsFunctionAppIdentityInput is an input type that accepts GetWindowsFunctionAppIdentityArgs and GetWindowsFunctionAppIdentityOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppIdentityInput` via:
-//
-//	GetWindowsFunctionAppIdentityArgs{...}
-type GetWindowsFunctionAppIdentityInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppIdentityOutput() GetWindowsFunctionAppIdentityOutput
-	ToGetWindowsFunctionAppIdentityOutputWithContext(context.Context) GetWindowsFunctionAppIdentityOutput
-}
-
-type GetWindowsFunctionAppIdentityArgs struct {
-	// The list of User Assigned Managed Identity IDs assigned to this Windows Function App.
-	IdentityIds pulumi.StringArrayInput `pulumi:"identityIds"`
-	// The Principal ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
-	PrincipalId pulumi.StringInput `pulumi:"principalId"`
-	// The Tenant ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
-	TenantId pulumi.StringInput `pulumi:"tenantId"`
-	// The type of Managed Service Identity that is configured on this Windows Function App.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (GetWindowsFunctionAppIdentityArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppIdentity)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppIdentityArgs) ToGetWindowsFunctionAppIdentityOutput() GetWindowsFunctionAppIdentityOutput {
-	return i.ToGetWindowsFunctionAppIdentityOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppIdentityArgs) ToGetWindowsFunctionAppIdentityOutputWithContext(ctx context.Context) GetWindowsFunctionAppIdentityOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppIdentityOutput)
-}
-
-// GetWindowsFunctionAppIdentityArrayInput is an input type that accepts GetWindowsFunctionAppIdentityArray and GetWindowsFunctionAppIdentityArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppIdentityArrayInput` via:
-//
-//	GetWindowsFunctionAppIdentityArray{ GetWindowsFunctionAppIdentityArgs{...} }
-type GetWindowsFunctionAppIdentityArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppIdentityArrayOutput() GetWindowsFunctionAppIdentityArrayOutput
-	ToGetWindowsFunctionAppIdentityArrayOutputWithContext(context.Context) GetWindowsFunctionAppIdentityArrayOutput
-}
-
-type GetWindowsFunctionAppIdentityArray []GetWindowsFunctionAppIdentityInput
-
-func (GetWindowsFunctionAppIdentityArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppIdentity)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppIdentityArray) ToGetWindowsFunctionAppIdentityArrayOutput() GetWindowsFunctionAppIdentityArrayOutput {
-	return i.ToGetWindowsFunctionAppIdentityArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppIdentityArray) ToGetWindowsFunctionAppIdentityArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppIdentityArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppIdentityArrayOutput)
-}
-
-type GetWindowsFunctionAppIdentityOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppIdentityOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppIdentity)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppIdentityOutput) ToGetWindowsFunctionAppIdentityOutput() GetWindowsFunctionAppIdentityOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppIdentityOutput) ToGetWindowsFunctionAppIdentityOutputWithContext(ctx context.Context) GetWindowsFunctionAppIdentityOutput {
-	return o
-}
-
-// The list of User Assigned Managed Identity IDs assigned to this Windows Function App.
-func (o GetWindowsFunctionAppIdentityOutput) IdentityIds() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppIdentity) []string { return v.IdentityIds }).(pulumi.StringArrayOutput)
-}
-
-// The Principal ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
-func (o GetWindowsFunctionAppIdentityOutput) PrincipalId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppIdentity) string { return v.PrincipalId }).(pulumi.StringOutput)
-}
-
-// The Tenant ID of the System Assigned Managed Service Identity that is configured on this Windows Function App.
-func (o GetWindowsFunctionAppIdentityOutput) TenantId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppIdentity) string { return v.TenantId }).(pulumi.StringOutput)
-}
-
-// The type of Managed Service Identity that is configured on this Windows Function App.
-func (o GetWindowsFunctionAppIdentityOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppIdentity) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetWindowsFunctionAppIdentityArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppIdentityArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppIdentity)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppIdentityArrayOutput) ToGetWindowsFunctionAppIdentityArrayOutput() GetWindowsFunctionAppIdentityArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppIdentityArrayOutput) ToGetWindowsFunctionAppIdentityArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppIdentityArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppIdentityArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppIdentityOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppIdentity {
-		return vs[0].([]GetWindowsFunctionAppIdentity)[vs[1].(int)]
-	}).(GetWindowsFunctionAppIdentityOutput)
-}
-
-type GetWindowsFunctionAppSiteConfig struct {
-	// Is this Windows Function App Always On?.
-	AlwaysOn bool `pulumi:"alwaysOn"`
-	// The URL of the API definition that describes this Windows Function App.
-	ApiDefinitionUrl string `pulumi:"apiDefinitionUrl"`
-	// The ID of the API Management API for this Windows Function App.
-	ApiManagementApiId string `pulumi:"apiManagementApiId"`
-	// The App command line to launch.
-	AppCommandLine string `pulumi:"appCommandLine"`
-	// The number of workers this function app can scale out to.
-	AppScaleLimit int `pulumi:"appScaleLimit"`
-	// A `appServiceLogs` block as defined above.
-	AppServiceLogs []GetWindowsFunctionAppSiteConfigAppServiceLog `pulumi:"appServiceLogs"`
-	// The Connection String for linking the Windows Function App to Application Insights.
-	ApplicationInsightsConnectionString string `pulumi:"applicationInsightsConnectionString"`
-	// The Instrumentation Key for connecting the Windows Function App to Application Insights.
-	ApplicationInsightsKey string `pulumi:"applicationInsightsKey"`
-	// A `applicationStack` block as defined above.
-	ApplicationStacks []GetWindowsFunctionAppSiteConfigApplicationStack `pulumi:"applicationStacks"`
-	// A `cors` block as defined above.
-	Cors []GetWindowsFunctionAppSiteConfigCor `pulumi:"cors"`
-	// A list of Default Documents for the Windows Web App.
-	DefaultDocuments []string `pulumi:"defaultDocuments"`
-	// Is detailed error logging enabled?
-	DetailedErrorLoggingEnabled bool `pulumi:"detailedErrorLoggingEnabled"`
-	// The number of minimum instances for this Windows Function App.
-	ElasticInstanceMinimum int `pulumi:"elasticInstanceMinimum"`
-	// State of FTP / FTPS service for this Windows Function App.
-	FtpsState string `pulumi:"ftpsState"`
-	// The amount of time in minutes that a node can be unhealthy before being removed from the load balancer.
-	HealthCheckEvictionTimeInMin int `pulumi:"healthCheckEvictionTimeInMin"`
-	// The path to be checked for this Windows Function App health.
-	HealthCheckPath string `pulumi:"healthCheckPath"`
-	// Is the HTTP2 protocol enabled?
-	Http2Enabled bool `pulumi:"http2Enabled"`
-	// The Default action for traffic that does not match any `ipRestriction` rule.
-	IpRestrictionDefaultAction string `pulumi:"ipRestrictionDefaultAction"`
-	// One or more `ipRestriction` blocks as defined above.
-	IpRestrictions []GetWindowsFunctionAppSiteConfigIpRestriction `pulumi:"ipRestrictions"`
-	// The Site load balancing mode.
-	LoadBalancingMode string `pulumi:"loadBalancingMode"`
-	// The Managed pipeline mode.
-	ManagedPipelineMode   string `pulumi:"managedPipelineMode"`
-	MinimumTlsCipherSuite string `pulumi:"minimumTlsCipherSuite"`
-	// The minimum version of TLS required for SSL requests.
-	MinimumTlsVersion string `pulumi:"minimumTlsVersion"`
-	// The number of pre-warmed instances for this Windows Function App.
-	PreWarmedInstanceCount int `pulumi:"preWarmedInstanceCount"`
-	// Is Remote Debugging enabled?
-	RemoteDebuggingEnabled bool `pulumi:"remoteDebuggingEnabled"`
-	// The Remote Debugging Version.
-	RemoteDebuggingVersion string `pulumi:"remoteDebuggingVersion"`
-	// Is Scale Monitoring of the Functions Runtime enabled?
-	RuntimeScaleMonitoringEnabled bool `pulumi:"runtimeScaleMonitoringEnabled"`
-	// The Default action for traffic that does not match any `scmIpRestriction` rule.
-	ScmIpRestrictionDefaultAction string `pulumi:"scmIpRestrictionDefaultAction"`
-	// One or more `scmIpRestriction` blocks as defined above.
-	ScmIpRestrictions []GetWindowsFunctionAppSiteConfigScmIpRestriction `pulumi:"scmIpRestrictions"`
-	// The minimum version of TLS required for SSL requests to the SCM site.
-	ScmMinimumTlsVersion string `pulumi:"scmMinimumTlsVersion"`
-	// The SCM type.
-	ScmType string `pulumi:"scmType"`
-	// Is the `ipRestriction` configuration used for the SCM?.
-	ScmUseMainIpRestriction bool `pulumi:"scmUseMainIpRestriction"`
-	// Is the Windows Function App using a 32-bit worker process?
-	Use32BitWorker bool `pulumi:"use32BitWorker"`
-	// Are all outbound traffic to NAT Gateways, Network Security Groups and User Defined Routes applied?
-	VnetRouteAllEnabled bool `pulumi:"vnetRouteAllEnabled"`
-	// Are Web Sockets enabled?
-	WebsocketsEnabled bool `pulumi:"websocketsEnabled"`
-	// The Windows FX version.
-	WindowsFxVersion string `pulumi:"windowsFxVersion"`
-	// The number of Workers for this Windows Function App.
-	WorkerCount int `pulumi:"workerCount"`
-}
-
-// GetWindowsFunctionAppSiteConfigInput is an input type that accepts GetWindowsFunctionAppSiteConfigArgs and GetWindowsFunctionAppSiteConfigOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigArgs{...}
-type GetWindowsFunctionAppSiteConfigInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigOutput() GetWindowsFunctionAppSiteConfigOutput
-	ToGetWindowsFunctionAppSiteConfigOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigOutput
-}
-
-type GetWindowsFunctionAppSiteConfigArgs struct {
-	// Is this Windows Function App Always On?.
-	AlwaysOn pulumi.BoolInput `pulumi:"alwaysOn"`
-	// The URL of the API definition that describes this Windows Function App.
-	ApiDefinitionUrl pulumi.StringInput `pulumi:"apiDefinitionUrl"`
-	// The ID of the API Management API for this Windows Function App.
-	ApiManagementApiId pulumi.StringInput `pulumi:"apiManagementApiId"`
-	// The App command line to launch.
-	AppCommandLine pulumi.StringInput `pulumi:"appCommandLine"`
-	// The number of workers this function app can scale out to.
-	AppScaleLimit pulumi.IntInput `pulumi:"appScaleLimit"`
-	// A `appServiceLogs` block as defined above.
-	AppServiceLogs GetWindowsFunctionAppSiteConfigAppServiceLogArrayInput `pulumi:"appServiceLogs"`
-	// The Connection String for linking the Windows Function App to Application Insights.
-	ApplicationInsightsConnectionString pulumi.StringInput `pulumi:"applicationInsightsConnectionString"`
-	// The Instrumentation Key for connecting the Windows Function App to Application Insights.
-	ApplicationInsightsKey pulumi.StringInput `pulumi:"applicationInsightsKey"`
-	// A `applicationStack` block as defined above.
-	ApplicationStacks GetWindowsFunctionAppSiteConfigApplicationStackArrayInput `pulumi:"applicationStacks"`
-	// A `cors` block as defined above.
-	Cors GetWindowsFunctionAppSiteConfigCorArrayInput `pulumi:"cors"`
-	// A list of Default Documents for the Windows Web App.
-	DefaultDocuments pulumi.StringArrayInput `pulumi:"defaultDocuments"`
-	// Is detailed error logging enabled?
-	DetailedErrorLoggingEnabled pulumi.BoolInput `pulumi:"detailedErrorLoggingEnabled"`
-	// The number of minimum instances for this Windows Function App.
-	ElasticInstanceMinimum pulumi.IntInput `pulumi:"elasticInstanceMinimum"`
-	// State of FTP / FTPS service for this Windows Function App.
-	FtpsState pulumi.StringInput `pulumi:"ftpsState"`
-	// The amount of time in minutes that a node can be unhealthy before being removed from the load balancer.
-	HealthCheckEvictionTimeInMin pulumi.IntInput `pulumi:"healthCheckEvictionTimeInMin"`
-	// The path to be checked for this Windows Function App health.
-	HealthCheckPath pulumi.StringInput `pulumi:"healthCheckPath"`
-	// Is the HTTP2 protocol enabled?
-	Http2Enabled pulumi.BoolInput `pulumi:"http2Enabled"`
-	// The Default action for traffic that does not match any `ipRestriction` rule.
-	IpRestrictionDefaultAction pulumi.StringInput `pulumi:"ipRestrictionDefaultAction"`
-	// One or more `ipRestriction` blocks as defined above.
-	IpRestrictions GetWindowsFunctionAppSiteConfigIpRestrictionArrayInput `pulumi:"ipRestrictions"`
-	// The Site load balancing mode.
-	LoadBalancingMode pulumi.StringInput `pulumi:"loadBalancingMode"`
-	// The Managed pipeline mode.
-	ManagedPipelineMode   pulumi.StringInput `pulumi:"managedPipelineMode"`
-	MinimumTlsCipherSuite pulumi.StringInput `pulumi:"minimumTlsCipherSuite"`
-	// The minimum version of TLS required for SSL requests.
-	MinimumTlsVersion pulumi.StringInput `pulumi:"minimumTlsVersion"`
-	// The number of pre-warmed instances for this Windows Function App.
-	PreWarmedInstanceCount pulumi.IntInput `pulumi:"preWarmedInstanceCount"`
-	// Is Remote Debugging enabled?
-	RemoteDebuggingEnabled pulumi.BoolInput `pulumi:"remoteDebuggingEnabled"`
-	// The Remote Debugging Version.
-	RemoteDebuggingVersion pulumi.StringInput `pulumi:"remoteDebuggingVersion"`
-	// Is Scale Monitoring of the Functions Runtime enabled?
-	RuntimeScaleMonitoringEnabled pulumi.BoolInput `pulumi:"runtimeScaleMonitoringEnabled"`
-	// The Default action for traffic that does not match any `scmIpRestriction` rule.
-	ScmIpRestrictionDefaultAction pulumi.StringInput `pulumi:"scmIpRestrictionDefaultAction"`
-	// One or more `scmIpRestriction` blocks as defined above.
-	ScmIpRestrictions GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayInput `pulumi:"scmIpRestrictions"`
-	// The minimum version of TLS required for SSL requests to the SCM site.
-	ScmMinimumTlsVersion pulumi.StringInput `pulumi:"scmMinimumTlsVersion"`
-	// The SCM type.
-	ScmType pulumi.StringInput `pulumi:"scmType"`
-	// Is the `ipRestriction` configuration used for the SCM?.
-	ScmUseMainIpRestriction pulumi.BoolInput `pulumi:"scmUseMainIpRestriction"`
-	// Is the Windows Function App using a 32-bit worker process?
-	Use32BitWorker pulumi.BoolInput `pulumi:"use32BitWorker"`
-	// Are all outbound traffic to NAT Gateways, Network Security Groups and User Defined Routes applied?
-	VnetRouteAllEnabled pulumi.BoolInput `pulumi:"vnetRouteAllEnabled"`
-	// Are Web Sockets enabled?
-	WebsocketsEnabled pulumi.BoolInput `pulumi:"websocketsEnabled"`
-	// The Windows FX version.
-	WindowsFxVersion pulumi.StringInput `pulumi:"windowsFxVersion"`
-	// The number of Workers for this Windows Function App.
-	WorkerCount pulumi.IntInput `pulumi:"workerCount"`
-}
-
-func (GetWindowsFunctionAppSiteConfigArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfig)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigArgs) ToGetWindowsFunctionAppSiteConfigOutput() GetWindowsFunctionAppSiteConfigOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigArgs) ToGetWindowsFunctionAppSiteConfigOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigOutput)
-}
-
-// GetWindowsFunctionAppSiteConfigArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigArray and GetWindowsFunctionAppSiteConfigArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigArrayInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigArray{ GetWindowsFunctionAppSiteConfigArgs{...} }
-type GetWindowsFunctionAppSiteConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigArrayOutput() GetWindowsFunctionAppSiteConfigArrayOutput
-	ToGetWindowsFunctionAppSiteConfigArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigArrayOutput
-}
-
-type GetWindowsFunctionAppSiteConfigArray []GetWindowsFunctionAppSiteConfigInput
-
-func (GetWindowsFunctionAppSiteConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfig)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigArray) ToGetWindowsFunctionAppSiteConfigArrayOutput() GetWindowsFunctionAppSiteConfigArrayOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigArray) ToGetWindowsFunctionAppSiteConfigArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigArrayOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfig)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigOutput) ToGetWindowsFunctionAppSiteConfigOutput() GetWindowsFunctionAppSiteConfigOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigOutput) ToGetWindowsFunctionAppSiteConfigOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigOutput {
-	return o
-}
-
-// Is this Windows Function App Always On?.
-func (o GetWindowsFunctionAppSiteConfigOutput) AlwaysOn() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.AlwaysOn }).(pulumi.BoolOutput)
-}
-
-// The URL of the API definition that describes this Windows Function App.
-func (o GetWindowsFunctionAppSiteConfigOutput) ApiDefinitionUrl() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ApiDefinitionUrl }).(pulumi.StringOutput)
-}
-
-// The ID of the API Management API for this Windows Function App.
-func (o GetWindowsFunctionAppSiteConfigOutput) ApiManagementApiId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ApiManagementApiId }).(pulumi.StringOutput)
-}
-
-// The App command line to launch.
-func (o GetWindowsFunctionAppSiteConfigOutput) AppCommandLine() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.AppCommandLine }).(pulumi.StringOutput)
-}
-
-// The number of workers this function app can scale out to.
-func (o GetWindowsFunctionAppSiteConfigOutput) AppScaleLimit() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) int { return v.AppScaleLimit }).(pulumi.IntOutput)
-}
-
-// A `appServiceLogs` block as defined above.
-func (o GetWindowsFunctionAppSiteConfigOutput) AppServiceLogs() GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []GetWindowsFunctionAppSiteConfigAppServiceLog {
-		return v.AppServiceLogs
-	}).(GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput)
-}
-
-// The Connection String for linking the Windows Function App to Application Insights.
-func (o GetWindowsFunctionAppSiteConfigOutput) ApplicationInsightsConnectionString() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ApplicationInsightsConnectionString }).(pulumi.StringOutput)
-}
-
-// The Instrumentation Key for connecting the Windows Function App to Application Insights.
-func (o GetWindowsFunctionAppSiteConfigOutput) ApplicationInsightsKey() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ApplicationInsightsKey }).(pulumi.StringOutput)
-}
-
-// A `applicationStack` block as defined above.
-func (o GetWindowsFunctionAppSiteConfigOutput) ApplicationStacks() GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []GetWindowsFunctionAppSiteConfigApplicationStack {
-		return v.ApplicationStacks
-	}).(GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput)
-}
-
-// A `cors` block as defined above.
-func (o GetWindowsFunctionAppSiteConfigOutput) Cors() GetWindowsFunctionAppSiteConfigCorArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []GetWindowsFunctionAppSiteConfigCor { return v.Cors }).(GetWindowsFunctionAppSiteConfigCorArrayOutput)
-}
-
-// A list of Default Documents for the Windows Web App.
-func (o GetWindowsFunctionAppSiteConfigOutput) DefaultDocuments() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []string { return v.DefaultDocuments }).(pulumi.StringArrayOutput)
-}
-
-// Is detailed error logging enabled?
-func (o GetWindowsFunctionAppSiteConfigOutput) DetailedErrorLoggingEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.DetailedErrorLoggingEnabled }).(pulumi.BoolOutput)
-}
-
-// The number of minimum instances for this Windows Function App.
-func (o GetWindowsFunctionAppSiteConfigOutput) ElasticInstanceMinimum() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) int { return v.ElasticInstanceMinimum }).(pulumi.IntOutput)
-}
-
-// State of FTP / FTPS service for this Windows Function App.
-func (o GetWindowsFunctionAppSiteConfigOutput) FtpsState() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.FtpsState }).(pulumi.StringOutput)
-}
-
-// The amount of time in minutes that a node can be unhealthy before being removed from the load balancer.
-func (o GetWindowsFunctionAppSiteConfigOutput) HealthCheckEvictionTimeInMin() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) int { return v.HealthCheckEvictionTimeInMin }).(pulumi.IntOutput)
-}
-
-// The path to be checked for this Windows Function App health.
-func (o GetWindowsFunctionAppSiteConfigOutput) HealthCheckPath() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.HealthCheckPath }).(pulumi.StringOutput)
-}
-
-// Is the HTTP2 protocol enabled?
-func (o GetWindowsFunctionAppSiteConfigOutput) Http2Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.Http2Enabled }).(pulumi.BoolOutput)
-}
-
-// The Default action for traffic that does not match any `ipRestriction` rule.
-func (o GetWindowsFunctionAppSiteConfigOutput) IpRestrictionDefaultAction() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.IpRestrictionDefaultAction }).(pulumi.StringOutput)
-}
-
-// One or more `ipRestriction` blocks as defined above.
-func (o GetWindowsFunctionAppSiteConfigOutput) IpRestrictions() GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []GetWindowsFunctionAppSiteConfigIpRestriction {
-		return v.IpRestrictions
-	}).(GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput)
-}
-
-// The Site load balancing mode.
-func (o GetWindowsFunctionAppSiteConfigOutput) LoadBalancingMode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.LoadBalancingMode }).(pulumi.StringOutput)
-}
-
-// The Managed pipeline mode.
-func (o GetWindowsFunctionAppSiteConfigOutput) ManagedPipelineMode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ManagedPipelineMode }).(pulumi.StringOutput)
-}
-
-func (o GetWindowsFunctionAppSiteConfigOutput) MinimumTlsCipherSuite() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.MinimumTlsCipherSuite }).(pulumi.StringOutput)
-}
-
-// The minimum version of TLS required for SSL requests.
-func (o GetWindowsFunctionAppSiteConfigOutput) MinimumTlsVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.MinimumTlsVersion }).(pulumi.StringOutput)
-}
-
-// The number of pre-warmed instances for this Windows Function App.
-func (o GetWindowsFunctionAppSiteConfigOutput) PreWarmedInstanceCount() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) int { return v.PreWarmedInstanceCount }).(pulumi.IntOutput)
-}
-
-// Is Remote Debugging enabled?
-func (o GetWindowsFunctionAppSiteConfigOutput) RemoteDebuggingEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.RemoteDebuggingEnabled }).(pulumi.BoolOutput)
-}
-
-// The Remote Debugging Version.
-func (o GetWindowsFunctionAppSiteConfigOutput) RemoteDebuggingVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.RemoteDebuggingVersion }).(pulumi.StringOutput)
-}
-
-// Is Scale Monitoring of the Functions Runtime enabled?
-func (o GetWindowsFunctionAppSiteConfigOutput) RuntimeScaleMonitoringEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.RuntimeScaleMonitoringEnabled }).(pulumi.BoolOutput)
-}
-
-// The Default action for traffic that does not match any `scmIpRestriction` rule.
-func (o GetWindowsFunctionAppSiteConfigOutput) ScmIpRestrictionDefaultAction() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ScmIpRestrictionDefaultAction }).(pulumi.StringOutput)
-}
-
-// One or more `scmIpRestriction` blocks as defined above.
-func (o GetWindowsFunctionAppSiteConfigOutput) ScmIpRestrictions() GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) []GetWindowsFunctionAppSiteConfigScmIpRestriction {
-		return v.ScmIpRestrictions
-	}).(GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput)
-}
-
-// The minimum version of TLS required for SSL requests to the SCM site.
-func (o GetWindowsFunctionAppSiteConfigOutput) ScmMinimumTlsVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ScmMinimumTlsVersion }).(pulumi.StringOutput)
-}
-
-// The SCM type.
-func (o GetWindowsFunctionAppSiteConfigOutput) ScmType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.ScmType }).(pulumi.StringOutput)
-}
-
-// Is the `ipRestriction` configuration used for the SCM?.
-func (o GetWindowsFunctionAppSiteConfigOutput) ScmUseMainIpRestriction() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.ScmUseMainIpRestriction }).(pulumi.BoolOutput)
-}
-
-// Is the Windows Function App using a 32-bit worker process?
-func (o GetWindowsFunctionAppSiteConfigOutput) Use32BitWorker() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.Use32BitWorker }).(pulumi.BoolOutput)
-}
-
-// Are all outbound traffic to NAT Gateways, Network Security Groups and User Defined Routes applied?
-func (o GetWindowsFunctionAppSiteConfigOutput) VnetRouteAllEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.VnetRouteAllEnabled }).(pulumi.BoolOutput)
-}
-
-// Are Web Sockets enabled?
-func (o GetWindowsFunctionAppSiteConfigOutput) WebsocketsEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) bool { return v.WebsocketsEnabled }).(pulumi.BoolOutput)
-}
-
-// The Windows FX version.
-func (o GetWindowsFunctionAppSiteConfigOutput) WindowsFxVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) string { return v.WindowsFxVersion }).(pulumi.StringOutput)
-}
-
-// The number of Workers for this Windows Function App.
-func (o GetWindowsFunctionAppSiteConfigOutput) WorkerCount() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfig) int { return v.WorkerCount }).(pulumi.IntOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfig)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigArrayOutput) ToGetWindowsFunctionAppSiteConfigArrayOutput() GetWindowsFunctionAppSiteConfigArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigArrayOutput) ToGetWindowsFunctionAppSiteConfigArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfig {
-		return vs[0].([]GetWindowsFunctionAppSiteConfig)[vs[1].(int)]
-	}).(GetWindowsFunctionAppSiteConfigOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigAppServiceLog struct {
-	// The amount of disk space to use for logs.
-	DiskQuotaMb int `pulumi:"diskQuotaMb"`
-	// After how many days backups is deleted.
-	RetentionPeriodDays int `pulumi:"retentionPeriodDays"`
-}
-
-// GetWindowsFunctionAppSiteConfigAppServiceLogInput is an input type that accepts GetWindowsFunctionAppSiteConfigAppServiceLogArgs and GetWindowsFunctionAppSiteConfigAppServiceLogOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigAppServiceLogInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigAppServiceLogArgs{...}
-type GetWindowsFunctionAppSiteConfigAppServiceLogInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigAppServiceLogOutput() GetWindowsFunctionAppSiteConfigAppServiceLogOutput
-	ToGetWindowsFunctionAppSiteConfigAppServiceLogOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogOutput
-}
-
-type GetWindowsFunctionAppSiteConfigAppServiceLogArgs struct {
-	// The amount of disk space to use for logs.
-	DiskQuotaMb pulumi.IntInput `pulumi:"diskQuotaMb"`
-	// After how many days backups is deleted.
-	RetentionPeriodDays pulumi.IntInput `pulumi:"retentionPeriodDays"`
-}
-
-func (GetWindowsFunctionAppSiteConfigAppServiceLogArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigAppServiceLog)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigAppServiceLogArgs) ToGetWindowsFunctionAppSiteConfigAppServiceLogOutput() GetWindowsFunctionAppSiteConfigAppServiceLogOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigAppServiceLogOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigAppServiceLogArgs) ToGetWindowsFunctionAppSiteConfigAppServiceLogOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigAppServiceLogOutput)
-}
-
-// GetWindowsFunctionAppSiteConfigAppServiceLogArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigAppServiceLogArray and GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigAppServiceLogArrayInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigAppServiceLogArray{ GetWindowsFunctionAppSiteConfigAppServiceLogArgs{...} }
-type GetWindowsFunctionAppSiteConfigAppServiceLogArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput() GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput
-	ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput
-}
-
-type GetWindowsFunctionAppSiteConfigAppServiceLogArray []GetWindowsFunctionAppSiteConfigAppServiceLogInput
-
-func (GetWindowsFunctionAppSiteConfigAppServiceLogArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigAppServiceLog)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigAppServiceLogArray) ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput() GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigAppServiceLogArray) ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigAppServiceLogOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigAppServiceLogOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigAppServiceLog)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigAppServiceLogOutput) ToGetWindowsFunctionAppSiteConfigAppServiceLogOutput() GetWindowsFunctionAppSiteConfigAppServiceLogOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigAppServiceLogOutput) ToGetWindowsFunctionAppSiteConfigAppServiceLogOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogOutput {
-	return o
-}
-
-// The amount of disk space to use for logs.
-func (o GetWindowsFunctionAppSiteConfigAppServiceLogOutput) DiskQuotaMb() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigAppServiceLog) int { return v.DiskQuotaMb }).(pulumi.IntOutput)
-}
-
-// After how many days backups is deleted.
-func (o GetWindowsFunctionAppSiteConfigAppServiceLogOutput) RetentionPeriodDays() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigAppServiceLog) int { return v.RetentionPeriodDays }).(pulumi.IntOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigAppServiceLog)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput) ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput() GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput) ToGetWindowsFunctionAppSiteConfigAppServiceLogArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigAppServiceLogOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigAppServiceLog {
-		return vs[0].([]GetWindowsFunctionAppSiteConfigAppServiceLog)[vs[1].(int)]
-	}).(GetWindowsFunctionAppSiteConfigAppServiceLogOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigApplicationStack struct {
-	// The version of .Net to use.
-	DotnetVersion string `pulumi:"dotnetVersion"`
-	// The version of Java to use.
-	JavaVersion string `pulumi:"javaVersion"`
-	// The version of Node to use.
-	NodeVersion string `pulumi:"nodeVersion"`
-	// The version of PowerShell Core to use.
-	PowershellCoreVersion string `pulumi:"powershellCoreVersion"`
-	// Is the Windows Function App using a custom runtime?.
-	UseCustomRuntime         bool `pulumi:"useCustomRuntime"`
-	UseDotnetIsolatedRuntime bool `pulumi:"useDotnetIsolatedRuntime"`
-}
-
-// GetWindowsFunctionAppSiteConfigApplicationStackInput is an input type that accepts GetWindowsFunctionAppSiteConfigApplicationStackArgs and GetWindowsFunctionAppSiteConfigApplicationStackOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigApplicationStackInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigApplicationStackArgs{...}
-type GetWindowsFunctionAppSiteConfigApplicationStackInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigApplicationStackOutput() GetWindowsFunctionAppSiteConfigApplicationStackOutput
-	ToGetWindowsFunctionAppSiteConfigApplicationStackOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigApplicationStackOutput
-}
-
-type GetWindowsFunctionAppSiteConfigApplicationStackArgs struct {
-	// The version of .Net to use.
-	DotnetVersion pulumi.StringInput `pulumi:"dotnetVersion"`
-	// The version of Java to use.
-	JavaVersion pulumi.StringInput `pulumi:"javaVersion"`
-	// The version of Node to use.
-	NodeVersion pulumi.StringInput `pulumi:"nodeVersion"`
-	// The version of PowerShell Core to use.
-	PowershellCoreVersion pulumi.StringInput `pulumi:"powershellCoreVersion"`
-	// Is the Windows Function App using a custom runtime?.
-	UseCustomRuntime         pulumi.BoolInput `pulumi:"useCustomRuntime"`
-	UseDotnetIsolatedRuntime pulumi.BoolInput `pulumi:"useDotnetIsolatedRuntime"`
-}
-
-func (GetWindowsFunctionAppSiteConfigApplicationStackArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigApplicationStack)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigApplicationStackArgs) ToGetWindowsFunctionAppSiteConfigApplicationStackOutput() GetWindowsFunctionAppSiteConfigApplicationStackOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigApplicationStackOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigApplicationStackArgs) ToGetWindowsFunctionAppSiteConfigApplicationStackOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigApplicationStackOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigApplicationStackOutput)
-}
-
-// GetWindowsFunctionAppSiteConfigApplicationStackArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigApplicationStackArray and GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigApplicationStackArrayInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigApplicationStackArray{ GetWindowsFunctionAppSiteConfigApplicationStackArgs{...} }
-type GetWindowsFunctionAppSiteConfigApplicationStackArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutput() GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput
-	ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput
-}
-
-type GetWindowsFunctionAppSiteConfigApplicationStackArray []GetWindowsFunctionAppSiteConfigApplicationStackInput
-
-func (GetWindowsFunctionAppSiteConfigApplicationStackArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigApplicationStack)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigApplicationStackArray) ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutput() GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigApplicationStackArray) ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigApplicationStackOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigApplicationStackOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigApplicationStack)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) ToGetWindowsFunctionAppSiteConfigApplicationStackOutput() GetWindowsFunctionAppSiteConfigApplicationStackOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) ToGetWindowsFunctionAppSiteConfigApplicationStackOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigApplicationStackOutput {
-	return o
-}
-
-// The version of .Net to use.
-func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) DotnetVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) string { return v.DotnetVersion }).(pulumi.StringOutput)
-}
-
-// The version of Java to use.
-func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) JavaVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) string { return v.JavaVersion }).(pulumi.StringOutput)
-}
-
-// The version of Node to use.
-func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) NodeVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) string { return v.NodeVersion }).(pulumi.StringOutput)
-}
-
-// The version of PowerShell Core to use.
-func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) PowershellCoreVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) string { return v.PowershellCoreVersion }).(pulumi.StringOutput)
-}
-
-// Is the Windows Function App using a custom runtime?.
-func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) UseCustomRuntime() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) bool { return v.UseCustomRuntime }).(pulumi.BoolOutput)
-}
-
-func (o GetWindowsFunctionAppSiteConfigApplicationStackOutput) UseDotnetIsolatedRuntime() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigApplicationStack) bool { return v.UseDotnetIsolatedRuntime }).(pulumi.BoolOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigApplicationStack)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput) ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutput() GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput) ToGetWindowsFunctionAppSiteConfigApplicationStackArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigApplicationStackOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigApplicationStack {
-		return vs[0].([]GetWindowsFunctionAppSiteConfigApplicationStack)[vs[1].(int)]
-	}).(GetWindowsFunctionAppSiteConfigApplicationStackOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigCor struct {
-	// A list of origins that should be allowed to make cross-origin calls.
-	AllowedOrigins []string `pulumi:"allowedOrigins"`
-	// Are credentials allows in CORS requests?.
-	SupportCredentials bool `pulumi:"supportCredentials"`
-}
-
-// GetWindowsFunctionAppSiteConfigCorInput is an input type that accepts GetWindowsFunctionAppSiteConfigCorArgs and GetWindowsFunctionAppSiteConfigCorOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigCorInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigCorArgs{...}
-type GetWindowsFunctionAppSiteConfigCorInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigCorOutput() GetWindowsFunctionAppSiteConfigCorOutput
-	ToGetWindowsFunctionAppSiteConfigCorOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigCorOutput
-}
-
-type GetWindowsFunctionAppSiteConfigCorArgs struct {
-	// A list of origins that should be allowed to make cross-origin calls.
-	AllowedOrigins pulumi.StringArrayInput `pulumi:"allowedOrigins"`
-	// Are credentials allows in CORS requests?.
-	SupportCredentials pulumi.BoolInput `pulumi:"supportCredentials"`
-}
-
-func (GetWindowsFunctionAppSiteConfigCorArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigCor)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigCorArgs) ToGetWindowsFunctionAppSiteConfigCorOutput() GetWindowsFunctionAppSiteConfigCorOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigCorOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigCorArgs) ToGetWindowsFunctionAppSiteConfigCorOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigCorOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigCorOutput)
-}
-
-// GetWindowsFunctionAppSiteConfigCorArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigCorArray and GetWindowsFunctionAppSiteConfigCorArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigCorArrayInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigCorArray{ GetWindowsFunctionAppSiteConfigCorArgs{...} }
-type GetWindowsFunctionAppSiteConfigCorArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigCorArrayOutput() GetWindowsFunctionAppSiteConfigCorArrayOutput
-	ToGetWindowsFunctionAppSiteConfigCorArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigCorArrayOutput
-}
-
-type GetWindowsFunctionAppSiteConfigCorArray []GetWindowsFunctionAppSiteConfigCorInput
-
-func (GetWindowsFunctionAppSiteConfigCorArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigCor)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigCorArray) ToGetWindowsFunctionAppSiteConfigCorArrayOutput() GetWindowsFunctionAppSiteConfigCorArrayOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigCorArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigCorArray) ToGetWindowsFunctionAppSiteConfigCorArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigCorArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigCorArrayOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigCorOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigCorOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigCor)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigCorOutput) ToGetWindowsFunctionAppSiteConfigCorOutput() GetWindowsFunctionAppSiteConfigCorOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigCorOutput) ToGetWindowsFunctionAppSiteConfigCorOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigCorOutput {
-	return o
-}
-
-// A list of origins that should be allowed to make cross-origin calls.
-func (o GetWindowsFunctionAppSiteConfigCorOutput) AllowedOrigins() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigCor) []string { return v.AllowedOrigins }).(pulumi.StringArrayOutput)
-}
-
-// Are credentials allows in CORS requests?.
-func (o GetWindowsFunctionAppSiteConfigCorOutput) SupportCredentials() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigCor) bool { return v.SupportCredentials }).(pulumi.BoolOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigCorArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigCorArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigCor)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigCorArrayOutput) ToGetWindowsFunctionAppSiteConfigCorArrayOutput() GetWindowsFunctionAppSiteConfigCorArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigCorArrayOutput) ToGetWindowsFunctionAppSiteConfigCorArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigCorArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigCorArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigCorOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigCor {
-		return vs[0].([]GetWindowsFunctionAppSiteConfigCor)[vs[1].(int)]
-	}).(GetWindowsFunctionAppSiteConfigCorOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigIpRestriction struct {
-	// The action to take.
-	Action string `pulumi:"action"`
-	// The description of the IP restriction rule.
-	Description string                                               `pulumi:"description"`
-	Headers     []GetWindowsFunctionAppSiteConfigIpRestrictionHeader `pulumi:"headers"`
-	// The CIDR notation of the IP or IP Range to match.
-	IpAddress string `pulumi:"ipAddress"`
-	// The name of this Windows Function App.
-	Name string `pulumi:"name"`
-	// The priority value of this `ipRestriction`.
-	Priority int `pulumi:"priority"`
-	// The Service Tag used for this IP Restriction.
-	ServiceTag string `pulumi:"serviceTag"`
-	// The subnet id which the Windows Function App is vNet Integrated with.
-	VirtualNetworkSubnetId string `pulumi:"virtualNetworkSubnetId"`
-}
-
-// GetWindowsFunctionAppSiteConfigIpRestrictionInput is an input type that accepts GetWindowsFunctionAppSiteConfigIpRestrictionArgs and GetWindowsFunctionAppSiteConfigIpRestrictionOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigIpRestrictionInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigIpRestrictionArgs{...}
-type GetWindowsFunctionAppSiteConfigIpRestrictionInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigIpRestrictionOutput() GetWindowsFunctionAppSiteConfigIpRestrictionOutput
-	ToGetWindowsFunctionAppSiteConfigIpRestrictionOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionOutput
-}
-
-type GetWindowsFunctionAppSiteConfigIpRestrictionArgs struct {
-	// The action to take.
-	Action pulumi.StringInput `pulumi:"action"`
-	// The description of the IP restriction rule.
-	Description pulumi.StringInput                                           `pulumi:"description"`
-	Headers     GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayInput `pulumi:"headers"`
-	// The CIDR notation of the IP or IP Range to match.
-	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The name of this Windows Function App.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The priority value of this `ipRestriction`.
-	Priority pulumi.IntInput `pulumi:"priority"`
-	// The Service Tag used for this IP Restriction.
-	ServiceTag pulumi.StringInput `pulumi:"serviceTag"`
-	// The subnet id which the Windows Function App is vNet Integrated with.
-	VirtualNetworkSubnetId pulumi.StringInput `pulumi:"virtualNetworkSubnetId"`
-}
-
-func (GetWindowsFunctionAppSiteConfigIpRestrictionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestriction)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigIpRestrictionArgs) ToGetWindowsFunctionAppSiteConfigIpRestrictionOutput() GetWindowsFunctionAppSiteConfigIpRestrictionOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigIpRestrictionOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigIpRestrictionArgs) ToGetWindowsFunctionAppSiteConfigIpRestrictionOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigIpRestrictionOutput)
-}
-
-// GetWindowsFunctionAppSiteConfigIpRestrictionArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigIpRestrictionArray and GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigIpRestrictionArrayInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigIpRestrictionArray{ GetWindowsFunctionAppSiteConfigIpRestrictionArgs{...} }
-type GetWindowsFunctionAppSiteConfigIpRestrictionArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput
-	ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput
-}
-
-type GetWindowsFunctionAppSiteConfigIpRestrictionArray []GetWindowsFunctionAppSiteConfigIpRestrictionInput
-
-func (GetWindowsFunctionAppSiteConfigIpRestrictionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigIpRestriction)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigIpRestrictionArray) ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigIpRestrictionArray) ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigIpRestrictionOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigIpRestrictionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestriction)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionOutput() GetWindowsFunctionAppSiteConfigIpRestrictionOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionOutput {
-	return o
-}
-
-// The action to take.
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) Action() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.Action }).(pulumi.StringOutput)
-}
-
-// The description of the IP restriction rule.
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.Description }).(pulumi.StringOutput)
-}
-
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) Headers() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) []GetWindowsFunctionAppSiteConfigIpRestrictionHeader {
-		return v.Headers
-	}).(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput)
-}
-
-// The CIDR notation of the IP or IP Range to match.
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) IpAddress() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.IpAddress }).(pulumi.StringOutput)
-}
-
-// The name of this Windows Function App.
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// The priority value of this `ipRestriction`.
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) Priority() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) int { return v.Priority }).(pulumi.IntOutput)
-}
-
-// The Service Tag used for this IP Restriction.
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) ServiceTag() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.ServiceTag }).(pulumi.StringOutput)
-}
-
-// The subnet id which the Windows Function App is vNet Integrated with.
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionOutput) VirtualNetworkSubnetId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestriction) string { return v.VirtualNetworkSubnetId }).(pulumi.StringOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigIpRestriction)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigIpRestrictionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigIpRestriction {
-		return vs[0].([]GetWindowsFunctionAppSiteConfigIpRestriction)[vs[1].(int)]
-	}).(GetWindowsFunctionAppSiteConfigIpRestrictionOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigIpRestrictionHeader struct {
-	// The list of Azure Front Door IDs.
-	XAzureFdids []string `pulumi:"xAzureFdids"`
-	// Whether a Front Door Health Probe is expected.
-	XFdHealthProbes []string `pulumi:"xFdHealthProbes"`
-	// The list of addresses for which matching is applied.
-	XForwardedFors []string `pulumi:"xForwardedFors"`
-	// The list of Hosts for which matching will be applied.
-	XForwardedHosts []string `pulumi:"xForwardedHosts"`
-}
-
-// GetWindowsFunctionAppSiteConfigIpRestrictionHeaderInput is an input type that accepts GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs and GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigIpRestrictionHeaderInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs{...}
-type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput
-	ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput
-}
-
-type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs struct {
-	// The list of Azure Front Door IDs.
-	XAzureFdids pulumi.StringArrayInput `pulumi:"xAzureFdids"`
-	// Whether a Front Door Health Probe is expected.
-	XFdHealthProbes pulumi.StringArrayInput `pulumi:"xFdHealthProbes"`
-	// The list of addresses for which matching is applied.
-	XForwardedFors pulumi.StringArrayInput `pulumi:"xForwardedFors"`
-	// The list of Hosts for which matching will be applied.
-	XForwardedHosts pulumi.StringArrayInput `pulumi:"xForwardedHosts"`
-}
-
-func (GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionHeader)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput)
-}
-
-// GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray and GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray{ GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs{...} }
-type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput
-	ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput
-}
-
-type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray []GetWindowsFunctionAppSiteConfigIpRestrictionHeaderInput
-
-func (GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigIpRestrictionHeader)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionHeader)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput {
-	return o
-}
-
-// The list of Azure Front Door IDs.
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) XAzureFdids() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestrictionHeader) []string { return v.XAzureFdids }).(pulumi.StringArrayOutput)
-}
-
-// Whether a Front Door Health Probe is expected.
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) XFdHealthProbes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestrictionHeader) []string { return v.XFdHealthProbes }).(pulumi.StringArrayOutput)
-}
-
-// The list of addresses for which matching is applied.
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) XForwardedFors() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestrictionHeader) []string { return v.XForwardedFors }).(pulumi.StringArrayOutput)
-}
-
-// The list of Hosts for which matching will be applied.
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput) XForwardedHosts() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigIpRestrictionHeader) []string { return v.XForwardedHosts }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigIpRestrictionHeader)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput) ToGetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigIpRestrictionHeader {
-		return vs[0].([]GetWindowsFunctionAppSiteConfigIpRestrictionHeader)[vs[1].(int)]
-	}).(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigScmIpRestriction struct {
-	// The action to take.
-	Action string `pulumi:"action"`
-	// The description of the IP restriction rule.
-	Description string                                                  `pulumi:"description"`
-	Headers     []GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader `pulumi:"headers"`
-	// The CIDR notation of the IP or IP Range to match.
-	IpAddress string `pulumi:"ipAddress"`
-	// The name of this Windows Function App.
-	Name string `pulumi:"name"`
-	// The priority value of this `ipRestriction`.
-	Priority int `pulumi:"priority"`
-	// The Service Tag used for this IP Restriction.
-	ServiceTag string `pulumi:"serviceTag"`
-	// The subnet id which the Windows Function App is vNet Integrated with.
-	VirtualNetworkSubnetId string `pulumi:"virtualNetworkSubnetId"`
-}
-
-// GetWindowsFunctionAppSiteConfigScmIpRestrictionInput is an input type that accepts GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs and GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigScmIpRestrictionInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs{...}
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput
-	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput
-}
-
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs struct {
-	// The action to take.
-	Action pulumi.StringInput `pulumi:"action"`
-	// The description of the IP restriction rule.
-	Description pulumi.StringInput                                              `pulumi:"description"`
-	Headers     GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayInput `pulumi:"headers"`
-	// The CIDR notation of the IP or IP Range to match.
-	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The name of this Windows Function App.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The priority value of this `ipRestriction`.
-	Priority pulumi.IntInput `pulumi:"priority"`
-	// The Service Tag used for this IP Restriction.
-	ServiceTag pulumi.StringInput `pulumi:"serviceTag"`
-	// The subnet id which the Windows Function App is vNet Integrated with.
-	VirtualNetworkSubnetId pulumi.StringInput `pulumi:"virtualNetworkSubnetId"`
-}
-
-func (GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput)
-}
-
-// GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigScmIpRestrictionArray and GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigScmIpRestrictionArray{ GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs{...} }
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput
-	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput
-}
-
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionArray []GetWindowsFunctionAppSiteConfigScmIpRestrictionInput
-
-func (GetWindowsFunctionAppSiteConfigScmIpRestrictionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionArray) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionArray) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput {
-	return o
-}
-
-// The action to take.
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) Action() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.Action }).(pulumi.StringOutput)
-}
-
-// The description of the IP restriction rule.
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.Description }).(pulumi.StringOutput)
-}
-
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) Headers() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) []GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader {
-		return v.Headers
-	}).(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput)
-}
-
-// The CIDR notation of the IP or IP Range to match.
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) IpAddress() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.IpAddress }).(pulumi.StringOutput)
-}
-
-// The name of this Windows Function App.
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// The priority value of this `ipRestriction`.
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) Priority() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) int { return v.Priority }).(pulumi.IntOutput)
-}
-
-// The Service Tag used for this IP Restriction.
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) ServiceTag() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.ServiceTag }).(pulumi.StringOutput)
-}
-
-// The subnet id which the Windows Function App is vNet Integrated with.
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput) VirtualNetworkSubnetId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestriction) string { return v.VirtualNetworkSubnetId }).(pulumi.StringOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigScmIpRestriction)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigScmIpRestriction {
-		return vs[0].([]GetWindowsFunctionAppSiteConfigScmIpRestriction)[vs[1].(int)]
-	}).(GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader struct {
-	// The list of Azure Front Door IDs.
-	XAzureFdids []string `pulumi:"xAzureFdids"`
-	// Whether a Front Door Health Probe is expected.
-	XFdHealthProbes []string `pulumi:"xFdHealthProbes"`
-	// The list of addresses for which matching is applied.
-	XForwardedFors []string `pulumi:"xForwardedFors"`
-	// The list of Hosts for which matching will be applied.
-	XForwardedHosts []string `pulumi:"xForwardedHosts"`
-}
-
-// GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderInput is an input type that accepts GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs and GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs{...}
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput
-	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput
-}
-
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs struct {
-	// The list of Azure Front Door IDs.
-	XAzureFdids pulumi.StringArrayInput `pulumi:"xAzureFdids"`
-	// Whether a Front Door Health Probe is expected.
-	XFdHealthProbes pulumi.StringArrayInput `pulumi:"xFdHealthProbes"`
-	// The list of addresses for which matching is applied.
-	XForwardedFors pulumi.StringArrayInput `pulumi:"xForwardedFors"`
-	// The list of Hosts for which matching will be applied.
-	XForwardedHosts pulumi.StringArrayInput `pulumi:"xForwardedHosts"`
-}
-
-func (GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput)
-}
-
-// GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayInput is an input type that accepts GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray and GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayInput` via:
-//
-//	GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray{ GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs{...} }
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput
-	ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput
-}
-
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray []GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderInput
-
-func (GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput {
-	return i.ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput {
-	return o
-}
-
-// The list of Azure Front Door IDs.
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) XAzureFdids() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader) []string { return v.XAzureFdids }).(pulumi.StringArrayOutput)
-}
-
-// Whether a Front Door Health Probe is expected.
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) XFdHealthProbes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader) []string { return v.XFdHealthProbes }).(pulumi.StringArrayOutput)
-}
-
-// The list of addresses for which matching is applied.
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) XForwardedFors() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader) []string { return v.XForwardedFors }).(pulumi.StringArrayOutput)
-}
-
-// The list of Hosts for which matching will be applied.
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput) XForwardedHosts() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader) []string { return v.XForwardedHosts }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput() GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput) ToGetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader {
-		return vs[0].([]GetWindowsFunctionAppSiteConfigScmIpRestrictionHeader)[vs[1].(int)]
-	}).(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput)
-}
-
-type GetWindowsFunctionAppSiteCredential struct {
-	// The name of this Windows Function App.
-	Name string `pulumi:"name"`
-	// The Site Credentials Password used for publishing.
-	Password string `pulumi:"password"`
-}
-
-// GetWindowsFunctionAppSiteCredentialInput is an input type that accepts GetWindowsFunctionAppSiteCredentialArgs and GetWindowsFunctionAppSiteCredentialOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteCredentialInput` via:
-//
-//	GetWindowsFunctionAppSiteCredentialArgs{...}
-type GetWindowsFunctionAppSiteCredentialInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteCredentialOutput() GetWindowsFunctionAppSiteCredentialOutput
-	ToGetWindowsFunctionAppSiteCredentialOutputWithContext(context.Context) GetWindowsFunctionAppSiteCredentialOutput
-}
-
-type GetWindowsFunctionAppSiteCredentialArgs struct {
-	// The name of this Windows Function App.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The Site Credentials Password used for publishing.
-	Password pulumi.StringInput `pulumi:"password"`
-}
-
-func (GetWindowsFunctionAppSiteCredentialArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteCredential)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteCredentialArgs) ToGetWindowsFunctionAppSiteCredentialOutput() GetWindowsFunctionAppSiteCredentialOutput {
-	return i.ToGetWindowsFunctionAppSiteCredentialOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteCredentialArgs) ToGetWindowsFunctionAppSiteCredentialOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteCredentialOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteCredentialOutput)
-}
-
-// GetWindowsFunctionAppSiteCredentialArrayInput is an input type that accepts GetWindowsFunctionAppSiteCredentialArray and GetWindowsFunctionAppSiteCredentialArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppSiteCredentialArrayInput` via:
-//
-//	GetWindowsFunctionAppSiteCredentialArray{ GetWindowsFunctionAppSiteCredentialArgs{...} }
-type GetWindowsFunctionAppSiteCredentialArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppSiteCredentialArrayOutput() GetWindowsFunctionAppSiteCredentialArrayOutput
-	ToGetWindowsFunctionAppSiteCredentialArrayOutputWithContext(context.Context) GetWindowsFunctionAppSiteCredentialArrayOutput
-}
-
-type GetWindowsFunctionAppSiteCredentialArray []GetWindowsFunctionAppSiteCredentialInput
-
-func (GetWindowsFunctionAppSiteCredentialArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteCredential)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppSiteCredentialArray) ToGetWindowsFunctionAppSiteCredentialArrayOutput() GetWindowsFunctionAppSiteCredentialArrayOutput {
-	return i.ToGetWindowsFunctionAppSiteCredentialArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppSiteCredentialArray) ToGetWindowsFunctionAppSiteCredentialArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteCredentialArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppSiteCredentialArrayOutput)
-}
-
-type GetWindowsFunctionAppSiteCredentialOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteCredentialOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppSiteCredential)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteCredentialOutput) ToGetWindowsFunctionAppSiteCredentialOutput() GetWindowsFunctionAppSiteCredentialOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteCredentialOutput) ToGetWindowsFunctionAppSiteCredentialOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteCredentialOutput {
-	return o
-}
-
-// The name of this Windows Function App.
-func (o GetWindowsFunctionAppSiteCredentialOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteCredential) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// The Site Credentials Password used for publishing.
-func (o GetWindowsFunctionAppSiteCredentialOutput) Password() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppSiteCredential) string { return v.Password }).(pulumi.StringOutput)
-}
-
-type GetWindowsFunctionAppSiteCredentialArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppSiteCredentialArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppSiteCredential)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppSiteCredentialArrayOutput) ToGetWindowsFunctionAppSiteCredentialArrayOutput() GetWindowsFunctionAppSiteCredentialArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteCredentialArrayOutput) ToGetWindowsFunctionAppSiteCredentialArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppSiteCredentialArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppSiteCredentialArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppSiteCredentialOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppSiteCredential {
-		return vs[0].([]GetWindowsFunctionAppSiteCredential)[vs[1].(int)]
-	}).(GetWindowsFunctionAppSiteCredentialOutput)
-}
-
-type GetWindowsFunctionAppStickySetting struct {
-	// A list of `appSetting` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
-	AppSettingNames []string `pulumi:"appSettingNames"`
-	// A list of `connectionString` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
-	ConnectionStringNames []string `pulumi:"connectionStringNames"`
-}
-
-// GetWindowsFunctionAppStickySettingInput is an input type that accepts GetWindowsFunctionAppStickySettingArgs and GetWindowsFunctionAppStickySettingOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppStickySettingInput` via:
-//
-//	GetWindowsFunctionAppStickySettingArgs{...}
-type GetWindowsFunctionAppStickySettingInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppStickySettingOutput() GetWindowsFunctionAppStickySettingOutput
-	ToGetWindowsFunctionAppStickySettingOutputWithContext(context.Context) GetWindowsFunctionAppStickySettingOutput
-}
-
-type GetWindowsFunctionAppStickySettingArgs struct {
-	// A list of `appSetting` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
-	AppSettingNames pulumi.StringArrayInput `pulumi:"appSettingNames"`
-	// A list of `connectionString` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
-	ConnectionStringNames pulumi.StringArrayInput `pulumi:"connectionStringNames"`
-}
-
-func (GetWindowsFunctionAppStickySettingArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppStickySetting)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppStickySettingArgs) ToGetWindowsFunctionAppStickySettingOutput() GetWindowsFunctionAppStickySettingOutput {
-	return i.ToGetWindowsFunctionAppStickySettingOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppStickySettingArgs) ToGetWindowsFunctionAppStickySettingOutputWithContext(ctx context.Context) GetWindowsFunctionAppStickySettingOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppStickySettingOutput)
-}
-
-// GetWindowsFunctionAppStickySettingArrayInput is an input type that accepts GetWindowsFunctionAppStickySettingArray and GetWindowsFunctionAppStickySettingArrayOutput values.
-// You can construct a concrete instance of `GetWindowsFunctionAppStickySettingArrayInput` via:
-//
-//	GetWindowsFunctionAppStickySettingArray{ GetWindowsFunctionAppStickySettingArgs{...} }
-type GetWindowsFunctionAppStickySettingArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsFunctionAppStickySettingArrayOutput() GetWindowsFunctionAppStickySettingArrayOutput
-	ToGetWindowsFunctionAppStickySettingArrayOutputWithContext(context.Context) GetWindowsFunctionAppStickySettingArrayOutput
-}
-
-type GetWindowsFunctionAppStickySettingArray []GetWindowsFunctionAppStickySettingInput
-
-func (GetWindowsFunctionAppStickySettingArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppStickySetting)(nil)).Elem()
-}
-
-func (i GetWindowsFunctionAppStickySettingArray) ToGetWindowsFunctionAppStickySettingArrayOutput() GetWindowsFunctionAppStickySettingArrayOutput {
-	return i.ToGetWindowsFunctionAppStickySettingArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsFunctionAppStickySettingArray) ToGetWindowsFunctionAppStickySettingArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppStickySettingArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsFunctionAppStickySettingArrayOutput)
-}
-
-type GetWindowsFunctionAppStickySettingOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppStickySettingOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsFunctionAppStickySetting)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppStickySettingOutput) ToGetWindowsFunctionAppStickySettingOutput() GetWindowsFunctionAppStickySettingOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppStickySettingOutput) ToGetWindowsFunctionAppStickySettingOutputWithContext(ctx context.Context) GetWindowsFunctionAppStickySettingOutput {
-	return o
-}
-
-// A list of `appSetting` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
-func (o GetWindowsFunctionAppStickySettingOutput) AppSettingNames() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppStickySetting) []string { return v.AppSettingNames }).(pulumi.StringArrayOutput)
-}
-
-// A list of `connectionString` names that the Windows Function App will not swap between Slots when a swap operation is triggered.
-func (o GetWindowsFunctionAppStickySettingOutput) ConnectionStringNames() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsFunctionAppStickySetting) []string { return v.ConnectionStringNames }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsFunctionAppStickySettingArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsFunctionAppStickySettingArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsFunctionAppStickySetting)(nil)).Elem()
-}
-
-func (o GetWindowsFunctionAppStickySettingArrayOutput) ToGetWindowsFunctionAppStickySettingArrayOutput() GetWindowsFunctionAppStickySettingArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppStickySettingArrayOutput) ToGetWindowsFunctionAppStickySettingArrayOutputWithContext(ctx context.Context) GetWindowsFunctionAppStickySettingArrayOutput {
-	return o
-}
-
-func (o GetWindowsFunctionAppStickySettingArrayOutput) Index(i pulumi.IntInput) GetWindowsFunctionAppStickySettingOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsFunctionAppStickySetting {
-		return vs[0].([]GetWindowsFunctionAppStickySetting)[vs[1].(int)]
-	}).(GetWindowsFunctionAppStickySettingOutput)
-}
-
-type GetWindowsWebAppAuthSetting struct {
-	// A `activeDirectory` block as defined above.
-	ActiveDirectories []GetWindowsWebAppAuthSettingActiveDirectory `pulumi:"activeDirectories"`
-	// A `additionalLoginParameters` block as defined above.
-	AdditionalLoginParameters map[string]string `pulumi:"additionalLoginParameters"`
-	// External URLs that can be redirected to as part of logging in or logging out of the app.
-	AllowedExternalRedirectUrls []string `pulumi:"allowedExternalRedirectUrls"`
-	// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
-	DefaultProvider string `pulumi:"defaultProvider"`
-	// Is the Backup enabled?
-	Enabled bool `pulumi:"enabled"`
-	// A `facebook` block as defined below.
-	Facebooks []GetWindowsWebAppAuthSettingFacebook `pulumi:"facebooks"`
-	// A `github` block as defined below.
-	Githubs []GetWindowsWebAppAuthSettingGithub `pulumi:"githubs"`
-	// A `google` block as defined below.
-	Googles []GetWindowsWebAppAuthSettingGoogle `pulumi:"googles"`
-	// The OpenID Connect Issuer URI that represents the entity which issues access tokens for this Windows Web App.
-	Issuer string `pulumi:"issuer"`
-	// A `microsoft` block as defined below.
-	Microsofts []GetWindowsWebAppAuthSettingMicrosoft `pulumi:"microsofts"`
-	// The Runtime Version of the Authentication and Authorisation feature of this App.
-	RuntimeVersion string `pulumi:"runtimeVersion"`
-	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
-	TokenRefreshExtensionHours float64 `pulumi:"tokenRefreshExtensionHours"`
-	// Is the Token Store configuration Enabled.
-	TokenStoreEnabled bool `pulumi:"tokenStoreEnabled"`
-	// A `twitter` block as defined below.
-	Twitters []GetWindowsWebAppAuthSettingTwitter `pulumi:"twitters"`
-	// The action to take when an unauthenticated client attempts to access the app.
-	UnauthenticatedClientAction string `pulumi:"unauthenticatedClientAction"`
-}
-
-// GetWindowsWebAppAuthSettingInput is an input type that accepts GetWindowsWebAppAuthSettingArgs and GetWindowsWebAppAuthSettingOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingInput` via:
-//
-//	GetWindowsWebAppAuthSettingArgs{...}
-type GetWindowsWebAppAuthSettingInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingOutput() GetWindowsWebAppAuthSettingOutput
-	ToGetWindowsWebAppAuthSettingOutputWithContext(context.Context) GetWindowsWebAppAuthSettingOutput
-}
-
-type GetWindowsWebAppAuthSettingArgs struct {
-	// A `activeDirectory` block as defined above.
-	ActiveDirectories GetWindowsWebAppAuthSettingActiveDirectoryArrayInput `pulumi:"activeDirectories"`
-	// A `additionalLoginParameters` block as defined above.
-	AdditionalLoginParameters pulumi.StringMapInput `pulumi:"additionalLoginParameters"`
-	// External URLs that can be redirected to as part of logging in or logging out of the app.
-	AllowedExternalRedirectUrls pulumi.StringArrayInput `pulumi:"allowedExternalRedirectUrls"`
-	// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
-	DefaultProvider pulumi.StringInput `pulumi:"defaultProvider"`
-	// Is the Backup enabled?
-	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// A `facebook` block as defined below.
-	Facebooks GetWindowsWebAppAuthSettingFacebookArrayInput `pulumi:"facebooks"`
-	// A `github` block as defined below.
-	Githubs GetWindowsWebAppAuthSettingGithubArrayInput `pulumi:"githubs"`
-	// A `google` block as defined below.
-	Googles GetWindowsWebAppAuthSettingGoogleArrayInput `pulumi:"googles"`
-	// The OpenID Connect Issuer URI that represents the entity which issues access tokens for this Windows Web App.
-	Issuer pulumi.StringInput `pulumi:"issuer"`
-	// A `microsoft` block as defined below.
-	Microsofts GetWindowsWebAppAuthSettingMicrosoftArrayInput `pulumi:"microsofts"`
-	// The Runtime Version of the Authentication and Authorisation feature of this App.
-	RuntimeVersion pulumi.StringInput `pulumi:"runtimeVersion"`
-	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
-	TokenRefreshExtensionHours pulumi.Float64Input `pulumi:"tokenRefreshExtensionHours"`
-	// Is the Token Store configuration Enabled.
-	TokenStoreEnabled pulumi.BoolInput `pulumi:"tokenStoreEnabled"`
-	// A `twitter` block as defined below.
-	Twitters GetWindowsWebAppAuthSettingTwitterArrayInput `pulumi:"twitters"`
-	// The action to take when an unauthenticated client attempts to access the app.
-	UnauthenticatedClientAction pulumi.StringInput `pulumi:"unauthenticatedClientAction"`
-}
-
-func (GetWindowsWebAppAuthSettingArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSetting)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingArgs) ToGetWindowsWebAppAuthSettingOutput() GetWindowsWebAppAuthSettingOutput {
-	return i.ToGetWindowsWebAppAuthSettingOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingArgs) ToGetWindowsWebAppAuthSettingOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingOutput)
-}
-
-// GetWindowsWebAppAuthSettingArrayInput is an input type that accepts GetWindowsWebAppAuthSettingArray and GetWindowsWebAppAuthSettingArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingArray{ GetWindowsWebAppAuthSettingArgs{...} }
-type GetWindowsWebAppAuthSettingArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingArrayOutput() GetWindowsWebAppAuthSettingArrayOutput
-	ToGetWindowsWebAppAuthSettingArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingArray []GetWindowsWebAppAuthSettingInput
-
-func (GetWindowsWebAppAuthSettingArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSetting)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingArray) ToGetWindowsWebAppAuthSettingArrayOutput() GetWindowsWebAppAuthSettingArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingArray) ToGetWindowsWebAppAuthSettingArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSetting)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingOutput) ToGetWindowsWebAppAuthSettingOutput() GetWindowsWebAppAuthSettingOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingOutput) ToGetWindowsWebAppAuthSettingOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingOutput {
-	return o
-}
-
-// A `activeDirectory` block as defined above.
-func (o GetWindowsWebAppAuthSettingOutput) ActiveDirectories() GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingActiveDirectory {
-		return v.ActiveDirectories
-	}).(GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput)
-}
-
-// A `additionalLoginParameters` block as defined above.
-func (o GetWindowsWebAppAuthSettingOutput) AdditionalLoginParameters() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) map[string]string { return v.AdditionalLoginParameters }).(pulumi.StringMapOutput)
-}
-
-// External URLs that can be redirected to as part of logging in or logging out of the app.
-func (o GetWindowsWebAppAuthSettingOutput) AllowedExternalRedirectUrls() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []string { return v.AllowedExternalRedirectUrls }).(pulumi.StringArrayOutput)
-}
-
-// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
-func (o GetWindowsWebAppAuthSettingOutput) DefaultProvider() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) string { return v.DefaultProvider }).(pulumi.StringOutput)
-}
-
-// Is the Backup enabled?
-func (o GetWindowsWebAppAuthSettingOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-// A `facebook` block as defined below.
-func (o GetWindowsWebAppAuthSettingOutput) Facebooks() GetWindowsWebAppAuthSettingFacebookArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingFacebook { return v.Facebooks }).(GetWindowsWebAppAuthSettingFacebookArrayOutput)
-}
-
-// A `github` block as defined below.
-func (o GetWindowsWebAppAuthSettingOutput) Githubs() GetWindowsWebAppAuthSettingGithubArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingGithub { return v.Githubs }).(GetWindowsWebAppAuthSettingGithubArrayOutput)
-}
-
-// A `google` block as defined below.
-func (o GetWindowsWebAppAuthSettingOutput) Googles() GetWindowsWebAppAuthSettingGoogleArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingGoogle { return v.Googles }).(GetWindowsWebAppAuthSettingGoogleArrayOutput)
-}
-
-// The OpenID Connect Issuer URI that represents the entity which issues access tokens for this Windows Web App.
-func (o GetWindowsWebAppAuthSettingOutput) Issuer() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) string { return v.Issuer }).(pulumi.StringOutput)
-}
-
-// A `microsoft` block as defined below.
-func (o GetWindowsWebAppAuthSettingOutput) Microsofts() GetWindowsWebAppAuthSettingMicrosoftArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingMicrosoft { return v.Microsofts }).(GetWindowsWebAppAuthSettingMicrosoftArrayOutput)
-}
-
-// The Runtime Version of the Authentication and Authorisation feature of this App.
-func (o GetWindowsWebAppAuthSettingOutput) RuntimeVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) string { return v.RuntimeVersion }).(pulumi.StringOutput)
-}
-
-// The number of hours after session token expiration that a session token can be used to call the token refresh API.
-func (o GetWindowsWebAppAuthSettingOutput) TokenRefreshExtensionHours() pulumi.Float64Output {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) float64 { return v.TokenRefreshExtensionHours }).(pulumi.Float64Output)
-}
-
-// Is the Token Store configuration Enabled.
-func (o GetWindowsWebAppAuthSettingOutput) TokenStoreEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) bool { return v.TokenStoreEnabled }).(pulumi.BoolOutput)
-}
-
-// A `twitter` block as defined below.
-func (o GetWindowsWebAppAuthSettingOutput) Twitters() GetWindowsWebAppAuthSettingTwitterArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) []GetWindowsWebAppAuthSettingTwitter { return v.Twitters }).(GetWindowsWebAppAuthSettingTwitterArrayOutput)
-}
-
-// The action to take when an unauthenticated client attempts to access the app.
-func (o GetWindowsWebAppAuthSettingOutput) UnauthenticatedClientAction() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSetting) string { return v.UnauthenticatedClientAction }).(pulumi.StringOutput)
-}
-
-type GetWindowsWebAppAuthSettingArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSetting)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingArrayOutput) ToGetWindowsWebAppAuthSettingArrayOutput() GetWindowsWebAppAuthSettingArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingArrayOutput) ToGetWindowsWebAppAuthSettingArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSetting {
-		return vs[0].([]GetWindowsWebAppAuthSetting)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingOutput)
-}
-
-type GetWindowsWebAppAuthSettingActiveDirectory struct {
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences []string `pulumi:"allowedAudiences"`
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The OAuth 2.0 client secret used by the app for authentication.
-	ClientSecret string `pulumi:"clientSecret"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-}
-
-// GetWindowsWebAppAuthSettingActiveDirectoryInput is an input type that accepts GetWindowsWebAppAuthSettingActiveDirectoryArgs and GetWindowsWebAppAuthSettingActiveDirectoryOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingActiveDirectoryInput` via:
-//
-//	GetWindowsWebAppAuthSettingActiveDirectoryArgs{...}
-type GetWindowsWebAppAuthSettingActiveDirectoryInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingActiveDirectoryOutput() GetWindowsWebAppAuthSettingActiveDirectoryOutput
-	ToGetWindowsWebAppAuthSettingActiveDirectoryOutputWithContext(context.Context) GetWindowsWebAppAuthSettingActiveDirectoryOutput
-}
-
-type GetWindowsWebAppAuthSettingActiveDirectoryArgs struct {
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The OAuth 2.0 client secret used by the app for authentication.
-	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-}
-
-func (GetWindowsWebAppAuthSettingActiveDirectoryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingActiveDirectory)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingActiveDirectoryArgs) ToGetWindowsWebAppAuthSettingActiveDirectoryOutput() GetWindowsWebAppAuthSettingActiveDirectoryOutput {
-	return i.ToGetWindowsWebAppAuthSettingActiveDirectoryOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingActiveDirectoryArgs) ToGetWindowsWebAppAuthSettingActiveDirectoryOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingActiveDirectoryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingActiveDirectoryOutput)
-}
-
-// GetWindowsWebAppAuthSettingActiveDirectoryArrayInput is an input type that accepts GetWindowsWebAppAuthSettingActiveDirectoryArray and GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingActiveDirectoryArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingActiveDirectoryArray{ GetWindowsWebAppAuthSettingActiveDirectoryArgs{...} }
-type GetWindowsWebAppAuthSettingActiveDirectoryArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutput() GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput
-	ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingActiveDirectoryArray []GetWindowsWebAppAuthSettingActiveDirectoryInput
-
-func (GetWindowsWebAppAuthSettingActiveDirectoryArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingActiveDirectory)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingActiveDirectoryArray) ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutput() GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingActiveDirectoryArray) ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingActiveDirectoryOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingActiveDirectoryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingActiveDirectory)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) ToGetWindowsWebAppAuthSettingActiveDirectoryOutput() GetWindowsWebAppAuthSettingActiveDirectoryOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) ToGetWindowsWebAppAuthSettingActiveDirectoryOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingActiveDirectoryOutput {
-	return o
-}
-
-// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) AllowedAudiences() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingActiveDirectory) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
-}
-
-// The OAuth 2.0 client ID used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingActiveDirectory) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) ClientSecret() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingActiveDirectory) string { return v.ClientSecret }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingActiveDirectoryOutput) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingActiveDirectory) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-type GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingActiveDirectory)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput) ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutput() GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput) ToGetWindowsWebAppAuthSettingActiveDirectoryArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingActiveDirectoryOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingActiveDirectory {
-		return vs[0].([]GetWindowsWebAppAuthSettingActiveDirectory)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingActiveDirectoryOutput)
-}
-
-type GetWindowsWebAppAuthSettingFacebook struct {
-	// The App ID of the Facebook app used for login.
-	AppId string `pulumi:"appId"`
-	// The App Secret of the Facebook app used for Facebook login.
-	AppSecret string `pulumi:"appSecret"`
-	// The app setting name that contains the `appSecret` value used for Facebook login.
-	AppSecretSettingName string `pulumi:"appSecretSettingName"`
-	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-	OauthScopes []string `pulumi:"oauthScopes"`
-}
-
-// GetWindowsWebAppAuthSettingFacebookInput is an input type that accepts GetWindowsWebAppAuthSettingFacebookArgs and GetWindowsWebAppAuthSettingFacebookOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingFacebookInput` via:
-//
-//	GetWindowsWebAppAuthSettingFacebookArgs{...}
-type GetWindowsWebAppAuthSettingFacebookInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingFacebookOutput() GetWindowsWebAppAuthSettingFacebookOutput
-	ToGetWindowsWebAppAuthSettingFacebookOutputWithContext(context.Context) GetWindowsWebAppAuthSettingFacebookOutput
-}
-
-type GetWindowsWebAppAuthSettingFacebookArgs struct {
-	// The App ID of the Facebook app used for login.
-	AppId pulumi.StringInput `pulumi:"appId"`
-	// The App Secret of the Facebook app used for Facebook login.
-	AppSecret pulumi.StringInput `pulumi:"appSecret"`
-	// The app setting name that contains the `appSecret` value used for Facebook login.
-	AppSecretSettingName pulumi.StringInput `pulumi:"appSecretSettingName"`
-	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
-}
-
-func (GetWindowsWebAppAuthSettingFacebookArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingFacebook)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingFacebookArgs) ToGetWindowsWebAppAuthSettingFacebookOutput() GetWindowsWebAppAuthSettingFacebookOutput {
-	return i.ToGetWindowsWebAppAuthSettingFacebookOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingFacebookArgs) ToGetWindowsWebAppAuthSettingFacebookOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingFacebookOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingFacebookOutput)
-}
-
-// GetWindowsWebAppAuthSettingFacebookArrayInput is an input type that accepts GetWindowsWebAppAuthSettingFacebookArray and GetWindowsWebAppAuthSettingFacebookArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingFacebookArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingFacebookArray{ GetWindowsWebAppAuthSettingFacebookArgs{...} }
-type GetWindowsWebAppAuthSettingFacebookArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingFacebookArrayOutput() GetWindowsWebAppAuthSettingFacebookArrayOutput
-	ToGetWindowsWebAppAuthSettingFacebookArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingFacebookArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingFacebookArray []GetWindowsWebAppAuthSettingFacebookInput
-
-func (GetWindowsWebAppAuthSettingFacebookArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingFacebook)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingFacebookArray) ToGetWindowsWebAppAuthSettingFacebookArrayOutput() GetWindowsWebAppAuthSettingFacebookArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingFacebookArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingFacebookArray) ToGetWindowsWebAppAuthSettingFacebookArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingFacebookArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingFacebookArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingFacebookOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingFacebookOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingFacebook)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingFacebookOutput) ToGetWindowsWebAppAuthSettingFacebookOutput() GetWindowsWebAppAuthSettingFacebookOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingFacebookOutput) ToGetWindowsWebAppAuthSettingFacebookOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingFacebookOutput {
-	return o
-}
-
-// The App ID of the Facebook app used for login.
-func (o GetWindowsWebAppAuthSettingFacebookOutput) AppId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingFacebook) string { return v.AppId }).(pulumi.StringOutput)
-}
-
-// The App Secret of the Facebook app used for Facebook login.
-func (o GetWindowsWebAppAuthSettingFacebookOutput) AppSecret() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingFacebook) string { return v.AppSecret }).(pulumi.StringOutput)
-}
-
-// The app setting name that contains the `appSecret` value used for Facebook login.
-func (o GetWindowsWebAppAuthSettingFacebookOutput) AppSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingFacebook) string { return v.AppSecretSettingName }).(pulumi.StringOutput)
-}
-
-// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-func (o GetWindowsWebAppAuthSettingFacebookOutput) OauthScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingFacebook) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingFacebookArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingFacebookArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingFacebook)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingFacebookArrayOutput) ToGetWindowsWebAppAuthSettingFacebookArrayOutput() GetWindowsWebAppAuthSettingFacebookArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingFacebookArrayOutput) ToGetWindowsWebAppAuthSettingFacebookArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingFacebookArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingFacebookArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingFacebookOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingFacebook {
-		return vs[0].([]GetWindowsWebAppAuthSettingFacebook)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingFacebookOutput)
-}
-
-type GetWindowsWebAppAuthSettingGithub struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The OAuth 2.0 client secret used by the app for authentication.
-	ClientSecret string `pulumi:"clientSecret"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-	OauthScopes []string `pulumi:"oauthScopes"`
-}
-
-// GetWindowsWebAppAuthSettingGithubInput is an input type that accepts GetWindowsWebAppAuthSettingGithubArgs and GetWindowsWebAppAuthSettingGithubOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingGithubInput` via:
-//
-//	GetWindowsWebAppAuthSettingGithubArgs{...}
-type GetWindowsWebAppAuthSettingGithubInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingGithubOutput() GetWindowsWebAppAuthSettingGithubOutput
-	ToGetWindowsWebAppAuthSettingGithubOutputWithContext(context.Context) GetWindowsWebAppAuthSettingGithubOutput
-}
-
-type GetWindowsWebAppAuthSettingGithubArgs struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The OAuth 2.0 client secret used by the app for authentication.
-	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
-}
-
-func (GetWindowsWebAppAuthSettingGithubArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingGithub)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingGithubArgs) ToGetWindowsWebAppAuthSettingGithubOutput() GetWindowsWebAppAuthSettingGithubOutput {
-	return i.ToGetWindowsWebAppAuthSettingGithubOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingGithubArgs) ToGetWindowsWebAppAuthSettingGithubOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGithubOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingGithubOutput)
-}
-
-// GetWindowsWebAppAuthSettingGithubArrayInput is an input type that accepts GetWindowsWebAppAuthSettingGithubArray and GetWindowsWebAppAuthSettingGithubArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingGithubArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingGithubArray{ GetWindowsWebAppAuthSettingGithubArgs{...} }
-type GetWindowsWebAppAuthSettingGithubArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingGithubArrayOutput() GetWindowsWebAppAuthSettingGithubArrayOutput
-	ToGetWindowsWebAppAuthSettingGithubArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingGithubArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingGithubArray []GetWindowsWebAppAuthSettingGithubInput
-
-func (GetWindowsWebAppAuthSettingGithubArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingGithub)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingGithubArray) ToGetWindowsWebAppAuthSettingGithubArrayOutput() GetWindowsWebAppAuthSettingGithubArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingGithubArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingGithubArray) ToGetWindowsWebAppAuthSettingGithubArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGithubArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingGithubArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingGithubOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingGithubOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingGithub)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingGithubOutput) ToGetWindowsWebAppAuthSettingGithubOutput() GetWindowsWebAppAuthSettingGithubOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingGithubOutput) ToGetWindowsWebAppAuthSettingGithubOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGithubOutput {
-	return o
-}
-
-// The OAuth 2.0 client ID used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingGithubOutput) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGithub) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingGithubOutput) ClientSecret() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGithub) string { return v.ClientSecret }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingGithubOutput) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGithub) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-func (o GetWindowsWebAppAuthSettingGithubOutput) OauthScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGithub) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingGithubArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingGithubArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingGithub)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingGithubArrayOutput) ToGetWindowsWebAppAuthSettingGithubArrayOutput() GetWindowsWebAppAuthSettingGithubArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingGithubArrayOutput) ToGetWindowsWebAppAuthSettingGithubArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGithubArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingGithubArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingGithubOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingGithub {
-		return vs[0].([]GetWindowsWebAppAuthSettingGithub)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingGithubOutput)
-}
-
-type GetWindowsWebAppAuthSettingGoogle struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The OAuth 2.0 client secret used by the app for authentication.
-	ClientSecret string `pulumi:"clientSecret"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-	OauthScopes []string `pulumi:"oauthScopes"`
-}
-
-// GetWindowsWebAppAuthSettingGoogleInput is an input type that accepts GetWindowsWebAppAuthSettingGoogleArgs and GetWindowsWebAppAuthSettingGoogleOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingGoogleInput` via:
-//
-//	GetWindowsWebAppAuthSettingGoogleArgs{...}
-type GetWindowsWebAppAuthSettingGoogleInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingGoogleOutput() GetWindowsWebAppAuthSettingGoogleOutput
-	ToGetWindowsWebAppAuthSettingGoogleOutputWithContext(context.Context) GetWindowsWebAppAuthSettingGoogleOutput
-}
-
-type GetWindowsWebAppAuthSettingGoogleArgs struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The OAuth 2.0 client secret used by the app for authentication.
-	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
-}
-
-func (GetWindowsWebAppAuthSettingGoogleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingGoogle)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingGoogleArgs) ToGetWindowsWebAppAuthSettingGoogleOutput() GetWindowsWebAppAuthSettingGoogleOutput {
-	return i.ToGetWindowsWebAppAuthSettingGoogleOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingGoogleArgs) ToGetWindowsWebAppAuthSettingGoogleOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGoogleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingGoogleOutput)
-}
-
-// GetWindowsWebAppAuthSettingGoogleArrayInput is an input type that accepts GetWindowsWebAppAuthSettingGoogleArray and GetWindowsWebAppAuthSettingGoogleArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingGoogleArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingGoogleArray{ GetWindowsWebAppAuthSettingGoogleArgs{...} }
-type GetWindowsWebAppAuthSettingGoogleArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingGoogleArrayOutput() GetWindowsWebAppAuthSettingGoogleArrayOutput
-	ToGetWindowsWebAppAuthSettingGoogleArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingGoogleArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingGoogleArray []GetWindowsWebAppAuthSettingGoogleInput
-
-func (GetWindowsWebAppAuthSettingGoogleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingGoogle)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingGoogleArray) ToGetWindowsWebAppAuthSettingGoogleArrayOutput() GetWindowsWebAppAuthSettingGoogleArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingGoogleArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingGoogleArray) ToGetWindowsWebAppAuthSettingGoogleArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGoogleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingGoogleArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingGoogleOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingGoogleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingGoogle)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingGoogleOutput) ToGetWindowsWebAppAuthSettingGoogleOutput() GetWindowsWebAppAuthSettingGoogleOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingGoogleOutput) ToGetWindowsWebAppAuthSettingGoogleOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGoogleOutput {
-	return o
-}
-
-// The OAuth 2.0 client ID used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingGoogleOutput) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGoogle) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingGoogleOutput) ClientSecret() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGoogle) string { return v.ClientSecret }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingGoogleOutput) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGoogle) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-func (o GetWindowsWebAppAuthSettingGoogleOutput) OauthScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingGoogle) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingGoogleArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingGoogleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingGoogle)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingGoogleArrayOutput) ToGetWindowsWebAppAuthSettingGoogleArrayOutput() GetWindowsWebAppAuthSettingGoogleArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingGoogleArrayOutput) ToGetWindowsWebAppAuthSettingGoogleArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingGoogleArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingGoogleArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingGoogleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingGoogle {
-		return vs[0].([]GetWindowsWebAppAuthSettingGoogle)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingGoogleOutput)
-}
-
-type GetWindowsWebAppAuthSettingMicrosoft struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The OAuth 2.0 client secret used by the app for authentication.
-	ClientSecret string `pulumi:"clientSecret"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-	OauthScopes []string `pulumi:"oauthScopes"`
-}
-
-// GetWindowsWebAppAuthSettingMicrosoftInput is an input type that accepts GetWindowsWebAppAuthSettingMicrosoftArgs and GetWindowsWebAppAuthSettingMicrosoftOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingMicrosoftInput` via:
-//
-//	GetWindowsWebAppAuthSettingMicrosoftArgs{...}
-type GetWindowsWebAppAuthSettingMicrosoftInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingMicrosoftOutput() GetWindowsWebAppAuthSettingMicrosoftOutput
-	ToGetWindowsWebAppAuthSettingMicrosoftOutputWithContext(context.Context) GetWindowsWebAppAuthSettingMicrosoftOutput
-}
-
-type GetWindowsWebAppAuthSettingMicrosoftArgs struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The OAuth 2.0 client secret used by the app for authentication.
-	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-	OauthScopes pulumi.StringArrayInput `pulumi:"oauthScopes"`
-}
-
-func (GetWindowsWebAppAuthSettingMicrosoftArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingMicrosoft)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingMicrosoftArgs) ToGetWindowsWebAppAuthSettingMicrosoftOutput() GetWindowsWebAppAuthSettingMicrosoftOutput {
-	return i.ToGetWindowsWebAppAuthSettingMicrosoftOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingMicrosoftArgs) ToGetWindowsWebAppAuthSettingMicrosoftOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingMicrosoftOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingMicrosoftOutput)
-}
-
-// GetWindowsWebAppAuthSettingMicrosoftArrayInput is an input type that accepts GetWindowsWebAppAuthSettingMicrosoftArray and GetWindowsWebAppAuthSettingMicrosoftArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingMicrosoftArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingMicrosoftArray{ GetWindowsWebAppAuthSettingMicrosoftArgs{...} }
-type GetWindowsWebAppAuthSettingMicrosoftArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingMicrosoftArrayOutput() GetWindowsWebAppAuthSettingMicrosoftArrayOutput
-	ToGetWindowsWebAppAuthSettingMicrosoftArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingMicrosoftArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingMicrosoftArray []GetWindowsWebAppAuthSettingMicrosoftInput
-
-func (GetWindowsWebAppAuthSettingMicrosoftArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingMicrosoft)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingMicrosoftArray) ToGetWindowsWebAppAuthSettingMicrosoftArrayOutput() GetWindowsWebAppAuthSettingMicrosoftArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingMicrosoftArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingMicrosoftArray) ToGetWindowsWebAppAuthSettingMicrosoftArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingMicrosoftArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingMicrosoftArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingMicrosoftOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingMicrosoftOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingMicrosoft)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingMicrosoftOutput) ToGetWindowsWebAppAuthSettingMicrosoftOutput() GetWindowsWebAppAuthSettingMicrosoftOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingMicrosoftOutput) ToGetWindowsWebAppAuthSettingMicrosoftOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingMicrosoftOutput {
-	return o
-}
-
-// The OAuth 2.0 client ID used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingMicrosoftOutput) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingMicrosoft) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingMicrosoftOutput) ClientSecret() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingMicrosoft) string { return v.ClientSecret }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingMicrosoftOutput) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingMicrosoft) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-func (o GetWindowsWebAppAuthSettingMicrosoftOutput) OauthScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingMicrosoft) []string { return v.OauthScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingMicrosoftArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingMicrosoftArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingMicrosoft)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingMicrosoftArrayOutput) ToGetWindowsWebAppAuthSettingMicrosoftArrayOutput() GetWindowsWebAppAuthSettingMicrosoftArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingMicrosoftArrayOutput) ToGetWindowsWebAppAuthSettingMicrosoftArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingMicrosoftArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingMicrosoftArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingMicrosoftOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingMicrosoft {
-		return vs[0].([]GetWindowsWebAppAuthSettingMicrosoft)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingMicrosoftOutput)
-}
-
-type GetWindowsWebAppAuthSettingTwitter struct {
-	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-	ConsumerKey string `pulumi:"consumerKey"`
-	// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-	ConsumerSecret string `pulumi:"consumerSecret"`
-	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-	ConsumerSecretSettingName string `pulumi:"consumerSecretSettingName"`
-}
-
-// GetWindowsWebAppAuthSettingTwitterInput is an input type that accepts GetWindowsWebAppAuthSettingTwitterArgs and GetWindowsWebAppAuthSettingTwitterOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingTwitterInput` via:
-//
-//	GetWindowsWebAppAuthSettingTwitterArgs{...}
-type GetWindowsWebAppAuthSettingTwitterInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingTwitterOutput() GetWindowsWebAppAuthSettingTwitterOutput
-	ToGetWindowsWebAppAuthSettingTwitterOutputWithContext(context.Context) GetWindowsWebAppAuthSettingTwitterOutput
-}
-
-type GetWindowsWebAppAuthSettingTwitterArgs struct {
-	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-	ConsumerKey pulumi.StringInput `pulumi:"consumerKey"`
-	// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-	ConsumerSecret pulumi.StringInput `pulumi:"consumerSecret"`
-	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-	ConsumerSecretSettingName pulumi.StringInput `pulumi:"consumerSecretSettingName"`
-}
-
-func (GetWindowsWebAppAuthSettingTwitterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingTwitter)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingTwitterArgs) ToGetWindowsWebAppAuthSettingTwitterOutput() GetWindowsWebAppAuthSettingTwitterOutput {
-	return i.ToGetWindowsWebAppAuthSettingTwitterOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingTwitterArgs) ToGetWindowsWebAppAuthSettingTwitterOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingTwitterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingTwitterOutput)
-}
-
-// GetWindowsWebAppAuthSettingTwitterArrayInput is an input type that accepts GetWindowsWebAppAuthSettingTwitterArray and GetWindowsWebAppAuthSettingTwitterArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingTwitterArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingTwitterArray{ GetWindowsWebAppAuthSettingTwitterArgs{...} }
-type GetWindowsWebAppAuthSettingTwitterArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingTwitterArrayOutput() GetWindowsWebAppAuthSettingTwitterArrayOutput
-	ToGetWindowsWebAppAuthSettingTwitterArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingTwitterArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingTwitterArray []GetWindowsWebAppAuthSettingTwitterInput
-
-func (GetWindowsWebAppAuthSettingTwitterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingTwitter)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingTwitterArray) ToGetWindowsWebAppAuthSettingTwitterArrayOutput() GetWindowsWebAppAuthSettingTwitterArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingTwitterArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingTwitterArray) ToGetWindowsWebAppAuthSettingTwitterArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingTwitterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingTwitterArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingTwitterOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingTwitterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingTwitter)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingTwitterOutput) ToGetWindowsWebAppAuthSettingTwitterOutput() GetWindowsWebAppAuthSettingTwitterOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingTwitterOutput) ToGetWindowsWebAppAuthSettingTwitterOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingTwitterOutput {
-	return o
-}
-
-// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-func (o GetWindowsWebAppAuthSettingTwitterOutput) ConsumerKey() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingTwitter) string { return v.ConsumerKey }).(pulumi.StringOutput)
-}
-
-// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-func (o GetWindowsWebAppAuthSettingTwitterOutput) ConsumerSecret() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingTwitter) string { return v.ConsumerSecret }).(pulumi.StringOutput)
-}
-
-// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-func (o GetWindowsWebAppAuthSettingTwitterOutput) ConsumerSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingTwitter) string { return v.ConsumerSecretSettingName }).(pulumi.StringOutput)
-}
-
-type GetWindowsWebAppAuthSettingTwitterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingTwitterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingTwitter)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingTwitterArrayOutput) ToGetWindowsWebAppAuthSettingTwitterArrayOutput() GetWindowsWebAppAuthSettingTwitterArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingTwitterArrayOutput) ToGetWindowsWebAppAuthSettingTwitterArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingTwitterArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingTwitterArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingTwitterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingTwitter {
-		return vs[0].([]GetWindowsWebAppAuthSettingTwitter)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingTwitterOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2 struct {
-	// An `activeDirectoryV2` block as defined below.
-	ActiveDirectoryV2s []GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2 `pulumi:"activeDirectoryV2s"`
-	// An `appleV2` block as defined below.
-	AppleV2s []GetWindowsWebAppAuthSettingsV2AppleV2 `pulumi:"appleV2s"`
-	// Are the AuthV2 Settings enabled.
-	AuthEnabled bool `pulumi:"authEnabled"`
-	// An `azureStaticWebAppV2` block as defined below.
-	AzureStaticWebAppV2s []GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2 `pulumi:"azureStaticWebAppV2s"`
-	// The path to the App Auth settings.
-	ConfigFilePath string `pulumi:"configFilePath"`
-	// Zero or more `customOidcV2` blocks as defined below.
-	CustomOidcV2s []GetWindowsWebAppAuthSettingsV2CustomOidcV2 `pulumi:"customOidcV2s"`
-	// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
-	DefaultProvider string `pulumi:"defaultProvider"`
-	// The paths which should be excluded from the `unauthenticatedAction` when it is set to `RedirectToLoginPage`.
-	ExcludedPaths []string `pulumi:"excludedPaths"`
-	// A `facebookV2` block as defined below.
-	FacebookV2s []GetWindowsWebAppAuthSettingsV2FacebookV2 `pulumi:"facebookV2s"`
-	// The convention used to determine the url of the request made.
-	ForwardProxyConvention string `pulumi:"forwardProxyConvention"`
-	// The name of the custom header containing the host of the request.
-	ForwardProxyCustomHostHeaderName string `pulumi:"forwardProxyCustomHostHeaderName"`
-	// The name of the custom header containing the scheme of the request.
-	ForwardProxyCustomSchemeHeaderName string `pulumi:"forwardProxyCustomSchemeHeaderName"`
-	// A `githubV2` block as defined below.
-	GithubV2s []GetWindowsWebAppAuthSettingsV2GithubV2 `pulumi:"githubV2s"`
-	// A `googleV2` block as defined below.
-	GoogleV2s []GetWindowsWebAppAuthSettingsV2GoogleV2 `pulumi:"googleV2s"`
-	// The prefix that should precede all the authentication and authorisation paths.
-	HttpRouteApiPrefix string `pulumi:"httpRouteApiPrefix"`
-	// A `login` block as defined below.
-	Logins []GetWindowsWebAppAuthSettingsV2Login `pulumi:"logins"`
-	// A `microsoftV2` block as defined below.
-	MicrosoftV2s []GetWindowsWebAppAuthSettingsV2MicrosoftV2 `pulumi:"microsoftV2s"`
-	// Is the authentication flow used for all requests.
-	RequireAuthentication bool `pulumi:"requireAuthentication"`
-	// Is HTTPS required on connections?
-	RequireHttps bool `pulumi:"requireHttps"`
-	// The Runtime Version of the Authentication and Authorisation feature of this App.
-	RuntimeVersion string `pulumi:"runtimeVersion"`
-	// A `twitterV2` block as defined below.
-	TwitterV2s []GetWindowsWebAppAuthSettingsV2TwitterV2 `pulumi:"twitterV2s"`
-	// The action to take for requests made without authentication.
-	UnauthenticatedAction string `pulumi:"unauthenticatedAction"`
-}
-
-// GetWindowsWebAppAuthSettingsV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2Args and GetWindowsWebAppAuthSettingsV2Output values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2Input` via:
-//
-//	GetWindowsWebAppAuthSettingsV2Args{...}
-type GetWindowsWebAppAuthSettingsV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2Output() GetWindowsWebAppAuthSettingsV2Output
-	ToGetWindowsWebAppAuthSettingsV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2Output
-}
-
-type GetWindowsWebAppAuthSettingsV2Args struct {
-	// An `activeDirectoryV2` block as defined below.
-	ActiveDirectoryV2s GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayInput `pulumi:"activeDirectoryV2s"`
-	// An `appleV2` block as defined below.
-	AppleV2s GetWindowsWebAppAuthSettingsV2AppleV2ArrayInput `pulumi:"appleV2s"`
-	// Are the AuthV2 Settings enabled.
-	AuthEnabled pulumi.BoolInput `pulumi:"authEnabled"`
-	// An `azureStaticWebAppV2` block as defined below.
-	AzureStaticWebAppV2s GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayInput `pulumi:"azureStaticWebAppV2s"`
-	// The path to the App Auth settings.
-	ConfigFilePath pulumi.StringInput `pulumi:"configFilePath"`
-	// Zero or more `customOidcV2` blocks as defined below.
-	CustomOidcV2s GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayInput `pulumi:"customOidcV2s"`
-	// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
-	DefaultProvider pulumi.StringInput `pulumi:"defaultProvider"`
-	// The paths which should be excluded from the `unauthenticatedAction` when it is set to `RedirectToLoginPage`.
-	ExcludedPaths pulumi.StringArrayInput `pulumi:"excludedPaths"`
-	// A `facebookV2` block as defined below.
-	FacebookV2s GetWindowsWebAppAuthSettingsV2FacebookV2ArrayInput `pulumi:"facebookV2s"`
-	// The convention used to determine the url of the request made.
-	ForwardProxyConvention pulumi.StringInput `pulumi:"forwardProxyConvention"`
-	// The name of the custom header containing the host of the request.
-	ForwardProxyCustomHostHeaderName pulumi.StringInput `pulumi:"forwardProxyCustomHostHeaderName"`
-	// The name of the custom header containing the scheme of the request.
-	ForwardProxyCustomSchemeHeaderName pulumi.StringInput `pulumi:"forwardProxyCustomSchemeHeaderName"`
-	// A `githubV2` block as defined below.
-	GithubV2s GetWindowsWebAppAuthSettingsV2GithubV2ArrayInput `pulumi:"githubV2s"`
-	// A `googleV2` block as defined below.
-	GoogleV2s GetWindowsWebAppAuthSettingsV2GoogleV2ArrayInput `pulumi:"googleV2s"`
-	// The prefix that should precede all the authentication and authorisation paths.
-	HttpRouteApiPrefix pulumi.StringInput `pulumi:"httpRouteApiPrefix"`
-	// A `login` block as defined below.
-	Logins GetWindowsWebAppAuthSettingsV2LoginArrayInput `pulumi:"logins"`
-	// A `microsoftV2` block as defined below.
-	MicrosoftV2s GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayInput `pulumi:"microsoftV2s"`
-	// Is the authentication flow used for all requests.
-	RequireAuthentication pulumi.BoolInput `pulumi:"requireAuthentication"`
-	// Is HTTPS required on connections?
-	RequireHttps pulumi.BoolInput `pulumi:"requireHttps"`
-	// The Runtime Version of the Authentication and Authorisation feature of this App.
-	RuntimeVersion pulumi.StringInput `pulumi:"runtimeVersion"`
-	// A `twitterV2` block as defined below.
-	TwitterV2s GetWindowsWebAppAuthSettingsV2TwitterV2ArrayInput `pulumi:"twitterV2s"`
-	// The action to take for requests made without authentication.
-	UnauthenticatedAction pulumi.StringInput `pulumi:"unauthenticatedAction"`
-}
-
-func (GetWindowsWebAppAuthSettingsV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2Args) ToGetWindowsWebAppAuthSettingsV2Output() GetWindowsWebAppAuthSettingsV2Output {
-	return i.ToGetWindowsWebAppAuthSettingsV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2Args) ToGetWindowsWebAppAuthSettingsV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2Output)
-}
-
-// GetWindowsWebAppAuthSettingsV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2Array and GetWindowsWebAppAuthSettingsV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2ArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2Array{ GetWindowsWebAppAuthSettingsV2Args{...} }
-type GetWindowsWebAppAuthSettingsV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ArrayOutput
-	ToGetWindowsWebAppAuthSettingsV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2ArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2Array []GetWindowsWebAppAuthSettingsV2Input
-
-func (GetWindowsWebAppAuthSettingsV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2Array) ToGetWindowsWebAppAuthSettingsV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2Array) ToGetWindowsWebAppAuthSettingsV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2ArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2Output) ToGetWindowsWebAppAuthSettingsV2Output() GetWindowsWebAppAuthSettingsV2Output {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2Output) ToGetWindowsWebAppAuthSettingsV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2Output {
-	return o
-}
-
-// An `activeDirectoryV2` block as defined below.
-func (o GetWindowsWebAppAuthSettingsV2Output) ActiveDirectoryV2s() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2 {
-		return v.ActiveDirectoryV2s
-	}).(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput)
-}
-
-// An `appleV2` block as defined below.
-func (o GetWindowsWebAppAuthSettingsV2Output) AppleV2s() GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2AppleV2 { return v.AppleV2s }).(GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput)
-}
-
-// Are the AuthV2 Settings enabled.
-func (o GetWindowsWebAppAuthSettingsV2Output) AuthEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) bool { return v.AuthEnabled }).(pulumi.BoolOutput)
-}
-
-// An `azureStaticWebAppV2` block as defined below.
-func (o GetWindowsWebAppAuthSettingsV2Output) AzureStaticWebAppV2s() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2 {
-		return v.AzureStaticWebAppV2s
-	}).(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput)
-}
-
-// The path to the App Auth settings.
-func (o GetWindowsWebAppAuthSettingsV2Output) ConfigFilePath() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.ConfigFilePath }).(pulumi.StringOutput)
-}
-
-// Zero or more `customOidcV2` blocks as defined below.
-func (o GetWindowsWebAppAuthSettingsV2Output) CustomOidcV2s() GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2CustomOidcV2 {
-		return v.CustomOidcV2s
-	}).(GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput)
-}
-
-// The Default Authentication Provider used when more than one Authentication Provider is configured and the `unauthenticatedAction` is set to `RedirectToLoginPage`.
-func (o GetWindowsWebAppAuthSettingsV2Output) DefaultProvider() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.DefaultProvider }).(pulumi.StringOutput)
-}
-
-// The paths which should be excluded from the `unauthenticatedAction` when it is set to `RedirectToLoginPage`.
-func (o GetWindowsWebAppAuthSettingsV2Output) ExcludedPaths() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []string { return v.ExcludedPaths }).(pulumi.StringArrayOutput)
-}
-
-// A `facebookV2` block as defined below.
-func (o GetWindowsWebAppAuthSettingsV2Output) FacebookV2s() GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2FacebookV2 {
-		return v.FacebookV2s
-	}).(GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput)
-}
-
-// The convention used to determine the url of the request made.
-func (o GetWindowsWebAppAuthSettingsV2Output) ForwardProxyConvention() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.ForwardProxyConvention }).(pulumi.StringOutput)
-}
-
-// The name of the custom header containing the host of the request.
-func (o GetWindowsWebAppAuthSettingsV2Output) ForwardProxyCustomHostHeaderName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.ForwardProxyCustomHostHeaderName }).(pulumi.StringOutput)
-}
-
-// The name of the custom header containing the scheme of the request.
-func (o GetWindowsWebAppAuthSettingsV2Output) ForwardProxyCustomSchemeHeaderName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.ForwardProxyCustomSchemeHeaderName }).(pulumi.StringOutput)
-}
-
-// A `githubV2` block as defined below.
-func (o GetWindowsWebAppAuthSettingsV2Output) GithubV2s() GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2GithubV2 { return v.GithubV2s }).(GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput)
-}
-
-// A `googleV2` block as defined below.
-func (o GetWindowsWebAppAuthSettingsV2Output) GoogleV2s() GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2GoogleV2 { return v.GoogleV2s }).(GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput)
-}
-
-// The prefix that should precede all the authentication and authorisation paths.
-func (o GetWindowsWebAppAuthSettingsV2Output) HttpRouteApiPrefix() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.HttpRouteApiPrefix }).(pulumi.StringOutput)
-}
-
-// A `login` block as defined below.
-func (o GetWindowsWebAppAuthSettingsV2Output) Logins() GetWindowsWebAppAuthSettingsV2LoginArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2Login { return v.Logins }).(GetWindowsWebAppAuthSettingsV2LoginArrayOutput)
-}
-
-// A `microsoftV2` block as defined below.
-func (o GetWindowsWebAppAuthSettingsV2Output) MicrosoftV2s() GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2MicrosoftV2 {
-		return v.MicrosoftV2s
-	}).(GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput)
-}
-
-// Is the authentication flow used for all requests.
-func (o GetWindowsWebAppAuthSettingsV2Output) RequireAuthentication() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) bool { return v.RequireAuthentication }).(pulumi.BoolOutput)
-}
-
-// Is HTTPS required on connections?
-func (o GetWindowsWebAppAuthSettingsV2Output) RequireHttps() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) bool { return v.RequireHttps }).(pulumi.BoolOutput)
-}
-
-// The Runtime Version of the Authentication and Authorisation feature of this App.
-func (o GetWindowsWebAppAuthSettingsV2Output) RuntimeVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.RuntimeVersion }).(pulumi.StringOutput)
-}
-
-// A `twitterV2` block as defined below.
-func (o GetWindowsWebAppAuthSettingsV2Output) TwitterV2s() GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) []GetWindowsWebAppAuthSettingsV2TwitterV2 { return v.TwitterV2s }).(GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput)
-}
-
-// The action to take for requests made without authentication.
-func (o GetWindowsWebAppAuthSettingsV2Output) UnauthenticatedAction() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2) string { return v.UnauthenticatedAction }).(pulumi.StringOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2 {
-		return vs[0].([]GetWindowsWebAppAuthSettingsV2)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingsV2Output)
-}
-
-type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2 struct {
-	// The list of allowed Applications for the Default Authorisation Policy.
-	AllowedApplications []string `pulumi:"allowedApplications"`
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences []string `pulumi:"allowedAudiences"`
-	// The list of allowed Group Names for the Default Authorisation Policy.
-	AllowedGroups []string `pulumi:"allowedGroups"`
-	// The list of allowed Identities for the Default Authorisation Policy.
-	AllowedIdentities []string `pulumi:"allowedIdentities"`
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The thumbprint of the certificate used for signing purposes.
-	ClientSecretCertificateThumbprint string `pulumi:"clientSecretCertificateThumbprint"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// The list of Allowed Client Applications in the JWT Claim.
-	JwtAllowedClientApplications []string `pulumi:"jwtAllowedClientApplications"`
-	// The list of Allowed Groups in the JWT Claim.
-	JwtAllowedGroups []string `pulumi:"jwtAllowedGroups"`
-	// A map of key-value pairs sent to the Authorisation Endpoint when a user logs in.
-	LoginParameters map[string]string `pulumi:"loginParameters"`
-	// The Azure Tenant Endpoint for the Authenticating Tenant. e.g. `https://login.microsoftonline.com/{tenant-guid}/v2.0/`
-	TenantAuthEndpoint string `pulumi:"tenantAuthEndpoint"`
-	// Is the www-authenticate provider omitted from the request?
-	WwwAuthenticationDisabled bool `pulumi:"wwwAuthenticationDisabled"`
-}
-
-// GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args and GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Input` via:
-//
-//	GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args{...}
-type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output
-	ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output
-}
-
-type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args struct {
-	// The list of allowed Applications for the Default Authorisation Policy.
-	AllowedApplications pulumi.StringArrayInput `pulumi:"allowedApplications"`
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
-	// The list of allowed Group Names for the Default Authorisation Policy.
-	AllowedGroups pulumi.StringArrayInput `pulumi:"allowedGroups"`
-	// The list of allowed Identities for the Default Authorisation Policy.
-	AllowedIdentities pulumi.StringArrayInput `pulumi:"allowedIdentities"`
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The thumbprint of the certificate used for signing purposes.
-	ClientSecretCertificateThumbprint pulumi.StringInput `pulumi:"clientSecretCertificateThumbprint"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// The list of Allowed Client Applications in the JWT Claim.
-	JwtAllowedClientApplications pulumi.StringArrayInput `pulumi:"jwtAllowedClientApplications"`
-	// The list of Allowed Groups in the JWT Claim.
-	JwtAllowedGroups pulumi.StringArrayInput `pulumi:"jwtAllowedGroups"`
-	// A map of key-value pairs sent to the Authorisation Endpoint when a user logs in.
-	LoginParameters pulumi.StringMapInput `pulumi:"loginParameters"`
-	// The Azure Tenant Endpoint for the Authenticating Tenant. e.g. `https://login.microsoftonline.com/{tenant-guid}/v2.0/`
-	TenantAuthEndpoint pulumi.StringInput `pulumi:"tenantAuthEndpoint"`
-	// Is the www-authenticate provider omitted from the request?
-	WwwAuthenticationDisabled pulumi.BoolInput `pulumi:"wwwAuthenticationDisabled"`
-}
-
-func (GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output {
-	return i.ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output)
-}
-
-// GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array and GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array{ GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args{...} }
-type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput
-	ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array []GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Input
-
-func (GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output {
-	return o
-}
-
-// The list of allowed Applications for the Default Authorisation Policy.
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) AllowedApplications() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string { return v.AllowedApplications }).(pulumi.StringArrayOutput)
-}
-
-// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) AllowedAudiences() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
-}
-
-// The list of allowed Group Names for the Default Authorisation Policy.
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) AllowedGroups() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string { return v.AllowedGroups }).(pulumi.StringArrayOutput)
-}
-
-// The list of allowed Identities for the Default Authorisation Policy.
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) AllowedIdentities() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string { return v.AllowedIdentities }).(pulumi.StringArrayOutput)
-}
-
-// The OAuth 2.0 client ID used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The thumbprint of the certificate used for signing purposes.
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ClientSecretCertificateThumbprint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) string {
-		return v.ClientSecretCertificateThumbprint
-	}).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The list of Allowed Client Applications in the JWT Claim.
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) JwtAllowedClientApplications() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string {
-		return v.JwtAllowedClientApplications
-	}).(pulumi.StringArrayOutput)
-}
-
-// The list of Allowed Groups in the JWT Claim.
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) JwtAllowedGroups() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) []string { return v.JwtAllowedGroups }).(pulumi.StringArrayOutput)
-}
-
-// A map of key-value pairs sent to the Authorisation Endpoint when a user logs in.
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) LoginParameters() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) map[string]string { return v.LoginParameters }).(pulumi.StringMapOutput)
-}
-
-// The Azure Tenant Endpoint for the Authenticating Tenant. e.g. `https://login.microsoftonline.com/{tenant-guid}/v2.0/`
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) TenantAuthEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) string { return v.TenantAuthEndpoint }).(pulumi.StringOutput)
-}
-
-// Is the www-authenticate provider omitted from the request?
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output) WwwAuthenticationDisabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2) bool { return v.WwwAuthenticationDisabled }).(pulumi.BoolOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput() GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2 {
-		return vs[0].([]GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output)
-}
-
-type GetWindowsWebAppAuthSettingsV2AppleV2 struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes []string `pulumi:"loginScopes"`
-}
-
-// GetWindowsWebAppAuthSettingsV2AppleV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2AppleV2Args and GetWindowsWebAppAuthSettingsV2AppleV2Output values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2AppleV2Input` via:
-//
-//	GetWindowsWebAppAuthSettingsV2AppleV2Args{...}
-type GetWindowsWebAppAuthSettingsV2AppleV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2AppleV2Output() GetWindowsWebAppAuthSettingsV2AppleV2Output
-	ToGetWindowsWebAppAuthSettingsV2AppleV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2AppleV2Output
-}
-
-type GetWindowsWebAppAuthSettingsV2AppleV2Args struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
-}
-
-func (GetWindowsWebAppAuthSettingsV2AppleV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AppleV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2AppleV2Args) ToGetWindowsWebAppAuthSettingsV2AppleV2Output() GetWindowsWebAppAuthSettingsV2AppleV2Output {
-	return i.ToGetWindowsWebAppAuthSettingsV2AppleV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2AppleV2Args) ToGetWindowsWebAppAuthSettingsV2AppleV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AppleV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2AppleV2Output)
-}
-
-// GetWindowsWebAppAuthSettingsV2AppleV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2AppleV2Array and GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2AppleV2ArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2AppleV2Array{ GetWindowsWebAppAuthSettingsV2AppleV2Args{...} }
-type GetWindowsWebAppAuthSettingsV2AppleV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput
-	ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2AppleV2Array []GetWindowsWebAppAuthSettingsV2AppleV2Input
-
-func (GetWindowsWebAppAuthSettingsV2AppleV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2AppleV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2AppleV2Array) ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2AppleV2Array) ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2AppleV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2AppleV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AppleV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2AppleV2Output) ToGetWindowsWebAppAuthSettingsV2AppleV2Output() GetWindowsWebAppAuthSettingsV2AppleV2Output {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2AppleV2Output) ToGetWindowsWebAppAuthSettingsV2AppleV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AppleV2Output {
-	return o
-}
-
-// The OAuth 2.0 client ID used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2AppleV2Output) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2AppleV2) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2AppleV2Output) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2AppleV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The list of Login scopes that are requested as part of Microsoft Account authentication.
-func (o GetWindowsWebAppAuthSettingsV2AppleV2Output) LoginScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2AppleV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2AppleV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2AppleV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2AppleV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2AppleV2 {
-		return vs[0].([]GetWindowsWebAppAuthSettingsV2AppleV2)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingsV2AppleV2Output)
-}
-
-type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2 struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId string `pulumi:"clientId"`
-}
-
-// GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args and GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Input` via:
-//
-//	GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args{...}
-type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output
-	ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output
-}
-
-type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-}
-
-func (GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output {
-	return i.ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output)
-}
-
-// GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array and GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array{ GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args{...} }
-type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput
-	ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array []GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Input
-
-func (GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output {
-	return o
-}
-
-// The OAuth 2.0 client ID used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput() GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2 {
-		return vs[0].([]GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output)
-}
-
-type GetWindowsWebAppAuthSettingsV2CustomOidcV2 struct {
-	// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
-	AuthorisationEndpoint string `pulumi:"authorisationEndpoint"`
-	// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
-	CertificationUri string `pulumi:"certificationUri"`
-	// The Client Credential Method used.
-	ClientCredentialMethod string `pulumi:"clientCredentialMethod"`
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
-	IssuerEndpoint string `pulumi:"issuerEndpoint"`
-	// The name of this Windows Web App.
-	Name string `pulumi:"name"`
-	// The name of the claim that contains the users name.
-	NameClaimType string `pulumi:"nameClaimType"`
-	// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
-	OpenidConfigurationEndpoint string `pulumi:"openidConfigurationEndpoint"`
-	// The list of the scopes that are requested while authenticating.
-	Scopes []string `pulumi:"scopes"`
-	// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
-	TokenEndpoint string `pulumi:"tokenEndpoint"`
-}
-
-// GetWindowsWebAppAuthSettingsV2CustomOidcV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2CustomOidcV2Args and GetWindowsWebAppAuthSettingsV2CustomOidcV2Output values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2CustomOidcV2Input` via:
-//
-//	GetWindowsWebAppAuthSettingsV2CustomOidcV2Args{...}
-type GetWindowsWebAppAuthSettingsV2CustomOidcV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2CustomOidcV2Output() GetWindowsWebAppAuthSettingsV2CustomOidcV2Output
-	ToGetWindowsWebAppAuthSettingsV2CustomOidcV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2Output
-}
-
-type GetWindowsWebAppAuthSettingsV2CustomOidcV2Args struct {
-	// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
-	AuthorisationEndpoint pulumi.StringInput `pulumi:"authorisationEndpoint"`
-	// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
-	CertificationUri pulumi.StringInput `pulumi:"certificationUri"`
-	// The Client Credential Method used.
-	ClientCredentialMethod pulumi.StringInput `pulumi:"clientCredentialMethod"`
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
-	IssuerEndpoint pulumi.StringInput `pulumi:"issuerEndpoint"`
-	// The name of this Windows Web App.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The name of the claim that contains the users name.
-	NameClaimType pulumi.StringInput `pulumi:"nameClaimType"`
-	// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
-	OpenidConfigurationEndpoint pulumi.StringInput `pulumi:"openidConfigurationEndpoint"`
-	// The list of the scopes that are requested while authenticating.
-	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
-	// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
-	TokenEndpoint pulumi.StringInput `pulumi:"tokenEndpoint"`
-}
-
-func (GetWindowsWebAppAuthSettingsV2CustomOidcV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2CustomOidcV2Args) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2Output() GetWindowsWebAppAuthSettingsV2CustomOidcV2Output {
-	return i.ToGetWindowsWebAppAuthSettingsV2CustomOidcV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2CustomOidcV2Args) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2CustomOidcV2Output)
-}
-
-// GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2CustomOidcV2Array and GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2CustomOidcV2Array{ GetWindowsWebAppAuthSettingsV2CustomOidcV2Args{...} }
-type GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput
-	ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2CustomOidcV2Array []GetWindowsWebAppAuthSettingsV2CustomOidcV2Input
-
-func (GetWindowsWebAppAuthSettingsV2CustomOidcV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2CustomOidcV2Array) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2CustomOidcV2Array) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2CustomOidcV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2Output() GetWindowsWebAppAuthSettingsV2CustomOidcV2Output {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2Output {
-	return o
-}
-
-// The endpoint to make the Authorisation Request as supplied by `openidConfigurationEndpoint` response.
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) AuthorisationEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.AuthorisationEndpoint }).(pulumi.StringOutput)
-}
-
-// The endpoint that provides the keys necessary to validate the token as supplied by `openidConfigurationEndpoint` response.
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) CertificationUri() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.CertificationUri }).(pulumi.StringOutput)
-}
-
-// The Client Credential Method used.
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ClientCredentialMethod() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.ClientCredentialMethod }).(pulumi.StringOutput)
-}
-
-// The OAuth 2.0 client ID used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The endpoint that issued the Token as supplied by `openidConfigurationEndpoint` response.
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) IssuerEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.IssuerEndpoint }).(pulumi.StringOutput)
-}
-
-// The name of this Windows Web App.
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// The name of the claim that contains the users name.
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) NameClaimType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.NameClaimType }).(pulumi.StringOutput)
-}
-
-// The endpoint used for OpenID Connect Discovery. For example `https://example.com/.well-known/openid-configuration`.
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) OpenidConfigurationEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.OpenidConfigurationEndpoint }).(pulumi.StringOutput)
-}
-
-// The list of the scopes that are requested while authenticating.
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) Scopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) []string { return v.Scopes }).(pulumi.StringArrayOutput)
-}
-
-// The endpoint used to request a Token as supplied by `openidConfigurationEndpoint` response.
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2Output) TokenEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2CustomOidcV2) string { return v.TokenEndpoint }).(pulumi.StringOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2CustomOidcV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput() GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2CustomOidcV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2CustomOidcV2 {
-		return vs[0].([]GetWindowsWebAppAuthSettingsV2CustomOidcV2)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingsV2CustomOidcV2Output)
-}
-
-type GetWindowsWebAppAuthSettingsV2FacebookV2 struct {
-	// The App ID of the Facebook app used for login.
-	AppId string `pulumi:"appId"`
-	// The app setting name that contains the `appSecret` value used for Facebook login.
-	AppSecretSettingName string `pulumi:"appSecretSettingName"`
-	// The version of the Facebook API to be used while logging in.
-	GraphApiVersion string `pulumi:"graphApiVersion"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes []string `pulumi:"loginScopes"`
-}
-
-// GetWindowsWebAppAuthSettingsV2FacebookV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2FacebookV2Args and GetWindowsWebAppAuthSettingsV2FacebookV2Output values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2FacebookV2Input` via:
-//
-//	GetWindowsWebAppAuthSettingsV2FacebookV2Args{...}
-type GetWindowsWebAppAuthSettingsV2FacebookV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2FacebookV2Output() GetWindowsWebAppAuthSettingsV2FacebookV2Output
-	ToGetWindowsWebAppAuthSettingsV2FacebookV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2Output
-}
-
-type GetWindowsWebAppAuthSettingsV2FacebookV2Args struct {
-	// The App ID of the Facebook app used for login.
-	AppId pulumi.StringInput `pulumi:"appId"`
-	// The app setting name that contains the `appSecret` value used for Facebook login.
-	AppSecretSettingName pulumi.StringInput `pulumi:"appSecretSettingName"`
-	// The version of the Facebook API to be used while logging in.
-	GraphApiVersion pulumi.StringInput `pulumi:"graphApiVersion"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
-}
-
-func (GetWindowsWebAppAuthSettingsV2FacebookV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2FacebookV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2FacebookV2Args) ToGetWindowsWebAppAuthSettingsV2FacebookV2Output() GetWindowsWebAppAuthSettingsV2FacebookV2Output {
-	return i.ToGetWindowsWebAppAuthSettingsV2FacebookV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2FacebookV2Args) ToGetWindowsWebAppAuthSettingsV2FacebookV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2FacebookV2Output)
-}
-
-// GetWindowsWebAppAuthSettingsV2FacebookV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2FacebookV2Array and GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2FacebookV2ArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2FacebookV2Array{ GetWindowsWebAppAuthSettingsV2FacebookV2Args{...} }
-type GetWindowsWebAppAuthSettingsV2FacebookV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput
-	ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2FacebookV2Array []GetWindowsWebAppAuthSettingsV2FacebookV2Input
-
-func (GetWindowsWebAppAuthSettingsV2FacebookV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2FacebookV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2FacebookV2Array) ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2FacebookV2Array) ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2FacebookV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2FacebookV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2FacebookV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) ToGetWindowsWebAppAuthSettingsV2FacebookV2Output() GetWindowsWebAppAuthSettingsV2FacebookV2Output {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) ToGetWindowsWebAppAuthSettingsV2FacebookV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2Output {
-	return o
-}
-
-// The App ID of the Facebook app used for login.
-func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) AppId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2FacebookV2) string { return v.AppId }).(pulumi.StringOutput)
-}
-
-// The app setting name that contains the `appSecret` value used for Facebook login.
-func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) AppSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2FacebookV2) string { return v.AppSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The version of the Facebook API to be used while logging in.
-func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) GraphApiVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2FacebookV2) string { return v.GraphApiVersion }).(pulumi.StringOutput)
-}
-
-// The list of Login scopes that are requested as part of Microsoft Account authentication.
-func (o GetWindowsWebAppAuthSettingsV2FacebookV2Output) LoginScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2FacebookV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2FacebookV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput() GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2FacebookV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2FacebookV2 {
-		return vs[0].([]GetWindowsWebAppAuthSettingsV2FacebookV2)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingsV2FacebookV2Output)
-}
-
-type GetWindowsWebAppAuthSettingsV2GithubV2 struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes []string `pulumi:"loginScopes"`
-}
-
-// GetWindowsWebAppAuthSettingsV2GithubV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2GithubV2Args and GetWindowsWebAppAuthSettingsV2GithubV2Output values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2GithubV2Input` via:
-//
-//	GetWindowsWebAppAuthSettingsV2GithubV2Args{...}
-type GetWindowsWebAppAuthSettingsV2GithubV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2GithubV2Output() GetWindowsWebAppAuthSettingsV2GithubV2Output
-	ToGetWindowsWebAppAuthSettingsV2GithubV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2GithubV2Output
-}
-
-type GetWindowsWebAppAuthSettingsV2GithubV2Args struct {
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
-}
-
-func (GetWindowsWebAppAuthSettingsV2GithubV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GithubV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2GithubV2Args) ToGetWindowsWebAppAuthSettingsV2GithubV2Output() GetWindowsWebAppAuthSettingsV2GithubV2Output {
-	return i.ToGetWindowsWebAppAuthSettingsV2GithubV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2GithubV2Args) ToGetWindowsWebAppAuthSettingsV2GithubV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GithubV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2GithubV2Output)
-}
-
-// GetWindowsWebAppAuthSettingsV2GithubV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2GithubV2Array and GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2GithubV2ArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2GithubV2Array{ GetWindowsWebAppAuthSettingsV2GithubV2Args{...} }
-type GetWindowsWebAppAuthSettingsV2GithubV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput
-	ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2GithubV2Array []GetWindowsWebAppAuthSettingsV2GithubV2Input
-
-func (GetWindowsWebAppAuthSettingsV2GithubV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2GithubV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2GithubV2Array) ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2GithubV2Array) ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2GithubV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2GithubV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GithubV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2GithubV2Output) ToGetWindowsWebAppAuthSettingsV2GithubV2Output() GetWindowsWebAppAuthSettingsV2GithubV2Output {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2GithubV2Output) ToGetWindowsWebAppAuthSettingsV2GithubV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GithubV2Output {
-	return o
-}
-
-// The OAuth 2.0 client ID used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2GithubV2Output) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GithubV2) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2GithubV2Output) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GithubV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The list of Login scopes that are requested as part of Microsoft Account authentication.
-func (o GetWindowsWebAppAuthSettingsV2GithubV2Output) LoginScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GithubV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2GithubV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2GithubV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2GithubV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2GithubV2 {
-		return vs[0].([]GetWindowsWebAppAuthSettingsV2GithubV2)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingsV2GithubV2Output)
-}
-
-type GetWindowsWebAppAuthSettingsV2GoogleV2 struct {
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences []string `pulumi:"allowedAudiences"`
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes []string `pulumi:"loginScopes"`
-}
-
-// GetWindowsWebAppAuthSettingsV2GoogleV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2GoogleV2Args and GetWindowsWebAppAuthSettingsV2GoogleV2Output values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2GoogleV2Input` via:
-//
-//	GetWindowsWebAppAuthSettingsV2GoogleV2Args{...}
-type GetWindowsWebAppAuthSettingsV2GoogleV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2GoogleV2Output() GetWindowsWebAppAuthSettingsV2GoogleV2Output
-	ToGetWindowsWebAppAuthSettingsV2GoogleV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2Output
-}
-
-type GetWindowsWebAppAuthSettingsV2GoogleV2Args struct {
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
-}
-
-func (GetWindowsWebAppAuthSettingsV2GoogleV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GoogleV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2GoogleV2Args) ToGetWindowsWebAppAuthSettingsV2GoogleV2Output() GetWindowsWebAppAuthSettingsV2GoogleV2Output {
-	return i.ToGetWindowsWebAppAuthSettingsV2GoogleV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2GoogleV2Args) ToGetWindowsWebAppAuthSettingsV2GoogleV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2GoogleV2Output)
-}
-
-// GetWindowsWebAppAuthSettingsV2GoogleV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2GoogleV2Array and GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2GoogleV2ArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2GoogleV2Array{ GetWindowsWebAppAuthSettingsV2GoogleV2Args{...} }
-type GetWindowsWebAppAuthSettingsV2GoogleV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput
-	ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2GoogleV2Array []GetWindowsWebAppAuthSettingsV2GoogleV2Input
-
-func (GetWindowsWebAppAuthSettingsV2GoogleV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2GoogleV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2GoogleV2Array) ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2GoogleV2Array) ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2GoogleV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2GoogleV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GoogleV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) ToGetWindowsWebAppAuthSettingsV2GoogleV2Output() GetWindowsWebAppAuthSettingsV2GoogleV2Output {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) ToGetWindowsWebAppAuthSettingsV2GoogleV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2Output {
-	return o
-}
-
-// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) AllowedAudiences() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GoogleV2) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
-}
-
-// The OAuth 2.0 client ID used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GoogleV2) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GoogleV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The list of Login scopes that are requested as part of Microsoft Account authentication.
-func (o GetWindowsWebAppAuthSettingsV2GoogleV2Output) LoginScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2GoogleV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2GoogleV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput() GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2GoogleV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2GoogleV2 {
-		return vs[0].([]GetWindowsWebAppAuthSettingsV2GoogleV2)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingsV2GoogleV2Output)
-}
-
-type GetWindowsWebAppAuthSettingsV2Login struct {
-	// External URLs that can be redirected to as part of logging in or logging out of the app.
-	AllowedExternalRedirectUrls []string `pulumi:"allowedExternalRedirectUrls"`
-	// The method by which cookies expire.
-	CookieExpirationConvention string `pulumi:"cookieExpirationConvention"`
-	// The time after the request is made when the session cookie should expire.
-	CookieExpirationTime string `pulumi:"cookieExpirationTime"`
-	// The endpoint to which logout requests are made.
-	LogoutEndpoint string `pulumi:"logoutEndpoint"`
-	// The time after the request is made when the nonce should expire.
-	NonceExpirationTime string `pulumi:"nonceExpirationTime"`
-	// Are the fragments from the request preserved after the login request is made.
-	PreserveUrlFragmentsForLogins bool `pulumi:"preserveUrlFragmentsForLogins"`
-	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
-	TokenRefreshExtensionTime float64 `pulumi:"tokenRefreshExtensionTime"`
-	// Is the Token Store configuration Enabled.
-	TokenStoreEnabled bool `pulumi:"tokenStoreEnabled"`
-	// The directory path in the App Filesystem in which the tokens are stored.
-	TokenStorePath string `pulumi:"tokenStorePath"`
-	// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
-	TokenStoreSasSettingName string `pulumi:"tokenStoreSasSettingName"`
-	// Is the nonce validated while completing the login flow.
-	ValidateNonce bool `pulumi:"validateNonce"`
-}
-
-// GetWindowsWebAppAuthSettingsV2LoginInput is an input type that accepts GetWindowsWebAppAuthSettingsV2LoginArgs and GetWindowsWebAppAuthSettingsV2LoginOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2LoginInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2LoginArgs{...}
-type GetWindowsWebAppAuthSettingsV2LoginInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2LoginOutput() GetWindowsWebAppAuthSettingsV2LoginOutput
-	ToGetWindowsWebAppAuthSettingsV2LoginOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2LoginOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2LoginArgs struct {
-	// External URLs that can be redirected to as part of logging in or logging out of the app.
-	AllowedExternalRedirectUrls pulumi.StringArrayInput `pulumi:"allowedExternalRedirectUrls"`
-	// The method by which cookies expire.
-	CookieExpirationConvention pulumi.StringInput `pulumi:"cookieExpirationConvention"`
-	// The time after the request is made when the session cookie should expire.
-	CookieExpirationTime pulumi.StringInput `pulumi:"cookieExpirationTime"`
-	// The endpoint to which logout requests are made.
-	LogoutEndpoint pulumi.StringInput `pulumi:"logoutEndpoint"`
-	// The time after the request is made when the nonce should expire.
-	NonceExpirationTime pulumi.StringInput `pulumi:"nonceExpirationTime"`
-	// Are the fragments from the request preserved after the login request is made.
-	PreserveUrlFragmentsForLogins pulumi.BoolInput `pulumi:"preserveUrlFragmentsForLogins"`
-	// The number of hours after session token expiration that a session token can be used to call the token refresh API.
-	TokenRefreshExtensionTime pulumi.Float64Input `pulumi:"tokenRefreshExtensionTime"`
-	// Is the Token Store configuration Enabled.
-	TokenStoreEnabled pulumi.BoolInput `pulumi:"tokenStoreEnabled"`
-	// The directory path in the App Filesystem in which the tokens are stored.
-	TokenStorePath pulumi.StringInput `pulumi:"tokenStorePath"`
-	// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
-	TokenStoreSasSettingName pulumi.StringInput `pulumi:"tokenStoreSasSettingName"`
-	// Is the nonce validated while completing the login flow.
-	ValidateNonce pulumi.BoolInput `pulumi:"validateNonce"`
-}
-
-func (GetWindowsWebAppAuthSettingsV2LoginArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2Login)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2LoginArgs) ToGetWindowsWebAppAuthSettingsV2LoginOutput() GetWindowsWebAppAuthSettingsV2LoginOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2LoginOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2LoginArgs) ToGetWindowsWebAppAuthSettingsV2LoginOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2LoginOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2LoginOutput)
-}
-
-// GetWindowsWebAppAuthSettingsV2LoginArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2LoginArray and GetWindowsWebAppAuthSettingsV2LoginArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2LoginArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2LoginArray{ GetWindowsWebAppAuthSettingsV2LoginArgs{...} }
-type GetWindowsWebAppAuthSettingsV2LoginArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2LoginArrayOutput() GetWindowsWebAppAuthSettingsV2LoginArrayOutput
-	ToGetWindowsWebAppAuthSettingsV2LoginArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2LoginArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2LoginArray []GetWindowsWebAppAuthSettingsV2LoginInput
-
-func (GetWindowsWebAppAuthSettingsV2LoginArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2Login)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2LoginArray) ToGetWindowsWebAppAuthSettingsV2LoginArrayOutput() GetWindowsWebAppAuthSettingsV2LoginArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2LoginArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2LoginArray) ToGetWindowsWebAppAuthSettingsV2LoginArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2LoginArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2LoginArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2LoginOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2LoginOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2Login)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) ToGetWindowsWebAppAuthSettingsV2LoginOutput() GetWindowsWebAppAuthSettingsV2LoginOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) ToGetWindowsWebAppAuthSettingsV2LoginOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2LoginOutput {
-	return o
-}
-
-// External URLs that can be redirected to as part of logging in or logging out of the app.
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) AllowedExternalRedirectUrls() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) []string { return v.AllowedExternalRedirectUrls }).(pulumi.StringArrayOutput)
-}
-
-// The method by which cookies expire.
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) CookieExpirationConvention() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.CookieExpirationConvention }).(pulumi.StringOutput)
-}
-
-// The time after the request is made when the session cookie should expire.
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) CookieExpirationTime() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.CookieExpirationTime }).(pulumi.StringOutput)
-}
-
-// The endpoint to which logout requests are made.
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) LogoutEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.LogoutEndpoint }).(pulumi.StringOutput)
-}
-
-// The time after the request is made when the nonce should expire.
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) NonceExpirationTime() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.NonceExpirationTime }).(pulumi.StringOutput)
-}
-
-// Are the fragments from the request preserved after the login request is made.
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) PreserveUrlFragmentsForLogins() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) bool { return v.PreserveUrlFragmentsForLogins }).(pulumi.BoolOutput)
-}
-
-// The number of hours after session token expiration that a session token can be used to call the token refresh API.
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) TokenRefreshExtensionTime() pulumi.Float64Output {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) float64 { return v.TokenRefreshExtensionTime }).(pulumi.Float64Output)
-}
-
-// Is the Token Store configuration Enabled.
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) TokenStoreEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) bool { return v.TokenStoreEnabled }).(pulumi.BoolOutput)
-}
-
-// The directory path in the App Filesystem in which the tokens are stored.
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) TokenStorePath() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.TokenStorePath }).(pulumi.StringOutput)
-}
-
-// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) TokenStoreSasSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) string { return v.TokenStoreSasSettingName }).(pulumi.StringOutput)
-}
-
-// Is the nonce validated while completing the login flow.
-func (o GetWindowsWebAppAuthSettingsV2LoginOutput) ValidateNonce() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2Login) bool { return v.ValidateNonce }).(pulumi.BoolOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2LoginArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2LoginArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2Login)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2LoginArrayOutput) ToGetWindowsWebAppAuthSettingsV2LoginArrayOutput() GetWindowsWebAppAuthSettingsV2LoginArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2LoginArrayOutput) ToGetWindowsWebAppAuthSettingsV2LoginArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2LoginArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2LoginArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2LoginOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2Login {
-		return vs[0].([]GetWindowsWebAppAuthSettingsV2Login)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingsV2LoginOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2MicrosoftV2 struct {
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences []string `pulumi:"allowedAudiences"`
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId string `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName string `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes []string `pulumi:"loginScopes"`
-}
-
-// GetWindowsWebAppAuthSettingsV2MicrosoftV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2MicrosoftV2Args and GetWindowsWebAppAuthSettingsV2MicrosoftV2Output values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2MicrosoftV2Input` via:
-//
-//	GetWindowsWebAppAuthSettingsV2MicrosoftV2Args{...}
-type GetWindowsWebAppAuthSettingsV2MicrosoftV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2MicrosoftV2Output() GetWindowsWebAppAuthSettingsV2MicrosoftV2Output
-	ToGetWindowsWebAppAuthSettingsV2MicrosoftV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2Output
-}
-
-type GetWindowsWebAppAuthSettingsV2MicrosoftV2Args struct {
-	// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-	AllowedAudiences pulumi.StringArrayInput `pulumi:"allowedAudiences"`
-	// The OAuth 2.0 client ID used by the app for authentication.
-	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-	ClientSecretSettingName pulumi.StringInput `pulumi:"clientSecretSettingName"`
-	// The list of Login scopes that are requested as part of Microsoft Account authentication.
-	LoginScopes pulumi.StringArrayInput `pulumi:"loginScopes"`
-}
-
-func (GetWindowsWebAppAuthSettingsV2MicrosoftV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2MicrosoftV2Args) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2Output() GetWindowsWebAppAuthSettingsV2MicrosoftV2Output {
-	return i.ToGetWindowsWebAppAuthSettingsV2MicrosoftV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2MicrosoftV2Args) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2MicrosoftV2Output)
-}
-
-// GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2MicrosoftV2Array and GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2MicrosoftV2Array{ GetWindowsWebAppAuthSettingsV2MicrosoftV2Args{...} }
-type GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput
-	ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2MicrosoftV2Array []GetWindowsWebAppAuthSettingsV2MicrosoftV2Input
-
-func (GetWindowsWebAppAuthSettingsV2MicrosoftV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2MicrosoftV2Array) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2MicrosoftV2Array) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2MicrosoftV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2Output() GetWindowsWebAppAuthSettingsV2MicrosoftV2Output {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2Output {
-	return o
-}
-
-// The list of Allowed Audiences that are be requested as part of Microsoft Sign-In authentication.
-func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) AllowedAudiences() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2MicrosoftV2) []string { return v.AllowedAudiences }).(pulumi.StringArrayOutput)
-}
-
-// The OAuth 2.0 client ID used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2MicrosoftV2) string { return v.ClientId }).(pulumi.StringOutput)
-}
-
-// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) ClientSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2MicrosoftV2) string { return v.ClientSecretSettingName }).(pulumi.StringOutput)
-}
-
-// The list of Login scopes that are requested as part of Microsoft Account authentication.
-func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2Output) LoginScopes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2MicrosoftV2) []string { return v.LoginScopes }).(pulumi.StringArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2MicrosoftV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput() GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2MicrosoftV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2MicrosoftV2 {
-		return vs[0].([]GetWindowsWebAppAuthSettingsV2MicrosoftV2)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingsV2MicrosoftV2Output)
-}
-
-type GetWindowsWebAppAuthSettingsV2TwitterV2 struct {
-	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-	ConsumerKey string `pulumi:"consumerKey"`
-	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-	ConsumerSecretSettingName string `pulumi:"consumerSecretSettingName"`
-}
-
-// GetWindowsWebAppAuthSettingsV2TwitterV2Input is an input type that accepts GetWindowsWebAppAuthSettingsV2TwitterV2Args and GetWindowsWebAppAuthSettingsV2TwitterV2Output values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2TwitterV2Input` via:
-//
-//	GetWindowsWebAppAuthSettingsV2TwitterV2Args{...}
-type GetWindowsWebAppAuthSettingsV2TwitterV2Input interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2TwitterV2Output() GetWindowsWebAppAuthSettingsV2TwitterV2Output
-	ToGetWindowsWebAppAuthSettingsV2TwitterV2OutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2Output
-}
-
-type GetWindowsWebAppAuthSettingsV2TwitterV2Args struct {
-	// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-	ConsumerKey pulumi.StringInput `pulumi:"consumerKey"`
-	// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-	ConsumerSecretSettingName pulumi.StringInput `pulumi:"consumerSecretSettingName"`
-}
-
-func (GetWindowsWebAppAuthSettingsV2TwitterV2Args) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2TwitterV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2TwitterV2Args) ToGetWindowsWebAppAuthSettingsV2TwitterV2Output() GetWindowsWebAppAuthSettingsV2TwitterV2Output {
-	return i.ToGetWindowsWebAppAuthSettingsV2TwitterV2OutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2TwitterV2Args) ToGetWindowsWebAppAuthSettingsV2TwitterV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2Output {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2TwitterV2Output)
-}
-
-// GetWindowsWebAppAuthSettingsV2TwitterV2ArrayInput is an input type that accepts GetWindowsWebAppAuthSettingsV2TwitterV2Array and GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppAuthSettingsV2TwitterV2ArrayInput` via:
-//
-//	GetWindowsWebAppAuthSettingsV2TwitterV2Array{ GetWindowsWebAppAuthSettingsV2TwitterV2Args{...} }
-type GetWindowsWebAppAuthSettingsV2TwitterV2ArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput
-	ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutputWithContext(context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput
-}
-
-type GetWindowsWebAppAuthSettingsV2TwitterV2Array []GetWindowsWebAppAuthSettingsV2TwitterV2Input
-
-func (GetWindowsWebAppAuthSettingsV2TwitterV2Array) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2TwitterV2)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppAuthSettingsV2TwitterV2Array) ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput {
-	return i.ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppAuthSettingsV2TwitterV2Array) ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2TwitterV2Output struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2TwitterV2Output) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2TwitterV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2TwitterV2Output) ToGetWindowsWebAppAuthSettingsV2TwitterV2Output() GetWindowsWebAppAuthSettingsV2TwitterV2Output {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2TwitterV2Output) ToGetWindowsWebAppAuthSettingsV2TwitterV2OutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2Output {
-	return o
-}
-
-// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-func (o GetWindowsWebAppAuthSettingsV2TwitterV2Output) ConsumerKey() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2TwitterV2) string { return v.ConsumerKey }).(pulumi.StringOutput)
-}
-
-// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-func (o GetWindowsWebAppAuthSettingsV2TwitterV2Output) ConsumerSecretSettingName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppAuthSettingsV2TwitterV2) string { return v.ConsumerSecretSettingName }).(pulumi.StringOutput)
-}
-
-type GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppAuthSettingsV2TwitterV2)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput() GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput) ToGetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutputWithContext(ctx context.Context) GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppAuthSettingsV2TwitterV2Output {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppAuthSettingsV2TwitterV2 {
-		return vs[0].([]GetWindowsWebAppAuthSettingsV2TwitterV2)[vs[1].(int)]
-	}).(GetWindowsWebAppAuthSettingsV2TwitterV2Output)
-}
-
-type GetWindowsWebAppBackup struct {
-	// Is the Backup enabled?
-	Enabled bool `pulumi:"enabled"`
-	// The name of this Windows Web App.
-	Name string `pulumi:"name"`
-	// A `schedule` block as defined below.
-	Schedules []GetWindowsWebAppBackupSchedule `pulumi:"schedules"`
-	// The SAS URL to the container.
-	StorageAccountUrl string `pulumi:"storageAccountUrl"`
-}
-
-// GetWindowsWebAppBackupInput is an input type that accepts GetWindowsWebAppBackupArgs and GetWindowsWebAppBackupOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppBackupInput` via:
-//
-//	GetWindowsWebAppBackupArgs{...}
-type GetWindowsWebAppBackupInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppBackupOutput() GetWindowsWebAppBackupOutput
-	ToGetWindowsWebAppBackupOutputWithContext(context.Context) GetWindowsWebAppBackupOutput
-}
-
-type GetWindowsWebAppBackupArgs struct {
-	// Is the Backup enabled?
-	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The name of this Windows Web App.
-	Name pulumi.StringInput `pulumi:"name"`
-	// A `schedule` block as defined below.
-	Schedules GetWindowsWebAppBackupScheduleArrayInput `pulumi:"schedules"`
-	// The SAS URL to the container.
-	StorageAccountUrl pulumi.StringInput `pulumi:"storageAccountUrl"`
-}
-
-func (GetWindowsWebAppBackupArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppBackup)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppBackupArgs) ToGetWindowsWebAppBackupOutput() GetWindowsWebAppBackupOutput {
-	return i.ToGetWindowsWebAppBackupOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppBackupArgs) ToGetWindowsWebAppBackupOutputWithContext(ctx context.Context) GetWindowsWebAppBackupOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppBackupOutput)
-}
-
-// GetWindowsWebAppBackupArrayInput is an input type that accepts GetWindowsWebAppBackupArray and GetWindowsWebAppBackupArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppBackupArrayInput` via:
-//
-//	GetWindowsWebAppBackupArray{ GetWindowsWebAppBackupArgs{...} }
-type GetWindowsWebAppBackupArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppBackupArrayOutput() GetWindowsWebAppBackupArrayOutput
-	ToGetWindowsWebAppBackupArrayOutputWithContext(context.Context) GetWindowsWebAppBackupArrayOutput
-}
-
-type GetWindowsWebAppBackupArray []GetWindowsWebAppBackupInput
-
-func (GetWindowsWebAppBackupArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppBackup)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppBackupArray) ToGetWindowsWebAppBackupArrayOutput() GetWindowsWebAppBackupArrayOutput {
-	return i.ToGetWindowsWebAppBackupArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppBackupArray) ToGetWindowsWebAppBackupArrayOutputWithContext(ctx context.Context) GetWindowsWebAppBackupArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppBackupArrayOutput)
-}
-
-type GetWindowsWebAppBackupOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppBackupOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppBackup)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppBackupOutput) ToGetWindowsWebAppBackupOutput() GetWindowsWebAppBackupOutput {
-	return o
-}
-
-func (o GetWindowsWebAppBackupOutput) ToGetWindowsWebAppBackupOutputWithContext(ctx context.Context) GetWindowsWebAppBackupOutput {
-	return o
-}
-
-// Is the Backup enabled?
-func (o GetWindowsWebAppBackupOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsWebAppBackup) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-// The name of this Windows Web App.
-func (o GetWindowsWebAppBackupOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppBackup) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// A `schedule` block as defined below.
-func (o GetWindowsWebAppBackupOutput) Schedules() GetWindowsWebAppBackupScheduleArrayOutput {
-	return o.ApplyT(func(v GetWindowsWebAppBackup) []GetWindowsWebAppBackupSchedule { return v.Schedules }).(GetWindowsWebAppBackupScheduleArrayOutput)
-}
-
-// The SAS URL to the container.
-func (o GetWindowsWebAppBackupOutput) StorageAccountUrl() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppBackup) string { return v.StorageAccountUrl }).(pulumi.StringOutput)
-}
-
-type GetWindowsWebAppBackupArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppBackupArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppBackup)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppBackupArrayOutput) ToGetWindowsWebAppBackupArrayOutput() GetWindowsWebAppBackupArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppBackupArrayOutput) ToGetWindowsWebAppBackupArrayOutputWithContext(ctx context.Context) GetWindowsWebAppBackupArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppBackupArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppBackupOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppBackup {
-		return vs[0].([]GetWindowsWebAppBackup)[vs[1].(int)]
-	}).(GetWindowsWebAppBackupOutput)
-}
-
-type GetWindowsWebAppBackupSchedule struct {
-	// How often the backup will be executed.
-	FrequencyInterval int `pulumi:"frequencyInterval"`
-	// The unit of time for how often the backup should take place.
-	FrequencyUnit string `pulumi:"frequencyUnit"`
-	// Will the service keep at least one backup, regardless of age of backup.
-	KeepAtLeastOneBackup bool `pulumi:"keepAtLeastOneBackup"`
-	// The time of the last backup attempt.
-	LastExecutionTime string `pulumi:"lastExecutionTime"`
-	// After how many days backups should be deleted.
-	RetentionPeriodDays int `pulumi:"retentionPeriodDays"`
-	// When the schedule should start in RFC-3339 format.
-	StartTime string `pulumi:"startTime"`
-}
-
-// GetWindowsWebAppBackupScheduleInput is an input type that accepts GetWindowsWebAppBackupScheduleArgs and GetWindowsWebAppBackupScheduleOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppBackupScheduleInput` via:
-//
-//	GetWindowsWebAppBackupScheduleArgs{...}
-type GetWindowsWebAppBackupScheduleInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppBackupScheduleOutput() GetWindowsWebAppBackupScheduleOutput
-	ToGetWindowsWebAppBackupScheduleOutputWithContext(context.Context) GetWindowsWebAppBackupScheduleOutput
-}
-
-type GetWindowsWebAppBackupScheduleArgs struct {
-	// How often the backup will be executed.
-	FrequencyInterval pulumi.IntInput `pulumi:"frequencyInterval"`
-	// The unit of time for how often the backup should take place.
-	FrequencyUnit pulumi.StringInput `pulumi:"frequencyUnit"`
-	// Will the service keep at least one backup, regardless of age of backup.
-	KeepAtLeastOneBackup pulumi.BoolInput `pulumi:"keepAtLeastOneBackup"`
-	// The time of the last backup attempt.
-	LastExecutionTime pulumi.StringInput `pulumi:"lastExecutionTime"`
-	// After how many days backups should be deleted.
-	RetentionPeriodDays pulumi.IntInput `pulumi:"retentionPeriodDays"`
-	// When the schedule should start in RFC-3339 format.
-	StartTime pulumi.StringInput `pulumi:"startTime"`
-}
-
-func (GetWindowsWebAppBackupScheduleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppBackupSchedule)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppBackupScheduleArgs) ToGetWindowsWebAppBackupScheduleOutput() GetWindowsWebAppBackupScheduleOutput {
-	return i.ToGetWindowsWebAppBackupScheduleOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppBackupScheduleArgs) ToGetWindowsWebAppBackupScheduleOutputWithContext(ctx context.Context) GetWindowsWebAppBackupScheduleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppBackupScheduleOutput)
-}
-
-// GetWindowsWebAppBackupScheduleArrayInput is an input type that accepts GetWindowsWebAppBackupScheduleArray and GetWindowsWebAppBackupScheduleArrayOutput values.
-// You can construct a concrete instance of `GetWindowsWebAppBackupScheduleArrayInput` via:
-//
-//	GetWindowsWebAppBackupScheduleArray{ GetWindowsWebAppBackupScheduleArgs{...} }
-type GetWindowsWebAppBackupScheduleArrayInput interface {
-	pulumi.Input
-
-	ToGetWindowsWebAppBackupScheduleArrayOutput() GetWindowsWebAppBackupScheduleArrayOutput
-	ToGetWindowsWebAppBackupScheduleArrayOutputWithContext(context.Context) GetWindowsWebAppBackupScheduleArrayOutput
-}
-
-type GetWindowsWebAppBackupScheduleArray []GetWindowsWebAppBackupScheduleInput
-
-func (GetWindowsWebAppBackupScheduleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppBackupSchedule)(nil)).Elem()
-}
-
-func (i GetWindowsWebAppBackupScheduleArray) ToGetWindowsWebAppBackupScheduleArrayOutput() GetWindowsWebAppBackupScheduleArrayOutput {
-	return i.ToGetWindowsWebAppBackupScheduleArrayOutputWithContext(context.Background())
-}
-
-func (i GetWindowsWebAppBackupScheduleArray) ToGetWindowsWebAppBackupScheduleArrayOutputWithContext(ctx context.Context) GetWindowsWebAppBackupScheduleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWindowsWebAppBackupScheduleArrayOutput)
-}
-
-type GetWindowsWebAppBackupScheduleOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppBackupScheduleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWindowsWebAppBackupSchedule)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppBackupScheduleOutput) ToGetWindowsWebAppBackupScheduleOutput() GetWindowsWebAppBackupScheduleOutput {
-	return o
-}
-
-func (o GetWindowsWebAppBackupScheduleOutput) ToGetWindowsWebAppBackupScheduleOutputWithContext(ctx context.Context) GetWindowsWebAppBackupScheduleOutput {
-	return o
-}
-
-// How often the backup will be executed.
-func (o GetWindowsWebAppBackupScheduleOutput) FrequencyInterval() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) int { return v.FrequencyInterval }).(pulumi.IntOutput)
-}
-
-// The unit of time for how often the backup should take place.
-func (o GetWindowsWebAppBackupScheduleOutput) FrequencyUnit() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) string { return v.FrequencyUnit }).(pulumi.StringOutput)
-}
-
-// Will the service keep at least one backup, regardless of age of backup.
-func (o GetWindowsWebAppBackupScheduleOutput) KeepAtLeastOneBackup() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) bool { return v.KeepAtLeastOneBackup }).(pulumi.BoolOutput)
-}
-
-// The time of the last backup attempt.
-func (o GetWindowsWebAppBackupScheduleOutput) LastExecutionTime() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) string { return v.LastExecutionTime }).(pulumi.StringOutput)
-}
-
-// After how many days backups should be deleted.
-func (o GetWindowsWebAppBackupScheduleOutput) RetentionPeriodDays() pulumi.IntOutput {
-	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) int { return v.RetentionPeriodDays }).(pulumi.IntOutput)
-}
-
-// When the schedule should start in RFC-3339 format.
-func (o GetWindowsWebAppBackupScheduleOutput) StartTime() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWindowsWebAppBackupSchedule) string { return v.StartTime }).(pulumi.StringOutput)
-}
-
-type GetWindowsWebAppBackupScheduleArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWindowsWebAppBackupScheduleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWindowsWebAppBackupSchedule)(nil)).Elem()
-}
-
-func (o GetWindowsWebAppBackupScheduleArrayOutput) ToGetWindowsWebAppBackupScheduleArrayOutput() GetWindowsWebAppBackupScheduleArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppBackupScheduleArrayOutput) ToGetWindowsWebAppBackupScheduleArrayOutputWithContext(ctx context.Context) GetWindowsWebAppBackupScheduleArrayOutput {
-	return o
-}
-
-func (o GetWindowsWebAppBackupScheduleArrayOutput) Index(i pulumi.IntInput) GetWindowsWebAppBackupScheduleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWindowsWebAppBackupSchedule {
-		return vs[0].([]GetWindowsWebAppBackupSchedule)[vs[1].(int)]
-	}).(GetWindowsWebAppBackupScheduleOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppConnectionAuthenticationInput)(nil)).Elem(), AppConnectionAuthenticationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppConnectionAuthenticationPtrInput)(nil)).Elem(), AppConnectionAuthenticationArgs{})
@@ -99394,6 +101868,56 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppFlexConsumptionSiteCredentialArrayInput)(nil)).Elem(), AppFlexConsumptionSiteCredentialArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppFlexConsumptionStickySettingsInput)(nil)).Elem(), AppFlexConsumptionStickySettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppFlexConsumptionStickySettingsPtrInput)(nil)).Elem(), AppFlexConsumptionStickySettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsInput)(nil)).Elem(), AppServiceAuthSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsPtrInput)(nil)).Elem(), AppServiceAuthSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsActiveDirectoryInput)(nil)).Elem(), AppServiceAuthSettingsActiveDirectoryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsActiveDirectoryPtrInput)(nil)).Elem(), AppServiceAuthSettingsActiveDirectoryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsFacebookInput)(nil)).Elem(), AppServiceAuthSettingsFacebookArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsFacebookPtrInput)(nil)).Elem(), AppServiceAuthSettingsFacebookArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsGoogleInput)(nil)).Elem(), AppServiceAuthSettingsGoogleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsGooglePtrInput)(nil)).Elem(), AppServiceAuthSettingsGoogleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsMicrosoftInput)(nil)).Elem(), AppServiceAuthSettingsMicrosoftArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsMicrosoftPtrInput)(nil)).Elem(), AppServiceAuthSettingsMicrosoftArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsTwitterInput)(nil)).Elem(), AppServiceAuthSettingsTwitterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceAuthSettingsTwitterPtrInput)(nil)).Elem(), AppServiceAuthSettingsTwitterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceBackupInput)(nil)).Elem(), AppServiceBackupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceBackupPtrInput)(nil)).Elem(), AppServiceBackupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceBackupScheduleInput)(nil)).Elem(), AppServiceBackupScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceBackupSchedulePtrInput)(nil)).Elem(), AppServiceBackupScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceConnectionStringInput)(nil)).Elem(), AppServiceConnectionStringArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceConnectionStringArrayInput)(nil)).Elem(), AppServiceConnectionStringArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceIdentityInput)(nil)).Elem(), AppServiceIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceIdentityPtrInput)(nil)).Elem(), AppServiceIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsInput)(nil)).Elem(), AppServiceLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsPtrInput)(nil)).Elem(), AppServiceLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsApplicationLogsInput)(nil)).Elem(), AppServiceLogsApplicationLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsApplicationLogsPtrInput)(nil)).Elem(), AppServiceLogsApplicationLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsApplicationLogsAzureBlobStorageInput)(nil)).Elem(), AppServiceLogsApplicationLogsAzureBlobStorageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsApplicationLogsAzureBlobStoragePtrInput)(nil)).Elem(), AppServiceLogsApplicationLogsAzureBlobStorageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsHttpLogsInput)(nil)).Elem(), AppServiceLogsHttpLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsHttpLogsPtrInput)(nil)).Elem(), AppServiceLogsHttpLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsHttpLogsAzureBlobStorageInput)(nil)).Elem(), AppServiceLogsHttpLogsAzureBlobStorageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsHttpLogsAzureBlobStoragePtrInput)(nil)).Elem(), AppServiceLogsHttpLogsAzureBlobStorageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsHttpLogsFileSystemInput)(nil)).Elem(), AppServiceLogsHttpLogsFileSystemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceLogsHttpLogsFileSystemPtrInput)(nil)).Elem(), AppServiceLogsHttpLogsFileSystemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigInput)(nil)).Elem(), AppServiceSiteConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigPtrInput)(nil)).Elem(), AppServiceSiteConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigCorsInput)(nil)).Elem(), AppServiceSiteConfigCorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigCorsPtrInput)(nil)).Elem(), AppServiceSiteConfigCorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigIpRestrictionInput)(nil)).Elem(), AppServiceSiteConfigIpRestrictionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigIpRestrictionArrayInput)(nil)).Elem(), AppServiceSiteConfigIpRestrictionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigIpRestrictionHeadersInput)(nil)).Elem(), AppServiceSiteConfigIpRestrictionHeadersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigIpRestrictionHeadersPtrInput)(nil)).Elem(), AppServiceSiteConfigIpRestrictionHeadersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigScmIpRestrictionInput)(nil)).Elem(), AppServiceSiteConfigScmIpRestrictionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigScmIpRestrictionArrayInput)(nil)).Elem(), AppServiceSiteConfigScmIpRestrictionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigScmIpRestrictionHeadersInput)(nil)).Elem(), AppServiceSiteConfigScmIpRestrictionHeadersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteConfigScmIpRestrictionHeadersPtrInput)(nil)).Elem(), AppServiceSiteConfigScmIpRestrictionHeadersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteCredentialInput)(nil)).Elem(), AppServiceSiteCredentialArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSiteCredentialArrayInput)(nil)).Elem(), AppServiceSiteCredentialArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSourceControlInput)(nil)).Elem(), AppServiceSourceControlArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSourceControlPtrInput)(nil)).Elem(), AppServiceSourceControlArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceStorageAccountInput)(nil)).Elem(), AppServiceStorageAccountArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceStorageAccountArrayInput)(nil)).Elem(), AppServiceStorageAccountArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CertificateOrderCertificateInput)(nil)).Elem(), CertificateOrderCertificateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CertificateOrderCertificateArrayInput)(nil)).Elem(), CertificateOrderCertificateArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConnectionAuthenticationInput)(nil)).Elem(), ConnectionAuthenticationArgs{})
@@ -99404,8 +101928,40 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentV3ClusterSettingArrayInput)(nil)).Elem(), EnvironmentV3ClusterSettingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentV3InboundNetworkDependencyInput)(nil)).Elem(), EnvironmentV3InboundNetworkDependencyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentV3InboundNetworkDependencyArrayInput)(nil)).Elem(), EnvironmentV3InboundNetworkDependencyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsInput)(nil)).Elem(), FunctionAppAuthSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsPtrInput)(nil)).Elem(), FunctionAppAuthSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsActiveDirectoryInput)(nil)).Elem(), FunctionAppAuthSettingsActiveDirectoryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsActiveDirectoryPtrInput)(nil)).Elem(), FunctionAppAuthSettingsActiveDirectoryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsFacebookInput)(nil)).Elem(), FunctionAppAuthSettingsFacebookArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsFacebookPtrInput)(nil)).Elem(), FunctionAppAuthSettingsFacebookArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsGoogleInput)(nil)).Elem(), FunctionAppAuthSettingsGoogleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsGooglePtrInput)(nil)).Elem(), FunctionAppAuthSettingsGoogleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsMicrosoftInput)(nil)).Elem(), FunctionAppAuthSettingsMicrosoftArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsMicrosoftPtrInput)(nil)).Elem(), FunctionAppAuthSettingsMicrosoftArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsTwitterInput)(nil)).Elem(), FunctionAppAuthSettingsTwitterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppAuthSettingsTwitterPtrInput)(nil)).Elem(), FunctionAppAuthSettingsTwitterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppConnectionStringInput)(nil)).Elem(), FunctionAppConnectionStringArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppConnectionStringArrayInput)(nil)).Elem(), FunctionAppConnectionStringArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppFunctionFileInput)(nil)).Elem(), FunctionAppFunctionFileArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppFunctionFileArrayInput)(nil)).Elem(), FunctionAppFunctionFileArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppIdentityInput)(nil)).Elem(), FunctionAppIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppIdentityPtrInput)(nil)).Elem(), FunctionAppIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigInput)(nil)).Elem(), FunctionAppSiteConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigPtrInput)(nil)).Elem(), FunctionAppSiteConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigCorsInput)(nil)).Elem(), FunctionAppSiteConfigCorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigCorsPtrInput)(nil)).Elem(), FunctionAppSiteConfigCorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigIpRestrictionInput)(nil)).Elem(), FunctionAppSiteConfigIpRestrictionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigIpRestrictionArrayInput)(nil)).Elem(), FunctionAppSiteConfigIpRestrictionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigIpRestrictionHeadersInput)(nil)).Elem(), FunctionAppSiteConfigIpRestrictionHeadersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigIpRestrictionHeadersPtrInput)(nil)).Elem(), FunctionAppSiteConfigIpRestrictionHeadersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigScmIpRestrictionInput)(nil)).Elem(), FunctionAppSiteConfigScmIpRestrictionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigScmIpRestrictionArrayInput)(nil)).Elem(), FunctionAppSiteConfigScmIpRestrictionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigScmIpRestrictionHeadersInput)(nil)).Elem(), FunctionAppSiteConfigScmIpRestrictionHeadersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteConfigScmIpRestrictionHeadersPtrInput)(nil)).Elem(), FunctionAppSiteConfigScmIpRestrictionHeadersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteCredentialInput)(nil)).Elem(), FunctionAppSiteCredentialArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSiteCredentialArrayInput)(nil)).Elem(), FunctionAppSiteCredentialArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSourceControlInput)(nil)).Elem(), FunctionAppSourceControlArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAppSourceControlPtrInput)(nil)).Elem(), FunctionAppSourceControlArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LinuxFunctionAppAuthSettingsInput)(nil)).Elem(), LinuxFunctionAppAuthSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LinuxFunctionAppAuthSettingsPtrInput)(nil)).Elem(), LinuxFunctionAppAuthSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LinuxFunctionAppAuthSettingsActiveDirectoryInput)(nil)).Elem(), LinuxFunctionAppAuthSettingsActiveDirectoryArgs{})
@@ -100248,88 +102804,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2AppleV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2AppleV2Array{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2AzureStaticWebAppV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2AzureStaticWebAppV2Args{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2AzureStaticWebAppV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2AzureStaticWebAppV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2FacebookV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2FacebookV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2FacebookV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GithubV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2GithubV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2GithubV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GoogleV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2GoogleV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2GoogleV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2LoginInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2LoginArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2LoginArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2LoginArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2TwitterV2Input)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2TwitterV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayInput)(nil)).Elem(), GetWindowsFunctionAppAuthSettingsV2TwitterV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppBackupInput)(nil)).Elem(), GetWindowsFunctionAppBackupArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppBackupArrayInput)(nil)).Elem(), GetWindowsFunctionAppBackupArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppBackupScheduleInput)(nil)).Elem(), GetWindowsFunctionAppBackupScheduleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppBackupScheduleArrayInput)(nil)).Elem(), GetWindowsFunctionAppBackupScheduleArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppConnectionStringInput)(nil)).Elem(), GetWindowsFunctionAppConnectionStringArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppConnectionStringArrayInput)(nil)).Elem(), GetWindowsFunctionAppConnectionStringArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppIdentityInput)(nil)).Elem(), GetWindowsFunctionAppIdentityArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppIdentityArrayInput)(nil)).Elem(), GetWindowsFunctionAppIdentityArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigAppServiceLogInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigAppServiceLogArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigAppServiceLogArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigAppServiceLogArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigApplicationStackInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigApplicationStackArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigApplicationStackArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigApplicationStackArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigCorInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigCorArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigCorArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigCorArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigIpRestrictionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigIpRestrictionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionHeaderInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigScmIpRestrictionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigScmIpRestrictionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteCredentialInput)(nil)).Elem(), GetWindowsFunctionAppSiteCredentialArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppSiteCredentialArrayInput)(nil)).Elem(), GetWindowsFunctionAppSiteCredentialArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppStickySettingInput)(nil)).Elem(), GetWindowsFunctionAppStickySettingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsFunctionAppStickySettingArrayInput)(nil)).Elem(), GetWindowsFunctionAppStickySettingArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingInput)(nil)).Elem(), GetWindowsWebAppAuthSettingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingActiveDirectoryInput)(nil)).Elem(), GetWindowsWebAppAuthSettingActiveDirectoryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingActiveDirectoryArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingActiveDirectoryArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingFacebookInput)(nil)).Elem(), GetWindowsWebAppAuthSettingFacebookArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingFacebookArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingFacebookArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingGithubInput)(nil)).Elem(), GetWindowsWebAppAuthSettingGithubArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingGithubArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingGithubArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingGoogleInput)(nil)).Elem(), GetWindowsWebAppAuthSettingGoogleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingGoogleArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingGoogleArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingMicrosoftInput)(nil)).Elem(), GetWindowsWebAppAuthSettingMicrosoftArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingMicrosoftArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingMicrosoftArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingTwitterInput)(nil)).Elem(), GetWindowsWebAppAuthSettingTwitterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingTwitterArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingTwitterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AppleV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2AppleV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AppleV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2AppleV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2CustomOidcV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2CustomOidcV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2CustomOidcV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2FacebookV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2FacebookV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2FacebookV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2FacebookV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GithubV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2GithubV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GithubV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2GithubV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GoogleV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2GoogleV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2GoogleV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2GoogleV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2LoginInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2LoginArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2LoginArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2LoginArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2MicrosoftV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2MicrosoftV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2MicrosoftV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2TwitterV2Input)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2TwitterV2Args{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppAuthSettingsV2TwitterV2ArrayInput)(nil)).Elem(), GetWindowsWebAppAuthSettingsV2TwitterV2Array{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppBackupInput)(nil)).Elem(), GetWindowsWebAppBackupArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppBackupArrayInput)(nil)).Elem(), GetWindowsWebAppBackupArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppBackupScheduleInput)(nil)).Elem(), GetWindowsWebAppBackupScheduleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWindowsWebAppBackupScheduleArrayInput)(nil)).Elem(), GetWindowsWebAppBackupScheduleArray{})
 	pulumi.RegisterOutputType(AppConnectionAuthenticationOutput{})
 	pulumi.RegisterOutputType(AppConnectionAuthenticationPtrOutput{})
 	pulumi.RegisterOutputType(AppConnectionSecretStoreOutput{})
@@ -100394,6 +102868,56 @@ func init() {
 	pulumi.RegisterOutputType(AppFlexConsumptionSiteCredentialArrayOutput{})
 	pulumi.RegisterOutputType(AppFlexConsumptionStickySettingsOutput{})
 	pulumi.RegisterOutputType(AppFlexConsumptionStickySettingsPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsActiveDirectoryOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsActiveDirectoryPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsFacebookOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsFacebookPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsGoogleOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsGooglePtrOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsMicrosoftOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsMicrosoftPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsTwitterOutput{})
+	pulumi.RegisterOutputType(AppServiceAuthSettingsTwitterPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceBackupOutput{})
+	pulumi.RegisterOutputType(AppServiceBackupPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceBackupScheduleOutput{})
+	pulumi.RegisterOutputType(AppServiceBackupSchedulePtrOutput{})
+	pulumi.RegisterOutputType(AppServiceConnectionStringOutput{})
+	pulumi.RegisterOutputType(AppServiceConnectionStringArrayOutput{})
+	pulumi.RegisterOutputType(AppServiceIdentityOutput{})
+	pulumi.RegisterOutputType(AppServiceIdentityPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsApplicationLogsOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsApplicationLogsPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsApplicationLogsAzureBlobStorageOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsApplicationLogsAzureBlobStoragePtrOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsHttpLogsOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsHttpLogsPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsHttpLogsAzureBlobStorageOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsHttpLogsAzureBlobStoragePtrOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsHttpLogsFileSystemOutput{})
+	pulumi.RegisterOutputType(AppServiceLogsHttpLogsFileSystemPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigCorsOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigCorsPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigIpRestrictionOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigIpRestrictionArrayOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigIpRestrictionHeadersOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigIpRestrictionHeadersPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigScmIpRestrictionOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigScmIpRestrictionArrayOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigScmIpRestrictionHeadersOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteConfigScmIpRestrictionHeadersPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteCredentialOutput{})
+	pulumi.RegisterOutputType(AppServiceSiteCredentialArrayOutput{})
+	pulumi.RegisterOutputType(AppServiceSourceControlOutput{})
+	pulumi.RegisterOutputType(AppServiceSourceControlPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceStorageAccountOutput{})
+	pulumi.RegisterOutputType(AppServiceStorageAccountArrayOutput{})
 	pulumi.RegisterOutputType(CertificateOrderCertificateOutput{})
 	pulumi.RegisterOutputType(CertificateOrderCertificateArrayOutput{})
 	pulumi.RegisterOutputType(ConnectionAuthenticationOutput{})
@@ -100404,8 +102928,40 @@ func init() {
 	pulumi.RegisterOutputType(EnvironmentV3ClusterSettingArrayOutput{})
 	pulumi.RegisterOutputType(EnvironmentV3InboundNetworkDependencyOutput{})
 	pulumi.RegisterOutputType(EnvironmentV3InboundNetworkDependencyArrayOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsPtrOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsActiveDirectoryOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsActiveDirectoryPtrOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsFacebookOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsFacebookPtrOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsGoogleOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsGooglePtrOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsMicrosoftOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsMicrosoftPtrOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsTwitterOutput{})
+	pulumi.RegisterOutputType(FunctionAppAuthSettingsTwitterPtrOutput{})
+	pulumi.RegisterOutputType(FunctionAppConnectionStringOutput{})
+	pulumi.RegisterOutputType(FunctionAppConnectionStringArrayOutput{})
 	pulumi.RegisterOutputType(FunctionAppFunctionFileOutput{})
 	pulumi.RegisterOutputType(FunctionAppFunctionFileArrayOutput{})
+	pulumi.RegisterOutputType(FunctionAppIdentityOutput{})
+	pulumi.RegisterOutputType(FunctionAppIdentityPtrOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigPtrOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigCorsOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigCorsPtrOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigIpRestrictionOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigIpRestrictionArrayOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigIpRestrictionHeadersOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigIpRestrictionHeadersPtrOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigScmIpRestrictionOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigScmIpRestrictionArrayOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigScmIpRestrictionHeadersOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteConfigScmIpRestrictionHeadersPtrOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteCredentialOutput{})
+	pulumi.RegisterOutputType(FunctionAppSiteCredentialArrayOutput{})
+	pulumi.RegisterOutputType(FunctionAppSourceControlOutput{})
+	pulumi.RegisterOutputType(FunctionAppSourceControlPtrOutput{})
 	pulumi.RegisterOutputType(LinuxFunctionAppAuthSettingsOutput{})
 	pulumi.RegisterOutputType(LinuxFunctionAppAuthSettingsPtrOutput{})
 	pulumi.RegisterOutputType(LinuxFunctionAppAuthSettingsActiveDirectoryOutput{})
@@ -101248,86 +103804,4 @@ func init() {
 	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2AppleV2ArrayOutput{})
 	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2AzureStaticWebAppV2Output{})
 	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2CustomOidcV2Output{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2CustomOidcV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2FacebookV2Output{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2FacebookV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2GithubV2Output{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2GithubV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2GoogleV2Output{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2GoogleV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2LoginOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2LoginArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2MicrosoftV2Output{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2MicrosoftV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2TwitterV2Output{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppAuthSettingsV2TwitterV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppBackupOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppBackupArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppBackupScheduleOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppBackupScheduleArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppConnectionStringOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppConnectionStringArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppIdentityOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppIdentityArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigAppServiceLogOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigAppServiceLogArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigApplicationStackOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigApplicationStackArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigCorOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigCorArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigIpRestrictionOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigIpRestrictionArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigIpRestrictionHeaderArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigScmIpRestrictionOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigScmIpRestrictionArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteConfigScmIpRestrictionHeaderArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteCredentialOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppSiteCredentialArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppStickySettingOutput{})
-	pulumi.RegisterOutputType(GetWindowsFunctionAppStickySettingArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingActiveDirectoryOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingActiveDirectoryArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingFacebookOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingFacebookArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingGithubOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingGithubArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingGoogleOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingGoogleArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingMicrosoftOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingMicrosoftArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingTwitterOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingTwitterArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2Output{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2Output{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2ActiveDirectoryV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2AppleV2Output{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2AppleV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2Output{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2AzureStaticWebAppV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2CustomOidcV2Output{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2CustomOidcV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2FacebookV2Output{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2FacebookV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2GithubV2Output{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2GithubV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2GoogleV2Output{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2GoogleV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2LoginOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2LoginArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2MicrosoftV2Output{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2MicrosoftV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2TwitterV2Output{})
-	pulumi.RegisterOutputType(GetWindowsWebAppAuthSettingsV2TwitterV2ArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppBackupOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppBackupArrayOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppBackupScheduleOutput{})
-	pulumi.RegisterOutputType(GetWindowsWebAppBackupScheduleArrayOutput{})
 }

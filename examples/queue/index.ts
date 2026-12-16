@@ -52,8 +52,10 @@ queue1.onEvent("NewMessage",  {
     },
 });
 
-// When a message is forwarded, fire another event
+// When a message is forwarded, fire another event. This one runs on a LinuxFunctionApp; without
+// `os`, the helpers create the deprecated FunctionApp, as for "NewMessage" above.
 queue2.onEvent("ForwardedMessage",  {
+    os: "linux",
     nodeVersion: "~22",
     callback: async (context, msg) => {
         console.log(msg);

@@ -12,7 +12,6 @@ import * as utilities from "../utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as azure from "@pulumi/azure";
- * import * as azurerm from "@pulumi/azurerm";
  * import * as random from "@pulumi/random";
  *
  * const server = new random.RandomId("server", {
@@ -34,7 +33,7 @@ import * as utilities from "../utilities";
  *         size: "S1",
  *     },
  * });
- * const exampleAppService = new azurerm.index.AppService("example", {
+ * const exampleAppService = new azure.appservice.AppService("example", {
  *     name: server.hex,
  *     location: example.location,
  *     resourceGroupName: example.name,

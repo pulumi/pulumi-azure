@@ -47,7 +47,6 @@ import (
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/appservice"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/network"
-//	"github.com/pulumi/pulumi-azurerm/sdk/go/azurerm"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -106,8 +105,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleAppService, err := azurerm.NewAppService(ctx, "example", &azurerm.AppServiceArgs{
-//				Name:              "example-app-service",
+//			exampleAppService, err := appservice.NewAppService(ctx, "example", &appservice.AppServiceArgs{
+//				Name:              pulumi.String("example-app-service"),
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,
 //				AppServicePlanId:  examplePlan.ID(),
@@ -116,7 +115,7 @@ import (
 //				return err
 //			}
 //			_, err = appservice.NewVirtualNetworkSwiftConnection(ctx, "example", &appservice.VirtualNetworkSwiftConnectionArgs{
-//				AppServiceId: exampleAppService.Id,
+//				AppServiceId: exampleAppService.ID(),
 //				SubnetId:     exampleSubnet.ID(),
 //			})
 //			if err != nil {
@@ -139,7 +138,6 @@ import (
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/network"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/storage"
-//	"github.com/pulumi/pulumi-azurerm/sdk/go/azurerm"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -208,8 +206,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleFunctionApp, err := azurerm.NewFunctionApp(ctx, "example", &azurerm.FunctionAppArgs{
-//				Name:                    "example-function-app",
+//			exampleFunctionApp, err := appservice.NewFunctionApp(ctx, "example", &appservice.FunctionAppArgs{
+//				Name:                    pulumi.String("example-function-app"),
 //				Location:                example.Location,
 //				ResourceGroupName:       example.Name,
 //				AppServicePlanId:        examplePlan.ID(),
@@ -220,7 +218,7 @@ import (
 //				return err
 //			}
 //			_, err = appservice.NewVirtualNetworkSwiftConnection(ctx, "example", &appservice.VirtualNetworkSwiftConnectionArgs{
-//				AppServiceId: exampleFunctionApp.Id,
+//				AppServiceId: exampleFunctionApp.ID(),
 //				SubnetId:     exampleSubnet.ID(),
 //			})
 //			if err != nil {

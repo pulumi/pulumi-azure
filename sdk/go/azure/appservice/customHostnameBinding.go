@@ -23,7 +23,6 @@ import (
 //
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/appservice"
 //	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
-//	"github.com/pulumi/pulumi-azurerm/sdk/go/azurerm"
 //	"github.com/pulumi/pulumi-random/sdk/v4/go/random"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
@@ -59,7 +58,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleAppService, err := azurerm.NewAppService(ctx, "example", &azurerm.AppServiceArgs{
+//			exampleAppService, err := appservice.NewAppService(ctx, "example", &appservice.AppServiceArgs{
 //				Name:              server.Hex,
 //				Location:          example.Location,
 //				ResourceGroupName: example.Name,

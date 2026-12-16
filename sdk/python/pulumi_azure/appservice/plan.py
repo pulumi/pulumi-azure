@@ -458,8 +458,13 @@ class _PlanState:
         pulumi.set(self, "zone_redundant", value)
 
 
+warnings.warn("""azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan and will be removed in a future major version of the provider.""", DeprecationWarning)
+
+
 @pulumi.type_token("azure:appservice/plan:Plan")
 class Plan(pulumi.CustomResource):
+    warnings.warn("""azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan and will be removed in a future major version of the provider.""", DeprecationWarning)
+
     @overload
     def __init__(__self__,
                  resource_name: str,
@@ -726,6 +731,7 @@ class Plan(pulumi.CustomResource):
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  zone_redundant: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
+        pulumi.log.warn("""Plan is deprecated: azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan and will be removed in a future major version of the provider.""")
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
             raise TypeError('Expected resource options to be a ResourceOptions instance')

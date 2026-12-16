@@ -32,8 +32,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.appservice.Plan;
  * import com.pulumi.azure.appservice.PlanArgs;
  * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
- * import com.pulumi.azurerm.AppService;
- * import com.pulumi.azurerm.AppServiceArgs;
+ * import com.pulumi.azure.appservice.AppService;
+ * import com.pulumi.azure.appservice.AppServiceArgs;
  * import com.pulumi.azure.appservice.CustomHostnameBinding;
  * import com.pulumi.azure.appservice.CustomHostnameBindingArgs;
  * import java.util.ArrayList;
@@ -78,7 +78,7 @@ import javax.annotation.Nullable;
  * 
  *         var exampleCustomHostnameBinding = new CustomHostnameBinding("exampleCustomHostnameBinding", CustomHostnameBindingArgs.builder()
  *             .hostname("www.mywebsite.com")
- *             .appServiceName(exampleAppService.get("name"))
+ *             .appServiceName(exampleAppService.name())
  *             .resourceGroupName(example.name())
  *             .build());
  * 

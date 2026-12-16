@@ -36,8 +36,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.azure.appservice.Plan;
  * import com.pulumi.azure.appservice.PlanArgs;
  * import com.pulumi.azure.appservice.inputs.PlanSkuArgs;
- * import com.pulumi.azurerm.AppService;
- * import com.pulumi.azurerm.AppServiceArgs;
+ * import com.pulumi.azure.appservice.AppService;
+ * import com.pulumi.azure.appservice.AppServiceArgs;
  * import com.pulumi.azurerm.AppServiceSlot;
  * import com.pulumi.azurerm.AppServiceSlotArgs;
  * import com.pulumi.azure.appservice.SlotVirtualNetworkSwiftConnection;
@@ -100,7 +100,7 @@ import javax.annotation.Nullable;
  * 
  *         var example_staging = new AppServiceSlot("example-staging", AppServiceSlotArgs.builder()
  *             .name("staging")
- *             .appServiceName(exampleAppService.get("name"))
+ *             .appServiceName(exampleAppService.name())
  *             .location(example.location())
  *             .resourceGroupName(example.name())
  *             .appServicePlanId(examplePlan.id())
@@ -108,7 +108,7 @@ import javax.annotation.Nullable;
  * 
  *         var exampleSlotVirtualNetworkSwiftConnection = new SlotVirtualNetworkSwiftConnection("exampleSlotVirtualNetworkSwiftConnection", SlotVirtualNetworkSwiftConnectionArgs.builder()
  *             .slotName(example_staging.get("name"))
- *             .appServiceId(exampleAppService.get("id"))
+ *             .appServiceId(exampleAppService.id())
  *             .subnetId(exampleSubnet.id())
  *             .build());
  * 

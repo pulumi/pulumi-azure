@@ -127,6 +127,12 @@ func NewServicePlan(ctx *pulumi.Context,
 	if args.SkuName == nil {
 		return nil, errors.New("invalid value for required argument 'SkuName'")
 	}
+	aliases := pulumi.Aliases([]pulumi.Alias{
+		{
+			Type: pulumi.String("azure:appservice/plan:Plan"),
+		},
+	})
+	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource ServicePlan
 	err := ctx.RegisterResource("azure:appservice/servicePlan:ServicePlan", name, args, &resource, opts...)
