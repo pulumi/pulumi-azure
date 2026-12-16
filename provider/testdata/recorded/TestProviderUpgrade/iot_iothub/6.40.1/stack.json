@@ -841,11 +841,11 @@
               "permissions": "RegistryWrite, ServiceConnect, DeviceConnect",
               "primaryKey": {
                 "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
-                "plaintext": "\"Au9PK5upH0OtgDGkwD7iBu1zu44W11MDIAIoTLLeWtA=\""
+                "plaintext": "\"REDACTED BY PROVIDERTEST\""
               },
               "secondaryKey": {
                 "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
-                "plaintext": "\"ZVtI8vRdiBBAP47cmcQOz9jXjdbx4EAuKAIoTPqBhTc=\""
+                "plaintext": "\"REDACTED BY PROVIDERTEST\""
               }
             },
             {
@@ -853,11 +853,11 @@
               "permissions": "ServiceConnect",
               "primaryKey": {
                 "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
-                "plaintext": "\"gfZHuF3zZnruA7DpNYHAfSUIj3cw657IIAIoTPvqsWA=\""
+                "plaintext": "\"REDACTED BY PROVIDERTEST\""
               },
               "secondaryKey": {
                 "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
-                "plaintext": "\"MGxWn7gv5Y9q9XtUEIaL91SMLn8GkbAgcAIoTJ1uC+8=\""
+                "plaintext": "\"REDACTED BY PROVIDERTEST\""
               }
             },
             {
@@ -865,11 +865,11 @@
               "permissions": "DeviceConnect",
               "primaryKey": {
                 "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
-                "plaintext": "\"DXRokxEhBfLcUTku71CA7mz+m22LuPKMvAIoTPrKmkk=\""
+                "plaintext": "\"REDACTED BY PROVIDERTEST\""
               },
               "secondaryKey": {
                 "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
-                "plaintext": "\"Dv3kNssRMdM+M0J+uaamOff2sSgcXXcpcAIoTLPMZOU=\""
+                "plaintext": "\"REDACTED BY PROVIDERTEST\""
               }
             },
             {
@@ -877,11 +877,11 @@
               "permissions": "RegistryRead",
               "primaryKey": {
                 "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
-                "plaintext": "\"J0QRr/dGoA0/+nktpNJ88/OZAIVVvaDiUAIoTGbBk/Q=\""
+                "plaintext": "\"REDACTED BY PROVIDERTEST\""
               },
               "secondaryKey": {
                 "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
-                "plaintext": "\"xC3ZsnLCOSvy8XA5U7NyAZpUOasWFdBcuAIoTBpISDM=\""
+                "plaintext": "\"REDACTED BY PROVIDERTEST\""
               }
             },
             {
@@ -889,11 +889,11 @@
               "permissions": "RegistryWrite",
               "primaryKey": {
                 "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
-                "plaintext": "\"VrwLx/hYTsHES4mztPse8PeKwh9UcYdE3AIoTINcqwo=\""
+                "plaintext": "\"REDACTED BY PROVIDERTEST\""
               },
               "secondaryKey": {
                 "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
-                "plaintext": "\"ob4TSl43HUXMqedA9dFEYyEG+CVrAwbbBAIoTBNHJEQ=\""
+                "plaintext": "\"REDACTED BY PROVIDERTEST\""
               }
             }
           ],

@@ -115,6 +115,10 @@ const redactedPlaintext = `"REDACTED BY PROVIDERTEST"`
 //   - It redacts empty strings too. A sensitive input that the program left unset is recorded as an
 //     empty secret, and once redacted it diffs against the unset input on replay, which forces a
 //     replacement when the input is ForceNew. Such secrets are restored to the empty string.
+//
+// It also redacts what the sanitizer misses: it only redacts secrets at the top of a property, so a
+// secret inside a plain list or object, such as FunctionApp's siteCredentials[].password, is
+// recorded in the clear. Those are redacted in output-only properties, where that can't cause a diff.
 func repairRecordedSecrets(t *testing.T, stackPath string) {
 	t.Helper()
 	raw, err := os.ReadFile(stackPath)
@@ -141,6 +145,9 @@ func repairRecordedSecrets(t *testing.T, stackPath string) {
 			}
 		}
 		for k, v := range r.Outputs {
+			if !schemaInputs()[string(r.Type)][k] {
+				repaired = redactNestedSecrets(v, true) || repaired
+			}
 			secret, ok := v.(map[string]any)
 			if _, set := r.Inputs[k]; set || !ok || !schemaInputs()[string(r.Type)][k] {
 				continue
@@ -187,6 +194,35 @@ var schemaInputs = sync.OnceValue(func() map[string]map[string]bool {
 	}
 	return inputs
 })
+
+// redactNestedSecrets redacts the plaintext of each string secret nested in v below its top level,
+// reporting whether anything changed. top is true for the value of a property, whose own secret the
+// sanitizer has already redacted.
+func redactNestedSecrets(v any, top bool) bool {
+	switch v := v.(type) {
+	case map[string]any:
+		if v[sig.Key] == sig.Secret {
+			plaintext, ok := v["plaintext"].(string)
+			if top || !ok || !strings.HasPrefix(plaintext, `"`) || plaintext == `""` || plaintext == redactedPlaintext {
+				return false
+			}
+			v["plaintext"] = redactedPlaintext
+			return true
+		}
+		redacted := false
+		for _, e := range v {
+			redacted = redactNestedSecrets(e, false) || redacted
+		}
+		return redacted
+	case []any:
+		redacted := false
+		for _, e := range v {
+			redacted = redactNestedSecrets(e, false) || redacted
+		}
+		return redacted
+	}
+	return false
+}
 
 // repairSecretPlaintext finds the secrets in v and repairs any secrets nested in their plaintext,
 // reporting whether anything changed.
