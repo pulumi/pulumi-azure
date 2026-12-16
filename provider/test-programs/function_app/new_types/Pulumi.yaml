@@ -1,0 +1,77 @@
+name: function_app
+runtime: yaml
+
+# The function_app program after changing each deprecated resource to the type that supersedes it,
+# keeping its name. ServicePlan, WindowsFunctionApp and LinuxFunctionApp alias the old types, so the
+# preview from the 6.40.1 deployment updates them in place instead of replacing them.
+resources:
+
+  exampleResourceGroup:
+    type: azure:core:ResourceGroup
+    properties:
+      location: East US
+
+  exampleAccount:
+    type: azure:storage:Account
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      accountTier: Standard
+      accountReplicationType: LRS
+
+  windowsPlan:
+    type: azure:appservice:ServicePlan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      osType: Windows
+      skuName: Y1
+
+  linuxPlan:
+    type: azure:appservice:ServicePlan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      osType: Linux
+      skuName: Y1
+
+  windowsApp:
+    type: azure:appservice:WindowsFunctionApp
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      servicePlanId: ${windowsPlan.id}
+      storageAccountName: ${exampleAccount.name}
+      storageAccountAccessKey: ${exampleAccount.primaryAccessKey}
+      functionsExtensionVersion: "~4"
+      httpsOnly: true
+      connectionStrings:
+        - name: example
+          type: Custom
+          value: Server=example;Database=example
+      identity:
+        type: SystemAssigned
+      siteConfig:
+        ftpsState: Disabled
+        minimumTlsVersion: "1.2"
+        use32BitWorker: true
+        cors:
+          allowedOrigins:
+            - https://example.com
+        applicationStack:
+          nodeVersion: "~20"
+      tags:
+        environment: test
+
+  linuxApp:
+    type: azure:appservice:LinuxFunctionApp
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      servicePlanId: ${linuxPlan.id}
+      storageAccountName: ${exampleAccount.name}
+      storageAccountAccessKey: ${exampleAccount.primaryAccessKey}
+      functionsExtensionVersion: "~4"
+      siteConfig:
+        applicationStack:
+          pythonVersion: "3.11"

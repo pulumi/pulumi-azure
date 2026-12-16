@@ -1,0 +1,48 @@
+name: appservice_plan
+runtime: yaml
+
+# The appservice_plan program after changing each Plan to the ServicePlan that supersedes it, keeping
+# its name. ServicePlan aliases Plan, so the preview from the 6.40.1 deployment keeps the plans.
+resources:
+
+  exampleResourceGroup:
+    type: azure:core:ResourceGroup
+    properties:
+      location: East US
+
+  linuxPlan:
+    type: azure:appservice:ServicePlan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      osType: Linux
+      skuName: S1
+
+  windowsPlan:
+    type: azure:appservice:ServicePlan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      osType: Windows
+      skuName: S1
+      tags:
+        environment: test
+
+  consumptionPlan:
+    type: azure:appservice:ServicePlan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      osType: Windows
+      skuName: Y1
+
+  # The apps that supersede `AppService` and `FunctionApp` accept a `Plan`'s ID.
+  linuxWebApp:
+    type: azure:appservice:LinuxWebApp
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      servicePlanId: ${linuxPlan.id}
+      siteConfig:
+        applicationStack:
+          nodeVersion: 22-lts

@@ -25,6 +25,31 @@ func Test_appservice_plan(t *testing.T) {
 	test(t, filepath.Join("test-programs", "appservice_plan"))
 }
 
+func Test_function_app(t *testing.T) {
+	test(t, filepath.Join("test-programs", "function_app"))
+}
+
+func Test_app_service(t *testing.T) {
+	test(t, filepath.Join("test-programs", "app_service"))
+}
+
+// The kept Plan, AppService and FunctionApp deployments, previewed after changing each resource to
+// the type that supersedes it. Those types alias the old ones, so the resources are kept.
+func Test_appservice_plan_new_types(t *testing.T) {
+	test(t, filepath.Join("test-programs", "appservice_plan"),
+		optproviderupgrade.NewSourcePath(filepath.Join("test-programs", "appservice_plan", "new_types")))
+}
+
+func Test_function_app_new_types(t *testing.T) {
+	test(t, filepath.Join("test-programs", "function_app"),
+		optproviderupgrade.NewSourcePath(filepath.Join("test-programs", "function_app", "new_types")))
+}
+
+func Test_app_service_new_types(t *testing.T) {
+	test(t, filepath.Join("test-programs", "app_service"),
+		optproviderupgrade.NewSourcePath(filepath.Join("test-programs", "app_service", "new_types")))
+}
+
 func Test_dns(t *testing.T) {
 	test(t, filepath.Join("test-programs", "dns"))
 }

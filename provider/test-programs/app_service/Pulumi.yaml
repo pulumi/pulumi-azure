@@ -1,0 +1,90 @@
+name: app_service
+runtime: yaml
+
+# Upstream removed `AppService` in v5.0. This provider keeps it (patch 0012) so that v6 programs that
+# use it need no changes, so this program is the same in v6 and v7.
+resources:
+
+  exampleResourceGroup:
+    type: azure:core:ResourceGroup
+    properties:
+      location: East US
+
+  windowsPlan:
+    type: azure:appservice:Plan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      sku:
+        tier: Basic
+        size: B1
+
+  linuxPlan:
+    type: azure:appservice:Plan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      kind: Linux
+      reserved: true
+      sku:
+        tier: Basic
+        size: B1
+
+  windowsApp:
+    type: azure:appservice:AppService
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      appServicePlanId: ${windowsPlan.id}
+      httpsOnly: true
+      clientAffinityEnabled: false
+      appSettings:
+        SOME_KEY: some-value
+      connectionStrings:
+        - name: Database
+          type: SQLServer
+          value: Server=some-server.mydomain.com;Integrated Security=SSPI
+      identity:
+        type: SystemAssigned
+      logs:
+        detailedErrorMessagesEnabled: true
+        httpLogs:
+          fileSystem:
+            retentionInDays: 7
+            retentionInMb: 35
+      siteConfig:
+        alwaysOn: true
+        dotnetFrameworkVersion: v6.0
+        ftpsState: Disabled
+        http2Enabled: true
+        minTlsVersion: "1.2"
+        use32BitWorkerProcess: true
+        defaultDocuments:
+          - index.html
+        ipRestrictions:
+          - name: office
+            ipAddress: 203.0.113.0/24
+            priority: 100
+            action: Allow
+        cors:
+          allowedOrigins:
+            - https://example.com
+      tags:
+        environment: test
+
+  linuxApp:
+    type: azure:appservice:AppService
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      appServicePlanId: ${linuxPlan.id}
+      appSettings:
+        WEBSITES_ENABLE_APP_SERVICE_STORAGE: "false"
+      siteConfig:
+        alwaysOn: true
+        linuxFxVersion: NODE|20-lts
+        ftpsState: FtpsOnly
+
+outputs:
+  windowsHostname: ${windowsApp.defaultSiteHostname}
+  linuxHostname: ${linuxApp.defaultSiteHostname}

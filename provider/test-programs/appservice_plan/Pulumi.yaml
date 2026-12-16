@@ -42,7 +42,7 @@ resources:
         tier: Dynamic
         size: Y1
 
-  # The apps that replace the removed `AppService` and `FunctionApp` accept a `Plan`'s ID.
+  # The apps that supersede `AppService` and `FunctionApp` accept a `Plan`'s ID.
   linuxWebApp:
     type: azure:appservice:LinuxWebApp
     properties:
