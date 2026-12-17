@@ -1,0 +1,3295 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Zaid Ajaj <zaid.naom@gmail.com>
+Date: Tue, 15 Dec 2026 16:28:54 +0100
+Subject: [PATCH] Restore azurerm_function_app
+
+Upstream removed azurerm_function_app in v5.0. Pulumi keeps it so that
+programs using azure.appservice.FunctionApp, including the Node.js
+CallbackFunctionApp helpers built on it, keep working on v7 without a
+migration. The schema and implementation are v4.81.0's, so existing
+state reads as-is.
+
+The resource still uses the track-1 web SDK (2021-02-01), which v5.0
+dropped from the web client: this adds back only the apps client it
+needs, plus the helpers that lived in app_service.go, function_app.go,
+app_service_resource.go, app_service_site_source_control.go and
+cors_settings.go. The plan-tier lookup now uses the appserviceplans
+client that azurerm_service_plan uses.
+
+diff --git a/internal/services/web/client/client.go b/internal/services/web/client/client.go
+index 2b16c0de7630..1e6d5e9b94b7 100644
+--- a/internal/services/web/client/client.go
++++ b/internal/services/web/client/client.go
+@@ -6,6 +6,7 @@ package client
+ import (
+ 	"fmt"
+ 
++	"github.com/Azure/azure-sdk-for-go/services/web/mgmt/2021-02-01/web" // nolint: staticcheck
+ 	"github.com/hashicorp/go-azure-sdk/resource-manager/certificateregistration/2023-12-01/appservicecertificateorders"
+ 	"github.com/hashicorp/go-azure-sdk/resource-manager/web/2023-12-01/certificates"
+ 	"github.com/hashicorp/go-azure-sdk/resource-manager/web/2023-12-01/webapps"
+@@ -16,6 +17,9 @@ type Client struct {
+ 	AppServiceCertificateOrdersClient *appservicecertificateorders.AppServiceCertificateOrdersClient
+ 	CertificatesClient                *certificates.CertificatesClient
+ 	WebAppsClient                     *webapps.WebAppsClient
++
++	// azure-sdk-for-go, used only by azurerm_function_app, which Pulumi keeps after upstream removed it in v5.0.
++	AppServicesClientV1 *web.AppsClient
+ }
+ 
+ func NewClient(o *common.ClientOptions) (*Client, error) {
+@@ -37,9 +41,15 @@ func NewClient(o *common.ClientOptions) (*Client, error) {
+ 	}
+ 	o.Configure(webAppsClient.Client, o.Authorizers.ResourceManager)
+ 
++	// Track 1
++	appServicesClient := web.NewAppsClientWithBaseURI(o.ResourceManagerEndpoint, o.SubscriptionId)
++	o.ConfigureClient(&appServicesClient.Client, o.ResourceManagerAuthorizer)
++
+ 	return &Client{
+ 		AppServiceCertificateOrdersClient: appServiceCertificateOrdersClient,
+ 		CertificatesClient:                certificatesClient,
+ 		WebAppsClient:                     webAppsClient,
++
++		AppServicesClientV1: &appServicesClient,
+ 	}, nil
+ }
+diff --git a/internal/services/web/function_app.go b/internal/services/web/function_app.go
+new file mode 100644
+index 000000000000..d5a82d6f2306
+--- /dev/null
++++ b/internal/services/web/function_app.go
+@@ -0,0 +1,559 @@
++// Copyright IBM Corp. 2014, 2025
++// SPDX-License-Identifier: MPL-2.0
++
++// Pulumi: restored from terraform-provider-azurerm v4.81.0 (function_app.go) for
++// azurerm_function_app, which upstream removed in v5.0 and Pulumi keeps so that programs
++// using azure.appservice.FunctionApp keep working.
++
++package web
++
++import (
++	"context"
++	"fmt"
++	"log"
++	"strings"
++
++	"github.com/Azure/azure-sdk-for-go/services/web/mgmt/2021-02-01/web" // nolint: staticcheck
++	"github.com/google/uuid"
++	"github.com/hashicorp/go-azure-helpers/lang/pointer"
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/commonids"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/clients"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/validation"
++)
++
++func schemaAppServiceFunctionAppSiteConfig() *pluginsdk.Schema {
++	return &pluginsdk.Schema{
++		Type:     pluginsdk.TypeList,
++		Optional: true,
++		Computed: true,
++		MaxItems: 1,
++		Elem: &pluginsdk.Resource{
++			Schema: map[string]*pluginsdk.Schema{
++				"always_on": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Default:  false,
++				},
++
++				"cors": SchemaWebCorsSettings(),
++
++				"ftps_state": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++					Computed: true,
++					ValidateFunc: validation.StringInSlice([]string{
++						string(web.FtpsStateAllAllowed),
++						string(web.FtpsStateDisabled),
++						string(web.FtpsStateFtpsOnly),
++					}, false),
++				},
++
++				"http2_enabled": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Default:  false,
++				},
++
++				"ip_restriction": schemaAppServiceIpRestriction(),
++
++				"linux_fx_version": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++					Computed: true,
++				},
++
++				"min_tls_version": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++					Computed: true,
++					ValidateFunc: validation.StringInSlice([]string{
++						string(web.SupportedTLSVersionsOneFullStopZero),
++						string(web.SupportedTLSVersionsOneFullStopOne),
++						string(web.SupportedTLSVersionsOneFullStopTwo),
++					}, false),
++				},
++
++				"pre_warmed_instance_count": {
++					Type:         pluginsdk.TypeInt,
++					Optional:     true,
++					Computed:     true,
++					ValidateFunc: validation.IntBetween(0, 20),
++				},
++
++				"scm_ip_restriction": schemaAppServiceIpRestriction(),
++
++				"scm_type": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++					Computed: true,
++					ValidateFunc: validation.StringInSlice([]string{
++						string(web.ScmTypeBitbucketGit),
++						string(web.ScmTypeBitbucketHg),
++						string(web.ScmTypeCodePlexGit),
++						string(web.ScmTypeCodePlexHg),
++						string(web.ScmTypeDropbox),
++						string(web.ScmTypeExternalGit),
++						string(web.ScmTypeExternalHg),
++						string(web.ScmTypeGitHub),
++						string(web.ScmTypeLocalGit),
++						string(web.ScmTypeNone),
++						string(web.ScmTypeOneDrive),
++						string(web.ScmTypeTfs),
++						string(web.ScmTypeVSO),
++						string(web.ScmTypeVSTSRM),
++					}, false),
++				},
++
++				"scm_use_main_ip_restriction": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Default:  false,
++				},
++
++				"use_32_bit_worker_process": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Default:  true,
++				},
++
++				"websockets_enabled": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Default:  false,
++				},
++
++				// The following is only used for "slots"
++				"auto_swap_slot_name": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++				},
++
++				"health_check_path": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++				},
++
++				"java_version": {
++					Type:         pluginsdk.TypeString,
++					Optional:     true,
++					ValidateFunc: validation.StringInSlice([]string{"1.8", "11", "17"}, false),
++				},
++
++				"elastic_instance_minimum": {
++					Type:     pluginsdk.TypeInt,
++					Optional: true,
++					Computed: true,
++					ValidateFunc: func() pluginsdk.SchemaValidateFunc {
++						return validation.IntBetween(1, 20)
++					}(),
++				},
++
++				"app_scale_limit": {
++					Type:         pluginsdk.TypeInt,
++					Optional:     true,
++					Computed:     true,
++					ValidateFunc: validation.IntAtLeast(0),
++				},
++
++				"runtime_scale_monitoring_enabled": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Default:  false,
++				},
++
++				"dotnet_framework_version": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++					Default:  "v4.0",
++					ValidateFunc: validation.StringInSlice([]string{
++						"v4.0",
++						"v5.0",
++						"v6.0",
++					}, false),
++				},
++
++				"vnet_route_all_enabled": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Computed: true,
++				},
++			},
++		},
++	}
++}
++
++func getBasicFunctionAppAppSettings(d *pluginsdk.ResourceData, appServiceTier, endpointSuffix string, existingSettings map[string]*string) ([]web.NameValuePair, error) {
++	// TODO: This is a workaround since there are no public Functions API
++	// You may track the API request here: https://github.com/Azure/azure-rest-api-specs/issues/3750
++	dashboardPropName := "AzureWebJobsDashboard"
++	storagePropName := "AzureWebJobsStorage"
++	functionVersionPropName := "FUNCTIONS_EXTENSION_VERSION"
++
++	contentSharePropName := "WEBSITE_CONTENTSHARE"
++	contentFileConnStringPropName := "WEBSITE_CONTENTAZUREFILECONNECTIONSTRING"
++
++	var storageConnection string
++
++	storageAccountName := ""
++	if v, ok := d.GetOk("storage_account_name"); ok {
++		storageAccountName = v.(string)
++	}
++
++	storageAccountKey := ""
++	if v, ok := d.GetOk("storage_account_access_key"); ok {
++		storageAccountKey = v.(string)
++	}
++
++	if storageAccountName == "" && storageAccountKey == "" {
++		return nil, fmt.Errorf("both `storage_account_name` and `storage_account_access_key` must be specified")
++	}
++
++	if (storageAccountName == "" && storageAccountKey != "") || (storageAccountName != "" && storageAccountKey == "") {
++		return nil, fmt.Errorf("both `storage_account_name` and `storage_account_access_key` must be specified")
++	}
++
++	if storageAccountKey != "" && storageAccountName != "" {
++		storageConnection = fmt.Sprintf("DefaultEndpointsProtocol=https;AccountName=%s;AccountKey=%s;EndpointSuffix=%s", storageAccountName, storageAccountKey, endpointSuffix)
++	}
++
++	functionVersion := d.Get("version").(string)
++	var contentShare string
++	contentSharePreviouslySet := false
++	if currentContentShare, ok := existingSettings[contentSharePropName]; ok {
++		contentShare = *currentContentShare
++		contentSharePreviouslySet = true
++	} else {
++		suffix := uuid.New().String()[0:4]
++		contentShare = strings.ToLower(d.Get("name").(string)) + suffix
++	}
++
++	basicSettings := []web.NameValuePair{
++		{Name: &storagePropName, Value: &storageConnection},
++		{Name: &functionVersionPropName, Value: &functionVersion},
++	}
++
++	if d.Get("enable_builtin_logging").(bool) {
++		basicSettings = append(basicSettings, web.NameValuePair{
++			Name:  &dashboardPropName,
++			Value: &storageConnection,
++		})
++	}
++
++	consumptionSettings := []web.NameValuePair{
++		{Name: &contentSharePropName, Value: &contentShare},
++		{Name: &contentFileConnStringPropName, Value: &storageConnection},
++	}
++
++	// If there's an existing value for content, we need to send it. This can be the case for PremiumV2/PremiumV3 plans where the value has been previously configured.
++	if contentSharePreviouslySet {
++		return append(basicSettings, consumptionSettings...), nil
++	}
++
++	// On consumption and premium plans include WEBSITE_CONTENT components, unless it's a Linux consumption plan
++	// Note: The docs on this are misleading. Premium here refers explicitly to `ElasticPremium`, and not `PremiumV2` / `PremiumV3` etc.
++	if (!strings.EqualFold(appServiceTier, "dynamic") || !strings.EqualFold(d.Get("os_type").(string), "linux")) &&
++		(strings.EqualFold(appServiceTier, "dynamic") || strings.HasPrefix(strings.ToLower(appServiceTier), "elastic")) {
++		return append(basicSettings, consumptionSettings...), nil
++	}
++
++	return basicSettings, nil
++}
++
++func getFunctionAppServiceTier(ctx context.Context, appServicePlanId string, meta interface{}) (string, error) {
++	// v4.81.0 read the plan with the Track 1 SDK; the plans client is gone in v5, so this uses the
++	// same go-azure-sdk client as azurerm_service_plan and azurerm_app_service_plan.
++	id, err := commonids.ParseAppServicePlanIDInsensitively(appServicePlanId)
++	if err != nil {
++		return "", fmt.Errorf("[ERROR] Unable to parse App Service Plan ID %q: %+v", appServicePlanId, err)
++	}
++
++	log.Printf("[DEBUG] Retrieving %s", id)
++
++	appServicePlansClient := meta.(*clients.Client).AppService.ServicePlanClient
++	appServicePlan, err := appServicePlansClient.Get(ctx, *id)
++	if err != nil {
++		return "", fmt.Errorf("[ERROR] Could not retrieve App Service Plan ID %q: %+v", appServicePlanId, err)
++	}
++
++	if model := appServicePlan.Model; model != nil {
++		if sku := model.Sku; sku != nil {
++			if tier := sku.Tier; tier != nil {
++				return *tier, nil
++			}
++		}
++	}
++	return "", fmt.Errorf("no `sku` block was returned for App Service Plan ID %q", appServicePlanId)
++}
++
++func expandFunctionAppAppSettings(d *pluginsdk.ResourceData, basicAppSettings []web.NameValuePair) map[string]*string {
++	output := expandAppServiceAppSettings(d)
++
++	for _, p := range basicAppSettings {
++		output[*p.Name] = p.Value
++	}
++
++	return output
++}
++
++func expandFunctionAppSiteConfig(d *pluginsdk.ResourceData) (web.SiteConfig, error) {
++	configs := d.Get("site_config").([]interface{})
++	siteConfig := web.SiteConfig{}
++
++	if len(configs) == 0 {
++		return siteConfig, nil
++	}
++
++	config := configs[0].(map[string]interface{})
++
++	if v, ok := config["always_on"]; ok {
++		siteConfig.AlwaysOn = pointer.To(v.(bool))
++	}
++
++	if v, ok := config["use_32_bit_worker_process"]; ok {
++		siteConfig.Use32BitWorkerProcess = pointer.To(v.(bool))
++	}
++
++	if v, ok := config["websockets_enabled"]; ok {
++		siteConfig.WebSocketsEnabled = pointer.To(v.(bool))
++	}
++
++	if v, ok := config["linux_fx_version"]; ok {
++		siteConfig.LinuxFxVersion = pointer.To(v.(string))
++	}
++
++	if v, ok := config["cors"]; ok {
++		expand := ExpandWebCorsSettings(v)
++		siteConfig.Cors = &expand
++	}
++
++	if v, ok := config["http2_enabled"]; ok {
++		siteConfig.HTTP20Enabled = pointer.To(v.(bool))
++	}
++
++	if v, ok := config["ip_restriction"]; ok {
++		restrictions, err := expandAppServiceIpRestriction(v)
++		if err != nil {
++			return siteConfig, err
++		}
++		siteConfig.IPSecurityRestrictions = &restrictions
++	}
++
++	if v, ok := config["scm_use_main_ip_restriction"]; ok {
++		siteConfig.ScmIPSecurityRestrictionsUseMain = pointer.To(v.(bool))
++	}
++
++	if v, ok := config["scm_ip_restriction"]; ok {
++		scmIPSecurityRestrictions := v.([]interface{})
++		scmRestrictions, err := expandAppServiceIpRestriction(scmIPSecurityRestrictions)
++		if err != nil {
++			return siteConfig, err
++		}
++		siteConfig.ScmIPSecurityRestrictions = &scmRestrictions
++	}
++
++	if v, ok := config["min_tls_version"]; ok {
++		siteConfig.MinTLSVersion = web.SupportedTLSVersions(v.(string))
++	}
++
++	if v, ok := config["ftps_state"]; ok {
++		siteConfig.FtpsState = web.FtpsState(v.(string))
++	}
++
++	if v, ok := config["pre_warmed_instance_count"]; ok {
++		siteConfig.PreWarmedInstanceCount = pointer.To(int32(v.(int)))
++	}
++
++	if v, ok := config["scm_type"]; ok {
++		siteConfig.ScmType = web.ScmType(v.(string))
++	}
++
++	// This optional parameter can only present in "slot" resources
++	if v, ok := config["auto_swap_slot_name"]; ok {
++		siteConfig.AutoSwapSlotName = pointer.To(v.(string))
++	}
++
++	if v, ok := config["health_check_path"]; ok {
++		siteConfig.HealthCheckPath = pointer.To(v.(string))
++	}
++
++	if v, ok := config["java_version"]; ok {
++		siteConfig.JavaVersion = pointer.To(v.(string))
++	}
++
++	if v, ok := config["elastic_instance_minimum"]; ok && v.(int) > 0 {
++		siteConfig.MinimumElasticInstanceCount = pointer.To(int32(v.(int)))
++	}
++
++	if v, ok := config["app_scale_limit"]; ok {
++		siteConfig.FunctionAppScaleLimit = pointer.To(int32(v.(int)))
++	}
++
++	if v, ok := config["runtime_scale_monitoring_enabled"]; ok {
++		siteConfig.FunctionsRuntimeScaleMonitoringEnabled = pointer.To(v.(bool))
++	}
++
++	if v, ok := config["dotnet_framework_version"]; ok {
++		siteConfig.NetFrameworkVersion = pointer.To(v.(string))
++	}
++
++	if v, ok := config["vnet_route_all_enabled"]; ok {
++		siteConfig.VnetRouteAllEnabled = pointer.To(v.(bool))
++	}
++
++	return siteConfig, nil
++}
++
++func flattenFunctionAppSiteConfig(input *web.SiteConfig) []interface{} {
++	results := make([]interface{}, 0)
++	result := make(map[string]interface{})
++
++	if input == nil {
++		log.Printf("[DEBUG] SiteConfig is nil")
++		return results
++	}
++
++	if input.AlwaysOn != nil {
++		result["always_on"] = *input.AlwaysOn
++	}
++
++	if input.Use32BitWorkerProcess != nil {
++		result["use_32_bit_worker_process"] = *input.Use32BitWorkerProcess
++	}
++
++	if input.WebSocketsEnabled != nil {
++		result["websockets_enabled"] = *input.WebSocketsEnabled
++	}
++
++	if input.LinuxFxVersion != nil {
++		result["linux_fx_version"] = *input.LinuxFxVersion
++	}
++
++	if input.HTTP20Enabled != nil {
++		result["http2_enabled"] = *input.HTTP20Enabled
++	}
++
++	if input.PreWarmedInstanceCount != nil {
++		result["pre_warmed_instance_count"] = *input.PreWarmedInstanceCount
++	}
++
++	result["ip_restriction"] = flattenAppServiceIpRestriction(input.IPSecurityRestrictions)
++
++	if input.ScmIPSecurityRestrictionsUseMain != nil {
++		result["scm_use_main_ip_restriction"] = *input.ScmIPSecurityRestrictionsUseMain
++	}
++
++	result["scm_ip_restriction"] = flattenAppServiceIpRestriction(input.ScmIPSecurityRestrictions)
++
++	result["min_tls_version"] = string(input.MinTLSVersion)
++	result["ftps_state"] = string(input.FtpsState)
++	result["scm_type"] = string(input.ScmType)
++
++	result["cors"] = FlattenWebCorsSettings(input.Cors)
++
++	if input.AutoSwapSlotName != nil {
++		result["auto_swap_slot_name"] = *input.AutoSwapSlotName
++	}
++
++	if input.HealthCheckPath != nil {
++		result["health_check_path"] = *input.HealthCheckPath
++	}
++
++	if input.JavaVersion != nil {
++		result["java_version"] = *input.JavaVersion
++	}
++
++	if input.MinimumElasticInstanceCount != nil {
++		result["elastic_instance_minimum"] = *input.MinimumElasticInstanceCount
++	}
++
++	if input.FunctionAppScaleLimit != nil {
++		result["app_scale_limit"] = *input.FunctionAppScaleLimit
++	}
++
++	if input.FunctionsRuntimeScaleMonitoringEnabled != nil {
++		result["runtime_scale_monitoring_enabled"] = *input.FunctionsRuntimeScaleMonitoringEnabled
++	}
++
++	if input.NetFrameworkVersion != nil {
++		result["dotnet_framework_version"] = *input.NetFrameworkVersion
++	}
++
++	vnetRouteAllEnabled := false
++	if input.VnetRouteAllEnabled != nil {
++		vnetRouteAllEnabled = *input.VnetRouteAllEnabled
++	}
++	result["vnet_route_all_enabled"] = vnetRouteAllEnabled
++
++	results = append(results, result)
++	return results
++}
++
++func expandFunctionAppConnectionStrings(d *pluginsdk.ResourceData) map[string]*web.ConnStringValueTypePair {
++	input := d.Get("connection_string").(*pluginsdk.Set).List()
++	output := make(map[string]*web.ConnStringValueTypePair, len(input))
++
++	for _, v := range input {
++		vals := v.(map[string]interface{})
++
++		csName := vals["name"].(string)
++		csType := vals["type"].(string)
++		csValue := vals["value"].(string)
++
++		output[csName] = &web.ConnStringValueTypePair{
++			Value: pointer.To(csValue),
++			Type:  web.ConnectionStringType(csType),
++		}
++	}
++
++	return output
++}
++
++func flattenFunctionAppConnectionStrings(input map[string]*web.ConnStringValueTypePair) interface{} {
++	results := make([]interface{}, 0)
++
++	for k, v := range input {
++		result := make(map[string]interface{})
++		result["name"] = k
++		result["type"] = string(v.Type)
++		result["value"] = *v.Value
++		results = append(results, result)
++	}
++
++	return results
++}
++
++func flattenFunctionAppSiteCredential(input *web.UserProperties) []interface{} {
++	results := make([]interface{}, 0)
++	result := make(map[string]interface{})
++
++	if input == nil {
++		log.Printf("[DEBUG] UserProperties is nil")
++		return results
++	}
++
++	if input.PublishingUserName != nil {
++		result["username"] = *input.PublishingUserName
++	}
++
++	if input.PublishingPassword != nil {
++		result["password"] = *input.PublishingPassword
++	}
++
++	return append(results, result)
++}
++
++func appSettingsMapToNameValuePair(input map[string]*string) *[]web.NameValuePair {
++	if len(input) == 0 {
++		return nil
++	}
++	result := make([]web.NameValuePair, 0)
++	for k, v := range input {
++		result = append(result, web.NameValuePair{
++			Name:  pointer.To(k),
++			Value: v,
++		})
++	}
++
++	return &result
++}
+diff --git a/internal/services/web/function_app_legacy_helpers.go b/internal/services/web/function_app_legacy_helpers.go
+new file mode 100644
+index 000000000000..211c8defa826
+--- /dev/null
++++ b/internal/services/web/function_app_legacy_helpers.go
+@@ -0,0 +1,1118 @@
++// Copyright IBM Corp. 2014, 2025
++// SPDX-License-Identifier: MPL-2.0
++
++// Pulumi: restored from terraform-provider-azurerm v4.81.0 (app_service.go,
++// app_service_resource.go, app_service_site_source_control.go and cors_settings.go) for
++// azurerm_function_app, which upstream removed in v5.0 and Pulumi keeps so that programs
++// using azure.appservice.FunctionApp keep working.
++
++package web
++
++import (
++	"fmt"
++	"log"
++	"math"
++	"strings"
++
++	"github.com/Azure/azure-sdk-for-go/services/web/mgmt/2021-02-01/web" // nolint: staticcheck
++	"github.com/hashicorp/go-azure-helpers/lang/pointer"
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/identity"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/validation"
++)
++
++func schemaAppServiceAadAuthSettings() *pluginsdk.Schema {
++	return &pluginsdk.Schema{
++		Type:     pluginsdk.TypeList,
++		Optional: true,
++		MaxItems: 1,
++		Elem: &pluginsdk.Resource{
++			Schema: map[string]*pluginsdk.Schema{
++				"client_id": {
++					Type:     pluginsdk.TypeString,
++					Required: true,
++				},
++				"client_secret": {
++					Type:      pluginsdk.TypeString,
++					Optional:  true,
++					Sensitive: true,
++				},
++				"allowed_audiences": {
++					Type:     pluginsdk.TypeList,
++					Optional: true,
++					Elem:     &pluginsdk.Schema{Type: pluginsdk.TypeString},
++				},
++			},
++		},
++	}
++}
++
++func schemaAppServiceFacebookAuthSettings() *pluginsdk.Schema {
++	return &pluginsdk.Schema{
++		Type:     pluginsdk.TypeList,
++		Optional: true,
++		MaxItems: 1,
++		Elem: &pluginsdk.Resource{
++			Schema: map[string]*pluginsdk.Schema{
++				"app_id": {
++					Type:     pluginsdk.TypeString,
++					Required: true,
++				},
++				"app_secret": {
++					Type:      pluginsdk.TypeString,
++					Required:  true,
++					Sensitive: true,
++				},
++				"oauth_scopes": {
++					Type:     pluginsdk.TypeList,
++					Optional: true,
++					Elem:     &pluginsdk.Schema{Type: pluginsdk.TypeString},
++				},
++			},
++		},
++	}
++}
++
++func schemaAppServiceGoogleAuthSettings() *pluginsdk.Schema {
++	return &pluginsdk.Schema{
++		Type:     pluginsdk.TypeList,
++		Optional: true,
++		MaxItems: 1,
++		Elem: &pluginsdk.Resource{
++			Schema: map[string]*pluginsdk.Schema{
++				"client_id": {
++					Type:     pluginsdk.TypeString,
++					Required: true,
++				},
++				"client_secret": {
++					Type:      pluginsdk.TypeString,
++					Required:  true,
++					Sensitive: true,
++				},
++				"oauth_scopes": {
++					Type:     pluginsdk.TypeList,
++					Optional: true,
++					Elem:     &pluginsdk.Schema{Type: pluginsdk.TypeString},
++				},
++			},
++		},
++	}
++}
++
++func schemaAppServiceMicrosoftAuthSettings() *pluginsdk.Schema {
++	return &pluginsdk.Schema{
++		Type:     pluginsdk.TypeList,
++		Optional: true,
++		MaxItems: 1,
++		Elem: &pluginsdk.Resource{
++			Schema: map[string]*pluginsdk.Schema{
++				"client_id": {
++					Type:     pluginsdk.TypeString,
++					Required: true,
++				},
++				"client_secret": {
++					Type:      pluginsdk.TypeString,
++					Required:  true,
++					Sensitive: true,
++				},
++				"oauth_scopes": {
++					Type:     pluginsdk.TypeList,
++					Optional: true,
++					Elem:     &pluginsdk.Schema{Type: pluginsdk.TypeString},
++				},
++			},
++		},
++	}
++}
++
++func schemaAppServiceTwitterAuthSettings() *pluginsdk.Schema {
++	return &pluginsdk.Schema{
++		Type:     pluginsdk.TypeList,
++		Optional: true,
++		MaxItems: 1,
++		Elem: &pluginsdk.Resource{
++			Schema: map[string]*pluginsdk.Schema{
++				"consumer_key": {
++					Type:     pluginsdk.TypeString,
++					Required: true,
++				},
++				"consumer_secret": {
++					Type:      pluginsdk.TypeString,
++					Required:  true,
++					Sensitive: true,
++				},
++			},
++		},
++	}
++}
++
++func schemaAppServiceAuthSettings() *pluginsdk.Schema {
++	return &pluginsdk.Schema{
++		Type:     pluginsdk.TypeList,
++		Optional: true,
++		Computed: true,
++		MaxItems: 1,
++		Elem: &pluginsdk.Resource{
++			Schema: map[string]*pluginsdk.Schema{
++				"enabled": {
++					Type:     pluginsdk.TypeBool,
++					Required: true,
++				},
++
++				"additional_login_params": {
++					Type:     pluginsdk.TypeMap,
++					Optional: true,
++					Elem: &pluginsdk.Schema{
++						Type: pluginsdk.TypeString,
++					},
++				},
++
++				"allowed_external_redirect_urls": {
++					Type:     pluginsdk.TypeList,
++					Optional: true,
++					Elem:     &pluginsdk.Schema{Type: pluginsdk.TypeString},
++				},
++
++				"default_provider": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++					ValidateFunc: validation.StringInSlice([]string{
++						string(web.BuiltInAuthenticationProviderAzureActiveDirectory),
++						string(web.BuiltInAuthenticationProviderFacebook),
++						// TODO: add GitHub Auth when API bump merged
++						// string(web.BuiltInAuthenticationProviderGithub),
++						string(web.BuiltInAuthenticationProviderGoogle),
++						string(web.BuiltInAuthenticationProviderMicrosoftAccount),
++						string(web.BuiltInAuthenticationProviderTwitter),
++					}, false),
++				},
++
++				"issuer": {
++					Type:         pluginsdk.TypeString,
++					Optional:     true,
++					ValidateFunc: validation.IsURLWithScheme([]string{"http", "https"}),
++				},
++
++				"runtime_version": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++				},
++
++				"token_refresh_extension_hours": {
++					Type:     pluginsdk.TypeFloat,
++					Optional: true,
++					Default:  72,
++				},
++
++				"token_store_enabled": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Default:  false,
++				},
++
++				"unauthenticated_client_action": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++					ValidateFunc: validation.StringInSlice([]string{
++						string(web.UnauthenticatedClientActionAllowAnonymous),
++						string(web.UnauthenticatedClientActionRedirectToLoginPage),
++					}, false),
++				},
++
++				"active_directory": schemaAppServiceAadAuthSettings(),
++
++				"facebook": schemaAppServiceFacebookAuthSettings(),
++
++				"google": schemaAppServiceGoogleAuthSettings(),
++
++				"microsoft": schemaAppServiceMicrosoftAuthSettings(),
++
++				"twitter": schemaAppServiceTwitterAuthSettings(),
++			},
++		},
++	}
++}
++
++func schemaAppServiceIpRestriction() *pluginsdk.Schema {
++	return &pluginsdk.Schema{
++		Type:       pluginsdk.TypeList,
++		Optional:   true,
++		Computed:   true,
++		ConfigMode: pluginsdk.SchemaConfigModeAttr,
++		Elem: &pluginsdk.Resource{
++			Schema: map[string]*pluginsdk.Schema{
++				"ip_address": {
++					Type:         pluginsdk.TypeString,
++					Optional:     true,
++					ValidateFunc: validation.StringIsNotEmpty,
++				},
++
++				"service_tag": {
++					Type:         pluginsdk.TypeString,
++					Optional:     true,
++					ValidateFunc: validation.StringIsNotEmpty,
++				},
++
++				"virtual_network_subnet_id": {
++					Type:         pluginsdk.TypeString,
++					Optional:     true,
++					ValidateFunc: validation.StringIsNotEmpty,
++				},
++
++				"name": {
++					Type:         pluginsdk.TypeString,
++					Optional:     true,
++					Computed:     true,
++					ValidateFunc: validation.StringIsNotEmpty,
++				},
++
++				"priority": {
++					Type:         pluginsdk.TypeInt,
++					Optional:     true,
++					Default:      65000,
++					ValidateFunc: validation.IntBetween(1, math.MaxInt32),
++				},
++
++				"action": {
++					Type:     pluginsdk.TypeString,
++					Default:  "Allow",
++					Optional: true,
++					ValidateFunc: validation.StringInSlice([]string{
++						"Allow",
++						"Deny",
++					}, false),
++				},
++
++				// lintignore:XS003
++				"headers": {
++					Type:       pluginsdk.TypeList,
++					Optional:   true,
++					Computed:   true,
++					MaxItems:   1,
++					ConfigMode: pluginsdk.SchemaConfigModeAttr,
++					Elem: &pluginsdk.Resource{
++						Schema: map[string]*pluginsdk.Schema{
++							// lintignore:S018
++							"x_forwarded_host": {
++								Type:     pluginsdk.TypeSet,
++								Optional: true,
++								MaxItems: 8,
++								Elem: &pluginsdk.Schema{
++									Type: pluginsdk.TypeString,
++								},
++							},
++
++							// lintignore:S018
++							"x_forwarded_for": {
++								Type:     pluginsdk.TypeSet,
++								Optional: true,
++								MaxItems: 8,
++								Elem: &pluginsdk.Schema{
++									Type:         pluginsdk.TypeString,
++									ValidateFunc: validation.IsCIDR,
++								},
++							},
++
++							// lintignore:S018
++							"x_azure_fdid": {
++								Type:     pluginsdk.TypeSet,
++								Optional: true,
++								MaxItems: 8,
++								Elem: &pluginsdk.Schema{
++									Type:         pluginsdk.TypeString,
++									ValidateFunc: validation.IsUUID,
++								},
++							},
++
++							// lintignore:S018
++							"x_fd_health_probe": {
++								Type:     pluginsdk.TypeSet,
++								Optional: true,
++								MaxItems: 1,
++								Elem: &pluginsdk.Schema{
++									Type: pluginsdk.TypeString,
++									ValidateFunc: validation.StringInSlice([]string{
++										"1",
++									}, false),
++								},
++							},
++						},
++					},
++				},
++			},
++		},
++	}
++}
++
++func expandAppServiceAuthSettings(input []interface{}) web.SiteAuthSettingsProperties {
++	siteAuthSettingsProperties := web.SiteAuthSettingsProperties{}
++
++	if len(input) == 0 {
++		return siteAuthSettingsProperties
++	}
++
++	setting := input[0].(map[string]interface{})
++
++	if v, ok := setting["enabled"]; ok {
++		siteAuthSettingsProperties.Enabled = pointer.To(v.(bool))
++	}
++
++	if v, ok := setting["additional_login_params"]; ok {
++		input := v.(map[string]interface{})
++
++		additionalLoginParams := make([]string, 0)
++		for k, v := range input {
++			additionalLoginParams = append(additionalLoginParams, fmt.Sprintf("%s=%s", k, v.(string)))
++		}
++
++		siteAuthSettingsProperties.AdditionalLoginParams = &additionalLoginParams
++	}
++
++	if v, ok := setting["allowed_external_redirect_urls"]; ok {
++		input := v.([]interface{})
++
++		allowedExternalRedirectUrls := make([]string, 0)
++		for _, param := range input {
++			allowedExternalRedirectUrls = append(allowedExternalRedirectUrls, param.(string))
++		}
++
++		siteAuthSettingsProperties.AllowedExternalRedirectUrls = &allowedExternalRedirectUrls
++	}
++
++	if v, ok := setting["default_provider"]; ok {
++		siteAuthSettingsProperties.DefaultProvider = web.BuiltInAuthenticationProvider(v.(string))
++	}
++
++	if v, ok := setting["issuer"]; ok {
++		siteAuthSettingsProperties.Issuer = pointer.To(v.(string))
++	}
++
++	if v, ok := setting["runtime_version"]; ok {
++		siteAuthSettingsProperties.RuntimeVersion = pointer.To(v.(string))
++	}
++
++	if v, ok := setting["token_refresh_extension_hours"]; ok {
++		siteAuthSettingsProperties.TokenRefreshExtensionHours = pointer.To(v.(float64))
++	}
++
++	if v, ok := setting["token_store_enabled"]; ok {
++		siteAuthSettingsProperties.TokenStoreEnabled = pointer.To(v.(bool))
++	}
++
++	if v, ok := setting["unauthenticated_client_action"]; ok {
++		siteAuthSettingsProperties.UnauthenticatedClientAction = web.UnauthenticatedClientAction(v.(string))
++	}
++
++	if v, ok := setting["active_directory"]; ok {
++		activeDirectorySettings := v.([]interface{})
++
++		for _, setting := range activeDirectorySettings {
++			if setting == nil {
++				continue
++			}
++
++			activeDirectorySetting := setting.(map[string]interface{})
++
++			if v, ok := activeDirectorySetting["client_id"]; ok {
++				siteAuthSettingsProperties.ClientID = pointer.To(v.(string))
++			}
++
++			if v, ok := activeDirectorySetting["client_secret"]; ok {
++				siteAuthSettingsProperties.ClientSecret = pointer.To(v.(string))
++			}
++
++			if v, ok := activeDirectorySetting["allowed_audiences"]; ok {
++				input := v.([]interface{})
++
++				allowedAudiences := make([]string, 0)
++				for _, param := range input {
++					allowedAudiences = append(allowedAudiences, param.(string))
++				}
++
++				siteAuthSettingsProperties.AllowedAudiences = &allowedAudiences
++			}
++		}
++	}
++
++	if v, ok := setting["facebook"]; ok {
++		facebookSettings := v.([]interface{})
++
++		for _, setting := range facebookSettings {
++			facebookSetting := setting.(map[string]interface{})
++
++			if v, ok := facebookSetting["app_id"]; ok {
++				siteAuthSettingsProperties.FacebookAppID = pointer.To(v.(string))
++			}
++
++			if v, ok := facebookSetting["app_secret"]; ok {
++				siteAuthSettingsProperties.FacebookAppSecret = pointer.To(v.(string))
++			}
++
++			if v, ok := facebookSetting["oauth_scopes"]; ok {
++				input := v.([]interface{})
++
++				oauthScopes := make([]string, 0)
++				for _, param := range input {
++					oauthScopes = append(oauthScopes, param.(string))
++				}
++
++				siteAuthSettingsProperties.FacebookOAuthScopes = &oauthScopes
++			}
++		}
++	}
++
++	if v, ok := setting["google"]; ok {
++		googleSettings := v.([]interface{})
++
++		for _, setting := range googleSettings {
++			googleSetting := setting.(map[string]interface{})
++
++			if v, ok := googleSetting["client_id"]; ok {
++				siteAuthSettingsProperties.GoogleClientID = pointer.To(v.(string))
++			}
++
++			if v, ok := googleSetting["client_secret"]; ok {
++				siteAuthSettingsProperties.GoogleClientSecret = pointer.To(v.(string))
++			}
++
++			if v, ok := googleSetting["oauth_scopes"]; ok {
++				input := v.([]interface{})
++
++				oauthScopes := make([]string, 0)
++				for _, param := range input {
++					oauthScopes = append(oauthScopes, param.(string))
++				}
++
++				siteAuthSettingsProperties.GoogleOAuthScopes = &oauthScopes
++			}
++		}
++	}
++
++	if v, ok := setting["microsoft"]; ok {
++		microsoftSettings := v.([]interface{})
++
++		for _, setting := range microsoftSettings {
++			microsoftSetting := setting.(map[string]interface{})
++
++			if v, ok := microsoftSetting["client_id"]; ok {
++				siteAuthSettingsProperties.MicrosoftAccountClientID = pointer.To(v.(string))
++			}
++
++			if v, ok := microsoftSetting["client_secret"]; ok {
++				siteAuthSettingsProperties.MicrosoftAccountClientSecret = pointer.To(v.(string))
++			}
++
++			if v, ok := microsoftSetting["oauth_scopes"]; ok {
++				input := v.([]interface{})
++
++				oauthScopes := make([]string, 0)
++				for _, param := range input {
++					oauthScopes = append(oauthScopes, param.(string))
++				}
++
++				siteAuthSettingsProperties.MicrosoftAccountOAuthScopes = &oauthScopes
++			}
++		}
++	}
++
++	if v, ok := setting["twitter"]; ok {
++		twitterSettings := v.([]interface{})
++
++		for _, setting := range twitterSettings {
++			twitterSetting := setting.(map[string]interface{})
++
++			if v, ok := twitterSetting["consumer_key"]; ok {
++				siteAuthSettingsProperties.TwitterConsumerKey = pointer.To(v.(string))
++			}
++
++			if v, ok := twitterSetting["consumer_secret"]; ok {
++				siteAuthSettingsProperties.TwitterConsumerSecret = pointer.To(v.(string))
++			}
++		}
++	}
++
++	return siteAuthSettingsProperties
++}
++
++func flattenAdditionalLoginParams(input *[]string) map[string]interface{} {
++	result := make(map[string]interface{})
++
++	if input == nil {
++		return result
++	}
++
++	for _, k := range *input {
++		parts := strings.Split(k, "=")
++		if len(parts) != 2 {
++			continue // Params not following the format `key=value` is considered malformed and will be ignored.
++		}
++		key := parts[0]
++		value := parts[1]
++
++		result[key] = value
++	}
++
++	return result
++}
++
++func flattenAppServiceAuthSettings(input *web.SiteAuthSettingsProperties) []interface{} {
++	results := make([]interface{}, 0)
++	if input == nil {
++		return results
++	}
++
++	result := make(map[string]interface{})
++
++	if input.Enabled != nil {
++		result["enabled"] = *input.Enabled
++	}
++
++	result["additional_login_params"] = flattenAdditionalLoginParams(input.AdditionalLoginParams)
++
++	allowedExternalRedirectUrls := make([]string, 0)
++	if s := input.AllowedExternalRedirectUrls; s != nil {
++		allowedExternalRedirectUrls = *s
++	}
++	result["allowed_external_redirect_urls"] = allowedExternalRedirectUrls
++
++	if input.DefaultProvider != "" {
++		result["default_provider"] = input.DefaultProvider
++	}
++
++	if input.Issuer != nil {
++		result["issuer"] = *input.Issuer
++	}
++
++	if input.RuntimeVersion != nil {
++		result["runtime_version"] = *input.RuntimeVersion
++	}
++
++	if input.TokenRefreshExtensionHours != nil {
++		result["token_refresh_extension_hours"] = *input.TokenRefreshExtensionHours
++	}
++
++	if input.TokenStoreEnabled != nil {
++		result["token_store_enabled"] = *input.TokenStoreEnabled
++	}
++
++	if input.UnauthenticatedClientAction != "" {
++		result["unauthenticated_client_action"] = input.UnauthenticatedClientAction
++	}
++
++	activeDirectorySettings := make([]interface{}, 0)
++
++	if input.ClientID != nil {
++		activeDirectorySetting := make(map[string]interface{})
++
++		activeDirectorySetting["client_id"] = *input.ClientID
++
++		if input.ClientSecret != nil {
++			activeDirectorySetting["client_secret"] = *input.ClientSecret
++		}
++
++		if input.AllowedAudiences != nil {
++			activeDirectorySetting["allowed_audiences"] = *input.AllowedAudiences
++		}
++
++		activeDirectorySettings = append(activeDirectorySettings, activeDirectorySetting)
++	}
++
++	result["active_directory"] = activeDirectorySettings
++
++	facebookSettings := make([]interface{}, 0)
++
++	if input.FacebookAppID != nil {
++		facebookSetting := make(map[string]interface{})
++
++		facebookSetting["app_id"] = *input.FacebookAppID
++
++		if input.FacebookAppSecret != nil {
++			facebookSetting["app_secret"] = *input.FacebookAppSecret
++		}
++
++		if input.FacebookOAuthScopes != nil {
++			facebookSetting["oauth_scopes"] = *input.FacebookOAuthScopes
++		}
++
++		facebookSettings = append(facebookSettings, facebookSetting)
++	}
++
++	result["facebook"] = facebookSettings
++
++	googleSettings := make([]interface{}, 0)
++
++	if input.GoogleClientID != nil {
++		googleSetting := make(map[string]interface{})
++
++		googleSetting["client_id"] = *input.GoogleClientID
++
++		if input.GoogleClientSecret != nil {
++			googleSetting["client_secret"] = *input.GoogleClientSecret
++		}
++
++		if input.GoogleOAuthScopes != nil {
++			googleSetting["oauth_scopes"] = *input.GoogleOAuthScopes
++		}
++
++		googleSettings = append(googleSettings, googleSetting)
++	}
++
++	result["google"] = googleSettings
++
++	microsoftSettings := make([]interface{}, 0)
++
++	if input.MicrosoftAccountClientID != nil {
++		microsoftSetting := make(map[string]interface{})
++
++		microsoftSetting["client_id"] = *input.MicrosoftAccountClientID
++
++		if input.MicrosoftAccountClientSecret != nil {
++			microsoftSetting["client_secret"] = *input.MicrosoftAccountClientSecret
++		}
++
++		if input.MicrosoftAccountOAuthScopes != nil {
++			microsoftSetting["oauth_scopes"] = *input.MicrosoftAccountOAuthScopes
++		}
++
++		microsoftSettings = append(microsoftSettings, microsoftSetting)
++	}
++
++	result["microsoft"] = microsoftSettings
++
++	twitterSettings := make([]interface{}, 0)
++
++	if input.TwitterConsumerKey != nil {
++		twitterSetting := make(map[string]interface{})
++
++		twitterSetting["consumer_key"] = *input.TwitterConsumerKey
++
++		if input.TwitterConsumerSecret != nil {
++			twitterSetting["consumer_secret"] = *input.TwitterConsumerSecret
++		}
++
++		twitterSettings = append(twitterSettings, twitterSetting)
++	}
++
++	result["twitter"] = twitterSettings
++
++	return append(results, result)
++}
++
++func expandAppServiceIdentity(input []interface{}) (*web.ManagedServiceIdentity, error) {
++	expanded, err := identity.ExpandSystemAndUserAssignedMap(input)
++	if err != nil {
++		return nil, err
++	}
++
++	out := web.ManagedServiceIdentity{
++		Type: web.ManagedServiceIdentityType(string(expanded.Type)),
++	}
++	if expanded.Type == identity.TypeUserAssigned || expanded.Type == identity.TypeSystemAssignedUserAssigned {
++		out.UserAssignedIdentities = make(map[string]*web.UserAssignedIdentity)
++		for k := range expanded.IdentityIds {
++			out.UserAssignedIdentities[k] = &web.UserAssignedIdentity{
++				// intentionally empty
++			}
++		}
++	}
++	return &out, nil
++}
++
++func flattenAppServiceIdentity(input *web.ManagedServiceIdentity) (*[]interface{}, error) {
++	var transform *identity.SystemAndUserAssignedMap
++
++	if input != nil {
++		transform = &identity.SystemAndUserAssignedMap{
++			Type:        identity.Type(string(input.Type)),
++			IdentityIds: make(map[string]identity.UserAssignedIdentityDetails),
++		}
++		if input.PrincipalID != nil {
++			transform.PrincipalId = *input.PrincipalID
++		}
++		if input.TenantID != nil {
++			transform.TenantId = *input.TenantID
++		}
++		for k, v := range input.UserAssignedIdentities {
++			transform.IdentityIds[k] = identity.UserAssignedIdentityDetails{
++				ClientId:    v.ClientID,
++				PrincipalId: v.PrincipalID,
++			}
++		}
++	}
++
++	return identity.FlattenSystemAndUserAssignedMap(transform)
++}
++
++func flattenAppServiceIpRestriction(input *[]web.IPSecurityRestriction) []interface{} {
++	restrictions := make([]interface{}, 0)
++
++	if input == nil {
++		return restrictions
++	}
++
++	for _, v := range *input {
++		restriction := make(map[string]interface{})
++		if ip := v.IPAddress; ip != nil {
++			if *ip == "Any" {
++				continue
++			} else {
++				switch v.Tag {
++				case web.IPFilterTagServiceTag:
++					restriction["service_tag"] = *ip
++				default:
++					restriction["ip_address"] = *ip
++				}
++			}
++		}
++
++		subnetId := ""
++		if subnetIdRaw := v.VnetSubnetResourceID; subnetIdRaw != nil {
++			subnetId = *subnetIdRaw
++		}
++		restriction["virtual_network_subnet_id"] = subnetId
++
++		name := ""
++		if nameRaw := v.Name; nameRaw != nil {
++			name = *nameRaw
++		}
++		restriction["name"] = name
++
++		priority := 0
++		if priorityRaw := v.Priority; priorityRaw != nil {
++			priority = int(*priorityRaw)
++		}
++		restriction["priority"] = priority
++
++		action := ""
++		if actionRaw := v.Action; actionRaw != nil {
++			action = *actionRaw
++		}
++		restriction["action"] = action
++
++		if headers := v.Headers; headers != nil {
++			restriction["headers"] = flattenHeaders(headers)
++		}
++
++		restrictions = append(restrictions, restriction)
++	}
++
++	return restrictions
++}
++
++func expandAppServiceIpRestriction(input interface{}) ([]web.IPSecurityRestriction, error) {
++	restrictions := make([]web.IPSecurityRestriction, 0)
++
++	for _, r := range input.([]interface{}) {
++		if r == nil {
++			continue
++		}
++
++		restriction := r.(map[string]interface{})
++
++		ipAddress := restriction["ip_address"].(string)
++		vNetSubnetID := ""
++
++		if subnetID, ok := restriction["virtual_network_subnet_id"]; ok && subnetID != "" {
++			vNetSubnetID = subnetID.(string)
++		}
++
++		serviceTag := restriction["service_tag"].(string)
++
++		name := restriction["name"].(string)
++		priority := restriction["priority"].(int)
++		action := restriction["action"].(string)
++
++		if vNetSubnetID != "" && ipAddress != "" && serviceTag != "" {
++			return nil, fmt.Errorf("only one of `ip_address`, `service_tag` or `virtual_network_subnet_id` can be set for an IP restriction")
++		}
++
++		if vNetSubnetID == "" && ipAddress == "" && serviceTag == "" {
++			return nil, fmt.Errorf("one of `ip_address`, `service_tag` or `virtual_network_subnet_id` must be set for an IP restriction")
++		}
++
++		ipSecurityRestriction := web.IPSecurityRestriction{}
++		if ipAddress == "Any" {
++			continue
++		}
++
++		if ipAddress != "" {
++			ipSecurityRestriction.IPAddress = &ipAddress
++		}
++
++		if serviceTag != "" {
++			ipSecurityRestriction.IPAddress = &serviceTag
++			ipSecurityRestriction.Tag = web.IPFilterTagServiceTag
++		}
++
++		if vNetSubnetID != "" {
++			ipSecurityRestriction.VnetSubnetResourceID = &vNetSubnetID
++		}
++
++		if name != "" {
++			ipSecurityRestriction.Name = &name
++		}
++
++		if priority != 0 {
++			ipSecurityRestriction.Priority = pointer.To(int32(priority))
++		}
++
++		if action != "" {
++			ipSecurityRestriction.Action = &action
++		}
++		if headers, ok := restriction["headers"]; ok {
++			ipSecurityRestriction.Headers = expandHeaders(headers.([]interface{}))
++		}
++
++		restrictions = append(restrictions, ipSecurityRestriction)
++	}
++
++	return restrictions, nil
++}
++
++func flattenHeaders(input map[string][]string) []interface{} {
++	output := make([]interface{}, 0)
++	headers := make(map[string]interface{})
++	if input == nil {
++		return output
++	}
++
++	if forwardedHost, ok := input["x-forwarded-host"]; ok && len(forwardedHost) > 0 {
++		headers["x_forwarded_host"] = forwardedHost
++	}
++	if forwardedFor, ok := input["x-forwarded-for"]; ok && len(forwardedFor) > 0 {
++		headers["x_forwarded_for"] = forwardedFor
++	}
++	if fdids, ok := input["x-azure-fdid"]; ok && len(fdids) > 0 {
++		headers["x_azure_fdid"] = fdids
++	}
++	if healthProbe, ok := input["x-fd-healthprobe"]; ok && len(healthProbe) > 0 {
++		headers["x_fd_health_probe"] = healthProbe
++	}
++
++	return append(output, headers)
++}
++
++func expandHeaders(input interface{}) map[string][]string {
++	output := make(map[string][]string)
++
++	for _, r := range input.([]interface{}) {
++		if r == nil {
++			continue
++		}
++
++		val := r.(map[string]interface{})
++		if raw := val["x_forwarded_host"].(*pluginsdk.Set).List(); len(raw) > 0 {
++			output["x-forwarded-host"] = *pluginsdk.ExpandStringSlice(raw)
++		}
++		if raw := val["x_forwarded_for"].(*pluginsdk.Set).List(); len(raw) > 0 {
++			output["x-forwarded-for"] = *pluginsdk.ExpandStringSlice(raw)
++		}
++		if raw := val["x_azure_fdid"].(*pluginsdk.Set).List(); len(raw) > 0 {
++			output["x-azure-fdid"] = *pluginsdk.ExpandStringSlice(raw)
++		}
++		if raw := val["x_fd_health_probe"].(*pluginsdk.Set).List(); len(raw) > 0 {
++			output["x-fd-healthprobe"] = *pluginsdk.ExpandStringSlice(raw)
++		}
++	}
++
++	return output
++}
++
++func expandAppServiceAppSettings(d *pluginsdk.ResourceData) map[string]*string {
++	input := d.Get("app_settings").(map[string]interface{})
++	output := make(map[string]*string, len(input))
++
++	for k, v := range input {
++		output[k] = pointer.To(v.(string))
++	}
++
++	return output
++}
++
++func flattenAppServiceAppSettings(input map[string]*string) map[string]string {
++	output := make(map[string]string)
++	for k, v := range input {
++		output[k] = *v
++	}
++
++	return output
++}
++
++func schemaAppServiceSiteSourceControl() *pluginsdk.Schema {
++	return &pluginsdk.Schema{
++		Type:          pluginsdk.TypeList,
++		Optional:      true,
++		MaxItems:      1,
++		Computed:      true,
++		ConflictsWith: []string{"site_config.0.scm_type"},
++		Elem: &pluginsdk.Resource{
++			Schema: map[string]*pluginsdk.Schema{
++				"repo_url": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++					Computed: true,
++					AtLeastOneOf: []string{
++						"source_control.0.repo_url", "source_control.0.branch", "source_control.0.manual_integration",
++						"source_control.0.use_mercurial", "source_control.0.rollback_enabled",
++					},
++				},
++
++				"branch": {
++					Type:     pluginsdk.TypeString,
++					Optional: true,
++					Computed: true,
++					AtLeastOneOf: []string{
++						"source_control.0.repo_url", "source_control.0.branch", "source_control.0.manual_integration",
++						"source_control.0.use_mercurial", "source_control.0.rollback_enabled",
++					},
++				},
++
++				"manual_integration": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Computed: true,
++					AtLeastOneOf: []string{
++						"source_control.0.repo_url", "source_control.0.branch", "source_control.0.manual_integration",
++						"source_control.0.use_mercurial", "source_control.0.rollback_enabled",
++					},
++				},
++
++				"use_mercurial": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Computed: true,
++					AtLeastOneOf: []string{
++						"source_control.0.repo_url", "source_control.0.branch", "source_control.0.manual_integration",
++						"source_control.0.use_mercurial", "source_control.0.rollback_enabled",
++					},
++				},
++
++				"rollback_enabled": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Computed: true,
++					AtLeastOneOf: []string{
++						"source_control.0.repo_url", "source_control.0.branch", "source_control.0.manual_integration",
++						"source_control.0.use_mercurial", "source_control.0.rollback_enabled",
++					},
++				},
++			},
++		},
++	}
++}
++
++func expandAppServiceSiteSourceControl(d *pluginsdk.ResourceData) *web.SiteSourceControlProperties {
++	sourceControlRaw := d.Get("source_control").([]interface{})
++	sourceControl := sourceControlRaw[0].(map[string]interface{})
++
++	result := &web.SiteSourceControlProperties{
++		RepoURL:                   pointer.To(sourceControl["repo_url"].(string)),
++		Branch:                    pointer.To(sourceControl["branch"].(string)),
++		IsManualIntegration:       pointer.To(sourceControl["manual_integration"].(bool)),
++		IsMercurial:               pointer.To(sourceControl["use_mercurial"].(bool)),
++		DeploymentRollbackEnabled: pointer.To(sourceControl["rollback_enabled"].(bool)),
++	}
++
++	return result
++}
++
++func flattenAppServiceSourceControl(input *web.SiteSourceControlProperties) []interface{} {
++	results := make([]interface{}, 0)
++	result := make(map[string]interface{})
++
++	if input == nil {
++		log.Printf("[DEBUG] SiteSourceControlProperties is nil")
++		return results
++	}
++
++	if input.RepoURL != nil && *input.RepoURL != "" {
++		result["repo_url"] = *input.RepoURL
++	}
++
++	result["branch"] = "main"
++	if input.Branch != nil && *input.Branch != "" {
++		result["branch"] = *input.Branch
++	}
++
++	result["use_mercurial"] = *input.IsMercurial
++
++	result["manual_integration"] = *input.IsManualIntegration
++
++	result["rollback_enabled"] = *input.DeploymentRollbackEnabled
++
++	return append(results, result)
++}
++
++func SchemaWebCorsSettings() *pluginsdk.Schema {
++	return &pluginsdk.Schema{
++		Type:     pluginsdk.TypeList,
++		Optional: true,
++		Computed: true,
++		MaxItems: 1,
++		Elem: &pluginsdk.Resource{
++			Schema: map[string]*pluginsdk.Schema{
++				"allowed_origins": {
++					Type:     pluginsdk.TypeSet,
++					Required: true,
++					Elem:     &pluginsdk.Schema{Type: pluginsdk.TypeString},
++				},
++				"support_credentials": {
++					Type:     pluginsdk.TypeBool,
++					Optional: true,
++					Default:  false,
++				},
++			},
++		},
++	}
++}
++
++func ExpandWebCorsSettings(input interface{}) web.CorsSettings {
++	settings := input.([]interface{})
++	corsSettings := web.CorsSettings{}
++
++	if len(settings) == 0 {
++		return corsSettings
++	}
++
++	setting := settings[0].(map[string]interface{})
++
++	if v, ok := setting["allowed_origins"]; ok {
++		input := v.(*pluginsdk.Set).List()
++
++		allowedOrigins := make([]string, 0)
++		for _, param := range input {
++			allowedOrigins = append(allowedOrigins, param.(string))
++		}
++
++		corsSettings.AllowedOrigins = &allowedOrigins
++	}
++
++	if v, ok := setting["support_credentials"]; ok {
++		corsSettings.SupportCredentials = pointer.To(v.(bool))
++	}
++
++	return corsSettings
++}
++
++func FlattenWebCorsSettings(input *web.CorsSettings) []interface{} {
++	results := make([]interface{}, 0)
++	if input == nil {
++		return results
++	}
++
++	result := make(map[string]interface{})
++
++	allowedOrigins := make([]interface{}, 0)
++	if s := input.AllowedOrigins; s != nil {
++		for _, v := range *s {
++			allowedOrigins = append(allowedOrigins, v)
++		}
++	}
++	result["allowed_origins"] = pluginsdk.NewSet(pluginsdk.HashString, allowedOrigins)
++
++	if input.SupportCredentials != nil {
++		result["support_credentials"] = *input.SupportCredentials
++	}
++
++	return append(results, result)
++}
+diff --git a/internal/services/web/function_app_resource.go b/internal/services/web/function_app_resource.go
+new file mode 100644
+index 000000000000..6ada40bf6b6b
+--- /dev/null
++++ b/internal/services/web/function_app_resource.go
+@@ -0,0 +1,790 @@
++// Copyright IBM Corp. 2014, 2025
++// SPDX-License-Identifier: MPL-2.0
++
++package web
++
++import (
++	"fmt"
++	"log"
++	"strconv"
++	"strings"
++	"time"
++
++	"github.com/Azure/azure-sdk-for-go/services/web/mgmt/2021-02-01/web" // nolint: staticcheck
++	"github.com/hashicorp/go-azure-helpers/lang/pointer"
++	"github.com/hashicorp/go-azure-helpers/lang/response"
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/commonids"
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/commonschema"
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/location"
++	"github.com/hashicorp/terraform-provider-azurerm/helpers/tf"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/clients"
++	storageValidate "github.com/hashicorp/terraform-provider-azurerm/internal/services/storage/validate"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/services/web/parse"
++	webValidate "github.com/hashicorp/terraform-provider-azurerm/internal/services/web/validate"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tags"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/suppress"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/validation"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/timeouts"
++)
++
++// Azure Function App shares the same infrastructure with Azure App Service.
++// So this resource will reuse most of the App Service code, but remove the configurations which are not applicable for Function App.
++func resourceFunctionApp() *pluginsdk.Resource {
++	return &pluginsdk.Resource{
++		Create: resourceFunctionAppCreate,
++		Read:   resourceFunctionAppRead,
++		Update: resourceFunctionAppUpdate,
++		Delete: resourceFunctionAppDelete,
++		Importer: pluginsdk.ImporterValidatingResourceId(func(id string) error {
++			_, err := parse.FunctionAppID(id)
++			return err
++		}),
++
++		DeprecationMessage: "The `azurerm_function_app` resource has been superseded by the `azurerm_linux_function_app` and `azurerm_windows_function_app` resources.",
++
++		Timeouts: &pluginsdk.ResourceTimeout{
++			Create: pluginsdk.DefaultTimeout(30 * time.Minute),
++			Read:   pluginsdk.DefaultTimeout(5 * time.Minute),
++			Update: pluginsdk.DefaultTimeout(30 * time.Minute),
++			Delete: pluginsdk.DefaultTimeout(30 * time.Minute),
++		},
++
++		Schema: map[string]*pluginsdk.Schema{
++			"name": {
++				Type:         pluginsdk.TypeString,
++				Required:     true,
++				ForceNew:     true,
++				ValidateFunc: webValidate.AppServiceName,
++			},
++
++			"resource_group_name": commonschema.ResourceGroupName(),
++
++			"location": commonschema.Location(),
++
++			"app_service_plan_id": {
++				Type:     pluginsdk.TypeString,
++				Required: true,
++			},
++
++			"app_settings": {
++				Type:     pluginsdk.TypeMap,
++				Optional: true,
++				Computed: true,
++				Elem: &pluginsdk.Schema{
++					Type: pluginsdk.TypeString,
++				},
++			},
++
++			"auth_settings": schemaAppServiceAuthSettings(),
++
++			"connection_string": {
++				Type:     pluginsdk.TypeSet,
++				Optional: true,
++				Computed: true,
++				Elem: &pluginsdk.Resource{
++					Schema: map[string]*pluginsdk.Schema{
++						"name": {
++							Type:     pluginsdk.TypeString,
++							Required: true,
++						},
++
++						"type": {
++							Type:     pluginsdk.TypeString,
++							Required: true,
++							ValidateFunc: validation.StringInSlice([]string{
++								string(web.ConnectionStringTypeAPIHub),
++								string(web.ConnectionStringTypeCustom),
++								string(web.ConnectionStringTypeDocDb),
++								string(web.ConnectionStringTypeEventHub),
++								string(web.ConnectionStringTypeMySQL),
++								string(web.ConnectionStringTypeNotificationHub),
++								string(web.ConnectionStringTypePostgreSQL),
++								string(web.ConnectionStringTypeRedisCache),
++								string(web.ConnectionStringTypeServiceBus),
++								string(web.ConnectionStringTypeSQLAzure),
++								string(web.ConnectionStringTypeSQLServer),
++							}, true),
++							DiffSuppressFunc: suppress.CaseDifference,
++						},
++
++						"value": {
++							Type:      pluginsdk.TypeString,
++							Required:  true,
++							Sensitive: true,
++						},
++					},
++				},
++			},
++
++			"client_cert_mode": {
++				Type:     pluginsdk.TypeString,
++				Optional: true,
++				ValidateFunc: validation.StringInSlice([]string{
++					"Required",
++					"Optional",
++				}, false),
++			},
++
++			"daily_memory_time_quota": {
++				Type:     pluginsdk.TypeInt,
++				Optional: true,
++			},
++
++			"enabled": {
++				Type:     pluginsdk.TypeBool,
++				Optional: true,
++				Default:  true,
++			},
++
++			"enable_builtin_logging": {
++				Type:     pluginsdk.TypeBool,
++				Optional: true,
++				Default:  true,
++			},
++
++			"https_only": {
++				Type:     pluginsdk.TypeBool,
++				Optional: true,
++				Default:  false,
++			},
++
++			"identity": commonschema.SystemAssignedUserAssignedIdentityOptional(),
++
++			"os_type": {
++				Type:     pluginsdk.TypeString,
++				Optional: true,
++				ForceNew: true,
++				Default:  "",
++				ValidateFunc: validation.StringInSlice([]string{
++					"linux",
++					"",
++				}, false),
++			},
++
++			"key_vault_reference_identity_id": {
++				Type:         pluginsdk.TypeString,
++				Optional:     true,
++				Computed:     true,
++				ValidateFunc: commonids.ValidateUserAssignedIdentityID,
++			},
++
++			"site_config": schemaAppServiceFunctionAppSiteConfig(),
++
++			"source_control": schemaAppServiceSiteSourceControl(),
++
++			"storage_account_name": {
++				Type:         pluginsdk.TypeString,
++				Required:     true,
++				ForceNew:     true,
++				ValidateFunc: storageValidate.StorageAccountName,
++			},
++
++			"storage_account_access_key": {
++				Type:         pluginsdk.TypeString,
++				Required:     true,
++				Sensitive:    true,
++				ValidateFunc: validation.NoZeroValues,
++			},
++
++			"version": {
++				Type:     pluginsdk.TypeString,
++				Optional: true,
++				Default:  "~1",
++			},
++
++			"tags": commonschema.Tags(),
++
++			// Computed Only
++
++			"custom_domain_verification_id": {
++				Type:     pluginsdk.TypeString,
++				Computed: true,
++			},
++
++			"default_hostname": {
++				Type:     pluginsdk.TypeString,
++				Computed: true,
++			},
++
++			"kind": {
++				Type:     pluginsdk.TypeString,
++				Computed: true,
++			},
++
++			"outbound_ip_addresses": {
++				Type:     pluginsdk.TypeString,
++				Computed: true,
++			},
++
++			"possible_outbound_ip_addresses": {
++				Type:     pluginsdk.TypeString,
++				Computed: true,
++			},
++
++			"site_credential": {
++				Type:     pluginsdk.TypeList,
++				Computed: true,
++				Elem: &pluginsdk.Resource{
++					Schema: map[string]*pluginsdk.Schema{
++						"username": {
++							Type:     pluginsdk.TypeString,
++							Computed: true,
++						},
++						"password": {
++							Type:      pluginsdk.TypeString,
++							Computed:  true,
++							Sensitive: true,
++						},
++					},
++				},
++			},
++		},
++	}
++}
++
++func resourceFunctionAppCreate(d *pluginsdk.ResourceData, meta interface{}) error {
++	client := meta.(*clients.Client).Web.AppServicesClientV1
++	subscriptionId := meta.(*clients.Client).Account.SubscriptionId
++	ctx, cancel := timeouts.ForCreate(meta.(*clients.Client).StopContext, d)
++	defer cancel()
++
++	storageDomainSuffix, ok := meta.(*clients.Client).Account.Environment.Storage.DomainSuffix()
++	if !ok {
++		return fmt.Errorf("could not determine Storage domain suffix for environment %q", meta.(*clients.Client).Account.Environment.Name)
++	}
++
++	id := parse.NewFunctionAppID(subscriptionId, d.Get("resource_group_name").(string), d.Get("name").(string))
++
++	if !meta.(*clients.Client).Features.SkipImportCheckOnCreateAndAllowOverwritingExistingResources {
++		existing, err := client.Get(ctx, id.ResourceGroup, id.SiteName)
++		if err != nil {
++			if !response.WasNotFound(existing.Response.Response) {
++				return fmt.Errorf("checking for presence of existing %s: %s", id, err)
++			}
++		}
++
++		if !response.WasNotFound(existing.Response.Response) {
++			return tf.ImportAsExistsError("azurerm_function_app", id.ID())
++		}
++	}
++
++	availabilityRequest := web.ResourceNameAvailabilityRequest{
++		Name: pointer.To(id.SiteName),
++		Type: web.CheckNameResourceTypesMicrosoftWebsites,
++	}
++	available, err := client.CheckNameAvailability(ctx, availabilityRequest)
++	if err != nil {
++		return fmt.Errorf("checking if the name %q was available: %+v", id.SiteName, err)
++	}
++
++	if !*available.NameAvailable {
++		return fmt.Errorf("the name %q used for the Function App needs to be globally unique and isn't available: %s", id.SiteName, *available.Message)
++	}
++
++	location := location.Normalize(d.Get("location").(string))
++	kind := "functionapp"
++	if osTypeRaw, ok := d.GetOk("os_type"); ok {
++		osType := osTypeRaw.(string)
++		if osType == "linux" {
++			kind = "functionapp,linux"
++		}
++	}
++
++	appServicePlanID := d.Get("app_service_plan_id").(string)
++	enabled := d.Get("enabled").(bool)
++	clientCertMode := d.Get("client_cert_mode").(string)
++	clientCertEnabled := clientCertMode != ""
++	httpsOnly := d.Get("https_only").(bool)
++	dailyMemoryTimeQuota := d.Get("daily_memory_time_quota").(int)
++	t := d.Get("tags").(map[string]interface{})
++	appServiceTier, err := getFunctionAppServiceTier(ctx, appServicePlanID, meta)
++	if err != nil {
++		return err
++	}
++
++	basicAppSettings, err := getBasicFunctionAppAppSettings(d, appServiceTier, *storageDomainSuffix, nil)
++	if err != nil {
++		return err
++	}
++
++	appSettings := expandFunctionAppAppSettings(d, basicAppSettings)
++
++	siteConfig, err := expandFunctionAppSiteConfig(d)
++	if err != nil {
++		return fmt.Errorf("expanding `site_config` for %s: %s", id, err)
++	}
++
++	siteConfig.AppSettings = appSettingsMapToNameValuePair(appSettings)
++
++	siteEnvelope := web.Site{
++		Kind:     &kind,
++		Location: &location,
++		Tags:     tags.Expand(t),
++		SiteProperties: &web.SiteProperties{
++			ServerFarmID:         pointer.To(appServicePlanID),
++			Enabled:              pointer.To(enabled),
++			ClientCertEnabled:    pointer.To(clientCertEnabled),
++			HTTPSOnly:            pointer.To(httpsOnly),
++			DailyMemoryTimeQuota: pointer.To(int32(dailyMemoryTimeQuota)),
++			SiteConfig:           &siteConfig,
++		},
++	}
++
++	if v, ok := d.GetOk("key_vault_reference_identity_id"); ok {
++		siteEnvelope.KeyVaultReferenceIdentity = pointer.To(v.(string))
++	}
++
++	if clientCertMode != "" {
++		siteEnvelope.ClientCertMode = web.ClientCertMode(clientCertMode)
++	}
++
++	if _, ok := d.GetOk("identity"); ok {
++		appServiceIdentity, err := expandAppServiceIdentity(d.Get("identity").([]interface{}))
++		if err != nil {
++			return fmt.Errorf("expanding `identity`: %+v", err)
++		}
++		siteEnvelope.Identity = appServiceIdentity
++	}
++
++	createFuture, err := client.CreateOrUpdate(ctx, id.ResourceGroup, id.SiteName, siteEnvelope)
++	if err != nil {
++		return err
++	}
++
++	d.SetId(id.ID())
++
++	err = createFuture.WaitForCompletionRef(ctx, client.Client)
++	if err != nil {
++		return err
++	}
++
++	if _, ok := d.GetOk("source_control"); ok {
++		if siteConfig.ScmType != "" {
++			return fmt.Errorf("cannot set source_control parameters when scm_type is set to %q", siteConfig.ScmType)
++		}
++		sourceControlProperties := expandAppServiceSiteSourceControl(d)
++		sourceControl := &web.SiteSourceControl{}
++		sourceControl.SiteSourceControlProperties = sourceControlProperties
++		// TODO - Do we need to lock the function app for updates?
++		future, err := client.CreateOrUpdateSourceControl(ctx, id.ResourceGroup, id.SiteName, *sourceControl)
++		if err != nil {
++			return fmt.Errorf("failed to create %s: %+v", id, err)
++		}
++		if err := future.WaitForCompletionRef(ctx, client.Client); err != nil {
++			return fmt.Errorf("waiting for creation of %q: %+v", id, err)
++		}
++	}
++
++	authSettingsRaw := d.Get("auth_settings").([]interface{})
++	authSettings := expandAppServiceAuthSettings(authSettingsRaw)
++
++	auth := web.SiteAuthSettings{
++		ID:                         pointer.To(id.ID()),
++		SiteAuthSettingsProperties: &authSettings,
++	}
++
++	if _, err := client.UpdateAuthSettings(ctx, id.ResourceGroup, id.SiteName, auth); err != nil {
++		return fmt.Errorf("updating auth settings for %s: %+v", id, err)
++	}
++
++	return resourceFunctionAppUpdate(d, meta)
++}
++
++func resourceFunctionAppUpdate(d *pluginsdk.ResourceData, meta interface{}) error {
++	client := meta.(*clients.Client).Web.AppServicesClientV1
++	ctx, cancel := timeouts.ForUpdate(meta.(*clients.Client).StopContext, d)
++	defer cancel()
++
++	storageDomainSuffix, ok := meta.(*clients.Client).Account.Environment.Storage.DomainSuffix()
++	if !ok {
++		return fmt.Errorf("could not determine Storage domain suffix for environment %q", meta.(*clients.Client).Account.Environment.Name)
++	}
++
++	id, err := parse.FunctionAppID(d.Id())
++	if err != nil {
++		return err
++	}
++
++	location := location.Normalize(d.Get("location").(string))
++	kind := "functionapp"
++	if osTypeRaw, ok := d.GetOk("os_type"); ok {
++		osType := osTypeRaw.(string)
++		if osType == "linux" {
++			kind = "functionapp,linux"
++		}
++	}
++	appServicePlanID := d.Get("app_service_plan_id").(string)
++	enabled := d.Get("enabled").(bool)
++	clientCertMode := d.Get("client_cert_mode").(string)
++	clientCertEnabled := clientCertMode != ""
++	httpsOnly := d.Get("https_only").(bool)
++	dailyMemoryTimeQuota := d.Get("daily_memory_time_quota").(int)
++	t := d.Get("tags").(map[string]interface{})
++
++	appServiceTier, err := getFunctionAppServiceTier(ctx, appServicePlanID, meta)
++	if err != nil {
++		return err
++	}
++
++	var currentAppSettings map[string]*string
++	appSettingsList, err := client.ListApplicationSettings(ctx, id.ResourceGroup, id.SiteName)
++	if err != nil {
++		return fmt.Errorf("reading App Settings for %s: %+v", id, err)
++	}
++	if appSettingsList.Properties != nil {
++		currentAppSettings = appSettingsList.Properties
++	}
++
++	basicAppSettings, err := getBasicFunctionAppAppSettings(d, appServiceTier, *storageDomainSuffix, currentAppSettings)
++	if err != nil {
++		return err
++	}
++
++	siteConfig, err := expandFunctionAppSiteConfig(d)
++	if err != nil {
++		return fmt.Errorf("expanding `site_config` for Function App %q (Resource Group %q): %s", id.SiteName, id.ResourceGroup, err)
++	}
++
++	siteConfig.AppSettings = &basicAppSettings
++
++	// WEBSITE_VNET_ROUTE_ALL is superseded by a setting in site_config that defaults to false from 2021-02-01
++	appSettings := expandFunctionAppAppSettings(d, basicAppSettings)
++	if vnetRouteAll, ok := appSettings["WEBSITE_VNET_ROUTE_ALL"]; ok {
++		if !d.HasChange("site_config.0.vnet_route_all_enabled") { // Only update the property if it's not set explicitly
++			vnetRouteAllEnabled, _ := strconv.ParseBool(*vnetRouteAll)
++			siteConfig.VnetRouteAllEnabled = &vnetRouteAllEnabled
++		}
++	}
++
++	siteEnvelope := web.Site{
++		Kind:     &kind,
++		Location: &location,
++		Tags:     tags.Expand(t),
++		SiteProperties: &web.SiteProperties{
++			ServerFarmID:         pointer.To(appServicePlanID),
++			Enabled:              pointer.To(enabled),
++			ClientCertEnabled:    pointer.To(clientCertEnabled),
++			HTTPSOnly:            pointer.To(httpsOnly),
++			DailyMemoryTimeQuota: pointer.To(int32(dailyMemoryTimeQuota)),
++			SiteConfig:           &siteConfig,
++		},
++	}
++
++	if v, ok := d.GetOk("key_vault_reference_identity_id"); ok {
++		siteEnvelope.KeyVaultReferenceIdentity = pointer.To(v.(string))
++	}
++
++	if clientCertMode != "" {
++		siteEnvelope.ClientCertMode = web.ClientCertMode(clientCertMode)
++	}
++
++	if _, ok := d.GetOk("identity"); ok {
++		appServiceIdentity, err := expandAppServiceIdentity(d.Get("identity").([]interface{}))
++		if err != nil {
++			return fmt.Errorf("expanding `identity`: %+v", err)
++		}
++		siteEnvelope.Identity = appServiceIdentity
++	}
++
++	future, err := client.CreateOrUpdate(ctx, id.ResourceGroup, id.SiteName, siteEnvelope)
++	if err != nil {
++		return fmt.Errorf("updating Function App %q (Resource Group %q): %+v", id.SiteName, id.ResourceGroup, err)
++	}
++
++	if err = future.WaitForCompletionRef(ctx, client.Client); err != nil {
++		return fmt.Errorf("waiting for update of Function App %q (Resource Group %q): %+v", id.SiteName, id.ResourceGroup, err)
++	}
++
++	settings := web.StringDictionary{
++		Properties: appSettings,
++	}
++
++	if _, err = client.UpdateApplicationSettings(ctx, id.ResourceGroup, id.SiteName, settings); err != nil {
++		return fmt.Errorf("updating Application Settings for Function App %q: %+v", id.SiteName, err)
++	}
++
++	// If `source_control` is defined, we need to set site_config.0.scm_type to "None" or we cannot update it
++	// repo_url is required by the API
++	_, hasSourceControl := d.GetOk("source_control.0.repo_url")
++
++	scmType := web.ScmTypeNone
++
++	if d.HasChange("site_config") || hasSourceControl {
++		siteConfig, err := expandFunctionAppSiteConfig(d)
++		if err != nil {
++			return fmt.Errorf("expanding `site_config` for Function App %q (Resource Group %q): %s", id.SiteName, id.ResourceGroup, err)
++		}
++		siteConfigResource := web.SiteConfigResource{
++			SiteConfig: &siteConfig,
++		}
++
++		scmType = siteConfig.ScmType
++		// ScmType being set blocks the update of source_control in _most_ cases, ADO is an exception
++		if hasSourceControl && scmType != web.ScmTypeVSTSRM {
++			siteConfigResource.ScmType = web.ScmTypeNone
++		}
++
++		if _, err := client.CreateOrUpdateConfiguration(ctx, id.ResourceGroup, id.SiteName, siteConfigResource); err != nil {
++			return fmt.Errorf("updating Configuration for Function App %q: %+v", id.SiteName, err)
++		}
++	}
++
++	// Don't send source_control changes for ADO controlled Apps
++	if hasSourceControl && scmType != web.ScmTypeVSTSRM {
++		sourceControlProperties := expandAppServiceSiteSourceControl(d)
++		sourceControl := &web.SiteSourceControl{}
++		sourceControl.SiteSourceControlProperties = sourceControlProperties
++		scFuture, err := client.CreateOrUpdateSourceControl(ctx, id.ResourceGroup, id.SiteName, *sourceControl)
++		if err != nil {
++			return fmt.Errorf("failed to create App Service Source Control for %q (Resource Group %q): %+v", id.SiteName, id.ResourceGroup, err)
++		}
++
++		err = scFuture.WaitForCompletionRef(ctx, client.Client)
++		if err != nil {
++			return fmt.Errorf("failed waiting for App Service Source Control configuration: %+v", err)
++		}
++
++		sc, err := client.GetSourceControl(ctx, id.ResourceGroup, id.SiteName)
++		if err != nil {
++			return fmt.Errorf("failed reading back App Service Source Control for %q", *sc.Name)
++		}
++	}
++
++	if d.HasChange("auth_settings") {
++		authSettingsRaw := d.Get("auth_settings").([]interface{})
++		authSettingsProperties := expandAppServiceAuthSettings(authSettingsRaw)
++		authSettings := web.SiteAuthSettings{
++			ID:                         pointer.To(d.Id()),
++			SiteAuthSettingsProperties: &authSettingsProperties,
++		}
++
++		if _, err := client.UpdateAuthSettings(ctx, id.ResourceGroup, id.SiteName, authSettings); err != nil {
++			return fmt.Errorf("updating Authentication Settings for Function App %q: %+v", id.SiteName, err)
++		}
++	}
++
++	if d.HasChange("connection_string") {
++		// update the ConnectionStrings
++		connectionStrings := expandFunctionAppConnectionStrings(d)
++		properties := web.ConnectionStringDictionary{
++			Properties: connectionStrings,
++		}
++
++		if _, err := client.UpdateConnectionStrings(ctx, id.ResourceGroup, id.SiteName, properties); err != nil {
++			return fmt.Errorf("updating Connection Strings for App Service %q: %+v", id.SiteName, err)
++		}
++	}
++
++	return resourceFunctionAppRead(d, meta)
++}
++
++func resourceFunctionAppRead(d *pluginsdk.ResourceData, meta interface{}) error {
++	client := meta.(*clients.Client).Web.AppServicesClientV1
++	ctx, cancel := timeouts.ForRead(meta.(*clients.Client).StopContext, d)
++	defer cancel()
++
++	id, err := parse.FunctionAppID(d.Id())
++	if err != nil {
++		return err
++	}
++
++	resp, err := client.Get(ctx, id.ResourceGroup, id.SiteName)
++	if err != nil {
++		if response.WasNotFound(resp.Response.Response) {
++			log.Printf("[DEBUG] Function App %q (resource group %q) was not found - removing from state", id.SiteName, id.ResourceGroup)
++			d.SetId("")
++			return nil
++		}
++		return fmt.Errorf("making Read request on AzureRM Function App %q: %+v", id.SiteName, err)
++	}
++
++	appSettingsResp, err := client.ListApplicationSettings(ctx, id.ResourceGroup, id.SiteName)
++	if err != nil {
++		if response.WasNotFound(appSettingsResp.Response.Response) {
++			log.Printf("[DEBUG] Application Settings of Function App %q (resource group %q) were not found", id.SiteName, id.ResourceGroup)
++			d.SetId("")
++			return nil
++		}
++		return fmt.Errorf("making Read request on AzureRM Function App AppSettings %q: %+v", id.SiteName, err)
++	}
++
++	connectionStringsResp, err := client.ListConnectionStrings(ctx, id.ResourceGroup, id.SiteName)
++	if err != nil {
++		return fmt.Errorf("making Read request on AzureRM Function App ConnectionStrings %q: %+v", id.SiteName, err)
++	}
++
++	siteCredFuture, err := client.ListPublishingCredentials(ctx, id.ResourceGroup, id.SiteName)
++	if err != nil {
++		return err
++	}
++	err = siteCredFuture.WaitForCompletionRef(ctx, client.Client)
++	if err != nil {
++		return err
++	}
++	siteCredResp, err := siteCredFuture.Result(*client)
++	if err != nil {
++		return fmt.Errorf("making Read request on AzureRM App Service Site Credential %q: %+v", id.SiteName, err)
++	}
++	authResp, err := client.GetAuthSettings(ctx, id.ResourceGroup, id.SiteName)
++	if err != nil {
++		return fmt.Errorf("retrieving the AuthSettings for Function App %q (Resource Group %q): %+v", id.SiteName, id.ResourceGroup, err)
++	}
++
++	d.Set("name", id.SiteName)
++	d.Set("resource_group_name", id.ResourceGroup)
++	d.Set("kind", resp.Kind)
++	osType := ""
++	if v := resp.Kind; v != nil && strings.Contains(*v, "linux") {
++		osType = "linux"
++	}
++	d.Set("os_type", osType)
++
++	if loc := resp.Location; loc != nil {
++		d.Set("location", location.Normalize(*loc))
++	}
++
++	appServicePlanID := ""
++	if props := resp.SiteProperties; props != nil {
++		servicePlan, err := commonids.ParseAppServicePlanIDInsensitively(pointer.From(props.ServerFarmID))
++		if err != nil {
++			return err
++		}
++		appServicePlanID = servicePlan.ID()
++		d.Set("app_service_plan_id", appServicePlanID)
++		d.Set("enabled", props.Enabled)
++		d.Set("default_hostname", props.DefaultHostName)
++		d.Set("https_only", props.HTTPSOnly)
++		d.Set("daily_memory_time_quota", props.DailyMemoryTimeQuota)
++		d.Set("outbound_ip_addresses", props.OutboundIPAddresses)
++		d.Set("possible_outbound_ip_addresses", props.PossibleOutboundIPAddresses)
++		d.Set("custom_domain_verification_id", props.CustomDomainVerificationID)
++
++		clientCertMode := ""
++		if props.ClientCertEnabled != nil && *props.ClientCertEnabled {
++			clientCertMode = string(props.ClientCertMode)
++		}
++		d.Set("client_cert_mode", clientCertMode)
++
++		if props.KeyVaultReferenceIdentity != nil {
++			d.Set("key_vault_reference_identity_id", props.KeyVaultReferenceIdentity)
++		}
++	}
++
++	appServiceTier, err := getFunctionAppServiceTier(ctx, appServicePlanID, meta)
++	if err != nil {
++		return err
++	}
++
++	appSettings := flattenAppServiceAppSettings(appSettingsResp.Properties)
++
++	connectionString := appSettings["AzureWebJobsStorage"]
++
++	// This teases out the necessary attributes from the storage connection string
++	connectionStringParts := strings.Split(connectionString, ";")
++	for _, part := range connectionStringParts {
++		if strings.HasPrefix(part, "AccountName") {
++			accountNameParts := strings.Split(part, "AccountName=")
++			if len(accountNameParts) > 1 {
++				d.Set("storage_account_name", accountNameParts[1])
++			}
++		}
++		if strings.HasPrefix(part, "AccountKey") {
++			accountKeyParts := strings.Split(part, "AccountKey=")
++			if len(accountKeyParts) > 1 {
++				d.Set("storage_account_access_key", accountKeyParts[1])
++			}
++		}
++	}
++
++	d.Set("version", appSettings["FUNCTIONS_EXTENSION_VERSION"])
++
++	dashboard, ok := appSettings["AzureWebJobsDashboard"]
++	d.Set("enable_builtin_logging", ok && dashboard != "")
++
++	if _, ok = d.GetOk("app_settings.AzureWebJobsDashboard"); !ok {
++		delete(appSettings, "AzureWebJobsDashboard")
++	}
++	if _, ok = d.GetOk("app_settings.AzureWebJobsStorage"); !ok {
++		delete(appSettings, "AzureWebJobsStorage")
++	}
++	if _, ok = d.GetOk("app_settings.FUNCTIONS_EXTENSION_VERSION"); !ok {
++		delete(appSettings, "FUNCTIONS_EXTENSION_VERSION")
++	}
++
++	// From the docs:
++	// Only used when deploying to a Premium plan or to a Consumption plan running on Windows. Not supported for Consumptions plans running Linux.
++	if (strings.EqualFold(appServiceTier, "dynamic") && strings.EqualFold(d.Get("os_type").(string), "linux")) ||
++		(strings.EqualFold(appServiceTier, "dynamic") || strings.HasPrefix(strings.ToLower(appServiceTier), "elastic")) {
++		delete(appSettings, "WEBSITE_CONTENTSHARE")
++		delete(appSettings, "WEBSITE_CONTENTAZUREFILECONNECTIONSTRING")
++	}
++
++	if err = d.Set("app_settings", appSettings); err != nil {
++		return err
++	}
++	if err = d.Set("connection_string", flattenFunctionAppConnectionStrings(connectionStringsResp.Properties)); err != nil {
++		return err
++	}
++
++	identity, err := flattenAppServiceIdentity(resp.Identity)
++	if err != nil {
++		return fmt.Errorf("flattening `identity`: %+v", err)
++	}
++	if err := d.Set("identity", identity); err != nil {
++		return fmt.Errorf("setting `identity`: %s", err)
++	}
++
++	configResp, err := client.GetConfiguration(ctx, id.ResourceGroup, id.SiteName)
++	if err != nil {
++		return fmt.Errorf("making Read request on AzureRM Function App Configuration %q: %+v", id.SiteName, err)
++	}
++
++	siteConfig := flattenFunctionAppSiteConfig(configResp.SiteConfig)
++	if err = d.Set("site_config", siteConfig); err != nil {
++		return err
++	}
++
++	authSettings := flattenAppServiceAuthSettings(authResp.SiteAuthSettingsProperties)
++	if err := d.Set("auth_settings", authSettings); err != nil {
++		return fmt.Errorf("setting `auth_settings`: %s", err)
++	}
++
++	scmResp, err := client.GetSourceControl(ctx, id.ResourceGroup, id.SiteName)
++	if err != nil {
++		return fmt.Errorf("making Read request on Function App Source Control %q: %+v", id.SiteName, err)
++	}
++	scm := flattenAppServiceSourceControl(scmResp.SiteSourceControlProperties)
++	if err := d.Set("source_control", scm); err != nil {
++		return fmt.Errorf("setting `source_control`: %s", err)
++	}
++
++	siteCred := flattenFunctionAppSiteCredential(siteCredResp.UserProperties)
++	if err = d.Set("site_credential", siteCred); err != nil {
++		return err
++	}
++
++	return tags.FlattenAndSet(d, resp.Tags)
++}
++
++func resourceFunctionAppDelete(d *pluginsdk.ResourceData, meta interface{}) error {
++	client := meta.(*clients.Client).Web.AppServicesClientV1
++	ctx, cancel := timeouts.ForDelete(meta.(*clients.Client).StopContext, d)
++	defer cancel()
++
++	id, err := parse.FunctionAppID(d.Id())
++	if err != nil {
++		return err
++	}
++
++	deleteMetrics := true
++	deleteEmptyServerFarm := false
++	resp, err := client.Delete(ctx, id.ResourceGroup, id.SiteName, &deleteMetrics, &deleteEmptyServerFarm)
++	if err != nil {
++		if !response.WasNotFound(resp.Response) {
++			return err
++		}
++	}
++
++	return nil
++}
+diff --git a/internal/services/web/parse/function_app.go b/internal/services/web/parse/function_app.go
+new file mode 100644
+index 000000000000..bcb89c12e172
+--- /dev/null
++++ b/internal/services/web/parse/function_app.go
+@@ -0,0 +1,73 @@
++// Copyright IBM Corp. 2014, 2025
++// SPDX-License-Identifier: MPL-2.0
++
++package parse
++
++// NOTE: this file is generated via 'go:generate' - manual changes will be overwritten
++
++import (
++	"errors"
++	"fmt"
++	"strings"
++
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/resourceids"
++)
++
++type FunctionAppId struct {
++	SubscriptionId string
++	ResourceGroup  string
++	SiteName       string
++}
++
++func NewFunctionAppID(subscriptionId, resourceGroup, siteName string) FunctionAppId {
++	return FunctionAppId{
++		SubscriptionId: subscriptionId,
++		ResourceGroup:  resourceGroup,
++		SiteName:       siteName,
++	}
++}
++
++func (id FunctionAppId) String() string {
++	segments := []string{
++		fmt.Sprintf("Site Name %q", id.SiteName),
++		fmt.Sprintf("Resource Group %q", id.ResourceGroup),
++	}
++	segmentsStr := strings.Join(segments, " / ")
++	return fmt.Sprintf("%s: (%s)", "Function App", segmentsStr)
++}
++
++func (id FunctionAppId) ID() string {
++	fmtString := "/subscriptions/%s/resourceGroups/%s/providers/Microsoft.Web/sites/%s"
++	return fmt.Sprintf(fmtString, id.SubscriptionId, id.ResourceGroup, id.SiteName)
++}
++
++// FunctionAppID parses a FunctionApp ID into an FunctionAppId struct
++func FunctionAppID(input string) (*FunctionAppId, error) {
++	id, err := resourceids.ParseAzureResourceID(input)
++	if err != nil {
++		return nil, fmt.Errorf("parsing %q as an FunctionApp ID: %+v", input, err)
++	}
++
++	resourceId := FunctionAppId{
++		SubscriptionId: id.SubscriptionID,
++		ResourceGroup:  id.ResourceGroup,
++	}
++
++	if resourceId.SubscriptionId == "" {
++		return nil, errors.New("ID was missing the 'subscriptions' element")
++	}
++
++	if resourceId.ResourceGroup == "" {
++		return nil, errors.New("ID was missing the 'resourceGroups' element")
++	}
++
++	if resourceId.SiteName, err = id.PopSegment("sites"); err != nil {
++		return nil, err
++	}
++
++	if err := id.ValidateNoEmptySegments(input); err != nil {
++		return nil, err
++	}
++
++	return &resourceId, nil
++}
+diff --git a/internal/services/web/parse/function_app_test.go b/internal/services/web/parse/function_app_test.go
+new file mode 100644
+index 000000000000..28c979d7ed02
+--- /dev/null
++++ b/internal/services/web/parse/function_app_test.go
+@@ -0,0 +1,114 @@
++// Copyright IBM Corp. 2014, 2025
++// SPDX-License-Identifier: MPL-2.0
++
++package parse
++
++// NOTE: this file is generated via 'go:generate' - manual changes will be overwritten
++
++import (
++	"testing"
++
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/resourceids"
++)
++
++var _ resourceids.Id = FunctionAppId{}
++
++func TestFunctionAppIDFormatter(t *testing.T) {
++	actual := NewFunctionAppID("12345678-1234-9876-4563-123456789012", "resGroup1", "site1").ID()
++	expected := "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/resGroup1/providers/Microsoft.Web/sites/site1"
++	if actual != expected {
++		t.Fatalf("Expected %q but got %q", expected, actual)
++	}
++}
++
++func TestFunctionAppID(t *testing.T) {
++	testData := []struct {
++		Input    string
++		Error    bool
++		Expected *FunctionAppId
++	}{
++		{
++			// empty
++			Input: "",
++			Error: true,
++		},
++
++		{
++			// missing SubscriptionId
++			Input: "/",
++			Error: true,
++		},
++
++		{
++			// missing value for SubscriptionId
++			Input: "/subscriptions/",
++			Error: true,
++		},
++
++		{
++			// missing ResourceGroup
++			Input: "/subscriptions/12345678-1234-9876-4563-123456789012/",
++			Error: true,
++		},
++
++		{
++			// missing value for ResourceGroup
++			Input: "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/",
++			Error: true,
++		},
++
++		{
++			// missing SiteName
++			Input: "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/resGroup1/providers/Microsoft.Web/",
++			Error: true,
++		},
++
++		{
++			// missing value for SiteName
++			Input: "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/resGroup1/providers/Microsoft.Web/sites/",
++			Error: true,
++		},
++
++		{
++			// valid
++			Input: "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/resGroup1/providers/Microsoft.Web/sites/site1",
++			Expected: &FunctionAppId{
++				SubscriptionId: "12345678-1234-9876-4563-123456789012",
++				ResourceGroup:  "resGroup1",
++				SiteName:       "site1",
++			},
++		},
++
++		{
++			// upper-cased
++			Input: "/SUBSCRIPTIONS/12345678-1234-9876-4563-123456789012/RESOURCEGROUPS/RESGROUP1/PROVIDERS/MICROSOFT.WEB/SITES/SITE1",
++			Error: true,
++		},
++	}
++
++	for _, v := range testData {
++		t.Logf("[DEBUG] Testing %q", v.Input)
++
++		actual, err := FunctionAppID(v.Input)
++		if err != nil {
++			if v.Error {
++				continue
++			}
++
++			t.Fatalf("Expect a value but got an error: %s", err)
++		}
++		if v.Error {
++			t.Fatal("Expect an error but didn't get one")
++		}
++
++		if actual.SubscriptionId != v.Expected.SubscriptionId {
++			t.Fatalf("Expected %q but got %q for SubscriptionId", v.Expected.SubscriptionId, actual.SubscriptionId)
++		}
++		if actual.ResourceGroup != v.Expected.ResourceGroup {
++			t.Fatalf("Expected %q but got %q for ResourceGroup", v.Expected.ResourceGroup, actual.ResourceGroup)
++		}
++		if actual.SiteName != v.Expected.SiteName {
++			t.Fatalf("Expected %q but got %q for SiteName", v.Expected.SiteName, actual.SiteName)
++		}
++	}
++}
+diff --git a/internal/services/web/registration.go b/internal/services/web/registration.go
+index 82b273a8a0c4..3eb3056c1ec3 100644
+--- a/internal/services/web/registration.go
++++ b/internal/services/web/registration.go
+@@ -52,6 +52,7 @@ func (r Registration) SupportedResources() map[string]*pluginsdk.Resource {
+ 		"azurerm_app_service_slot_custom_hostname_binding":          resourceAppServiceSlotCustomHostnameBinding(),
+ 		"azurerm_app_service_slot_virtual_network_swift_connection": resourceAppServiceSlotVirtualNetworkSwiftConnection(),
+ 		"azurerm_app_service_virtual_network_swift_connection":      resourceAppServiceVirtualNetworkSwiftConnection(),
++		"azurerm_function_app":                                      resourceFunctionApp(),
+ 	}
+ }
+ 
+diff --git a/website/docs/r/function_app.html.markdown b/website/docs/r/function_app.html.markdown
+new file mode 100644
+index 000000000000..5db2225c737b
+--- /dev/null
++++ b/website/docs/r/function_app.html.markdown
+@@ -0,0 +1,537 @@
++---
++subcategory: "App Service (Web Apps)"
++layout: "azurerm"
++page_title: "Azure Resource Manager: azurerm_function_app"
++description: |-
++  Manages a Function App.
++
++---
++
++# azurerm_function_app
++
++Manages a Function App.
++
++!> **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use [`azurerm_linux_function_app`](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_function_app) and [`azurerm_windows_function_app`](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/windows_function_app) resources instead.
++
++~> **Note:** To connect an Azure Function App and a subnet within the same region `azurerm_app_service_virtual_network_swift_connection` can be used.
++For an example, check the `azurerm_app_service_virtual_network_swift_connection` documentation.
++
++## Example Usage (with App Service Plan)
++
++```hcl
++resource "azurerm_resource_group" "example" {
++  name     = "azure-functions-test-rg"
++  location = "West Europe"
++}
++
++resource "azurerm_storage_account" "example" {
++  name                     = "functionsapptestsa"
++  resource_group_name      = azurerm_resource_group.example.name
++  location                 = azurerm_resource_group.example.location
++  account_tier             = "Standard"
++  account_replication_type = "LRS"
++}
++
++resource "azurerm_app_service_plan" "example" {
++  name                = "azure-functions-test-service-plan"
++  location            = azurerm_resource_group.example.location
++  resource_group_name = azurerm_resource_group.example.name
++
++  sku {
++    tier = "Standard"
++    size = "S1"
++  }
++}
++
++resource "azurerm_function_app" "example" {
++  name                       = "test-azure-functions"
++  location                   = azurerm_resource_group.example.location
++  resource_group_name        = azurerm_resource_group.example.name
++  app_service_plan_id        = azurerm_app_service_plan.example.id
++  storage_account_name       = azurerm_storage_account.example.name
++  storage_account_access_key = azurerm_storage_account.example.primary_access_key
++}
++```
++
++## Example Usage (in a Consumption Plan)
++
++```hcl
++resource "azurerm_resource_group" "example" {
++  name     = "azure-functions-cptest-rg"
++  location = "West Europe"
++}
++
++resource "azurerm_storage_account" "example" {
++  name                     = "functionsapptestsa"
++  resource_group_name      = azurerm_resource_group.example.name
++  location                 = azurerm_resource_group.example.location
++  account_tier             = "Standard"
++  account_replication_type = "LRS"
++}
++
++resource "azurerm_app_service_plan" "example" {
++  name                = "azure-functions-test-service-plan"
++  location            = azurerm_resource_group.example.location
++  resource_group_name = azurerm_resource_group.example.name
++  kind                = "FunctionApp"
++
++  sku {
++    tier = "Dynamic"
++    size = "Y1"
++  }
++}
++
++resource "azurerm_function_app" "example" {
++  name                       = "test-azure-functions"
++  location                   = azurerm_resource_group.example.location
++  resource_group_name        = azurerm_resource_group.example.name
++  app_service_plan_id        = azurerm_app_service_plan.example.id
++  storage_account_name       = azurerm_storage_account.example.name
++  storage_account_access_key = azurerm_storage_account.example.primary_access_key
++}
++```
++
++## Example Usage (Linux)
++
++```hcl
++resource "azurerm_resource_group" "example" {
++  name     = "azure-functions-cptest-rg"
++  location = "West Europe"
++}
++
++resource "azurerm_storage_account" "example" {
++  name                     = "functionsapptestsa"
++  resource_group_name      = azurerm_resource_group.example.name
++  location                 = azurerm_resource_group.example.location
++  account_tier             = "Standard"
++  account_replication_type = "LRS"
++}
++
++resource "azurerm_app_service_plan" "example" {
++  name                = "azure-functions-test-service-plan"
++  location            = azurerm_resource_group.example.location
++  resource_group_name = azurerm_resource_group.example.name
++  kind                = "Linux"
++  reserved            = true
++
++  sku {
++    tier = "Dynamic"
++    size = "Y1"
++  }
++}
++
++resource "azurerm_function_app" "example" {
++  name                       = "test-azure-functions"
++  location                   = azurerm_resource_group.example.location
++  resource_group_name        = azurerm_resource_group.example.name
++  app_service_plan_id        = azurerm_app_service_plan.example.id
++  storage_account_name       = azurerm_storage_account.example.name
++  storage_account_access_key = azurerm_storage_account.example.primary_access_key
++  os_type                    = "linux"
++  version                    = "~3"
++}
++```
++
++~> **Note:** Version `~3` or `~4` is required for Linux Function Apps.
++
++## Example Usage (Python in a Consumption Plan)
++
++```hcl
++resource "azurerm_resource_group" "example" {
++  name     = "azure-functions-example-rg"
++  location = "West Europe"
++}
++
++resource "azurerm_storage_account" "example" {
++  name                     = "functionsappexamlpesa"
++  resource_group_name      = azurerm_resource_group.example.name
++  location                 = azurerm_resource_group.example.location
++  account_tier             = "Standard"
++  account_replication_type = "LRS"
++}
++
++resource "azurerm_app_service_plan" "example" {
++  name                = "azure-functions-example-sp"
++  location            = azurerm_resource_group.example.location
++  resource_group_name = azurerm_resource_group.example.name
++  kind                = "Linux"
++  reserved            = true
++
++  sku {
++    tier = "Dynamic"
++    size = "Y1"
++  }
++
++  lifecycle {
++    ignore_changes = [
++      kind
++    ]
++  }
++}
++
++resource "azurerm_function_app" "example" {
++  name                       = "example-azure-function"
++  location                   = azurerm_resource_group.example.location
++  resource_group_name        = azurerm_resource_group.example.name
++  app_service_plan_id        = azurerm_app_service_plan.example.id
++  storage_account_name       = azurerm_storage_account.example.name
++  storage_account_access_key = azurerm_storage_account.example.primary_access_key
++  os_type                    = "linux"
++  version                    = "~4"
++
++  app_settings {
++    FUNCTIONS_WORKER_RUNTIME = "python"
++  }
++
++  site_config {
++    linux_fx_version = "python|3.9"
++  }
++}
++```
++
++~> **Note:** The Python runtime is only supported on a Linux based hosting plan.  See [the documentation for additional information](https://docs.microsoft.com/azure/azure-functions/functions-reference-python).
++
++## Arguments Reference
++
++The following arguments are supported:
++
++* `name` - (Required) Specifies the name of the Function App. Changing this forces a new resource to be created. Limit the function name to 32 characters to avoid naming collisions. For more information about [Function App naming rule](https://docs.microsoft.com/azure/azure-resource-manager/management/resource-name-rules#microsoftweb).
++
++* `resource_group_name` - (Required) The name of the resource group in which to create the Function App. Changing this forces a new resource to be created.
++
++* `location` - (Required) Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
++
++* `app_service_plan_id` - (Required) The ID of the App Service Plan within which to create this Function App.
++
++* `app_settings` - (Optional) A map of key-value pairs for [App Settings](https://docs.microsoft.com/azure/azure-functions/functions-app-settings) and custom values.
++
++~> **NOTE:** The values for `AzureWebJobsStorage` and `FUNCTIONS_EXTENSION_VERSION` will be filled by other input arguments and shouldn't be configured separately. `AzureWebJobsStorage` is filled based on `storage_account_name` and `storage_account_access_key`. `FUNCTIONS_EXTENSION_VERSION` is filled based on `version`.
++
++* `auth_settings` - (Optional) A `auth_settings` block as defined below.
++
++* `connection_string` - (Optional) An `connection_string` block as defined below.
++
++* `client_cert_mode` - (Optional) The mode of the Function App's client certificates requirement for incoming requests. Possible values are `Required` and `Optional`.
++
++* `daily_memory_time_quota` - (Optional) The amount of memory in gigabyte-seconds that your application is allowed to consume per day. Setting this value only affects function apps under the consumption plan.
++
++* `enabled` - (Optional) Is the Function App enabled? Defaults to `true`.
++
++* `enable_builtin_logging` - (Optional) Should the built-in logging of this Function App be enabled? Defaults to `true`.
++
++* `https_only` - (Optional) Can the Function App only be accessed via HTTPS? Defaults to `false`.
++
++* `identity` - (Optional) An `identity` block as defined below.
++
++* `key_vault_reference_identity_id` - (Optional) The User Assigned Identity Id used for looking up KeyVault secrets. The identity must be assigned to the application. See [Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity) for more information.
++
++* `os_type` - (Optional) A string indicating the Operating System type for this function app. Possible values are `linux` and ``(empty string). Changing this forces a new resource to be created. Defaults to `""`.
++
++~> **NOTE:** This value will be `linux` for Linux derivatives, or an empty string for Windows (default). When set to `linux` you must also set `azurerm_app_service_plan` arguments as `kind = "Linux"` and `reserved = true`
++
++* `site_config` - (Optional) A `site_config` object as defined below.
++
++* `source_control` - (Optional) A `source_control` block, as defined below.
++
++* `storage_account_name` - (Required) The backend storage account name which will be used by this Function App (such as the dashboard, logs). Changing this forces a new resource to be created.
++
++* `storage_account_access_key` - (Required) The access key which will be used to access the backend storage account for the Function App.
++
++~> **Note:** When integrating a `CI/CD pipeline` and expecting to run from a deployed package in `Azure` you must seed your `app settings` as part of the application code for function app to be successfully deployed. `Important Default key pairs`: (`"WEBSITE_RUN_FROM_PACKAGE" = ""`, `"FUNCTIONS_WORKER_RUNTIME" = "node"` (or python, etc), `"WEBSITE_NODE_DEFAULT_VERSION" = "10.14.1"`, `"APPINSIGHTS_INSTRUMENTATIONKEY" = ""`).
++
++~> **Note:**  When using an App Service Plan in the `Free` or `Shared` Tiers `use_32_bit_worker_process` must be set to `true`.
++
++* `version` - (Optional) The runtime version associated with the Function App. Defaults to `~1`.
++
++* `tags` - (Optional) A mapping of tags to assign to the resource.
++
++---
++
++The `connection_string` block supports the following:
++
++* `name` - (Required) The name of the Connection String.
++
++* `type` - (Required) The type of the Connection String. Possible values are `APIHub`, `Custom`, `DocDb`, `EventHub`, `MySQL`, `NotificationHub`, `PostgreSQL`, `RedisCache`, `ServiceBus`, `SQLAzure` and `SQLServer`.
++
++* `value` - (Required) The value for the Connection String.
++
++---
++
++The `site_config` block supports the following:
++
++* `always_on` - (Optional) Should the Function App be loaded at all times? Defaults to `false`.
++
++* `app_scale_limit` - (Optional) The number of workers this function app can scale out to. Only applicable to apps on the Consumption and Premium plan.
++
++* `cors` - (Optional) A `cors` block as defined below.
++
++* `dotnet_framework_version` - (Optional) The version of the .NET framework's CLR used in this function app. Possible values are `v4.0` (including .NET Core 2.1 and 3.1), `v5.0` and `v6.0`. [For more information on which .NET Framework version to use based on the runtime version you're targeting - please see this table](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library#supported-versions). Defaults to `v4.0`.
++
++* `elastic_instance_minimum` - (Optional) The number of minimum instances for this function app. Only affects apps on the Premium plan. Possible values are between `1` and `20`.
++
++* `ftps_state` - (Optional) State of FTP / FTPS service for this function app. Possible values include: `AllAllowed`, `FtpsOnly` and `Disabled`. Defaults to `AllAllowed`.
++
++* `health_check_path` - (Optional) Path which will be checked for this function app health.
++
++* `http2_enabled` - (Optional) Specifies whether or not the HTTP2 protocol should be enabled. Defaults to `false`.
++
++* `ip_restriction` - (Optional) A list of `ip_restriction` objects representing IP restrictions as defined below.
++
++-> **NOTE** User has to explicitly set `ip_restriction` to empty slice (`[]`) to remove it.
++
++* `java_version` - (Optional) Java version hosted by the function app in Azure. Possible values are `1.8`, `11` & `17` (In-Preview).
++
++* `linux_fx_version` - (Optional) Linux App Framework and version for the AppService, e.g. `DOCKER|(golang:latest)`.
++
++* `min_tls_version` - (Optional) The minimum supported TLS version for the function app. Possible values are `1.0`, `1.1`, and `1.2`. Defaults to `1.2` for new function apps.
++
++* `pre_warmed_instance_count` - (Optional) The number of pre-warmed instances for this function app. Only affects apps on the Premium plan.
++
++* `runtime_scale_monitoring_enabled` - (Optional) Should Runtime Scale Monitoring be enabled?. Only applicable to apps on the Premium plan. Defaults to `false`.
++
++* `scm_ip_restriction` - (Optional) A list of `scm_ip_restriction` objects representing IP restrictions as defined below.
++
++-> **NOTE** User has to explicitly set `scm_ip_restriction` to empty slice (`[]`) to remove it.
++
++* `scm_type` - (Optional) The type of Source Control used by the Function App. Valid values include: `BitBucketGit`, `BitBucketHg`, `CodePlexGit`, `CodePlexHg`, `Dropbox`, `ExternalGit`, `ExternalHg`, `GitHub`, `LocalGit`, `None` (default), `OneDrive`, `Tfs`, `VSO`, and `VSTSRM`.
++
++~> **NOTE:** This setting is incompatible with the `source_control` block which updates this value based on the setting provided.
++
++* `scm_use_main_ip_restriction` - (Optional) IP security restrictions for scm to use main. Defaults to `false`.
++
++-> **NOTE** Any `scm_ip_restriction` blocks configured are ignored by the service when `scm_use_main_ip_restriction` is set to `true`. Any scm restrictions will become active if this is subsequently set to `false` or removed.
++
++* `use_32_bit_worker_process` - (Optional) Should the Function App run in 32 bit mode, rather than 64 bit mode? Defaults to `true`.
++
++~> **Note:** when using an App Service Plan in the `Free` or `Shared` Tiers `use_32_bit_worker_process` must be set to `true`.
++
++* `vnet_route_all_enabled` - (Optional) Should all outbound traffic to have Virtual Network Security Groups and User Defined Routes applied? Defaults to `false`.
++
++~> **NOTE:** This setting supersedes the previous mechanism of setting the `app_settings` value of `WEBSITE_VNET_ROUTE_ALL`. However, to prevent older configurations breaking Terraform will update this value if it not explicitly set to the value in `app_settings.WEBSITE_VNET_ROUTE_ALL`.
++
++* `websockets_enabled` - (Optional) Should WebSockets be enabled?
++
++* `auto_swap_slot_name` - (Optional) The name of the slot to automatically swap to during deployment
++
++~> **NOTE:** This attribute is only used for slots.
++
++---
++
++A `cors` block supports the following:
++
++* `allowed_origins` - (Required) A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
++
++* `support_credentials` - (Optional) Are credentials supported?
++
++---
++
++An `identity` block supports the following:
++
++* `type` - (Required) Specifies the identity type of the Function App. Possible values are `SystemAssigned` (where Azure will generate a Service Principal for you), `UserAssigned` where you can specify the Service Principal IDs in the `identity_ids` field, and `SystemAssigned, UserAssigned` which assigns both a system managed identity as well as the specified user assigned identities.
++
++~> **NOTE:** When `type` is set to `SystemAssigned`, The assigned `principal_id` and `tenant_id` can be retrieved after the Function App has been created. More details are available below.
++
++* `identity_ids` - (Optional) Specifies a list of user managed identity ids to be assigned. Required if `type` is `UserAssigned`.
++
++---
++
++An `auth_settings` block supports the following:
++
++* `enabled` - (Required) Is Authentication enabled?
++
++* `active_directory` - (Optional) A `active_directory` block as defined below.
++
++* `additional_login_params` - (Optional) Login parameters to send to the OpenID Connect authorization endpoint when a user logs in. Each parameter must be in the form "key=value".
++
++* `allowed_external_redirect_urls` - (Optional) External URLs that can be redirected to as part of logging in or logging out of the app.
++
++* `default_provider` - (Optional) The default provider to use when multiple providers have been set up. Possible values are `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount` and `Twitter`.
++
++~> **NOTE:** When using multiple providers, the default provider must be set for settings like `unauthenticated_client_action` to work.
++
++* `facebook` - (Optional) A `facebook` block as defined below.
++
++* `google` - (Optional) A `google` block as defined below.
++
++* `issuer` - (Optional) Issuer URI. When using Azure Active Directory, this value is the URI of the directory tenant, e.g. <https://sts.windows.net/{tenant-guid}/>.
++
++* `microsoft` - (Optional) A `microsoft` block as defined below.
++
++* `runtime_version` - (Optional) The runtime version of the Authentication/Authorization module.
++
++* `token_refresh_extension_hours` - (Optional) The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72`.
++
++* `token_store_enabled` - (Optional) If enabled the module will durably store platform-specific security tokens that are obtained during login flows. Defaults to `false`.
++
++* `twitter` - (Optional) A `twitter` block as defined below.
++
++* `unauthenticated_client_action` - (Optional) The action to take when an unauthenticated client attempts to access the app. Possible values are `AllowAnonymous` and `RedirectToLoginPage`.
++
++---
++
++An `active_directory` block supports the following:
++
++* `client_id` - (Required) The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
++
++* `client_secret` - (Optional) The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
++
++* `allowed_audiences` - (Optional) Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
++
++---
++
++A `facebook` block supports the following:
++
++* `app_id` - (Required) The App ID of the Facebook app used for login
++
++* `app_secret` - (Required) The App Secret of the Facebook app used for Facebook login.
++
++* `oauth_scopes` - (Optional) The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. <https://developers.facebook.com/docs/facebook-login>
++
++---
++
++A `google` block supports the following:
++
++* `client_id` - (Required) The OpenID Connect Client ID for the Google web application.
++
++* `client_secret` - (Required) The client secret associated with the Google web application.
++
++* `oauth_scopes` - (Optional) The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. <https://developers.google.com/identity/sign-in/web/>
++
++---
++
++A `microsoft` block supports the following:
++
++* `client_id` - (Required) The OAuth 2.0 client ID that was created for the app used for authentication.
++
++* `client_secret` - (Required) The OAuth 2.0 client secret that was created for the app used for authentication.
++
++* `oauth_scopes` - (Optional) The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. <https://msdn.microsoft.com/en-us/library/dn631845.aspx>
++
++---
++
++A `twitter` block supports the following:
++
++* `consumer_key` - (Required) The OAuth 1.0a consumer key of the Twitter application used for sign-in.
++
++* `consumer_secret` - (Required) The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
++
++---
++
++A `ip_restriction` block supports the following:
++
++* `ip_address` - (Optional) The IP Address used for this IP Restriction in CIDR notation.
++
++* `service_tag` - (Optional) The Service Tag used for this IP Restriction.
++
++* `virtual_network_subnet_id` - (Optional) The Virtual Network Subnet ID used for this IP Restriction.
++
++-> **NOTE:** One of either `ip_address`, `service_tag` or `virtual_network_subnet_id` must be specified
++
++* `name` - (Optional) The name for this IP Restriction.
++
++* `priority` - (Optional) The priority for this IP Restriction. Restrictions are enforced in priority order. By default, the priority is set to 65000 if not specified.
++
++* `action` - (Optional) Does this restriction `Allow` or `Deny` access for this IP range. Defaults to `Allow`.
++
++* `headers` - (Optional) The `headers` block for this specific `ip_restriction` as defined below.
++
++---
++
++A `scm_ip_restriction` block supports the following:
++
++* `ip_address` - (Optional) The IP Address used for this IP Restriction in CIDR notation.
++
++* `service_tag` - (Optional) The Service Tag used for this IP Restriction.
++
++* `virtual_network_subnet_id` - (Optional) The Virtual Network Subnet ID used for this IP Restriction.
++
++-> **NOTE:** One of either `ip_address`, `service_tag` or `virtual_network_subnet_id` must be specified
++
++* `name` - (Optional) The name for this IP Restriction.
++
++* `priority` - (Optional) The priority for this IP Restriction. Restrictions are enforced in priority order. By default, priority is set to 65000 if not specified.
++
++* `action` - (Optional) Allow or Deny access for this IP range. Defaults to `Allow`.
++
++* `headers` - (Optional) The `headers` block for this specific `scm_ip_restriction` as defined below.
++
++---
++
++A `headers` block supports the following:
++
++* `x_azure_fdid` - (Optional) A list of allowed Azure FrontDoor IDs in UUID notation with a maximum of 8.
++
++* `x_fd_health_probe` - (Optional) A list to allow the Azure FrontDoor health probe header. Only allowed value is "1".
++
++* `x_forwarded_for` - (Optional) A list of allowed 'X-Forwarded-For' IPs in CIDR notation with a maximum of 8
++
++* `x_forwarded_host` - (Optional) A list of allowed 'X-Forwarded-Host' domains with a maximum of 8.
++
++---
++
++A `source_control` block supports the following:
++
++* `repo_url` - (Optional) The URL of the source code repository.
++
++* `branch` - (Optional) The branch of the remote repository to use. Defaults to 'master'.
++
++* `manual_integration` - (Optional) Limits to manual integration. Defaults to `false` if not specified.
++
++* `rollback_enabled` - (Optional) Enable roll-back for the repository. Defaults to `false` if not specified.
++
++* `use_mercurial` - (Optional) Use Mercurial if `true`, otherwise uses Git.
++
++## Attributes Reference
++
++In addition to the Arguments listed above - the following Attributes are exported:
++
++* `id` - The ID of the Function App
++
++* `custom_domain_verification_id` - An identifier used by App Service to perform domain ownership verification via DNS TXT record.
++
++* `default_hostname` - The default hostname associated with the Function App - such as `mysite.azurewebsites.net`
++
++* `outbound_ip_addresses` - A comma separated list of outbound IP addresses - such as `52.23.25.3,52.143.43.12`
++
++* `possible_outbound_ip_addresses` - A comma separated list of outbound IP addresses - such as `52.23.25.3,52.143.43.12,52.143.43.17` - not all of which are necessarily in use. Superset of `outbound_ip_addresses`.
++
++* `identity` - An `identity` block as defined below, which contains the Managed Service Identity information for this App Service.
++
++* `site_credential` - A `site_credential` block as defined below, which contains the site-level credentials used to publish to this App Service.
++
++* `kind` - The Function App kind - such as `functionapp,linux,container`
++
++---
++
++The `identity` block exports the following:
++
++* `principal_id` - The Principal ID for the Service Principal associated with the Managed Service Identity of this App Service.
++
++* `tenant_id` - The Tenant ID for the Service Principal associated with the Managed Service Identity of this App Service.
++
++-> You can access the Principal ID via `azurerm_app_service.example.identity[0].principal_id` and the Tenant ID via `azurerm_app_service.example.identity[0].tenant_id`
++
++---
++
++The `site_credential` block exports the following:
++
++* `username` - The username which can be used to publish to this App Service
++
++* `password` - The password associated with the username, which can be used to publish to this App Service.
++
++## Timeouts
++
++The `timeouts` block allows you to specify [timeouts](https://developer.hashicorp.com/terraform/language/resources/configure#define-operation-timeouts) for certain actions:
++
++* `create` - (Defaults to 30 minutes) Used when creating the Function App.
++* `update` - (Defaults to 30 minutes) Used when updating the Function App.
++* `read` - (Defaults to 5 minutes) Used when retrieving the Function App.
++* `delete` - (Defaults to 30 minutes) Used when deleting the Function App.
++
++## Import
++
++Function Apps can be imported using the `resource id`, e.g.
++
++```shell
++terraform import azurerm_function_app.functionapp1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Web/sites/functionapp1
++```

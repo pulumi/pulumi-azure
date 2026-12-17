@@ -12,10 +12,6 @@ namespace Pulumi.Azure.MSSql.Inputs
 
     public sealed class VirtualMachineAutoBackupArgs : global::Pulumi.ResourceArgs
     {
-        [Input("encryptionEnabled")]
-        [Obsolete(@"`EncryptionEnabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Encryption is enabled when `EncryptionPassword` is set; otherwise disabled.")]
-        public Input<bool>? EncryptionEnabled { get; set; }
-
         [Input("encryptionPassword")]
         private Input<string>? _encryptionPassword;
 
@@ -33,7 +29,7 @@ namespace Pulumi.Azure.MSSql.Inputs
         }
 
         /// <summary>
-        /// A `ManualSchedule` block as documented below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
+        /// A `ManualSchedule` block as defined below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
         /// </summary>
         [Input("manualSchedule")]
         public Input<Inputs.VirtualMachineAutoBackupManualScheduleArgs>? ManualSchedule { get; set; }

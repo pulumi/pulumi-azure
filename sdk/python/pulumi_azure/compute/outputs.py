@@ -134,6 +134,12 @@ __all__ = [
     'SharedImageIdentifier',
     'SharedImagePurchasePlan',
     'SharedImageVersionTargetRegion',
+    'SharedImageVersionUefi',
+    'SharedImageVersionUefiAdditionalSignatures',
+    'SharedImageVersionUefiAdditionalSignaturesDb',
+    'SharedImageVersionUefiAdditionalSignaturesDbx',
+    'SharedImageVersionUefiAdditionalSignaturesKek',
+    'SharedImageVersionUefiAdditionalSignaturesPk',
     'SnapshotEncryptionSettings',
     'SnapshotEncryptionSettingsDiskEncryptionKey',
     'SnapshotEncryptionSettingsKeyEncryptionKey',
@@ -1386,7 +1392,7 @@ class LinuxVirtualMachineOsDiskDiffDiskSettings(dict):
         :param _builtins.str option: Specifies the Ephemeral Disk Settings for the OS Disk. At this time the only possible value is `Local`. Changing this forces a new resource to be created.
         :param _builtins.str placement: Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk`, `ResourceDisk` and `NvmeDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
                
-               > **Note:** `NvmeDisk` can only be used for v6 VMs in combination with a supported `source_image_reference`. More information can be found [here](https://learn.microsoft.com/en-us/azure/virtual-machines/ephemeral-os-disks)
+               > **Note:** `NvmeDisk` can only be used for v6 VMs in combination with a supported `source_image_reference`. More information can be found [here](https://learn.microsoft.com/azure/virtual-machines/ephemeral-os-disks)
         """
         pulumi.set(__self__, "option", option)
         if placement is not None:
@@ -1406,7 +1412,7 @@ class LinuxVirtualMachineOsDiskDiffDiskSettings(dict):
         """
         Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk`, `ResourceDisk` and `NvmeDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
 
-        > **Note:** `NvmeDisk` can only be used for v6 VMs in combination with a supported `source_image_reference`. More information can be found [here](https://learn.microsoft.com/en-us/azure/virtual-machines/ephemeral-os-disks)
+        > **Note:** `NvmeDisk` can only be used for v6 VMs in combination with a supported `source_image_reference`. More information can be found [here](https://learn.microsoft.com/azure/virtual-machines/ephemeral-os-disks)
         """
         return pulumi.get(self, "placement")
 
@@ -1632,10 +1638,10 @@ class LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "disableAutomaticRollback":
-            suggest = "disable_automatic_rollback"
-        elif key == "enableAutomaticOsUpgrade":
-            suggest = "enable_automatic_os_upgrade"
+        if key == "automaticOsUpgradeEnabled":
+            suggest = "automatic_os_upgrade_enabled"
+        elif key == "automaticRollbackEnabled":
+            suggest = "automatic_rollback_enabled"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy. Access the value via the '{suggest}' property getter instead.")
@@ -1649,30 +1655,30 @@ class LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 disable_automatic_rollback: _builtins.bool,
-                 enable_automatic_os_upgrade: _builtins.bool):
+                 automatic_os_upgrade_enabled: _builtins.bool,
+                 automatic_rollback_enabled: _builtins.bool):
         """
-        :param _builtins.bool disable_automatic_rollback: Should automatic rollbacks be disabled?
-        :param _builtins.bool enable_automatic_os_upgrade: Should OS Upgrades automatically be applied to Scale Set instances in a rolling fashion when a newer version of the OS Image becomes available?
+        :param _builtins.bool automatic_os_upgrade_enabled: Whether to apply OS Upgrades automatically to Scale Set instances in a rolling fashion when a newer version of the OS Image becomes available.
+        :param _builtins.bool automatic_rollback_enabled: Whether automatic rollbacks are enabled.
         """
-        pulumi.set(__self__, "disable_automatic_rollback", disable_automatic_rollback)
-        pulumi.set(__self__, "enable_automatic_os_upgrade", enable_automatic_os_upgrade)
+        pulumi.set(__self__, "automatic_os_upgrade_enabled", automatic_os_upgrade_enabled)
+        pulumi.set(__self__, "automatic_rollback_enabled", automatic_rollback_enabled)
 
     @_builtins.property
-    @pulumi.getter(name="disableAutomaticRollback")
-    def disable_automatic_rollback(self) -> _builtins.bool:
+    @pulumi.getter(name="automaticOsUpgradeEnabled")
+    def automatic_os_upgrade_enabled(self) -> _builtins.bool:
         """
-        Should automatic rollbacks be disabled?
+        Whether to apply OS Upgrades automatically to Scale Set instances in a rolling fashion when a newer version of the OS Image becomes available.
         """
-        return pulumi.get(self, "disable_automatic_rollback")
+        return pulumi.get(self, "automatic_os_upgrade_enabled")
 
     @_builtins.property
-    @pulumi.getter(name="enableAutomaticOsUpgrade")
-    def enable_automatic_os_upgrade(self) -> _builtins.bool:
+    @pulumi.getter(name="automaticRollbackEnabled")
+    def automatic_rollback_enabled(self) -> _builtins.bool:
         """
-        Should OS Upgrades automatically be applied to Scale Set instances in a rolling fashion when a newer version of the OS Image becomes available?
+        Whether automatic rollbacks are enabled.
         """
-        return pulumi.get(self, "enable_automatic_os_upgrade")
+        return pulumi.get(self, "automatic_rollback_enabled")
 
 
 @pulumi.output_type
@@ -1732,10 +1738,6 @@ class LinuxVirtualMachineScaleSetDataDisk(dict):
             suggest = "disk_iops_read_write"
         elif key == "diskMbpsReadWrite":
             suggest = "disk_mbps_read_write"
-        elif key == "ultraSsdDiskIopsReadWrite":
-            suggest = "ultra_ssd_disk_iops_read_write"
-        elif key == "ultraSsdDiskMbpsReadWrite":
-            suggest = "ultra_ssd_disk_mbps_read_write"
         elif key == "writeAcceleratorEnabled":
             suggest = "write_accelerator_enabled"
 
@@ -1760,8 +1762,6 @@ class LinuxVirtualMachineScaleSetDataDisk(dict):
                  disk_iops_read_write: Optional[_builtins.int] = None,
                  disk_mbps_read_write: Optional[_builtins.int] = None,
                  name: Optional[_builtins.str] = None,
-                 ultra_ssd_disk_iops_read_write: Optional[_builtins.int] = None,
-                 ultra_ssd_disk_mbps_read_write: Optional[_builtins.int] = None,
                  write_accelerator_enabled: Optional[_builtins.bool] = None):
         """
         :param _builtins.str caching: The type of Caching which should be used for this Data Disk. Possible values are `None`, `ReadOnly` and `ReadWrite`.
@@ -1797,10 +1797,6 @@ class LinuxVirtualMachineScaleSetDataDisk(dict):
             pulumi.set(__self__, "disk_mbps_read_write", disk_mbps_read_write)
         if name is not None:
             pulumi.set(__self__, "name", name)
-        if ultra_ssd_disk_iops_read_write is not None:
-            pulumi.set(__self__, "ultra_ssd_disk_iops_read_write", ultra_ssd_disk_iops_read_write)
-        if ultra_ssd_disk_mbps_read_write is not None:
-            pulumi.set(__self__, "ultra_ssd_disk_mbps_read_write", ultra_ssd_disk_mbps_read_write)
         if write_accelerator_enabled is not None:
             pulumi.set(__self__, "write_accelerator_enabled", write_accelerator_enabled)
 
@@ -1881,18 +1877,6 @@ class LinuxVirtualMachineScaleSetDataDisk(dict):
         The name of the Data Disk.
         """
         return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter(name="ultraSsdDiskIopsReadWrite")
-    @_utilities.deprecated("""`data_disk.ultra_ssd_disk_iops_read_write` has been deprecated in favour of `data_disk.disk_iops_read_write` and will be removed in v5.0 of the Provider""")
-    def ultra_ssd_disk_iops_read_write(self) -> Optional[_builtins.int]:
-        return pulumi.get(self, "ultra_ssd_disk_iops_read_write")
-
-    @_builtins.property
-    @pulumi.getter(name="ultraSsdDiskMbpsReadWrite")
-    @_utilities.deprecated("""`data_disk.ultra_ssd_disk_mbps_read_write` has been deprecated in favour of `data_disk.disk_mbps_read_write` and will be removed in v5.0 of the Provider""")
-    def ultra_ssd_disk_mbps_read_write(self) -> Optional[_builtins.int]:
-        return pulumi.get(self, "ultra_ssd_disk_mbps_read_write")
 
     @_builtins.property
     @pulumi.getter(name="writeAcceleratorEnabled")
@@ -2288,16 +2272,16 @@ class LinuxVirtualMachineScaleSetNetworkInterface(dict):
         suggest = None
         if key == "ipConfigurations":
             suggest = "ip_configurations"
+        elif key == "acceleratedNetworkingEnabled":
+            suggest = "accelerated_networking_enabled"
         elif key == "auxiliaryMode":
             suggest = "auxiliary_mode"
         elif key == "auxiliarySku":
             suggest = "auxiliary_sku"
         elif key == "dnsServers":
             suggest = "dns_servers"
-        elif key == "enableAcceleratedNetworking":
-            suggest = "enable_accelerated_networking"
-        elif key == "enableIpForwarding":
-            suggest = "enable_ip_forwarding"
+        elif key == "ipForwardingEnabled":
+            suggest = "ip_forwarding_enabled"
         elif key == "networkSecurityGroupId":
             suggest = "network_security_group_id"
 
@@ -2315,16 +2299,17 @@ class LinuxVirtualMachineScaleSetNetworkInterface(dict):
     def __init__(__self__, *,
                  ip_configurations: Sequence['outputs.LinuxVirtualMachineScaleSetNetworkInterfaceIpConfiguration'],
                  name: _builtins.str,
+                 accelerated_networking_enabled: Optional[_builtins.bool] = None,
                  auxiliary_mode: Optional[_builtins.str] = None,
                  auxiliary_sku: Optional[_builtins.str] = None,
                  dns_servers: Optional[Sequence[_builtins.str]] = None,
-                 enable_accelerated_networking: Optional[_builtins.bool] = None,
-                 enable_ip_forwarding: Optional[_builtins.bool] = None,
+                 ip_forwarding_enabled: Optional[_builtins.bool] = None,
                  network_security_group_id: Optional[_builtins.str] = None,
                  primary: Optional[_builtins.bool] = None):
         """
         :param Sequence['LinuxVirtualMachineScaleSetNetworkInterfaceIpConfigurationArgs'] ip_configurations: One or more `ip_configuration` blocks as defined above.
         :param _builtins.str name: The Name which should be used for this Network Interface. Changing this forces a new resource to be created.
+        :param _builtins.bool accelerated_networking_enabled: Does this Network Interface support Accelerated Networking? Defaults to `false`.
         :param _builtins.str auxiliary_mode: Specifies the auxiliary mode used to enable network high-performance feature on Network Virtual Appliances (NVAs). This feature offers competitive performance in Connections Per Second (CPS) optimization, along with improvements to handling large amounts of simultaneous connections. Possible values are `AcceleratedConnections` and `Floating`.
                
                > **Note:** `auxiliary_mode` is in **Preview** and requires that the prerequisites are enabled - [more information can be found in the Azure documentation](https://learn.microsoft.com/azure/networking/nva-accelerated-connections#prerequisites).
@@ -2332,8 +2317,7 @@ class LinuxVirtualMachineScaleSetNetworkInterface(dict):
                
                > **Note:** `auxiliary_sku` is in **Preview** and requires that the prerequisites are enabled - [more information can be found in the Azure documentation](https://learn.microsoft.com/azure/networking/nva-accelerated-connections#prerequisites).
         :param Sequence[_builtins.str] dns_servers: A list of IP Addresses of DNS Servers which should be assigned to the Network Interface.
-        :param _builtins.bool enable_accelerated_networking: Does this Network Interface support Accelerated Networking? Defaults to `false`.
-        :param _builtins.bool enable_ip_forwarding: Does this Network Interface support IP Forwarding? Defaults to `false`.
+        :param _builtins.bool ip_forwarding_enabled: Does this Network Interface support IP Forwarding? Defaults to `false`.
         :param _builtins.str network_security_group_id: The ID of a Network Security Group which should be assigned to this Network Interface.
         :param _builtins.bool primary: Is this the Primary IP Configuration?
                
@@ -2341,16 +2325,16 @@ class LinuxVirtualMachineScaleSetNetworkInterface(dict):
         """
         pulumi.set(__self__, "ip_configurations", ip_configurations)
         pulumi.set(__self__, "name", name)
+        if accelerated_networking_enabled is not None:
+            pulumi.set(__self__, "accelerated_networking_enabled", accelerated_networking_enabled)
         if auxiliary_mode is not None:
             pulumi.set(__self__, "auxiliary_mode", auxiliary_mode)
         if auxiliary_sku is not None:
             pulumi.set(__self__, "auxiliary_sku", auxiliary_sku)
         if dns_servers is not None:
             pulumi.set(__self__, "dns_servers", dns_servers)
-        if enable_accelerated_networking is not None:
-            pulumi.set(__self__, "enable_accelerated_networking", enable_accelerated_networking)
-        if enable_ip_forwarding is not None:
-            pulumi.set(__self__, "enable_ip_forwarding", enable_ip_forwarding)
+        if ip_forwarding_enabled is not None:
+            pulumi.set(__self__, "ip_forwarding_enabled", ip_forwarding_enabled)
         if network_security_group_id is not None:
             pulumi.set(__self__, "network_security_group_id", network_security_group_id)
         if primary is not None:
@@ -2371,6 +2355,14 @@ class LinuxVirtualMachineScaleSetNetworkInterface(dict):
         The Name which should be used for this Network Interface. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratedNetworkingEnabled")
+    def accelerated_networking_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Does this Network Interface support Accelerated Networking? Defaults to `false`.
+        """
+        return pulumi.get(self, "accelerated_networking_enabled")
 
     @_builtins.property
     @pulumi.getter(name="auxiliaryMode")
@@ -2401,20 +2393,12 @@ class LinuxVirtualMachineScaleSetNetworkInterface(dict):
         return pulumi.get(self, "dns_servers")
 
     @_builtins.property
-    @pulumi.getter(name="enableAcceleratedNetworking")
-    def enable_accelerated_networking(self) -> Optional[_builtins.bool]:
-        """
-        Does this Network Interface support Accelerated Networking? Defaults to `false`.
-        """
-        return pulumi.get(self, "enable_accelerated_networking")
-
-    @_builtins.property
-    @pulumi.getter(name="enableIpForwarding")
-    def enable_ip_forwarding(self) -> Optional[_builtins.bool]:
+    @pulumi.getter(name="ipForwardingEnabled")
+    def ip_forwarding_enabled(self) -> Optional[_builtins.bool]:
         """
         Does this Network Interface support IP Forwarding? Defaults to `false`.
         """
-        return pulumi.get(self, "enable_ip_forwarding")
+        return pulumi.get(self, "ip_forwarding_enabled")
 
     @_builtins.property
     @pulumi.getter(name="networkSecurityGroupId")
@@ -2788,8 +2772,6 @@ class LinuxVirtualMachineScaleSetOsDisk(dict):
         :param _builtins.str security_encryption_type: Encryption Type when the Virtual Machine Scale Set is Confidential VMSS. Possible values are `VMGuestStateOnly` and `DiskWithVMGuestState`. Changing this forces a new resource to be created.
                
                > **Note:** `vtpm_enabled` must be set to `true` when `security_encryption_type` is specified.
-               
-               > **Note:** `encryption_at_host_enabled` cannot be set to `true` when `security_encryption_type` is set to `DiskWithVMGuestState`.
         :param _builtins.bool write_accelerator_enabled: Should Write Accelerator be Enabled for this OS Disk? Defaults to `false`.
                
                > **Note:** This requires that the `storage_account_type` is set to `Premium_LRS` and that `caching` is set to `None`.
@@ -2872,8 +2854,6 @@ class LinuxVirtualMachineScaleSetOsDisk(dict):
         Encryption Type when the Virtual Machine Scale Set is Confidential VMSS. Possible values are `VMGuestStateOnly` and `DiskWithVMGuestState`. Changing this forces a new resource to be created.
 
         > **Note:** `vtpm_enabled` must be set to `true` when `security_encryption_type` is specified.
-
-        > **Note:** `encryption_at_host_enabled` cannot be set to `true` when `security_encryption_type` is set to `DiskWithVMGuestState`.
         """
         return pulumi.get(self, "security_encryption_type")
 
@@ -2895,7 +2875,7 @@ class LinuxVirtualMachineScaleSetOsDiskDiffDiskSettings(dict):
                  placement: Optional[_builtins.str] = None):
         """
         :param _builtins.str option: Specifies the Ephemeral Disk Settings for the OS Disk. At this time the only possible value is `Local`. Changing this forces a new resource to be created.
-        :param _builtins.str placement: Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk` and `ResourceDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
+        :param _builtins.str placement: Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk`, `ResourceDisk` and `NvmeDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
         """
         pulumi.set(__self__, "option", option)
         if placement is not None:
@@ -2913,7 +2893,7 @@ class LinuxVirtualMachineScaleSetOsDiskDiffDiskSettings(dict):
     @pulumi.getter
     def placement(self) -> Optional[_builtins.str]:
         """
-        Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk` and `ResourceDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
+        Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk`, `ResourceDisk` and `NvmeDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "placement")
 
@@ -3766,12 +3746,12 @@ class OrchestratedVirtualMachineScaleSetDataDisk(dict):
             suggest = "create_option"
         elif key == "diskEncryptionSetId":
             suggest = "disk_encryption_set_id"
+        elif key == "diskIopsReadWrite":
+            suggest = "disk_iops_read_write"
+        elif key == "diskMbpsReadWrite":
+            suggest = "disk_mbps_read_write"
         elif key == "diskSizeGb":
             suggest = "disk_size_gb"
-        elif key == "ultraSsdDiskIopsReadWrite":
-            suggest = "ultra_ssd_disk_iops_read_write"
-        elif key == "ultraSsdDiskMbpsReadWrite":
-            suggest = "ultra_ssd_disk_mbps_read_write"
         elif key == "writeAcceleratorEnabled":
             suggest = "write_accelerator_enabled"
 
@@ -3791,10 +3771,10 @@ class OrchestratedVirtualMachineScaleSetDataDisk(dict):
                  storage_account_type: _builtins.str,
                  create_option: Optional[_builtins.str] = None,
                  disk_encryption_set_id: Optional[_builtins.str] = None,
+                 disk_iops_read_write: Optional[_builtins.int] = None,
+                 disk_mbps_read_write: Optional[_builtins.int] = None,
                  disk_size_gb: Optional[_builtins.int] = None,
                  lun: Optional[_builtins.int] = None,
-                 ultra_ssd_disk_iops_read_write: Optional[_builtins.int] = None,
-                 ultra_ssd_disk_mbps_read_write: Optional[_builtins.int] = None,
                  write_accelerator_enabled: Optional[_builtins.bool] = None):
         """
         :param _builtins.str caching: The type of Caching which should be used for this Data Disk. Possible values are `None`, `ReadOnly`, and `ReadWrite`.
@@ -3803,8 +3783,6 @@ class OrchestratedVirtualMachineScaleSetDataDisk(dict):
         :param _builtins.str disk_encryption_set_id: The ID of the Disk Encryption Set which should be used to encrypt the Data Disk. Changing this forces a new resource to be created.
         :param _builtins.int disk_size_gb: The size of the Data Disk which should be created. Required if `create_option` is specified as `Empty`.
         :param _builtins.int lun: The Logical Unit Number of the Data Disk, which must be unique within the Virtual Machine. Required if `create_option` is specified as `Empty`.
-        :param _builtins.int ultra_ssd_disk_iops_read_write: Specifies the Read-Write IOPS for this Data Disk. Only settable when `storage_account_type` is `PremiumV2_LRS` or `UltraSSD_LRS`.
-        :param _builtins.int ultra_ssd_disk_mbps_read_write: Specifies the bandwidth in MB per second for this Data Disk. Only settable when `storage_account_type` is `PremiumV2_LRS` or `UltraSSD_LRS`.
         :param _builtins.bool write_accelerator_enabled: Specifies if Write Accelerator is enabled on the Data Disk. Defaults to `false`.
         """
         pulumi.set(__self__, "caching", caching)
@@ -3813,14 +3791,14 @@ class OrchestratedVirtualMachineScaleSetDataDisk(dict):
             pulumi.set(__self__, "create_option", create_option)
         if disk_encryption_set_id is not None:
             pulumi.set(__self__, "disk_encryption_set_id", disk_encryption_set_id)
+        if disk_iops_read_write is not None:
+            pulumi.set(__self__, "disk_iops_read_write", disk_iops_read_write)
+        if disk_mbps_read_write is not None:
+            pulumi.set(__self__, "disk_mbps_read_write", disk_mbps_read_write)
         if disk_size_gb is not None:
             pulumi.set(__self__, "disk_size_gb", disk_size_gb)
         if lun is not None:
             pulumi.set(__self__, "lun", lun)
-        if ultra_ssd_disk_iops_read_write is not None:
-            pulumi.set(__self__, "ultra_ssd_disk_iops_read_write", ultra_ssd_disk_iops_read_write)
-        if ultra_ssd_disk_mbps_read_write is not None:
-            pulumi.set(__self__, "ultra_ssd_disk_mbps_read_write", ultra_ssd_disk_mbps_read_write)
         if write_accelerator_enabled is not None:
             pulumi.set(__self__, "write_accelerator_enabled", write_accelerator_enabled)
 
@@ -3857,6 +3835,16 @@ class OrchestratedVirtualMachineScaleSetDataDisk(dict):
         return pulumi.get(self, "disk_encryption_set_id")
 
     @_builtins.property
+    @pulumi.getter(name="diskIopsReadWrite")
+    def disk_iops_read_write(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "disk_iops_read_write")
+
+    @_builtins.property
+    @pulumi.getter(name="diskMbpsReadWrite")
+    def disk_mbps_read_write(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "disk_mbps_read_write")
+
+    @_builtins.property
     @pulumi.getter(name="diskSizeGb")
     def disk_size_gb(self) -> Optional[_builtins.int]:
         """
@@ -3871,22 +3859,6 @@ class OrchestratedVirtualMachineScaleSetDataDisk(dict):
         The Logical Unit Number of the Data Disk, which must be unique within the Virtual Machine. Required if `create_option` is specified as `Empty`.
         """
         return pulumi.get(self, "lun")
-
-    @_builtins.property
-    @pulumi.getter(name="ultraSsdDiskIopsReadWrite")
-    def ultra_ssd_disk_iops_read_write(self) -> Optional[_builtins.int]:
-        """
-        Specifies the Read-Write IOPS for this Data Disk. Only settable when `storage_account_type` is `PremiumV2_LRS` or `UltraSSD_LRS`.
-        """
-        return pulumi.get(self, "ultra_ssd_disk_iops_read_write")
-
-    @_builtins.property
-    @pulumi.getter(name="ultraSsdDiskMbpsReadWrite")
-    def ultra_ssd_disk_mbps_read_write(self) -> Optional[_builtins.int]:
-        """
-        Specifies the bandwidth in MB per second for this Data Disk. Only settable when `storage_account_type` is `PremiumV2_LRS` or `UltraSSD_LRS`.
-        """
-        return pulumi.get(self, "ultra_ssd_disk_mbps_read_write")
 
     @_builtins.property
     @pulumi.getter(name="writeAcceleratorEnabled")
@@ -4174,16 +4146,16 @@ class OrchestratedVirtualMachineScaleSetNetworkInterface(dict):
         suggest = None
         if key == "ipConfigurations":
             suggest = "ip_configurations"
+        elif key == "acceleratedNetworkingEnabled":
+            suggest = "accelerated_networking_enabled"
         elif key == "auxiliaryMode":
             suggest = "auxiliary_mode"
         elif key == "auxiliarySku":
             suggest = "auxiliary_sku"
         elif key == "dnsServers":
             suggest = "dns_servers"
-        elif key == "enableAcceleratedNetworking":
-            suggest = "enable_accelerated_networking"
-        elif key == "enableIpForwarding":
-            suggest = "enable_ip_forwarding"
+        elif key == "ipForwardingEnabled":
+            suggest = "ip_forwarding_enabled"
         elif key == "networkSecurityGroupId":
             suggest = "network_security_group_id"
 
@@ -4201,11 +4173,11 @@ class OrchestratedVirtualMachineScaleSetNetworkInterface(dict):
     def __init__(__self__, *,
                  ip_configurations: Sequence['outputs.OrchestratedVirtualMachineScaleSetNetworkInterfaceIpConfiguration'],
                  name: _builtins.str,
+                 accelerated_networking_enabled: Optional[_builtins.bool] = None,
                  auxiliary_mode: Optional[_builtins.str] = None,
                  auxiliary_sku: Optional[_builtins.str] = None,
                  dns_servers: Optional[Sequence[_builtins.str]] = None,
-                 enable_accelerated_networking: Optional[_builtins.bool] = None,
-                 enable_ip_forwarding: Optional[_builtins.bool] = None,
+                 ip_forwarding_enabled: Optional[_builtins.bool] = None,
                  network_security_group_id: Optional[_builtins.str] = None,
                  primary: Optional[_builtins.bool] = None,
                  tags: Optional[Mapping[str, _builtins.str]] = None):
@@ -4221,8 +4193,6 @@ class OrchestratedVirtualMachineScaleSetNetworkInterface(dict):
                
                > **Note:** `auxiliary_mode` and `auxiliary_sku` must be specified together, and both fields require `network_api_version` later than `2020-11-01`.
         :param Sequence[_builtins.str] dns_servers: A list of IP Addresses of DNS Servers which should be assigned to the Network Interface.
-        :param _builtins.bool enable_accelerated_networking: Does this Network Interface support Accelerated Networking? Possible values are `true` and `false`. Defaults to `false`.
-        :param _builtins.bool enable_ip_forwarding: Does this Network Interface support IP Forwarding? Possible values are `true` and `false`. Defaults to `false`.
         :param _builtins.str network_security_group_id: The ID of a Network Security Group which should be assigned to this Network Interface.
         :param _builtins.bool primary: Is this the Primary IP Configuration? Possible values are `true` and `false`. Defaults to `false`.
                
@@ -4231,16 +4201,16 @@ class OrchestratedVirtualMachineScaleSetNetworkInterface(dict):
         """
         pulumi.set(__self__, "ip_configurations", ip_configurations)
         pulumi.set(__self__, "name", name)
+        if accelerated_networking_enabled is not None:
+            pulumi.set(__self__, "accelerated_networking_enabled", accelerated_networking_enabled)
         if auxiliary_mode is not None:
             pulumi.set(__self__, "auxiliary_mode", auxiliary_mode)
         if auxiliary_sku is not None:
             pulumi.set(__self__, "auxiliary_sku", auxiliary_sku)
         if dns_servers is not None:
             pulumi.set(__self__, "dns_servers", dns_servers)
-        if enable_accelerated_networking is not None:
-            pulumi.set(__self__, "enable_accelerated_networking", enable_accelerated_networking)
-        if enable_ip_forwarding is not None:
-            pulumi.set(__self__, "enable_ip_forwarding", enable_ip_forwarding)
+        if ip_forwarding_enabled is not None:
+            pulumi.set(__self__, "ip_forwarding_enabled", ip_forwarding_enabled)
         if network_security_group_id is not None:
             pulumi.set(__self__, "network_security_group_id", network_security_group_id)
         if primary is not None:
@@ -4263,6 +4233,11 @@ class OrchestratedVirtualMachineScaleSetNetworkInterface(dict):
         The Name which should be used for this Network Interface. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratedNetworkingEnabled")
+    def accelerated_networking_enabled(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "accelerated_networking_enabled")
 
     @_builtins.property
     @pulumi.getter(name="auxiliaryMode")
@@ -4295,20 +4270,9 @@ class OrchestratedVirtualMachineScaleSetNetworkInterface(dict):
         return pulumi.get(self, "dns_servers")
 
     @_builtins.property
-    @pulumi.getter(name="enableAcceleratedNetworking")
-    def enable_accelerated_networking(self) -> Optional[_builtins.bool]:
-        """
-        Does this Network Interface support Accelerated Networking? Possible values are `true` and `false`. Defaults to `false`.
-        """
-        return pulumi.get(self, "enable_accelerated_networking")
-
-    @_builtins.property
-    @pulumi.getter(name="enableIpForwarding")
-    def enable_ip_forwarding(self) -> Optional[_builtins.bool]:
-        """
-        Does this Network Interface support IP Forwarding? Possible values are `true` and `false`. Defaults to `false`.
-        """
-        return pulumi.get(self, "enable_ip_forwarding")
+    @pulumi.getter(name="ipForwardingEnabled")
+    def ip_forwarding_enabled(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "ip_forwarding_enabled")
 
     @_builtins.property
     @pulumi.getter(name="networkSecurityGroupId")
@@ -4741,7 +4705,7 @@ class OrchestratedVirtualMachineScaleSetOsDiskDiffDiskSettings(dict):
                  placement: Optional[_builtins.str] = None):
         """
         :param _builtins.str option: Specifies the Ephemeral Disk Settings for the OS Disk. At this time the only possible value is `Local`. Changing this forces a new resource to be created.
-        :param _builtins.str placement: Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk` and `ResourceDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
+        :param _builtins.str placement: Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk`, `ResourceDisk`, and `NvmeDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
         """
         pulumi.set(__self__, "option", option)
         if placement is not None:
@@ -4759,7 +4723,7 @@ class OrchestratedVirtualMachineScaleSetOsDiskDiffDiskSettings(dict):
     @pulumi.getter
     def placement(self) -> Optional[_builtins.str]:
         """
-        Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk` and `ResourceDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
+        Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk`, `ResourceDisk`, and `NvmeDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "placement")
 
@@ -5114,10 +5078,10 @@ class OrchestratedVirtualMachineScaleSetOsProfileWindowsConfiguration(dict):
             suggest = "admin_username"
         elif key == "additionalUnattendContents":
             suggest = "additional_unattend_contents"
+        elif key == "automaticUpdatesEnabled":
+            suggest = "automatic_updates_enabled"
         elif key == "computerNamePrefix":
             suggest = "computer_name_prefix"
-        elif key == "enableAutomaticUpdates":
-            suggest = "enable_automatic_updates"
         elif key == "hotpatchingEnabled":
             suggest = "hotpatching_enabled"
         elif key == "patchAssessmentMode":
@@ -5144,8 +5108,8 @@ class OrchestratedVirtualMachineScaleSetOsProfileWindowsConfiguration(dict):
                  admin_password: _builtins.str,
                  admin_username: _builtins.str,
                  additional_unattend_contents: Optional[Sequence['outputs.OrchestratedVirtualMachineScaleSetOsProfileWindowsConfigurationAdditionalUnattendContent']] = None,
+                 automatic_updates_enabled: Optional[_builtins.bool] = None,
                  computer_name_prefix: Optional[_builtins.str] = None,
-                 enable_automatic_updates: Optional[_builtins.bool] = None,
                  hotpatching_enabled: Optional[_builtins.bool] = None,
                  patch_assessment_mode: Optional[_builtins.str] = None,
                  patch_mode: Optional[_builtins.str] = None,
@@ -5158,7 +5122,6 @@ class OrchestratedVirtualMachineScaleSetOsProfileWindowsConfiguration(dict):
         :param _builtins.str admin_username: The username of the local administrator on each Virtual Machine Scale Set instance. Changing this forces a new resource to be created.
         :param Sequence['OrchestratedVirtualMachineScaleSetOsProfileWindowsConfigurationAdditionalUnattendContentArgs'] additional_unattend_contents: One or more `additional_unattend_content` blocks as defined above. Changing this forces a new resource to be created.
         :param _builtins.str computer_name_prefix: The prefix which should be used for the name of the Virtual Machines in this Scale Set. If unspecified this defaults to the value for the `name` field. If the value of the `name` field is not a valid `computer_name_prefix`, then you must specify `computer_name_prefix`. Changing this forces a new resource to be created.
-        :param _builtins.bool enable_automatic_updates: Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
         :param _builtins.bool hotpatching_enabled: Should the VM be patched without requiring a reboot? Possible values are `true` and `false`. Defaults to `false`. For more information about hot patching please see the [product documentation](https://docs.microsoft.com/azure/automanage/automanage-hotpatch).
                
                > **Note:** Hotpatching can only be enabled if `patch_mode` is set to `AutomaticByPlatform`, `provision_vm_agent` is set to `true`, `source_image_reference` references a hotpatching enabled image, `sku_name` is set to an [Azure generation 2](https://docs.microsoft.com/azure/virtual-machines/generation-2#generation-2-vm-sizes) VM SKU, and the `extension` block contains an application health extension. An example of how to correctly configure a Virtual Machine Scale Set to provision a Windows Virtual Machine with hotpatching enabled can be found in the `./examples/orchestrated-vm-scale-set/hotpatching-enabled` directory within the GitHub Repository.
@@ -5177,10 +5140,10 @@ class OrchestratedVirtualMachineScaleSetOsProfileWindowsConfiguration(dict):
         pulumi.set(__self__, "admin_username", admin_username)
         if additional_unattend_contents is not None:
             pulumi.set(__self__, "additional_unattend_contents", additional_unattend_contents)
+        if automatic_updates_enabled is not None:
+            pulumi.set(__self__, "automatic_updates_enabled", automatic_updates_enabled)
         if computer_name_prefix is not None:
             pulumi.set(__self__, "computer_name_prefix", computer_name_prefix)
-        if enable_automatic_updates is not None:
-            pulumi.set(__self__, "enable_automatic_updates", enable_automatic_updates)
         if hotpatching_enabled is not None:
             pulumi.set(__self__, "hotpatching_enabled", hotpatching_enabled)
         if patch_assessment_mode is not None:
@@ -5221,20 +5184,17 @@ class OrchestratedVirtualMachineScaleSetOsProfileWindowsConfiguration(dict):
         return pulumi.get(self, "additional_unattend_contents")
 
     @_builtins.property
+    @pulumi.getter(name="automaticUpdatesEnabled")
+    def automatic_updates_enabled(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "automatic_updates_enabled")
+
+    @_builtins.property
     @pulumi.getter(name="computerNamePrefix")
     def computer_name_prefix(self) -> Optional[_builtins.str]:
         """
         The prefix which should be used for the name of the Virtual Machines in this Scale Set. If unspecified this defaults to the value for the `name` field. If the value of the `name` field is not a valid `computer_name_prefix`, then you must specify `computer_name_prefix`. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "computer_name_prefix")
-
-    @_builtins.property
-    @pulumi.getter(name="enableAutomaticUpdates")
-    def enable_automatic_updates(self) -> Optional[_builtins.bool]:
-        """
-        Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-        """
-        return pulumi.get(self, "enable_automatic_updates")
 
     @_builtins.property
     @pulumi.getter(name="hotpatchingEnabled")
@@ -5673,8 +5633,6 @@ class OrchestratedVirtualMachineScaleSetSkuProfile(dict):
             suggest = "allocation_strategy"
         elif key == "virtualMachineSizes":
             suggest = "virtual_machine_sizes"
-        elif key == "vmSizes":
-            suggest = "vm_sizes"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in OrchestratedVirtualMachineScaleSetSkuProfile. Access the value via the '{suggest}' property getter instead.")
@@ -5689,8 +5647,7 @@ class OrchestratedVirtualMachineScaleSetSkuProfile(dict):
 
     def __init__(__self__, *,
                  allocation_strategy: _builtins.str,
-                 virtual_machine_sizes: Optional[Sequence['outputs.OrchestratedVirtualMachineScaleSetSkuProfileVirtualMachineSize']] = None,
-                 vm_sizes: Optional[Sequence[_builtins.str]] = None):
+                 virtual_machine_sizes: Sequence['outputs.OrchestratedVirtualMachineScaleSetSkuProfileVirtualMachineSize']):
         """
         :param _builtins.str allocation_strategy: Specifies the allocation strategy for the virtual machine scale set based on which the VMs will be allocated. Possible values are `LowestPrice`, `Prioritized`, and `CapacityOptimized`.
         :param Sequence['OrchestratedVirtualMachineScaleSetSkuProfileVirtualMachineSizeArgs'] virtual_machine_sizes: One or more `virtual_machine_size` blocks as defined below.
@@ -5698,10 +5655,7 @@ class OrchestratedVirtualMachineScaleSetSkuProfile(dict):
                > **Note:** When `allocation_strategy` is set to `Prioritized`, you must use the `virtual_machine_size` block to specify rank values.
         """
         pulumi.set(__self__, "allocation_strategy", allocation_strategy)
-        if virtual_machine_sizes is not None:
-            pulumi.set(__self__, "virtual_machine_sizes", virtual_machine_sizes)
-        if vm_sizes is not None:
-            pulumi.set(__self__, "vm_sizes", vm_sizes)
+        pulumi.set(__self__, "virtual_machine_sizes", virtual_machine_sizes)
 
     @_builtins.property
     @pulumi.getter(name="allocationStrategy")
@@ -5713,19 +5667,13 @@ class OrchestratedVirtualMachineScaleSetSkuProfile(dict):
 
     @_builtins.property
     @pulumi.getter(name="virtualMachineSizes")
-    def virtual_machine_sizes(self) -> Optional[Sequence['outputs.OrchestratedVirtualMachineScaleSetSkuProfileVirtualMachineSize']]:
+    def virtual_machine_sizes(self) -> Sequence['outputs.OrchestratedVirtualMachineScaleSetSkuProfileVirtualMachineSize']:
         """
         One or more `virtual_machine_size` blocks as defined below.
 
         > **Note:** When `allocation_strategy` is set to `Prioritized`, you must use the `virtual_machine_size` block to specify rank values.
         """
         return pulumi.get(self, "virtual_machine_sizes")
-
-    @_builtins.property
-    @pulumi.getter(name="vmSizes")
-    @_utilities.deprecated("""The `vm_sizes` field has been deprecated and will be removed in v5.0 of the AzureRM Provider. Please use the `virtual_machine_size` block instead.""")
-    def vm_sizes(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "vm_sizes")
 
 
 @pulumi.output_type
@@ -6688,11 +6636,11 @@ class ScaleSetNetworkProfile(dict):
                  ip_forwarding: Optional[_builtins.bool] = None,
                  network_security_group_id: Optional[_builtins.str] = None):
         """
-        :param Sequence['ScaleSetNetworkProfileIpConfigurationArgs'] ip_configurations: An `ip_configuration` block as documented below.
+        :param Sequence['ScaleSetNetworkProfileIpConfigurationArgs'] ip_configurations: An `ip_configuration` block as defined below.
         :param _builtins.str name: Specifies the name of the network interface configuration.
         :param _builtins.bool primary: Indicates whether network interfaces created from the network interface configuration will be the primary NIC of the VM.
         :param _builtins.bool accelerated_networking: Specifies whether to enable accelerated networking or not.
-        :param 'ScaleSetNetworkProfileDnsSettingsArgs' dns_settings: A `dns_settings` block as documented below.
+        :param 'ScaleSetNetworkProfileDnsSettingsArgs' dns_settings: A `dns_settings` block as defined below.
         :param _builtins.bool ip_forwarding: Whether IP forwarding is enabled on this NIC. Defaults to `false`.
         :param _builtins.str network_security_group_id: Specifies the identifier for the network security group.
         """
@@ -6712,7 +6660,7 @@ class ScaleSetNetworkProfile(dict):
     @pulumi.getter(name="ipConfigurations")
     def ip_configurations(self) -> Sequence['outputs.ScaleSetNetworkProfileIpConfiguration']:
         """
-        An `ip_configuration` block as documented below.
+        An `ip_configuration` block as defined below.
         """
         return pulumi.get(self, "ip_configurations")
 
@@ -6744,7 +6692,7 @@ class ScaleSetNetworkProfile(dict):
     @pulumi.getter(name="dnsSettings")
     def dns_settings(self) -> Optional['outputs.ScaleSetNetworkProfileDnsSettings']:
         """
-        A `dns_settings` block as documented below.
+        A `dns_settings` block as defined below.
         """
         return pulumi.get(self, "dns_settings")
 
@@ -6850,7 +6798,7 @@ class ScaleSetNetworkProfileIpConfiguration(dict):
         :param Sequence[_builtins.str] load_balancer_inbound_nat_rules_ids: Specifies an array of references to inbound NAT pools for load balancers. A scale set can reference inbound NAT pools of one public and one internal load balancer. Multiple scale sets cannot use the same load balancer.
                
                > **NOTE:** When using this field you'll also need to configure a Rule for the Load Balancer, and use a `depends_on` between this resource and the Load Balancer Rule.
-        :param 'ScaleSetNetworkProfileIpConfigurationPublicIpAddressConfigurationArgs' public_ip_address_configuration: Describes a virtual machines scale set IP Configuration's PublicIPAddress configuration. The `public_ip_address_configuration` block is documented below.
+        :param 'ScaleSetNetworkProfileIpConfigurationPublicIpAddressConfigurationArgs' public_ip_address_configuration: Describes a virtual machines scale set IP Configuration's PublicIPAddress configuration. The `public_ip_address_configuration` block is defined below.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "primary", primary)
@@ -6930,7 +6878,7 @@ class ScaleSetNetworkProfileIpConfiguration(dict):
     @pulumi.getter(name="publicIpAddressConfiguration")
     def public_ip_address_configuration(self) -> Optional['outputs.ScaleSetNetworkProfileIpConfigurationPublicIpAddressConfiguration']:
         """
-        Describes a virtual machines scale set IP Configuration's PublicIPAddress configuration. The `public_ip_address_configuration` block is documented below.
+        Describes a virtual machines scale set IP Configuration's PublicIPAddress configuration. The `public_ip_address_configuration` block is defined below.
         """
         return pulumi.get(self, "public_ip_address_configuration")
 
@@ -7314,10 +7262,10 @@ class ScaleSetOsProfileWindowsConfig(dict):
                  provision_vm_agent: Optional[_builtins.bool] = None,
                  winrms: Optional[Sequence['outputs.ScaleSetOsProfileWindowsConfigWinrm']] = None):
         """
-        :param Sequence['ScaleSetOsProfileWindowsConfigAdditionalUnattendConfigArgs'] additional_unattend_configs: An `additional_unattend_config` block as documented below.
+        :param Sequence['ScaleSetOsProfileWindowsConfigAdditionalUnattendConfigArgs'] additional_unattend_configs: An `additional_unattend_config` block as defined below.
         :param _builtins.bool enable_automatic_upgrades: Indicates whether virtual machines in the scale set are enabled for automatic updates.
         :param _builtins.bool provision_vm_agent: Indicates whether virtual machine agent should be provisioned on the virtual machines in the scale set.
-        :param Sequence['ScaleSetOsProfileWindowsConfigWinrmArgs'] winrms: A collection of `winrm` blocks as documented below.
+        :param Sequence['ScaleSetOsProfileWindowsConfigWinrmArgs'] winrms: One or more `winrm` blocks as defined below.
         """
         if additional_unattend_configs is not None:
             pulumi.set(__self__, "additional_unattend_configs", additional_unattend_configs)
@@ -7332,7 +7280,7 @@ class ScaleSetOsProfileWindowsConfig(dict):
     @pulumi.getter(name="additionalUnattendConfigs")
     def additional_unattend_configs(self) -> Optional[Sequence['outputs.ScaleSetOsProfileWindowsConfigAdditionalUnattendConfig']]:
         """
-        An `additional_unattend_config` block as documented below.
+        An `additional_unattend_config` block as defined below.
         """
         return pulumi.get(self, "additional_unattend_configs")
 
@@ -7356,7 +7304,7 @@ class ScaleSetOsProfileWindowsConfig(dict):
     @pulumi.getter
     def winrms(self) -> Optional[Sequence['outputs.ScaleSetOsProfileWindowsConfigWinrm']]:
         """
-        A collection of `winrm` blocks as documented below.
+        One or more `winrm` blocks as defined below.
         """
         return pulumi.get(self, "winrms")
 
@@ -8474,6 +8422,298 @@ class SharedImageVersionTargetRegion(dict):
 
 
 @pulumi.output_type
+class SharedImageVersionUefi(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "signatureTemplateNames":
+            suggest = "signature_template_names"
+        elif key == "additionalSignatures":
+            suggest = "additional_signatures"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SharedImageVersionUefi. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SharedImageVersionUefi.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SharedImageVersionUefi.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 signature_template_names: Sequence[_builtins.str],
+                 additional_signatures: Optional['outputs.SharedImageVersionUefiAdditionalSignatures'] = None):
+        """
+        :param Sequence[_builtins.str] signature_template_names: A list of UEFI signature template names to include in the UEFI settings. Possible values are `MicrosoftUefiCertificateAuthorityTemplate`, `MicrosoftWindowsTemplate` and `NoSignatureTemplate`. Changing this forces a new resource to be created.
+        :param 'SharedImageVersionUefiAdditionalSignaturesArgs' additional_signatures: An `additional_signatures` block as defined below. Changing this forces a new resource to be created.
+        """
+        pulumi.set(__self__, "signature_template_names", signature_template_names)
+        if additional_signatures is not None:
+            pulumi.set(__self__, "additional_signatures", additional_signatures)
+
+    @_builtins.property
+    @pulumi.getter(name="signatureTemplateNames")
+    def signature_template_names(self) -> Sequence[_builtins.str]:
+        """
+        A list of UEFI signature template names to include in the UEFI settings. Possible values are `MicrosoftUefiCertificateAuthorityTemplate`, `MicrosoftWindowsTemplate` and `NoSignatureTemplate`. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "signature_template_names")
+
+    @_builtins.property
+    @pulumi.getter(name="additionalSignatures")
+    def additional_signatures(self) -> Optional['outputs.SharedImageVersionUefiAdditionalSignatures']:
+        """
+        An `additional_signatures` block as defined below. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "additional_signatures")
+
+
+@pulumi.output_type
+class SharedImageVersionUefiAdditionalSignatures(dict):
+    def __init__(__self__, *,
+                 dbs: Optional[Sequence['outputs.SharedImageVersionUefiAdditionalSignaturesDb']] = None,
+                 dbxes: Optional[Sequence['outputs.SharedImageVersionUefiAdditionalSignaturesDbx']] = None,
+                 keks: Optional[Sequence['outputs.SharedImageVersionUefiAdditionalSignaturesKek']] = None,
+                 pk: Optional['outputs.SharedImageVersionUefiAdditionalSignaturesPk'] = None):
+        """
+        :param Sequence['SharedImageVersionUefiAdditionalSignaturesDbArgs'] dbs: One or more `db` blocks as defined below. Changing this forces a new resource to be created.
+        :param Sequence['SharedImageVersionUefiAdditionalSignaturesDbxArgs'] dbxes: One or more `dbx` blocks as defined below. Changing this forces a new resource to be created.
+        :param Sequence['SharedImageVersionUefiAdditionalSignaturesKekArgs'] keks: One or more `kek` blocks as defined below. Changing this forces a new resource to be created.
+        :param 'SharedImageVersionUefiAdditionalSignaturesPkArgs' pk: A `pk` block as defined below. Changing this forces a new resource to be created.
+               
+               > **Note:** At least one of `db`, `dbx`, `kek` or `pk` must be specified when an `additional_signatures` block is defined.
+        """
+        if dbs is not None:
+            pulumi.set(__self__, "dbs", dbs)
+        if dbxes is not None:
+            pulumi.set(__self__, "dbxes", dbxes)
+        if keks is not None:
+            pulumi.set(__self__, "keks", keks)
+        if pk is not None:
+            pulumi.set(__self__, "pk", pk)
+
+    @_builtins.property
+    @pulumi.getter
+    def dbs(self) -> Optional[Sequence['outputs.SharedImageVersionUefiAdditionalSignaturesDb']]:
+        """
+        One or more `db` blocks as defined below. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "dbs")
+
+    @_builtins.property
+    @pulumi.getter
+    def dbxes(self) -> Optional[Sequence['outputs.SharedImageVersionUefiAdditionalSignaturesDbx']]:
+        """
+        One or more `dbx` blocks as defined below. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "dbxes")
+
+    @_builtins.property
+    @pulumi.getter
+    def keks(self) -> Optional[Sequence['outputs.SharedImageVersionUefiAdditionalSignaturesKek']]:
+        """
+        One or more `kek` blocks as defined below. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "keks")
+
+    @_builtins.property
+    @pulumi.getter
+    def pk(self) -> Optional['outputs.SharedImageVersionUefiAdditionalSignaturesPk']:
+        """
+        A `pk` block as defined below. Changing this forces a new resource to be created.
+
+        > **Note:** At least one of `db`, `dbx`, `kek` or `pk` must be specified when an `additional_signatures` block is defined.
+        """
+        return pulumi.get(self, "pk")
+
+
+@pulumi.output_type
+class SharedImageVersionUefiAdditionalSignaturesDb(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "valuesBase64s":
+            suggest = "values_base64s"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SharedImageVersionUefiAdditionalSignaturesDb. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SharedImageVersionUefiAdditionalSignaturesDb.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SharedImageVersionUefiAdditionalSignaturesDb.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 type: _builtins.str,
+                 values_base64s: Sequence[_builtins.str]):
+        """
+        :param _builtins.str type: The type of key signature. Possible values are `sha256` and `x509`. Changing this forces a new resource to be created.
+        :param Sequence[_builtins.str] values_base64s: A list of Base64-encoded values for this key. For `x509` keys this is the DER-encoded certificate, for `sha256` keys this is the hash. Changing this forces a new resource to be created.
+        """
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "values_base64s", values_base64s)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type of key signature. Possible values are `sha256` and `x509`. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="valuesBase64s")
+    def values_base64s(self) -> Sequence[_builtins.str]:
+        """
+        A list of Base64-encoded values for this key. For `x509` keys this is the DER-encoded certificate, for `sha256` keys this is the hash. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "values_base64s")
+
+
+@pulumi.output_type
+class SharedImageVersionUefiAdditionalSignaturesDbx(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "valuesBase64s":
+            suggest = "values_base64s"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SharedImageVersionUefiAdditionalSignaturesDbx. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SharedImageVersionUefiAdditionalSignaturesDbx.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SharedImageVersionUefiAdditionalSignaturesDbx.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 type: _builtins.str,
+                 values_base64s: Sequence[_builtins.str]):
+        """
+        :param _builtins.str type: The type of key signature. Possible values are `sha256` and `x509`. Changing this forces a new resource to be created.
+        :param Sequence[_builtins.str] values_base64s: A list of Base64-encoded values for this key. For `x509` keys this is the DER-encoded certificate, for `sha256` keys this is the hash. Changing this forces a new resource to be created.
+        """
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "values_base64s", values_base64s)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type of key signature. Possible values are `sha256` and `x509`. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="valuesBase64s")
+    def values_base64s(self) -> Sequence[_builtins.str]:
+        """
+        A list of Base64-encoded values for this key. For `x509` keys this is the DER-encoded certificate, for `sha256` keys this is the hash. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "values_base64s")
+
+
+@pulumi.output_type
+class SharedImageVersionUefiAdditionalSignaturesKek(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "valuesBase64s":
+            suggest = "values_base64s"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SharedImageVersionUefiAdditionalSignaturesKek. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SharedImageVersionUefiAdditionalSignaturesKek.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SharedImageVersionUefiAdditionalSignaturesKek.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 type: _builtins.str,
+                 values_base64s: Sequence[_builtins.str]):
+        """
+        :param _builtins.str type: The type of key signature. Possible values are `sha256` and `x509`. Changing this forces a new resource to be created.
+        :param Sequence[_builtins.str] values_base64s: A list of Base64-encoded values for this key. For `x509` keys this is the DER-encoded certificate, for `sha256` keys this is the hash. Changing this forces a new resource to be created.
+        """
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "values_base64s", values_base64s)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type of key signature. Possible values are `sha256` and `x509`. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="valuesBase64s")
+    def values_base64s(self) -> Sequence[_builtins.str]:
+        """
+        A list of Base64-encoded values for this key. For `x509` keys this is the DER-encoded certificate, for `sha256` keys this is the hash. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "values_base64s")
+
+
+@pulumi.output_type
+class SharedImageVersionUefiAdditionalSignaturesPk(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "valuesBase64s":
+            suggest = "values_base64s"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SharedImageVersionUefiAdditionalSignaturesPk. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SharedImageVersionUefiAdditionalSignaturesPk.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SharedImageVersionUefiAdditionalSignaturesPk.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 type: _builtins.str,
+                 values_base64s: Sequence[_builtins.str]):
+        """
+        :param _builtins.str type: The type of key signature. Possible values are `sha256` and `x509`. Changing this forces a new resource to be created.
+        :param Sequence[_builtins.str] values_base64s: A list of Base64-encoded values for this key. For `x509` keys this is the DER-encoded certificate, for `sha256` keys this is the hash. Changing this forces a new resource to be created.
+        """
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "values_base64s", values_base64s)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type of key signature. Possible values are `sha256` and `x509`. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="valuesBase64s")
+    def values_base64s(self) -> Sequence[_builtins.str]:
+        """
+        A list of Base64-encoded values for this key. For `x509` keys this is the DER-encoded certificate, for `sha256` keys this is the hash. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "values_base64s")
+
+
+@pulumi.output_type
 class SnapshotEncryptionSettings(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -9444,7 +9684,7 @@ class VirtualMachineStorageDataDisk(dict):
                The following properties apply when using Unmanaged Disks:
         :param _builtins.str managed_disk_type: Specifies the type of managed disk to create. Possible values are either `Standard_LRS`, `StandardSSD_LRS`, `Premium_LRS` or `UltraSSD_LRS`.
                
-               > **Note:** `managed_disk_type` of type `UltraSSD_LRS` is currently in preview and are not available to subscriptions that have not [requested](https://aka.ms/UltraSSDPreviewSignUp) onboarding to `Azure Ultra Disk Storage` preview. `Azure Ultra Disk Storage` is only available in `East US 2`, `North Europe`, and `Southeast Asia` regions. For more information see the `Azure Ultra Disk Storage` [product documentation](https://docs.microsoft.com/azure/virtual-machines/windows/disks-enable-ultra-ssd), [product blog](https://azure.microsoft.com/en-us/blog/announcing-the-general-availability-of-azure-ultra-disk-storage/) and [FAQ](https://docs.microsoft.com/azure/virtual-machines/windows/faq-for-disks#ultra-disks). You must also set `additional_capabilities.ultra_ssd_enabled` to `true`.
+               > **Note:** `managed_disk_type` of type `UltraSSD_LRS` requires `additional_capabilities.ultra_ssd_enabled` to be set to `true`.
         :param _builtins.str vhd_uri: Specifies the URI of the VHD file backing this Unmanaged Data Disk.
         :param _builtins.bool write_accelerator_enabled: Specifies if Write Accelerator is enabled on the disk. This can only be enabled on `Premium_LRS` managed disks with no caching and [M-Series VMs](https://docs.microsoft.com/azure/virtual-machines/workloads/sap/how-to-enable-write-accelerator). Defaults to `false`.
                
@@ -9524,7 +9764,7 @@ class VirtualMachineStorageDataDisk(dict):
         """
         Specifies the type of managed disk to create. Possible values are either `Standard_LRS`, `StandardSSD_LRS`, `Premium_LRS` or `UltraSSD_LRS`.
 
-        > **Note:** `managed_disk_type` of type `UltraSSD_LRS` is currently in preview and are not available to subscriptions that have not [requested](https://aka.ms/UltraSSDPreviewSignUp) onboarding to `Azure Ultra Disk Storage` preview. `Azure Ultra Disk Storage` is only available in `East US 2`, `North Europe`, and `Southeast Asia` regions. For more information see the `Azure Ultra Disk Storage` [product documentation](https://docs.microsoft.com/azure/virtual-machines/windows/disks-enable-ultra-ssd), [product blog](https://azure.microsoft.com/en-us/blog/announcing-the-general-availability-of-azure-ultra-disk-storage/) and [FAQ](https://docs.microsoft.com/azure/virtual-machines/windows/faq-for-disks#ultra-disks). You must also set `additional_capabilities.ultra_ssd_enabled` to `true`.
+        > **Note:** `managed_disk_type` of type `UltraSSD_LRS` requires `additional_capabilities.ultra_ssd_enabled` to be set to `true`.
         """
         return pulumi.get(self, "managed_disk_type")
 
@@ -10281,7 +10521,7 @@ class WindowsVirtualMachineOsDiskDiffDiskSettings(dict):
         :param _builtins.str option: Specifies the Ephemeral Disk Settings for the OS Disk. At this time the only possible value is `Local`. Changing this forces a new resource to be created.
         :param _builtins.str placement: Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk`, `ResourceDisk` and `NvmeDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
                
-               > **Note:** `NvmeDisk` can only be used for v6 VMs in combination with a supported `source_image_reference`. More information can be found [here](https://learn.microsoft.com/en-us/azure/virtual-machines/ephemeral-os-disks)
+               > **Note:** `NvmeDisk` can only be used for v6 VMs in combination with a supported `source_image_reference`. More information can be found [here](https://learn.microsoft.com/azure/virtual-machines/ephemeral-os-disks)
         """
         pulumi.set(__self__, "option", option)
         if placement is not None:
@@ -10301,7 +10541,7 @@ class WindowsVirtualMachineOsDiskDiffDiskSettings(dict):
         """
         Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk`, `ResourceDisk` and `NvmeDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
 
-        > **Note:** `NvmeDisk` can only be used for v6 VMs in combination with a supported `source_image_reference`. More information can be found [here](https://learn.microsoft.com/en-us/azure/virtual-machines/ephemeral-os-disks)
+        > **Note:** `NvmeDisk` can only be used for v6 VMs in combination with a supported `source_image_reference`. More information can be found [here](https://learn.microsoft.com/azure/virtual-machines/ephemeral-os-disks)
         """
         return pulumi.get(self, "placement")
 
@@ -10510,10 +10750,10 @@ class WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "disableAutomaticRollback":
-            suggest = "disable_automatic_rollback"
-        elif key == "enableAutomaticOsUpgrade":
-            suggest = "enable_automatic_os_upgrade"
+        if key == "automaticOsUpgradeEnabled":
+            suggest = "automatic_os_upgrade_enabled"
+        elif key == "automaticRollbackEnabled":
+            suggest = "automatic_rollback_enabled"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy. Access the value via the '{suggest}' property getter instead.")
@@ -10527,30 +10767,30 @@ class WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 disable_automatic_rollback: _builtins.bool,
-                 enable_automatic_os_upgrade: _builtins.bool):
+                 automatic_os_upgrade_enabled: _builtins.bool,
+                 automatic_rollback_enabled: _builtins.bool):
         """
-        :param _builtins.bool disable_automatic_rollback: Should automatic rollbacks be disabled?
-        :param _builtins.bool enable_automatic_os_upgrade: Should OS Upgrades automatically be applied to Scale Set instances in a rolling fashion when a newer version of the OS Image becomes available?
+        :param _builtins.bool automatic_os_upgrade_enabled: Should OS Upgrades automatically be applied to Scale Set instances in a rolling fashion when a newer version of the OS Image becomes available?
+        :param _builtins.bool automatic_rollback_enabled: Should automatic rollbacks be enabled?
         """
-        pulumi.set(__self__, "disable_automatic_rollback", disable_automatic_rollback)
-        pulumi.set(__self__, "enable_automatic_os_upgrade", enable_automatic_os_upgrade)
+        pulumi.set(__self__, "automatic_os_upgrade_enabled", automatic_os_upgrade_enabled)
+        pulumi.set(__self__, "automatic_rollback_enabled", automatic_rollback_enabled)
 
     @_builtins.property
-    @pulumi.getter(name="disableAutomaticRollback")
-    def disable_automatic_rollback(self) -> _builtins.bool:
-        """
-        Should automatic rollbacks be disabled?
-        """
-        return pulumi.get(self, "disable_automatic_rollback")
-
-    @_builtins.property
-    @pulumi.getter(name="enableAutomaticOsUpgrade")
-    def enable_automatic_os_upgrade(self) -> _builtins.bool:
+    @pulumi.getter(name="automaticOsUpgradeEnabled")
+    def automatic_os_upgrade_enabled(self) -> _builtins.bool:
         """
         Should OS Upgrades automatically be applied to Scale Set instances in a rolling fashion when a newer version of the OS Image becomes available?
         """
-        return pulumi.get(self, "enable_automatic_os_upgrade")
+        return pulumi.get(self, "automatic_os_upgrade_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="automaticRollbackEnabled")
+    def automatic_rollback_enabled(self) -> _builtins.bool:
+        """
+        Should automatic rollbacks be enabled?
+        """
+        return pulumi.get(self, "automatic_rollback_enabled")
 
 
 @pulumi.output_type
@@ -10610,10 +10850,6 @@ class WindowsVirtualMachineScaleSetDataDisk(dict):
             suggest = "disk_iops_read_write"
         elif key == "diskMbpsReadWrite":
             suggest = "disk_mbps_read_write"
-        elif key == "ultraSsdDiskIopsReadWrite":
-            suggest = "ultra_ssd_disk_iops_read_write"
-        elif key == "ultraSsdDiskMbpsReadWrite":
-            suggest = "ultra_ssd_disk_mbps_read_write"
         elif key == "writeAcceleratorEnabled":
             suggest = "write_accelerator_enabled"
 
@@ -10638,8 +10874,6 @@ class WindowsVirtualMachineScaleSetDataDisk(dict):
                  disk_iops_read_write: Optional[_builtins.int] = None,
                  disk_mbps_read_write: Optional[_builtins.int] = None,
                  name: Optional[_builtins.str] = None,
-                 ultra_ssd_disk_iops_read_write: Optional[_builtins.int] = None,
-                 ultra_ssd_disk_mbps_read_write: Optional[_builtins.int] = None,
                  write_accelerator_enabled: Optional[_builtins.bool] = None):
         """
         :param _builtins.str caching: The type of Caching which should be used for this Data Disk. Possible values are `None`, `ReadOnly` and `ReadWrite`.
@@ -10675,10 +10909,6 @@ class WindowsVirtualMachineScaleSetDataDisk(dict):
             pulumi.set(__self__, "disk_mbps_read_write", disk_mbps_read_write)
         if name is not None:
             pulumi.set(__self__, "name", name)
-        if ultra_ssd_disk_iops_read_write is not None:
-            pulumi.set(__self__, "ultra_ssd_disk_iops_read_write", ultra_ssd_disk_iops_read_write)
-        if ultra_ssd_disk_mbps_read_write is not None:
-            pulumi.set(__self__, "ultra_ssd_disk_mbps_read_write", ultra_ssd_disk_mbps_read_write)
         if write_accelerator_enabled is not None:
             pulumi.set(__self__, "write_accelerator_enabled", write_accelerator_enabled)
 
@@ -10759,18 +10989,6 @@ class WindowsVirtualMachineScaleSetDataDisk(dict):
         The name of the Data Disk.
         """
         return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter(name="ultraSsdDiskIopsReadWrite")
-    @_utilities.deprecated("""`data_disk.ultra_ssd_disk_iops_read_write` has been deprecated in favour of `data_disk.disk_iops_read_write` and will be removed in v5.0 of the Provider""")
-    def ultra_ssd_disk_iops_read_write(self) -> Optional[_builtins.int]:
-        return pulumi.get(self, "ultra_ssd_disk_iops_read_write")
-
-    @_builtins.property
-    @pulumi.getter(name="ultraSsdDiskMbpsReadWrite")
-    @_utilities.deprecated("""`data_disk.ultra_ssd_disk_mbps_read_write` has been deprecated in favour of `data_disk.disk_mbps_read_write` and will be removed in v5.0 of the Provider""")
-    def ultra_ssd_disk_mbps_read_write(self) -> Optional[_builtins.int]:
-        return pulumi.get(self, "ultra_ssd_disk_mbps_read_write")
 
     @_builtins.property
     @pulumi.getter(name="writeAcceleratorEnabled")
@@ -11166,16 +11384,16 @@ class WindowsVirtualMachineScaleSetNetworkInterface(dict):
         suggest = None
         if key == "ipConfigurations":
             suggest = "ip_configurations"
+        elif key == "acceleratedNetworkingEnabled":
+            suggest = "accelerated_networking_enabled"
         elif key == "auxiliaryMode":
             suggest = "auxiliary_mode"
         elif key == "auxiliarySku":
             suggest = "auxiliary_sku"
         elif key == "dnsServers":
             suggest = "dns_servers"
-        elif key == "enableAcceleratedNetworking":
-            suggest = "enable_accelerated_networking"
-        elif key == "enableIpForwarding":
-            suggest = "enable_ip_forwarding"
+        elif key == "ipForwardingEnabled":
+            suggest = "ip_forwarding_enabled"
         elif key == "networkSecurityGroupId":
             suggest = "network_security_group_id"
 
@@ -11193,16 +11411,17 @@ class WindowsVirtualMachineScaleSetNetworkInterface(dict):
     def __init__(__self__, *,
                  ip_configurations: Sequence['outputs.WindowsVirtualMachineScaleSetNetworkInterfaceIpConfiguration'],
                  name: _builtins.str,
+                 accelerated_networking_enabled: Optional[_builtins.bool] = None,
                  auxiliary_mode: Optional[_builtins.str] = None,
                  auxiliary_sku: Optional[_builtins.str] = None,
                  dns_servers: Optional[Sequence[_builtins.str]] = None,
-                 enable_accelerated_networking: Optional[_builtins.bool] = None,
-                 enable_ip_forwarding: Optional[_builtins.bool] = None,
+                 ip_forwarding_enabled: Optional[_builtins.bool] = None,
                  network_security_group_id: Optional[_builtins.str] = None,
                  primary: Optional[_builtins.bool] = None):
         """
         :param Sequence['WindowsVirtualMachineScaleSetNetworkInterfaceIpConfigurationArgs'] ip_configurations: One or more `ip_configuration` blocks as defined above.
         :param _builtins.str name: The Name which should be used for this Network Interface. Changing this forces a new resource to be created.
+        :param _builtins.bool accelerated_networking_enabled: Does this Network Interface support Accelerated Networking? Defaults to `false`.
         :param _builtins.str auxiliary_mode: Specifies the auxiliary mode used to enable network high-performance feature on Network Virtual Appliances (NVAs). This feature offers competitive performance in Connections Per Second (CPS) optimization, along with improvements to handling large amounts of simultaneous connections. Possible values are `AcceleratedConnections` and `Floating`.
                
                > **Note:** `auxiliary_mode` is in **Preview** and requires that the prerequisites are enabled - [more information can be found in the Azure documentation](https://learn.microsoft.com/azure/networking/nva-accelerated-connections#prerequisites).
@@ -11210,8 +11429,7 @@ class WindowsVirtualMachineScaleSetNetworkInterface(dict):
                
                > **Note:** `auxiliary_sku` is in **Preview** and requires that the prerequisites are enabled - [more information can be found in the Azure documentation](https://learn.microsoft.com/azure/networking/nva-accelerated-connections#prerequisites).
         :param Sequence[_builtins.str] dns_servers: A list of IP Addresses of DNS Servers which should be assigned to the Network Interface.
-        :param _builtins.bool enable_accelerated_networking: Does this Network Interface support Accelerated Networking? Defaults to `false`.
-        :param _builtins.bool enable_ip_forwarding: Does this Network Interface support IP Forwarding? Defaults to `false`.
+        :param _builtins.bool ip_forwarding_enabled: Does this Network Interface support IP Forwarding? Defaults to `false`.
         :param _builtins.str network_security_group_id: The ID of a Network Security Group which should be assigned to this Network Interface.
         :param _builtins.bool primary: Is this the Primary IP Configuration?
                
@@ -11219,16 +11437,16 @@ class WindowsVirtualMachineScaleSetNetworkInterface(dict):
         """
         pulumi.set(__self__, "ip_configurations", ip_configurations)
         pulumi.set(__self__, "name", name)
+        if accelerated_networking_enabled is not None:
+            pulumi.set(__self__, "accelerated_networking_enabled", accelerated_networking_enabled)
         if auxiliary_mode is not None:
             pulumi.set(__self__, "auxiliary_mode", auxiliary_mode)
         if auxiliary_sku is not None:
             pulumi.set(__self__, "auxiliary_sku", auxiliary_sku)
         if dns_servers is not None:
             pulumi.set(__self__, "dns_servers", dns_servers)
-        if enable_accelerated_networking is not None:
-            pulumi.set(__self__, "enable_accelerated_networking", enable_accelerated_networking)
-        if enable_ip_forwarding is not None:
-            pulumi.set(__self__, "enable_ip_forwarding", enable_ip_forwarding)
+        if ip_forwarding_enabled is not None:
+            pulumi.set(__self__, "ip_forwarding_enabled", ip_forwarding_enabled)
         if network_security_group_id is not None:
             pulumi.set(__self__, "network_security_group_id", network_security_group_id)
         if primary is not None:
@@ -11249,6 +11467,14 @@ class WindowsVirtualMachineScaleSetNetworkInterface(dict):
         The Name which should be used for this Network Interface. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratedNetworkingEnabled")
+    def accelerated_networking_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Does this Network Interface support Accelerated Networking? Defaults to `false`.
+        """
+        return pulumi.get(self, "accelerated_networking_enabled")
 
     @_builtins.property
     @pulumi.getter(name="auxiliaryMode")
@@ -11279,20 +11505,12 @@ class WindowsVirtualMachineScaleSetNetworkInterface(dict):
         return pulumi.get(self, "dns_servers")
 
     @_builtins.property
-    @pulumi.getter(name="enableAcceleratedNetworking")
-    def enable_accelerated_networking(self) -> Optional[_builtins.bool]:
-        """
-        Does this Network Interface support Accelerated Networking? Defaults to `false`.
-        """
-        return pulumi.get(self, "enable_accelerated_networking")
-
-    @_builtins.property
-    @pulumi.getter(name="enableIpForwarding")
-    def enable_ip_forwarding(self) -> Optional[_builtins.bool]:
+    @pulumi.getter(name="ipForwardingEnabled")
+    def ip_forwarding_enabled(self) -> Optional[_builtins.bool]:
         """
         Does this Network Interface support IP Forwarding? Defaults to `false`.
         """
-        return pulumi.get(self, "enable_ip_forwarding")
+        return pulumi.get(self, "ip_forwarding_enabled")
 
     @_builtins.property
     @pulumi.getter(name="networkSecurityGroupId")
@@ -11666,8 +11884,6 @@ class WindowsVirtualMachineScaleSetOsDisk(dict):
         :param _builtins.str security_encryption_type: Encryption Type when the Virtual Machine Scale Set is Confidential VMSS. Possible values are `VMGuestStateOnly` and `DiskWithVMGuestState`. Changing this forces a new resource to be created.
                
                > **Note:** `vtpm_enabled` must be set to `true` when `security_encryption_type` is specified.
-               
-               > **Note:** `encryption_at_host_enabled` cannot be set to `true` when `security_encryption_type` is set to `DiskWithVMGuestState`.
         :param _builtins.bool write_accelerator_enabled: Should Write Accelerator be Enabled for this OS Disk? Defaults to `false`.
                
                > **Note:** This requires that the `storage_account_type` is set to `Premium_LRS` and that `caching` is set to `None`.
@@ -11750,8 +11966,6 @@ class WindowsVirtualMachineScaleSetOsDisk(dict):
         Encryption Type when the Virtual Machine Scale Set is Confidential VMSS. Possible values are `VMGuestStateOnly` and `DiskWithVMGuestState`. Changing this forces a new resource to be created.
 
         > **Note:** `vtpm_enabled` must be set to `true` when `security_encryption_type` is specified.
-
-        > **Note:** `encryption_at_host_enabled` cannot be set to `true` when `security_encryption_type` is set to `DiskWithVMGuestState`.
         """
         return pulumi.get(self, "security_encryption_type")
 
@@ -11773,7 +11987,7 @@ class WindowsVirtualMachineScaleSetOsDiskDiffDiskSettings(dict):
                  placement: Optional[_builtins.str] = None):
         """
         :param _builtins.str option: Specifies the Ephemeral Disk Settings for the OS Disk. At this time the only possible value is `Local`. Changing this forces a new resource to be created.
-        :param _builtins.str placement: Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk` and `ResourceDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
+        :param _builtins.str placement: Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk`, `ResourceDisk` and `NvmeDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
         """
         pulumi.set(__self__, "option", option)
         if placement is not None:
@@ -11791,7 +12005,7 @@ class WindowsVirtualMachineScaleSetOsDiskDiffDiskSettings(dict):
     @pulumi.getter
     def placement(self) -> Optional[_builtins.str]:
         """
-        Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk` and `ResourceDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
+        Specifies where to store the Ephemeral Disk. Possible values are `CacheDisk`, `ResourceDisk` and `NvmeDisk`. Defaults to `CacheDisk`. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "placement")
 
@@ -13435,7 +13649,7 @@ class GetOrchestratedVirtualMachineScaleSetNetworkInterfaceResult(dict):
         """
         :param _builtins.bool accelerated_networking_enabled: Is accelerated networking enabled?
         :param Sequence[_builtins.str] dns_servers: An array of the DNS servers in use.
-        :param Sequence['GetOrchestratedVirtualMachineScaleSetNetworkInterfaceIpConfigurationArgs'] ip_configurations: An `ip_configuration` block as documented below.
+        :param Sequence['GetOrchestratedVirtualMachineScaleSetNetworkInterfaceIpConfigurationArgs'] ip_configurations: An `ip_configuration` block as defined below.
         :param _builtins.bool ip_forwarding_enabled: Is IP forwarding enabled?
         :param _builtins.str name: The name of this Orchestrated Virtual Machine Scale Set.
         :param _builtins.str network_security_group_id: The identifier for the network security group.
@@ -13469,7 +13683,7 @@ class GetOrchestratedVirtualMachineScaleSetNetworkInterfaceResult(dict):
     @pulumi.getter(name="ipConfigurations")
     def ip_configurations(self) -> Sequence['outputs.GetOrchestratedVirtualMachineScaleSetNetworkInterfaceIpConfigurationResult']:
         """
-        An `ip_configuration` block as documented below.
+        An `ip_configuration` block as defined below.
         """
         return pulumi.get(self, "ip_configurations")
 
@@ -13863,7 +14077,7 @@ class GetSharedImageVersionTargetRegionResult(dict):
                
                > **Note:** You may specify `latest` to obtain the latest version or `recent` to obtain the most recently updated version.
                
-               > **Note:** In 3.0, `latest` may return an image version with `exclude_from_latest` set to `true`. Starting from 4.0 onwards `latest` will not return image versions with `exlude_from_latest` set to `true`.
+               > **Note:** In 3.0, `latest` may return an image version with `exclude_from_latest` set to `true`. Starting from 4.0 onwards `latest` will not return image versions with `exclude_from_latest` set to `true`.
         :param _builtins.int regional_replica_count: The number of replicas of the Image Version to be created per region.
         :param _builtins.str storage_account_type: The storage account type for the image version.
         """
@@ -13879,7 +14093,7 @@ class GetSharedImageVersionTargetRegionResult(dict):
 
         > **Note:** You may specify `latest` to obtain the latest version or `recent` to obtain the most recently updated version.
 
-        > **Note:** In 3.0, `latest` may return an image version with `exclude_from_latest` set to `true`. Starting from 4.0 onwards `latest` will not return image versions with `exlude_from_latest` set to `true`.
+        > **Note:** In 3.0, `latest` may return an image version with `exclude_from_latest` set to `true`. Starting from 4.0 onwards `latest` will not return image versions with `exclude_from_latest` set to `true`.
         """
         return pulumi.get(self, "name")
 
@@ -13917,7 +14131,7 @@ class GetSharedImageVersionsImageResult(dict):
         :param _builtins.str managed_image_id: The ID of the Managed Image which was the source of this Shared Image Version.
         :param _builtins.str name: The Azure Region in which this Image Version exists.
         :param Mapping[str, _builtins.str] tags: A mapping of tags assigned to the Shared Image.
-        :param Sequence['GetSharedImageVersionsImageTargetRegionArgs'] target_regions: One or more `target_region` blocks as documented below.
+        :param Sequence['GetSharedImageVersionsImageTargetRegionArgs'] target_regions: One or more `target_region` blocks as defined below.
         """
         pulumi.set(__self__, "exclude_from_latest", exclude_from_latest)
         pulumi.set(__self__, "id", id)
@@ -13979,7 +14193,7 @@ class GetSharedImageVersionsImageResult(dict):
     @pulumi.getter(name="targetRegions")
     def target_regions(self) -> Sequence['outputs.GetSharedImageVersionsImageTargetRegionResult']:
         """
-        One or more `target_region` blocks as documented below.
+        One or more `target_region` blocks as defined below.
         """
         return pulumi.get(self, "target_regions")
 
@@ -14321,35 +14535,43 @@ class GetVirtualMachineScaleSetInstanceResult(dict):
 @pulumi.output_type
 class GetVirtualMachineScaleSetNetworkInterfaceResult(dict):
     def __init__(__self__, *,
+                 accelerated_networking_enabled: _builtins.bool,
                  auxiliary_mode: _builtins.str,
                  auxiliary_sku: _builtins.str,
                  dns_servers: Sequence[_builtins.str],
-                 enable_accelerated_networking: _builtins.bool,
-                 enable_ip_forwarding: _builtins.bool,
                  ip_configurations: Sequence['outputs.GetVirtualMachineScaleSetNetworkInterfaceIpConfigurationResult'],
+                 ip_forwarding_enabled: _builtins.bool,
                  name: _builtins.str,
                  network_security_group_id: _builtins.str,
                  primary: _builtins.bool):
         """
+        :param _builtins.bool accelerated_networking_enabled: Whether accelerated networking is enabled.
         :param _builtins.str auxiliary_mode: The auxiliary mode for the network interface.
         :param _builtins.str auxiliary_sku: The auxiliary SKU for the network interface.
         :param Sequence[_builtins.str] dns_servers: An array of the DNS servers in use.
-        :param _builtins.bool enable_accelerated_networking: Whether accelerated networking is enabled.
-        :param _builtins.bool enable_ip_forwarding: Whether IP forwarding is enabled on this NIC.
         :param Sequence['GetVirtualMachineScaleSetNetworkInterfaceIpConfigurationArgs'] ip_configurations: An `ip_configuration` block as defined below.
+        :param _builtins.bool ip_forwarding_enabled: Whether IP forwarding is enabled on this NIC.
         :param _builtins.str name: The name of this Virtual Machine Scale Set.
         :param _builtins.str network_security_group_id: The identifier for the network security group.
         :param _builtins.bool primary: If this ip_configuration is the primary one.
         """
+        pulumi.set(__self__, "accelerated_networking_enabled", accelerated_networking_enabled)
         pulumi.set(__self__, "auxiliary_mode", auxiliary_mode)
         pulumi.set(__self__, "auxiliary_sku", auxiliary_sku)
         pulumi.set(__self__, "dns_servers", dns_servers)
-        pulumi.set(__self__, "enable_accelerated_networking", enable_accelerated_networking)
-        pulumi.set(__self__, "enable_ip_forwarding", enable_ip_forwarding)
         pulumi.set(__self__, "ip_configurations", ip_configurations)
+        pulumi.set(__self__, "ip_forwarding_enabled", ip_forwarding_enabled)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "network_security_group_id", network_security_group_id)
         pulumi.set(__self__, "primary", primary)
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratedNetworkingEnabled")
+    def accelerated_networking_enabled(self) -> _builtins.bool:
+        """
+        Whether accelerated networking is enabled.
+        """
+        return pulumi.get(self, "accelerated_networking_enabled")
 
     @_builtins.property
     @pulumi.getter(name="auxiliaryMode")
@@ -14376,28 +14598,20 @@ class GetVirtualMachineScaleSetNetworkInterfaceResult(dict):
         return pulumi.get(self, "dns_servers")
 
     @_builtins.property
-    @pulumi.getter(name="enableAcceleratedNetworking")
-    def enable_accelerated_networking(self) -> _builtins.bool:
-        """
-        Whether accelerated networking is enabled.
-        """
-        return pulumi.get(self, "enable_accelerated_networking")
-
-    @_builtins.property
-    @pulumi.getter(name="enableIpForwarding")
-    def enable_ip_forwarding(self) -> _builtins.bool:
-        """
-        Whether IP forwarding is enabled on this NIC.
-        """
-        return pulumi.get(self, "enable_ip_forwarding")
-
-    @_builtins.property
     @pulumi.getter(name="ipConfigurations")
     def ip_configurations(self) -> Sequence['outputs.GetVirtualMachineScaleSetNetworkInterfaceIpConfigurationResult']:
         """
         An `ip_configuration` block as defined below.
         """
         return pulumi.get(self, "ip_configurations")
+
+    @_builtins.property
+    @pulumi.getter(name="ipForwardingEnabled")
+    def ip_forwarding_enabled(self) -> _builtins.bool:
+        """
+        Whether IP forwarding is enabled on this NIC.
+        """
+        return pulumi.get(self, "ip_forwarding_enabled")
 
     @_builtins.property
     @pulumi.getter

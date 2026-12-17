@@ -1,0 +1,86 @@
+name: function_app
+runtime: yaml
+
+# Upstream removed `FunctionApp` in v5.0. This provider keeps it (patch 0011) so that v6 programs that
+# use it need no changes, so this program is the same in v6 and v7.
+resources:
+
+  exampleResourceGroup:
+    type: azure:core:ResourceGroup
+    properties:
+      location: East US
+
+  exampleAccount:
+    type: azure:storage:Account
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      accountTier: Standard
+      accountReplicationType: LRS
+
+  windowsPlan:
+    type: azure:appservice:Plan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      kind: FunctionApp
+      sku:
+        tier: Dynamic
+        size: Y1
+
+  # A Linux consumption plan. Azure records `kind: Linux` on a Dynamic plan as `functionapp`, which
+  # v6 already shows as a replacement on every preview, so this uses `FunctionApp` + `reserved`.
+  linuxPlan:
+    type: azure:appservice:Plan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      kind: FunctionApp
+      reserved: true
+      sku:
+        tier: Dynamic
+        size: Y1
+
+  windowsApp:
+    type: azure:appservice:FunctionApp
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      appServicePlanId: ${windowsPlan.id}
+      storageAccountName: ${exampleAccount.name}
+      storageAccountAccessKey: ${exampleAccount.primaryAccessKey}
+      version: "~4"
+      httpsOnly: true
+      appSettings:
+        FUNCTIONS_WORKER_RUNTIME: node
+        WEBSITE_NODE_DEFAULT_VERSION: "~20"
+      connectionStrings:
+        - name: example
+          type: Custom
+          value: Server=example;Database=example
+      identity:
+        type: SystemAssigned
+      siteConfig:
+        ftpsState: Disabled
+        minTlsVersion: "1.2"
+        use32BitWorkerProcess: true
+        cors:
+          allowedOrigins:
+            - https://example.com
+      tags:
+        environment: test
+
+  linuxApp:
+    type: azure:appservice:FunctionApp
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      appServicePlanId: ${linuxPlan.id}
+      storageAccountName: ${exampleAccount.name}
+      storageAccountAccessKey: ${exampleAccount.primaryAccessKey}
+      osType: linux
+      version: "~4"
+      appSettings:
+        FUNCTIONS_WORKER_RUNTIME: python
+      siteConfig:
+        linuxFxVersion: Python|3.11

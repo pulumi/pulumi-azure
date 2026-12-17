@@ -92,7 +92,6 @@ __all__ = [
     'IntegrationRuntimeSsisProxy',
     'IntegrationRuntimeSsisVnetIntegration',
     'LinkedCustomServiceIntegrationRuntime',
-    'LinkedServiceAzureBlobStorageKeyVaultSasToken',
     'LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey',
     'LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey',
     'LinkedServiceAzureDatabricksInstancePool',
@@ -2558,7 +2557,7 @@ class FactoryGithubConfiguration(dict):
         :param _builtins.str branch_name: Specifies the branch of the repository to get code from.
         :param _builtins.str repository_name: Specifies the name of the git repository.
         :param _builtins.str root_folder: Specifies the root folder within the repository. Set to `/` for the top level.
-        :param _builtins.str git_url: Specifies the GitHub Enterprise host name. For example: <https://github.mydomain.com>. Use <https://github.com> for open source repositories.
+        :param _builtins.str git_url: Specifies the GitHub Enterprise host name. For example: `https://github.<mydomain>.com`. Use `https://github.com` for open source repositories.
         :param _builtins.bool publishing_enabled: Is automated publishing enabled? Defaults to `true`.
                
                > **Note:** You must log in to the Data Factory management UI to complete the authentication to the GitHub repository.
@@ -2608,7 +2607,7 @@ class FactoryGithubConfiguration(dict):
     @pulumi.getter(name="gitUrl")
     def git_url(self) -> Optional[_builtins.str]:
         """
-        Specifies the GitHub Enterprise host name. For example: <https://github.mydomain.com>. Use <https://github.com> for open source repositories.
+        Specifies the GitHub Enterprise host name. For example: `https://github.<mydomain>.com`. Use `https://github.com` for open source repositories.
         """
         return pulumi.get(self, "git_url")
 
@@ -4557,44 +4556,6 @@ class LinkedCustomServiceIntegrationRuntime(dict):
 
 
 @pulumi.output_type
-class LinkedServiceAzureBlobStorageKeyVaultSasToken(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "linkedServiceName":
-            suggest = "linked_service_name"
-        elif key == "secretName":
-            suggest = "secret_name"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in LinkedServiceAzureBlobStorageKeyVaultSasToken. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        LinkedServiceAzureBlobStorageKeyVaultSasToken.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        LinkedServiceAzureBlobStorageKeyVaultSasToken.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 linked_service_name: _builtins.str,
-                 secret_name: _builtins.str):
-        pulumi.set(__self__, "linked_service_name", linked_service_name)
-        pulumi.set(__self__, "secret_name", secret_name)
-
-    @_builtins.property
-    @pulumi.getter(name="linkedServiceName")
-    def linked_service_name(self) -> _builtins.str:
-        return pulumi.get(self, "linked_service_name")
-
-    @_builtins.property
-    @pulumi.getter(name="secretName")
-    def secret_name(self) -> _builtins.str:
-        return pulumi.get(self, "secret_name")
-
-
-@pulumi.output_type
 class LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -5778,7 +5739,7 @@ class TriggerScheduleSchedule(dict):
         :param Sequence[_builtins.str] days_of_weeks: Days of the week on which the trigger is scheduled. This value can be specified only with a weekly frequency.
         :param Sequence[_builtins.int] hours: Hours of the day on which the trigger is scheduled.
         :param Sequence[_builtins.int] minutes: Minutes of the hour on which the trigger is scheduled.
-        :param Sequence['TriggerScheduleScheduleMonthlyArgs'] monthlies: A `monthly` block as documented below, which specifies the days of the month on which the trigger is scheduled. The value can be specified only with a monthly frequency.
+        :param Sequence['TriggerScheduleScheduleMonthlyArgs'] monthlies: A `monthly` block as defined below, which specifies the days of the month on which the trigger is scheduled. The value can be specified only with a monthly frequency.
         """
         if days_of_months is not None:
             pulumi.set(__self__, "days_of_months", days_of_months)
@@ -5827,7 +5788,7 @@ class TriggerScheduleSchedule(dict):
     @pulumi.getter
     def monthlies(self) -> Optional[Sequence['outputs.TriggerScheduleScheduleMonthly']]:
         """
-        A `monthly` block as documented below, which specifies the days of the month on which the trigger is scheduled. The value can be specified only with a monthly frequency.
+        A `monthly` block as defined below, which specifies the days of the month on which the trigger is scheduled. The value can be specified only with a monthly frequency.
         """
         return pulumi.get(self, "monthlies")
 
@@ -6181,7 +6142,7 @@ class GetTriggerScheduleScheduleResult(dict):
         :param Sequence[_builtins.str] days_of_weeks: Day(s) of the week on which the trigger is scheduled.
         :param Sequence[_builtins.int] hours: Hours of the day on which the trigger is scheduled.
         :param Sequence[_builtins.int] minutes: Minutes of the hour on which the trigger is scheduled.
-        :param Sequence['GetTriggerScheduleScheduleMonthlyArgs'] monthlies: A `monthly` block as documented below, which specifies the days of the month on which the trigger is scheduled.
+        :param Sequence['GetTriggerScheduleScheduleMonthlyArgs'] monthlies: A `monthly` block as defined below, which specifies the days of the month on which the trigger is scheduled.
         """
         pulumi.set(__self__, "days_of_months", days_of_months)
         pulumi.set(__self__, "days_of_weeks", days_of_weeks)
@@ -6225,7 +6186,7 @@ class GetTriggerScheduleScheduleResult(dict):
     @pulumi.getter
     def monthlies(self) -> Sequence['outputs.GetTriggerScheduleScheduleMonthlyResult']:
         """
-        A `monthly` block as documented below, which specifies the days of the month on which the trigger is scheduled.
+        A `monthly` block as defined below, which specifies the days of the month on which the trigger is scheduled.
         """
         return pulumi.get(self, "monthlies")
 

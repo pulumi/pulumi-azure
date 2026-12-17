@@ -199,6 +199,8 @@ namespace Pulumi.Azure.Compute
         /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
         /// 
         /// &gt; **NOTE:** `CapacityReservationGroupId` cannot be used with `AvailabilitySetId` or `ProximityPlacementGroupId`
+        /// 
+        /// &gt; **Note:** Associating `CapacityReservationGroupId` on a Virtual Machine with a `Zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `Zone` configured, requires the Virtual Machine to be deallocated and restarted.
         /// </summary>
         [Output("capacityReservationGroupId")]
         public Output<string?> CapacityReservationGroupId { get; private set; } = null!;
@@ -230,7 +232,7 @@ namespace Pulumi.Azure.Compute
         /// <summary>
         /// Should Password Authentication be disabled on this Virtual Machine? Defaults to `True`. Changing this forces a new resource to be created.
         /// 
-        /// &gt; In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        /// &gt; **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
         /// 
         /// &gt; **NOTE:** When an `AdminPassword` is specified `DisablePasswordAuthentication` must be set to `False`.
         /// </summary>
@@ -495,7 +497,6 @@ namespace Pulumi.Azure.Compute
         /// Specifies whether VMAgent Platform Updates is enabled. Defaults to `False`.
         /// </summary>
         [Output("vmAgentPlatformUpdatesEnabled")]
-        [Obsolete(@"this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API")]
         public Output<bool> VmAgentPlatformUpdatesEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -638,6 +639,8 @@ namespace Pulumi.Azure.Compute
         /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
         /// 
         /// &gt; **NOTE:** `CapacityReservationGroupId` cannot be used with `AvailabilitySetId` or `ProximityPlacementGroupId`
+        /// 
+        /// &gt; **Note:** Associating `CapacityReservationGroupId` on a Virtual Machine with a `Zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `Zone` configured, requires the Virtual Machine to be deallocated and restarted.
         /// </summary>
         [Input("capacityReservationGroupId")]
         public Input<string>? CapacityReservationGroupId { get; set; }
@@ -679,7 +682,7 @@ namespace Pulumi.Azure.Compute
         /// <summary>
         /// Should Password Authentication be disabled on this Virtual Machine? Defaults to `True`. Changing this forces a new resource to be created.
         /// 
-        /// &gt; In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        /// &gt; **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
         /// 
         /// &gt; **NOTE:** When an `AdminPassword` is specified `DisablePasswordAuthentication` must be set to `False`.
         /// </summary>
@@ -935,13 +938,6 @@ namespace Pulumi.Azure.Compute
         public Input<string>? VirtualMachineScaleSetId { get; set; }
 
         /// <summary>
-        /// Specifies whether VMAgent Platform Updates is enabled. Defaults to `False`.
-        /// </summary>
-        [Input("vmAgentPlatformUpdatesEnabled")]
-        [Obsolete(@"this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API")]
-        public Input<bool>? VmAgentPlatformUpdatesEnabled { get; set; }
-
-        /// <summary>
         /// Specifies whether vTPM should be enabled on the virtual machine. Changing this forces a new resource to be created.
         /// </summary>
         [Input("vtpmEnabled")]
@@ -1038,6 +1034,8 @@ namespace Pulumi.Azure.Compute
         /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
         /// 
         /// &gt; **NOTE:** `CapacityReservationGroupId` cannot be used with `AvailabilitySetId` or `ProximityPlacementGroupId`
+        /// 
+        /// &gt; **Note:** Associating `CapacityReservationGroupId` on a Virtual Machine with a `Zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `Zone` configured, requires the Virtual Machine to be deallocated and restarted.
         /// </summary>
         [Input("capacityReservationGroupId")]
         public Input<string>? CapacityReservationGroupId { get; set; }
@@ -1079,7 +1077,7 @@ namespace Pulumi.Azure.Compute
         /// <summary>
         /// Should Password Authentication be disabled on this Virtual Machine? Defaults to `True`. Changing this forces a new resource to be created.
         /// 
-        /// &gt; In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
+        /// &gt; **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed#ssh-keys-use-and-benefits).
         /// 
         /// &gt; **NOTE:** When an `AdminPassword` is specified `DisablePasswordAuthentication` must be set to `False`.
         /// </summary>
@@ -1380,7 +1378,6 @@ namespace Pulumi.Azure.Compute
         /// Specifies whether VMAgent Platform Updates is enabled. Defaults to `False`.
         /// </summary>
         [Input("vmAgentPlatformUpdatesEnabled")]
-        [Obsolete(@"this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API")]
         public Input<bool>? VmAgentPlatformUpdatesEnabled { get; set; }
 
         /// <summary>

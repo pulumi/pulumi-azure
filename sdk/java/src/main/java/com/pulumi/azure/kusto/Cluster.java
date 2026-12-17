@@ -10,7 +10,6 @@ import com.pulumi.azure.kusto.outputs.ClusterIdentity;
 import com.pulumi.azure.kusto.outputs.ClusterLanguageExtension;
 import com.pulumi.azure.kusto.outputs.ClusterOptimizedAutoScale;
 import com.pulumi.azure.kusto.outputs.ClusterSku;
-import com.pulumi.azure.kusto.outputs.ClusterVirtualNetworkConfiguration;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -193,26 +192,15 @@ public class Cluster extends com.pulumi.resources.CustomResource {
      * A `languageExtension` block as defined below.
      * 
      */
-    @Export(name="languageExtension", refs={List.class,ClusterLanguageExtension.class}, tree="[0,1]")
-    private Output<List<ClusterLanguageExtension>> languageExtension;
+    @Export(name="languageExtensions", refs={List.class,ClusterLanguageExtension.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<ClusterLanguageExtension>> languageExtensions;
 
     /**
      * @return A `languageExtension` block as defined below.
      * 
      */
-    public Output<List<ClusterLanguageExtension>> languageExtension() {
-        return this.languageExtension;
-    }
-    /**
-     * @deprecated `languageExtensions` has been deprecated in favour of `languageExtension` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    @Export(name="languageExtensions", refs={List.class,ClusterLanguageExtension.class}, tree="[0,1]")
-    private Output<List<ClusterLanguageExtension>> languageExtensions;
-
-    public Output<List<ClusterLanguageExtension>> languageExtensions() {
-        return this.languageExtensions;
+    public Output<Optional<List<ClusterLanguageExtension>>> languageExtensions() {
+        return Codegen.optional(this.languageExtensions);
     }
     /**
      * The location where the Kusto Cluster should be created. Changing this forces a new resource to be created.
@@ -373,6 +361,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **Note:** In v3.0 of `azurerm` a new or updated Kusto Cluster will only allow your own tenant by default. Explicit configuration of this setting will change from `trustedExternalTenants = [&#34;MyTenantOnly&#34;]` to `trustedExternalTenants = []`.
      * 
+     * &gt; **Note:** The order of `trustedExternalTenants` is not significant. The provider sorts the trusted tenants returned by the Azure Data Explorer API before storing them in state and compares sorted lists of the configured and existing values to avoid a spurious diff. Referencing by index should be avoided because the API may return a different order for `externalTenants` than the order that is in config.
+     * 
      */
     @Export(name="trustedExternalTenants", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> trustedExternalTenants;
@@ -381,6 +371,8 @@ public class Cluster extends com.pulumi.resources.CustomResource {
      * @return Specifies a list of tenant IDs that are trusted by the cluster. Default setting trusts all other tenants. Use `trustedExternalTenants = [&#34;*&#34;]` to explicitly allow all other tenants, `trustedExternalTenants = [&#34;MyTenantOnly&#34;]` for only your tenant or `trustedExternalTenants = [&#34;&lt;tenantId1&gt;&#34;, &#34;&lt;tenantIdx&gt;&#34;]` to allow specific other tenants.
      * 
      * &gt; **Note:** In v3.0 of `azurerm` a new or updated Kusto Cluster will only allow your own tenant by default. Explicit configuration of this setting will change from `trustedExternalTenants = [&#34;MyTenantOnly&#34;]` to `trustedExternalTenants = []`.
+     * 
+     * &gt; **Note:** The order of `trustedExternalTenants` is not significant. The provider sorts the trusted tenants returned by the Azure Data Explorer API before storing them in state and compares sorted lists of the configured and existing values to avoid a spurious diff. Referencing by index should be avoided because the API may return a different order for `externalTenants` than the order that is in config.
      * 
      */
     public Output<List<String>> trustedExternalTenants() {
@@ -399,17 +391,6 @@ public class Cluster extends com.pulumi.resources.CustomResource {
      */
     public Output<String> uri() {
         return this.uri;
-    }
-    /**
-     * @deprecated The `virtualNetworkConfiguration` block has been deprecated as it is no longer supported by Azure and will be removed in v5.0 of the AzureRM Provider - for more information see https://techcommunity.microsoft.com/blog/azuredataexplorer/deprecation-of-virtual-network-injection-for-azure-data-explorer/4198192
-     * 
-     */
-    @Deprecated
-    @Export(name="virtualNetworkConfiguration", refs={ClusterVirtualNetworkConfiguration.class}, tree="[0]")
-    private Output</* @Nullable */ ClusterVirtualNetworkConfiguration> virtualNetworkConfiguration;
-
-    public Output<Optional<ClusterVirtualNetworkConfiguration>> virtualNetworkConfiguration() {
-        return Codegen.optional(this.virtualNetworkConfiguration);
     }
     /**
      * Specifies a list of Availability Zones in which this Kusto Cluster should be located. Changing this forces a new Kusto Cluster to be created.

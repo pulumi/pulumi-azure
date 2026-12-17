@@ -51,23 +51,6 @@ public final class OutboundRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * @deprecated This property is being deprecated in favour of `tcpResetEnabled` and will be removed in version 5.0 of the provider.
-     * 
-     */
-    @Deprecated
-    @Import(name="enableTcpReset")
-    private @Nullable Output<Boolean> enableTcpReset;
-
-    /**
-     * @deprecated This property is being deprecated in favour of `tcpResetEnabled` and will be removed in version 5.0 of the provider.
-     * 
-     */
-    @Deprecated
-    public Optional<Output<Boolean>> enableTcpReset() {
-        return Optional.ofNullable(this.enableTcpReset);
-    }
-
-    /**
      * One or more `frontendIpConfiguration` blocks as defined below.
      * 
      */
@@ -162,7 +145,6 @@ public final class OutboundRuleArgs extends com.pulumi.resources.ResourceArgs {
     private OutboundRuleArgs(OutboundRuleArgs $) {
         this.allocatedOutboundPorts = $.allocatedOutboundPorts;
         this.backendAddressPoolId = $.backendAddressPoolId;
-        this.enableTcpReset = $.enableTcpReset;
         this.frontendIpConfigurations = $.frontendIpConfigurations;
         this.idleTimeoutInMinutes = $.idleTimeoutInMinutes;
         this.loadbalancerId = $.loadbalancerId;
@@ -229,29 +211,6 @@ public final class OutboundRuleArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder backendAddressPoolId(String backendAddressPoolId) {
             return backendAddressPoolId(Output.of(backendAddressPoolId));
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated This property is being deprecated in favour of `tcpResetEnabled` and will be removed in version 5.0 of the provider.
-         * 
-         */
-        @Deprecated
-        public Builder enableTcpReset(@Nullable Output<Boolean> enableTcpReset) {
-            $.enableTcpReset = enableTcpReset;
-            return this;
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated This property is being deprecated in favour of `tcpResetEnabled` and will be removed in version 5.0 of the provider.
-         * 
-         */
-        @Deprecated
-        public Builder enableTcpReset(Boolean enableTcpReset) {
-            return enableTcpReset(Output.of(enableTcpReset));
         }
 
         /**

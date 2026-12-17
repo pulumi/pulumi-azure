@@ -30,10 +30,6 @@ namespace Pulumi.Azure.ContainerService.Inputs
         [Input("containerLogMaxFiles")]
         public Input<int>? ContainerLogMaxFiles { get; set; }
 
-        [Input("containerLogMaxLine")]
-        [Obsolete(@"`ContainerLogMaxLine` has been renamed to `ContainerLogMaxFiles` to align with the API property name and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<int>? ContainerLogMaxLine { get; set; }
-
         /// <summary>
         /// Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
         /// </summary>

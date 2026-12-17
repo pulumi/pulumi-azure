@@ -80,14 +80,14 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
     }
 
     /**
-     * The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0` and `10.0`.
+     * The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
      * 
      */
     @Import(name="dotnetVersion")
     private @Nullable Output<String> dotnetVersion;
 
     /**
-     * @return The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0` and `10.0`.
+     * @return The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
      * 
      */
     public Optional<Output<String>> dotnetVersion() {
@@ -163,7 +163,7 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
     }
 
     /**
-     * The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts` and `24-lts`. This property conflicts with `javaVersion`.
+     * The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts`, `24-lts` and `26`. This property conflicts with `javaVersion`.
      * 
      * &gt; **Note:** 10.x versions have been/are being deprecated so may cease to work for new resources in the future and may be removed from the provider.
      * 
@@ -172,7 +172,7 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
     private @Nullable Output<String> nodeVersion;
 
     /**
-     * @return The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts` and `24-lts`. This property conflicts with `javaVersion`.
+     * @return The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts`, `24-lts` and `26`. This property conflicts with `javaVersion`.
      * 
      * &gt; **Note:** 10.x versions have been/are being deprecated so may cease to work for new resources in the future and may be removed from the provider.
      * 
@@ -182,7 +182,7 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
     }
 
     /**
-     * The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3` and `8.4`.
+     * The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3`, `8.4` and `8.5`.
      * 
      * &gt; **Note:** version `7.4` is deprecated and will be removed from the provider in a future version.
      * 
@@ -191,7 +191,7 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
     private @Nullable Output<String> phpVersion;
 
     /**
-     * @return The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3` and `8.4`.
+     * @return The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3`, `8.4` and `8.5`.
      * 
      * &gt; **Note:** version `7.4` is deprecated and will be removed from the provider in a future version.
      * 
@@ -215,27 +215,6 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
         return Optional.ofNullable(this.pythonVersion);
     }
 
-    /**
-     * The version of Ruby to run. Possible values include `2.6` and `2.7`.
-     * 
-     * @deprecated `site_config.application_stack.ruby_version` has been deprecated and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    @Import(name="rubyVersion")
-    private @Nullable Output<String> rubyVersion;
-
-    /**
-     * @return The version of Ruby to run. Possible values include `2.6` and `2.7`.
-     * 
-     * @deprecated `site_config.application_stack.ruby_version` has been deprecated and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    public Optional<Output<String>> rubyVersion() {
-        return Optional.ofNullable(this.rubyVersion);
-    }
-
     private LinuxWebAppSlotSiteConfigApplicationStackArgs() {}
 
     private LinuxWebAppSlotSiteConfigApplicationStackArgs(LinuxWebAppSlotSiteConfigApplicationStackArgs $) {
@@ -251,7 +230,6 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
         this.nodeVersion = $.nodeVersion;
         this.phpVersion = $.phpVersion;
         this.pythonVersion = $.pythonVersion;
-        this.rubyVersion = $.rubyVersion;
     }
 
     public static Builder builder() {
@@ -361,7 +339,7 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
         }
 
         /**
-         * @param dotnetVersion The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0` and `10.0`.
+         * @param dotnetVersion The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
          * 
          * @return builder
          * 
@@ -372,7 +350,7 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
         }
 
         /**
-         * @param dotnetVersion The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0` and `10.0`.
+         * @param dotnetVersion The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
          * 
          * @return builder
          * 
@@ -474,7 +452,7 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
         }
 
         /**
-         * @param nodeVersion The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts` and `24-lts`. This property conflicts with `javaVersion`.
+         * @param nodeVersion The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts`, `24-lts` and `26`. This property conflicts with `javaVersion`.
          * 
          * &gt; **Note:** 10.x versions have been/are being deprecated so may cease to work for new resources in the future and may be removed from the provider.
          * 
@@ -487,7 +465,7 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
         }
 
         /**
-         * @param nodeVersion The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts` and `24-lts`. This property conflicts with `javaVersion`.
+         * @param nodeVersion The version of Node to run. Possible values are `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts`, `24-lts` and `26`. This property conflicts with `javaVersion`.
          * 
          * &gt; **Note:** 10.x versions have been/are being deprecated so may cease to work for new resources in the future and may be removed from the provider.
          * 
@@ -499,7 +477,7 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
         }
 
         /**
-         * @param phpVersion The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3` and `8.4`.
+         * @param phpVersion The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3`, `8.4` and `8.5`.
          * 
          * &gt; **Note:** version `7.4` is deprecated and will be removed from the provider in a future version.
          * 
@@ -512,7 +490,7 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
         }
 
         /**
-         * @param phpVersion The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3` and `8.4`.
+         * @param phpVersion The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3`, `8.4` and `8.5`.
          * 
          * &gt; **Note:** version `7.4` is deprecated and will be removed from the provider in a future version.
          * 
@@ -542,33 +520,6 @@ public final class LinuxWebAppSlotSiteConfigApplicationStackArgs extends com.pul
          */
         public Builder pythonVersion(String pythonVersion) {
             return pythonVersion(Output.of(pythonVersion));
-        }
-
-        /**
-         * @param rubyVersion The version of Ruby to run. Possible values include `2.6` and `2.7`.
-         * 
-         * @return builder
-         * 
-         * @deprecated `site_config.application_stack.ruby_version` has been deprecated and will be removed in v5.0 of the AzureRM provider
-         * 
-         */
-        @Deprecated
-        public Builder rubyVersion(@Nullable Output<String> rubyVersion) {
-            $.rubyVersion = rubyVersion;
-            return this;
-        }
-
-        /**
-         * @param rubyVersion The version of Ruby to run. Possible values include `2.6` and `2.7`.
-         * 
-         * @return builder
-         * 
-         * @deprecated `site_config.application_stack.ruby_version` has been deprecated and will be removed in v5.0 of the AzureRM provider
-         * 
-         */
-        @Deprecated
-        public Builder rubyVersion(String rubyVersion) {
-            return rubyVersion(Output.of(rubyVersion));
         }
 
         public LinuxWebAppSlotSiteConfigApplicationStackArgs build() {

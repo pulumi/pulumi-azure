@@ -27,22 +27,15 @@ namespace Pulumi.Azure.Monitoring.Outputs
         /// &gt; **NOTE:** Exactly one of `Category` or `CategoryGroup` must be specified.
         /// </summary>
         public readonly string? CategoryGroup;
-        [Obsolete(@"`RetentionPolicy` has been deprecated in favour of `azure.storage.ManagementPolicy` resource and will be removed in v5.0 of the AzureRM provider - to learn more https://aka.ms/diagnostic_settings_log_retention")]
-        public readonly Outputs.DiagnosticSettingEnabledLogRetentionPolicy? RetentionPolicy;
 
         [OutputConstructor]
         private DiagnosticSettingEnabledLog(
             string? category,
 
-            string? categoryGroup,
-
-            Outputs.DiagnosticSettingEnabledLogRetentionPolicy? retentionPolicy)
+            string? categoryGroup)
         {
             Category = category;
             CategoryGroup = categoryGroup;
-#pragma warning disable CS0618
-            RetentionPolicy = retentionPolicy;
-#pragma warning restore CS0618
         }
     }
 }

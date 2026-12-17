@@ -86,18 +86,18 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
     }
 
     /**
-     * A `customBgpAddresses` block which is documented below.
+     * A `customBgpAddresses` block which is defined below.
      * The block can only be used on `IPSec` / `activeactive` connections,
-     * For details about see [the relevant section in the Azure documentation](https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-aws-bgp).
+     * For details about see [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-howto-aws-bgp).
      * 
      */
     @Import(name="customBgpAddresses")
     private @Nullable Output<VirtualNetworkGatewayConnectionCustomBgpAddressesArgs> customBgpAddresses;
 
     /**
-     * @return A `customBgpAddresses` block which is documented below.
+     * @return A `customBgpAddresses` block which is defined below.
      * The block can only be used on `IPSec` / `activeactive` connections,
-     * For details about see [the relevant section in the Azure documentation](https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-aws-bgp).
+     * For details about see [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-howto-aws-bgp).
      * 
      */
     public Optional<Output<VirtualNetworkGatewayConnectionCustomBgpAddressesArgs>> customBgpAddresses() {
@@ -132,23 +132,6 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
      */
     public Optional<Output<List<String>>> egressNatRuleIds() {
         return Optional.ofNullable(this.egressNatRuleIds);
-    }
-
-    /**
-     * @deprecated the `enableBgp` property has been deprecated in favour of the `bgpEnabled` property and will be removed in v5.0 of the AzureRM Provider
-     * 
-     */
-    @Deprecated
-    @Import(name="enableBgp")
-    private @Nullable Output<Boolean> enableBgp;
-
-    /**
-     * @deprecated the `enableBgp` property has been deprecated in favour of the `bgpEnabled` property and will be removed in v5.0 of the AzureRM Provider
-     * 
-     */
-    @Deprecated
-    public Optional<Output<Boolean>> enableBgp() {
-        return Optional.ofNullable(this.enableBgp);
     }
 
     /**
@@ -197,7 +180,7 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
     }
 
     /**
-     * A `ipsecPolicy` block which is documented below.
+     * A `ipsecPolicy` block which is defined below.
      * Only a single policy can be defined for a connection. For details on
      * custom policies refer to [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-ipsecikepolicy-rm-powershell).
      * 
@@ -206,7 +189,7 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
     private @Nullable Output<VirtualNetworkGatewayConnectionIpsecPolicyArgs> ipsecPolicy;
 
     /**
-     * @return A `ipsecPolicy` block which is documented below.
+     * @return A `ipsecPolicy` block which is defined below.
      * Only a single policy can be defined for a connection. For details on
      * custom policies refer to [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-ipsecikepolicy-rm-powershell).
      * 
@@ -366,7 +349,7 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
     }
 
     /**
-     * One or more `trafficSelectorPolicy` blocks which are documented below.
+     * One or more `trafficSelectorPolicy` blocks which are defined below.
      * A `trafficSelectorPolicy` allows to specify a traffic selector policy proposal to be used in a virtual network gateway connection.
      * For details about traffic selectors refer to [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-connect-multiple-policybased-rm-ps).
      * 
@@ -375,7 +358,7 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
     private @Nullable Output<VirtualNetworkGatewayConnectionTrafficSelectorPolicyArgs> trafficSelectorPolicy;
 
     /**
-     * @return One or more `trafficSelectorPolicy` blocks which are documented below.
+     * @return One or more `trafficSelectorPolicy` blocks which are defined below.
      * A `trafficSelectorPolicy` allows to specify a traffic selector policy proposal to be used in a virtual network gateway connection.
      * For details about traffic selectors refer to [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-connect-multiple-policybased-rm-ps).
      * 
@@ -439,7 +422,6 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
         this.customBgpAddresses = $.customBgpAddresses;
         this.dpdTimeoutSeconds = $.dpdTimeoutSeconds;
         this.egressNatRuleIds = $.egressNatRuleIds;
-        this.enableBgp = $.enableBgp;
         this.expressRouteCircuitId = $.expressRouteCircuitId;
         this.expressRouteGatewayBypass = $.expressRouteGatewayBypass;
         this.ingressNatRuleIds = $.ingressNatRuleIds;
@@ -565,9 +547,9 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param customBgpAddresses A `customBgpAddresses` block which is documented below.
+         * @param customBgpAddresses A `customBgpAddresses` block which is defined below.
          * The block can only be used on `IPSec` / `activeactive` connections,
-         * For details about see [the relevant section in the Azure documentation](https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-aws-bgp).
+         * For details about see [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-howto-aws-bgp).
          * 
          * @return builder
          * 
@@ -578,9 +560,9 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param customBgpAddresses A `customBgpAddresses` block which is documented below.
+         * @param customBgpAddresses A `customBgpAddresses` block which is defined below.
          * The block can only be used on `IPSec` / `activeactive` connections,
-         * For details about see [the relevant section in the Azure documentation](https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-aws-bgp).
+         * For details about see [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-howto-aws-bgp).
          * 
          * @return builder
          * 
@@ -639,29 +621,6 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
          */
         public Builder egressNatRuleIds(String... egressNatRuleIds) {
             return egressNatRuleIds(List.of(egressNatRuleIds));
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated the `enableBgp` property has been deprecated in favour of the `bgpEnabled` property and will be removed in v5.0 of the AzureRM Provider
-         * 
-         */
-        @Deprecated
-        public Builder enableBgp(@Nullable Output<Boolean> enableBgp) {
-            $.enableBgp = enableBgp;
-            return this;
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated the `enableBgp` property has been deprecated in favour of the `bgpEnabled` property and will be removed in v5.0 of the AzureRM Provider
-         * 
-         */
-        @Deprecated
-        public Builder enableBgp(Boolean enableBgp) {
-            return enableBgp(Output.of(enableBgp));
         }
 
         /**
@@ -738,7 +697,7 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param ipsecPolicy A `ipsecPolicy` block which is documented below.
+         * @param ipsecPolicy A `ipsecPolicy` block which is defined below.
          * Only a single policy can be defined for a connection. For details on
          * custom policies refer to [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-ipsecikepolicy-rm-powershell).
          * 
@@ -751,7 +710,7 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param ipsecPolicy A `ipsecPolicy` block which is documented below.
+         * @param ipsecPolicy A `ipsecPolicy` block which is defined below.
          * Only a single policy can be defined for a connection. For details on
          * custom policies refer to [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-ipsecikepolicy-rm-powershell).
          * 
@@ -973,7 +932,7 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param trafficSelectorPolicy One or more `trafficSelectorPolicy` blocks which are documented below.
+         * @param trafficSelectorPolicy One or more `trafficSelectorPolicy` blocks which are defined below.
          * A `trafficSelectorPolicy` allows to specify a traffic selector policy proposal to be used in a virtual network gateway connection.
          * For details about traffic selectors refer to [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-connect-multiple-policybased-rm-ps).
          * 
@@ -986,7 +945,7 @@ public final class VirtualNetworkGatewayConnectionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param trafficSelectorPolicy One or more `trafficSelectorPolicy` blocks which are documented below.
+         * @param trafficSelectorPolicy One or more `trafficSelectorPolicy` blocks which are defined below.
          * A `trafficSelectorPolicy` allows to specify a traffic selector policy proposal to be used in a virtual network gateway connection.
          * For details about traffic selectors refer to [the relevant section in the Azure documentation](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-connect-multiple-policybased-rm-ps).
          * 

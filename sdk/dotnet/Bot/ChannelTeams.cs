@@ -72,7 +72,7 @@ namespace Pulumi.Azure.Bot
         /// Specifies whether to enable Microsoft Teams channel calls. This defaults to `False`.
         /// </summary>
         [Output("callingEnabled")]
-        public Output<bool> CallingEnabled { get; private set; } = null!;
+        public Output<bool?> CallingEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Specifies the webhook for Microsoft Teams channel calls.
@@ -85,10 +85,6 @@ namespace Pulumi.Azure.Bot
         /// </summary>
         [Output("deploymentEnvironment")]
         public Output<string?> DeploymentEnvironment { get; private set; } = null!;
-
-        [Output("enableCalling")]
-        [Obsolete(@"The property `EnableCalling` is deprecated in favour of `CallingEnabled` and will be removed in version 5.0 of the AzureRM Provider.")]
-        public Output<bool> EnableCalling { get; private set; } = null!;
 
         /// <summary>
         /// The supported Azure location where the resource exists. Changing this forces a new resource to be created.
@@ -172,10 +168,6 @@ namespace Pulumi.Azure.Bot
         [Input("deploymentEnvironment")]
         public Input<string>? DeploymentEnvironment { get; set; }
 
-        [Input("enableCalling")]
-        [Obsolete(@"The property `EnableCalling` is deprecated in favour of `CallingEnabled` and will be removed in version 5.0 of the AzureRM Provider.")]
-        public Input<bool>? EnableCalling { get; set; }
-
         /// <summary>
         /// The supported Azure location where the resource exists. Changing this forces a new resource to be created.
         /// </summary>
@@ -219,10 +211,6 @@ namespace Pulumi.Azure.Bot
         /// </summary>
         [Input("deploymentEnvironment")]
         public Input<string>? DeploymentEnvironment { get; set; }
-
-        [Input("enableCalling")]
-        [Obsolete(@"The property `EnableCalling` is deprecated in favour of `CallingEnabled` and will be removed in version 5.0 of the AzureRM Provider.")]
-        public Input<bool>? EnableCalling { get; set; }
 
         /// <summary>
         /// The supported Azure location where the resource exists. Changing this forces a new resource to be created.

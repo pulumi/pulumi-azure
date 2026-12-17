@@ -11,14 +11,6 @@ import java.util.Objects;
 @CustomType
 public final class GetConfigurationProtectedFile {
     /**
-     * @return The base-64 encoded contents of this configuration file.
-     * 
-     * @deprecated the `content` property is deprecated and will be removed in v5.0 of the AzureRM Provider.
-     * 
-     */
-    @Deprecated
-    private String content;
-    /**
      * @return The hash of the contents of this configuration file prefixed by the algorithm used.
      * 
      */
@@ -30,16 +22,6 @@ public final class GetConfigurationProtectedFile {
     private String virtualPath;
 
     private GetConfigurationProtectedFile() {}
-    /**
-     * @return The base-64 encoded contents of this configuration file.
-     * 
-     * @deprecated the `content` property is deprecated and will be removed in v5.0 of the AzureRM Provider.
-     * 
-     */
-    @Deprecated
-    public String content() {
-        return this.content;
-    }
     /**
      * @return The hash of the contents of this configuration file prefixed by the algorithm used.
      * 
@@ -64,25 +46,15 @@ public final class GetConfigurationProtectedFile {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String content;
         private String contentHash;
         private String virtualPath;
         public Builder() {}
         public Builder(GetConfigurationProtectedFile defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.content = defaults.content;
     	      this.contentHash = defaults.contentHash;
     	      this.virtualPath = defaults.virtualPath;
         }
 
-        @CustomType.Setter
-        public Builder content(String content) {
-            if (content == null) {
-              throw new MissingRequiredPropertyException("GetConfigurationProtectedFile", "content");
-            }
-            this.content = content;
-            return this;
-        }
         @CustomType.Setter
         public Builder contentHash(String contentHash) {
             if (contentHash == null) {
@@ -101,7 +73,6 @@ public final class GetConfigurationProtectedFile {
         }
         public GetConfigurationProtectedFile build() {
             final var _resultValue = new GetConfigurationProtectedFile();
-            _resultValue.content = content;
             _resultValue.contentHash = contentHash;
             _resultValue.virtualPath = virtualPath;
             return _resultValue;

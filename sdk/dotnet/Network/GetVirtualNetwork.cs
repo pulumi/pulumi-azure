@@ -42,7 +42,7 @@ namespace Pulumi.Azure.Network
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Network` - 2025-01-01
+        /// * `Microsoft.Network` - 2025-07-01
         /// </summary>
         public static Task<GetVirtualNetworkResult> InvokeAsync(GetVirtualNetworkArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetVirtualNetworkResult>("azure:network/getVirtualNetwork:getVirtualNetwork", args ?? new GetVirtualNetworkArgs(), options.WithDefaults());
@@ -78,7 +78,7 @@ namespace Pulumi.Azure.Network
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Network` - 2025-01-01
+        /// * `Microsoft.Network` - 2025-07-01
         /// </summary>
         public static Output<GetVirtualNetworkResult> Invoke(GetVirtualNetworkInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetVirtualNetworkResult>("azure:network/getVirtualNetwork:getVirtualNetwork", args ?? new GetVirtualNetworkInvokeArgs(), options.WithDefaults());
@@ -114,7 +114,7 @@ namespace Pulumi.Azure.Network
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Network` - 2025-01-01
+        /// * `Microsoft.Network` - 2025-07-01
         /// </summary>
         public static Output<GetVirtualNetworkResult> Invoke(GetVirtualNetworkInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetVirtualNetworkResult>("azure:network/getVirtualNetwork:getVirtualNetwork", args ?? new GetVirtualNetworkInvokeArgs(), options.WithDefaults());
@@ -170,6 +170,10 @@ namespace Pulumi.Azure.Network
         /// </summary>
         public readonly ImmutableArray<string> AddressSpaces;
         /// <summary>
+        /// The list of CIDR prefixes that Azure gateways advertise to on-premises networks.
+        /// </summary>
+        public readonly ImmutableArray<string> AdvertisedGatewayPrefixes;
+        /// <summary>
         /// The list of DNS servers used by the virtual network.
         /// </summary>
         public readonly ImmutableArray<string> DnsServers;
@@ -208,6 +212,8 @@ namespace Pulumi.Azure.Network
         private GetVirtualNetworkResult(
             ImmutableArray<string> addressSpaces,
 
+            ImmutableArray<string> advertisedGatewayPrefixes,
+
             ImmutableArray<string> dnsServers,
 
             string guid,
@@ -229,6 +235,7 @@ namespace Pulumi.Azure.Network
             ImmutableArray<string> vnetPeeringsAddresses)
         {
             AddressSpaces = addressSpaces;
+            AdvertisedGatewayPrefixes = advertisedGatewayPrefixes;
             DnsServers = dnsServers;
             Guid = guid;
             Id = id;

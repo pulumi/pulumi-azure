@@ -146,23 +146,6 @@ public final class ServiceHostnameConfigurationProxyArgs extends com.pulumi.reso
     }
 
     /**
-     * @deprecated `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    @Import(name="keyVaultId")
-    private @Nullable Output<String> keyVaultId;
-
-    /**
-     * @deprecated `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    public Optional<Output<String>> keyVaultId() {
-        return Optional.ofNullable(this.keyVaultId);
-    }
-
-    /**
      * Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
      * 
      */
@@ -233,7 +216,6 @@ public final class ServiceHostnameConfigurationProxyArgs extends com.pulumi.reso
         this.expiry = $.expiry;
         this.hostName = $.hostName;
         this.keyVaultCertificateId = $.keyVaultCertificateId;
-        this.keyVaultId = $.keyVaultId;
         this.negotiateClientCertificate = $.negotiateClientCertificate;
         this.sslKeyvaultIdentityClientId = $.sslKeyvaultIdentityClientId;
         this.subject = $.subject;
@@ -432,29 +414,6 @@ public final class ServiceHostnameConfigurationProxyArgs extends com.pulumi.reso
          */
         public Builder keyVaultCertificateId(String keyVaultCertificateId) {
             return keyVaultCertificateId(Output.of(keyVaultCertificateId));
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-         * 
-         */
-        @Deprecated
-        public Builder keyVaultId(@Nullable Output<String> keyVaultId) {
-            $.keyVaultId = keyVaultId;
-            return this;
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-         * 
-         */
-        @Deprecated
-        public Builder keyVaultId(String keyVaultId) {
-            return keyVaultId(Output.of(keyVaultId));
         }
 
         /**

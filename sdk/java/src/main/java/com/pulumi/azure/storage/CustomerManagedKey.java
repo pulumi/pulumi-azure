@@ -179,28 +179,6 @@ public class CustomerManagedKey extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.federatedIdentityClientId);
     }
     /**
-     * @deprecated `keyName` has been deprecated in favour of `keyVaultKeyId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    @Export(name="keyName", refs={String.class}, tree="[0]")
-    private Output<String> keyName;
-
-    public Output<String> keyName() {
-        return this.keyName;
-    }
-    /**
-     * @deprecated `keyVaultId` has been deprecated in favour of `keyVaultKeyId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    @Export(name="keyVaultId", refs={String.class}, tree="[0]")
-    private Output<String> keyVaultId;
-
-    public Output<String> keyVaultId() {
-        return this.keyVaultId;
-    }
-    /**
      * The ID of the Key Vault Key.
      * 
      */
@@ -213,39 +191,6 @@ public class CustomerManagedKey extends com.pulumi.resources.CustomResource {
      */
     public Output<String> keyVaultKeyId() {
         return this.keyVaultKeyId;
-    }
-    /**
-     * @deprecated `keyVaultUri` has been deprecated in favour of `keyVaultKeyId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    @Export(name="keyVaultUri", refs={String.class}, tree="[0]")
-    private Output<String> keyVaultUri;
-
-    public Output<String> keyVaultUri() {
-        return this.keyVaultUri;
-    }
-    /**
-     * @deprecated `keyVersion` has been deprecated in favour of `keyVaultKeyId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    @Export(name="keyVersion", refs={String.class}, tree="[0]")
-    private Output<String> keyVersion;
-
-    public Output<String> keyVersion() {
-        return this.keyVersion;
-    }
-    /**
-     * @deprecated `managedHsmKeyId` has been deprecated in favour of `keyVaultKeyId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    @Export(name="managedHsmKeyId", refs={String.class}, tree="[0]")
-    private Output<String> managedHsmKeyId;
-
-    public Output<String> managedHsmKeyId() {
-        return this.managedHsmKeyId;
     }
     /**
      * The ID of the Storage Account. Changing this forces a new resource to be created.

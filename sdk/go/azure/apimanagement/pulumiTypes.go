@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -6150,7 +6150,7 @@ func (o AuthorizationServerTokenBodyParameterArrayOutput) Index(i pulumi.IntInpu
 }
 
 type BackendCircuitBreakerRule struct {
-	// Specifies whether the circuit breaker should honor `Retry-After` requests. Defaults to `false`.
+	// Specifies whether the circuit breaker should honour `Retry-After` requests. Defaults to `false`.
 	AcceptRetryAfterEnabled *bool `pulumi:"acceptRetryAfterEnabled"`
 	// A `failureCondition` block as defined below.
 	FailureCondition BackendCircuitBreakerRuleFailureCondition `pulumi:"failureCondition"`
@@ -6172,7 +6172,7 @@ type BackendCircuitBreakerRuleInput interface {
 }
 
 type BackendCircuitBreakerRuleArgs struct {
-	// Specifies whether the circuit breaker should honor `Retry-After` requests. Defaults to `false`.
+	// Specifies whether the circuit breaker should honour `Retry-After` requests. Defaults to `false`.
 	AcceptRetryAfterEnabled pulumi.BoolPtrInput `pulumi:"acceptRetryAfterEnabled"`
 	// A `failureCondition` block as defined below.
 	FailureCondition BackendCircuitBreakerRuleFailureConditionInput `pulumi:"failureCondition"`
@@ -6259,7 +6259,7 @@ func (o BackendCircuitBreakerRuleOutput) ToBackendCircuitBreakerRulePtrOutputWit
 	}).(BackendCircuitBreakerRulePtrOutput)
 }
 
-// Specifies whether the circuit breaker should honor `Retry-After` requests. Defaults to `false`.
+// Specifies whether the circuit breaker should honour `Retry-After` requests. Defaults to `false`.
 func (o BackendCircuitBreakerRuleOutput) AcceptRetryAfterEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v BackendCircuitBreakerRule) *bool { return v.AcceptRetryAfterEnabled }).(pulumi.BoolPtrOutput)
 }
@@ -6303,7 +6303,7 @@ func (o BackendCircuitBreakerRulePtrOutput) Elem() BackendCircuitBreakerRuleOutp
 	}).(BackendCircuitBreakerRuleOutput)
 }
 
-// Specifies whether the circuit breaker should honor `Retry-After` requests. Defaults to `false`.
+// Specifies whether the circuit breaker should honour `Retry-After` requests. Defaults to `false`.
 func (o BackendCircuitBreakerRulePtrOutput) AcceptRetryAfterEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *BackendCircuitBreakerRule) *bool {
 		if v == nil {
@@ -7218,7 +7218,7 @@ type BackendServiceFabricCluster struct {
 	MaxPartitionResolutionRetries int `pulumi:"maxPartitionResolutionRetries"`
 	// A list of thumbprints of the server certificates of the Service Fabric cluster.
 	ServerCertificateThumbprints []string `pulumi:"serverCertificateThumbprints"`
-	// One or more `serverX509Name` blocks as documented below.
+	// One or more `serverX509Name` blocks as defined below.
 	ServerX509Names []BackendServiceFabricClusterServerX509Name `pulumi:"serverX509Names"`
 }
 
@@ -7246,7 +7246,7 @@ type BackendServiceFabricClusterArgs struct {
 	MaxPartitionResolutionRetries pulumi.IntInput `pulumi:"maxPartitionResolutionRetries"`
 	// A list of thumbprints of the server certificates of the Service Fabric cluster.
 	ServerCertificateThumbprints pulumi.StringArrayInput `pulumi:"serverCertificateThumbprints"`
-	// One or more `serverX509Name` blocks as documented below.
+	// One or more `serverX509Name` blocks as defined below.
 	ServerX509Names BackendServiceFabricClusterServerX509NameArrayInput `pulumi:"serverX509Names"`
 }
 
@@ -7354,7 +7354,7 @@ func (o BackendServiceFabricClusterOutput) ServerCertificateThumbprints() pulumi
 	return o.ApplyT(func(v BackendServiceFabricCluster) []string { return v.ServerCertificateThumbprints }).(pulumi.StringArrayOutput)
 }
 
-// One or more `serverX509Name` blocks as documented below.
+// One or more `serverX509Name` blocks as defined below.
 func (o BackendServiceFabricClusterOutput) ServerX509Names() BackendServiceFabricClusterServerX509NameArrayOutput {
 	return o.ApplyT(func(v BackendServiceFabricCluster) []BackendServiceFabricClusterServerX509Name {
 		return v.ServerX509Names
@@ -7437,7 +7437,7 @@ func (o BackendServiceFabricClusterPtrOutput) ServerCertificateThumbprints() pul
 	}).(pulumi.StringArrayOutput)
 }
 
-// One or more `serverX509Name` blocks as documented below.
+// One or more `serverX509Name` blocks as defined below.
 func (o BackendServiceFabricClusterPtrOutput) ServerX509Names() BackendServiceFabricClusterServerX509NameArrayOutput {
 	return o.ApplyT(func(v *BackendServiceFabricCluster) []BackendServiceFabricClusterServerX509Name {
 		if v == nil {
@@ -7714,16 +7714,15 @@ type CustomDomainDeveloperPortal struct {
 	Certificate *string `pulumi:"certificate"`
 	// The password associated with the certificate provided above.
 	CertificatePassword *string `pulumi:"certificatePassword"`
-	CertificateSource   *string `pulumi:"certificateSource"`
-	CertificateStatus   *string `pulumi:"certificateStatus"`
-	Expiry              *string `pulumi:"expiry"`
+	// The source of the certificate.
+	CertificateSource *string `pulumi:"certificateSource"`
+	// The status of the certificate.
+	CertificateStatus *string `pulumi:"certificateStatus"`
+	Expiry            *string `pulumi:"expiry"`
 	// The Hostname to use for the corresponding endpoint.
-	HostName              string  `pulumi:"hostName"`
+	HostName string `pulumi:"hostName"`
+	// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 	KeyVaultCertificateId *string `pulumi:"keyVaultCertificateId"`
-	// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-	//
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId *string `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate *bool `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -7750,16 +7749,15 @@ type CustomDomainDeveloperPortalArgs struct {
 	Certificate pulumi.StringPtrInput `pulumi:"certificate"`
 	// The password associated with the certificate provided above.
 	CertificatePassword pulumi.StringPtrInput `pulumi:"certificatePassword"`
-	CertificateSource   pulumi.StringPtrInput `pulumi:"certificateSource"`
-	CertificateStatus   pulumi.StringPtrInput `pulumi:"certificateStatus"`
-	Expiry              pulumi.StringPtrInput `pulumi:"expiry"`
+	// The source of the certificate.
+	CertificateSource pulumi.StringPtrInput `pulumi:"certificateSource"`
+	// The status of the certificate.
+	CertificateStatus pulumi.StringPtrInput `pulumi:"certificateStatus"`
+	Expiry            pulumi.StringPtrInput `pulumi:"expiry"`
 	// The Hostname to use for the corresponding endpoint.
-	HostName              pulumi.StringInput    `pulumi:"hostName"`
+	HostName pulumi.StringInput `pulumi:"hostName"`
+	// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 	KeyVaultCertificateId pulumi.StringPtrInput `pulumi:"keyVaultCertificateId"`
-	// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-	//
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId pulumi.StringPtrInput `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate pulumi.BoolPtrInput `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -7831,10 +7829,12 @@ func (o CustomDomainDeveloperPortalOutput) CertificatePassword() pulumi.StringPt
 	return o.ApplyT(func(v CustomDomainDeveloperPortal) *string { return v.CertificatePassword }).(pulumi.StringPtrOutput)
 }
 
+// The source of the certificate.
 func (o CustomDomainDeveloperPortalOutput) CertificateSource() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainDeveloperPortal) *string { return v.CertificateSource }).(pulumi.StringPtrOutput)
 }
 
+// The status of the certificate.
 func (o CustomDomainDeveloperPortalOutput) CertificateStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainDeveloperPortal) *string { return v.CertificateStatus }).(pulumi.StringPtrOutput)
 }
@@ -7848,15 +7848,9 @@ func (o CustomDomainDeveloperPortalOutput) HostName() pulumi.StringOutput {
 	return o.ApplyT(func(v CustomDomainDeveloperPortal) string { return v.HostName }).(pulumi.StringOutput)
 }
 
+// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 func (o CustomDomainDeveloperPortalOutput) KeyVaultCertificateId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainDeveloperPortal) *string { return v.KeyVaultCertificateId }).(pulumi.StringPtrOutput)
-}
-
-// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-//
-// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-func (o CustomDomainDeveloperPortalOutput) KeyVaultId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v CustomDomainDeveloperPortal) *string { return v.KeyVaultId }).(pulumi.StringPtrOutput)
 }
 
 // Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -7904,18 +7898,17 @@ type CustomDomainGateway struct {
 	Certificate *string `pulumi:"certificate"`
 	// The password associated with the certificate provided above.
 	CertificatePassword *string `pulumi:"certificatePassword"`
-	CertificateSource   *string `pulumi:"certificateSource"`
-	CertificateStatus   *string `pulumi:"certificateStatus"`
+	// The source of the certificate.
+	CertificateSource *string `pulumi:"certificateSource"`
+	// The status of the certificate.
+	CertificateStatus *string `pulumi:"certificateStatus"`
 	// Is the certificate associated with this Hostname the Default SSL Certificate? This is used when an SNI header isn't specified by a client. Defaults to `false`.
 	DefaultSslBinding *bool   `pulumi:"defaultSslBinding"`
 	Expiry            *string `pulumi:"expiry"`
 	// The Hostname to use for the API Proxy Endpoint.
-	HostName              string  `pulumi:"hostName"`
+	HostName string `pulumi:"hostName"`
+	// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 	KeyVaultCertificateId *string `pulumi:"keyVaultCertificateId"`
-	// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-	//
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId *string `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate *bool `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -7942,18 +7935,17 @@ type CustomDomainGatewayArgs struct {
 	Certificate pulumi.StringPtrInput `pulumi:"certificate"`
 	// The password associated with the certificate provided above.
 	CertificatePassword pulumi.StringPtrInput `pulumi:"certificatePassword"`
-	CertificateSource   pulumi.StringPtrInput `pulumi:"certificateSource"`
-	CertificateStatus   pulumi.StringPtrInput `pulumi:"certificateStatus"`
+	// The source of the certificate.
+	CertificateSource pulumi.StringPtrInput `pulumi:"certificateSource"`
+	// The status of the certificate.
+	CertificateStatus pulumi.StringPtrInput `pulumi:"certificateStatus"`
 	// Is the certificate associated with this Hostname the Default SSL Certificate? This is used when an SNI header isn't specified by a client. Defaults to `false`.
 	DefaultSslBinding pulumi.BoolPtrInput   `pulumi:"defaultSslBinding"`
 	Expiry            pulumi.StringPtrInput `pulumi:"expiry"`
 	// The Hostname to use for the API Proxy Endpoint.
-	HostName              pulumi.StringInput    `pulumi:"hostName"`
+	HostName pulumi.StringInput `pulumi:"hostName"`
+	// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 	KeyVaultCertificateId pulumi.StringPtrInput `pulumi:"keyVaultCertificateId"`
-	// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-	//
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId pulumi.StringPtrInput `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate pulumi.BoolPtrInput `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -8025,10 +8017,12 @@ func (o CustomDomainGatewayOutput) CertificatePassword() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v CustomDomainGateway) *string { return v.CertificatePassword }).(pulumi.StringPtrOutput)
 }
 
+// The source of the certificate.
 func (o CustomDomainGatewayOutput) CertificateSource() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainGateway) *string { return v.CertificateSource }).(pulumi.StringPtrOutput)
 }
 
+// The status of the certificate.
 func (o CustomDomainGatewayOutput) CertificateStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainGateway) *string { return v.CertificateStatus }).(pulumi.StringPtrOutput)
 }
@@ -8047,15 +8041,9 @@ func (o CustomDomainGatewayOutput) HostName() pulumi.StringOutput {
 	return o.ApplyT(func(v CustomDomainGateway) string { return v.HostName }).(pulumi.StringOutput)
 }
 
+// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 func (o CustomDomainGatewayOutput) KeyVaultCertificateId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainGateway) *string { return v.KeyVaultCertificateId }).(pulumi.StringPtrOutput)
-}
-
-// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-//
-// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-func (o CustomDomainGatewayOutput) KeyVaultId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v CustomDomainGateway) *string { return v.KeyVaultId }).(pulumi.StringPtrOutput)
 }
 
 // Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -8103,16 +8091,15 @@ type CustomDomainManagement struct {
 	Certificate *string `pulumi:"certificate"`
 	// The password associated with the certificate provided above.
 	CertificatePassword *string `pulumi:"certificatePassword"`
-	CertificateSource   *string `pulumi:"certificateSource"`
-	CertificateStatus   *string `pulumi:"certificateStatus"`
-	Expiry              *string `pulumi:"expiry"`
+	// The source of the certificate.
+	CertificateSource *string `pulumi:"certificateSource"`
+	// The status of the certificate.
+	CertificateStatus *string `pulumi:"certificateStatus"`
+	Expiry            *string `pulumi:"expiry"`
 	// The Hostname to use for the corresponding endpoint.
-	HostName              string  `pulumi:"hostName"`
+	HostName string `pulumi:"hostName"`
+	// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 	KeyVaultCertificateId *string `pulumi:"keyVaultCertificateId"`
-	// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-	//
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId *string `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate *bool `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -8139,16 +8126,15 @@ type CustomDomainManagementArgs struct {
 	Certificate pulumi.StringPtrInput `pulumi:"certificate"`
 	// The password associated with the certificate provided above.
 	CertificatePassword pulumi.StringPtrInput `pulumi:"certificatePassword"`
-	CertificateSource   pulumi.StringPtrInput `pulumi:"certificateSource"`
-	CertificateStatus   pulumi.StringPtrInput `pulumi:"certificateStatus"`
-	Expiry              pulumi.StringPtrInput `pulumi:"expiry"`
+	// The source of the certificate.
+	CertificateSource pulumi.StringPtrInput `pulumi:"certificateSource"`
+	// The status of the certificate.
+	CertificateStatus pulumi.StringPtrInput `pulumi:"certificateStatus"`
+	Expiry            pulumi.StringPtrInput `pulumi:"expiry"`
 	// The Hostname to use for the corresponding endpoint.
-	HostName              pulumi.StringInput    `pulumi:"hostName"`
+	HostName pulumi.StringInput `pulumi:"hostName"`
+	// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 	KeyVaultCertificateId pulumi.StringPtrInput `pulumi:"keyVaultCertificateId"`
-	// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-	//
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId pulumi.StringPtrInput `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate pulumi.BoolPtrInput `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -8220,10 +8206,12 @@ func (o CustomDomainManagementOutput) CertificatePassword() pulumi.StringPtrOutp
 	return o.ApplyT(func(v CustomDomainManagement) *string { return v.CertificatePassword }).(pulumi.StringPtrOutput)
 }
 
+// The source of the certificate.
 func (o CustomDomainManagementOutput) CertificateSource() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainManagement) *string { return v.CertificateSource }).(pulumi.StringPtrOutput)
 }
 
+// The status of the certificate.
 func (o CustomDomainManagementOutput) CertificateStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainManagement) *string { return v.CertificateStatus }).(pulumi.StringPtrOutput)
 }
@@ -8237,15 +8225,9 @@ func (o CustomDomainManagementOutput) HostName() pulumi.StringOutput {
 	return o.ApplyT(func(v CustomDomainManagement) string { return v.HostName }).(pulumi.StringOutput)
 }
 
+// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 func (o CustomDomainManagementOutput) KeyVaultCertificateId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainManagement) *string { return v.KeyVaultCertificateId }).(pulumi.StringPtrOutput)
-}
-
-// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-//
-// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-func (o CustomDomainManagementOutput) KeyVaultId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v CustomDomainManagement) *string { return v.KeyVaultId }).(pulumi.StringPtrOutput)
 }
 
 // Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -8293,16 +8275,15 @@ type CustomDomainPortal struct {
 	Certificate *string `pulumi:"certificate"`
 	// The password associated with the certificate provided above.
 	CertificatePassword *string `pulumi:"certificatePassword"`
-	CertificateSource   *string `pulumi:"certificateSource"`
-	CertificateStatus   *string `pulumi:"certificateStatus"`
-	Expiry              *string `pulumi:"expiry"`
+	// The source of the certificate.
+	CertificateSource *string `pulumi:"certificateSource"`
+	// The status of the certificate.
+	CertificateStatus *string `pulumi:"certificateStatus"`
+	Expiry            *string `pulumi:"expiry"`
 	// The Hostname to use for the corresponding endpoint.
-	HostName              string  `pulumi:"hostName"`
+	HostName string `pulumi:"hostName"`
+	// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 	KeyVaultCertificateId *string `pulumi:"keyVaultCertificateId"`
-	// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-	//
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId *string `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate *bool `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -8329,16 +8310,15 @@ type CustomDomainPortalArgs struct {
 	Certificate pulumi.StringPtrInput `pulumi:"certificate"`
 	// The password associated with the certificate provided above.
 	CertificatePassword pulumi.StringPtrInput `pulumi:"certificatePassword"`
-	CertificateSource   pulumi.StringPtrInput `pulumi:"certificateSource"`
-	CertificateStatus   pulumi.StringPtrInput `pulumi:"certificateStatus"`
-	Expiry              pulumi.StringPtrInput `pulumi:"expiry"`
+	// The source of the certificate.
+	CertificateSource pulumi.StringPtrInput `pulumi:"certificateSource"`
+	// The status of the certificate.
+	CertificateStatus pulumi.StringPtrInput `pulumi:"certificateStatus"`
+	Expiry            pulumi.StringPtrInput `pulumi:"expiry"`
 	// The Hostname to use for the corresponding endpoint.
-	HostName              pulumi.StringInput    `pulumi:"hostName"`
+	HostName pulumi.StringInput `pulumi:"hostName"`
+	// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 	KeyVaultCertificateId pulumi.StringPtrInput `pulumi:"keyVaultCertificateId"`
-	// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-	//
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId pulumi.StringPtrInput `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate pulumi.BoolPtrInput `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -8410,10 +8390,12 @@ func (o CustomDomainPortalOutput) CertificatePassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainPortal) *string { return v.CertificatePassword }).(pulumi.StringPtrOutput)
 }
 
+// The source of the certificate.
 func (o CustomDomainPortalOutput) CertificateSource() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainPortal) *string { return v.CertificateSource }).(pulumi.StringPtrOutput)
 }
 
+// The status of the certificate.
 func (o CustomDomainPortalOutput) CertificateStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainPortal) *string { return v.CertificateStatus }).(pulumi.StringPtrOutput)
 }
@@ -8427,15 +8409,9 @@ func (o CustomDomainPortalOutput) HostName() pulumi.StringOutput {
 	return o.ApplyT(func(v CustomDomainPortal) string { return v.HostName }).(pulumi.StringOutput)
 }
 
+// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 func (o CustomDomainPortalOutput) KeyVaultCertificateId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainPortal) *string { return v.KeyVaultCertificateId }).(pulumi.StringPtrOutput)
-}
-
-// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-//
-// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-func (o CustomDomainPortalOutput) KeyVaultId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v CustomDomainPortal) *string { return v.KeyVaultId }).(pulumi.StringPtrOutput)
 }
 
 // Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -8483,16 +8459,15 @@ type CustomDomainScm struct {
 	Certificate *string `pulumi:"certificate"`
 	// The password associated with the certificate provided above.
 	CertificatePassword *string `pulumi:"certificatePassword"`
-	CertificateSource   *string `pulumi:"certificateSource"`
-	CertificateStatus   *string `pulumi:"certificateStatus"`
-	Expiry              *string `pulumi:"expiry"`
+	// The source of the certificate.
+	CertificateSource *string `pulumi:"certificateSource"`
+	// The status of the certificate.
+	CertificateStatus *string `pulumi:"certificateStatus"`
+	Expiry            *string `pulumi:"expiry"`
 	// The Hostname to use for the corresponding endpoint.
-	HostName              string  `pulumi:"hostName"`
+	HostName string `pulumi:"hostName"`
+	// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 	KeyVaultCertificateId *string `pulumi:"keyVaultCertificateId"`
-	// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-	//
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId *string `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate *bool `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -8519,16 +8494,15 @@ type CustomDomainScmArgs struct {
 	Certificate pulumi.StringPtrInput `pulumi:"certificate"`
 	// The password associated with the certificate provided above.
 	CertificatePassword pulumi.StringPtrInput `pulumi:"certificatePassword"`
-	CertificateSource   pulumi.StringPtrInput `pulumi:"certificateSource"`
-	CertificateStatus   pulumi.StringPtrInput `pulumi:"certificateStatus"`
-	Expiry              pulumi.StringPtrInput `pulumi:"expiry"`
+	// The source of the certificate.
+	CertificateSource pulumi.StringPtrInput `pulumi:"certificateSource"`
+	// The status of the certificate.
+	CertificateStatus pulumi.StringPtrInput `pulumi:"certificateStatus"`
+	Expiry            pulumi.StringPtrInput `pulumi:"expiry"`
 	// The Hostname to use for the corresponding endpoint.
-	HostName              pulumi.StringInput    `pulumi:"hostName"`
+	HostName pulumi.StringInput `pulumi:"hostName"`
+	// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 	KeyVaultCertificateId pulumi.StringPtrInput `pulumi:"keyVaultCertificateId"`
-	// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-	//
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId pulumi.StringPtrInput `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate pulumi.BoolPtrInput `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -8600,10 +8574,12 @@ func (o CustomDomainScmOutput) CertificatePassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainScm) *string { return v.CertificatePassword }).(pulumi.StringPtrOutput)
 }
 
+// The source of the certificate.
 func (o CustomDomainScmOutput) CertificateSource() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainScm) *string { return v.CertificateSource }).(pulumi.StringPtrOutput)
 }
 
+// The status of the certificate.
 func (o CustomDomainScmOutput) CertificateStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainScm) *string { return v.CertificateStatus }).(pulumi.StringPtrOutput)
 }
@@ -8617,15 +8593,9 @@ func (o CustomDomainScmOutput) HostName() pulumi.StringOutput {
 	return o.ApplyT(func(v CustomDomainScm) string { return v.HostName }).(pulumi.StringOutput)
 }
 
+// The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
 func (o CustomDomainScmOutput) KeyVaultCertificateId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CustomDomainScm) *string { return v.KeyVaultCertificateId }).(pulumi.StringPtrOutput)
-}
-
-// The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-//
-// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-func (o CustomDomainScmOutput) KeyVaultId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v CustomDomainScm) *string { return v.KeyVaultId }).(pulumi.StringPtrOutput)
 }
 
 // Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -12250,15 +12220,15 @@ func (o ServiceDelegationPtrOutput) ValidationKey() pulumi.StringPtrOutput {
 }
 
 type ServiceHostnameConfiguration struct {
-	// One or more `developerPortal` blocks as documented below.
+	// One or more `developerPortal` blocks as defined below.
 	DeveloperPortals []ServiceHostnameConfigurationDeveloperPortal `pulumi:"developerPortals"`
-	// One or more `management` blocks as documented below.
+	// One or more `management` blocks as defined below.
 	Managements []ServiceHostnameConfigurationManagement `pulumi:"managements"`
-	// One or more `portal` blocks as documented below.
+	// One or more `portal` blocks as defined below.
 	Portals []ServiceHostnameConfigurationPortal `pulumi:"portals"`
-	// One or more `proxy` blocks as documented below.
+	// One or more `proxy` blocks as defined below.
 	Proxies []ServiceHostnameConfigurationProxy `pulumi:"proxies"`
-	// One or more `scm` blocks as documented below.
+	// One or more `scm` blocks as defined below.
 	Scms []ServiceHostnameConfigurationScm `pulumi:"scms"`
 }
 
@@ -12274,15 +12244,15 @@ type ServiceHostnameConfigurationInput interface {
 }
 
 type ServiceHostnameConfigurationArgs struct {
-	// One or more `developerPortal` blocks as documented below.
+	// One or more `developerPortal` blocks as defined below.
 	DeveloperPortals ServiceHostnameConfigurationDeveloperPortalArrayInput `pulumi:"developerPortals"`
-	// One or more `management` blocks as documented below.
+	// One or more `management` blocks as defined below.
 	Managements ServiceHostnameConfigurationManagementArrayInput `pulumi:"managements"`
-	// One or more `portal` blocks as documented below.
+	// One or more `portal` blocks as defined below.
 	Portals ServiceHostnameConfigurationPortalArrayInput `pulumi:"portals"`
-	// One or more `proxy` blocks as documented below.
+	// One or more `proxy` blocks as defined below.
 	Proxies ServiceHostnameConfigurationProxyArrayInput `pulumi:"proxies"`
-	// One or more `scm` blocks as documented below.
+	// One or more `scm` blocks as defined below.
 	Scms ServiceHostnameConfigurationScmArrayInput `pulumi:"scms"`
 }
 
@@ -12363,29 +12333,29 @@ func (o ServiceHostnameConfigurationOutput) ToServiceHostnameConfigurationPtrOut
 	}).(ServiceHostnameConfigurationPtrOutput)
 }
 
-// One or more `developerPortal` blocks as documented below.
+// One or more `developerPortal` blocks as defined below.
 func (o ServiceHostnameConfigurationOutput) DeveloperPortals() ServiceHostnameConfigurationDeveloperPortalArrayOutput {
 	return o.ApplyT(func(v ServiceHostnameConfiguration) []ServiceHostnameConfigurationDeveloperPortal {
 		return v.DeveloperPortals
 	}).(ServiceHostnameConfigurationDeveloperPortalArrayOutput)
 }
 
-// One or more `management` blocks as documented below.
+// One or more `management` blocks as defined below.
 func (o ServiceHostnameConfigurationOutput) Managements() ServiceHostnameConfigurationManagementArrayOutput {
 	return o.ApplyT(func(v ServiceHostnameConfiguration) []ServiceHostnameConfigurationManagement { return v.Managements }).(ServiceHostnameConfigurationManagementArrayOutput)
 }
 
-// One or more `portal` blocks as documented below.
+// One or more `portal` blocks as defined below.
 func (o ServiceHostnameConfigurationOutput) Portals() ServiceHostnameConfigurationPortalArrayOutput {
 	return o.ApplyT(func(v ServiceHostnameConfiguration) []ServiceHostnameConfigurationPortal { return v.Portals }).(ServiceHostnameConfigurationPortalArrayOutput)
 }
 
-// One or more `proxy` blocks as documented below.
+// One or more `proxy` blocks as defined below.
 func (o ServiceHostnameConfigurationOutput) Proxies() ServiceHostnameConfigurationProxyArrayOutput {
 	return o.ApplyT(func(v ServiceHostnameConfiguration) []ServiceHostnameConfigurationProxy { return v.Proxies }).(ServiceHostnameConfigurationProxyArrayOutput)
 }
 
-// One or more `scm` blocks as documented below.
+// One or more `scm` blocks as defined below.
 func (o ServiceHostnameConfigurationOutput) Scms() ServiceHostnameConfigurationScmArrayOutput {
 	return o.ApplyT(func(v ServiceHostnameConfiguration) []ServiceHostnameConfigurationScm { return v.Scms }).(ServiceHostnameConfigurationScmArrayOutput)
 }
@@ -12414,7 +12384,7 @@ func (o ServiceHostnameConfigurationPtrOutput) Elem() ServiceHostnameConfigurati
 	}).(ServiceHostnameConfigurationOutput)
 }
 
-// One or more `developerPortal` blocks as documented below.
+// One or more `developerPortal` blocks as defined below.
 func (o ServiceHostnameConfigurationPtrOutput) DeveloperPortals() ServiceHostnameConfigurationDeveloperPortalArrayOutput {
 	return o.ApplyT(func(v *ServiceHostnameConfiguration) []ServiceHostnameConfigurationDeveloperPortal {
 		if v == nil {
@@ -12424,7 +12394,7 @@ func (o ServiceHostnameConfigurationPtrOutput) DeveloperPortals() ServiceHostnam
 	}).(ServiceHostnameConfigurationDeveloperPortalArrayOutput)
 }
 
-// One or more `management` blocks as documented below.
+// One or more `management` blocks as defined below.
 func (o ServiceHostnameConfigurationPtrOutput) Managements() ServiceHostnameConfigurationManagementArrayOutput {
 	return o.ApplyT(func(v *ServiceHostnameConfiguration) []ServiceHostnameConfigurationManagement {
 		if v == nil {
@@ -12434,7 +12404,7 @@ func (o ServiceHostnameConfigurationPtrOutput) Managements() ServiceHostnameConf
 	}).(ServiceHostnameConfigurationManagementArrayOutput)
 }
 
-// One or more `portal` blocks as documented below.
+// One or more `portal` blocks as defined below.
 func (o ServiceHostnameConfigurationPtrOutput) Portals() ServiceHostnameConfigurationPortalArrayOutput {
 	return o.ApplyT(func(v *ServiceHostnameConfiguration) []ServiceHostnameConfigurationPortal {
 		if v == nil {
@@ -12444,7 +12414,7 @@ func (o ServiceHostnameConfigurationPtrOutput) Portals() ServiceHostnameConfigur
 	}).(ServiceHostnameConfigurationPortalArrayOutput)
 }
 
-// One or more `proxy` blocks as documented below.
+// One or more `proxy` blocks as defined below.
 func (o ServiceHostnameConfigurationPtrOutput) Proxies() ServiceHostnameConfigurationProxyArrayOutput {
 	return o.ApplyT(func(v *ServiceHostnameConfiguration) []ServiceHostnameConfigurationProxy {
 		if v == nil {
@@ -12454,7 +12424,7 @@ func (o ServiceHostnameConfigurationPtrOutput) Proxies() ServiceHostnameConfigur
 	}).(ServiceHostnameConfigurationProxyArrayOutput)
 }
 
-// One or more `scm` blocks as documented below.
+// One or more `scm` blocks as defined below.
 func (o ServiceHostnameConfigurationPtrOutput) Scms() ServiceHostnameConfigurationScmArrayOutput {
 	return o.ApplyT(func(v *ServiceHostnameConfiguration) []ServiceHostnameConfigurationScm {
 		if v == nil {
@@ -12483,8 +12453,6 @@ type ServiceHostnameConfigurationDeveloperPortal struct {
 	//
 	// > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
 	KeyVaultCertificateId *string `pulumi:"keyVaultCertificateId"`
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId *string `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate *bool `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -12527,8 +12495,6 @@ type ServiceHostnameConfigurationDeveloperPortalArgs struct {
 	//
 	// > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
 	KeyVaultCertificateId pulumi.StringPtrInput `pulumi:"keyVaultCertificateId"`
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId pulumi.StringPtrInput `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate pulumi.BoolPtrInput `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -12631,11 +12597,6 @@ func (o ServiceHostnameConfigurationDeveloperPortalOutput) KeyVaultCertificateId
 	return o.ApplyT(func(v ServiceHostnameConfigurationDeveloperPortal) *string { return v.KeyVaultCertificateId }).(pulumi.StringPtrOutput)
 }
 
-// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-func (o ServiceHostnameConfigurationDeveloperPortalOutput) KeyVaultId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ServiceHostnameConfigurationDeveloperPortal) *string { return v.KeyVaultId }).(pulumi.StringPtrOutput)
-}
-
 // Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 func (o ServiceHostnameConfigurationDeveloperPortalOutput) NegotiateClientCertificate() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServiceHostnameConfigurationDeveloperPortal) *bool { return v.NegotiateClientCertificate }).(pulumi.BoolPtrOutput)
@@ -12697,8 +12658,6 @@ type ServiceHostnameConfigurationManagement struct {
 	//
 	// > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
 	KeyVaultCertificateId *string `pulumi:"keyVaultCertificateId"`
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId *string `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate *bool `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -12741,8 +12700,6 @@ type ServiceHostnameConfigurationManagementArgs struct {
 	//
 	// > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
 	KeyVaultCertificateId pulumi.StringPtrInput `pulumi:"keyVaultCertificateId"`
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId pulumi.StringPtrInput `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate pulumi.BoolPtrInput `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -12845,11 +12802,6 @@ func (o ServiceHostnameConfigurationManagementOutput) KeyVaultCertificateId() pu
 	return o.ApplyT(func(v ServiceHostnameConfigurationManagement) *string { return v.KeyVaultCertificateId }).(pulumi.StringPtrOutput)
 }
 
-// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-func (o ServiceHostnameConfigurationManagementOutput) KeyVaultId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ServiceHostnameConfigurationManagement) *string { return v.KeyVaultId }).(pulumi.StringPtrOutput)
-}
-
 // Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 func (o ServiceHostnameConfigurationManagementOutput) NegotiateClientCertificate() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServiceHostnameConfigurationManagement) *bool { return v.NegotiateClientCertificate }).(pulumi.BoolPtrOutput)
@@ -12911,8 +12863,6 @@ type ServiceHostnameConfigurationPortal struct {
 	//
 	// > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
 	KeyVaultCertificateId *string `pulumi:"keyVaultCertificateId"`
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId *string `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate *bool `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -12955,8 +12905,6 @@ type ServiceHostnameConfigurationPortalArgs struct {
 	//
 	// > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
 	KeyVaultCertificateId pulumi.StringPtrInput `pulumi:"keyVaultCertificateId"`
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId pulumi.StringPtrInput `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate pulumi.BoolPtrInput `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -13059,11 +13007,6 @@ func (o ServiceHostnameConfigurationPortalOutput) KeyVaultCertificateId() pulumi
 	return o.ApplyT(func(v ServiceHostnameConfigurationPortal) *string { return v.KeyVaultCertificateId }).(pulumi.StringPtrOutput)
 }
 
-// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-func (o ServiceHostnameConfigurationPortalOutput) KeyVaultId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ServiceHostnameConfigurationPortal) *string { return v.KeyVaultId }).(pulumi.StringPtrOutput)
-}
-
 // Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 func (o ServiceHostnameConfigurationPortalOutput) NegotiateClientCertificate() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServiceHostnameConfigurationPortal) *bool { return v.NegotiateClientCertificate }).(pulumi.BoolPtrOutput)
@@ -13127,8 +13070,6 @@ type ServiceHostnameConfigurationProxy struct {
 	//
 	// > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
 	KeyVaultCertificateId *string `pulumi:"keyVaultCertificateId"`
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId *string `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate *bool `pulumi:"negotiateClientCertificate"`
 	// The Managed Identity Client ID to use to access the Key Vault. This Identity must be specified in the `identity` block to be used.
@@ -13171,8 +13112,6 @@ type ServiceHostnameConfigurationProxyArgs struct {
 	//
 	// > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
 	KeyVaultCertificateId pulumi.StringPtrInput `pulumi:"keyVaultCertificateId"`
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId pulumi.StringPtrInput `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate pulumi.BoolPtrInput `pulumi:"negotiateClientCertificate"`
 	// The Managed Identity Client ID to use to access the Key Vault. This Identity must be specified in the `identity` block to be used.
@@ -13278,11 +13217,6 @@ func (o ServiceHostnameConfigurationProxyOutput) KeyVaultCertificateId() pulumi.
 	return o.ApplyT(func(v ServiceHostnameConfigurationProxy) *string { return v.KeyVaultCertificateId }).(pulumi.StringPtrOutput)
 }
 
-// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-func (o ServiceHostnameConfigurationProxyOutput) KeyVaultId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ServiceHostnameConfigurationProxy) *string { return v.KeyVaultId }).(pulumi.StringPtrOutput)
-}
-
 // Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 func (o ServiceHostnameConfigurationProxyOutput) NegotiateClientCertificate() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServiceHostnameConfigurationProxy) *bool { return v.NegotiateClientCertificate }).(pulumi.BoolPtrOutput)
@@ -13342,8 +13276,6 @@ type ServiceHostnameConfigurationScm struct {
 	//
 	// > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
 	KeyVaultCertificateId *string `pulumi:"keyVaultCertificateId"`
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId *string `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate *bool `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -13386,8 +13318,6 @@ type ServiceHostnameConfigurationScmArgs struct {
 	//
 	// > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
 	KeyVaultCertificateId pulumi.StringPtrInput `pulumi:"keyVaultCertificateId"`
-	// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-	KeyVaultId pulumi.StringPtrInput `pulumi:"keyVaultId"`
 	// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
 	NegotiateClientCertificate pulumi.BoolPtrInput `pulumi:"negotiateClientCertificate"`
 	// System or User Assigned Managed identity clientId as generated by Azure AD, which has `GET` access to the keyVault containing the SSL certificate.
@@ -13488,11 +13418,6 @@ func (o ServiceHostnameConfigurationScmOutput) HostName() pulumi.StringOutput {
 // > **Note:** Setting this field requires the `identity` block to be specified, since this identity is used for to retrieve the Key Vault Certificate. Possible values are versioned or versionless secret ID. Auto-updating the Certificate from the Key Vault requires the Secret version isn't specified.
 func (o ServiceHostnameConfigurationScmOutput) KeyVaultCertificateId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceHostnameConfigurationScm) *string { return v.KeyVaultCertificateId }).(pulumi.StringPtrOutput)
-}
-
-// Deprecated: `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-func (o ServiceHostnameConfigurationScmOutput) KeyVaultId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ServiceHostnameConfigurationScm) *string { return v.KeyVaultId }).(pulumi.StringPtrOutput)
 }
 
 // Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -13740,8 +13665,6 @@ func (o ServiceIdentityPtrOutput) Type() pulumi.StringPtrOutput {
 }
 
 type ServiceProtocols struct {
-	// Deprecated: `protocols.enable_http2` has been deprecated in favour of the `protocols.http2_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableHttp2 *bool `pulumi:"enableHttp2"`
 	// Should HTTP/2 be supported by the API Management Service? Defaults to `false`.
 	Http2Enabled *bool `pulumi:"http2Enabled"`
 }
@@ -13758,8 +13681,6 @@ type ServiceProtocolsInput interface {
 }
 
 type ServiceProtocolsArgs struct {
-	// Deprecated: `protocols.enable_http2` has been deprecated in favour of the `protocols.http2_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableHttp2 pulumi.BoolPtrInput `pulumi:"enableHttp2"`
 	// Should HTTP/2 be supported by the API Management Service? Defaults to `false`.
 	Http2Enabled pulumi.BoolPtrInput `pulumi:"http2Enabled"`
 }
@@ -13841,11 +13762,6 @@ func (o ServiceProtocolsOutput) ToServiceProtocolsPtrOutputWithContext(ctx conte
 	}).(ServiceProtocolsPtrOutput)
 }
 
-// Deprecated: `protocols.enable_http2` has been deprecated in favour of the `protocols.http2_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceProtocolsOutput) EnableHttp2() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ServiceProtocols) *bool { return v.EnableHttp2 }).(pulumi.BoolPtrOutput)
-}
-
 // Should HTTP/2 be supported by the API Management Service? Defaults to `false`.
 func (o ServiceProtocolsOutput) Http2Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServiceProtocols) *bool { return v.Http2Enabled }).(pulumi.BoolPtrOutput)
@@ -13875,16 +13791,6 @@ func (o ServiceProtocolsPtrOutput) Elem() ServiceProtocolsOutput {
 	}).(ServiceProtocolsOutput)
 }
 
-// Deprecated: `protocols.enable_http2` has been deprecated in favour of the `protocols.http2_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceProtocolsPtrOutput) EnableHttp2() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *ServiceProtocols) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.EnableHttp2
-	}).(pulumi.BoolPtrOutput)
-}
-
 // Should HTTP/2 be supported by the API Management Service? Defaults to `false`.
 func (o ServiceProtocolsPtrOutput) Http2Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServiceProtocols) *bool {
@@ -13908,18 +13814,6 @@ type ServiceSecurity struct {
 	//
 	// > **Note:** This maps to the `Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Backend.Protocols.Tls11` field
 	BackendTls11Enabled *bool `pulumi:"backendTls11Enabled"`
-	// Deprecated: `security.enable_backend_ssl30` has been deprecated in favour of the `security.backend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableBackendSsl30 *bool `pulumi:"enableBackendSsl30"`
-	// Deprecated: `security.enable_backend_tls10` has been deprecated in favour of the `security.backend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableBackendTls10 *bool `pulumi:"enableBackendTls10"`
-	// Deprecated: `security.enable_backend_tls11` has been deprecated in favour of the `security.backend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableBackendTls11 *bool `pulumi:"enableBackendTls11"`
-	// Deprecated: `security.enable_frontend_ssl30` has been deprecated in favour of the `security.frontend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableFrontendSsl30 *bool `pulumi:"enableFrontendSsl30"`
-	// Deprecated: `security.enable_frontend_tls10` has been deprecated in favour of the `security.frontend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableFrontendTls10 *bool `pulumi:"enableFrontendTls10"`
-	// Deprecated: `security.enable_frontend_tls11` has been deprecated in favour of the `security.frontend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableFrontendTls11 *bool `pulumi:"enableFrontendTls11"`
 	// Should SSL 3.0 be enabled on the frontend of the gateway? Defaults to `false`.
 	//
 	// > **Note:** This maps to the `Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Protocols.Ssl30` field
@@ -14002,18 +13896,6 @@ type ServiceSecurityArgs struct {
 	//
 	// > **Note:** This maps to the `Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Backend.Protocols.Tls11` field
 	BackendTls11Enabled pulumi.BoolPtrInput `pulumi:"backendTls11Enabled"`
-	// Deprecated: `security.enable_backend_ssl30` has been deprecated in favour of the `security.backend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableBackendSsl30 pulumi.BoolPtrInput `pulumi:"enableBackendSsl30"`
-	// Deprecated: `security.enable_backend_tls10` has been deprecated in favour of the `security.backend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableBackendTls10 pulumi.BoolPtrInput `pulumi:"enableBackendTls10"`
-	// Deprecated: `security.enable_backend_tls11` has been deprecated in favour of the `security.backend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableBackendTls11 pulumi.BoolPtrInput `pulumi:"enableBackendTls11"`
-	// Deprecated: `security.enable_frontend_ssl30` has been deprecated in favour of the `security.frontend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableFrontendSsl30 pulumi.BoolPtrInput `pulumi:"enableFrontendSsl30"`
-	// Deprecated: `security.enable_frontend_tls10` has been deprecated in favour of the `security.frontend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableFrontendTls10 pulumi.BoolPtrInput `pulumi:"enableFrontendTls10"`
-	// Deprecated: `security.enable_frontend_tls11` has been deprecated in favour of the `security.frontend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider
-	EnableFrontendTls11 pulumi.BoolPtrInput `pulumi:"enableFrontendTls11"`
 	// Should SSL 3.0 be enabled on the frontend of the gateway? Defaults to `false`.
 	//
 	// > **Note:** This maps to the `Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Protocols.Ssl30` field
@@ -14168,36 +14050,6 @@ func (o ServiceSecurityOutput) BackendTls10Enabled() pulumi.BoolPtrOutput {
 // > **Note:** This maps to the `Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Backend.Protocols.Tls11` field
 func (o ServiceSecurityOutput) BackendTls11Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServiceSecurity) *bool { return v.BackendTls11Enabled }).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_backend_ssl30` has been deprecated in favour of the `security.backend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityOutput) EnableBackendSsl30() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ServiceSecurity) *bool { return v.EnableBackendSsl30 }).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_backend_tls10` has been deprecated in favour of the `security.backend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityOutput) EnableBackendTls10() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ServiceSecurity) *bool { return v.EnableBackendTls10 }).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_backend_tls11` has been deprecated in favour of the `security.backend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityOutput) EnableBackendTls11() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ServiceSecurity) *bool { return v.EnableBackendTls11 }).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_frontend_ssl30` has been deprecated in favour of the `security.frontend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityOutput) EnableFrontendSsl30() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ServiceSecurity) *bool { return v.EnableFrontendSsl30 }).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_frontend_tls10` has been deprecated in favour of the `security.frontend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityOutput) EnableFrontendTls10() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ServiceSecurity) *bool { return v.EnableFrontendTls10 }).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_frontend_tls11` has been deprecated in favour of the `security.frontend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityOutput) EnableFrontendTls11() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ServiceSecurity) *bool { return v.EnableFrontendTls11 }).(pulumi.BoolPtrOutput)
 }
 
 // Should SSL 3.0 be enabled on the frontend of the gateway? Defaults to `false`.
@@ -14355,66 +14207,6 @@ func (o ServiceSecurityPtrOutput) BackendTls11Enabled() pulumi.BoolPtrOutput {
 			return nil
 		}
 		return v.BackendTls11Enabled
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_backend_ssl30` has been deprecated in favour of the `security.backend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityPtrOutput) EnableBackendSsl30() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *ServiceSecurity) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.EnableBackendSsl30
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_backend_tls10` has been deprecated in favour of the `security.backend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityPtrOutput) EnableBackendTls10() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *ServiceSecurity) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.EnableBackendTls10
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_backend_tls11` has been deprecated in favour of the `security.backend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityPtrOutput) EnableBackendTls11() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *ServiceSecurity) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.EnableBackendTls11
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_frontend_ssl30` has been deprecated in favour of the `security.frontend_ssl30_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityPtrOutput) EnableFrontendSsl30() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *ServiceSecurity) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.EnableFrontendSsl30
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_frontend_tls10` has been deprecated in favour of the `security.frontend_tls10_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityPtrOutput) EnableFrontendTls10() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *ServiceSecurity) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.EnableFrontendTls10
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Deprecated: `security.enable_frontend_tls11` has been deprecated in favour of the `security.frontend_tls11_enabled` property and will be removed in v5.0 of the AzureRM Provider
-func (o ServiceSecurityPtrOutput) EnableFrontendTls11() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *ServiceSecurity) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.EnableFrontendTls11
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -16076,15 +15868,15 @@ func (o GetServiceAdditionalLocationArrayOutput) Index(i pulumi.IntInput) GetSer
 }
 
 type GetServiceHostnameConfiguration struct {
-	// One or more `developerPortal` blocks as documented below.
+	// One or more `developerPortal` blocks as defined below.
 	DeveloperPortals []GetServiceHostnameConfigurationDeveloperPortal `pulumi:"developerPortals"`
-	// One or more `management` blocks as documented below.
+	// One or more `management` blocks as defined below.
 	Managements []GetServiceHostnameConfigurationManagement `pulumi:"managements"`
-	// One or more `portal` blocks as documented below.
+	// One or more `portal` blocks as defined below.
 	Portals []GetServiceHostnameConfigurationPortal `pulumi:"portals"`
-	// One or more `proxy` blocks as documented below.
+	// One or more `proxy` blocks as defined below.
 	Proxies []GetServiceHostnameConfigurationProxy `pulumi:"proxies"`
-	// One or more `scm` blocks as documented below.
+	// One or more `scm` blocks as defined below.
 	Scms []GetServiceHostnameConfigurationScm `pulumi:"scms"`
 }
 
@@ -16100,15 +15892,15 @@ type GetServiceHostnameConfigurationInput interface {
 }
 
 type GetServiceHostnameConfigurationArgs struct {
-	// One or more `developerPortal` blocks as documented below.
+	// One or more `developerPortal` blocks as defined below.
 	DeveloperPortals GetServiceHostnameConfigurationDeveloperPortalArrayInput `pulumi:"developerPortals"`
-	// One or more `management` blocks as documented below.
+	// One or more `management` blocks as defined below.
 	Managements GetServiceHostnameConfigurationManagementArrayInput `pulumi:"managements"`
-	// One or more `portal` blocks as documented below.
+	// One or more `portal` blocks as defined below.
 	Portals GetServiceHostnameConfigurationPortalArrayInput `pulumi:"portals"`
-	// One or more `proxy` blocks as documented below.
+	// One or more `proxy` blocks as defined below.
 	Proxies GetServiceHostnameConfigurationProxyArrayInput `pulumi:"proxies"`
-	// One or more `scm` blocks as documented below.
+	// One or more `scm` blocks as defined below.
 	Scms GetServiceHostnameConfigurationScmArrayInput `pulumi:"scms"`
 }
 
@@ -16163,31 +15955,31 @@ func (o GetServiceHostnameConfigurationOutput) ToGetServiceHostnameConfiguration
 	return o
 }
 
-// One or more `developerPortal` blocks as documented below.
+// One or more `developerPortal` blocks as defined below.
 func (o GetServiceHostnameConfigurationOutput) DeveloperPortals() GetServiceHostnameConfigurationDeveloperPortalArrayOutput {
 	return o.ApplyT(func(v GetServiceHostnameConfiguration) []GetServiceHostnameConfigurationDeveloperPortal {
 		return v.DeveloperPortals
 	}).(GetServiceHostnameConfigurationDeveloperPortalArrayOutput)
 }
 
-// One or more `management` blocks as documented below.
+// One or more `management` blocks as defined below.
 func (o GetServiceHostnameConfigurationOutput) Managements() GetServiceHostnameConfigurationManagementArrayOutput {
 	return o.ApplyT(func(v GetServiceHostnameConfiguration) []GetServiceHostnameConfigurationManagement {
 		return v.Managements
 	}).(GetServiceHostnameConfigurationManagementArrayOutput)
 }
 
-// One or more `portal` blocks as documented below.
+// One or more `portal` blocks as defined below.
 func (o GetServiceHostnameConfigurationOutput) Portals() GetServiceHostnameConfigurationPortalArrayOutput {
 	return o.ApplyT(func(v GetServiceHostnameConfiguration) []GetServiceHostnameConfigurationPortal { return v.Portals }).(GetServiceHostnameConfigurationPortalArrayOutput)
 }
 
-// One or more `proxy` blocks as documented below.
+// One or more `proxy` blocks as defined below.
 func (o GetServiceHostnameConfigurationOutput) Proxies() GetServiceHostnameConfigurationProxyArrayOutput {
 	return o.ApplyT(func(v GetServiceHostnameConfiguration) []GetServiceHostnameConfigurationProxy { return v.Proxies }).(GetServiceHostnameConfigurationProxyArrayOutput)
 }
 
-// One or more `scm` blocks as documented below.
+// One or more `scm` blocks as defined below.
 func (o GetServiceHostnameConfigurationOutput) Scms() GetServiceHostnameConfigurationScmArrayOutput {
 	return o.ApplyT(func(v GetServiceHostnameConfiguration) []GetServiceHostnameConfigurationScm { return v.Scms }).(GetServiceHostnameConfigurationScmArrayOutput)
 }
@@ -16217,7 +16009,6 @@ type GetServiceHostnameConfigurationDeveloperPortal struct {
 	HostName string `pulumi:"hostName"`
 	// The ID of the Key Vault Secret which contains the SSL Certificate.
 	KeyVaultCertificateId string `pulumi:"keyVaultCertificateId"`
-	KeyVaultId            string `pulumi:"keyVaultId"`
 	// Is Client Certificate Negotiation enabled?
 	NegotiateClientCertificate bool `pulumi:"negotiateClientCertificate"`
 }
@@ -16238,7 +16029,6 @@ type GetServiceHostnameConfigurationDeveloperPortalArgs struct {
 	HostName pulumi.StringInput `pulumi:"hostName"`
 	// The ID of the Key Vault Secret which contains the SSL Certificate.
 	KeyVaultCertificateId pulumi.StringInput `pulumi:"keyVaultCertificateId"`
-	KeyVaultId            pulumi.StringInput `pulumi:"keyVaultId"`
 	// Is Client Certificate Negotiation enabled?
 	NegotiateClientCertificate pulumi.BoolInput `pulumi:"negotiateClientCertificate"`
 }
@@ -16304,10 +16094,6 @@ func (o GetServiceHostnameConfigurationDeveloperPortalOutput) KeyVaultCertificat
 	return o.ApplyT(func(v GetServiceHostnameConfigurationDeveloperPortal) string { return v.KeyVaultCertificateId }).(pulumi.StringOutput)
 }
 
-func (o GetServiceHostnameConfigurationDeveloperPortalOutput) KeyVaultId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetServiceHostnameConfigurationDeveloperPortal) string { return v.KeyVaultId }).(pulumi.StringOutput)
-}
-
 // Is Client Certificate Negotiation enabled?
 func (o GetServiceHostnameConfigurationDeveloperPortalOutput) NegotiateClientCertificate() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceHostnameConfigurationDeveloperPortal) bool { return v.NegotiateClientCertificate }).(pulumi.BoolOutput)
@@ -16338,7 +16124,6 @@ type GetServiceHostnameConfigurationManagement struct {
 	HostName string `pulumi:"hostName"`
 	// The ID of the Key Vault Secret which contains the SSL Certificate.
 	KeyVaultCertificateId string `pulumi:"keyVaultCertificateId"`
-	KeyVaultId            string `pulumi:"keyVaultId"`
 	// Is Client Certificate Negotiation enabled?
 	NegotiateClientCertificate bool `pulumi:"negotiateClientCertificate"`
 }
@@ -16359,7 +16144,6 @@ type GetServiceHostnameConfigurationManagementArgs struct {
 	HostName pulumi.StringInput `pulumi:"hostName"`
 	// The ID of the Key Vault Secret which contains the SSL Certificate.
 	KeyVaultCertificateId pulumi.StringInput `pulumi:"keyVaultCertificateId"`
-	KeyVaultId            pulumi.StringInput `pulumi:"keyVaultId"`
 	// Is Client Certificate Negotiation enabled?
 	NegotiateClientCertificate pulumi.BoolInput `pulumi:"negotiateClientCertificate"`
 }
@@ -16425,10 +16209,6 @@ func (o GetServiceHostnameConfigurationManagementOutput) KeyVaultCertificateId()
 	return o.ApplyT(func(v GetServiceHostnameConfigurationManagement) string { return v.KeyVaultCertificateId }).(pulumi.StringOutput)
 }
 
-func (o GetServiceHostnameConfigurationManagementOutput) KeyVaultId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetServiceHostnameConfigurationManagement) string { return v.KeyVaultId }).(pulumi.StringOutput)
-}
-
 // Is Client Certificate Negotiation enabled?
 func (o GetServiceHostnameConfigurationManagementOutput) NegotiateClientCertificate() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceHostnameConfigurationManagement) bool { return v.NegotiateClientCertificate }).(pulumi.BoolOutput)
@@ -16459,7 +16239,6 @@ type GetServiceHostnameConfigurationPortal struct {
 	HostName string `pulumi:"hostName"`
 	// The ID of the Key Vault Secret which contains the SSL Certificate.
 	KeyVaultCertificateId string `pulumi:"keyVaultCertificateId"`
-	KeyVaultId            string `pulumi:"keyVaultId"`
 	// Is Client Certificate Negotiation enabled?
 	NegotiateClientCertificate bool `pulumi:"negotiateClientCertificate"`
 }
@@ -16480,7 +16259,6 @@ type GetServiceHostnameConfigurationPortalArgs struct {
 	HostName pulumi.StringInput `pulumi:"hostName"`
 	// The ID of the Key Vault Secret which contains the SSL Certificate.
 	KeyVaultCertificateId pulumi.StringInput `pulumi:"keyVaultCertificateId"`
-	KeyVaultId            pulumi.StringInput `pulumi:"keyVaultId"`
 	// Is Client Certificate Negotiation enabled?
 	NegotiateClientCertificate pulumi.BoolInput `pulumi:"negotiateClientCertificate"`
 }
@@ -16546,10 +16324,6 @@ func (o GetServiceHostnameConfigurationPortalOutput) KeyVaultCertificateId() pul
 	return o.ApplyT(func(v GetServiceHostnameConfigurationPortal) string { return v.KeyVaultCertificateId }).(pulumi.StringOutput)
 }
 
-func (o GetServiceHostnameConfigurationPortalOutput) KeyVaultId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetServiceHostnameConfigurationPortal) string { return v.KeyVaultId }).(pulumi.StringOutput)
-}
-
 // Is Client Certificate Negotiation enabled?
 func (o GetServiceHostnameConfigurationPortalOutput) NegotiateClientCertificate() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceHostnameConfigurationPortal) bool { return v.NegotiateClientCertificate }).(pulumi.BoolOutput)
@@ -16582,7 +16356,6 @@ type GetServiceHostnameConfigurationProxy struct {
 	HostName string `pulumi:"hostName"`
 	// The ID of the Key Vault Secret which contains the SSL Certificate.
 	KeyVaultCertificateId string `pulumi:"keyVaultCertificateId"`
-	KeyVaultId            string `pulumi:"keyVaultId"`
 	// Is Client Certificate Negotiation enabled?
 	NegotiateClientCertificate bool `pulumi:"negotiateClientCertificate"`
 }
@@ -16605,7 +16378,6 @@ type GetServiceHostnameConfigurationProxyArgs struct {
 	HostName pulumi.StringInput `pulumi:"hostName"`
 	// The ID of the Key Vault Secret which contains the SSL Certificate.
 	KeyVaultCertificateId pulumi.StringInput `pulumi:"keyVaultCertificateId"`
-	KeyVaultId            pulumi.StringInput `pulumi:"keyVaultId"`
 	// Is Client Certificate Negotiation enabled?
 	NegotiateClientCertificate pulumi.BoolInput `pulumi:"negotiateClientCertificate"`
 }
@@ -16676,10 +16448,6 @@ func (o GetServiceHostnameConfigurationProxyOutput) KeyVaultCertificateId() pulu
 	return o.ApplyT(func(v GetServiceHostnameConfigurationProxy) string { return v.KeyVaultCertificateId }).(pulumi.StringOutput)
 }
 
-func (o GetServiceHostnameConfigurationProxyOutput) KeyVaultId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetServiceHostnameConfigurationProxy) string { return v.KeyVaultId }).(pulumi.StringOutput)
-}
-
 // Is Client Certificate Negotiation enabled?
 func (o GetServiceHostnameConfigurationProxyOutput) NegotiateClientCertificate() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceHostnameConfigurationProxy) bool { return v.NegotiateClientCertificate }).(pulumi.BoolOutput)
@@ -16710,7 +16478,6 @@ type GetServiceHostnameConfigurationScm struct {
 	HostName string `pulumi:"hostName"`
 	// The ID of the Key Vault Secret which contains the SSL Certificate.
 	KeyVaultCertificateId string `pulumi:"keyVaultCertificateId"`
-	KeyVaultId            string `pulumi:"keyVaultId"`
 	// Is Client Certificate Negotiation enabled?
 	NegotiateClientCertificate bool `pulumi:"negotiateClientCertificate"`
 }
@@ -16731,7 +16498,6 @@ type GetServiceHostnameConfigurationScmArgs struct {
 	HostName pulumi.StringInput `pulumi:"hostName"`
 	// The ID of the Key Vault Secret which contains the SSL Certificate.
 	KeyVaultCertificateId pulumi.StringInput `pulumi:"keyVaultCertificateId"`
-	KeyVaultId            pulumi.StringInput `pulumi:"keyVaultId"`
 	// Is Client Certificate Negotiation enabled?
 	NegotiateClientCertificate pulumi.BoolInput `pulumi:"negotiateClientCertificate"`
 }
@@ -16795,10 +16561,6 @@ func (o GetServiceHostnameConfigurationScmOutput) HostName() pulumi.StringOutput
 // The ID of the Key Vault Secret which contains the SSL Certificate.
 func (o GetServiceHostnameConfigurationScmOutput) KeyVaultCertificateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceHostnameConfigurationScm) string { return v.KeyVaultCertificateId }).(pulumi.StringOutput)
-}
-
-func (o GetServiceHostnameConfigurationScmOutput) KeyVaultId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetServiceHostnameConfigurationScm) string { return v.KeyVaultId }).(pulumi.StringOutput)
 }
 
 // Is Client Certificate Negotiation enabled?

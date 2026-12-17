@@ -19,6 +19,7 @@ namespace Pulumi.Azure.AppService
     /// using System.Linq;
     /// using Pulumi;
     /// using Azure = Pulumi.Azure;
+    /// using Azurerm = Pulumi.Azurerm;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
@@ -85,7 +86,7 @@ namespace Pulumi.Azure.AppService
     ///         AppServicePlanId = examplePlan.Id,
     ///     });
     /// 
-    ///     var example_staging = new Azure.AppService.Slot("example-staging", new()
+    ///     var example_staging = new Azurerm.AppServiceSlot("example-staging", new()
     ///     {
     ///         Name = "staging",
     ///         AppServiceName = exampleAppService.Name,

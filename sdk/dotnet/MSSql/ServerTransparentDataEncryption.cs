@@ -183,7 +183,7 @@ namespace Pulumi.Azure.MSSql
     /// &lt;!-- This section is generated, changes will be overwritten --&gt;
     /// This resource uses the following Azure API Providers:
     /// 
-    /// * `Microsoft.Sql` - 2023-08-01-preview
+    /// * `Microsoft.Sql` - 2025-01-01
     /// 
     /// ## Import
     /// 
@@ -213,10 +213,6 @@ namespace Pulumi.Azure.MSSql
         /// </summary>
         [Output("keyVaultKeyId")]
         public Output<string?> KeyVaultKeyId { get; private set; } = null!;
-
-        [Output("managedHsmKeyId")]
-        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
-        public Output<string?> ManagedHsmKeyId { get; private set; } = null!;
 
         /// <summary>
         /// Specifies the name of the MS SQL Server. Changing this forces a new resource to be created.
@@ -286,10 +282,6 @@ namespace Pulumi.Azure.MSSql
         [Input("keyVaultKeyId")]
         public Input<string>? KeyVaultKeyId { get; set; }
 
-        [Input("managedHsmKeyId")]
-        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
-        public Input<string>? ManagedHsmKeyId { get; set; }
-
         /// <summary>
         /// Specifies the name of the MS SQL Server. Changing this forces a new resource to be created.
         /// </summary>
@@ -319,10 +311,6 @@ namespace Pulumi.Azure.MSSql
         /// </summary>
         [Input("keyVaultKeyId")]
         public Input<string>? KeyVaultKeyId { get; set; }
-
-        [Input("managedHsmKeyId")]
-        [Obsolete(@"`ManagedHsmKeyId` has been deprecated in favour of `KeyVaultKeyId` and will be removed in v5.0 of the AzureRM provider")]
-        public Input<string>? ManagedHsmKeyId { get; set; }
 
         /// <summary>
         /// Specifies the name of the MS SQL Server. Changing this forces a new resource to be created.

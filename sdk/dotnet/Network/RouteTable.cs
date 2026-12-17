@@ -59,7 +59,7 @@ namespace Pulumi.Azure.Network
     /// &lt;!-- This section is generated, changes will be overwritten --&gt;
     /// This resource uses the following Azure API Providers:
     /// 
-    /// * `Microsoft.Network` - 2025-01-01
+    /// * `Microsoft.Network` - 2025-07-01
     /// 
     /// ## Import
     /// 
@@ -97,7 +97,7 @@ namespace Pulumi.Azure.Network
         public Output<string> ResourceGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// A list of objects representing routes. Each object accepts the arguments documented below.
+        /// List of `Route` objects representing routes as defined below. Each object accepts the arguments defined below.
         /// 
         /// &gt; **NOTE** Since `Route` can be configured both inline and via the separate `azure.network.Route` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
         /// </summary>
@@ -190,7 +190,7 @@ namespace Pulumi.Azure.Network
         private InputList<Inputs.RouteTableRouteArgs>? _routes;
 
         /// <summary>
-        /// A list of objects representing routes. Each object accepts the arguments documented below.
+        /// List of `Route` objects representing routes as defined below. Each object accepts the arguments defined below.
         /// 
         /// &gt; **NOTE** Since `Route` can be configured both inline and via the separate `azure.network.Route` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
         /// </summary>
@@ -248,7 +248,7 @@ namespace Pulumi.Azure.Network
         private InputList<Inputs.RouteTableRouteGetArgs>? _routes;
 
         /// <summary>
-        /// A list of objects representing routes. Each object accepts the arguments documented below.
+        /// List of `Route` objects representing routes as defined below. Each object accepts the arguments defined below.
         /// 
         /// &gt; **NOTE** Since `Route` can be configured both inline and via the separate `azure.network.Route` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
         /// </summary>

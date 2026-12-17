@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,8 +21,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/dataprotection"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/dataprotection"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -69,13 +69,13 @@ import (
 type BackupVault struct {
 	pulumi.CustomResourceState
 
+	// Whether to enable Azure Monitor alerts for all job failures.
+	AlertsForAllJobFailuresEnabled pulumi.BoolOutput `pulumi:"alertsForAllJobFailuresEnabled"`
 	// Whether to enable cross-region restore for the Backup Vault.
 	//
 	// > **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
 	CrossRegionRestoreEnabled pulumi.BoolPtrOutput `pulumi:"crossRegionRestoreEnabled"`
-	// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-	//
-	// > **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+	// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
 	DatastoreType pulumi.StringOutput `pulumi:"datastoreType"`
 	// An `identity` block as defined below.
 	Identity BackupVaultIdentityPtrOutput `pulumi:"identity"`
@@ -140,13 +140,13 @@ func GetBackupVault(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering BackupVault resources.
 type backupVaultState struct {
+	// Whether to enable Azure Monitor alerts for all job failures.
+	AlertsForAllJobFailuresEnabled *bool `pulumi:"alertsForAllJobFailuresEnabled"`
 	// Whether to enable cross-region restore for the Backup Vault.
 	//
 	// > **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
 	CrossRegionRestoreEnabled *bool `pulumi:"crossRegionRestoreEnabled"`
-	// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-	//
-	// > **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+	// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
 	DatastoreType *string `pulumi:"datastoreType"`
 	// An `identity` block as defined below.
 	Identity *BackupVaultIdentity `pulumi:"identity"`
@@ -173,13 +173,13 @@ type backupVaultState struct {
 }
 
 type BackupVaultState struct {
+	// Whether to enable Azure Monitor alerts for all job failures.
+	AlertsForAllJobFailuresEnabled pulumi.BoolPtrInput
 	// Whether to enable cross-region restore for the Backup Vault.
 	//
 	// > **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
 	CrossRegionRestoreEnabled pulumi.BoolPtrInput
-	// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-	//
-	// > **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+	// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
 	DatastoreType pulumi.StringPtrInput
 	// An `identity` block as defined below.
 	Identity BackupVaultIdentityPtrInput
@@ -216,13 +216,13 @@ func BackupVaultExists(ctx *pulumi.Context,
 }
 
 type backupVaultArgs struct {
+	// Whether to enable Azure Monitor alerts for all job failures.
+	AlertsForAllJobFailuresEnabled *bool `pulumi:"alertsForAllJobFailuresEnabled"`
 	// Whether to enable cross-region restore for the Backup Vault.
 	//
 	// > **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
 	CrossRegionRestoreEnabled *bool `pulumi:"crossRegionRestoreEnabled"`
-	// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-	//
-	// > **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+	// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
 	DatastoreType string `pulumi:"datastoreType"`
 	// An `identity` block as defined below.
 	Identity *BackupVaultIdentity `pulumi:"identity"`
@@ -250,13 +250,13 @@ type backupVaultArgs struct {
 
 // The set of arguments for constructing a BackupVault resource.
 type BackupVaultArgs struct {
+	// Whether to enable Azure Monitor alerts for all job failures.
+	AlertsForAllJobFailuresEnabled pulumi.BoolPtrInput
 	// Whether to enable cross-region restore for the Backup Vault.
 	//
 	// > **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
 	CrossRegionRestoreEnabled pulumi.BoolPtrInput
-	// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-	//
-	// > **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+	// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
 	DatastoreType pulumi.StringInput
 	// An `identity` block as defined below.
 	Identity BackupVaultIdentityPtrInput
@@ -369,6 +369,11 @@ func (o BackupVaultOutput) ToBackupVaultOutputWithContext(ctx context.Context) B
 	return o
 }
 
+// Whether to enable Azure Monitor alerts for all job failures.
+func (o BackupVaultOutput) AlertsForAllJobFailuresEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *BackupVault) pulumi.BoolOutput { return v.AlertsForAllJobFailuresEnabled }).(pulumi.BoolOutput)
+}
+
 // Whether to enable cross-region restore for the Backup Vault.
 //
 // > **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
@@ -376,9 +381,7 @@ func (o BackupVaultOutput) CrossRegionRestoreEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *BackupVault) pulumi.BoolPtrOutput { return v.CrossRegionRestoreEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-//
-// > **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+// Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
 func (o BackupVaultOutput) DatastoreType() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupVault) pulumi.StringOutput { return v.DatastoreType }).(pulumi.StringOutput)
 }

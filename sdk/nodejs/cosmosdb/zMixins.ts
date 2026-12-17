@@ -139,7 +139,7 @@ export interface CosmosDBFunctionArgs extends GetCosmosDBFunctionArgs {
     account: Account;
 }
 
-export interface CosmosChangeFeedSubscriptionArgs extends GetCosmosDBFunctionArgs, appservice.CallbackFunctionAppArgs<CosmosChangeFeedContext, any[], appservice.FunctionDefaultResponse> {
+export interface CosmosChangeFeedSubscriptionArgs<OS extends appservice.FunctionAppOS | undefined = undefined> extends GetCosmosDBFunctionArgs, appservice.CallbackFunctionAppArgs<CosmosChangeFeedContext, any[], appservice.FunctionDefaultResponse, OS> {
     /**
      * The name of the resource group in which to create the event subscription. [resourceGroup] takes precedence over [resourceGroupName].
      * If none of the two is supplied, the resource group of the Cosmos DB Account will be used.
@@ -155,8 +155,8 @@ declare module "./account" {
          * A dedicated Function App is created behind the scenes with a single Azure Function in it. Use [getChangeFeedFunction] if you
          * want to compose multiple Functions into the same App manually.
          */
-        onChange(
-            name: string, args: CosmosChangeFeedSubscriptionArgs, opts?: pulumi.ComponentResourceOptions): CosmosChangeFeedSubscription;
+        onChange<OS extends appservice.FunctionAppOS | undefined = undefined>(
+            name: string, args: CosmosChangeFeedSubscriptionArgs<OS>, opts?: pulumi.ComponentResourceOptions): CosmosChangeFeedSubscription<OS>;
 
         /**
          * Creates a new Function triggered by messages in the given queue using the callback provided.
@@ -176,12 +176,12 @@ Account.prototype.getChangeFeedFunction = function(this: Account, name, args) {
     return new CosmosDBFunction(name, { ...args, account: this });
 }
 
-export class CosmosChangeFeedSubscription extends appservice.EventSubscription<CosmosChangeFeedContext, any[], appservice.FunctionDefaultResponse> {
+export class CosmosChangeFeedSubscription<OS extends appservice.FunctionAppOS | undefined = undefined> extends appservice.EventSubscription<CosmosChangeFeedContext, any[], appservice.FunctionDefaultResponse, OS> {
     readonly account: Account;
 
     constructor(
         name: string, account: Account,
-        args: CosmosChangeFeedSubscriptionArgs, opts: pulumi.ComponentResourceOptions = {}) {
+        args: CosmosChangeFeedSubscriptionArgs<OS>, opts: pulumi.ComponentResourceOptions = {}) {
         const resourceGroupName = appservice.getResourceGroupName(args, account.resourceGroupName);
 
         super("azure:eventhub:CosmosChangeFeedSubscription",

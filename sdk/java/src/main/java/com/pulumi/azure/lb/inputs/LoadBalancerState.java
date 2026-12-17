@@ -34,7 +34,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * One or more `frontendIpConfiguration` blocks as documented below.
+     * One or more `frontendIpConfiguration` blocks as defined below.
      * 
      * &gt; **Note:** Azure Load Balancer does not allow the complete removal of all previously attached frontend configurations. If you have previously applied with one or more `frontendIpConfiguration` arguments, the removal of them all will result in a replacement  (destroy/create) of the Load Balancer.
      * 
@@ -43,7 +43,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<LoadBalancerFrontendIpConfigurationArgs>> frontendIpConfigurations;
 
     /**
-     * @return One or more `frontendIpConfiguration` blocks as documented below.
+     * @return One or more `frontendIpConfiguration` blocks as defined below.
      * 
      * &gt; **Note:** Azure Load Balancer does not allow the complete removal of all previously attached frontend configurations. If you have previously applied with one or more `frontendIpConfiguration` arguments, the removal of them all will result in a replacement  (destroy/create) of the Load Balancer.
      * 
@@ -113,21 +113,6 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of a Public IP Address which is associated with this Load Balancer.
-     * 
-     */
-    @Import(name="publicIpAddressId")
-    private @Nullable Output<String> publicIpAddressId;
-
-    /**
-     * @return The ID of a Public IP Address which is associated with this Load Balancer.
-     * 
-     */
-    public Optional<Output<String>> publicIpAddressId() {
-        return Optional.ofNullable(this.publicIpAddressId);
-    }
-
-    /**
      * The name of the Resource Group in which to create the Load Balancer. Changing this forces a new resource to be created.
      * 
      */
@@ -177,21 +162,6 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the Subnet which is associated with the IP Configuration.
-     * 
-     */
-    @Import(name="subnetId")
-    private @Nullable Output<String> subnetId;
-
-    /**
-     * @return The ID of the Subnet which is associated with the IP Configuration.
-     * 
-     */
-    public Optional<Output<String>> subnetId() {
-        return Optional.ofNullable(this.subnetId);
-    }
-
-    /**
      * A mapping of tags to assign to the resource.
      * 
      */
@@ -215,11 +185,9 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         this.name = $.name;
         this.privateIpAddress = $.privateIpAddress;
         this.privateIpAddresses = $.privateIpAddresses;
-        this.publicIpAddressId = $.publicIpAddressId;
         this.resourceGroupName = $.resourceGroupName;
         this.sku = $.sku;
         this.skuTier = $.skuTier;
-        this.subnetId = $.subnetId;
         this.tags = $.tags;
     }
 
@@ -263,7 +231,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param frontendIpConfigurations One or more `frontendIpConfiguration` blocks as documented below.
+         * @param frontendIpConfigurations One or more `frontendIpConfiguration` blocks as defined below.
          * 
          * &gt; **Note:** Azure Load Balancer does not allow the complete removal of all previously attached frontend configurations. If you have previously applied with one or more `frontendIpConfiguration` arguments, the removal of them all will result in a replacement  (destroy/create) of the Load Balancer.
          * 
@@ -276,7 +244,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param frontendIpConfigurations One or more `frontendIpConfiguration` blocks as documented below.
+         * @param frontendIpConfigurations One or more `frontendIpConfiguration` blocks as defined below.
          * 
          * &gt; **Note:** Azure Load Balancer does not allow the complete removal of all previously attached frontend configurations. If you have previously applied with one or more `frontendIpConfiguration` arguments, the removal of them all will result in a replacement  (destroy/create) of the Load Balancer.
          * 
@@ -288,7 +256,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param frontendIpConfigurations One or more `frontendIpConfiguration` blocks as documented below.
+         * @param frontendIpConfigurations One or more `frontendIpConfiguration` blocks as defined below.
          * 
          * &gt; **Note:** Azure Load Balancer does not allow the complete removal of all previously attached frontend configurations. If you have previously applied with one or more `frontendIpConfiguration` arguments, the removal of them all will result in a replacement  (destroy/create) of the Load Balancer.
          * 
@@ -394,27 +362,6 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicIpAddressId The ID of a Public IP Address which is associated with this Load Balancer.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder publicIpAddressId(@Nullable Output<String> publicIpAddressId) {
-            $.publicIpAddressId = publicIpAddressId;
-            return this;
-        }
-
-        /**
-         * @param publicIpAddressId The ID of a Public IP Address which is associated with this Load Balancer.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder publicIpAddressId(String publicIpAddressId) {
-            return publicIpAddressId(Output.of(publicIpAddressId));
-        }
-
-        /**
          * @param resourceGroupName The name of the Resource Group in which to create the Load Balancer. Changing this forces a new resource to be created.
          * 
          * @return builder
@@ -479,27 +426,6 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder skuTier(String skuTier) {
             return skuTier(Output.of(skuTier));
-        }
-
-        /**
-         * @param subnetId The ID of the Subnet which is associated with the IP Configuration.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder subnetId(@Nullable Output<String> subnetId) {
-            $.subnetId = subnetId;
-            return this;
-        }
-
-        /**
-         * @param subnetId The ID of the Subnet which is associated with the IP Configuration.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder subnetId(String subnetId) {
-            return subnetId(Output.of(subnetId));
         }
 
         /**

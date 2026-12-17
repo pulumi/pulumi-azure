@@ -34,7 +34,7 @@ public final class LinuxWebAppSiteConfigApplicationStack {
      */
     private @Nullable String dockerRegistryUsername;
     /**
-     * @return The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0`and `10.0`.
+     * @return The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
      * 
      */
     private @Nullable String dotnetVersion;
@@ -65,14 +65,14 @@ public final class LinuxWebAppSiteConfigApplicationStack {
      */
     private @Nullable String javaVersion;
     /**
-     * @return The version of Node to run. Possible values include `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts` and `24-lts`. This property conflicts with `javaVersion`.
+     * @return The version of Node to run. Possible values include `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts`, `24-lts` and `26`. This property conflicts with `javaVersion`.
      * 
      * &gt; **Note:** 10.x versions have been/are being deprecated so may cease to work for new resources in the future and may be removed from the provider.
      * 
      */
     private @Nullable String nodeVersion;
     /**
-     * @return The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3` and `8.4`.
+     * @return The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3`, `8.4` and `8.5`.
      * 
      * &gt; **Note:** version `7.4` is deprecated and will be removed from the provider in a future version.
      * 
@@ -83,14 +83,6 @@ public final class LinuxWebAppSiteConfigApplicationStack {
      * 
      */
     private @Nullable String pythonVersion;
-    /**
-     * @return The version of Ruby to run. Possible values include `2.6` and `2.7`.
-     * 
-     * @deprecated `site_config.application_stack.ruby_version` has been deprecated and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    private @Nullable String rubyVersion;
 
     private LinuxWebAppSiteConfigApplicationStack() {}
     /**
@@ -124,7 +116,7 @@ public final class LinuxWebAppSiteConfigApplicationStack {
         return Optional.ofNullable(this.dockerRegistryUsername);
     }
     /**
-     * @return The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0`and `10.0`.
+     * @return The version of .NET to use. Possible values include `3.1`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
      * 
      */
     public Optional<String> dotnetVersion() {
@@ -165,7 +157,7 @@ public final class LinuxWebAppSiteConfigApplicationStack {
         return Optional.ofNullable(this.javaVersion);
     }
     /**
-     * @return The version of Node to run. Possible values include `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts` and `24-lts`. This property conflicts with `javaVersion`.
+     * @return The version of Node to run. Possible values include `12-lts`, `14-lts`, `16-lts`, `18-lts`, `20-lts`, `22-lts`, `24-lts` and `26`. This property conflicts with `javaVersion`.
      * 
      * &gt; **Note:** 10.x versions have been/are being deprecated so may cease to work for new resources in the future and may be removed from the provider.
      * 
@@ -174,7 +166,7 @@ public final class LinuxWebAppSiteConfigApplicationStack {
         return Optional.ofNullable(this.nodeVersion);
     }
     /**
-     * @return The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3` and `8.4`.
+     * @return The version of PHP to run. Possible values are `7.4`, `8.0`, `8.1`, `8.2`, `8.3`, `8.4` and `8.5`.
      * 
      * &gt; **Note:** version `7.4` is deprecated and will be removed from the provider in a future version.
      * 
@@ -188,16 +180,6 @@ public final class LinuxWebAppSiteConfigApplicationStack {
      */
     public Optional<String> pythonVersion() {
         return Optional.ofNullable(this.pythonVersion);
-    }
-    /**
-     * @return The version of Ruby to run. Possible values include `2.6` and `2.7`.
-     * 
-     * @deprecated `site_config.application_stack.ruby_version` has been deprecated and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    public Optional<String> rubyVersion() {
-        return Optional.ofNullable(this.rubyVersion);
     }
 
     public static Builder builder() {
@@ -221,7 +203,6 @@ public final class LinuxWebAppSiteConfigApplicationStack {
         private @Nullable String nodeVersion;
         private @Nullable String phpVersion;
         private @Nullable String pythonVersion;
-        private @Nullable String rubyVersion;
         public Builder() {}
         public Builder(LinuxWebAppSiteConfigApplicationStack defaults) {
     	      Objects.requireNonNull(defaults);
@@ -237,7 +218,6 @@ public final class LinuxWebAppSiteConfigApplicationStack {
     	      this.nodeVersion = defaults.nodeVersion;
     	      this.phpVersion = defaults.phpVersion;
     	      this.pythonVersion = defaults.pythonVersion;
-    	      this.rubyVersion = defaults.rubyVersion;
         }
 
         @CustomType.Setter
@@ -312,12 +292,6 @@ public final class LinuxWebAppSiteConfigApplicationStack {
             this.pythonVersion = pythonVersion;
             return this;
         }
-        @CustomType.Setter
-        public Builder rubyVersion(@Nullable String rubyVersion) {
-
-            this.rubyVersion = rubyVersion;
-            return this;
-        }
         public LinuxWebAppSiteConfigApplicationStack build() {
             final var _resultValue = new LinuxWebAppSiteConfigApplicationStack();
             _resultValue.dockerImageName = dockerImageName;
@@ -332,7 +306,6 @@ public final class LinuxWebAppSiteConfigApplicationStack {
             _resultValue.nodeVersion = nodeVersion;
             _resultValue.phpVersion = phpVersion;
             _resultValue.pythonVersion = pythonVersion;
-            _resultValue.rubyVersion = rubyVersion;
             return _resultValue;
         }
     }

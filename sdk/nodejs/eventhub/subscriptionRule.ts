@@ -96,7 +96,7 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This resource uses the following Azure API Providers:
  *
- * * `Microsoft.ServiceBus` - 2024-01-01
+ * * `Microsoft.ServiceBus` - 2026-01-01
  *
  * ## Import
  *
@@ -153,7 +153,7 @@ export class SubscriptionRule extends pulumi.CustomResource {
      */
     declare public readonly action: pulumi.Output<string | undefined>;
     /**
-     * A `correlationFilter` block as documented below to be evaluated against a BrokeredMessage. Required when `filterType` is set to `CorrelationFilter`.
+     * A `correlationFilter` block as defined below to be evaluated against a BrokeredMessage. Required when `filterType` is set to `CorrelationFilter`.
      */
     declare public readonly correlationFilter: pulumi.Output<outputs.eventhub.SubscriptionRuleCorrelationFilter | undefined>;
     /**
@@ -227,7 +227,7 @@ export interface SubscriptionRuleState {
      */
     action?: pulumi.Input<string | undefined>;
     /**
-     * A `correlationFilter` block as documented below to be evaluated against a BrokeredMessage. Required when `filterType` is set to `CorrelationFilter`.
+     * A `correlationFilter` block as defined below to be evaluated against a BrokeredMessage. Required when `filterType` is set to `CorrelationFilter`.
      */
     correlationFilter?: pulumi.Input<inputs.eventhub.SubscriptionRuleCorrelationFilter | undefined>;
     /**
@@ -258,7 +258,7 @@ export interface SubscriptionRuleArgs {
      */
     action?: pulumi.Input<string | undefined>;
     /**
-     * A `correlationFilter` block as documented below to be evaluated against a BrokeredMessage. Required when `filterType` is set to `CorrelationFilter`.
+     * A `correlationFilter` block as defined below to be evaluated against a BrokeredMessage. Required when `filterType` is set to `CorrelationFilter`.
      */
     correlationFilter?: pulumi.Input<inputs.eventhub.SubscriptionRuleCorrelationFilter | undefined>;
     /**

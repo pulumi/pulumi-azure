@@ -129,6 +129,8 @@ __all__ = [
     'KubernetesClusterDefaultNodePoolNodeNetworkProfileArgsDict',
     'KubernetesClusterDefaultNodePoolNodeNetworkProfileAllowedHostPortArgs',
     'KubernetesClusterDefaultNodePoolNodeNetworkProfileAllowedHostPortArgsDict',
+    'KubernetesClusterDefaultNodePoolSecurityArgs',
+    'KubernetesClusterDefaultNodePoolSecurityArgsDict',
     'KubernetesClusterDefaultNodePoolUpgradeSettingsArgs',
     'KubernetesClusterDefaultNodePoolUpgradeSettingsArgsDict',
     'KubernetesClusterExtensionAksAssignedIdentityArgs',
@@ -195,6 +197,8 @@ __all__ = [
     'KubernetesClusterNodePoolNodeNetworkProfileArgsDict',
     'KubernetesClusterNodePoolNodeNetworkProfileAllowedHostPortArgs',
     'KubernetesClusterNodePoolNodeNetworkProfileAllowedHostPortArgsDict',
+    'KubernetesClusterNodePoolSecurityArgs',
+    'KubernetesClusterNodePoolSecurityArgsDict',
     'KubernetesClusterNodePoolUpgradeSettingsArgs',
     'KubernetesClusterNodePoolUpgradeSettingsArgsDict',
     'KubernetesClusterNodePoolWindowsProfileArgs',
@@ -774,7 +778,7 @@ class AutomaticClusterServiceMeshCertificateAuthorityArgsDict(TypedDict):
     """
     The intermediate certificate private key object name in Azure Key Vault.
 
-    > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+    > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
     """
     key_vault_id: pulumi.Input[_builtins.str]
     """
@@ -798,7 +802,7 @@ class AutomaticClusterServiceMeshCertificateAuthorityArgs:
         :param pulumi.Input[_builtins.str] certificate_object_name: The intermediate certificate object name in Azure Key Vault.
         :param pulumi.Input[_builtins.str] key_object_name: The intermediate certificate private key object name in Azure Key Vault.
                
-               > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+               > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
         :param pulumi.Input[_builtins.str] key_vault_id: The resource ID of the Key Vault.
         :param pulumi.Input[_builtins.str] root_certificate_object_name: The root certificate object name in Azure Key Vault.
         """
@@ -838,7 +842,7 @@ class AutomaticClusterServiceMeshCertificateAuthorityArgs:
         """
         The intermediate certificate private key object name in Azure Key Vault.
 
-        > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+        > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
         """
         return pulumi.get(self, "key_object_name")
 
@@ -5369,7 +5373,7 @@ class KubernetesClusterDefaultNodePoolArgsDict(TypedDict):
     """
     node_network_profile: NotRequired[pulumi.Input[Optional['KubernetesClusterDefaultNodePoolNodeNetworkProfileArgsDict']]]
     """
-    A `node_network_profile` block as documented below.
+    A `node_network_profile` block as defined below.
     """
     node_public_ip_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -5385,7 +5389,7 @@ class KubernetesClusterDefaultNodePoolArgsDict(TypedDict):
     """
     orchestrator_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetes_version`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/en-us/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
+    Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetes_version`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
 
     > **Note:** This version must be supported by the Kubernetes Cluster - as such the version of Kubernetes used on the Cluster/Control Plane may need to be upgraded first.
     """
@@ -5399,7 +5403,7 @@ class KubernetesClusterDefaultNodePoolArgsDict(TypedDict):
     """
     os_sku: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019` and `Windows2022`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporary_name_for_rotation` must be specified when attempting a change.
+    Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019`, `Windows2022` and `Windows2025`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporary_name_for_rotation` must be specified when attempting a change.
 
     > **Note:** `Windows2019` is deprecated and not supported for Kubernetes version ≥1.33.
     """
@@ -5414,6 +5418,12 @@ class KubernetesClusterDefaultNodePoolArgsDict(TypedDict):
     scale_down_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies the autoscaling behaviour of the Kubernetes Cluster. Allowed values are `Delete` and `Deallocate`. Defaults to `Delete`.
+    """
+    security: NotRequired[pulumi.Input[Optional['KubernetesClusterDefaultNodePoolSecurityArgsDict']]]
+    """
+    A `security` block as documented below.
+
+    > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
     """
     snapshot_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5433,7 +5443,7 @@ class KubernetesClusterDefaultNodePoolArgsDict(TypedDict):
     """
     The type of Node Pool which should be created. Possible values are `VirtualMachineScaleSets`. Defaults to `VirtualMachineScaleSets`. Changing this forces a new resource to be created.
 
-    > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools#limitations).
+    > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/azure/aks/use-multiple-node-pools#limitations).
     """
     ultra_ssd_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -5441,7 +5451,7 @@ class KubernetesClusterDefaultNodePoolArgsDict(TypedDict):
     """
     upgrade_settings: NotRequired[pulumi.Input[Optional['KubernetesClusterDefaultNodePoolUpgradeSettingsArgsDict']]]
     """
-    A `upgrade_settings` block as documented below.
+    A `upgrade_settings` block as defined below.
     """
     vm_size: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5496,6 +5506,7 @@ class KubernetesClusterDefaultNodePoolArgs:
                  pod_subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  proximity_placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  scale_down_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 security: pulumi.Input[Optional['KubernetesClusterDefaultNodePoolSecurityArgs']] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  temporary_name_for_rotation: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5526,21 +5537,24 @@ class KubernetesClusterDefaultNodePoolArgs:
         :param pulumi.Input['KubernetesClusterDefaultNodePoolLinuxOsConfigArgs'] linux_os_config: A `linux_os_config` block as defined below. `temporary_name_for_rotation` must be specified when changing this block.
         :param pulumi.Input[_builtins.int] max_pods: The maximum number of pods that can run on each agent. `temporary_name_for_rotation` must be specified when changing this property.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] node_labels: A map of Kubernetes labels which should be applied to nodes in the Default Node Pool.
-        :param pulumi.Input['KubernetesClusterDefaultNodePoolNodeNetworkProfileArgs'] node_network_profile: A `node_network_profile` block as documented below.
+        :param pulumi.Input['KubernetesClusterDefaultNodePoolNodeNetworkProfileArgs'] node_network_profile: A `node_network_profile` block as defined below.
         :param pulumi.Input[_builtins.bool] node_public_ip_enabled: Should nodes in this Node Pool have a Public IP Address? `temporary_name_for_rotation` must be specified when changing this property.
         :param pulumi.Input[_builtins.str] node_public_ip_prefix_id: Resource ID for the Public IP Addresses Prefix for the nodes in this Node Pool. `node_public_ip_enabled` should be `true`. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.bool] only_critical_addons_enabled: Enabling this option will taint default node pool with `CriticalAddonsOnly=true:NoSchedule` taint. `temporary_name_for_rotation` must be specified when changing this property.
-        :param pulumi.Input[_builtins.str] orchestrator_version: Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetes_version`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/en-us/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
+        :param pulumi.Input[_builtins.str] orchestrator_version: Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetes_version`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
                
                > **Note:** This version must be supported by the Kubernetes Cluster - as such the version of Kubernetes used on the Cluster/Control Plane may need to be upgraded first.
         :param pulumi.Input[_builtins.int] os_disk_size_gb: The size of the OS Disk which should be used for each agent in the Node Pool. `temporary_name_for_rotation` must be specified when attempting a change.
         :param pulumi.Input[_builtins.str] os_disk_type: The type of disk which should be used for the Operating System. Possible values are `Ephemeral` and `Managed`. Defaults to `Managed`. `temporary_name_for_rotation` must be specified when attempting a change.
-        :param pulumi.Input[_builtins.str] os_sku: Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019` and `Windows2022`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporary_name_for_rotation` must be specified when attempting a change.
+        :param pulumi.Input[_builtins.str] os_sku: Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019`, `Windows2022` and `Windows2025`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporary_name_for_rotation` must be specified when attempting a change.
                
                > **Note:** `Windows2019` is deprecated and not supported for Kubernetes version ≥1.33.
         :param pulumi.Input[_builtins.str] pod_subnet_id: The ID of the Subnet where the pods in the default Node Pool should exist.
         :param pulumi.Input[_builtins.str] proximity_placement_group_id: The ID of the Proximity Placement Group. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] scale_down_mode: Specifies the autoscaling behaviour of the Kubernetes Cluster. Allowed values are `Delete` and `Deallocate`. Defaults to `Delete`.
+        :param pulumi.Input['KubernetesClusterDefaultNodePoolSecurityArgs'] security: A `security` block as documented below.
+               
+               > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the Snapshot which should be used to create this default Node Pool. `temporary_name_for_rotation` must be specified when changing this property.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the Node Pool.
                
@@ -5548,9 +5562,9 @@ class KubernetesClusterDefaultNodePoolArgs:
         :param pulumi.Input[_builtins.str] temporary_name_for_rotation: Specifies the name of the temporary node pool used to cycle the default node pool for VM resizing.
         :param pulumi.Input[_builtins.str] type: The type of Node Pool which should be created. Possible values are `VirtualMachineScaleSets`. Defaults to `VirtualMachineScaleSets`. Changing this forces a new resource to be created.
                
-               > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools#limitations).
+               > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/azure/aks/use-multiple-node-pools#limitations).
         :param pulumi.Input[_builtins.bool] ultra_ssd_enabled: Used to specify whether the UltraSSD is enabled in the Default Node Pool. Defaults to `false`. See [the documentation](https://docs.microsoft.com/azure/aks/use-ultra-disks) for more information. `temporary_name_for_rotation` must be specified when attempting a change.
-        :param pulumi.Input['KubernetesClusterDefaultNodePoolUpgradeSettingsArgs'] upgrade_settings: A `upgrade_settings` block as documented below.
+        :param pulumi.Input['KubernetesClusterDefaultNodePoolUpgradeSettingsArgs'] upgrade_settings: A `upgrade_settings` block as defined below.
         :param pulumi.Input[_builtins.str] vm_size: The size of the Virtual Machine, such as `Standard_DS2_v2`. `temporary_name_for_rotation` must be specified when attempting a resize.
         :param pulumi.Input[_builtins.str] vnet_subnet_id: The ID of a Subnet where the Kubernetes Node Pool should exist.
                
@@ -5615,6 +5629,8 @@ class KubernetesClusterDefaultNodePoolArgs:
             pulumi.set(__self__, "proximity_placement_group_id", proximity_placement_group_id)
         if scale_down_mode is not None:
             pulumi.set(__self__, "scale_down_mode", scale_down_mode)
+        if security is not None:
+            pulumi.set(__self__, "security", security)
         if snapshot_id is not None:
             pulumi.set(__self__, "snapshot_id", snapshot_id)
         if tags is not None:
@@ -5829,7 +5845,7 @@ class KubernetesClusterDefaultNodePoolArgs:
     @pulumi.getter(name="nodeNetworkProfile")
     def node_network_profile(self) -> pulumi.Input[Optional['KubernetesClusterDefaultNodePoolNodeNetworkProfileArgs']]:
         """
-        A `node_network_profile` block as documented below.
+        A `node_network_profile` block as defined below.
         """
         return pulumi.get(self, "node_network_profile")
 
@@ -5877,7 +5893,7 @@ class KubernetesClusterDefaultNodePoolArgs:
     @pulumi.getter(name="orchestratorVersion")
     def orchestrator_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetes_version`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/en-us/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
+        Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetes_version`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
 
         > **Note:** This version must be supported by the Kubernetes Cluster - as such the version of Kubernetes used on the Cluster/Control Plane may need to be upgraded first.
         """
@@ -5915,7 +5931,7 @@ class KubernetesClusterDefaultNodePoolArgs:
     @pulumi.getter(name="osSku")
     def os_sku(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019` and `Windows2022`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporary_name_for_rotation` must be specified when attempting a change.
+        Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019`, `Windows2022` and `Windows2025`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporary_name_for_rotation` must be specified when attempting a change.
 
         > **Note:** `Windows2019` is deprecated and not supported for Kubernetes version ≥1.33.
         """
@@ -5962,6 +5978,20 @@ class KubernetesClusterDefaultNodePoolArgs:
         pulumi.set(self, "scale_down_mode", value)
 
     @_builtins.property
+    @pulumi.getter
+    def security(self) -> pulumi.Input[Optional['KubernetesClusterDefaultNodePoolSecurityArgs']]:
+        """
+        A `security` block as documented below.
+
+        > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
+        """
+        return pulumi.get(self, "security")
+
+    @security.setter
+    def security(self, value: pulumi.Input[Optional['KubernetesClusterDefaultNodePoolSecurityArgs']]):
+        pulumi.set(self, "security", value)
+
+    @_builtins.property
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -6005,7 +6035,7 @@ class KubernetesClusterDefaultNodePoolArgs:
         """
         The type of Node Pool which should be created. Possible values are `VirtualMachineScaleSets`. Defaults to `VirtualMachineScaleSets`. Changing this forces a new resource to be created.
 
-        > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools#limitations).
+        > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/azure/aks/use-multiple-node-pools#limitations).
         """
         return pulumi.get(self, "type")
 
@@ -6029,7 +6059,7 @@ class KubernetesClusterDefaultNodePoolArgs:
     @pulumi.getter(name="upgradeSettings")
     def upgrade_settings(self) -> pulumi.Input[Optional['KubernetesClusterDefaultNodePoolUpgradeSettingsArgs']]:
         """
-        A `upgrade_settings` block as documented below.
+        A `upgrade_settings` block as defined below.
         """
         return pulumi.get(self, "upgrade_settings")
 
@@ -6101,7 +6131,6 @@ class KubernetesClusterDefaultNodePoolKubeletConfigArgsDict(TypedDict):
     """
     Specifies the maximum number of container log files that can be present for a container. Must be at least 2.
     """
-    container_log_max_line: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     container_log_max_size_mb: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
@@ -6140,7 +6169,6 @@ class KubernetesClusterDefaultNodePoolKubeletConfigArgs:
     def __init__(__self__, *,
                  allowed_unsafe_sysctls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  container_log_max_files: pulumi.Input[Optional[_builtins.int]] = None,
-                 container_log_max_line: pulumi.Input[Optional[_builtins.int]] = None,
                  container_log_max_size_mb: pulumi.Input[Optional[_builtins.int]] = None,
                  cpu_cfs_quota_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  cpu_cfs_quota_period: pulumi.Input[Optional[_builtins.str]] = None,
@@ -6165,11 +6193,6 @@ class KubernetesClusterDefaultNodePoolKubeletConfigArgs:
             pulumi.set(__self__, "allowed_unsafe_sysctls", allowed_unsafe_sysctls)
         if container_log_max_files is not None:
             pulumi.set(__self__, "container_log_max_files", container_log_max_files)
-        if container_log_max_line is not None:
-            warnings.warn("""`container_log_max_line` has been renamed to `container_log_max_files` to align with the API property name and will be removed in v5.0 of the AzureRM Provider""", DeprecationWarning)
-            pulumi.log.warn("""container_log_max_line is deprecated: `container_log_max_line` has been renamed to `container_log_max_files` to align with the API property name and will be removed in v5.0 of the AzureRM Provider""")
-        if container_log_max_line is not None:
-            pulumi.set(__self__, "container_log_max_line", container_log_max_line)
         if container_log_max_size_mb is not None:
             pulumi.set(__self__, "container_log_max_size_mb", container_log_max_size_mb)
         if cpu_cfs_quota_enabled is not None:
@@ -6210,16 +6233,6 @@ class KubernetesClusterDefaultNodePoolKubeletConfigArgs:
     @container_log_max_files.setter
     def container_log_max_files(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "container_log_max_files", value)
-
-    @_builtins.property
-    @pulumi.getter(name="containerLogMaxLine")
-    @_utilities.deprecated("""`container_log_max_line` has been renamed to `container_log_max_files` to align with the API property name and will be removed in v5.0 of the AzureRM Provider""")
-    def container_log_max_line(self) -> pulumi.Input[Optional[_builtins.int]]:
-        return pulumi.get(self, "container_log_max_line")
-
-    @container_log_max_line.setter
-    def container_log_max_line(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "container_log_max_line", value)
 
     @_builtins.property
     @pulumi.getter(name="containerLogMaxSizeMb")
@@ -6335,7 +6348,6 @@ class KubernetesClusterDefaultNodePoolLinuxOsConfigArgsDict(TypedDict):
     """
     specifies the defrag configuration for Transparent Huge Page. Possible values are `always`, `defer`, `defer+madvise`, `madvise` and `never`.
     """
-    transparent_huge_page_enabled: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class KubernetesClusterDefaultNodePoolLinuxOsConfigArgs:
@@ -6343,8 +6355,7 @@ class KubernetesClusterDefaultNodePoolLinuxOsConfigArgs:
                  swap_file_size_mb: pulumi.Input[Optional[_builtins.int]] = None,
                  sysctl_config: pulumi.Input[Optional['KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfigArgs']] = None,
                  transparent_huge_page: pulumi.Input[Optional[_builtins.str]] = None,
-                 transparent_huge_page_defrag: pulumi.Input[Optional[_builtins.str]] = None,
-                 transparent_huge_page_enabled: pulumi.Input[Optional[_builtins.str]] = None):
+                 transparent_huge_page_defrag: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.int] swap_file_size_mb: Specifies the size of the swap file on each node in MB.
         :param pulumi.Input['KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfigArgs'] sysctl_config: A `sysctl_config` block as defined below.
@@ -6359,11 +6370,6 @@ class KubernetesClusterDefaultNodePoolLinuxOsConfigArgs:
             pulumi.set(__self__, "transparent_huge_page", transparent_huge_page)
         if transparent_huge_page_defrag is not None:
             pulumi.set(__self__, "transparent_huge_page_defrag", transparent_huge_page_defrag)
-        if transparent_huge_page_enabled is not None:
-            warnings.warn("""this property has been deprecated in favour of `transparent_huge_page` and will be removed in version 5.0 of the Provider.""", DeprecationWarning)
-            pulumi.log.warn("""transparent_huge_page_enabled is deprecated: this property has been deprecated in favour of `transparent_huge_page` and will be removed in version 5.0 of the Provider.""")
-        if transparent_huge_page_enabled is not None:
-            pulumi.set(__self__, "transparent_huge_page_enabled", transparent_huge_page_enabled)
 
     @_builtins.property
     @pulumi.getter(name="swapFileSizeMb")
@@ -6412,16 +6418,6 @@ class KubernetesClusterDefaultNodePoolLinuxOsConfigArgs:
     @transparent_huge_page_defrag.setter
     def transparent_huge_page_defrag(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "transparent_huge_page_defrag", value)
-
-    @_builtins.property
-    @pulumi.getter(name="transparentHugePageEnabled")
-    @_utilities.deprecated("""this property has been deprecated in favour of `transparent_huge_page` and will be removed in version 5.0 of the Provider.""")
-    def transparent_huge_page_enabled(self) -> pulumi.Input[Optional[_builtins.str]]:
-        return pulumi.get(self, "transparent_huge_page_enabled")
-
-    @transparent_huge_page_enabled.setter
-    def transparent_huge_page_enabled(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "transparent_huge_page_enabled", value)
 
 
 class KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfigArgsDict(TypedDict):
@@ -6519,7 +6515,7 @@ class KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfigArgsDict(TypedDic
     """
     net_ipv4_tcp_tw_reuse: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    The sysctl setting net.ipv4.tcp_tw_reuse.
+    Is sysctl setting net.ipv4.tcp_tw_reuse enabled?
     """
     net_netfilter_nf_conntrack_buckets: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -6598,7 +6594,7 @@ class KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfigArgs:
         :param pulumi.Input[_builtins.int] net_ipv4_tcp_keepalive_time: The sysctl setting net.ipv4.tcp_keepalive_time. Must be between `30` and `432000`.
         :param pulumi.Input[_builtins.int] net_ipv4_tcp_max_syn_backlog: The sysctl setting net.ipv4.tcp_max_syn_backlog. Must be between `128` and `3240000`.
         :param pulumi.Input[_builtins.int] net_ipv4_tcp_max_tw_buckets: The sysctl setting net.ipv4.tcp_max_tw_buckets. Must be between `8000` and `1440000`.
-        :param pulumi.Input[_builtins.bool] net_ipv4_tcp_tw_reuse: The sysctl setting net.ipv4.tcp_tw_reuse.
+        :param pulumi.Input[_builtins.bool] net_ipv4_tcp_tw_reuse: Is sysctl setting net.ipv4.tcp_tw_reuse enabled?
         :param pulumi.Input[_builtins.int] net_netfilter_nf_conntrack_buckets: The sysctl setting net.netfilter.nf_conntrack_buckets. Must be between `65536` and `524288`.
         :param pulumi.Input[_builtins.int] net_netfilter_nf_conntrack_max: The sysctl setting net.netfilter.nf_conntrack_max. Must be between `131072` and `2097152`.
         :param pulumi.Input[_builtins.int] vm_max_map_count: The sysctl setting vm.max_map_count. Must be between `65530` and `262144`.
@@ -6944,7 +6940,7 @@ class KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfigArgs:
     @pulumi.getter(name="netIpv4TcpTwReuse")
     def net_ipv4_tcp_tw_reuse(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The sysctl setting net.ipv4.tcp_tw_reuse.
+        Is sysctl setting net.ipv4.tcp_tw_reuse enabled?
         """
         return pulumi.get(self, "net_ipv4_tcp_tw_reuse")
 
@@ -7151,6 +7147,55 @@ class KubernetesClusterDefaultNodePoolNodeNetworkProfileAllowedHostPortArgs:
         pulumi.set(self, "protocol", value)
 
 
+class KubernetesClusterDefaultNodePoolSecurityArgsDict(TypedDict):
+    secure_boot_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether Secure Boot should be enabled for this Default Node Pool. Defaults to `false`.
+    """
+    vtpm_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether vTPM should be enabled for this Default Node Pool. Defaults to `false`.
+    """
+
+@pulumi.input_type
+class KubernetesClusterDefaultNodePoolSecurityArgs:
+    def __init__(__self__, *,
+                 secure_boot_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 vtpm_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] secure_boot_enabled: Specifies whether Secure Boot should be enabled for this Default Node Pool. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] vtpm_enabled: Specifies whether vTPM should be enabled for this Default Node Pool. Defaults to `false`.
+        """
+        if secure_boot_enabled is not None:
+            pulumi.set(__self__, "secure_boot_enabled", secure_boot_enabled)
+        if vtpm_enabled is not None:
+            pulumi.set(__self__, "vtpm_enabled", vtpm_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="secureBootEnabled")
+    def secure_boot_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether Secure Boot should be enabled for this Default Node Pool. Defaults to `false`.
+        """
+        return pulumi.get(self, "secure_boot_enabled")
+
+    @secure_boot_enabled.setter
+    def secure_boot_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "secure_boot_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vtpmEnabled")
+    def vtpm_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether vTPM should be enabled for this Default Node Pool. Defaults to `false`.
+        """
+        return pulumi.get(self, "vtpm_enabled")
+
+    @vtpm_enabled.setter
+    def vtpm_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "vtpm_enabled", value)
+
+
 class KubernetesClusterDefaultNodePoolUpgradeSettingsArgsDict(TypedDict):
     max_surge: pulumi.Input[_builtins.str]
     """
@@ -7160,7 +7205,7 @@ class KubernetesClusterDefaultNodePoolUpgradeSettingsArgsDict(TypedDict):
     """
     drain_timeout_in_minutes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+    The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
     """
     node_soak_duration_in_minutes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -7184,7 +7229,7 @@ class KubernetesClusterDefaultNodePoolUpgradeSettingsArgs:
         :param pulumi.Input[_builtins.str] max_surge: The maximum number or percentage of nodes which will be added to the Node Pool size during an upgrade.
                
                > **Note:** If a percentage is provided, the number of surge nodes is calculated from the `node_count` value on the current cluster. Node surge can allow a cluster to have more nodes than `max_count` during an upgrade. Ensure that your cluster has enough [IP space](https://docs.microsoft.com/azure/aks/upgrade-cluster#customize-node-surge-upgrade) during an upgrade.
-        :param pulumi.Input[_builtins.int] drain_timeout_in_minutes: The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+        :param pulumi.Input[_builtins.int] drain_timeout_in_minutes: The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
         :param pulumi.Input[_builtins.int] node_soak_duration_in_minutes: The amount of time in minutes to wait after draining a node and before reimaging and moving on to next node.
                
                > **Note:** The default value for `node_soak_duration_in_minutes` is `0`. <!-- The 0 default happens in code, not in Schema -->.
@@ -7216,7 +7261,7 @@ class KubernetesClusterDefaultNodePoolUpgradeSettingsArgs:
     @pulumi.getter(name="drainTimeoutInMinutes")
     def drain_timeout_in_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+        The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
         """
         return pulumi.get(self, "drain_timeout_in_minutes")
 
@@ -7840,23 +7885,35 @@ class KubernetesClusterIngressApplicationGatewayIngressApplicationGatewayIdentit
 class KubernetesClusterKeyManagementServiceArgsDict(TypedDict):
     key_vault_key_id: pulumi.Input[_builtins.str]
     """
-    Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
+    Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details. A versioned key ID uses the legacy KMS experience, while a versionless key ID uses the new KMS experience with automatic key rotation. For more details, please visit [KMS data encryption concepts](https://learn.microsoft.com/azure/aks/kms-data-encryption-concepts).
+    """
+    key_vault_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the Key Vault in which the key is located.
+
+    > **Note:** This must be provided in cross-subscription scenarios when `key_vault_network_access` is set to `Private` or when using the new KMS experience (a versionless `key_vault_key_id`).
     """
     key_vault_network_access: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Network access of the key vault Network access of key vault. The possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
+    Network access of the key vault Network access of key vault. Possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
     """
 
 @pulumi.input_type
 class KubernetesClusterKeyManagementServiceArgs:
     def __init__(__self__, *,
                  key_vault_key_id: pulumi.Input[_builtins.str],
+                 key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                  key_vault_network_access: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] key_vault_key_id: Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
-        :param pulumi.Input[_builtins.str] key_vault_network_access: Network access of the key vault Network access of key vault. The possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
+        :param pulumi.Input[_builtins.str] key_vault_key_id: Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details. A versioned key ID uses the legacy KMS experience, while a versionless key ID uses the new KMS experience with automatic key rotation. For more details, please visit [KMS data encryption concepts](https://learn.microsoft.com/azure/aks/kms-data-encryption-concepts).
+        :param pulumi.Input[_builtins.str] key_vault_id: The ID of the Key Vault in which the key is located.
+               
+               > **Note:** This must be provided in cross-subscription scenarios when `key_vault_network_access` is set to `Private` or when using the new KMS experience (a versionless `key_vault_key_id`).
+        :param pulumi.Input[_builtins.str] key_vault_network_access: Network access of the key vault Network access of key vault. Possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
         """
         pulumi.set(__self__, "key_vault_key_id", key_vault_key_id)
+        if key_vault_id is not None:
+            pulumi.set(__self__, "key_vault_id", key_vault_id)
         if key_vault_network_access is not None:
             pulumi.set(__self__, "key_vault_network_access", key_vault_network_access)
 
@@ -7864,7 +7921,7 @@ class KubernetesClusterKeyManagementServiceArgs:
     @pulumi.getter(name="keyVaultKeyId")
     def key_vault_key_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
+        Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details. A versioned key ID uses the legacy KMS experience, while a versionless key ID uses the new KMS experience with automatic key rotation. For more details, please visit [KMS data encryption concepts](https://learn.microsoft.com/azure/aks/kms-data-encryption-concepts).
         """
         return pulumi.get(self, "key_vault_key_id")
 
@@ -7873,10 +7930,24 @@ class KubernetesClusterKeyManagementServiceArgs:
         pulumi.set(self, "key_vault_key_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="keyVaultId")
+    def key_vault_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Key Vault in which the key is located.
+
+        > **Note:** This must be provided in cross-subscription scenarios when `key_vault_network_access` is set to `Private` or when using the new KMS experience (a versionless `key_vault_key_id`).
+        """
+        return pulumi.get(self, "key_vault_id")
+
+    @key_vault_id.setter
+    def key_vault_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_vault_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="keyVaultNetworkAccess")
     def key_vault_network_access(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network access of the key vault Network access of key vault. The possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
+        Network access of the key vault Network access of key vault. Possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
         """
         return pulumi.get(self, "key_vault_network_access")
 
@@ -9648,7 +9719,7 @@ class KubernetesClusterNetworkProfileAdvancedNetworkingArgs:
 class KubernetesClusterNetworkProfileLoadBalancerProfileArgsDict(TypedDict):
     backend_pool_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/en-us/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
+    The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
     """
     effective_outbound_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -9697,7 +9768,7 @@ class KubernetesClusterNetworkProfileLoadBalancerProfileArgs:
                  outbound_ip_prefix_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  outbound_ports_allocated: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] backend_pool_type: The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/en-us/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
+        :param pulumi.Input[_builtins.str] backend_pool_type: The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] effective_outbound_ips: The outcome (resource IDs) of the specified arguments.
         :param pulumi.Input[_builtins.int] idle_timeout_in_minutes: Desired outbound flow idle timeout in minutes for the cluster load balancer. Must be between `4` and `100` inclusive. Defaults to `30`.
         :param pulumi.Input[_builtins.int] managed_outbound_ip_count: Count of desired managed outbound IPs for the cluster load balancer. Must be between `1` and `100` inclusive.
@@ -9733,7 +9804,7 @@ class KubernetesClusterNetworkProfileLoadBalancerProfileArgs:
     @pulumi.getter(name="backendPoolType")
     def backend_pool_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/en-us/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
+        The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
         """
         return pulumi.get(self, "backend_pool_type")
 
@@ -9910,7 +9981,6 @@ class KubernetesClusterNodePoolKubeletConfigArgsDict(TypedDict):
     """
     Specifies the maximum number of container log files that can be present for a container. Must be at least 2.
     """
-    container_log_max_line: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     container_log_max_size_mb: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
@@ -9949,7 +10019,6 @@ class KubernetesClusterNodePoolKubeletConfigArgs:
     def __init__(__self__, *,
                  allowed_unsafe_sysctls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  container_log_max_files: pulumi.Input[Optional[_builtins.int]] = None,
-                 container_log_max_line: pulumi.Input[Optional[_builtins.int]] = None,
                  container_log_max_size_mb: pulumi.Input[Optional[_builtins.int]] = None,
                  cpu_cfs_quota_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  cpu_cfs_quota_period: pulumi.Input[Optional[_builtins.str]] = None,
@@ -9974,11 +10043,6 @@ class KubernetesClusterNodePoolKubeletConfigArgs:
             pulumi.set(__self__, "allowed_unsafe_sysctls", allowed_unsafe_sysctls)
         if container_log_max_files is not None:
             pulumi.set(__self__, "container_log_max_files", container_log_max_files)
-        if container_log_max_line is not None:
-            warnings.warn("""`container_log_max_line` has been renamed to `container_log_max_files` to align with the API property name and will be removed in v5.0 of the AzureRM Provider""", DeprecationWarning)
-            pulumi.log.warn("""container_log_max_line is deprecated: `container_log_max_line` has been renamed to `container_log_max_files` to align with the API property name and will be removed in v5.0 of the AzureRM Provider""")
-        if container_log_max_line is not None:
-            pulumi.set(__self__, "container_log_max_line", container_log_max_line)
         if container_log_max_size_mb is not None:
             pulumi.set(__self__, "container_log_max_size_mb", container_log_max_size_mb)
         if cpu_cfs_quota_enabled is not None:
@@ -10019,16 +10083,6 @@ class KubernetesClusterNodePoolKubeletConfigArgs:
     @container_log_max_files.setter
     def container_log_max_files(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "container_log_max_files", value)
-
-    @_builtins.property
-    @pulumi.getter(name="containerLogMaxLine")
-    @_utilities.deprecated("""`container_log_max_line` has been renamed to `container_log_max_files` to align with the API property name and will be removed in v5.0 of the AzureRM Provider""")
-    def container_log_max_line(self) -> pulumi.Input[Optional[_builtins.int]]:
-        return pulumi.get(self, "container_log_max_line")
-
-    @container_log_max_line.setter
-    def container_log_max_line(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "container_log_max_line", value)
 
     @_builtins.property
     @pulumi.getter(name="containerLogMaxSizeMb")
@@ -10144,7 +10198,6 @@ class KubernetesClusterNodePoolLinuxOsConfigArgsDict(TypedDict):
     """
     specifies the defrag configuration for Transparent Huge Page. Possible values are `always`, `defer`, `defer+madvise`, `madvise` and `never`.
     """
-    transparent_huge_page_enabled: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class KubernetesClusterNodePoolLinuxOsConfigArgs:
@@ -10152,8 +10205,7 @@ class KubernetesClusterNodePoolLinuxOsConfigArgs:
                  swap_file_size_mb: pulumi.Input[Optional[_builtins.int]] = None,
                  sysctl_config: pulumi.Input[Optional['KubernetesClusterNodePoolLinuxOsConfigSysctlConfigArgs']] = None,
                  transparent_huge_page: pulumi.Input[Optional[_builtins.str]] = None,
-                 transparent_huge_page_defrag: pulumi.Input[Optional[_builtins.str]] = None,
-                 transparent_huge_page_enabled: pulumi.Input[Optional[_builtins.str]] = None):
+                 transparent_huge_page_defrag: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.int] swap_file_size_mb: Specifies the size of swap file on each node in MB.
         :param pulumi.Input['KubernetesClusterNodePoolLinuxOsConfigSysctlConfigArgs'] sysctl_config: A `sysctl_config` block as defined below.
@@ -10168,11 +10220,6 @@ class KubernetesClusterNodePoolLinuxOsConfigArgs:
             pulumi.set(__self__, "transparent_huge_page", transparent_huge_page)
         if transparent_huge_page_defrag is not None:
             pulumi.set(__self__, "transparent_huge_page_defrag", transparent_huge_page_defrag)
-        if transparent_huge_page_enabled is not None:
-            warnings.warn("""this property has been deprecated in favour of `transparent_huge_page` and will be removed in version 5.0 of the Provider.""", DeprecationWarning)
-            pulumi.log.warn("""transparent_huge_page_enabled is deprecated: this property has been deprecated in favour of `transparent_huge_page` and will be removed in version 5.0 of the Provider.""")
-        if transparent_huge_page_enabled is not None:
-            pulumi.set(__self__, "transparent_huge_page_enabled", transparent_huge_page_enabled)
 
     @_builtins.property
     @pulumi.getter(name="swapFileSizeMb")
@@ -10221,16 +10268,6 @@ class KubernetesClusterNodePoolLinuxOsConfigArgs:
     @transparent_huge_page_defrag.setter
     def transparent_huge_page_defrag(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "transparent_huge_page_defrag", value)
-
-    @_builtins.property
-    @pulumi.getter(name="transparentHugePageEnabled")
-    @_utilities.deprecated("""this property has been deprecated in favour of `transparent_huge_page` and will be removed in version 5.0 of the Provider.""")
-    def transparent_huge_page_enabled(self) -> pulumi.Input[Optional[_builtins.str]]:
-        return pulumi.get(self, "transparent_huge_page_enabled")
-
-    @transparent_huge_page_enabled.setter
-    def transparent_huge_page_enabled(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "transparent_huge_page_enabled", value)
 
 
 class KubernetesClusterNodePoolLinuxOsConfigSysctlConfigArgsDict(TypedDict):
@@ -10835,7 +10872,7 @@ class KubernetesClusterNodePoolNodeNetworkProfileArgsDict(TypedDict):
     """
     Specifies a mapping of tags to the instance-level public IPs. Changing this forces a new resource to be created.
 
-    > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/en-us/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
+    > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
     """
 
 @pulumi.input_type
@@ -10849,7 +10886,7 @@ class KubernetesClusterNodePoolNodeNetworkProfileArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_security_group_ids: A list of Application Security Group IDs which should be associated with this Node Pool.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] node_public_ip_tags: Specifies a mapping of tags to the instance-level public IPs. Changing this forces a new resource to be created.
                
-               > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/en-us/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
+               > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
         """
         if allowed_host_ports is not None:
             pulumi.set(__self__, "allowed_host_ports", allowed_host_ports)
@@ -10888,7 +10925,7 @@ class KubernetesClusterNodePoolNodeNetworkProfileArgs:
         """
         Specifies a mapping of tags to the instance-level public IPs. Changing this forces a new resource to be created.
 
-        > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/en-us/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
+        > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
         """
         return pulumi.get(self, "node_public_ip_tags")
 
@@ -10966,10 +11003,59 @@ class KubernetesClusterNodePoolNodeNetworkProfileAllowedHostPortArgs:
         pulumi.set(self, "protocol", value)
 
 
+class KubernetesClusterNodePoolSecurityArgsDict(TypedDict):
+    secure_boot_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether Secure Boot should be enabled for this Node Pool. Defaults to `false`.
+    """
+    vtpm_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether vTPM should be enabled for this Node Pool. Defaults to `false`.
+    """
+
+@pulumi.input_type
+class KubernetesClusterNodePoolSecurityArgs:
+    def __init__(__self__, *,
+                 secure_boot_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 vtpm_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] secure_boot_enabled: Specifies whether Secure Boot should be enabled for this Node Pool. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] vtpm_enabled: Specifies whether vTPM should be enabled for this Node Pool. Defaults to `false`.
+        """
+        if secure_boot_enabled is not None:
+            pulumi.set(__self__, "secure_boot_enabled", secure_boot_enabled)
+        if vtpm_enabled is not None:
+            pulumi.set(__self__, "vtpm_enabled", vtpm_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="secureBootEnabled")
+    def secure_boot_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether Secure Boot should be enabled for this Node Pool. Defaults to `false`.
+        """
+        return pulumi.get(self, "secure_boot_enabled")
+
+    @secure_boot_enabled.setter
+    def secure_boot_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "secure_boot_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vtpmEnabled")
+    def vtpm_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether vTPM should be enabled for this Node Pool. Defaults to `false`.
+        """
+        return pulumi.get(self, "vtpm_enabled")
+
+    @vtpm_enabled.setter
+    def vtpm_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "vtpm_enabled", value)
+
+
 class KubernetesClusterNodePoolUpgradeSettingsArgsDict(TypedDict):
     drain_timeout_in_minutes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+    The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
     """
     max_surge: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -10999,7 +11085,7 @@ class KubernetesClusterNodePoolUpgradeSettingsArgs:
                  node_soak_duration_in_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  undrainable_node_behavior: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.int] drain_timeout_in_minutes: The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+        :param pulumi.Input[_builtins.int] drain_timeout_in_minutes: The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
         :param pulumi.Input[_builtins.str] max_surge: The maximum number or percentage of nodes which will be added to the Node Pool size during an upgrade.
         :param pulumi.Input[_builtins.str] max_unavailable: The maximum number or percentage of nodes which can be unavailable during the upgrade.
                
@@ -11022,7 +11108,7 @@ class KubernetesClusterNodePoolUpgradeSettingsArgs:
     @pulumi.getter(name="drainTimeoutInMinutes")
     def drain_timeout_in_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+        The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
         """
         return pulumi.get(self, "drain_timeout_in_minutes")
 
@@ -11171,23 +11257,31 @@ class KubernetesClusterOmsAgentArgsDict(TypedDict):
     """
     An `oms_agent_identity` block is exported. The exported attributes are defined below.
     """
+    retina_flow_logs_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is Retina Flow Logs collection enabled?
+    """
 
 @pulumi.input_type
 class KubernetesClusterOmsAgentArgs:
     def __init__(__self__, *,
                  log_analytics_workspace_id: pulumi.Input[_builtins.str],
                  msi_auth_for_monitoring_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 oms_agent_identities: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterOmsAgentOmsAgentIdentityArgs']]]] = None):
+                 oms_agent_identities: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterOmsAgentOmsAgentIdentityArgs']]]] = None,
+                 retina_flow_logs_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] log_analytics_workspace_id: The ID of the Log Analytics Workspace which the OMS Agent should send data to.
         :param pulumi.Input[_builtins.bool] msi_auth_for_monitoring_enabled: Is managed identity authentication for monitoring enabled?
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesClusterOmsAgentOmsAgentIdentityArgs']]] oms_agent_identities: An `oms_agent_identity` block is exported. The exported attributes are defined below.
+        :param pulumi.Input[_builtins.bool] retina_flow_logs_enabled: Is Retina Flow Logs collection enabled?
         """
         pulumi.set(__self__, "log_analytics_workspace_id", log_analytics_workspace_id)
         if msi_auth_for_monitoring_enabled is not None:
             pulumi.set(__self__, "msi_auth_for_monitoring_enabled", msi_auth_for_monitoring_enabled)
         if oms_agent_identities is not None:
             pulumi.set(__self__, "oms_agent_identities", oms_agent_identities)
+        if retina_flow_logs_enabled is not None:
+            pulumi.set(__self__, "retina_flow_logs_enabled", retina_flow_logs_enabled)
 
     @_builtins.property
     @pulumi.getter(name="logAnalyticsWorkspaceId")
@@ -11224,6 +11318,18 @@ class KubernetesClusterOmsAgentArgs:
     @oms_agent_identities.setter
     def oms_agent_identities(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterOmsAgentOmsAgentIdentityArgs']]]]):
         pulumi.set(self, "oms_agent_identities", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retinaFlowLogsEnabled")
+    def retina_flow_logs_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is Retina Flow Logs collection enabled?
+        """
+        return pulumi.get(self, "retina_flow_logs_enabled")
+
+    @retina_flow_logs_enabled.setter
+    def retina_flow_logs_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "retina_flow_logs_enabled", value)
 
 
 class KubernetesClusterOmsAgentOmsAgentIdentityArgsDict(TypedDict):
@@ -11302,7 +11408,7 @@ class KubernetesClusterServiceMeshProfileArgsDict(TypedDict):
     """
     revisions: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    Specify 1 or 2 Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`, or leave it empty (the `revisions` will only be known after apply). To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
+    Specify `1` or `2` Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`. To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
 
     > **NOTE:** Upgrading to a new (canary) revision does not affect existing sidecar proxies. You need to apply the canary revision label to selected namespaces and restart pods with kubectl to inject the new sidecar proxy. [Learn more](https://istio.io/latest/docs/setup/upgrade/canary/#data-plane).
     """
@@ -11331,7 +11437,7 @@ class KubernetesClusterServiceMeshProfileArgs:
                  internal_ingress_gateway_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] mode: The mode of the service mesh. Possible value is `Istio`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] revisions: Specify 1 or 2 Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`, or leave it empty (the `revisions` will only be known after apply). To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] revisions: Specify `1` or `2` Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`. To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
                
                > **NOTE:** Upgrading to a new (canary) revision does not affect existing sidecar proxies. You need to apply the canary revision label to selected namespaces and restart pods with kubectl to inject the new sidecar proxy. [Learn more](https://istio.io/latest/docs/setup/upgrade/canary/#data-plane).
         :param pulumi.Input['KubernetesClusterServiceMeshProfileCertificateAuthorityArgs'] certificate_authority: A `certificate_authority` block as defined below. When this property is specified, `key_vault_secrets_provider` is also required to be set. This configuration allows you to bring your own root certificate and keys for Istio CA in the Istio-based service mesh add-on for Azure Kubernetes Service.
@@ -11365,7 +11471,7 @@ class KubernetesClusterServiceMeshProfileArgs:
     @pulumi.getter
     def revisions(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        Specify 1 or 2 Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`, or leave it empty (the `revisions` will only be known after apply). To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
+        Specify `1` or `2` Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`. To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
 
         > **NOTE:** Upgrading to a new (canary) revision does not affect existing sidecar proxies. You need to apply the canary revision label to selected namespaces and restart pods with kubectl to inject the new sidecar proxy. [Learn more](https://istio.io/latest/docs/setup/upgrade/canary/#data-plane).
         """
@@ -11427,7 +11533,7 @@ class KubernetesClusterServiceMeshProfileCertificateAuthorityArgsDict(TypedDict)
     """
     The intermediate certificate private key object name in Azure Key Vault.
 
-    > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+    > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
     """
     key_vault_id: pulumi.Input[_builtins.str]
     """
@@ -11451,7 +11557,7 @@ class KubernetesClusterServiceMeshProfileCertificateAuthorityArgs:
         :param pulumi.Input[_builtins.str] cert_object_name: The intermediate certificate object name in Azure Key Vault.
         :param pulumi.Input[_builtins.str] key_object_name: The intermediate certificate private key object name in Azure Key Vault.
                
-               > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+               > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
         :param pulumi.Input[_builtins.str] key_vault_id: The resource ID of the Key Vault.
         :param pulumi.Input[_builtins.str] root_cert_object_name: The root certificate object name in Azure Key Vault.
         """
@@ -11491,7 +11597,7 @@ class KubernetesClusterServiceMeshProfileCertificateAuthorityArgs:
         """
         The intermediate certificate private key object name in Azure Key Vault.
 
-        > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+        > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
         """
         return pulumi.get(self, "key_object_name")
 
@@ -12260,13 +12366,13 @@ class RegistryEncryptionArgs:
 
 
 class RegistryGeoreplicationArgsDict(TypedDict):
+    global_endpoint_routing_enabled: pulumi.Input[_builtins.bool]
+    """
+    Whether this geo-replicated location participates in global endpoint routing for the Container Registry's geo-replicated login server.
+    """
     location: pulumi.Input[_builtins.str]
     """
     A location where the container registry should be geo-replicated.
-    """
-    regional_endpoint_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Whether regional endpoint is enabled for this Container Registry?
     """
     tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
@@ -12282,25 +12388,36 @@ class RegistryGeoreplicationArgsDict(TypedDict):
 @pulumi.input_type
 class RegistryGeoreplicationArgs:
     def __init__(__self__, *,
+                 global_endpoint_routing_enabled: pulumi.Input[_builtins.bool],
                  location: pulumi.Input[_builtins.str],
-                 regional_endpoint_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  zone_redundancy_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
+        :param pulumi.Input[_builtins.bool] global_endpoint_routing_enabled: Whether this geo-replicated location participates in global endpoint routing for the Container Registry's geo-replicated login server.
         :param pulumi.Input[_builtins.str] location: A location where the container registry should be geo-replicated.
-        :param pulumi.Input[_builtins.bool] regional_endpoint_enabled: Whether regional endpoint is enabled for this Container Registry?
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to this replication location.
         :param pulumi.Input[_builtins.bool] zone_redundancy_enabled: Whether zone redundancy is enabled for this replication location? Defaults to `false`.
                
                > **Note:** Changing the `zone_redundancy_enabled` forces an underlying replication to be created.
         """
+        pulumi.set(__self__, "global_endpoint_routing_enabled", global_endpoint_routing_enabled)
         pulumi.set(__self__, "location", location)
-        if regional_endpoint_enabled is not None:
-            pulumi.set(__self__, "regional_endpoint_enabled", regional_endpoint_enabled)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if zone_redundancy_enabled is not None:
             pulumi.set(__self__, "zone_redundancy_enabled", zone_redundancy_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="globalEndpointRoutingEnabled")
+    def global_endpoint_routing_enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether this geo-replicated location participates in global endpoint routing for the Container Registry's geo-replicated login server.
+        """
+        return pulumi.get(self, "global_endpoint_routing_enabled")
+
+    @global_endpoint_routing_enabled.setter
+    def global_endpoint_routing_enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "global_endpoint_routing_enabled", value)
 
     @_builtins.property
     @pulumi.getter
@@ -12313,18 +12430,6 @@ class RegistryGeoreplicationArgs:
     @location.setter
     def location(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "location", value)
-
-    @_builtins.property
-    @pulumi.getter(name="regionalEndpointEnabled")
-    def regional_endpoint_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Whether regional endpoint is enabled for this Container Registry?
-        """
-        return pulumi.get(self, "regional_endpoint_enabled")
-
-    @regional_endpoint_enabled.setter
-    def regional_endpoint_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "regional_endpoint_enabled", value)
 
     @_builtins.property
     @pulumi.getter

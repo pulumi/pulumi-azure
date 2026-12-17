@@ -14,8 +14,8 @@ import * as utilities from "../utilities";
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.network.getVirtualWan({
- *     name: "existing",
- *     resourceGroupName: "existing",
+ *     name: "example-virtual-wan",
+ *     resourceGroupName: "example-resources",
  * });
  * export const id = example.then(example => example.id);
  * export const allowBranchToBranchTraffic = example.then(example => example.allowBranchToBranchTraffic);
@@ -33,7 +33,7 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  */
 export function getVirtualWan(args: GetVirtualWanArgs, opts?: pulumi.InvokeOptions): Promise<GetVirtualWanResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -110,8 +110,8 @@ export interface GetVirtualWanResult {
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.network.getVirtualWan({
- *     name: "existing",
- *     resourceGroupName: "existing",
+ *     name: "example-virtual-wan",
+ *     resourceGroupName: "example-resources",
  * });
  * export const id = example.then(example => example.id);
  * export const allowBranchToBranchTraffic = example.then(example => example.allowBranchToBranchTraffic);
@@ -129,7 +129,7 @@ export interface GetVirtualWanResult {
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  */
 export function getVirtualWanOutput(args: GetVirtualWanOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetVirtualWanResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

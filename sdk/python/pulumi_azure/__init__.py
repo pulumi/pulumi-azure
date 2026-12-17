@@ -141,8 +141,8 @@ if typing.TYPE_CHECKING:
     hdinsight = __hdinsight
     import pulumi_azure.healthcare as __healthcare
     healthcare = __healthcare
-    import pulumi_azure.hpc as __hpc
-    hpc = __hpc
+    import pulumi_azure.horizondb as __horizondb
+    horizondb = __horizondb
     import pulumi_azure.hsm as __hsm
     hsm = __hsm
     import pulumi_azure.iot as __iot
@@ -209,12 +209,12 @@ if typing.TYPE_CHECKING:
     operationalinsights = __operationalinsights
     import pulumi_azure.oracle as __oracle
     oracle = __oracle
-    import pulumi_azure.orbital as __orbital
-    orbital = __orbital
     import pulumi_azure.paloalto as __paloalto
     paloalto = __paloalto
     import pulumi_azure.pim as __pim
     pim = __pim
+    import pulumi_azure.playwright as __playwright
+    playwright = __playwright
     import pulumi_azure.policy as __policy
     policy = __policy
     import pulumi_azure.portal as __portal
@@ -345,7 +345,7 @@ else:
     graph = _utilities.lazy_import('pulumi_azure.graph')
     hdinsight = _utilities.lazy_import('pulumi_azure.hdinsight')
     healthcare = _utilities.lazy_import('pulumi_azure.healthcare')
-    hpc = _utilities.lazy_import('pulumi_azure.hpc')
+    horizondb = _utilities.lazy_import('pulumi_azure.horizondb')
     hsm = _utilities.lazy_import('pulumi_azure.hsm')
     iot = _utilities.lazy_import('pulumi_azure.iot')
     iotcentral = _utilities.lazy_import('pulumi_azure.iotcentral')
@@ -379,9 +379,9 @@ else:
     notificationhub = _utilities.lazy_import('pulumi_azure.notificationhub')
     operationalinsights = _utilities.lazy_import('pulumi_azure.operationalinsights')
     oracle = _utilities.lazy_import('pulumi_azure.oracle')
-    orbital = _utilities.lazy_import('pulumi_azure.orbital')
     paloalto = _utilities.lazy_import('pulumi_azure.paloalto')
     pim = _utilities.lazy_import('pulumi_azure.pim')
+    playwright = _utilities.lazy_import('pulumi_azure.playwright')
     policy = _utilities.lazy_import('pulumi_azure.policy')
     portal = _utilities.lazy_import('pulumi_azure.portal')
     postgresql = _utilities.lazy_import('pulumi_azure.postgresql')
@@ -1252,14 +1252,6 @@ _utilities.register(
  },
  {
   "pkg": "azure",
-  "mod": "appservice/activeSlot",
-  "fqn": "pulumi_azure.appservice",
-  "classes": {
-   "azure:appservice/activeSlot:ActiveSlot": "ActiveSlot"
-  }
- },
- {
-  "pkg": "azure",
   "mod": "appservice/appConnection",
   "fqn": "pulumi_azure.appservice",
   "classes": {
@@ -1364,22 +1356,6 @@ _utilities.register(
  },
  {
   "pkg": "azure",
-  "mod": "appservice/functionAppSlot",
-  "fqn": "pulumi_azure.appservice",
-  "classes": {
-   "azure:appservice/functionAppSlot:FunctionAppSlot": "FunctionAppSlot"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "appservice/hybridConnection",
-  "fqn": "pulumi_azure.appservice",
-  "classes": {
-   "azure:appservice/hybridConnection:HybridConnection": "HybridConnection"
-  }
- },
- {
-  "pkg": "azure",
   "mod": "appservice/linuxFunctionApp",
   "fqn": "pulumi_azure.appservice",
   "classes": {
@@ -1444,14 +1420,6 @@ _utilities.register(
  },
  {
   "pkg": "azure",
-  "mod": "appservice/slot",
-  "fqn": "pulumi_azure.appservice",
-  "classes": {
-   "azure:appservice/slot:Slot": "Slot"
-  }
- },
- {
-  "pkg": "azure",
   "mod": "appservice/slotCustomHostnameBinding",
   "fqn": "pulumi_azure.appservice",
   "classes": {
@@ -1464,14 +1432,6 @@ _utilities.register(
   "fqn": "pulumi_azure.appservice",
   "classes": {
    "azure:appservice/slotVirtualNetworkSwiftConnection:SlotVirtualNetworkSwiftConnection": "SlotVirtualNetworkSwiftConnection"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "appservice/sourceCodeToken",
-  "fqn": "pulumi_azure.appservice",
-  "classes": {
-   "azure:appservice/sourceCodeToken:SourceCodeToken": "SourceCodeToken"
   }
  },
  {
@@ -1496,22 +1456,6 @@ _utilities.register(
   "fqn": "pulumi_azure.appservice",
   "classes": {
    "azure:appservice/sourceControlToken:SourceControlToken": "SourceControlToken"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "appservice/staticSite",
-  "fqn": "pulumi_azure.appservice",
-  "classes": {
-   "azure:appservice/staticSite:StaticSite": "StaticSite"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "appservice/staticSiteCustomDomain",
-  "fqn": "pulumi_azure.appservice",
-  "classes": {
-   "azure:appservice/staticSiteCustomDomain:StaticSiteCustomDomain": "StaticSiteCustomDomain"
   }
  },
  {
@@ -1900,14 +1844,6 @@ _utilities.register(
  },
  {
   "pkg": "azure",
-  "mod": "automation/softwareUpdateConfiguration",
-  "fqn": "pulumi_azure.automation",
-  "classes": {
-   "azure:automation/softwareUpdateConfiguration:SoftwareUpdateConfiguration": "SoftwareUpdateConfiguration"
-  }
- },
- {
-  "pkg": "azure",
   "mod": "automation/sourceControl",
   "fqn": "pulumi_azure.automation",
   "classes": {
@@ -2040,14 +1976,6 @@ _utilities.register(
   "fqn": "pulumi_azure.batch",
   "classes": {
    "azure:batch/application:Application": "Application"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "batch/certificate",
-  "fqn": "pulumi_azure.batch",
-  "classes": {
-   "azure:batch/certificate:Certificate": "Certificate"
   }
  },
  {
@@ -2244,6 +2172,14 @@ _utilities.register(
  },
  {
   "pkg": "azure",
+  "mod": "cdn/frontdoorEdgeAction",
+  "fqn": "pulumi_azure.cdn",
+  "classes": {
+   "azure:cdn/frontdoorEdgeAction:FrontdoorEdgeAction": "FrontdoorEdgeAction"
+  }
+ },
+ {
+  "pkg": "azure",
   "mod": "cdn/frontdoorEndpoint",
   "fqn": "pulumi_azure.cdn",
   "classes": {
@@ -2356,14 +2292,6 @@ _utilities.register(
  },
  {
   "pkg": "azure",
-  "mod": "cognitive/aIServices",
-  "fqn": "pulumi_azure.cognitive",
-  "classes": {
-   "azure:cognitive/aIServices:AIServices": "AIServices"
-  }
- },
- {
-  "pkg": "azure",
   "mod": "cognitive/account",
   "fqn": "pulumi_azure.cognitive",
   "classes": {
@@ -2424,6 +2352,14 @@ _utilities.register(
   "fqn": "pulumi_azure.cognitive",
   "classes": {
    "azure:cognitive/accountProject:AccountProject": "AccountProject"
+  }
+ },
+ {
+  "pkg": "azure",
+  "mod": "cognitive/accountProjectConnectionEntraId",
+  "fqn": "pulumi_azure.cognitive",
+  "classes": {
+   "azure:cognitive/accountProjectConnectionEntraId:AccountProjectConnectionEntraId": "AccountProjectConnectionEntraId"
   }
  },
  {
@@ -3340,14 +3276,6 @@ _utilities.register(
  },
  {
   "pkg": "azure",
-  "mod": "cosmosdb/mongoCluster",
-  "fqn": "pulumi_azure.cosmosdb",
-  "classes": {
-   "azure:cosmosdb/mongoCluster:MongoCluster": "MongoCluster"
-  }
- },
- {
-  "pkg": "azure",
   "mod": "cosmosdb/mongoCollection",
   "fqn": "pulumi_azure.cosmosdb",
   "classes": {
@@ -3576,14 +3504,6 @@ _utilities.register(
   "fqn": "pulumi_azure.databricks",
   "classes": {
    "azure:databricks/workspace:Workspace": "Workspace"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "databricks/workspaceCustomerManagedKey",
-  "fqn": "pulumi_azure.databricks",
-  "classes": {
-   "azure:databricks/workspaceCustomerManagedKey:WorkspaceCustomerManagedKey": "WorkspaceCustomerManagedKey"
   }
  },
  {
@@ -4036,6 +3956,14 @@ _utilities.register(
  },
  {
   "pkg": "azure",
+  "mod": "dataprotection/backupInstanceCosmosdbAccount",
+  "fqn": "pulumi_azure.dataprotection",
+  "classes": {
+   "azure:dataprotection/backupInstanceCosmosdbAccount:BackupInstanceCosmosdbAccount": "BackupInstanceCosmosdbAccount"
+  }
+ },
+ {
+  "pkg": "azure",
   "mod": "dataprotection/backupInstanceDataLakeStorage",
   "fqn": "pulumi_azure.dataprotection",
   "classes": {
@@ -4068,14 +3996,6 @@ _utilities.register(
  },
  {
   "pkg": "azure",
-  "mod": "dataprotection/backupInstancePostgresql",
-  "fqn": "pulumi_azure.dataprotection",
-  "classes": {
-   "azure:dataprotection/backupInstancePostgresql:BackupInstancePostgresql": "BackupInstancePostgresql"
-  }
- },
- {
-  "pkg": "azure",
   "mod": "dataprotection/backupInstancePostgresqlFlexibleServer",
   "fqn": "pulumi_azure.dataprotection",
   "classes": {
@@ -4088,6 +4008,14 @@ _utilities.register(
   "fqn": "pulumi_azure.dataprotection",
   "classes": {
    "azure:dataprotection/backupPolicyBlobStorage:BackupPolicyBlobStorage": "BackupPolicyBlobStorage"
+  }
+ },
+ {
+  "pkg": "azure",
+  "mod": "dataprotection/backupPolicyCosmosdbAccount",
+  "fqn": "pulumi_azure.dataprotection",
+  "classes": {
+   "azure:dataprotection/backupPolicyCosmosdbAccount:BackupPolicyCosmosdbAccount": "BackupPolicyCosmosdbAccount"
   }
  },
  {
@@ -4124,14 +4052,6 @@ _utilities.register(
  },
  {
   "pkg": "azure",
-  "mod": "dataprotection/backupPolicyPostgresql",
-  "fqn": "pulumi_azure.dataprotection",
-  "classes": {
-   "azure:dataprotection/backupPolicyPostgresql:BackupPolicyPostgresql": "BackupPolicyPostgresql"
-  }
- },
- {
-  "pkg": "azure",
   "mod": "dataprotection/backupPolicyPostgresqlFlexibleServer",
   "fqn": "pulumi_azure.dataprotection",
   "classes": {
@@ -4152,6 +4072,14 @@ _utilities.register(
   "fqn": "pulumi_azure.dataprotection",
   "classes": {
    "azure:dataprotection/backupVaultCustomerManagedKey:BackupVaultCustomerManagedKey": "BackupVaultCustomerManagedKey"
+  }
+ },
+ {
+  "pkg": "azure",
+  "mod": "dataprotection/backupVaultResourceGuardAssociation",
+  "fqn": "pulumi_azure.dataprotection",
+  "classes": {
+   "azure:dataprotection/backupVaultResourceGuardAssociation:BackupVaultResourceGuardAssociation": "BackupVaultResourceGuardAssociation"
   }
  },
  {
@@ -5028,42 +4956,18 @@ _utilities.register(
  },
  {
   "pkg": "azure",
-  "mod": "hpc/cache",
-  "fqn": "pulumi_azure.hpc",
+  "mod": "horizondb/cluster",
+  "fqn": "pulumi_azure.horizondb",
   "classes": {
-   "azure:hpc/cache:Cache": "Cache"
+   "azure:horizondb/cluster:Cluster": "Cluster"
   }
  },
  {
   "pkg": "azure",
-  "mod": "hpc/cacheAccessPolicy",
-  "fqn": "pulumi_azure.hpc",
+  "mod": "horizondb/firewallRule",
+  "fqn": "pulumi_azure.horizondb",
   "classes": {
-   "azure:hpc/cacheAccessPolicy:CacheAccessPolicy": "CacheAccessPolicy"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "hpc/cacheBlobNfsTarget",
-  "fqn": "pulumi_azure.hpc",
-  "classes": {
-   "azure:hpc/cacheBlobNfsTarget:CacheBlobNfsTarget": "CacheBlobNfsTarget"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "hpc/cacheBlobTarget",
-  "fqn": "pulumi_azure.hpc",
-  "classes": {
-   "azure:hpc/cacheBlobTarget:CacheBlobTarget": "CacheBlobTarget"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "hpc/cacheNfsTarget",
-  "fqn": "pulumi_azure.hpc",
-  "classes": {
-   "azure:hpc/cacheNfsTarget:CacheNfsTarget": "CacheNfsTarget"
+   "azure:horizondb/firewallRule:FirewallRule": "FirewallRule"
   }
  },
  {
@@ -6072,14 +5976,6 @@ _utilities.register(
   "fqn": "pulumi_azure.maps",
   "classes": {
    "azure:maps/account:Account": "Account"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "maps/creator",
-  "fqn": "pulumi_azure.maps",
-  "classes": {
-   "azure:maps/creator:Creator": "Creator"
   }
  },
  {
@@ -7596,6 +7492,14 @@ _utilities.register(
  },
  {
   "pkg": "azure",
+  "mod": "oracle/autonomousDatabaseCrossRegionDisasterRecovery",
+  "fqn": "pulumi_azure.oracle",
+  "classes": {
+   "azure:oracle/autonomousDatabaseCrossRegionDisasterRecovery:AutonomousDatabaseCrossRegionDisasterRecovery": "AutonomousDatabaseCrossRegionDisasterRecovery"
+  }
+ },
+ {
+  "pkg": "azure",
   "mod": "oracle/cloudVmCluster",
   "fqn": "pulumi_azure.oracle",
   "classes": {
@@ -7624,30 +7528,6 @@ _utilities.register(
   "fqn": "pulumi_azure.oracle",
   "classes": {
    "azure:oracle/resourceAnchor:ResourceAnchor": "ResourceAnchor"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "orbital/contact",
-  "fqn": "pulumi_azure.orbital",
-  "classes": {
-   "azure:orbital/contact:Contact": "Contact"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "orbital/contactProfile",
-  "fqn": "pulumi_azure.orbital",
-  "classes": {
-   "azure:orbital/contactProfile:ContactProfile": "ContactProfile"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "orbital/spacecraft",
-  "fqn": "pulumi_azure.orbital",
-  "classes": {
-   "azure:orbital/spacecraft:Spacecraft": "Spacecraft"
   }
  },
  {
@@ -7788,6 +7668,14 @@ _utilities.register(
  },
  {
   "pkg": "azure",
+  "mod": "playwright/workspace",
+  "fqn": "pulumi_azure.playwright",
+  "classes": {
+   "azure:playwright/workspace:Workspace": "Workspace"
+  }
+ },
+ {
+  "pkg": "azure",
   "mod": "policy/definition",
   "fqn": "pulumi_azure.policy",
   "classes": {
@@ -7816,38 +7704,6 @@ _utilities.register(
   "fqn": "pulumi_azure.portal",
   "classes": {
    "azure:portal/portalDashboard:PortalDashboard": "PortalDashboard"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "postgresql/activeDirectoryAdministrator",
-  "fqn": "pulumi_azure.postgresql",
-  "classes": {
-   "azure:postgresql/activeDirectoryAdministrator:ActiveDirectoryAdministrator": "ActiveDirectoryAdministrator"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "postgresql/configuration",
-  "fqn": "pulumi_azure.postgresql",
-  "classes": {
-   "azure:postgresql/configuration:Configuration": "Configuration"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "postgresql/database",
-  "fqn": "pulumi_azure.postgresql",
-  "classes": {
-   "azure:postgresql/database:Database": "Database"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "postgresql/firewallRule",
-  "fqn": "pulumi_azure.postgresql",
-  "classes": {
-   "azure:postgresql/firewallRule:FirewallRule": "FirewallRule"
   }
  },
  {
@@ -7904,30 +7760,6 @@ _utilities.register(
   "fqn": "pulumi_azure.postgresql",
   "classes": {
    "azure:postgresql/flexibleServerVirtualEndpoint:FlexibleServerVirtualEndpoint": "FlexibleServerVirtualEndpoint"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "postgresql/server",
-  "fqn": "pulumi_azure.postgresql",
-  "classes": {
-   "azure:postgresql/server:Server": "Server"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "postgresql/serverKey",
-  "fqn": "pulumi_azure.postgresql",
-  "classes": {
-   "azure:postgresql/serverKey:ServerKey": "ServerKey"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "postgresql/virtualNetworkRule",
-  "fqn": "pulumi_azure.postgresql",
-  "classes": {
-   "azure:postgresql/virtualNetworkRule:VirtualNetworkRule": "VirtualNetworkRule"
   }
  },
  {
@@ -8156,22 +7988,6 @@ _utilities.register(
  },
  {
   "pkg": "azure",
-  "mod": "redis/enterpriseCluster",
-  "fqn": "pulumi_azure.redis",
-  "classes": {
-   "azure:redis/enterpriseCluster:EnterpriseCluster": "EnterpriseCluster"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "redis/enterpriseDatabase",
-  "fqn": "pulumi_azure.redis",
-  "classes": {
-   "azure:redis/enterpriseDatabase:EnterpriseDatabase": "EnterpriseDatabase"
-  }
- },
- {
-  "pkg": "azure",
   "mod": "redis/firewallRule",
   "fqn": "pulumi_azure.redis",
   "classes": {
@@ -8244,6 +8060,14 @@ _utilities.register(
  },
  {
   "pkg": "azure",
+  "mod": "search/serviceDatasourceBlob",
+  "fqn": "pulumi_azure.search",
+  "classes": {
+   "azure:search/serviceDatasourceBlob:ServiceDatasourceBlob": "ServiceDatasourceBlob"
+  }
+ },
+ {
+  "pkg": "azure",
   "mod": "search/sharedPrivateLinkService",
   "fqn": "pulumi_azure.search",
   "classes": {
@@ -8272,14 +8096,6 @@ _utilities.register(
   "fqn": "pulumi_azure.securitycenter",
   "classes": {
    "azure:securitycenter/assessmentPolicy:AssessmentPolicy": "AssessmentPolicy"
-  }
- },
- {
-  "pkg": "azure",
-  "mod": "securitycenter/autoProvisioning",
-  "fqn": "pulumi_azure.securitycenter",
-  "classes": {
-   "azure:securitycenter/autoProvisioning:AutoProvisioning": "AutoProvisioning"
   }
  },
  {
@@ -9016,6 +8832,14 @@ _utilities.register(
   "fqn": "pulumi_azure.storage",
   "classes": {
    "azure:storage/dataLakeGen2Path:DataLakeGen2Path": "DataLakeGen2Path"
+  }
+ },
+ {
+  "pkg": "azure",
+  "mod": "storage/discoveryWorkspace",
+  "fqn": "pulumi_azure.storage",
+  "classes": {
+   "azure:storage/discoveryWorkspace:DiscoveryWorkspace": "DiscoveryWorkspace"
   }
  },
  {

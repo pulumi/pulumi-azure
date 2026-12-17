@@ -65,7 +65,7 @@ namespace Pulumi.Azure.AppService.Inputs
         public Input<string>? DotnetCoreVersion { get; set; }
 
         /// <summary>
-        /// The version of .NET to use when `CurrentStack` is set to `Dotnet`. Possible values include `v2.0`,`v3.0`, `v4.0`, `v5.0`, `v6.0`, `v7.0`, `v8.0`, `v9.0` and `v10.0`.
+        /// The version of .NET to use when `CurrentStack` is set to `Dotnet`. Possible values include `v2.0`,`v3.0`, `v4.0`, `v5.0`, `v6.0`, `v7.0`, `v8.0`, `v9.0`, `v10.0` and `v11.0`.
         /// 
         /// &gt; **Note:** The Portal displayed values and the actual underlying API values differ for this setting, as follows:
         /// Portal Value | API value
@@ -104,7 +104,7 @@ namespace Pulumi.Azure.AppService.Inputs
         public Input<string>? JavaVersion { get; set; }
 
         /// <summary>
-        /// The version of node to use when `CurrentStack` is set to `Node`. Possible values are `~12`, `~14`, `~16`, `~18`, `~20` and `~22`.
+        /// The version of node to use when `CurrentStack` is set to `Node`. Possible values are `~12`, `~14`, `~16`, `~18`, `~20`, `~22` and `~24`.
         /// 
         /// &gt; **Note:** This property conflicts with `JavaVersion`.
         /// </summary>

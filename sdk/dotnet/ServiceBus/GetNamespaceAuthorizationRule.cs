@@ -42,7 +42,7 @@ namespace Pulumi.Azure.ServiceBus
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.ServiceBus` - 2024-01-01
+        /// * `Microsoft.ServiceBus` - 2026-01-01
         /// </summary>
         public static Task<GetNamespaceAuthorizationRuleResult> InvokeAsync(GetNamespaceAuthorizationRuleArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetNamespaceAuthorizationRuleResult>("azure:servicebus/getNamespaceAuthorizationRule:getNamespaceAuthorizationRule", args ?? new GetNamespaceAuthorizationRuleArgs(), options.WithDefaults());
@@ -78,7 +78,7 @@ namespace Pulumi.Azure.ServiceBus
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.ServiceBus` - 2024-01-01
+        /// * `Microsoft.ServiceBus` - 2026-01-01
         /// </summary>
         public static Output<GetNamespaceAuthorizationRuleResult> Invoke(GetNamespaceAuthorizationRuleInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetNamespaceAuthorizationRuleResult>("azure:servicebus/getNamespaceAuthorizationRule:getNamespaceAuthorizationRule", args ?? new GetNamespaceAuthorizationRuleInvokeArgs(), options.WithDefaults());
@@ -114,7 +114,7 @@ namespace Pulumi.Azure.ServiceBus
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.ServiceBus` - 2024-01-01
+        /// * `Microsoft.ServiceBus` - 2026-01-01
         /// </summary>
         public static Output<GetNamespaceAuthorizationRuleResult> Invoke(GetNamespaceAuthorizationRuleInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetNamespaceAuthorizationRuleResult>("azure:servicebus/getNamespaceAuthorizationRule:getNamespaceAuthorizationRule", args ?? new GetNamespaceAuthorizationRuleInvokeArgs(), options.WithDefaults());
@@ -132,16 +132,8 @@ namespace Pulumi.Azure.ServiceBus
         /// <summary>
         /// Specifies the ID of the ServiceBus Namespace where the Service Bus Namespace Authorization Rule exists.
         /// </summary>
-        [Input("namespaceId")]
-        public string? NamespaceId { get; set; }
-
-        [Input("namespaceName")]
-        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
-        public string? NamespaceName { get; set; }
-
-        [Input("resourceGroupName")]
-        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
-        public string? ResourceGroupName { get; set; }
+        [Input("namespaceId", required: true)]
+        public string NamespaceId { get; set; } = null!;
 
         public GetNamespaceAuthorizationRuleArgs()
         {
@@ -160,16 +152,8 @@ namespace Pulumi.Azure.ServiceBus
         /// <summary>
         /// Specifies the ID of the ServiceBus Namespace where the Service Bus Namespace Authorization Rule exists.
         /// </summary>
-        [Input("namespaceId")]
-        public Input<string>? NamespaceId { get; set; }
-
-        [Input("namespaceName")]
-        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
-        public Input<string>? NamespaceName { get; set; }
-
-        [Input("resourceGroupName")]
-        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
-        public Input<string>? ResourceGroupName { get; set; }
+        [Input("namespaceId", required: true)]
+        public Input<string> NamespaceId { get; set; } = null!;
 
         public GetNamespaceAuthorizationRuleInvokeArgs()
         {
@@ -186,9 +170,7 @@ namespace Pulumi.Azure.ServiceBus
         /// </summary>
         public readonly string Id;
         public readonly string Name;
-        public readonly string? NamespaceId;
-        [Obsolete(@"`NamespaceName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
-        public readonly string? NamespaceName;
+        public readonly string NamespaceId;
         /// <summary>
         /// The primary connection string for the authorization rule.
         /// </summary>
@@ -201,8 +183,6 @@ namespace Pulumi.Azure.ServiceBus
         /// The primary access key for the authorization rule.
         /// </summary>
         public readonly string PrimaryKey;
-        [Obsolete(@"`ResourceGroupName` will be removed in favour of the property `NamespaceId` in v5.0 of the AzureRM Provider.")]
-        public readonly string? ResourceGroupName;
         /// <summary>
         /// The secondary connection string for the authorization rule.
         /// </summary>
@@ -222,17 +202,13 @@ namespace Pulumi.Azure.ServiceBus
 
             string name,
 
-            string? namespaceId,
-
-            string? namespaceName,
+            string namespaceId,
 
             string primaryConnectionString,
 
             string primaryConnectionStringAlias,
 
             string primaryKey,
-
-            string? resourceGroupName,
 
             string secondaryConnectionString,
 
@@ -243,15 +219,9 @@ namespace Pulumi.Azure.ServiceBus
             Id = id;
             Name = name;
             NamespaceId = namespaceId;
-#pragma warning disable CS0618
-            NamespaceName = namespaceName;
-#pragma warning restore CS0618
             PrimaryConnectionString = primaryConnectionString;
             PrimaryConnectionStringAlias = primaryConnectionStringAlias;
             PrimaryKey = primaryKey;
-#pragma warning disable CS0618
-            ResourceGroupName = resourceGroupName;
-#pragma warning restore CS0618
             SecondaryConnectionString = secondaryConnectionString;
             SecondaryConnectionStringAlias = secondaryConnectionStringAlias;
             SecondaryKey = secondaryKey;

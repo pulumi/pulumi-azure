@@ -21,6 +21,18 @@ import * as servicebus from "../servicebus";
 
 import * as appservice from "../appservice";
 
+/**
+ * Extracts the namespace name and resource group name out of an Event Hub Namespace resource ID.
+ * `namespace_name`/`resource_group_name` were removed from `azurerm_eventhub` in favor of `namespace_id`.
+ */
+function parseNamespaceId(namespaceId: string): { namespaceName: string, resourceGroupName: string } {
+    const parts = namespaceId.split("/");
+    return {
+        namespaceName: parts[parts.length - 1],
+        resourceGroupName: parts[parts.indexOf("resourceGroups") + 1],
+    };
+}
+
 /** @internal */
 /** This is only exported to be used internally by the /iot/zMixins.ts file */
 export interface EventHubBindingDefinition extends appservice.BindingDefinition {
@@ -123,7 +135,7 @@ export interface EventHubFunctionArgs extends GetEventHubFunctionArgs {
     eventHub: EventHub;
 }
 
-export interface EventHubSubscriptionArgs extends GetEventHubFunctionArgs, appservice.CallbackFunctionAppArgs<EventHubContext, any, appservice.FunctionDefaultResponse> {
+export interface EventHubSubscriptionArgs<OS extends appservice.FunctionAppOS | undefined = undefined> extends GetEventHubFunctionArgs, appservice.CallbackFunctionAppArgs<EventHubContext, any, appservice.FunctionDefaultResponse, OS> {
     /**
      * The name of the resource group in which to create the event subscription. [resourceGroup] takes precedence over [resourceGroupName].
      * If none of the two is supplied, the Event Hub's resource group will be used.
@@ -139,8 +151,8 @@ declare module "./eventHub" {
          * A dedicated Function App is created behind the scenes with a single Azure Function in it.
          * Use [getEventFunction] if you want to compose multiple Functions into the same App manually.
          */
-        onEvent(
-            name: string, args: EventHubCallback | EventHubSubscriptionArgs, opts?: pulumi.ComponentResourceOptions): EventHubSubscription;
+        onEvent<OS extends appservice.FunctionAppOS | undefined = undefined>(
+            name: string, args: EventHubCallback | EventHubSubscriptionArgs<OS>, opts?: pulumi.ComponentResourceOptions): EventHubSubscription<OS>;
 
         /**
          * Creates a new Function triggered by events in the given Event Hub using the callback provided.
@@ -153,7 +165,7 @@ declare module "./eventHub" {
 
 EventHub.prototype.onEvent = function(this: EventHub, name, args, opts) {
     const functionArgs = args instanceof Function
-        ? <EventHubSubscriptionArgs>{ callback: args }
+        ? <EventHubSubscriptionArgs<any>>{ callback: args }
         : args;
 
     return new EventHubSubscription(name, this, functionArgs, opts);
@@ -167,17 +179,18 @@ EventHub.prototype.getEventFunction = function(this: EventHub, name, args) {
     return new EventHubFunction(name, functionArgs);
 };
 
-export class EventHubSubscription extends appservice.EventSubscription<EventHubContext, string, appservice.FunctionDefaultResponse> {
+export class EventHubSubscription<OS extends appservice.FunctionAppOS | undefined = undefined> extends appservice.EventSubscription<EventHubContext, string, appservice.FunctionDefaultResponse, OS> {
     readonly eventHub: EventHub;
     readonly consumerGroup?: EventHubConsumerGroup;
 
     constructor(
         name: string, eventHub: EventHub,
-        args: EventHubSubscriptionArgs, opts: pulumi.ComponentResourceOptions = {}) {
+        args: EventHubSubscriptionArgs<OS>, opts: pulumi.ComponentResourceOptions = {}) {
 
         opts = { parent: eventHub, ...opts };
 
-        const resourceGroupName = appservice.getResourceGroupName(args, eventHub.resourceGroupName);
+        const resourceGroupName = appservice.getResourceGroupName(
+            args, eventHub.namespaceId.apply(id => parseNamespaceId(id).resourceGroupName));
 
         super("azure:eventhub:EventHubSubscription",
             name,
@@ -202,7 +215,8 @@ export class EventHubFunction extends appservice.Function<EventHubContext, strin
         // The event hub binding does not store the Event Hubs connection string directly.  Instead, the
         // connection string is put into the app settings (under whatever key we want). Then, the
         // .connection property of the binding contains the *name* of that app setting key.
-        const bindingConnectionKey = pulumi.interpolate`EventHub${args.eventHub.namespaceName}ConnectionKey`;
+        const namespaceIdParts = args.eventHub.namespaceId.apply(parseNamespaceId);
+        const bindingConnectionKey = pulumi.interpolate`EventHub${namespaceIdParts.apply(p => p.namespaceName)}ConnectionKey`;
 
         const trigger = {
             name: "eventHub",
@@ -215,8 +229,8 @@ export class EventHubFunction extends appservice.Function<EventHubContext, strin
         } as EventHubBindingDefinition;
 
         // Fold the event hub ID into the all so we don't attempt to fetch the namespace until we're sure it has been created.
-        const namespace = pulumi.all([args.eventHub.namespaceName, args.eventHub.resourceGroupName, args.eventHub.id])
-            .apply(([namespaceName, resourceGroupName]) =>
+        const namespace = pulumi.all([namespaceIdParts, args.eventHub.id])
+            .apply(([{ namespaceName, resourceGroupName }]) =>
                 getEventhubNamespace({ name: namespaceName, resourceGroupName }));
 
         // Place the mapping from the well known key name to the Event Hubs account connection string in
@@ -263,15 +277,15 @@ export type ServiceBusFunctionArgs = servicebus.ServiceBusFunctionArgs;
 /**
  * @deprecated This type has moved to the [servicebus] module.
  */
-export type QueueEventSubscriptionArgs = servicebus.QueueEventSubscriptionArgs;
+export type QueueEventSubscriptionArgs<OS extends appservice.FunctionAppOS | undefined = undefined> = servicebus.QueueEventSubscriptionArgs<OS>;
 
 declare module "./queue" {
     interface Queue {
         /**
          * @deprecated The [Queue] type has moved to the [servicebus] module.
          */
-        onEvent(
-            name: string, args: ServiceBusCallback | QueueEventSubscriptionArgs, opts?: pulumi.ComponentResourceOptions): QueueEventSubscription;
+        onEvent<OS extends appservice.FunctionAppOS | undefined = undefined>(
+            name: string, args: ServiceBusCallback | QueueEventSubscriptionArgs<OS>, opts?: pulumi.ComponentResourceOptions): QueueEventSubscription<OS>;
 
         /**
          * @deprecated The [Queue] type has moved to the [servicebus] module.
@@ -292,15 +306,15 @@ export type GetTopicFunctionArgs = servicebus.GetTopicFunctionArgs;
 /**
  * @deprecated This type has moved to the [servicebus] module.
  */
-export type TopicEventSubscriptionArgs = servicebus.TopicEventSubscriptionArgs;
+export type TopicEventSubscriptionArgs<OS extends appservice.FunctionAppOS | undefined = undefined> = servicebus.TopicEventSubscriptionArgs<OS>;
 
 declare module "./topic" {
     interface Topic {
         /**
          * @deprecated The [Topic] type has moved to the [servicebus] module.
          */
-        onEvent(
-            name: string, args: ServiceBusCallback | TopicEventSubscriptionArgs, opts?: pulumi.ComponentResourceOptions): TopicEventSubscription;
+        onEvent<OS extends appservice.FunctionAppOS | undefined = undefined>(
+            name: string, args: ServiceBusCallback | TopicEventSubscriptionArgs<OS>, opts?: pulumi.ComponentResourceOptions): TopicEventSubscription<OS>;
 
         /**
          * @deprecated The [Topic] type has moved to the [servicebus] module.
@@ -333,7 +347,7 @@ export { EventGridFunction, EventGridCallbackSubscription } from "../eventgrid";
 /**
  * @deprecated This type has moved to the [eventgrid] module.
  */
-export type EventGridCallbackSubscriptionArgs<T> = eventgrid.EventGridCallbackSubscriptionArgs<T>;
+export type EventGridCallbackSubscriptionArgs<T, OS extends appservice.FunctionAppOS | undefined = undefined> = eventgrid.EventGridCallbackSubscriptionArgs<T, OS>;
 
 /**
  * @deprecated This type has moved to the [eventgrid] module.
@@ -343,12 +357,12 @@ export type EventGridScope = eventgrid.EventGridScope;
 /**
  * @deprecated This type has moved to the [eventgrid] module.
  */
-export type StorageAccountEventGridCallbackSubscriptionArgs<T> = eventgrid.StorageAccountEventGridCallbackSubscriptionArgs<T>;
+export type StorageAccountEventGridCallbackSubscriptionArgs<T, OS extends appservice.FunctionAppOS | undefined = undefined> = eventgrid.StorageAccountEventGridCallbackSubscriptionArgs<T, OS>;
 
 /**
  * @deprecated This type has moved to the [eventgrid] module.
  */
-export type ResourceGroupEventGridCallbackSubscriptionArgs = eventgrid.ResourceGroupEventGridCallbackSubscriptionArgs;
+export type ResourceGroupEventGridCallbackSubscriptionArgs<OS extends appservice.FunctionAppOS | undefined = undefined> = eventgrid.ResourceGroupEventGridCallbackSubscriptionArgs<OS>;
 
 /**
  * Contains hooks to subscribe to different kinds of Event Grid events.

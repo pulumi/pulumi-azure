@@ -29,9 +29,9 @@ import javax.annotation.Nullable;
 /**
  * Manages an App Service (within an App Service Plan).
  * 
- * &gt; **NOTE:** This resource has been deprecated and will be removed in version 6.0 of the provider. Please use `azure.appservice.LinuxWebApp` and `azure.appservice.WindowsWebApp` resources instead.
+ * &gt; **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use `azure.appservice.LinuxWebApp` and `azure.appservice.WindowsWebApp` resources instead.
  * 
- * &gt; **Note:** When using Slots - the `appSettings`, `connectionString` and `siteConfig` blocks on the `azure.appservice.AppService` resource will be overwritten when promoting a Slot using the `azure.appservice.ActiveSlot` resource.
+ * &gt; **Note:** When using Slots - the `appSettings`, `connectionString` and `siteConfig` blocks on the `azure.appservice.AppService` resource will be overwritten when promoting a Slot using the `azurermAppServiceActiveSlot` resource.
  * 
  * ## Example Usage
  * 
@@ -111,7 +111,10 @@ import javax.annotation.Nullable;
  * $ pulumi import azure:appservice/appService:AppService instance1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Web/sites/instance1
  * ```
  * 
+ * @deprecated azure.appservice.AppService has been deprecated in favor of azure.appservice.LinuxWebApp and azure.appservice.WindowsWebApp and will be removed in a future major version of the provider.
+ * 
  */
+@Deprecated
 @ResourceType(type="azure:appservice/appService:AppService")
 public class AppService extends com.pulumi.resources.CustomResource {
     /**

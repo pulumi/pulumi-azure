@@ -145,6 +145,7 @@ class SlotVirtualNetworkSwiftConnection(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_azure as azure
+        import pulumi_azurerm as azurerm
 
         example = azure.core.ResourceGroup("example",
             name="example-resources",
@@ -179,14 +180,14 @@ class SlotVirtualNetworkSwiftConnection(pulumi.CustomResource):
             location=example.location,
             resource_group_name=example.name,
             app_service_plan_id=example_plan.id)
-        example_staging = azure.appservice.Slot("example-staging",
-            name="staging",
+        example_staging = azurerm.AppServiceSlot("example-staging",
+            name=staging,
             app_service_name=example_app_service.name,
             location=example.location,
             resource_group_name=example.name,
             app_service_plan_id=example_plan.id)
         example_slot_virtual_network_swift_connection = azure.appservice.SlotVirtualNetworkSwiftConnection("example",
-            slot_name=example_staging.name,
+            slot_name=example_staging["name"],
             app_service_id=example_app_service.id,
             subnet_id=example_subnet.id)
         ```
@@ -227,6 +228,7 @@ class SlotVirtualNetworkSwiftConnection(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_azure as azure
+        import pulumi_azurerm as azurerm
 
         example = azure.core.ResourceGroup("example",
             name="example-resources",
@@ -261,14 +263,14 @@ class SlotVirtualNetworkSwiftConnection(pulumi.CustomResource):
             location=example.location,
             resource_group_name=example.name,
             app_service_plan_id=example_plan.id)
-        example_staging = azure.appservice.Slot("example-staging",
-            name="staging",
+        example_staging = azurerm.AppServiceSlot("example-staging",
+            name=staging,
             app_service_name=example_app_service.name,
             location=example.location,
             resource_group_name=example.name,
             app_service_plan_id=example_plan.id)
         example_slot_virtual_network_swift_connection = azure.appservice.SlotVirtualNetworkSwiftConnection("example",
-            slot_name=example_staging.name,
+            slot_name=example_staging["name"],
             app_service_id=example_app_service.id,
             subnet_id=example_subnet.id)
         ```

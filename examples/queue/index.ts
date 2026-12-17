@@ -13,12 +13,12 @@ const storageAccount = new azure.storage.Account("storage", {
 
 // And an input queue to send messages into
 const queue1 = new azure.storage.Queue("queue1", {
-   storageAccountName: storageAccount.name,
+   storageAccountId: storageAccount.id,
 });
 
 // And an input queue to send messages into
 const queue2 = new azure.storage.Queue("queue2", {
-    storageAccountName: storageAccount.name,
+    storageAccountId: storageAccount.id,
  });
 
 // HTTP Function will send a message to the first queue on each request
@@ -52,8 +52,10 @@ queue1.onEvent("NewMessage",  {
     },
 });
 
-// When a message is forwarded, fire another event
+// When a message is forwarded, fire another event. This one runs on a LinuxFunctionApp; without
+// `os`, the helpers create the deprecated FunctionApp, as for "NewMessage" above.
 queue2.onEvent("ForwardedMessage",  {
+    os: "linux",
     nodeVersion: "~22",
     callback: async (context, msg) => {
         console.log(msg);

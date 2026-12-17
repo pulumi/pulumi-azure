@@ -83,14 +83,6 @@ namespace Pulumi.Azure.ArmMsi
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
-        [Output("parentId")]
-        [Obsolete(@"`ParentId` has been renamed to `UserAssignedIdentityId` and will be removed in v5.0 of the AzureRM Provider")]
-        public Output<string> ParentId { get; private set; } = null!;
-
-        [Output("resourceGroupName")]
-        [Obsolete(@"This field is no longer used and will be removed in the next major version of the Azure Provider")]
-        public Output<string> ResourceGroupName { get; private set; } = null!;
-
         /// <summary>
         /// Specifies the subject for this Federated Identity Credential.
         /// </summary>
@@ -167,14 +159,6 @@ namespace Pulumi.Azure.ArmMsi
         [Input("name")]
         public Input<string>? Name { get; set; }
 
-        [Input("parentId")]
-        [Obsolete(@"`ParentId` has been renamed to `UserAssignedIdentityId` and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<string>? ParentId { get; set; }
-
-        [Input("resourceGroupName")]
-        [Obsolete(@"This field is no longer used and will be removed in the next major version of the Azure Provider")]
-        public Input<string>? ResourceGroupName { get; set; }
-
         /// <summary>
         /// Specifies the subject for this Federated Identity Credential.
         /// </summary>
@@ -184,8 +168,8 @@ namespace Pulumi.Azure.ArmMsi
         /// <summary>
         /// Specifies the ID of the User Assigned Identity for this Federated Identity Credential. Changing this forces a new Federated Identity Credential to be created.
         /// </summary>
-        [Input("userAssignedIdentityId")]
-        public Input<string>? UserAssignedIdentityId { get; set; }
+        [Input("userAssignedIdentityId", required: true)]
+        public Input<string> UserAssignedIdentityId { get; set; } = null!;
 
         public FederatedIdentityCredentialArgs()
         {
@@ -212,14 +196,6 @@ namespace Pulumi.Azure.ArmMsi
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
-
-        [Input("parentId")]
-        [Obsolete(@"`ParentId` has been renamed to `UserAssignedIdentityId` and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<string>? ParentId { get; set; }
-
-        [Input("resourceGroupName")]
-        [Obsolete(@"This field is no longer used and will be removed in the next major version of the Azure Provider")]
-        public Input<string>? ResourceGroupName { get; set; }
 
         /// <summary>
         /// Specifies the subject for this Federated Identity Credential.

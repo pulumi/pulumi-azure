@@ -155,11 +155,21 @@ export class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
      */
     declare public readonly automaticOsUpgradePolicy: pulumi.Output<outputs.compute.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy | undefined>;
     /**
+     * (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+     */
+    declare public readonly automaticUpdatesEnabled: pulumi.Output<boolean | undefined>;
+    /**
+     * Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `healthProbeId` or a health extension must be configured.
+     */
+    declare public readonly automaticZoneRebalancingEnabled: pulumi.Output<boolean | undefined>;
+    /**
      * A `bootDiagnostics` block as defined below.
      */
     declare public readonly bootDiagnostics: pulumi.Output<outputs.compute.WindowsVirtualMachineScaleSetBootDiagnostics | undefined>;
     /**
-     * Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+     * Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+     *
+     * > **Note:** Associating a `capacityReservationGroupId` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
      *
      * > **Note:** `capacityReservationGroupId` cannot be used with `proximityPlacementGroupId`
      *
@@ -188,10 +198,6 @@ export class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
      * Specifies the Edge Zone within the Azure Region where this Windows Virtual Machine Scale Set should exist. Changing this forces a new Windows Virtual Machine Scale Set to be created.
      */
     declare public readonly edgeZone: pulumi.Output<string | undefined>;
-    /**
-     * Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-     */
-    declare public readonly enableAutomaticUpdates: pulumi.Output<boolean | undefined>;
     /**
      * Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
      */
@@ -239,7 +245,7 @@ export class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
      */
     declare public readonly instances: pulumi.Output<number>;
     /**
-     * Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+     * Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
      */
     declare public readonly licenseType: pulumi.Output<string | undefined>;
     /**
@@ -293,15 +299,15 @@ export class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
      */
     declare public readonly proximityPlacementGroupId: pulumi.Output<string | undefined>;
     /**
-     * Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+     * Whether `resilient VM creation` is enabled. Defaults to `false`.
      *
-     * > **Note:** `resilientVmCreationEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
      */
     declare public readonly resilientVmCreationEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+     * Whether `resilient VM deletion` is enabled. Defaults to `false`.
      *
-     * > **Note:** `resilientVmDeletionEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
      */
     declare public readonly resilientVmDeletionEnabled: pulumi.Output<boolean | undefined>;
     /**
@@ -309,7 +315,9 @@ export class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupName: pulumi.Output<string>;
     /**
-     * A `rollingUpgradePolicy` block as defined below. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+     * A `rollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+     *
+     * > **Note:** `rollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
      */
     declare public readonly rollingUpgradePolicy: pulumi.Output<outputs.compute.WindowsVirtualMachineScaleSetRollingUpgradePolicy | undefined>;
     /**
@@ -414,6 +422,8 @@ export class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
             resourceInputs["adminUsername"] = state?.adminUsername;
             resourceInputs["automaticInstanceRepair"] = state?.automaticInstanceRepair;
             resourceInputs["automaticOsUpgradePolicy"] = state?.automaticOsUpgradePolicy;
+            resourceInputs["automaticUpdatesEnabled"] = state?.automaticUpdatesEnabled;
+            resourceInputs["automaticZoneRebalancingEnabled"] = state?.automaticZoneRebalancingEnabled;
             resourceInputs["bootDiagnostics"] = state?.bootDiagnostics;
             resourceInputs["capacityReservationGroupId"] = state?.capacityReservationGroupId;
             resourceInputs["computerNamePrefix"] = state?.computerNamePrefix;
@@ -421,7 +431,6 @@ export class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
             resourceInputs["dataDisks"] = state?.dataDisks;
             resourceInputs["doNotRunExtensionsOnOverprovisionedMachines"] = state?.doNotRunExtensionsOnOverprovisionedMachines;
             resourceInputs["edgeZone"] = state?.edgeZone;
-            resourceInputs["enableAutomaticUpdates"] = state?.enableAutomaticUpdates;
             resourceInputs["encryptionAtHostEnabled"] = state?.encryptionAtHostEnabled;
             resourceInputs["evictionPolicy"] = state?.evictionPolicy;
             resourceInputs["extensionOperationsEnabled"] = state?.extensionOperationsEnabled;
@@ -495,6 +504,8 @@ export class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
             resourceInputs["adminUsername"] = args?.adminUsername;
             resourceInputs["automaticInstanceRepair"] = args?.automaticInstanceRepair;
             resourceInputs["automaticOsUpgradePolicy"] = args?.automaticOsUpgradePolicy;
+            resourceInputs["automaticUpdatesEnabled"] = args?.automaticUpdatesEnabled;
+            resourceInputs["automaticZoneRebalancingEnabled"] = args?.automaticZoneRebalancingEnabled;
             resourceInputs["bootDiagnostics"] = args?.bootDiagnostics;
             resourceInputs["capacityReservationGroupId"] = args?.capacityReservationGroupId;
             resourceInputs["computerNamePrefix"] = args?.computerNamePrefix;
@@ -502,7 +513,6 @@ export class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
             resourceInputs["dataDisks"] = args?.dataDisks;
             resourceInputs["doNotRunExtensionsOnOverprovisionedMachines"] = args?.doNotRunExtensionsOnOverprovisionedMachines;
             resourceInputs["edgeZone"] = args?.edgeZone;
-            resourceInputs["enableAutomaticUpdates"] = args?.enableAutomaticUpdates;
             resourceInputs["encryptionAtHostEnabled"] = args?.encryptionAtHostEnabled;
             resourceInputs["evictionPolicy"] = args?.evictionPolicy;
             resourceInputs["extensionOperationsEnabled"] = args?.extensionOperationsEnabled;
@@ -586,11 +596,21 @@ export interface WindowsVirtualMachineScaleSetState {
      */
     automaticOsUpgradePolicy?: pulumi.Input<inputs.compute.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy | undefined>;
     /**
+     * (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+     */
+    automaticUpdatesEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `healthProbeId` or a health extension must be configured.
+     */
+    automaticZoneRebalancingEnabled?: pulumi.Input<boolean | undefined>;
+    /**
      * A `bootDiagnostics` block as defined below.
      */
     bootDiagnostics?: pulumi.Input<inputs.compute.WindowsVirtualMachineScaleSetBootDiagnostics | undefined>;
     /**
-     * Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+     * Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+     *
+     * > **Note:** Associating a `capacityReservationGroupId` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
      *
      * > **Note:** `capacityReservationGroupId` cannot be used with `proximityPlacementGroupId`
      *
@@ -619,10 +639,6 @@ export interface WindowsVirtualMachineScaleSetState {
      * Specifies the Edge Zone within the Azure Region where this Windows Virtual Machine Scale Set should exist. Changing this forces a new Windows Virtual Machine Scale Set to be created.
      */
     edgeZone?: pulumi.Input<string | undefined>;
-    /**
-     * Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-     */
-    enableAutomaticUpdates?: pulumi.Input<boolean | undefined>;
     /**
      * Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
      */
@@ -670,7 +686,7 @@ export interface WindowsVirtualMachineScaleSetState {
      */
     instances?: pulumi.Input<number | undefined>;
     /**
-     * Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+     * Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
      */
     licenseType?: pulumi.Input<string | undefined>;
     /**
@@ -724,15 +740,15 @@ export interface WindowsVirtualMachineScaleSetState {
      */
     proximityPlacementGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+     * Whether `resilient VM creation` is enabled. Defaults to `false`.
      *
-     * > **Note:** `resilientVmCreationEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
      */
     resilientVmCreationEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+     * Whether `resilient VM deletion` is enabled. Defaults to `false`.
      *
-     * > **Note:** `resilientVmDeletionEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
      */
     resilientVmDeletionEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -740,7 +756,9 @@ export interface WindowsVirtualMachineScaleSetState {
      */
     resourceGroupName?: pulumi.Input<string | undefined>;
     /**
-     * A `rollingUpgradePolicy` block as defined below. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+     * A `rollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+     *
+     * > **Note:** `rollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
      */
     rollingUpgradePolicy?: pulumi.Input<inputs.compute.WindowsVirtualMachineScaleSetRollingUpgradePolicy | undefined>;
     /**
@@ -858,11 +876,21 @@ export interface WindowsVirtualMachineScaleSetArgs {
      */
     automaticOsUpgradePolicy?: pulumi.Input<inputs.compute.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy | undefined>;
     /**
+     * (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+     */
+    automaticUpdatesEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `healthProbeId` or a health extension must be configured.
+     */
+    automaticZoneRebalancingEnabled?: pulumi.Input<boolean | undefined>;
+    /**
      * A `bootDiagnostics` block as defined below.
      */
     bootDiagnostics?: pulumi.Input<inputs.compute.WindowsVirtualMachineScaleSetBootDiagnostics | undefined>;
     /**
-     * Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+     * Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+     *
+     * > **Note:** Associating a `capacityReservationGroupId` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
      *
      * > **Note:** `capacityReservationGroupId` cannot be used with `proximityPlacementGroupId`
      *
@@ -891,10 +919,6 @@ export interface WindowsVirtualMachineScaleSetArgs {
      * Specifies the Edge Zone within the Azure Region where this Windows Virtual Machine Scale Set should exist. Changing this forces a new Windows Virtual Machine Scale Set to be created.
      */
     edgeZone?: pulumi.Input<string | undefined>;
-    /**
-     * Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-     */
-    enableAutomaticUpdates?: pulumi.Input<boolean | undefined>;
     /**
      * Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
      */
@@ -942,7 +966,7 @@ export interface WindowsVirtualMachineScaleSetArgs {
      */
     instances: pulumi.Input<number>;
     /**
-     * Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+     * Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
      */
     licenseType?: pulumi.Input<string | undefined>;
     /**
@@ -996,15 +1020,15 @@ export interface WindowsVirtualMachineScaleSetArgs {
      */
     proximityPlacementGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+     * Whether `resilient VM creation` is enabled. Defaults to `false`.
      *
-     * > **Note:** `resilientVmCreationEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
      */
     resilientVmCreationEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+     * Whether `resilient VM deletion` is enabled. Defaults to `false`.
      *
-     * > **Note:** `resilientVmDeletionEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
      */
     resilientVmDeletionEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -1012,7 +1036,9 @@ export interface WindowsVirtualMachineScaleSetArgs {
      */
     resourceGroupName: pulumi.Input<string>;
     /**
-     * A `rollingUpgradePolicy` block as defined below. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+     * A `rollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+     *
+     * > **Note:** `rollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
      */
     rollingUpgradePolicy?: pulumi.Input<inputs.compute.WindowsVirtualMachineScaleSetRollingUpgradePolicy | undefined>;
     /**

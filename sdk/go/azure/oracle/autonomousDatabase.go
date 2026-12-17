@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,7 +21,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/oracle"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/oracle"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -66,15 +66,17 @@ import (
 //
 // * `customerContacts` - (Optional) Specifies a list of customer contacts as email addresses. Changing this forces a new Autonomous Database to be created.
 //
-// * `tags` - (Optional) A mapping of tags which should be assigned to the Autonomous Database.
-//
 // * `longTermBackupSchedule` - (Optional) A `longTermBackupSchedule` block as defined below.
 //
 // > **Note:** for more information see [Create Long-Term Backups on Autonomous Database](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/backup-long-term.html#GUID-BD76E02E-AEB0-4450-A6AB-5C9EB1F4EAD0)
 //
+// * `maintenancePatchLevel` - (Optional) The maintenance patch level for the Autonomous Database. Defaults to `Regular`. Possible values are `Early` and `Regular`.
+//
+// * `tags` - (Optional) A mapping of tags which should be assigned to the Autonomous Database.
+//
 // ***
 //
-// A `longTermBackupSchedule` blocks supports the following:
+// A `longTermBackupSchedule` block supports the following:
 //
 // * `repeatCadence` - (Required) Specifies the schedule for automated long-term backups. Possible values are `Weekly`, `Monthly`, `Yearly`, or `OneTime` (does not repeat) . For example, if the Backup date and Time is `Jan 24, 2025 00:09:00 UTC` and this is a Tuesday, and Weekly is selected, the long-term backup will happen every Tuesday.
 //
@@ -134,6 +136,7 @@ type AutonomousDatabase struct {
 	// The Azure Region where the Autonomous Database should exist. Changing this forces a new Autonomous Database to be created.
 	Location               pulumi.StringOutput                               `pulumi:"location"`
 	LongTermBackupSchedule AutonomousDatabaseLongTermBackupSchedulePtrOutput `pulumi:"longTermBackupSchedule"`
+	MaintenancePatchLevel  pulumi.StringPtrOutput                            `pulumi:"maintenancePatchLevel"`
 	// Specifies if the Autonomous Database requires mTLS connections. Changing this forces a new Autonomous Database to be created. Default value `false`.
 	//
 	// > **Note:** `mtlsConnectionRequired`  must be set to `true` for all workload types except 'APEX' when creating a database with public access.
@@ -142,6 +145,8 @@ type AutonomousDatabase struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The national character set for the autonomous database. Changing this forces a new Autonomous Database to be created. The default is AL16UTF16. Allowed values are: AL16UTF16 or UTF8.
 	NationalCharacterSet pulumi.StringOutput `pulumi:"nationalCharacterSet"`
+	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Autonomous Database.
+	Ocid pulumi.StringOutput `pulumi:"ocid"`
 	// The name of the Resource Group where the Autonomous Database should exist. Changing this forces a new Autonomous Database to be created.
 	ResourceGroupName pulumi.StringOutput `pulumi:"resourceGroupName"`
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the subnet the resource is associated with. Changing this forces a new Autonomous Database to be created.
@@ -266,6 +271,7 @@ type autonomousDatabaseState struct {
 	// The Azure Region where the Autonomous Database should exist. Changing this forces a new Autonomous Database to be created.
 	Location               *string                                   `pulumi:"location"`
 	LongTermBackupSchedule *AutonomousDatabaseLongTermBackupSchedule `pulumi:"longTermBackupSchedule"`
+	MaintenancePatchLevel  *string                                   `pulumi:"maintenancePatchLevel"`
 	// Specifies if the Autonomous Database requires mTLS connections. Changing this forces a new Autonomous Database to be created. Default value `false`.
 	//
 	// > **Note:** `mtlsConnectionRequired`  must be set to `true` for all workload types except 'APEX' when creating a database with public access.
@@ -274,6 +280,8 @@ type autonomousDatabaseState struct {
 	Name *string `pulumi:"name"`
 	// The national character set for the autonomous database. Changing this forces a new Autonomous Database to be created. The default is AL16UTF16. Allowed values are: AL16UTF16 or UTF8.
 	NationalCharacterSet *string `pulumi:"nationalCharacterSet"`
+	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Autonomous Database.
+	Ocid *string `pulumi:"ocid"`
 	// The name of the Resource Group where the Autonomous Database should exist. Changing this forces a new Autonomous Database to be created.
 	ResourceGroupName *string `pulumi:"resourceGroupName"`
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the subnet the resource is associated with. Changing this forces a new Autonomous Database to be created.
@@ -317,6 +325,7 @@ type AutonomousDatabaseState struct {
 	// The Azure Region where the Autonomous Database should exist. Changing this forces a new Autonomous Database to be created.
 	Location               pulumi.StringPtrInput
 	LongTermBackupSchedule AutonomousDatabaseLongTermBackupSchedulePtrInput
+	MaintenancePatchLevel  pulumi.StringPtrInput
 	// Specifies if the Autonomous Database requires mTLS connections. Changing this forces a new Autonomous Database to be created. Default value `false`.
 	//
 	// > **Note:** `mtlsConnectionRequired`  must be set to `true` for all workload types except 'APEX' when creating a database with public access.
@@ -325,6 +334,8 @@ type AutonomousDatabaseState struct {
 	Name pulumi.StringPtrInput
 	// The national character set for the autonomous database. Changing this forces a new Autonomous Database to be created. The default is AL16UTF16. Allowed values are: AL16UTF16 or UTF8.
 	NationalCharacterSet pulumi.StringPtrInput
+	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Autonomous Database.
+	Ocid pulumi.StringPtrInput
 	// The name of the Resource Group where the Autonomous Database should exist. Changing this forces a new Autonomous Database to be created.
 	ResourceGroupName pulumi.StringPtrInput
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the subnet the resource is associated with. Changing this forces a new Autonomous Database to be created.
@@ -378,6 +389,7 @@ type autonomousDatabaseArgs struct {
 	// The Azure Region where the Autonomous Database should exist. Changing this forces a new Autonomous Database to be created.
 	Location               *string                                   `pulumi:"location"`
 	LongTermBackupSchedule *AutonomousDatabaseLongTermBackupSchedule `pulumi:"longTermBackupSchedule"`
+	MaintenancePatchLevel  *string                                   `pulumi:"maintenancePatchLevel"`
 	// Specifies if the Autonomous Database requires mTLS connections. Changing this forces a new Autonomous Database to be created. Default value `false`.
 	//
 	// > **Note:** `mtlsConnectionRequired`  must be set to `true` for all workload types except 'APEX' when creating a database with public access.
@@ -430,6 +442,7 @@ type AutonomousDatabaseArgs struct {
 	// The Azure Region where the Autonomous Database should exist. Changing this forces a new Autonomous Database to be created.
 	Location               pulumi.StringPtrInput
 	LongTermBackupSchedule AutonomousDatabaseLongTermBackupSchedulePtrInput
+	MaintenancePatchLevel  pulumi.StringPtrInput
 	// Specifies if the Autonomous Database requires mTLS connections. Changing this forces a new Autonomous Database to be created. Default value `false`.
 	//
 	// > **Note:** `mtlsConnectionRequired`  must be set to `true` for all workload types except 'APEX' when creating a database with public access.
@@ -617,6 +630,10 @@ func (o AutonomousDatabaseOutput) LongTermBackupSchedule() AutonomousDatabaseLon
 	}).(AutonomousDatabaseLongTermBackupSchedulePtrOutput)
 }
 
+func (o AutonomousDatabaseOutput) MaintenancePatchLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabase) pulumi.StringPtrOutput { return v.MaintenancePatchLevel }).(pulumi.StringPtrOutput)
+}
+
 // Specifies if the Autonomous Database requires mTLS connections. Changing this forces a new Autonomous Database to be created. Default value `false`.
 //
 // > **Note:** `mtlsConnectionRequired`  must be set to `true` for all workload types except 'APEX' when creating a database with public access.
@@ -632,6 +649,11 @@ func (o AutonomousDatabaseOutput) Name() pulumi.StringOutput {
 // The national character set for the autonomous database. Changing this forces a new Autonomous Database to be created. The default is AL16UTF16. Allowed values are: AL16UTF16 or UTF8.
 func (o AutonomousDatabaseOutput) NationalCharacterSet() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutonomousDatabase) pulumi.StringOutput { return v.NationalCharacterSet }).(pulumi.StringOutput)
+}
+
+// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Autonomous Database.
+func (o AutonomousDatabaseOutput) Ocid() pulumi.StringOutput {
+	return o.ApplyT(func(v *AutonomousDatabase) pulumi.StringOutput { return v.Ocid }).(pulumi.StringOutput)
 }
 
 // The name of the Resource Group where the Autonomous Database should exist. Changing this forces a new Autonomous Database to be created.

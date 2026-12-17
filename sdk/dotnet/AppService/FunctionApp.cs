@@ -12,7 +12,7 @@ namespace Pulumi.Azure.AppService
     /// <summary>
     /// Manages a Function App.
     /// 
-    /// &gt; **NOTE:** This resource has been deprecated and will be removed in version 6.0 of the provider. Please use `azure.appservice.LinuxFunctionApp` and `azure.appservice.WindowsFunctionApp` resources instead.
+    /// &gt; **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use `azure.appservice.LinuxFunctionApp` and `azure.appservice.WindowsFunctionApp` resources instead.
     /// 
     /// &gt; **Note:** To connect an Azure Function App and a subnet within the same region `azure.appservice.VirtualNetworkSwiftConnection` can be used.
     /// For an example, check the `azure.appservice.VirtualNetworkSwiftConnection` documentation.
@@ -188,6 +188,7 @@ namespace Pulumi.Azure.AppService
     /// $ pulumi import azure:appservice/functionApp:FunctionApp functionapp1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Web/sites/functionapp1
     /// ```
     /// </summary>
+    [Obsolete(@"azure.appservice.FunctionApp has been deprecated in favor of azure.appservice.LinuxFunctionApp and azure.appservice.WindowsFunctionApp and will be removed in a future major version of the provider.")]
     [AzureResourceType("azure:appservice/functionApp:FunctionApp")]
     public partial class FunctionApp : global::Pulumi.CustomResource
     {

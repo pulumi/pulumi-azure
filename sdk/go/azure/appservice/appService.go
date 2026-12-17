@@ -8,15 +8,15 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 // Manages an App Service (within an App Service Plan).
 //
-// > **NOTE:** This resource has been deprecated and will be removed in version 6.0 of the provider. Please use `appservice.LinuxWebApp` and `appservice.WindowsWebApp` resources instead.
+// > **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use `appservice.LinuxWebApp` and `appservice.WindowsWebApp` resources instead.
 //
-// > **Note:** When using Slots - the `appSettings`, `connectionString` and `siteConfig` blocks on the `appservice.AppService` resource will be overwritten when promoting a Slot using the `appservice.ActiveSlot` resource.
+// > **Note:** When using Slots - the `appSettings`, `connectionString` and `siteConfig` blocks on the `appservice.AppService` resource will be overwritten when promoting a Slot using the `azurermAppServiceActiveSlot` resource.
 //
 // ## Example Usage
 //
@@ -27,8 +27,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/appservice"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/appservice"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -90,6 +90,8 @@ import (
 // ```sh
 // $ pulumi import azure:appservice/appService:AppService instance1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Web/sites/instance1
 // ```
+//
+// Deprecated: azure.appservice.AppService has been deprecated in favor of azure.appservice.LinuxWebApp and azure.appservice.WindowsWebApp and will be removed in a future major version of the provider.
 type AppService struct {
 	pulumi.CustomResourceState
 

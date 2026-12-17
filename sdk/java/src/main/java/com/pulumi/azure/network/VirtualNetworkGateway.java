@@ -149,7 +149,7 @@ import javax.annotation.Nullable;
  * &lt;!-- This section is generated, changes will be overwritten --&gt;
  * This resource uses the following Azure API Providers:
  * 
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  * 
  * ## Import
  * 
@@ -181,14 +181,14 @@ public class VirtualNetworkGateway extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="bgpEnabled", refs={Boolean.class}, tree="[0]")
-    private Output<Boolean> bgpEnabled;
+    private Output</* @Nullable */ Boolean> bgpEnabled;
 
     /**
      * @return If `true`, BGP (Border Gateway Protocol) will be enabled for this Virtual Network Gateway. Defaults to `false`.
      * 
      */
-    public Output<Boolean> bgpEnabled() {
-        return this.bgpEnabled;
+    public Output<Optional<Boolean>> bgpEnabled() {
+        return Codegen.optional(this.bgpEnabled);
     }
     /**
      * Is BGP Route Translation for NAT enabled? Defaults to `false`.
@@ -205,14 +205,14 @@ public class VirtualNetworkGateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.bgpRouteTranslationForNatEnabled);
     }
     /**
-     * A `bgpSettings` block which is documented below. In this block the BGP specific settings can be defined.
+     * A `bgpSettings` block which is defined below. In this block the BGP specific settings can be defined.
      * 
      */
     @Export(name="bgpSettings", refs={VirtualNetworkGatewayBgpSettings.class}, tree="[0]")
     private Output<VirtualNetworkGatewayBgpSettings> bgpSettings;
 
     /**
-     * @return A `bgpSettings` block which is documented below. In this block the BGP specific settings can be defined.
+     * @return A `bgpSettings` block which is defined below. In this block the BGP specific settings can be defined.
      * 
      */
     public Output<VirtualNetworkGatewayBgpSettings> bgpSettings() {
@@ -273,17 +273,6 @@ public class VirtualNetworkGateway extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> edgeZone() {
         return Codegen.optional(this.edgeZone);
-    }
-    /**
-     * @deprecated the `enableBgp` property has been deprecated in favour of the `bgpEnabled` property and will be removed in v5.0 of the AzureRM Provider
-     * 
-     */
-    @Deprecated
-    @Export(name="enableBgp", refs={Boolean.class}, tree="[0]")
-    private Output<Boolean> enableBgp;
-
-    public Output<Boolean> enableBgp() {
-        return this.enableBgp;
     }
     /**
      * The Generation of the Virtual Network gateway. Possible values include `Generation1`, `Generation2` or `None`. Changing this forces a new resource to be created.
@@ -524,14 +513,14 @@ public class VirtualNetworkGateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.virtualWanTrafficEnabled);
     }
     /**
-     * A `vpnClientConfiguration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+     * A `vpnClientConfiguration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
      * 
      */
     @Export(name="vpnClientConfiguration", refs={VirtualNetworkGatewayVpnClientConfiguration.class}, tree="[0]")
     private Output</* @Nullable */ VirtualNetworkGatewayVpnClientConfiguration> vpnClientConfiguration;
 
     /**
-     * @return A `vpnClientConfiguration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+     * @return A `vpnClientConfiguration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
      * 
      */
     public Output<Optional<VirtualNetworkGatewayVpnClientConfiguration>> vpnClientConfiguration() {

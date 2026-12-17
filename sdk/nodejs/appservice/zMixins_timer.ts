@@ -199,12 +199,12 @@ export interface TimerFunctionArgs extends mod.CallbackFunctionArgs<TimerContext
     runOnStartup?: pulumi.Input<boolean>;
 };
 
-export interface TimerSubscriptionArgs extends TimerFunctionArgs, mod.CallbackFunctionAppArgs<TimerContext, TimerInfo, mod.FunctionDefaultResponse> {
+export interface TimerSubscriptionArgs<OS extends mod.FunctionAppOS | undefined = undefined> extends TimerFunctionArgs, mod.CallbackFunctionAppArgs<TimerContext, TimerInfo, mod.FunctionDefaultResponse, OS> {
 }
 
-export class TimerSubscription extends mod.EventSubscription<TimerContext, TimerInfo, mod.FunctionDefaultResponse> {
+export class TimerSubscription<OS extends mod.FunctionAppOS | undefined = undefined> extends mod.EventSubscription<TimerContext, TimerInfo, mod.FunctionDefaultResponse, OS> {
     constructor(name: string,
-                args: TimerSubscriptionArgs,
+                args: TimerSubscriptionArgs<OS>,
                 opts: pulumi.CustomResourceOptions = {}) {
         super("azure:appservice:TimerSubscription", name, new TimerFunction(name, args), args, opts);
         this.registerOutputs();

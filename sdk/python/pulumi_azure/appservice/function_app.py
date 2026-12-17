@@ -832,8 +832,13 @@ class _FunctionAppState:
         pulumi.set(self, "version", value)
 
 
+warnings.warn("""azure.appservice.FunctionApp has been deprecated in favor of azure.appservice.LinuxFunctionApp and azure.appservice.WindowsFunctionApp and will be removed in a future major version of the provider.""", DeprecationWarning)
+
+
 @pulumi.type_token("azure:appservice/functionApp:FunctionApp")
 class FunctionApp(pulumi.CustomResource):
+    warnings.warn("""azure.appservice.FunctionApp has been deprecated in favor of azure.appservice.LinuxFunctionApp and azure.appservice.WindowsFunctionApp and will be removed in a future major version of the provider.""", DeprecationWarning)
+
     @overload
     def __init__(__self__,
                  resource_name: str,
@@ -863,7 +868,7 @@ class FunctionApp(pulumi.CustomResource):
         """
         Manages a Function App.
 
-        > **NOTE:** This resource has been deprecated and will be removed in version 6.0 of the provider. Please use `appservice.LinuxFunctionApp` and `appservice.WindowsFunctionApp` resources instead.
+        > **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use `appservice.LinuxFunctionApp` and `appservice.WindowsFunctionApp` resources instead.
 
         > **Note:** To connect an Azure Function App and a subnet within the same region `appservice.VirtualNetworkSwiftConnection` can be used.
         For an example, check the `appservice.VirtualNetworkSwiftConnection` documentation.
@@ -1027,7 +1032,7 @@ class FunctionApp(pulumi.CustomResource):
         """
         Manages a Function App.
 
-        > **NOTE:** This resource has been deprecated and will be removed in version 6.0 of the provider. Please use `appservice.LinuxFunctionApp` and `appservice.WindowsFunctionApp` resources instead.
+        > **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use `appservice.LinuxFunctionApp` and `appservice.WindowsFunctionApp` resources instead.
 
         > **Note:** To connect an Azure Function App and a subnet within the same region `appservice.VirtualNetworkSwiftConnection` can be used.
         For an example, check the `appservice.VirtualNetworkSwiftConnection` documentation.
@@ -1187,6 +1192,7 @@ class FunctionApp(pulumi.CustomResource):
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
+        pulumi.log.warn("""FunctionApp is deprecated: azure.appservice.FunctionApp has been deprecated in favor of azure.appservice.LinuxFunctionApp and azure.appservice.WindowsFunctionApp and will be removed in a future major version of the provider.""")
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
             raise TypeError('Expected resource options to be a ResourceOptions instance')

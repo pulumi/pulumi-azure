@@ -12,6 +12,7 @@ import * as utilities from "../utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as azure from "@pulumi/azure";
+ * import * as azurerm from "@pulumi/azurerm";
  *
  * const example = new azure.core.ResourceGroup("example", {
  *     name: "example-resources",
@@ -51,7 +52,7 @@ import * as utilities from "../utilities";
  *     resourceGroupName: example.name,
  *     appServicePlanId: examplePlan.id,
  * });
- * const example_staging = new azure.appservice.Slot("example-staging", {
+ * const example_staging = new azurerm.index.AppServiceSlot("example-staging", {
  *     name: "staging",
  *     appServiceName: exampleAppService.name,
  *     location: example.location,

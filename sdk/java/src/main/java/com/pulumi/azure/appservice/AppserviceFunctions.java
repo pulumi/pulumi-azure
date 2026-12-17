@@ -4,20 +4,14 @@
 package com.pulumi.azure.appservice;
 
 import com.pulumi.azure.Utilities;
-import com.pulumi.azure.appservice.inputs.GetAppServiceArgs;
-import com.pulumi.azure.appservice.inputs.GetAppServicePlainArgs;
-import com.pulumi.azure.appservice.inputs.GetAppServicePlanArgs;
-import com.pulumi.azure.appservice.inputs.GetAppServicePlanPlainArgs;
 import com.pulumi.azure.appservice.inputs.GetCertificateArgs;
 import com.pulumi.azure.appservice.inputs.GetCertificateOrderArgs;
 import com.pulumi.azure.appservice.inputs.GetCertificateOrderPlainArgs;
 import com.pulumi.azure.appservice.inputs.GetCertificatePlainArgs;
 import com.pulumi.azure.appservice.inputs.GetEnvironmentV3Args;
 import com.pulumi.azure.appservice.inputs.GetEnvironmentV3PlainArgs;
-import com.pulumi.azure.appservice.inputs.GetFunctionAppArgs;
 import com.pulumi.azure.appservice.inputs.GetFunctionAppHostKeysArgs;
 import com.pulumi.azure.appservice.inputs.GetFunctionAppHostKeysPlainArgs;
-import com.pulumi.azure.appservice.inputs.GetFunctionAppPlainArgs;
 import com.pulumi.azure.appservice.inputs.GetLinuxFunctionAppArgs;
 import com.pulumi.azure.appservice.inputs.GetLinuxFunctionAppPlainArgs;
 import com.pulumi.azure.appservice.inputs.GetLinuxWebAppArgs;
@@ -32,13 +26,10 @@ import com.pulumi.azure.appservice.inputs.GetWindowsFunctionAppArgs;
 import com.pulumi.azure.appservice.inputs.GetWindowsFunctionAppPlainArgs;
 import com.pulumi.azure.appservice.inputs.GetWindowsWebAppArgs;
 import com.pulumi.azure.appservice.inputs.GetWindowsWebAppPlainArgs;
-import com.pulumi.azure.appservice.outputs.GetAppServicePlanResult;
-import com.pulumi.azure.appservice.outputs.GetAppServiceResult;
 import com.pulumi.azure.appservice.outputs.GetCertificateOrderResult;
 import com.pulumi.azure.appservice.outputs.GetCertificateResult;
 import com.pulumi.azure.appservice.outputs.GetEnvironmentV3Result;
 import com.pulumi.azure.appservice.outputs.GetFunctionAppHostKeysResult;
-import com.pulumi.azure.appservice.outputs.GetFunctionAppResult;
 import com.pulumi.azure.appservice.outputs.GetLinuxFunctionAppResult;
 import com.pulumi.azure.appservice.outputs.GetLinuxWebAppResult;
 import com.pulumi.azure.appservice.outputs.GetServicePlanResult;
@@ -54,446 +45,6 @@ import com.pulumi.deployment.InvokeOutputOptions;
 import java.util.concurrent.CompletableFuture;
 
 public final class AppserviceFunctions {
-    /**
-     * Use this data source to access information about an existing App Service.
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.LinuxWebApp` and `azure.appservice.WindowsWebApp` data sources instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetAppServiceArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getAppService(GetAppServiceArgs.builder()
-     *             .name("search-app-service")
-     *             .resourceGroupName("search-service")
-     *             .build());
-     * 
-     *         ctx.export("appServiceId", example.id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetAppServiceResult> getAppService(GetAppServiceArgs args) {
-        return getAppService(args, InvokeOptions.Empty);
-    }
-    /**
-     * Use this data source to access information about an existing App Service.
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.LinuxWebApp` and `azure.appservice.WindowsWebApp` data sources instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetAppServiceArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getAppService(GetAppServiceArgs.builder()
-     *             .name("search-app-service")
-     *             .resourceGroupName("search-service")
-     *             .build());
-     * 
-     *         ctx.export("appServiceId", example.id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetAppServiceResult> getAppServicePlain(GetAppServicePlainArgs args) {
-        return getAppServicePlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * Use this data source to access information about an existing App Service.
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.LinuxWebApp` and `azure.appservice.WindowsWebApp` data sources instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetAppServiceArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getAppService(GetAppServiceArgs.builder()
-     *             .name("search-app-service")
-     *             .resourceGroupName("search-service")
-     *             .build());
-     * 
-     *         ctx.export("appServiceId", example.id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetAppServiceResult> getAppService(GetAppServiceArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("azure:appservice/getAppService:getAppService", TypeShape.of(GetAppServiceResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Use this data source to access information about an existing App Service.
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.LinuxWebApp` and `azure.appservice.WindowsWebApp` data sources instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetAppServiceArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getAppService(GetAppServiceArgs.builder()
-     *             .name("search-app-service")
-     *             .resourceGroupName("search-service")
-     *             .build());
-     * 
-     *         ctx.export("appServiceId", example.id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetAppServiceResult> getAppService(GetAppServiceArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("azure:appservice/getAppService:getAppService", TypeShape.of(GetAppServiceResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Use this data source to access information about an existing App Service.
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.LinuxWebApp` and `azure.appservice.WindowsWebApp` data sources instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetAppServiceArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getAppService(GetAppServiceArgs.builder()
-     *             .name("search-app-service")
-     *             .resourceGroupName("search-service")
-     *             .build());
-     * 
-     *         ctx.export("appServiceId", example.id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetAppServiceResult> getAppServicePlain(GetAppServicePlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("azure:appservice/getAppService:getAppService", TypeShape.of(GetAppServiceResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Use this data source to access information about an existing App Service Plan (formerly known as a `Server Farm`).
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.ServicePlan` data source instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetAppServicePlanArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getAppServicePlan(GetAppServicePlanArgs.builder()
-     *             .name("search-app-service-plan")
-     *             .resourceGroupName("search-service")
-     *             .build());
-     * 
-     *         ctx.export("appServicePlanId", example.id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetAppServicePlanResult> getAppServicePlan(GetAppServicePlanArgs args) {
-        return getAppServicePlan(args, InvokeOptions.Empty);
-    }
-    /**
-     * Use this data source to access information about an existing App Service Plan (formerly known as a `Server Farm`).
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.ServicePlan` data source instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetAppServicePlanArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getAppServicePlan(GetAppServicePlanArgs.builder()
-     *             .name("search-app-service-plan")
-     *             .resourceGroupName("search-service")
-     *             .build());
-     * 
-     *         ctx.export("appServicePlanId", example.id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetAppServicePlanResult> getAppServicePlanPlain(GetAppServicePlanPlainArgs args) {
-        return getAppServicePlanPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * Use this data source to access information about an existing App Service Plan (formerly known as a `Server Farm`).
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.ServicePlan` data source instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetAppServicePlanArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getAppServicePlan(GetAppServicePlanArgs.builder()
-     *             .name("search-app-service-plan")
-     *             .resourceGroupName("search-service")
-     *             .build());
-     * 
-     *         ctx.export("appServicePlanId", example.id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetAppServicePlanResult> getAppServicePlan(GetAppServicePlanArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("azure:appservice/getAppServicePlan:getAppServicePlan", TypeShape.of(GetAppServicePlanResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Use this data source to access information about an existing App Service Plan (formerly known as a `Server Farm`).
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.ServicePlan` data source instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetAppServicePlanArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getAppServicePlan(GetAppServicePlanArgs.builder()
-     *             .name("search-app-service-plan")
-     *             .resourceGroupName("search-service")
-     *             .build());
-     * 
-     *         ctx.export("appServicePlanId", example.id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetAppServicePlanResult> getAppServicePlan(GetAppServicePlanArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("azure:appservice/getAppServicePlan:getAppServicePlan", TypeShape.of(GetAppServicePlanResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Use this data source to access information about an existing App Service Plan (formerly known as a `Server Farm`).
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.ServicePlan` data source instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetAppServicePlanArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getAppServicePlan(GetAppServicePlanArgs.builder()
-     *             .name("search-app-service-plan")
-     *             .resourceGroupName("search-service")
-     *             .build());
-     * 
-     *         ctx.export("appServicePlanId", example.id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetAppServicePlanResult> getAppServicePlanPlain(GetAppServicePlanPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("azure:appservice/getAppServicePlan:getAppServicePlan", TypeShape.of(GetAppServicePlanResult.class), args, Utilities.withVersion(options));
-    }
     /**
      * Use this data source to access information about an App Service Certificate.
      * 
@@ -1230,221 +781,6 @@ public final class AppserviceFunctions {
         return Deployment.getInstance().invokeAsync("azure:appservice/getEnvironmentV3:getEnvironmentV3", TypeShape.of(GetEnvironmentV3Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * Use this data source to access information about a Function App.
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.LinuxFunctionApp` and `azure.appservice.WindowsFunctionApp` data sources instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetFunctionAppArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getFunctionApp(GetFunctionAppArgs.builder()
-     *             .name("test-azure-functions")
-     *             .resourceGroupName(exampleAzurermResourceGroup.get("name"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetFunctionAppResult> getFunctionApp(GetFunctionAppArgs args) {
-        return getFunctionApp(args, InvokeOptions.Empty);
-    }
-    /**
-     * Use this data source to access information about a Function App.
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.LinuxFunctionApp` and `azure.appservice.WindowsFunctionApp` data sources instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetFunctionAppArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getFunctionApp(GetFunctionAppArgs.builder()
-     *             .name("test-azure-functions")
-     *             .resourceGroupName(exampleAzurermResourceGroup.get("name"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetFunctionAppResult> getFunctionAppPlain(GetFunctionAppPlainArgs args) {
-        return getFunctionAppPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * Use this data source to access information about a Function App.
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.LinuxFunctionApp` and `azure.appservice.WindowsFunctionApp` data sources instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetFunctionAppArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getFunctionApp(GetFunctionAppArgs.builder()
-     *             .name("test-azure-functions")
-     *             .resourceGroupName(exampleAzurermResourceGroup.get("name"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetFunctionAppResult> getFunctionApp(GetFunctionAppArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("azure:appservice/getFunctionApp:getFunctionApp", TypeShape.of(GetFunctionAppResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Use this data source to access information about a Function App.
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.LinuxFunctionApp` and `azure.appservice.WindowsFunctionApp` data sources instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetFunctionAppArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getFunctionApp(GetFunctionAppArgs.builder()
-     *             .name("test-azure-functions")
-     *             .resourceGroupName(exampleAzurermResourceGroup.get("name"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetFunctionAppResult> getFunctionApp(GetFunctionAppArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("azure:appservice/getFunctionApp:getFunctionApp", TypeShape.of(GetFunctionAppResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Use this data source to access information about a Function App.
-     * 
-     * &gt; **Note:** This data source has been deprecated and will be removed in version 6.0 of the provider. Please use the `azure.appservice.LinuxFunctionApp` and `azure.appservice.WindowsFunctionApp` data sources instead.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.azure.appservice.AppserviceFunctions;
-     * import com.pulumi.azure.appservice.inputs.GetFunctionAppArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var example = AppserviceFunctions.getFunctionApp(GetFunctionAppArgs.builder()
-     *             .name("test-azure-functions")
-     *             .resourceGroupName(exampleAzurermResourceGroup.get("name"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetFunctionAppResult> getFunctionAppPlain(GetFunctionAppPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("azure:appservice/getFunctionApp:getFunctionApp", TypeShape.of(GetFunctionAppResult.class), args, Utilities.withVersion(options));
-    }
-    /**
      * Use this data source to fetch the Host Keys of an existing Function App
      * 
      * ## Example Usage
@@ -1712,8 +1048,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getLinuxFunctionApp(GetLinuxFunctionAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-function-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1761,8 +1097,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getLinuxFunctionApp(GetLinuxFunctionAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-function-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1810,8 +1146,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getLinuxFunctionApp(GetLinuxFunctionAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-function-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1859,8 +1195,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getLinuxFunctionApp(GetLinuxFunctionAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-function-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1908,8 +1244,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getLinuxFunctionApp(GetLinuxFunctionAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-function-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -1957,8 +1293,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getLinuxWebApp(GetLinuxWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2006,8 +1342,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getLinuxWebApp(GetLinuxWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2055,8 +1391,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getLinuxWebApp(GetLinuxWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2104,8 +1440,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getLinuxWebApp(GetLinuxWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2153,8 +1489,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getLinuxWebApp(GetLinuxWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2202,8 +1538,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getServicePlan(GetServicePlanArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-service-plan")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2251,8 +1587,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getServicePlan(GetServicePlanArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-service-plan")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2300,8 +1636,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getServicePlan(GetServicePlanArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-service-plan")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2349,8 +1685,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getServicePlan(GetServicePlanArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-service-plan")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2398,8 +1734,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getServicePlan(GetServicePlanArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-service-plan")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2697,8 +2033,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getStaticWebApp(GetStaticWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-static-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *     }
@@ -2745,8 +2081,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getStaticWebApp(GetStaticWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-static-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *     }
@@ -2793,8 +2129,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getStaticWebApp(GetStaticWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-static-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *     }
@@ -2841,8 +2177,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getStaticWebApp(GetStaticWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-static-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *     }
@@ -2889,8 +2225,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getStaticWebApp(GetStaticWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-static-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *     }
@@ -2937,8 +2273,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getWindowsFunctionApp(GetWindowsFunctionAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-function-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -2986,8 +2322,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getWindowsFunctionApp(GetWindowsFunctionAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-function-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3035,8 +2371,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getWindowsFunctionApp(GetWindowsFunctionAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-function-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3084,8 +2420,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getWindowsFunctionApp(GetWindowsFunctionAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-function-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3133,8 +2469,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getWindowsFunctionApp(GetWindowsFunctionAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-function-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3182,8 +2518,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getWindowsWebApp(GetWindowsWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3231,8 +2567,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getWindowsWebApp(GetWindowsWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3280,8 +2616,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getWindowsWebApp(GetWindowsWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3329,8 +2665,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getWindowsWebApp(GetWindowsWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());
@@ -3378,8 +2714,8 @@ public final class AppserviceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AppserviceFunctions.getWindowsWebApp(GetWindowsWebAppArgs.builder()
-     *             .name("existing")
-     *             .resourceGroupName("existing")
+     *             .name("example-web-app")
+     *             .resourceGroupName("example-resources")
      *             .build());
      * 
      *         ctx.export("id", example.id());

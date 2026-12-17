@@ -20,23 +20,6 @@ public final class VirtualMachineAutoBackupArgs extends com.pulumi.resources.Res
     public static final VirtualMachineAutoBackupArgs Empty = new VirtualMachineAutoBackupArgs();
 
     /**
-     * @deprecated `encryptionEnabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Encryption is enabled when `encryptionPassword` is set; otherwise disabled.
-     * 
-     */
-    @Deprecated
-    @Import(name="encryptionEnabled")
-    private @Nullable Output<Boolean> encryptionEnabled;
-
-    /**
-     * @deprecated `encryptionEnabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Encryption is enabled when `encryptionPassword` is set; otherwise disabled.
-     * 
-     */
-    @Deprecated
-    public Optional<Output<Boolean>> encryptionEnabled() {
-        return Optional.ofNullable(this.encryptionEnabled);
-    }
-
-    /**
      * Encryption password to use. Setting a password will enable encryption.
      * 
      */
@@ -52,14 +35,14 @@ public final class VirtualMachineAutoBackupArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * A `manualSchedule` block as documented below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
+     * A `manualSchedule` block as defined below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
      * 
      */
     @Import(name="manualSchedule")
     private @Nullable Output<VirtualMachineAutoBackupManualScheduleArgs> manualSchedule;
 
     /**
-     * @return A `manualSchedule` block as documented below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
+     * @return A `manualSchedule` block as defined below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
      * 
      */
     public Optional<Output<VirtualMachineAutoBackupManualScheduleArgs>> manualSchedule() {
@@ -129,7 +112,6 @@ public final class VirtualMachineAutoBackupArgs extends com.pulumi.resources.Res
     private VirtualMachineAutoBackupArgs() {}
 
     private VirtualMachineAutoBackupArgs(VirtualMachineAutoBackupArgs $) {
-        this.encryptionEnabled = $.encryptionEnabled;
         this.encryptionPassword = $.encryptionPassword;
         this.manualSchedule = $.manualSchedule;
         this.retentionPeriodInDays = $.retentionPeriodInDays;
@@ -157,29 +139,6 @@ public final class VirtualMachineAutoBackupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @return builder
-         * 
-         * @deprecated `encryptionEnabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Encryption is enabled when `encryptionPassword` is set; otherwise disabled.
-         * 
-         */
-        @Deprecated
-        public Builder encryptionEnabled(@Nullable Output<Boolean> encryptionEnabled) {
-            $.encryptionEnabled = encryptionEnabled;
-            return this;
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated `encryptionEnabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Encryption is enabled when `encryptionPassword` is set; otherwise disabled.
-         * 
-         */
-        @Deprecated
-        public Builder encryptionEnabled(Boolean encryptionEnabled) {
-            return encryptionEnabled(Output.of(encryptionEnabled));
-        }
-
-        /**
          * @param encryptionPassword Encryption password to use. Setting a password will enable encryption.
          * 
          * @return builder
@@ -201,7 +160,7 @@ public final class VirtualMachineAutoBackupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param manualSchedule A `manualSchedule` block as documented below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
+         * @param manualSchedule A `manualSchedule` block as defined below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
          * 
          * @return builder
          * 
@@ -212,7 +171,7 @@ public final class VirtualMachineAutoBackupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param manualSchedule A `manualSchedule` block as documented below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
+         * @param manualSchedule A `manualSchedule` block as defined below. When this block is present, the schedule type is set to `Manual`. Without this block, the schedule type is set to `Automated`.
          * 
          * @return builder
          * 

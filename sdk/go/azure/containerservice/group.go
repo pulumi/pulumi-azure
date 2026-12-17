@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,8 +23,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/containerservice"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/containerservice"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -97,9 +97,9 @@ type Group struct {
 
 	// The definition of a container that is part of the group as documented in the `container` block below. Changing this forces a new resource to be created.
 	Containers GroupContainerArrayOutput `pulumi:"containers"`
-	// A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+	// A `diagnostics` block as defined below. Changing this forces a new resource to be created.
 	Diagnostics GroupDiagnosticsPtrOutput `pulumi:"diagnostics"`
-	// A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+	// A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
 	DnsConfig GroupDnsConfigPtrOutput `pulumi:"dnsConfig"`
 	// The DNS label/name for the container group's IP. Changing this forces a new resource to be created.
 	//
@@ -115,7 +115,7 @@ type Group struct {
 	Fqdn pulumi.StringOutput `pulumi:"fqdn"`
 	// An `identity` block as defined below.
 	Identity GroupIdentityPtrOutput `pulumi:"identity"`
-	// An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+	// An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
 	ImageRegistryCredentials GroupImageRegistryCredentialArrayOutput `pulumi:"imageRegistryCredentials"`
 	// The definition of an init container that is part of the group as documented in the `initContainer` block below. Changing this forces a new resource to be created.
 	InitContainers GroupInitContainerArrayOutput `pulumi:"initContainers"`
@@ -133,7 +133,7 @@ type Group struct {
 	Location pulumi.StringOutput `pulumi:"location"`
 	// Specifies the name of the Container Group. Changing this forces a new resource to be created.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead
+	// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead
 	NetworkProfileId pulumi.StringOutput `pulumi:"networkProfileId"`
 	// The OS for the container group. Allowed values are `Linux` and `Windows`. Changing this forces a new resource to be created.
 	//
@@ -198,9 +198,9 @@ func GetGroup(ctx *pulumi.Context,
 type groupState struct {
 	// The definition of a container that is part of the group as documented in the `container` block below. Changing this forces a new resource to be created.
 	Containers []GroupContainer `pulumi:"containers"`
-	// A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+	// A `diagnostics` block as defined below. Changing this forces a new resource to be created.
 	Diagnostics *GroupDiagnostics `pulumi:"diagnostics"`
-	// A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+	// A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
 	DnsConfig *GroupDnsConfig `pulumi:"dnsConfig"`
 	// The DNS label/name for the container group's IP. Changing this forces a new resource to be created.
 	//
@@ -216,7 +216,7 @@ type groupState struct {
 	Fqdn *string `pulumi:"fqdn"`
 	// An `identity` block as defined below.
 	Identity *GroupIdentity `pulumi:"identity"`
-	// An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+	// An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
 	ImageRegistryCredentials []GroupImageRegistryCredential `pulumi:"imageRegistryCredentials"`
 	// The definition of an init container that is part of the group as documented in the `initContainer` block below. Changing this forces a new resource to be created.
 	InitContainers []GroupInitContainer `pulumi:"initContainers"`
@@ -234,7 +234,7 @@ type groupState struct {
 	Location *string `pulumi:"location"`
 	// Specifies the name of the Container Group. Changing this forces a new resource to be created.
 	Name *string `pulumi:"name"`
-	// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead
+	// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead
 	NetworkProfileId *string `pulumi:"networkProfileId"`
 	// The OS for the container group. Allowed values are `Linux` and `Windows`. Changing this forces a new resource to be created.
 	//
@@ -261,9 +261,9 @@ type groupState struct {
 type GroupState struct {
 	// The definition of a container that is part of the group as documented in the `container` block below. Changing this forces a new resource to be created.
 	Containers GroupContainerArrayInput
-	// A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+	// A `diagnostics` block as defined below. Changing this forces a new resource to be created.
 	Diagnostics GroupDiagnosticsPtrInput
-	// A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+	// A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
 	DnsConfig GroupDnsConfigPtrInput
 	// The DNS label/name for the container group's IP. Changing this forces a new resource to be created.
 	//
@@ -279,7 +279,7 @@ type GroupState struct {
 	Fqdn pulumi.StringPtrInput
 	// An `identity` block as defined below.
 	Identity GroupIdentityPtrInput
-	// An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+	// An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
 	ImageRegistryCredentials GroupImageRegistryCredentialArrayInput
 	// The definition of an init container that is part of the group as documented in the `initContainer` block below. Changing this forces a new resource to be created.
 	InitContainers GroupInitContainerArrayInput
@@ -297,7 +297,7 @@ type GroupState struct {
 	Location pulumi.StringPtrInput
 	// Specifies the name of the Container Group. Changing this forces a new resource to be created.
 	Name pulumi.StringPtrInput
-	// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead
+	// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead
 	NetworkProfileId pulumi.StringPtrInput
 	// The OS for the container group. Allowed values are `Linux` and `Windows`. Changing this forces a new resource to be created.
 	//
@@ -334,9 +334,9 @@ func GroupExists(ctx *pulumi.Context,
 type groupArgs struct {
 	// The definition of a container that is part of the group as documented in the `container` block below. Changing this forces a new resource to be created.
 	Containers []GroupContainer `pulumi:"containers"`
-	// A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+	// A `diagnostics` block as defined below. Changing this forces a new resource to be created.
 	Diagnostics *GroupDiagnostics `pulumi:"diagnostics"`
-	// A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+	// A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
 	DnsConfig *GroupDnsConfig `pulumi:"dnsConfig"`
 	// The DNS label/name for the container group's IP. Changing this forces a new resource to be created.
 	//
@@ -350,7 +350,7 @@ type groupArgs struct {
 	ExposedPorts []GroupExposedPort `pulumi:"exposedPorts"`
 	// An `identity` block as defined below.
 	Identity *GroupIdentity `pulumi:"identity"`
-	// An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+	// An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
 	ImageRegistryCredentials []GroupImageRegistryCredential `pulumi:"imageRegistryCredentials"`
 	// The definition of an init container that is part of the group as documented in the `initContainer` block below. Changing this forces a new resource to be created.
 	InitContainers []GroupInitContainer `pulumi:"initContainers"`
@@ -366,7 +366,7 @@ type groupArgs struct {
 	Location *string `pulumi:"location"`
 	// Specifies the name of the Container Group. Changing this forces a new resource to be created.
 	Name *string `pulumi:"name"`
-	// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead
+	// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead
 	NetworkProfileId *string `pulumi:"networkProfileId"`
 	// The OS for the container group. Allowed values are `Linux` and `Windows`. Changing this forces a new resource to be created.
 	//
@@ -394,9 +394,9 @@ type groupArgs struct {
 type GroupArgs struct {
 	// The definition of a container that is part of the group as documented in the `container` block below. Changing this forces a new resource to be created.
 	Containers GroupContainerArrayInput
-	// A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+	// A `diagnostics` block as defined below. Changing this forces a new resource to be created.
 	Diagnostics GroupDiagnosticsPtrInput
-	// A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+	// A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
 	DnsConfig GroupDnsConfigPtrInput
 	// The DNS label/name for the container group's IP. Changing this forces a new resource to be created.
 	//
@@ -410,7 +410,7 @@ type GroupArgs struct {
 	ExposedPorts GroupExposedPortArrayInput
 	// An `identity` block as defined below.
 	Identity GroupIdentityPtrInput
-	// An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+	// An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
 	ImageRegistryCredentials GroupImageRegistryCredentialArrayInput
 	// The definition of an init container that is part of the group as documented in the `initContainer` block below. Changing this forces a new resource to be created.
 	InitContainers GroupInitContainerArrayInput
@@ -426,7 +426,7 @@ type GroupArgs struct {
 	Location pulumi.StringPtrInput
 	// Specifies the name of the Container Group. Changing this forces a new resource to be created.
 	Name pulumi.StringPtrInput
-	// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead
+	// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead
 	NetworkProfileId pulumi.StringPtrInput
 	// The OS for the container group. Allowed values are `Linux` and `Windows`. Changing this forces a new resource to be created.
 	//
@@ -542,12 +542,12 @@ func (o GroupOutput) Containers() GroupContainerArrayOutput {
 	return o.ApplyT(func(v *Group) GroupContainerArrayOutput { return v.Containers }).(GroupContainerArrayOutput)
 }
 
-// A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+// A `diagnostics` block as defined below. Changing this forces a new resource to be created.
 func (o GroupOutput) Diagnostics() GroupDiagnosticsPtrOutput {
 	return o.ApplyT(func(v *Group) GroupDiagnosticsPtrOutput { return v.Diagnostics }).(GroupDiagnosticsPtrOutput)
 }
 
-// A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+// A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
 func (o GroupOutput) DnsConfig() GroupDnsConfigPtrOutput {
 	return o.ApplyT(func(v *Group) GroupDnsConfigPtrOutput { return v.DnsConfig }).(GroupDnsConfigPtrOutput)
 }
@@ -581,7 +581,7 @@ func (o GroupOutput) Identity() GroupIdentityPtrOutput {
 	return o.ApplyT(func(v *Group) GroupIdentityPtrOutput { return v.Identity }).(GroupIdentityPtrOutput)
 }
 
-// An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+// An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
 func (o GroupOutput) ImageRegistryCredentials() GroupImageRegistryCredentialArrayOutput {
 	return o.ApplyT(func(v *Group) GroupImageRegistryCredentialArrayOutput { return v.ImageRegistryCredentials }).(GroupImageRegistryCredentialArrayOutput)
 }
@@ -623,7 +623,7 @@ func (o GroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead
+// Deprecated: the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead
 func (o GroupOutput) NetworkProfileId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.NetworkProfileId }).(pulumi.StringOutput)
 }

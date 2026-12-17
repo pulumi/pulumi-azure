@@ -23,7 +23,15 @@ public final class CustomDomainGateway {
      * 
      */
     private @Nullable String certificatePassword;
+    /**
+     * @return The source of the certificate.
+     * 
+     */
     private @Nullable String certificateSource;
+    /**
+     * @return The status of the certificate.
+     * 
+     */
     private @Nullable String certificateStatus;
     /**
      * @return Is the certificate associated with this Hostname the Default SSL Certificate? This is used when an SNI header isn&#39;t specified by a client. Defaults to `false`.
@@ -36,15 +44,11 @@ public final class CustomDomainGateway {
      * 
      */
     private String hostName;
-    private @Nullable String keyVaultCertificateId;
     /**
-     * @return The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-     * 
-     * @deprecated `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
+     * @return The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
      * 
      */
-    @Deprecated
-    private @Nullable String keyVaultId;
+    private @Nullable String keyVaultCertificateId;
     /**
      * @return Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
      * 
@@ -75,9 +79,17 @@ public final class CustomDomainGateway {
     public Optional<String> certificatePassword() {
         return Optional.ofNullable(this.certificatePassword);
     }
+    /**
+     * @return The source of the certificate.
+     * 
+     */
     public Optional<String> certificateSource() {
         return Optional.ofNullable(this.certificateSource);
     }
+    /**
+     * @return The status of the certificate.
+     * 
+     */
     public Optional<String> certificateStatus() {
         return Optional.ofNullable(this.certificateStatus);
     }
@@ -98,18 +110,12 @@ public final class CustomDomainGateway {
     public String hostName() {
         return this.hostName;
     }
-    public Optional<String> keyVaultCertificateId() {
-        return Optional.ofNullable(this.keyVaultCertificateId);
-    }
     /**
-     * @return The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-     * 
-     * @deprecated `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
+     * @return The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
      * 
      */
-    @Deprecated
-    public Optional<String> keyVaultId() {
-        return Optional.ofNullable(this.keyVaultId);
+    public Optional<String> keyVaultCertificateId() {
+        return Optional.ofNullable(this.keyVaultCertificateId);
     }
     /**
      * @return Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `false`.
@@ -151,7 +157,6 @@ public final class CustomDomainGateway {
         private @Nullable String expiry;
         private String hostName;
         private @Nullable String keyVaultCertificateId;
-        private @Nullable String keyVaultId;
         private @Nullable Boolean negotiateClientCertificate;
         private @Nullable String sslKeyvaultIdentityClientId;
         private @Nullable String subject;
@@ -167,7 +172,6 @@ public final class CustomDomainGateway {
     	      this.expiry = defaults.expiry;
     	      this.hostName = defaults.hostName;
     	      this.keyVaultCertificateId = defaults.keyVaultCertificateId;
-    	      this.keyVaultId = defaults.keyVaultId;
     	      this.negotiateClientCertificate = defaults.negotiateClientCertificate;
     	      this.sslKeyvaultIdentityClientId = defaults.sslKeyvaultIdentityClientId;
     	      this.subject = defaults.subject;
@@ -225,12 +229,6 @@ public final class CustomDomainGateway {
             return this;
         }
         @CustomType.Setter
-        public Builder keyVaultId(@Nullable String keyVaultId) {
-
-            this.keyVaultId = keyVaultId;
-            return this;
-        }
-        @CustomType.Setter
         public Builder negotiateClientCertificate(@Nullable Boolean negotiateClientCertificate) {
 
             this.negotiateClientCertificate = negotiateClientCertificate;
@@ -264,7 +262,6 @@ public final class CustomDomainGateway {
             _resultValue.expiry = expiry;
             _resultValue.hostName = hostName;
             _resultValue.keyVaultCertificateId = keyVaultCertificateId;
-            _resultValue.keyVaultId = keyVaultId;
             _resultValue.negotiateClientCertificate = negotiateClientCertificate;
             _resultValue.sslKeyvaultIdentityClientId = sslKeyvaultIdentityClientId;
             _resultValue.subject = subject;

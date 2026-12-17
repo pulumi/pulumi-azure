@@ -110,11 +110,7 @@ namespace Pulumi.Azure.Kusto
         /// <summary>
         /// A `LanguageExtension` block as defined below.
         /// </summary>
-        [Output("languageExtension")]
-        public Output<ImmutableArray<Outputs.ClusterLanguageExtension>> LanguageExtension { get; private set; } = null!;
-
         [Output("languageExtensions")]
-        [Obsolete(@"`LanguageExtensions` has been deprecated in favour of `LanguageExtension` and will be removed in v5.0 of the AzureRM provider")]
         public Output<ImmutableArray<Outputs.ClusterLanguageExtension>> LanguageExtensions { get; private set; } = null!;
 
         /// <summary>
@@ -187,6 +183,8 @@ namespace Pulumi.Azure.Kusto
         /// Specifies a list of tenant IDs that are trusted by the cluster. Default setting trusts all other tenants. Use `TrustedExternalTenants = ["*"]` to explicitly allow all other tenants, `TrustedExternalTenants = ["MyTenantOnly"]` for only your tenant or `TrustedExternalTenants = ["&lt;tenantId1&gt;", "&lt;tenantIdx&gt;"]` to allow specific other tenants.
         /// 
         /// &gt; **Note:** In v3.0 of `Azurerm` a new or updated Kusto Cluster will only allow your own tenant by default. Explicit configuration of this setting will change from `TrustedExternalTenants = ["MyTenantOnly"]` to `TrustedExternalTenants = []`.
+        /// 
+        /// &gt; **Note:** The order of `TrustedExternalTenants` is not significant. The provider sorts the trusted tenants returned by the Azure Data Explorer API before storing them in state and compares sorted lists of the configured and existing values to avoid a spurious diff. Referencing by index should be avoided because the API may return a different order for `ExternalTenants` than the order that is in config.
         /// </summary>
         [Output("trustedExternalTenants")]
         public Output<ImmutableArray<string>> TrustedExternalTenants { get; private set; } = null!;
@@ -196,10 +194,6 @@ namespace Pulumi.Azure.Kusto
         /// </summary>
         [Output("uri")]
         public Output<string> Uri { get; private set; } = null!;
-
-        [Output("virtualNetworkConfiguration")]
-        [Obsolete(@"The `VirtualNetworkConfiguration` block has been deprecated as it is no longer supported by Azure and will be removed in v5.0 of the AzureRM Provider - for more information see https://techcommunity.microsoft.com/blog/azuredataexplorer/deprecation-of-virtual-network-injection-for-azure-data-explorer/4198192")]
-        public Output<Outputs.ClusterVirtualNetworkConfiguration?> VirtualNetworkConfiguration { get; private set; } = null!;
 
         /// <summary>
         /// Specifies a list of Availability Zones in which this Kusto Cluster should be located. Changing this forces a new Kusto Cluster to be created.
@@ -301,21 +295,12 @@ namespace Pulumi.Azure.Kusto
         [Input("identity")]
         public Input<Inputs.ClusterIdentityArgs>? Identity { get; set; }
 
-        [Input("languageExtension")]
-        private InputList<Inputs.ClusterLanguageExtensionArgs>? _languageExtension;
+        [Input("languageExtensions")]
+        private InputList<Inputs.ClusterLanguageExtensionArgs>? _languageExtensions;
 
         /// <summary>
         /// A `LanguageExtension` block as defined below.
         /// </summary>
-        public InputList<Inputs.ClusterLanguageExtensionArgs> LanguageExtension
-        {
-            get => _languageExtension ?? (_languageExtension = new InputList<Inputs.ClusterLanguageExtensionArgs>());
-            set => _languageExtension = value;
-        }
-
-        [Input("languageExtensions")]
-        private InputList<Inputs.ClusterLanguageExtensionArgs>? _languageExtensions;
-        [Obsolete(@"`LanguageExtensions` has been deprecated in favour of `LanguageExtension` and will be removed in v5.0 of the AzureRM provider")]
         public InputList<Inputs.ClusterLanguageExtensionArgs> LanguageExtensions
         {
             get => _languageExtensions ?? (_languageExtensions = new InputList<Inputs.ClusterLanguageExtensionArgs>());
@@ -401,16 +386,14 @@ namespace Pulumi.Azure.Kusto
         /// Specifies a list of tenant IDs that are trusted by the cluster. Default setting trusts all other tenants. Use `TrustedExternalTenants = ["*"]` to explicitly allow all other tenants, `TrustedExternalTenants = ["MyTenantOnly"]` for only your tenant or `TrustedExternalTenants = ["&lt;tenantId1&gt;", "&lt;tenantIdx&gt;"]` to allow specific other tenants.
         /// 
         /// &gt; **Note:** In v3.0 of `Azurerm` a new or updated Kusto Cluster will only allow your own tenant by default. Explicit configuration of this setting will change from `TrustedExternalTenants = ["MyTenantOnly"]` to `TrustedExternalTenants = []`.
+        /// 
+        /// &gt; **Note:** The order of `TrustedExternalTenants` is not significant. The provider sorts the trusted tenants returned by the Azure Data Explorer API before storing them in state and compares sorted lists of the configured and existing values to avoid a spurious diff. Referencing by index should be avoided because the API may return a different order for `ExternalTenants` than the order that is in config.
         /// </summary>
         public InputList<string> TrustedExternalTenants
         {
             get => _trustedExternalTenants ?? (_trustedExternalTenants = new InputList<string>());
             set => _trustedExternalTenants = value;
         }
-
-        [Input("virtualNetworkConfiguration")]
-        [Obsolete(@"The `VirtualNetworkConfiguration` block has been deprecated as it is no longer supported by Azure and will be removed in v5.0 of the AzureRM Provider - for more information see https://techcommunity.microsoft.com/blog/azuredataexplorer/deprecation-of-virtual-network-injection-for-azure-data-explorer/4198192")]
-        public Input<Inputs.ClusterVirtualNetworkConfigurationArgs>? VirtualNetworkConfiguration { get; set; }
 
         [Input("zones")]
         private InputList<string>? _zones;
@@ -486,21 +469,12 @@ namespace Pulumi.Azure.Kusto
         [Input("identity")]
         public Input<Inputs.ClusterIdentityGetArgs>? Identity { get; set; }
 
-        [Input("languageExtension")]
-        private InputList<Inputs.ClusterLanguageExtensionGetArgs>? _languageExtension;
+        [Input("languageExtensions")]
+        private InputList<Inputs.ClusterLanguageExtensionGetArgs>? _languageExtensions;
 
         /// <summary>
         /// A `LanguageExtension` block as defined below.
         /// </summary>
-        public InputList<Inputs.ClusterLanguageExtensionGetArgs> LanguageExtension
-        {
-            get => _languageExtension ?? (_languageExtension = new InputList<Inputs.ClusterLanguageExtensionGetArgs>());
-            set => _languageExtension = value;
-        }
-
-        [Input("languageExtensions")]
-        private InputList<Inputs.ClusterLanguageExtensionGetArgs>? _languageExtensions;
-        [Obsolete(@"`LanguageExtensions` has been deprecated in favour of `LanguageExtension` and will be removed in v5.0 of the AzureRM provider")]
         public InputList<Inputs.ClusterLanguageExtensionGetArgs> LanguageExtensions
         {
             get => _languageExtensions ?? (_languageExtensions = new InputList<Inputs.ClusterLanguageExtensionGetArgs>());
@@ -586,6 +560,8 @@ namespace Pulumi.Azure.Kusto
         /// Specifies a list of tenant IDs that are trusted by the cluster. Default setting trusts all other tenants. Use `TrustedExternalTenants = ["*"]` to explicitly allow all other tenants, `TrustedExternalTenants = ["MyTenantOnly"]` for only your tenant or `TrustedExternalTenants = ["&lt;tenantId1&gt;", "&lt;tenantIdx&gt;"]` to allow specific other tenants.
         /// 
         /// &gt; **Note:** In v3.0 of `Azurerm` a new or updated Kusto Cluster will only allow your own tenant by default. Explicit configuration of this setting will change from `TrustedExternalTenants = ["MyTenantOnly"]` to `TrustedExternalTenants = []`.
+        /// 
+        /// &gt; **Note:** The order of `TrustedExternalTenants` is not significant. The provider sorts the trusted tenants returned by the Azure Data Explorer API before storing them in state and compares sorted lists of the configured and existing values to avoid a spurious diff. Referencing by index should be avoided because the API may return a different order for `ExternalTenants` than the order that is in config.
         /// </summary>
         public InputList<string> TrustedExternalTenants
         {
@@ -598,10 +574,6 @@ namespace Pulumi.Azure.Kusto
         /// </summary>
         [Input("uri")]
         public Input<string>? Uri { get; set; }
-
-        [Input("virtualNetworkConfiguration")]
-        [Obsolete(@"The `VirtualNetworkConfiguration` block has been deprecated as it is no longer supported by Azure and will be removed in v5.0 of the AzureRM Provider - for more information see https://techcommunity.microsoft.com/blog/azuredataexplorer/deprecation-of-virtual-network-injection-for-azure-data-explorer/4198192")]
-        public Input<Inputs.ClusterVirtualNetworkConfigurationGetArgs>? VirtualNetworkConfiguration { get; set; }
 
         [Input("zones")]
         private InputList<string>? _zones;

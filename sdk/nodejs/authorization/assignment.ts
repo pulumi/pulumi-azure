@@ -215,11 +215,11 @@ export class Assignment extends pulumi.CustomResource {
     }
 
     /**
-     * The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.
+     * The condition that limits the resources that the role can be assigned to.
      */
     declare public readonly condition: pulumi.Output<string | undefined>;
     /**
-     * The version of the condition. Possible values are `1.0` or `2.0`. Changing this forces a new resource to be created.
+     * The version of the condition. Possible values are `1.0` or `2.0`.
      *
      * > **Note:** `condition` is required when `conditionVersion` is set.
      */
@@ -231,11 +231,13 @@ export class Assignment extends pulumi.CustomResource {
      */
     declare public readonly delegatedManagedIdentityResourceId: pulumi.Output<string | undefined>;
     /**
-     * The description for this Role Assignment. Changing this forces a new resource to be created.
+     * The description for this Role Assignment.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+     * The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+     *
+     * > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -325,11 +327,11 @@ export class Assignment extends pulumi.CustomResource {
  */
 export interface AssignmentState {
     /**
-     * The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.
+     * The condition that limits the resources that the role can be assigned to.
      */
     condition?: pulumi.Input<string | undefined>;
     /**
-     * The version of the condition. Possible values are `1.0` or `2.0`. Changing this forces a new resource to be created.
+     * The version of the condition. Possible values are `1.0` or `2.0`.
      *
      * > **Note:** `condition` is required when `conditionVersion` is set.
      */
@@ -341,11 +343,13 @@ export interface AssignmentState {
      */
     delegatedManagedIdentityResourceId?: pulumi.Input<string | undefined>;
     /**
-     * The description for this Role Assignment. Changing this forces a new resource to be created.
+     * The description for this Role Assignment.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+     * The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+     *
+     * > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -385,11 +389,11 @@ export interface AssignmentState {
  */
 export interface AssignmentArgs {
     /**
-     * The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.
+     * The condition that limits the resources that the role can be assigned to.
      */
     condition?: pulumi.Input<string | undefined>;
     /**
-     * The version of the condition. Possible values are `1.0` or `2.0`. Changing this forces a new resource to be created.
+     * The version of the condition. Possible values are `1.0` or `2.0`.
      *
      * > **Note:** `condition` is required when `conditionVersion` is set.
      */
@@ -401,11 +405,13 @@ export interface AssignmentArgs {
      */
     delegatedManagedIdentityResourceId?: pulumi.Input<string | undefined>;
     /**
-     * The description for this Role Assignment. Changing this forces a new resource to be created.
+     * The description for this Role Assignment.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+     * The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+     *
+     * > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
      */
     name?: pulumi.Input<string | undefined>;
     /**

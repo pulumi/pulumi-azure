@@ -6,6 +6,7 @@ package com.pulumi.azure.containerservice.outputs;
 import com.pulumi.azure.containerservice.outputs.KubernetesClusterDefaultNodePoolKubeletConfig;
 import com.pulumi.azure.containerservice.outputs.KubernetesClusterDefaultNodePoolLinuxOsConfig;
 import com.pulumi.azure.containerservice.outputs.KubernetesClusterDefaultNodePoolNodeNetworkProfile;
+import com.pulumi.azure.containerservice.outputs.KubernetesClusterDefaultNodePoolSecurity;
 import com.pulumi.azure.containerservice.outputs.KubernetesClusterDefaultNodePoolUpgradeSettings;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -95,7 +96,7 @@ public final class KubernetesClusterDefaultNodePool {
      */
     private @Nullable Map<String,String> nodeLabels;
     /**
-     * @return A `nodeNetworkProfile` block as documented below.
+     * @return A `nodeNetworkProfile` block as defined below.
      * 
      */
     private @Nullable KubernetesClusterDefaultNodePoolNodeNetworkProfile nodeNetworkProfile;
@@ -115,7 +116,7 @@ public final class KubernetesClusterDefaultNodePool {
      */
     private @Nullable Boolean onlyCriticalAddonsEnabled;
     /**
-     * @return Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won&#39;t auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version&#39;s latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/en-us/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
+     * @return Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won&#39;t auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version&#39;s latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
      * 
      * &gt; **Note:** This version must be supported by the Kubernetes Cluster - as such the version of Kubernetes used on the Cluster/Control Plane may need to be upgraded first.
      * 
@@ -132,7 +133,7 @@ public final class KubernetesClusterDefaultNodePool {
      */
     private @Nullable String osDiskType;
     /**
-     * @return Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019` and `Windows2022`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
+     * @return Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019`, `Windows2022` and `Windows2025`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
      * 
      * &gt; **Note:** `Windows2019` is deprecated and not supported for Kubernetes version ≥1.33.
      * 
@@ -154,6 +155,13 @@ public final class KubernetesClusterDefaultNodePool {
      */
     private @Nullable String scaleDownMode;
     /**
+     * @return A `security` block as documented below.
+     * 
+     * &gt; **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
+     * 
+     */
+    private @Nullable KubernetesClusterDefaultNodePoolSecurity security;
+    /**
      * @return The ID of the Snapshot which should be used to create this default Node Pool. `temporaryNameForRotation` must be specified when changing this property.
      * 
      */
@@ -173,7 +181,7 @@ public final class KubernetesClusterDefaultNodePool {
     /**
      * @return The type of Node Pool which should be created. Possible values are `VirtualMachineScaleSets`. Defaults to `VirtualMachineScaleSets`. Changing this forces a new resource to be created.
      * 
-     * &gt; **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools#limitations).
+     * &gt; **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/azure/aks/use-multiple-node-pools#limitations).
      * 
      */
     private @Nullable String type;
@@ -183,7 +191,7 @@ public final class KubernetesClusterDefaultNodePool {
      */
     private @Nullable Boolean ultraSsdEnabled;
     /**
-     * @return A `upgradeSettings` block as documented below.
+     * @return A `upgradeSettings` block as defined below.
      * 
      */
     private @Nullable KubernetesClusterDefaultNodePoolUpgradeSettings upgradeSettings;
@@ -322,7 +330,7 @@ public final class KubernetesClusterDefaultNodePool {
         return this.nodeLabels == null ? Map.of() : this.nodeLabels;
     }
     /**
-     * @return A `nodeNetworkProfile` block as documented below.
+     * @return A `nodeNetworkProfile` block as defined below.
      * 
      */
     public Optional<KubernetesClusterDefaultNodePoolNodeNetworkProfile> nodeNetworkProfile() {
@@ -350,7 +358,7 @@ public final class KubernetesClusterDefaultNodePool {
         return Optional.ofNullable(this.onlyCriticalAddonsEnabled);
     }
     /**
-     * @return Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won&#39;t auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version&#39;s latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/en-us/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
+     * @return Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won&#39;t auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version&#39;s latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
      * 
      * &gt; **Note:** This version must be supported by the Kubernetes Cluster - as such the version of Kubernetes used on the Cluster/Control Plane may need to be upgraded first.
      * 
@@ -373,7 +381,7 @@ public final class KubernetesClusterDefaultNodePool {
         return Optional.ofNullable(this.osDiskType);
     }
     /**
-     * @return Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019` and `Windows2022`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
+     * @return Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019`, `Windows2022` and `Windows2025`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
      * 
      * &gt; **Note:** `Windows2019` is deprecated and not supported for Kubernetes version ≥1.33.
      * 
@@ -403,6 +411,15 @@ public final class KubernetesClusterDefaultNodePool {
         return Optional.ofNullable(this.scaleDownMode);
     }
     /**
+     * @return A `security` block as documented below.
+     * 
+     * &gt; **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
+     * 
+     */
+    public Optional<KubernetesClusterDefaultNodePoolSecurity> security() {
+        return Optional.ofNullable(this.security);
+    }
+    /**
      * @return The ID of the Snapshot which should be used to create this default Node Pool. `temporaryNameForRotation` must be specified when changing this property.
      * 
      */
@@ -428,7 +445,7 @@ public final class KubernetesClusterDefaultNodePool {
     /**
      * @return The type of Node Pool which should be created. Possible values are `VirtualMachineScaleSets`. Defaults to `VirtualMachineScaleSets`. Changing this forces a new resource to be created.
      * 
-     * &gt; **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools#limitations).
+     * &gt; **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/azure/aks/use-multiple-node-pools#limitations).
      * 
      */
     public Optional<String> type() {
@@ -442,7 +459,7 @@ public final class KubernetesClusterDefaultNodePool {
         return Optional.ofNullable(this.ultraSsdEnabled);
     }
     /**
-     * @return A `upgradeSettings` block as documented below.
+     * @return A `upgradeSettings` block as defined below.
      * 
      */
     public Optional<KubernetesClusterDefaultNodePoolUpgradeSettings> upgradeSettings() {
@@ -519,6 +536,7 @@ public final class KubernetesClusterDefaultNodePool {
         private @Nullable String podSubnetId;
         private @Nullable String proximityPlacementGroupId;
         private @Nullable String scaleDownMode;
+        private @Nullable KubernetesClusterDefaultNodePoolSecurity security;
         private @Nullable String snapshotId;
         private @Nullable Map<String,String> tags;
         private @Nullable String temporaryNameForRotation;
@@ -559,6 +577,7 @@ public final class KubernetesClusterDefaultNodePool {
     	      this.podSubnetId = defaults.podSubnetId;
     	      this.proximityPlacementGroupId = defaults.proximityPlacementGroupId;
     	      this.scaleDownMode = defaults.scaleDownMode;
+    	      this.security = defaults.security;
     	      this.snapshotId = defaults.snapshotId;
     	      this.tags = defaults.tags;
     	      this.temporaryNameForRotation = defaults.temporaryNameForRotation;
@@ -736,6 +755,12 @@ public final class KubernetesClusterDefaultNodePool {
             return this;
         }
         @CustomType.Setter
+        public Builder security(@Nullable KubernetesClusterDefaultNodePoolSecurity security) {
+
+            this.security = security;
+            return this;
+        }
+        @CustomType.Setter
         public Builder snapshotId(@Nullable String snapshotId) {
 
             this.snapshotId = snapshotId;
@@ -827,6 +852,7 @@ public final class KubernetesClusterDefaultNodePool {
             _resultValue.podSubnetId = podSubnetId;
             _resultValue.proximityPlacementGroupId = proximityPlacementGroupId;
             _resultValue.scaleDownMode = scaleDownMode;
+            _resultValue.security = security;
             _resultValue.snapshotId = snapshotId;
             _resultValue.tags = tags;
             _resultValue.temporaryNameForRotation = temporaryNameForRotation;

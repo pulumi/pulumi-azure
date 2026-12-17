@@ -28,7 +28,7 @@ namespace Pulumi.Azure.LogicApps.Outputs
         /// <summary>
         /// A `Cors` block as defined below.
         /// </summary>
-        public readonly Outputs.GetStandardSiteConfigCorsResult Cors;
+        public readonly ImmutableArray<Outputs.GetStandardSiteConfigCorResult> Cors;
         /// <summary>
         /// The version of the .NET framework's CLR used in this Logic App.
         /// </summary>
@@ -69,8 +69,6 @@ namespace Pulumi.Azure.LogicApps.Outputs
         /// The number of pre-warmed instances for this Logic App Only affects apps on the Premium plan.
         /// </summary>
         public readonly int PreWarmedInstanceCount;
-        [Obsolete(@"the `site_config.public_network_access_enabled` property has been superseded by the `PublicNetworkAccess` property and will be removed in v5.0 of the AzureRM Provider.")]
-        public readonly bool PublicNetworkAccessEnabled;
         /// <summary>
         /// Should Runtime Scale Monitoring be enabled?. Only applicable to apps on the Premium plan.
         /// </summary>
@@ -116,7 +114,7 @@ namespace Pulumi.Azure.LogicApps.Outputs
 
             string autoSwapSlotName,
 
-            Outputs.GetStandardSiteConfigCorsResult cors,
+            ImmutableArray<Outputs.GetStandardSiteConfigCorResult> cors,
 
             string dotnetFrameworkVersion,
 
@@ -137,8 +135,6 @@ namespace Pulumi.Azure.LogicApps.Outputs
             string minTlsVersion,
 
             int preWarmedInstanceCount,
-
-            bool publicNetworkAccessEnabled,
 
             bool runtimeScaleMonitoringEnabled,
 
@@ -172,9 +168,6 @@ namespace Pulumi.Azure.LogicApps.Outputs
             LinuxFxVersion = linuxFxVersion;
             MinTlsVersion = minTlsVersion;
             PreWarmedInstanceCount = preWarmedInstanceCount;
-#pragma warning disable CS0618
-            PublicNetworkAccessEnabled = publicNetworkAccessEnabled;
-#pragma warning restore CS0618
             RuntimeScaleMonitoringEnabled = runtimeScaleMonitoringEnabled;
             ScmIpRestrictionDefaultAction = scmIpRestrictionDefaultAction;
             ScmIpRestrictions = scmIpRestrictions;

@@ -47,16 +47,32 @@ public final class CustomDomainPortalArgs extends com.pulumi.resources.ResourceA
         return Optional.ofNullable(this.certificatePassword);
     }
 
+    /**
+     * The source of the certificate.
+     * 
+     */
     @Import(name="certificateSource")
     private @Nullable Output<String> certificateSource;
 
+    /**
+     * @return The source of the certificate.
+     * 
+     */
     public Optional<Output<String>> certificateSource() {
         return Optional.ofNullable(this.certificateSource);
     }
 
+    /**
+     * The status of the certificate.
+     * 
+     */
     @Import(name="certificateStatus")
     private @Nullable Output<String> certificateStatus;
 
+    /**
+     * @return The status of the certificate.
+     * 
+     */
     public Optional<Output<String>> certificateStatus() {
         return Optional.ofNullable(this.certificateStatus);
     }
@@ -83,32 +99,19 @@ public final class CustomDomainPortalArgs extends com.pulumi.resources.ResourceA
         return this.hostName;
     }
 
+    /**
+     * The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
+     * 
+     */
     @Import(name="keyVaultCertificateId")
     private @Nullable Output<String> keyVaultCertificateId;
 
+    /**
+     * @return The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
+     * 
+     */
     public Optional<Output<String>> keyVaultCertificateId() {
         return Optional.ofNullable(this.keyVaultCertificateId);
-    }
-
-    /**
-     * The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-     * 
-     * @deprecated `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    @Import(name="keyVaultId")
-    private @Nullable Output<String> keyVaultId;
-
-    /**
-     * @return The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-     * 
-     * @deprecated `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    public Optional<Output<String>> keyVaultId() {
-        return Optional.ofNullable(this.keyVaultId);
     }
 
     /**
@@ -169,7 +172,6 @@ public final class CustomDomainPortalArgs extends com.pulumi.resources.ResourceA
         this.expiry = $.expiry;
         this.hostName = $.hostName;
         this.keyVaultCertificateId = $.keyVaultCertificateId;
-        this.keyVaultId = $.keyVaultId;
         this.negotiateClientCertificate = $.negotiateClientCertificate;
         this.sslKeyvaultIdentityClientId = $.sslKeyvaultIdentityClientId;
         this.subject = $.subject;
@@ -236,20 +238,44 @@ public final class CustomDomainPortalArgs extends com.pulumi.resources.ResourceA
             return certificatePassword(Output.of(certificatePassword));
         }
 
+        /**
+         * @param certificateSource The source of the certificate.
+         * 
+         * @return builder
+         * 
+         */
         public Builder certificateSource(@Nullable Output<String> certificateSource) {
             $.certificateSource = certificateSource;
             return this;
         }
 
+        /**
+         * @param certificateSource The source of the certificate.
+         * 
+         * @return builder
+         * 
+         */
         public Builder certificateSource(String certificateSource) {
             return certificateSource(Output.of(certificateSource));
         }
 
+        /**
+         * @param certificateStatus The status of the certificate.
+         * 
+         * @return builder
+         * 
+         */
         public Builder certificateStatus(@Nullable Output<String> certificateStatus) {
             $.certificateStatus = certificateStatus;
             return this;
         }
 
+        /**
+         * @param certificateStatus The status of the certificate.
+         * 
+         * @return builder
+         * 
+         */
         public Builder certificateStatus(String certificateStatus) {
             return certificateStatus(Output.of(certificateStatus));
         }
@@ -284,40 +310,25 @@ public final class CustomDomainPortalArgs extends com.pulumi.resources.ResourceA
             return hostName(Output.of(hostName));
         }
 
+        /**
+         * @param keyVaultCertificateId The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder keyVaultCertificateId(@Nullable Output<String> keyVaultCertificateId) {
             $.keyVaultCertificateId = keyVaultCertificateId;
             return this;
         }
 
+        /**
+         * @param keyVaultCertificateId The ID of the Key Vault Secret containing the SSL Certificate, which must be of the type `application/x-pkcs12`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder keyVaultCertificateId(String keyVaultCertificateId) {
             return keyVaultCertificateId(Output.of(keyVaultCertificateId));
-        }
-
-        /**
-         * @param keyVaultId The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-         * 
-         * @return builder
-         * 
-         * @deprecated `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-         * 
-         */
-        @Deprecated
-        public Builder keyVaultId(@Nullable Output<String> keyVaultId) {
-            $.keyVaultId = keyVaultId;
-            return this;
-        }
-
-        /**
-         * @param keyVaultId The ID of the Key Vault Secret containing the SSL Certificate, which must be should be of the type application/x-pkcs12.
-         * 
-         * @return builder
-         * 
-         * @deprecated `keyVaultId` has been deprecated in favour of `keyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider
-         * 
-         */
-        @Deprecated
-        public Builder keyVaultId(String keyVaultId) {
-            return keyVaultId(Output.of(keyVaultId));
         }
 
         /**

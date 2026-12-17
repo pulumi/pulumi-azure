@@ -134,6 +134,36 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
     }
 
     /**
+     * (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+     * 
+     */
+    @Import(name="automaticUpdatesEnabled")
+    private @Nullable Output<Boolean> automaticUpdatesEnabled;
+
+    /**
+     * @return (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+     * 
+     */
+    public Optional<Output<Boolean>> automaticUpdatesEnabled() {
+        return Optional.ofNullable(this.automaticUpdatesEnabled);
+    }
+
+    /**
+     * Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `healthProbeId` or a health extension must be configured.
+     * 
+     */
+    @Import(name="automaticZoneRebalancingEnabled")
+    private @Nullable Output<Boolean> automaticZoneRebalancingEnabled;
+
+    /**
+     * @return Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `healthProbeId` or a health extension must be configured.
+     * 
+     */
+    public Optional<Output<Boolean>> automaticZoneRebalancingEnabled() {
+        return Optional.ofNullable(this.automaticZoneRebalancingEnabled);
+    }
+
+    /**
      * A `bootDiagnostics` block as defined below.
      * 
      */
@@ -149,7 +179,9 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
     }
 
     /**
-     * Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+     * Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+     * 
+     * &gt; **Note:** Associating a `capacityReservationGroupId` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
      * 
      * &gt; **Note:** `capacityReservationGroupId` cannot be used with `proximityPlacementGroupId`
      * 
@@ -160,7 +192,9 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
     private @Nullable Output<String> capacityReservationGroupId;
 
     /**
-     * @return Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+     * @return Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+     * 
+     * &gt; **Note:** Associating a `capacityReservationGroupId` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
      * 
      * &gt; **Note:** `capacityReservationGroupId` cannot be used with `proximityPlacementGroupId`
      * 
@@ -248,21 +282,6 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
      */
     public Optional<Output<String>> edgeZone() {
         return Optional.ofNullable(this.edgeZone);
-    }
-
-    /**
-     * Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-     * 
-     */
-    @Import(name="enableAutomaticUpdates")
-    private @Nullable Output<Boolean> enableAutomaticUpdates;
-
-    /**
-     * @return Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-     * 
-     */
-    public Optional<Output<Boolean>> enableAutomaticUpdates() {
-        return Optional.ofNullable(this.enableAutomaticUpdates);
     }
 
     /**
@@ -428,14 +447,14 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
     }
 
     /**
-     * Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+     * Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
      * 
      */
     @Import(name="licenseType")
     private @Nullable Output<String> licenseType;
 
     /**
-     * @return Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+     * @return Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
      * 
      */
     public Optional<Output<String>> licenseType() {
@@ -620,18 +639,18 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
     }
 
     /**
-     * Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+     * Whether `resilient VM creation` is enabled. Defaults to `false`.
      * 
-     * &gt; **Note:** `resilientVmCreationEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
      * 
      */
     @Import(name="resilientVmCreationEnabled")
     private @Nullable Output<Boolean> resilientVmCreationEnabled;
 
     /**
-     * @return Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+     * @return Whether `resilient VM creation` is enabled. Defaults to `false`.
      * 
-     * &gt; **Note:** `resilientVmCreationEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
      * 
      */
     public Optional<Output<Boolean>> resilientVmCreationEnabled() {
@@ -639,18 +658,18 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
     }
 
     /**
-     * Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+     * Whether `resilient VM deletion` is enabled. Defaults to `false`.
      * 
-     * &gt; **Note:** `resilientVmDeletionEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
      * 
      */
     @Import(name="resilientVmDeletionEnabled")
     private @Nullable Output<Boolean> resilientVmDeletionEnabled;
 
     /**
-     * @return Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+     * @return Whether `resilient VM deletion` is enabled. Defaults to `false`.
      * 
-     * &gt; **Note:** `resilientVmDeletionEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+     * &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
      * 
      */
     public Optional<Output<Boolean>> resilientVmDeletionEnabled() {
@@ -673,14 +692,18 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
     }
 
     /**
-     * A `rollingUpgradePolicy` block as defined below. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+     * A `rollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+     * 
+     * &gt; **Note:** `rollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
      * 
      */
     @Import(name="rollingUpgradePolicy")
     private @Nullable Output<WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs> rollingUpgradePolicy;
 
     /**
-     * @return A `rollingUpgradePolicy` block as defined below. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+     * @return A `rollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+     * 
+     * &gt; **Note:** `rollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
      * 
      */
     public Optional<Output<WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs>> rollingUpgradePolicy() {
@@ -986,6 +1009,8 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         this.adminUsername = $.adminUsername;
         this.automaticInstanceRepair = $.automaticInstanceRepair;
         this.automaticOsUpgradePolicy = $.automaticOsUpgradePolicy;
+        this.automaticUpdatesEnabled = $.automaticUpdatesEnabled;
+        this.automaticZoneRebalancingEnabled = $.automaticZoneRebalancingEnabled;
         this.bootDiagnostics = $.bootDiagnostics;
         this.capacityReservationGroupId = $.capacityReservationGroupId;
         this.computerNamePrefix = $.computerNamePrefix;
@@ -993,7 +1018,6 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         this.dataDisks = $.dataDisks;
         this.doNotRunExtensionsOnOverprovisionedMachines = $.doNotRunExtensionsOnOverprovisionedMachines;
         this.edgeZone = $.edgeZone;
-        this.enableAutomaticUpdates = $.enableAutomaticUpdates;
         this.encryptionAtHostEnabled = $.encryptionAtHostEnabled;
         this.evictionPolicy = $.evictionPolicy;
         this.extensionOperationsEnabled = $.extensionOperationsEnabled;
@@ -1199,6 +1223,48 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         }
 
         /**
+         * @param automaticUpdatesEnabled (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder automaticUpdatesEnabled(@Nullable Output<Boolean> automaticUpdatesEnabled) {
+            $.automaticUpdatesEnabled = automaticUpdatesEnabled;
+            return this;
+        }
+
+        /**
+         * @param automaticUpdatesEnabled (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder automaticUpdatesEnabled(Boolean automaticUpdatesEnabled) {
+            return automaticUpdatesEnabled(Output.of(automaticUpdatesEnabled));
+        }
+
+        /**
+         * @param automaticZoneRebalancingEnabled Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `healthProbeId` or a health extension must be configured.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder automaticZoneRebalancingEnabled(@Nullable Output<Boolean> automaticZoneRebalancingEnabled) {
+            $.automaticZoneRebalancingEnabled = automaticZoneRebalancingEnabled;
+            return this;
+        }
+
+        /**
+         * @param automaticZoneRebalancingEnabled Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `healthProbeId` or a health extension must be configured.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder automaticZoneRebalancingEnabled(Boolean automaticZoneRebalancingEnabled) {
+            return automaticZoneRebalancingEnabled(Output.of(automaticZoneRebalancingEnabled));
+        }
+
+        /**
          * @param bootDiagnostics A `bootDiagnostics` block as defined below.
          * 
          * @return builder
@@ -1220,7 +1286,9 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         }
 
         /**
-         * @param capacityReservationGroupId Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+         * @param capacityReservationGroupId Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+         * 
+         * &gt; **Note:** Associating a `capacityReservationGroupId` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
          * 
          * &gt; **Note:** `capacityReservationGroupId` cannot be used with `proximityPlacementGroupId`
          * 
@@ -1235,7 +1303,9 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         }
 
         /**
-         * @param capacityReservationGroupId Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+         * @param capacityReservationGroupId Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+         * 
+         * &gt; **Note:** Associating a `capacityReservationGroupId` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacityReservationGroupId`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
          * 
          * &gt; **Note:** `capacityReservationGroupId` cannot be used with `proximityPlacementGroupId`
          * 
@@ -1365,27 +1435,6 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
          */
         public Builder edgeZone(String edgeZone) {
             return edgeZone(Output.of(edgeZone));
-        }
-
-        /**
-         * @param enableAutomaticUpdates Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder enableAutomaticUpdates(@Nullable Output<Boolean> enableAutomaticUpdates) {
-            $.enableAutomaticUpdates = enableAutomaticUpdates;
-            return this;
-        }
-
-        /**
-         * @param enableAutomaticUpdates Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder enableAutomaticUpdates(Boolean enableAutomaticUpdates) {
-            return enableAutomaticUpdates(Output.of(enableAutomaticUpdates));
         }
 
         /**
@@ -1631,7 +1680,7 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         }
 
         /**
-         * @param licenseType Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+         * @param licenseType Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
          * 
          * @return builder
          * 
@@ -1642,7 +1691,7 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         }
 
         /**
-         * @param licenseType Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+         * @param licenseType Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
          * 
          * @return builder
          * 
@@ -1905,9 +1954,9 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         }
 
         /**
-         * @param resilientVmCreationEnabled Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+         * @param resilientVmCreationEnabled Whether `resilient VM creation` is enabled. Defaults to `false`.
          * 
-         * &gt; **Note:** `resilientVmCreationEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+         * &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
          * 
          * @return builder
          * 
@@ -1918,9 +1967,9 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         }
 
         /**
-         * @param resilientVmCreationEnabled Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+         * @param resilientVmCreationEnabled Whether `resilient VM creation` is enabled. Defaults to `false`.
          * 
-         * &gt; **Note:** `resilientVmCreationEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+         * &gt; **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
          * 
          * @return builder
          * 
@@ -1930,9 +1979,9 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         }
 
         /**
-         * @param resilientVmDeletionEnabled Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+         * @param resilientVmDeletionEnabled Whether `resilient VM deletion` is enabled. Defaults to `false`.
          * 
-         * &gt; **Note:** `resilientVmDeletionEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+         * &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
          * 
          * @return builder
          * 
@@ -1943,9 +1992,9 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         }
 
         /**
-         * @param resilientVmDeletionEnabled Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+         * @param resilientVmDeletionEnabled Whether `resilient VM deletion` is enabled. Defaults to `false`.
          * 
-         * &gt; **Note:** `resilientVmDeletionEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+         * &gt; **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
          * 
          * @return builder
          * 
@@ -1976,7 +2025,9 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         }
 
         /**
-         * @param rollingUpgradePolicy A `rollingUpgradePolicy` block as defined below. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+         * @param rollingUpgradePolicy A `rollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+         * 
+         * &gt; **Note:** `rollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
          * 
          * @return builder
          * 
@@ -1987,7 +2038,9 @@ public final class WindowsVirtualMachineScaleSetState extends com.pulumi.resourc
         }
 
         /**
-         * @param rollingUpgradePolicy A `rollingUpgradePolicy` block as defined below. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+         * @param rollingUpgradePolicy A `rollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
+         * 
+         * &gt; **Note:** `rollingUpgradePolicy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
          * 
          * @return builder
          * 

@@ -185,6 +185,8 @@ public final class WindowsVirtualMachineArgs extends com.pulumi.resources.Resour
      * 
      * &gt; **NOTE:** `capacityReservationGroupId` cannot be used with `availabilitySetId` or `proximityPlacementGroupId`
      * 
+     * &gt; **Note:** Associating `capacityReservationGroupId` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
+     * 
      */
     @Import(name="capacityReservationGroupId")
     private @Nullable Output<String> capacityReservationGroupId;
@@ -193,6 +195,8 @@ public final class WindowsVirtualMachineArgs extends com.pulumi.resources.Resour
      * @return Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
      * 
      * &gt; **NOTE:** `capacityReservationGroupId` cannot be used with `availabilitySetId` or `proximityPlacementGroupId`
+     * 
+     * &gt; **Note:** Associating `capacityReservationGroupId` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
      * 
      */
     public Optional<Output<String>> capacityReservationGroupId() {
@@ -287,23 +291,6 @@ public final class WindowsVirtualMachineArgs extends com.pulumi.resources.Resour
      */
     public Optional<Output<String>> edgeZone() {
         return Optional.ofNullable(this.edgeZone);
-    }
-
-    /**
-     * @deprecated this property has been deprecated in favour of automaticUpdatesEnabled and will be removed in 5.0 of the provider.
-     * 
-     */
-    @Deprecated
-    @Import(name="enableAutomaticUpdates")
-    private @Nullable Output<Boolean> enableAutomaticUpdates;
-
-    /**
-     * @deprecated this property has been deprecated in favour of automaticUpdatesEnabled and will be removed in 5.0 of the provider.
-     * 
-     */
-    @Deprecated
-    public Optional<Output<Boolean>> enableAutomaticUpdates() {
-        return Optional.ofNullable(this.enableAutomaticUpdates);
     }
 
     /**
@@ -858,27 +845,6 @@ public final class WindowsVirtualMachineArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.
-     * 
-     * @deprecated this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API
-     * 
-     */
-    @Deprecated
-    @Import(name="vmAgentPlatformUpdatesEnabled")
-    private @Nullable Output<Boolean> vmAgentPlatformUpdatesEnabled;
-
-    /**
-     * @return Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.
-     * 
-     * @deprecated this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API
-     * 
-     */
-    @Deprecated
-    public Optional<Output<Boolean>> vmAgentPlatformUpdatesEnabled() {
-        return Optional.ofNullable(this.vmAgentPlatformUpdatesEnabled);
-    }
-
-    /**
      * Specifies if vTPM (virtual Trusted Platform Module) and Trusted Launch is enabled for the Virtual Machine. Changing this forces a new resource to be created.
      * 
      */
@@ -942,7 +908,6 @@ public final class WindowsVirtualMachineArgs extends com.pulumi.resources.Resour
         this.dedicatedHostId = $.dedicatedHostId;
         this.diskControllerType = $.diskControllerType;
         this.edgeZone = $.edgeZone;
-        this.enableAutomaticUpdates = $.enableAutomaticUpdates;
         this.encryptionAtHostEnabled = $.encryptionAtHostEnabled;
         this.evictionPolicy = $.evictionPolicy;
         this.extensionsTimeBudget = $.extensionsTimeBudget;
@@ -976,7 +941,6 @@ public final class WindowsVirtualMachineArgs extends com.pulumi.resources.Resour
         this.timezone = $.timezone;
         this.userData = $.userData;
         this.virtualMachineScaleSetId = $.virtualMachineScaleSetId;
-        this.vmAgentPlatformUpdatesEnabled = $.vmAgentPlatformUpdatesEnabled;
         this.vtpmEnabled = $.vtpmEnabled;
         this.winrmListeners = $.winrmListeners;
         this.zone = $.zone;
@@ -1216,6 +1180,8 @@ public final class WindowsVirtualMachineArgs extends com.pulumi.resources.Resour
          * 
          * &gt; **NOTE:** `capacityReservationGroupId` cannot be used with `availabilitySetId` or `proximityPlacementGroupId`
          * 
+         * &gt; **Note:** Associating `capacityReservationGroupId` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
+         * 
          * @return builder
          * 
          */
@@ -1228,6 +1194,8 @@ public final class WindowsVirtualMachineArgs extends com.pulumi.resources.Resour
          * @param capacityReservationGroupId Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
          * 
          * &gt; **NOTE:** `capacityReservationGroupId` cannot be used with `availabilitySetId` or `proximityPlacementGroupId`
+         * 
+         * &gt; **Note:** Associating `capacityReservationGroupId` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
          * 
          * @return builder
          * 
@@ -1360,29 +1328,6 @@ public final class WindowsVirtualMachineArgs extends com.pulumi.resources.Resour
          */
         public Builder edgeZone(String edgeZone) {
             return edgeZone(Output.of(edgeZone));
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated this property has been deprecated in favour of automaticUpdatesEnabled and will be removed in 5.0 of the provider.
-         * 
-         */
-        @Deprecated
-        public Builder enableAutomaticUpdates(@Nullable Output<Boolean> enableAutomaticUpdates) {
-            $.enableAutomaticUpdates = enableAutomaticUpdates;
-            return this;
-        }
-
-        /**
-         * @return builder
-         * 
-         * @deprecated this property has been deprecated in favour of automaticUpdatesEnabled and will be removed in 5.0 of the provider.
-         * 
-         */
-        @Deprecated
-        public Builder enableAutomaticUpdates(Boolean enableAutomaticUpdates) {
-            return enableAutomaticUpdates(Output.of(enableAutomaticUpdates));
         }
 
         /**
@@ -2164,33 +2109,6 @@ public final class WindowsVirtualMachineArgs extends com.pulumi.resources.Resour
          */
         public Builder virtualMachineScaleSetId(String virtualMachineScaleSetId) {
             return virtualMachineScaleSetId(Output.of(virtualMachineScaleSetId));
-        }
-
-        /**
-         * @param vmAgentPlatformUpdatesEnabled Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.
-         * 
-         * @return builder
-         * 
-         * @deprecated this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API
-         * 
-         */
-        @Deprecated
-        public Builder vmAgentPlatformUpdatesEnabled(@Nullable Output<Boolean> vmAgentPlatformUpdatesEnabled) {
-            $.vmAgentPlatformUpdatesEnabled = vmAgentPlatformUpdatesEnabled;
-            return this;
-        }
-
-        /**
-         * @param vmAgentPlatformUpdatesEnabled Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.
-         * 
-         * @return builder
-         * 
-         * @deprecated this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API
-         * 
-         */
-        @Deprecated
-        public Builder vmAgentPlatformUpdatesEnabled(Boolean vmAgentPlatformUpdatesEnabled) {
-            return vmAgentPlatformUpdatesEnabled(Output.of(vmAgentPlatformUpdatesEnabled));
         }
 
         /**

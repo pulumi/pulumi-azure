@@ -41,8 +41,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.azure.core.ResourceGroup;
  * import com.pulumi.azure.core.ResourceGroupArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.azure.cosmosdb.Account;
  * import com.pulumi.azure.cosmosdb.AccountArgs;
  * import com.pulumi.azure.cosmosdb.inputs.AccountCapabilityArgs;
@@ -66,13 +66,13 @@ import javax.annotation.Nullable;
  *             .location("westus")
  *             .build());
  * 
- *         var ri = new Integer("ri", IntegerArgs.builder()
+ *         var ri = new RandomInteger("ri", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var db = new Account("db", AccountArgs.builder()
- *             .name(String.format("tfex-cosmos-db-%s", ri.get("result")))
+ *             .name(ri.result().applyValue(_result -> String.format("tfex-cosmos-db-%s", _result)))
  *             .location(example.get("location"))
  *             .resourceGroupName(example.get("name"))
  *             .offerType("Standard")
@@ -364,22 +364,11 @@ public class Account extends com.pulumi.resources.CustomResource {
     public Output<Optional<String>> kind() {
         return Codegen.optional(this.kind);
     }
-    /**
-     * @deprecated `localAuthenticationDisabled` has been deprecated in favour of `localAuthenticationEnabled` and will be removed in v5.0 of the AzureRM Provider
-     * 
-     */
-    @Deprecated
-    @Export(name="localAuthenticationDisabled", refs={Boolean.class}, tree="[0]")
-    private Output<Boolean> localAuthenticationDisabled;
-
-    public Output<Boolean> localAuthenticationDisabled() {
-        return this.localAuthenticationDisabled;
-    }
     @Export(name="localAuthenticationEnabled", refs={Boolean.class}, tree="[0]")
-    private Output<Boolean> localAuthenticationEnabled;
+    private Output</* @Nullable */ Boolean> localAuthenticationEnabled;
 
-    public Output<Boolean> localAuthenticationEnabled() {
-        return this.localAuthenticationEnabled;
+    public Output<Optional<Boolean>> localAuthenticationEnabled() {
+        return Codegen.optional(this.localAuthenticationEnabled);
     }
     /**
      * Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
@@ -396,18 +385,7 @@ public class Account extends com.pulumi.resources.CustomResource {
         return this.location;
     }
     /**
-     * @deprecated `managedHsmKeyId` has been deprecated in favour of `keyVaultKeyId` and will be removed in v5.0 of the AzureRM provider
-     * 
-     */
-    @Deprecated
-    @Export(name="managedHsmKeyId", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> managedHsmKeyId;
-
-    public Output<Optional<String>> managedHsmKeyId() {
-        return Codegen.optional(this.managedHsmKeyId);
-    }
-    /**
-     * Specifies the minimal TLS version for the CosmosDB account. Possible values are: `Tls`, `Tls11`, and `Tls12`. Defaults to `Tls12`.
+     * Specifies the minimal TLS version for the CosmosDB account. The only possible value is `Tls12`. Defaults to `Tls12`.
      * 
      * &gt; **Note:** Azure Services will require TLS 1.2+ by August 2025, please see this [announcement](https://azure.microsoft.com/en-us/updates/v2/update-retirement-tls1-0-tls1-1-versions-azure-services/) for more details.
      * 
@@ -416,7 +394,7 @@ public class Account extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> minimalTlsVersion;
 
     /**
-     * @return Specifies the minimal TLS version for the CosmosDB account. Possible values are: `Tls`, `Tls11`, and `Tls12`. Defaults to `Tls12`.
+     * @return Specifies the minimal TLS version for the CosmosDB account. The only possible value is `Tls12`. Defaults to `Tls12`.
      * 
      * &gt; **Note:** Azure Services will require TLS 1.2+ by August 2025, please see this [announcement](https://azure.microsoft.com/en-us/updates/v2/update-retirement-tls1-0-tls1-1-versions-azure-services/) for more details.
      * 

@@ -1,0 +1,1052 @@
+{
+  "version": 3,
+  "deployment": {
+    "manifest": {
+      "time": "2026-12-07T23:48:24.934951+01:00",
+      "magic": "9b6c3b5cf7b68e2b6775b5b5c31469af53b01c2117b21a4a2306bd7be36ffc31",
+      "version": "v3.278.0"
+    },
+    "secrets_providers": {
+      "type": "passphrase",
+      "state": {
+        "salt": "v1:ob7+LnAHUz8=:v1:vLT0IrtRs3wsb+R7:sjLk5jYOEAPCySFW1U201LkwTRltyA=="
+      }
+    },
+    "resources": [
+      {
+        "urn": "urn:pulumi:test::appservice_plan::pulumi:pulumi:Stack::appservice_plan-test",
+        "custom": false,
+        "type": "pulumi:pulumi:Stack",
+        "created": "2026-12-07T22:45:22.759767Z",
+        "modified": "2026-12-07T22:45:22.759767Z",
+        "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#321",
+        "stackTrace": [
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#321"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#588"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#320"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/grpc-ecosystem/grpc-opentracing@v0.0.0-20180507213350-8e809c8a8645/go/otgrpc/server.go#57"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#235"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1229"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#590"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1284"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1450"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1595"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1096"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../opt/hostedtoolcache/go/1.27.4/x64/src/runtime/asm_arm64.s#1039"
+          }
+        ]
+      },
+      {
+        "urn": "urn:pulumi:test::appservice_plan::pulumi:providers:azure::default",
+        "custom": true,
+        "id": "1b0fc877-c429-47b7-b62a-d261194f4074",
+        "type": "pulumi:providers:azure",
+        "inputs": {
+          "features": "{\"resourceGroup\":{\"preventDeletionIfContainsResources\":false}}",
+          "subscriptionId": {
+            "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
+            "plaintext": "\"REDACTED BY PROVIDERTEST\""
+          }
+        },
+        "outputs": {
+          "features": "{\"resourceGroup\":{\"preventDeletionIfContainsResources\":false}}",
+          "subscriptionId": {
+            "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
+            "plaintext": "\"REDACTED BY PROVIDERTEST\""
+          }
+        },
+        "created": "2026-12-07T22:45:37.416857Z",
+        "modified": "2026-12-07T22:45:37.416857Z"
+      },
+      {
+        "urn": "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup",
+        "custom": true,
+        "id": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506",
+        "type": "azure:core/resourceGroup:ResourceGroup",
+        "inputs": {
+          "__defaults": [
+            "name"
+          ],
+          "location": "East US",
+          "name": "exampleresourcegroup38f32506"
+        },
+        "outputs": {
+          "__meta": "{\"e2bfb730-ecaa-11e6-8f88-34363bc7c4c0\":{\"create\":5400000000000,\"delete\":5400000000000,\"read\":300000000000,\"update\":5400000000000}}",
+          "__pulumi_raw_state_delta": {
+            "obj": {}
+          },
+          "id": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506",
+          "location": "eastus",
+          "managedBy": "",
+          "name": "exampleresourcegroup38f32506",
+          "tags": null
+        },
+        "parent": "urn:pulumi:test::appservice_plan::pulumi:pulumi:Stack::appservice_plan-test",
+        "provider": "urn:pulumi:test::appservice_plan::pulumi:providers:azure::default::1b0fc877-c429-47b7-b62a-d261194f4074",
+        "propertyDependencies": {
+          "location": []
+        },
+        "created": "2026-12-07T22:46:03.770888Z",
+        "modified": "2026-12-07T22:46:03.770888Z",
+        "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1033",
+        "stackTrace": [
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1033"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1289"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1142"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#533"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#323"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/pulumi/run.go#144"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#321"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#588"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#320"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/grpc-ecosystem/grpc-opentracing@v0.0.0-20180507213350-8e809c8a8645/go/otgrpc/server.go#57"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#235"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1229"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#590"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1284"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1450"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1595"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1096"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../opt/hostedtoolcache/go/1.27.4/x64/src/runtime/asm_arm64.s#1039"
+          }
+        ]
+      },
+      {
+        "urn": "urn:pulumi:test::appservice_plan::azure:appservice/plan:Plan::windowsPlan",
+        "custom": true,
+        "id": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506/providers/Microsoft.Web/serverFarms/windowsplan950c5da9",
+        "type": "azure:appservice/plan:Plan",
+        "inputs": {
+          "__defaults": [
+            "kind",
+            "name"
+          ],
+          "kind": "Windows",
+          "location": "eastus",
+          "name": "windowsplan950c5da9",
+          "resourceGroupName": "exampleresourcegroup38f32506",
+          "sku": {
+            "__defaults": [],
+            "size": "S1",
+            "tier": "Standard"
+          },
+          "tags": {
+            "environment": "test"
+          }
+        },
+        "outputs": {
+          "__meta": "{\"e2bfb730-ecaa-11e6-8f88-34363bc7c4c0\":{\"create\":3600000000000,\"delete\":3600000000000,\"read\":300000000000,\"update\":3600000000000},\"schema_version\":\"1\"}",
+          "__pulumi_raw_state_delta": {
+            "obj": {
+              "ps": {
+                "sku": {
+                  "plu": {
+                    "i": {
+                      "obj": {}
+                    }
+                  }
+                },
+                "tags": {
+                  "map": {}
+                }
+              }
+            }
+          },
+          "appServiceEnvironmentId": "",
+          "id": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506/providers/Microsoft.Web/serverFarms/windowsplan950c5da9",
+          "isXenon": false,
+          "kind": "Windows",
+          "location": "eastus",
+          "maximumElasticWorkerCount": 1,
+          "maximumNumberOfWorkers": 10,
+          "name": "windowsplan950c5da9",
+          "perSiteScaling": false,
+          "reserved": false,
+          "resourceGroupName": "exampleresourcegroup38f32506",
+          "sku": {
+            "capacity": 1,
+            "size": "S1",
+            "tier": "Standard"
+          },
+          "tags": {
+            "environment": "test"
+          },
+          "zoneRedundant": false
+        },
+        "parent": "urn:pulumi:test::appservice_plan::pulumi:pulumi:Stack::appservice_plan-test",
+        "dependencies": [
+          "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+        ],
+        "provider": "urn:pulumi:test::appservice_plan::pulumi:providers:azure::default::1b0fc877-c429-47b7-b62a-d261194f4074",
+        "propertyDependencies": {
+          "location": [
+            "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+          ],
+          "resourceGroupName": [
+            "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+          ],
+          "sku": [],
+          "tags": []
+        },
+        "created": "2026-12-07T22:46:18.135458Z",
+        "modified": "2026-12-07T22:46:18.135458Z",
+        "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1033",
+        "stackTrace": [
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1033"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1289"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1142"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#533"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#323"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/pulumi/run.go#144"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#321"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#588"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#320"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/grpc-ecosystem/grpc-opentracing@v0.0.0-20180507213350-8e809c8a8645/go/otgrpc/server.go#57"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#235"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1229"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#590"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1284"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1450"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1595"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1096"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../opt/hostedtoolcache/go/1.27.4/x64/src/runtime/asm_arm64.s#1039"
+          }
+        ]
+      },
+      {
+        "urn": "urn:pulumi:test::appservice_plan::azure:appservice/plan:Plan::consumptionPlan",
+        "custom": true,
+        "id": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506/providers/Microsoft.Web/serverFarms/consumptionplanbcbbc112",
+        "type": "azure:appservice/plan:Plan",
+        "inputs": {
+          "__defaults": [
+            "name"
+          ],
+          "kind": "FunctionApp",
+          "location": "eastus",
+          "name": "consumptionplanbcbbc112",
+          "resourceGroupName": "exampleresourcegroup38f32506",
+          "sku": {
+            "__defaults": [],
+            "size": "Y1",
+            "tier": "Dynamic"
+          }
+        },
+        "outputs": {
+          "__meta": "{\"e2bfb730-ecaa-11e6-8f88-34363bc7c4c0\":{\"create\":3600000000000,\"delete\":3600000000000,\"read\":300000000000,\"update\":3600000000000},\"schema_version\":\"1\"}",
+          "__pulumi_raw_state_delta": {
+            "obj": {
+              "ps": {
+                "sku": {
+                  "plu": {
+                    "i": {
+                      "obj": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "appServiceEnvironmentId": "",
+          "id": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506/providers/Microsoft.Web/serverFarms/consumptionplanbcbbc112",
+          "isXenon": false,
+          "kind": "functionapp",
+          "location": "eastus",
+          "maximumElasticWorkerCount": 1,
+          "maximumNumberOfWorkers": 0,
+          "name": "consumptionplanbcbbc112",
+          "perSiteScaling": false,
+          "reserved": false,
+          "resourceGroupName": "exampleresourcegroup38f32506",
+          "sku": {
+            "capacity": 0,
+            "size": "Y1",
+            "tier": "Dynamic"
+          },
+          "tags": null,
+          "zoneRedundant": false
+        },
+        "parent": "urn:pulumi:test::appservice_plan::pulumi:pulumi:Stack::appservice_plan-test",
+        "dependencies": [
+          "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+        ],
+        "provider": "urn:pulumi:test::appservice_plan::pulumi:providers:azure::default::1b0fc877-c429-47b7-b62a-d261194f4074",
+        "propertyDependencies": {
+          "kind": [],
+          "location": [
+            "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+          ],
+          "resourceGroupName": [
+            "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+          ],
+          "sku": []
+        },
+        "created": "2026-12-07T22:46:24.838607Z",
+        "modified": "2026-12-07T22:46:24.838607Z",
+        "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1033",
+        "stackTrace": [
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1033"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1289"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1142"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#533"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#323"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/pulumi/run.go#144"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#321"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#588"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#320"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/grpc-ecosystem/grpc-opentracing@v0.0.0-20180507213350-8e809c8a8645/go/otgrpc/server.go#57"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#235"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1229"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#590"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1284"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1450"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1595"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1096"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../opt/hostedtoolcache/go/1.27.4/x64/src/runtime/asm_arm64.s#1039"
+          }
+        ]
+      },
+      {
+        "urn": "urn:pulumi:test::appservice_plan::azure:appservice/plan:Plan::linuxPlan",
+        "custom": true,
+        "id": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506/providers/Microsoft.Web/serverFarms/linuxplan2f6d64b1",
+        "type": "azure:appservice/plan:Plan",
+        "inputs": {
+          "__defaults": [
+            "name"
+          ],
+          "kind": "Linux",
+          "location": "eastus",
+          "name": "linuxplan2f6d64b1",
+          "reserved": true,
+          "resourceGroupName": "exampleresourcegroup38f32506",
+          "sku": {
+            "__defaults": [],
+            "size": "S1",
+            "tier": "Standard"
+          }
+        },
+        "outputs": {
+          "__meta": "{\"e2bfb730-ecaa-11e6-8f88-34363bc7c4c0\":{\"create\":3600000000000,\"delete\":3600000000000,\"read\":300000000000,\"update\":3600000000000},\"schema_version\":\"1\"}",
+          "__pulumi_raw_state_delta": {
+            "obj": {
+              "ps": {
+                "sku": {
+                  "plu": {
+                    "i": {
+                      "obj": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "appServiceEnvironmentId": "",
+          "id": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506/providers/Microsoft.Web/serverFarms/linuxplan2f6d64b1",
+          "isXenon": false,
+          "kind": "linux",
+          "location": "eastus",
+          "maximumElasticWorkerCount": 1,
+          "maximumNumberOfWorkers": 10,
+          "name": "linuxplan2f6d64b1",
+          "perSiteScaling": false,
+          "reserved": true,
+          "resourceGroupName": "exampleresourcegroup38f32506",
+          "sku": {
+            "capacity": 1,
+            "size": "S1",
+            "tier": "Standard"
+          },
+          "tags": null,
+          "zoneRedundant": false
+        },
+        "parent": "urn:pulumi:test::appservice_plan::pulumi:pulumi:Stack::appservice_plan-test",
+        "dependencies": [
+          "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+        ],
+        "provider": "urn:pulumi:test::appservice_plan::pulumi:providers:azure::default::1b0fc877-c429-47b7-b62a-d261194f4074",
+        "propertyDependencies": {
+          "kind": [],
+          "location": [
+            "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+          ],
+          "reserved": [],
+          "resourceGroupName": [
+            "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+          ],
+          "sku": []
+        },
+        "created": "2026-12-07T22:46:41.751171Z",
+        "modified": "2026-12-07T22:46:41.751171Z",
+        "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1033",
+        "stackTrace": [
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1033"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1289"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1142"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#533"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#323"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/pulumi/run.go#144"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#321"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#588"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#320"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/grpc-ecosystem/grpc-opentracing@v0.0.0-20180507213350-8e809c8a8645/go/otgrpc/server.go#57"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#235"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1229"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#590"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1284"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1450"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1595"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1096"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../opt/hostedtoolcache/go/1.27.4/x64/src/runtime/asm_arm64.s#1039"
+          }
+        ]
+      },
+      {
+        "urn": "urn:pulumi:test::appservice_plan::azure:appservice/linuxWebApp:LinuxWebApp::linuxWebApp",
+        "custom": true,
+        "id": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506/providers/Microsoft.Web/sites/linuxWebApp5878f40",
+        "type": "azure:appservice/linuxWebApp:LinuxWebApp",
+        "inputs": {
+          "__defaults": [
+            "clientCertificateMode",
+            "enabled",
+            "ftpPublishBasicAuthenticationEnabled",
+            "name",
+            "publicNetworkAccessEnabled",
+            "webdeployPublishBasicAuthenticationEnabled"
+          ],
+          "clientCertificateMode": "Required",
+          "enabled": true,
+          "ftpPublishBasicAuthenticationEnabled": true,
+          "location": "eastus",
+          "name": "linuxWebApp5878f40",
+          "publicNetworkAccessEnabled": true,
+          "resourceGroupName": "exampleresourcegroup38f32506",
+          "servicePlanId": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506/providers/Microsoft.Web/serverFarms/linuxplan2f6d64b1",
+          "siteConfig": {
+            "__defaults": [
+              "alwaysOn",
+              "ftpsState",
+              "loadBalancingMode",
+              "managedPipelineMode",
+              "minimumTlsVersion",
+              "scmMinimumTlsVersion",
+              "use32BitWorker"
+            ],
+            "alwaysOn": true,
+            "applicationStack": {
+              "__defaults": [],
+              "nodeVersion": "22-lts"
+            },
+            "ftpsState": "Disabled",
+            "loadBalancingMode": "LeastRequests",
+            "managedPipelineMode": "Integrated",
+            "minimumTlsVersion": "1.2",
+            "scmMinimumTlsVersion": "1.2",
+            "use32BitWorker": true
+          },
+          "webdeployPublishBasicAuthenticationEnabled": true
+        },
+        "outputs": {
+          "__meta": "{\"e2bfb730-ecaa-11e6-8f88-34363bc7c4c0\":{\"create\":1800000000000,\"delete\":1800000000000,\"read\":300000000000,\"update\":1800000000000},\"schema_version\":\"1\"}",
+          "__pulumi_raw_state_delta": {
+            "obj": {
+              "ps": {
+                "authSettings": {
+                  "plu": {
+                    "i": {
+                      "obj": {
+                        "ps": {
+                          "activeDirectory": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "additionalLoginParameters": {
+                            "map": {}
+                          },
+                          "allowedExternalRedirectUrls": {
+                            "arr": {}
+                          },
+                          "facebook": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "github": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "google": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "microsoft": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "twitter": {
+                            "plu": {
+                              "i": {}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "authSettingsV2": {
+                  "plu": {
+                    "i": {}
+                  }
+                },
+                "backup": {
+                  "plu": {
+                    "i": {}
+                  }
+                },
+                "connectionStrings": {
+                  "arr": {}
+                },
+                "identity": {
+                  "plu": {
+                    "i": {}
+                  }
+                },
+                "logs": {
+                  "plu": {
+                    "i": {}
+                  }
+                },
+                "outboundIpAddressLists": {
+                  "arr": {}
+                },
+                "possibleOutboundIpAddressLists": {
+                  "arr": {}
+                },
+                "siteConfig": {
+                  "plu": {
+                    "i": {
+                      "obj": {
+                        "ps": {
+                          "applicationStack": {
+                            "plu": {
+                              "i": {
+                                "obj": {}
+                              }
+                            }
+                          },
+                          "autoHealSetting": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "cors": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "defaultDocuments": {
+                            "arr": {}
+                          },
+                          "ipRestrictions": {
+                            "arr": {}
+                          },
+                          "scmIpRestrictions": {
+                            "arr": {}
+                          }
+                        },
+                        "renamed": {
+                          "ipRestrictions": "ip_restriction",
+                          "scmIpRestrictions": "scm_ip_restriction",
+                          "use32BitWorker": "use_32_bit_worker"
+                        }
+                      }
+                    }
+                  }
+                },
+                "siteCredentials": {
+                  "arr": {
+                    "el": {
+                      "0": {
+                        "obj": {}
+                      }
+                    }
+                  }
+                },
+                "stickySettings": {
+                  "plu": {
+                    "i": {}
+                  }
+                },
+                "storageAccounts": {
+                  "arr": {}
+                }
+              },
+              "renamed": {
+                "connectionStrings": "connection_string",
+                "outboundIpAddressLists": "outbound_ip_address_list",
+                "possibleOutboundIpAddressLists": "possible_outbound_ip_address_list",
+                "siteCredentials": "site_credential",
+                "storageAccounts": "storage_account"
+              }
+            }
+          },
+          "appSettings": null,
+          "authSettings": {
+            "activeDirectory": null,
+            "additionalLoginParameters": {},
+            "allowedExternalRedirectUrls": [],
+            "defaultProvider": "",
+            "enabled": false,
+            "facebook": null,
+            "github": null,
+            "google": null,
+            "issuer": "",
+            "microsoft": null,
+            "runtimeVersion": "",
+            "tokenRefreshExtensionHours": 0,
+            "tokenStoreEnabled": false,
+            "twitter": null,
+            "unauthenticatedClientAction": ""
+          },
+          "authSettingsV2": null,
+          "backup": null,
+          "clientAffinityEnabled": false,
+          "clientCertificateEnabled": false,
+          "clientCertificateExclusionPaths": "",
+          "clientCertificateMode": "Required",
+          "connectionStrings": [],
+          "customDomainVerificationId": {
+            "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
+            "plaintext": "\"REDACTED BY PROVIDERTEST\""
+          },
+          "defaultHostname": "linuxwebapp5878f40.azurewebsites.net",
+          "enabled": true,
+          "ftpPublishBasicAuthenticationEnabled": true,
+          "hostingEnvironmentId": "",
+          "httpsOnly": false,
+          "id": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506/providers/Microsoft.Web/sites/linuxWebApp5878f40",
+          "identity": null,
+          "keyVaultReferenceIdentityId": "SystemAssigned",
+          "kind": "app,linux",
+          "location": "eastus",
+          "logs": null,
+          "name": "linuxWebApp5878f40",
+          "outboundIpAddressLists": [
+            "4.157.60.224",
+            "20.120.58.175",
+            "20.124.146.220",
+            "20.124.147.77",
+            "4.157.60.225",
+            "4.157.60.240",
+            "20.120.57.46",
+            "20.120.63.17",
+            "20.120.63.101",
+            "20.120.63.214",
+            "20.120.63.255",
+            "4.157.56.124",
+            "20.119.16.40"
+          ],
+          "outboundIpAddresses": "4.157.60.224,20.120.58.175,20.124.146.220,20.124.147.77,4.157.60.225,4.157.60.240,20.120.57.46,20.120.63.17,20.120.63.101,20.120.63.214,20.120.63.255,4.157.56.124,20.119.16.40",
+          "possibleOutboundIpAddressLists": [
+            "4.157.60.224",
+            "20.120.58.175",
+            "20.124.146.220",
+            "20.124.147.77",
+            "4.157.60.225",
+            "4.157.60.240",
+            "20.120.57.46",
+            "20.120.63.17",
+            "20.120.63.101",
+            "20.120.63.214",
+            "20.120.63.255",
+            "4.157.56.124",
+            "4.157.56.125",
+            "20.124.144.37",
+            "4.157.59.144",
+            "4.157.59.248",
+            "4.157.60.78",
+            "4.157.60.79",
+            "20.120.62.109",
+            "20.124.146.187",
+            "20.124.146.197",
+            "4.157.60.80",
+            "20.124.146.215",
+            "4.157.60.81",
+            "20.253.51.14",
+            "4.157.59.249",
+            "20.124.147.131",
+            "4.157.60.254",
+            "20.124.148.185",
+            "4.157.60.255",
+            "20.119.16.40"
+          ],
+          "possibleOutboundIpAddresses": "4.157.60.224,20.120.58.175,20.124.146.220,20.124.147.77,4.157.60.225,4.157.60.240,20.120.57.46,20.120.63.17,20.120.63.101,20.120.63.214,20.120.63.255,4.157.56.124,4.157.56.125,20.124.144.37,4.157.59.144,4.157.59.248,4.157.60.78,4.157.60.79,20.120.62.109,20.124.146.187,20.124.146.197,4.157.60.80,20.124.146.215,4.157.60.81,20.253.51.14,4.157.59.249,20.124.147.131,4.157.60.254,20.124.148.185,4.157.60.255,20.119.16.40",
+          "publicNetworkAccessEnabled": true,
+          "resourceGroupName": "exampleresourcegroup38f32506",
+          "servicePlanId": "/subscriptions/0282681f-7a9e-424b-80b2-96babd57a8a1/resourceGroups/exampleresourcegroup38f32506/providers/Microsoft.Web/serverFarms/linuxplan2f6d64b1",
+          "siteConfig": {
+            "alwaysOn": true,
+            "apiDefinitionUrl": "",
+            "apiManagementApiId": "",
+            "appCommandLine": "",
+            "applicationStack": {
+              "dockerImageName": "",
+              "dockerRegistryPassword": {
+                "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
+                "plaintext": "\"REDACTED BY PROVIDERTEST\""
+              },
+              "dockerRegistryUrl": "",
+              "dockerRegistryUsername": "",
+              "dotnetVersion": "",
+              "goVersion": "",
+              "javaServer": "",
+              "javaServerVersion": "",
+              "javaVersion": "",
+              "nodeVersion": "22-lts",
+              "phpVersion": "",
+              "pythonVersion": "",
+              "rubyVersion": ""
+            },
+            "autoHealSetting": null,
+            "containerRegistryManagedIdentityClientId": "",
+            "containerRegistryUseManagedIdentity": false,
+            "cors": null,
+            "defaultDocuments": [
+              "Default.htm",
+              "Default.html",
+              "Default.asp",
+              "index.htm",
+              "index.html",
+              "iisstart.htm",
+              "default.aspx",
+              "index.php",
+              "hostingstart.html"
+            ],
+            "detailedErrorLoggingEnabled": false,
+            "ftpsState": "Disabled",
+            "healthCheckEvictionTimeInMin": 0,
+            "healthCheckPath": "",
+            "http2Enabled": false,
+            "ipRestrictionDefaultAction": "Allow",
+            "ipRestrictions": [],
+            "linuxFxVersion": "NODE|22-lts",
+            "loadBalancingMode": "LeastRequests",
+            "localMysqlEnabled": false,
+            "managedPipelineMode": "Integrated",
+            "minimumTlsCipherSuite": "",
+            "minimumTlsVersion": "1.2",
+            "remoteDebuggingEnabled": false,
+            "remoteDebuggingVersion": "VS2022",
+            "scmIpRestrictionDefaultAction": "Allow",
+            "scmIpRestrictions": [],
+            "scmMinimumTlsVersion": "1.2",
+            "scmType": "None",
+            "scmUseMainIpRestriction": false,
+            "use32BitWorker": true,
+            "vnetRouteAllEnabled": false,
+            "websocketsEnabled": false,
+            "workerCount": 1
+          },
+          "siteCredentials": {
+            "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
+            "plaintext": "[{\"name\":{\"4dabf18193072939515e22adb298388d\":\"1b47061264138c4ac30d75fd1eb44270\",\"plaintext\":\"\\\"REDACTED BY PROVIDERTEST\\\"\"},\"password\":{\"4dabf18193072939515e22adb298388d\":\"1b47061264138c4ac30d75fd1eb44270\",\"plaintext\":\"\\\"REDACTED BY PROVIDERTEST\\\"\"}}]"
+          },
+          "stickySettings": null,
+          "storageAccounts": [],
+          "tags": null,
+          "virtualNetworkBackupRestoreEnabled": false,
+          "virtualNetworkSubnetId": "",
+          "vnetImagePullEnabled": false,
+          "webdeployPublishBasicAuthenticationEnabled": true,
+          "zipDeployFile": ""
+        },
+        "parent": "urn:pulumi:test::appservice_plan::pulumi:pulumi:Stack::appservice_plan-test",
+        "dependencies": [
+          "urn:pulumi:test::appservice_plan::azure:appservice/plan:Plan::linuxPlan",
+          "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+        ],
+        "provider": "urn:pulumi:test::appservice_plan::pulumi:providers:azure::default::1b0fc877-c429-47b7-b62a-d261194f4074",
+        "propertyDependencies": {
+          "location": [
+            "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+          ],
+          "resourceGroupName": [
+            "urn:pulumi:test::appservice_plan::azure:core/resourceGroup:ResourceGroup::exampleResourceGroup"
+          ],
+          "servicePlanId": [
+            "urn:pulumi:test::appservice_plan::azure:appservice/plan:Plan::linuxPlan"
+          ],
+          "siteConfig": []
+        },
+        "additionalSecretOutputs": [
+          "customDomainVerificationId",
+          "siteCredentials"
+        ],
+        "created": "2026-12-07T22:48:24.931284Z",
+        "modified": "2026-12-07T22:48:24.931284Z",
+        "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1033",
+        "stackTrace": [
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1033"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1289"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#1142"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/pulumiyaml/run.go#533"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#323"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/pulumi/run.go#144"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/work/pulumi-yaml/pulumi-yaml/pkg/server/server.go#321"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#588"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#320"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/grpc-ecosystem/grpc-opentracing@v0.0.0-20180507213350-8e809c8a8645/go/otgrpc/server.go#57"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1238"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/go/common/util/rpcutil/interceptor.go#235"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1229"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/github.com/pulumi/pulumi/sdk/v3@v3.274.1/proto/go/language_grpc.pb.go#590"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1284"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1450"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1595"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../home/runner/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go#1096"
+          },
+          {
+            "sourcePosition": "project:///../../../../../../../../../opt/hostedtoolcache/go/1.27.4/x64/src/runtime/asm_arm64.s#1039"
+          }
+        ]
+      }
+    ],
+    "metadata": {}
+  }
+}
