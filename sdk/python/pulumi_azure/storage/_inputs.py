@@ -4429,59 +4429,59 @@ class TableAclAccessPolicyArgs:
 
 
 class GetAccountBlobContainerSASPermissionsArgsDict(TypedDict):
-    add: NotRequired[_builtins.bool]
+    add: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Add permissions be enabled for this SAS?
     """
-    create: NotRequired[_builtins.bool]
+    create: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Create permissions be enabled for this SAS?
     """
-    delete: NotRequired[_builtins.bool]
+    delete: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Delete permissions be enabled for this SAS?
     """
-    delete_version: NotRequired[_builtins.bool]
+    delete_version: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Delete version permissions be enabled for this SAS?
     """
-    execute: NotRequired[_builtins.bool]
+    execute: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Execute permissions be enabled for this SAS?
     """
-    find: NotRequired[_builtins.bool]
+    find: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Find permissions be enabled for this SAS?
     """
-    list: NotRequired[_builtins.bool]
+    list: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should List permissions be enabled for this SAS?
     """
-    move: NotRequired[_builtins.bool]
+    move: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Move permissions be enabled for this SAS?
     """
-    ownership: NotRequired[_builtins.bool]
+    ownership: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Ownership permissions be enabled for this SAS?
     """
-    permissions: NotRequired[_builtins.bool]
+    permissions: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Permissions permissions be enabled for this SAS?
     """
-    read: NotRequired[_builtins.bool]
+    read: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Read permissions be enabled for this SAS?
     """
-    set_immutability_policy: NotRequired[_builtins.bool]
+    set_immutability_policy: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Set Immutability Policy permissions be enabled for this SAS?
     """
-    tags: NotRequired[_builtins.bool]
+    tags: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Tags permissions be enabled for this SAS?
     """
-    write: NotRequired[_builtins.bool]
+    write: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Write permissions be enabled for this SAS?
 
@@ -4491,35 +4491,35 @@ class GetAccountBlobContainerSASPermissionsArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountBlobContainerSASPermissionsArgs:
     def __init__(__self__, *,
-                 add: Optional[_builtins.bool] = None,
-                 create: Optional[_builtins.bool] = None,
-                 delete: Optional[_builtins.bool] = None,
-                 delete_version: Optional[_builtins.bool] = None,
-                 execute: Optional[_builtins.bool] = None,
-                 find: Optional[_builtins.bool] = None,
-                 list: Optional[_builtins.bool] = None,
-                 move: Optional[_builtins.bool] = None,
-                 ownership: Optional[_builtins.bool] = None,
-                 permissions: Optional[_builtins.bool] = None,
-                 read: Optional[_builtins.bool] = None,
-                 set_immutability_policy: Optional[_builtins.bool] = None,
-                 tags: Optional[_builtins.bool] = None,
-                 write: Optional[_builtins.bool] = None):
+                 add: pulumi.Input[Optional[_builtins.bool]] = None,
+                 create: pulumi.Input[Optional[_builtins.bool]] = None,
+                 delete: pulumi.Input[Optional[_builtins.bool]] = None,
+                 delete_version: pulumi.Input[Optional[_builtins.bool]] = None,
+                 execute: pulumi.Input[Optional[_builtins.bool]] = None,
+                 find: pulumi.Input[Optional[_builtins.bool]] = None,
+                 list: pulumi.Input[Optional[_builtins.bool]] = None,
+                 move: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ownership: pulumi.Input[Optional[_builtins.bool]] = None,
+                 permissions: pulumi.Input[Optional[_builtins.bool]] = None,
+                 read: pulumi.Input[Optional[_builtins.bool]] = None,
+                 set_immutability_policy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 tags: pulumi.Input[Optional[_builtins.bool]] = None,
+                 write: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.bool add: Should Add permissions be enabled for this SAS?
-        :param _builtins.bool create: Should Create permissions be enabled for this SAS?
-        :param _builtins.bool delete: Should Delete permissions be enabled for this SAS?
-        :param _builtins.bool delete_version: Should Delete version permissions be enabled for this SAS?
-        :param _builtins.bool execute: Should Execute permissions be enabled for this SAS?
-        :param _builtins.bool find: Should Find permissions be enabled for this SAS?
-        :param _builtins.bool list: Should List permissions be enabled for this SAS?
-        :param _builtins.bool move: Should Move permissions be enabled for this SAS?
-        :param _builtins.bool ownership: Should Ownership permissions be enabled for this SAS?
-        :param _builtins.bool permissions: Should Permissions permissions be enabled for this SAS?
-        :param _builtins.bool read: Should Read permissions be enabled for this SAS?
-        :param _builtins.bool set_immutability_policy: Should Set Immutability Policy permissions be enabled for this SAS?
-        :param _builtins.bool tags: Should Tags permissions be enabled for this SAS?
-        :param _builtins.bool write: Should Write permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] add: Should Add permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] create: Should Create permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] delete: Should Delete permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] delete_version: Should Delete version permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] execute: Should Execute permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] find: Should Find permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] list: Should List permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] move: Should Move permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] ownership: Should Ownership permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] permissions: Should Permissions permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] read: Should Read permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] set_immutability_policy: Should Set Immutability Policy permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] tags: Should Tags permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] write: Should Write permissions be enabled for this SAS?
                
                > **Note:** Refer to the [SAS creation reference from Azure](https://docs.microsoft.com/rest/api/storageservices/create-service-sas) for additional details on the fields above.
         """
@@ -4554,163 +4554,163 @@ class GetAccountBlobContainerSASPermissionsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def add(self) -> Optional[_builtins.bool]:
+    def add(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Add permissions be enabled for this SAS?
         """
         return pulumi.get(self, "add")
 
     @add.setter
-    def add(self, value: Optional[_builtins.bool]):
+    def add(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "add", value)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional[_builtins.bool]:
+    def create(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Create permissions be enabled for this SAS?
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional[_builtins.bool]):
+    def create(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "create", value)
 
     @_builtins.property
     @pulumi.getter
-    def delete(self) -> Optional[_builtins.bool]:
+    def delete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Delete permissions be enabled for this SAS?
         """
         return pulumi.get(self, "delete")
 
     @delete.setter
-    def delete(self, value: Optional[_builtins.bool]):
+    def delete(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "delete", value)
 
     @_builtins.property
     @pulumi.getter(name="deleteVersion")
-    def delete_version(self) -> Optional[_builtins.bool]:
+    def delete_version(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Delete version permissions be enabled for this SAS?
         """
         return pulumi.get(self, "delete_version")
 
     @delete_version.setter
-    def delete_version(self, value: Optional[_builtins.bool]):
+    def delete_version(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "delete_version", value)
 
     @_builtins.property
     @pulumi.getter
-    def execute(self) -> Optional[_builtins.bool]:
+    def execute(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Execute permissions be enabled for this SAS?
         """
         return pulumi.get(self, "execute")
 
     @execute.setter
-    def execute(self, value: Optional[_builtins.bool]):
+    def execute(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "execute", value)
 
     @_builtins.property
     @pulumi.getter
-    def find(self) -> Optional[_builtins.bool]:
+    def find(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Find permissions be enabled for this SAS?
         """
         return pulumi.get(self, "find")
 
     @find.setter
-    def find(self, value: Optional[_builtins.bool]):
+    def find(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "find", value)
 
     @_builtins.property
     @pulumi.getter
-    def list(self) -> Optional[_builtins.bool]:
+    def list(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should List permissions be enabled for this SAS?
         """
         return pulumi.get(self, "list")
 
     @list.setter
-    def list(self, value: Optional[_builtins.bool]):
+    def list(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "list", value)
 
     @_builtins.property
     @pulumi.getter
-    def move(self) -> Optional[_builtins.bool]:
+    def move(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Move permissions be enabled for this SAS?
         """
         return pulumi.get(self, "move")
 
     @move.setter
-    def move(self, value: Optional[_builtins.bool]):
+    def move(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "move", value)
 
     @_builtins.property
     @pulumi.getter
-    def ownership(self) -> Optional[_builtins.bool]:
+    def ownership(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Ownership permissions be enabled for this SAS?
         """
         return pulumi.get(self, "ownership")
 
     @ownership.setter
-    def ownership(self, value: Optional[_builtins.bool]):
+    def ownership(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ownership", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> Optional[_builtins.bool]:
+    def permissions(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Permissions permissions be enabled for this SAS?
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: Optional[_builtins.bool]):
+    def permissions(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "permissions", value)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.bool]:
+    def read(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Read permissions be enabled for this SAS?
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.bool]):
+    def read(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "read", value)
 
     @_builtins.property
     @pulumi.getter(name="setImmutabilityPolicy")
-    def set_immutability_policy(self) -> Optional[_builtins.bool]:
+    def set_immutability_policy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Set Immutability Policy permissions be enabled for this SAS?
         """
         return pulumi.get(self, "set_immutability_policy")
 
     @set_immutability_policy.setter
-    def set_immutability_policy(self, value: Optional[_builtins.bool]):
+    def set_immutability_policy(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "set_immutability_policy", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[_builtins.bool]:
+    def tags(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Tags permissions be enabled for this SAS?
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[_builtins.bool]):
+    def tags(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter
-    def write(self) -> Optional[_builtins.bool]:
+    def write(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Write permissions be enabled for this SAS?
 
@@ -4719,48 +4719,48 @@ class GetAccountBlobContainerSASPermissionsArgs:
         return pulumi.get(self, "write")
 
     @write.setter
-    def write(self, value: Optional[_builtins.bool]):
+    def write(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "write", value)
 
 
 class GetAccountSASPermissionsArgsDict(TypedDict):
-    add: NotRequired[_builtins.bool]
+    add: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Add permissions be enabled for this SAS?
     """
-    create: NotRequired[_builtins.bool]
+    create: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Create permissions be enabled for this SAS?
     """
-    delete: NotRequired[_builtins.bool]
+    delete: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Delete permissions be enabled for this SAS?
     """
-    filter: NotRequired[_builtins.bool]
+    filter: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Filter by Index Tags permissions be enabled for this SAS?
     """
-    list: NotRequired[_builtins.bool]
+    list: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should List permissions be enabled for this SAS?
     """
-    process: NotRequired[_builtins.bool]
+    process: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Process permissions be enabled for this SAS?
     """
-    read: NotRequired[_builtins.bool]
+    read: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Read permissions be enabled for this SAS?
     """
-    tag: NotRequired[_builtins.bool]
+    tag: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Get / Set Index Tags permissions be enabled for this SAS?
     """
-    update: NotRequired[_builtins.bool]
+    update: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Update permissions be enabled for this SAS?
     """
-    write: NotRequired[_builtins.bool]
+    write: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should Write permissions be enabled for this SAS?
 
@@ -4770,27 +4770,27 @@ class GetAccountSASPermissionsArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountSASPermissionsArgs:
     def __init__(__self__, *,
-                 add: Optional[_builtins.bool] = None,
-                 create: Optional[_builtins.bool] = None,
-                 delete: Optional[_builtins.bool] = None,
-                 filter: Optional[_builtins.bool] = None,
-                 list: Optional[_builtins.bool] = None,
-                 process: Optional[_builtins.bool] = None,
-                 read: Optional[_builtins.bool] = None,
-                 tag: Optional[_builtins.bool] = None,
-                 update: Optional[_builtins.bool] = None,
-                 write: Optional[_builtins.bool] = None):
+                 add: pulumi.Input[Optional[_builtins.bool]] = None,
+                 create: pulumi.Input[Optional[_builtins.bool]] = None,
+                 delete: pulumi.Input[Optional[_builtins.bool]] = None,
+                 filter: pulumi.Input[Optional[_builtins.bool]] = None,
+                 list: pulumi.Input[Optional[_builtins.bool]] = None,
+                 process: pulumi.Input[Optional[_builtins.bool]] = None,
+                 read: pulumi.Input[Optional[_builtins.bool]] = None,
+                 tag: pulumi.Input[Optional[_builtins.bool]] = None,
+                 update: pulumi.Input[Optional[_builtins.bool]] = None,
+                 write: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.bool add: Should Add permissions be enabled for this SAS?
-        :param _builtins.bool create: Should Create permissions be enabled for this SAS?
-        :param _builtins.bool delete: Should Delete permissions be enabled for this SAS?
-        :param _builtins.bool filter: Should Filter by Index Tags permissions be enabled for this SAS?
-        :param _builtins.bool list: Should List permissions be enabled for this SAS?
-        :param _builtins.bool process: Should Process permissions be enabled for this SAS?
-        :param _builtins.bool read: Should Read permissions be enabled for this SAS?
-        :param _builtins.bool tag: Should Get / Set Index Tags permissions be enabled for this SAS?
-        :param _builtins.bool update: Should Update permissions be enabled for this SAS?
-        :param _builtins.bool write: Should Write permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] add: Should Add permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] create: Should Create permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] delete: Should Delete permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] filter: Should Filter by Index Tags permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] list: Should List permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] process: Should Process permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] read: Should Read permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] tag: Should Get / Set Index Tags permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] update: Should Update permissions be enabled for this SAS?
+        :param pulumi.Input[_builtins.bool] write: Should Write permissions be enabled for this SAS?
                
                > **Note:** Refer to the [SAS creation reference from Azure](https://docs.microsoft.com/rest/api/storageservices/constructing-an-account-sas) for additional details on the fields above.
         """
@@ -4817,115 +4817,115 @@ class GetAccountSASPermissionsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def add(self) -> Optional[_builtins.bool]:
+    def add(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Add permissions be enabled for this SAS?
         """
         return pulumi.get(self, "add")
 
     @add.setter
-    def add(self, value: Optional[_builtins.bool]):
+    def add(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "add", value)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional[_builtins.bool]:
+    def create(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Create permissions be enabled for this SAS?
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional[_builtins.bool]):
+    def create(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "create", value)
 
     @_builtins.property
     @pulumi.getter
-    def delete(self) -> Optional[_builtins.bool]:
+    def delete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Delete permissions be enabled for this SAS?
         """
         return pulumi.get(self, "delete")
 
     @delete.setter
-    def delete(self, value: Optional[_builtins.bool]):
+    def delete(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "delete", value)
 
     @_builtins.property
     @pulumi.getter
-    def filter(self) -> Optional[_builtins.bool]:
+    def filter(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Filter by Index Tags permissions be enabled for this SAS?
         """
         return pulumi.get(self, "filter")
 
     @filter.setter
-    def filter(self, value: Optional[_builtins.bool]):
+    def filter(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "filter", value)
 
     @_builtins.property
     @pulumi.getter
-    def list(self) -> Optional[_builtins.bool]:
+    def list(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should List permissions be enabled for this SAS?
         """
         return pulumi.get(self, "list")
 
     @list.setter
-    def list(self, value: Optional[_builtins.bool]):
+    def list(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "list", value)
 
     @_builtins.property
     @pulumi.getter
-    def process(self) -> Optional[_builtins.bool]:
+    def process(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Process permissions be enabled for this SAS?
         """
         return pulumi.get(self, "process")
 
     @process.setter
-    def process(self, value: Optional[_builtins.bool]):
+    def process(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "process", value)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.bool]:
+    def read(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Read permissions be enabled for this SAS?
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.bool]):
+    def read(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "read", value)
 
     @_builtins.property
     @pulumi.getter
-    def tag(self) -> Optional[_builtins.bool]:
+    def tag(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Get / Set Index Tags permissions be enabled for this SAS?
         """
         return pulumi.get(self, "tag")
 
     @tag.setter
-    def tag(self, value: Optional[_builtins.bool]):
+    def tag(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "tag", value)
 
     @_builtins.property
     @pulumi.getter
-    def update(self) -> Optional[_builtins.bool]:
+    def update(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Update permissions be enabled for this SAS?
         """
         return pulumi.get(self, "update")
 
     @update.setter
-    def update(self, value: Optional[_builtins.bool]):
+    def update(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "update", value)
 
     @_builtins.property
     @pulumi.getter
-    def write(self) -> Optional[_builtins.bool]:
+    def write(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should Write permissions be enabled for this SAS?
 
@@ -4934,20 +4934,20 @@ class GetAccountSASPermissionsArgs:
         return pulumi.get(self, "write")
 
     @write.setter
-    def write(self, value: Optional[_builtins.bool]):
+    def write(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "write", value)
 
 
 class GetAccountSASResourceTypesArgsDict(TypedDict):
-    container: _builtins.bool
+    container: pulumi.Input[_builtins.bool]
     """
     Should permission be granted to the container?
     """
-    object: _builtins.bool
+    object: pulumi.Input[_builtins.bool]
     """
     Should permission be granted only to a specific object?
     """
-    service: _builtins.bool
+    service: pulumi.Input[_builtins.bool]
     """
     Should permission be granted to the entire service?
     """
@@ -4955,13 +4955,13 @@ class GetAccountSASResourceTypesArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountSASResourceTypesArgs:
     def __init__(__self__, *,
-                 container: _builtins.bool,
-                 object: _builtins.bool,
-                 service: _builtins.bool):
+                 container: pulumi.Input[_builtins.bool],
+                 object: pulumi.Input[_builtins.bool],
+                 service: pulumi.Input[_builtins.bool]):
         """
-        :param _builtins.bool container: Should permission be granted to the container?
-        :param _builtins.bool object: Should permission be granted only to a specific object?
-        :param _builtins.bool service: Should permission be granted to the entire service?
+        :param pulumi.Input[_builtins.bool] container: Should permission be granted to the container?
+        :param pulumi.Input[_builtins.bool] object: Should permission be granted only to a specific object?
+        :param pulumi.Input[_builtins.bool] service: Should permission be granted to the entire service?
         """
         pulumi.set(__self__, "container", container)
         pulumi.set(__self__, "object", object)
@@ -4969,55 +4969,55 @@ class GetAccountSASResourceTypesArgs:
 
     @_builtins.property
     @pulumi.getter
-    def container(self) -> _builtins.bool:
+    def container(self) -> pulumi.Input[_builtins.bool]:
         """
         Should permission be granted to the container?
         """
         return pulumi.get(self, "container")
 
     @container.setter
-    def container(self, value: _builtins.bool):
+    def container(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "container", value)
 
     @_builtins.property
     @pulumi.getter
-    def object(self) -> _builtins.bool:
+    def object(self) -> pulumi.Input[_builtins.bool]:
         """
         Should permission be granted only to a specific object?
         """
         return pulumi.get(self, "object")
 
     @object.setter
-    def object(self, value: _builtins.bool):
+    def object(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "object", value)
 
     @_builtins.property
     @pulumi.getter
-    def service(self) -> _builtins.bool:
+    def service(self) -> pulumi.Input[_builtins.bool]:
         """
         Should permission be granted to the entire service?
         """
         return pulumi.get(self, "service")
 
     @service.setter
-    def service(self, value: _builtins.bool):
+    def service(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "service", value)
 
 
 class GetAccountSASServicesArgsDict(TypedDict):
-    blob: _builtins.bool
+    blob: pulumi.Input[_builtins.bool]
     """
     Should permission be granted to `blob` services within this storage account?
     """
-    file: _builtins.bool
+    file: pulumi.Input[_builtins.bool]
     """
     Should permission be granted to `file` services within this storage account?
     """
-    queue: _builtins.bool
+    queue: pulumi.Input[_builtins.bool]
     """
     Should permission be granted to `queue` services within this storage account?
     """
-    table: _builtins.bool
+    table: pulumi.Input[_builtins.bool]
     """
     Should permission be granted to `table` services within this storage account?
     """
@@ -5025,15 +5025,15 @@ class GetAccountSASServicesArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountSASServicesArgs:
     def __init__(__self__, *,
-                 blob: _builtins.bool,
-                 file: _builtins.bool,
-                 queue: _builtins.bool,
-                 table: _builtins.bool):
+                 blob: pulumi.Input[_builtins.bool],
+                 file: pulumi.Input[_builtins.bool],
+                 queue: pulumi.Input[_builtins.bool],
+                 table: pulumi.Input[_builtins.bool]):
         """
-        :param _builtins.bool blob: Should permission be granted to `blob` services within this storage account?
-        :param _builtins.bool file: Should permission be granted to `file` services within this storage account?
-        :param _builtins.bool queue: Should permission be granted to `queue` services within this storage account?
-        :param _builtins.bool table: Should permission be granted to `table` services within this storage account?
+        :param pulumi.Input[_builtins.bool] blob: Should permission be granted to `blob` services within this storage account?
+        :param pulumi.Input[_builtins.bool] file: Should permission be granted to `file` services within this storage account?
+        :param pulumi.Input[_builtins.bool] queue: Should permission be granted to `queue` services within this storage account?
+        :param pulumi.Input[_builtins.bool] table: Should permission be granted to `table` services within this storage account?
         """
         pulumi.set(__self__, "blob", blob)
         pulumi.set(__self__, "file", file)
@@ -5042,59 +5042,59 @@ class GetAccountSASServicesArgs:
 
     @_builtins.property
     @pulumi.getter
-    def blob(self) -> _builtins.bool:
+    def blob(self) -> pulumi.Input[_builtins.bool]:
         """
         Should permission be granted to `blob` services within this storage account?
         """
         return pulumi.get(self, "blob")
 
     @blob.setter
-    def blob(self, value: _builtins.bool):
+    def blob(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "blob", value)
 
     @_builtins.property
     @pulumi.getter
-    def file(self) -> _builtins.bool:
+    def file(self) -> pulumi.Input[_builtins.bool]:
         """
         Should permission be granted to `file` services within this storage account?
         """
         return pulumi.get(self, "file")
 
     @file.setter
-    def file(self, value: _builtins.bool):
+    def file(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "file", value)
 
     @_builtins.property
     @pulumi.getter
-    def queue(self) -> _builtins.bool:
+    def queue(self) -> pulumi.Input[_builtins.bool]:
         """
         Should permission be granted to `queue` services within this storage account?
         """
         return pulumi.get(self, "queue")
 
     @queue.setter
-    def queue(self, value: _builtins.bool):
+    def queue(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "queue", value)
 
     @_builtins.property
     @pulumi.getter
-    def table(self) -> _builtins.bool:
+    def table(self) -> pulumi.Input[_builtins.bool]:
         """
         Should permission be granted to `table` services within this storage account?
         """
         return pulumi.get(self, "table")
 
     @table.setter
-    def table(self, value: _builtins.bool):
+    def table(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "table", value)
 
 
 class GetShareAclArgsDict(TypedDict):
-    access_policies: Sequence['GetShareAclAccessPolicyArgsDict']
+    access_policies: pulumi.Input[Sequence[pulumi.Input['GetShareAclAccessPolicyArgsDict']]]
     """
     An `access_policy` block as defined below.
     """
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The ID which should be used for this Shared Identifier.
     """
@@ -5102,50 +5102,50 @@ class GetShareAclArgsDict(TypedDict):
 @pulumi.input_type
 class GetShareAclArgs:
     def __init__(__self__, *,
-                 access_policies: Sequence['GetShareAclAccessPolicyArgs'],
-                 id: _builtins.str):
+                 access_policies: pulumi.Input[Sequence[pulumi.Input['GetShareAclAccessPolicyArgs']]],
+                 id: pulumi.Input[_builtins.str]):
         """
-        :param Sequence['GetShareAclAccessPolicyArgs'] access_policies: An `access_policy` block as defined below.
-        :param _builtins.str id: The ID which should be used for this Shared Identifier.
+        :param pulumi.Input[Sequence[pulumi.Input['GetShareAclAccessPolicyArgs']]] access_policies: An `access_policy` block as defined below.
+        :param pulumi.Input[_builtins.str] id: The ID which should be used for this Shared Identifier.
         """
         pulumi.set(__self__, "access_policies", access_policies)
         pulumi.set(__self__, "id", id)
 
     @_builtins.property
     @pulumi.getter(name="accessPolicies")
-    def access_policies(self) -> Sequence['GetShareAclAccessPolicyArgs']:
+    def access_policies(self) -> pulumi.Input[Sequence[pulumi.Input['GetShareAclAccessPolicyArgs']]]:
         """
         An `access_policy` block as defined below.
         """
         return pulumi.get(self, "access_policies")
 
     @access_policies.setter
-    def access_policies(self, value: Sequence['GetShareAclAccessPolicyArgs']):
+    def access_policies(self, value: pulumi.Input[Sequence[pulumi.Input['GetShareAclAccessPolicyArgs']]]):
         pulumi.set(self, "access_policies", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID which should be used for this Shared Identifier.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
 
 class GetShareAclAccessPolicyArgsDict(TypedDict):
-    expiry: _builtins.str
+    expiry: pulumi.Input[_builtins.str]
     """
     The time at which this Access Policy is valid until.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     The permissions which should be associated with this Shared Identifier. Possible value is combination of `r` (read), `w` (write), `d` (delete), and `l` (list).
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     The time at which this Access Policy is valid from.
     """
@@ -5153,13 +5153,13 @@ class GetShareAclAccessPolicyArgsDict(TypedDict):
 @pulumi.input_type
 class GetShareAclAccessPolicyArgs:
     def __init__(__self__, *,
-                 expiry: _builtins.str,
-                 permissions: _builtins.str,
-                 start: _builtins.str):
+                 expiry: pulumi.Input[_builtins.str],
+                 permissions: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str expiry: The time at which this Access Policy is valid until.
-        :param _builtins.str permissions: The permissions which should be associated with this Shared Identifier. Possible value is combination of `r` (read), `w` (write), `d` (delete), and `l` (list).
-        :param _builtins.str start: The time at which this Access Policy is valid from.
+        :param pulumi.Input[_builtins.str] expiry: The time at which this Access Policy is valid until.
+        :param pulumi.Input[_builtins.str] permissions: The permissions which should be associated with this Shared Identifier. Possible value is combination of `r` (read), `w` (write), `d` (delete), and `l` (list).
+        :param pulumi.Input[_builtins.str] start: The time at which this Access Policy is valid from.
         """
         pulumi.set(__self__, "expiry", expiry)
         pulumi.set(__self__, "permissions", permissions)
@@ -5167,38 +5167,38 @@ class GetShareAclAccessPolicyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def expiry(self) -> _builtins.str:
+    def expiry(self) -> pulumi.Input[_builtins.str]:
         """
         The time at which this Access Policy is valid until.
         """
         return pulumi.get(self, "expiry")
 
     @expiry.setter
-    def expiry(self, value: _builtins.str):
+    def expiry(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "expiry", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         The permissions which should be associated with this Shared Identifier. Possible value is combination of `r` (read), `w` (write), `d` (delete), and `l` (list).
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         The time at which this Access Policy is valid from.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
 

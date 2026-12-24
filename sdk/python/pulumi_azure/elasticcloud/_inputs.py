@@ -181,19 +181,19 @@ class ElasticsearchLogsFilteringTagArgs:
 
 
 class GetElasticsearchLogArgsDict(TypedDict):
-    filtering_tags: Sequence['GetElasticsearchLogFilteringTagArgsDict']
+    filtering_tags: pulumi.Input[Sequence[pulumi.Input['GetElasticsearchLogFilteringTagArgsDict']]]
     """
     A list of `filtering_tag` blocks as defined above.
     """
-    send_activity_logs: _builtins.bool
+    send_activity_logs: pulumi.Input[_builtins.bool]
     """
     Should the Azure Activity Logs should be sent to the Elasticsearch cluster?
     """
-    send_azuread_logs: _builtins.bool
+    send_azuread_logs: pulumi.Input[_builtins.bool]
     """
     Should the AzureAD Logs should be sent to the Elasticsearch cluster?
     """
-    send_subscription_logs: _builtins.bool
+    send_subscription_logs: pulumi.Input[_builtins.bool]
     """
     Should the Azure Subscription Logs should be sent to the Elasticsearch cluster?
     """
@@ -201,15 +201,15 @@ class GetElasticsearchLogArgsDict(TypedDict):
 @pulumi.input_type
 class GetElasticsearchLogArgs:
     def __init__(__self__, *,
-                 filtering_tags: Sequence['GetElasticsearchLogFilteringTagArgs'],
-                 send_activity_logs: _builtins.bool,
-                 send_azuread_logs: _builtins.bool,
-                 send_subscription_logs: _builtins.bool):
+                 filtering_tags: pulumi.Input[Sequence[pulumi.Input['GetElasticsearchLogFilteringTagArgs']]],
+                 send_activity_logs: pulumi.Input[_builtins.bool],
+                 send_azuread_logs: pulumi.Input[_builtins.bool],
+                 send_subscription_logs: pulumi.Input[_builtins.bool]):
         """
-        :param Sequence['GetElasticsearchLogFilteringTagArgs'] filtering_tags: A list of `filtering_tag` blocks as defined above.
-        :param _builtins.bool send_activity_logs: Should the Azure Activity Logs should be sent to the Elasticsearch cluster?
-        :param _builtins.bool send_azuread_logs: Should the AzureAD Logs should be sent to the Elasticsearch cluster?
-        :param _builtins.bool send_subscription_logs: Should the Azure Subscription Logs should be sent to the Elasticsearch cluster?
+        :param pulumi.Input[Sequence[pulumi.Input['GetElasticsearchLogFilteringTagArgs']]] filtering_tags: A list of `filtering_tag` blocks as defined above.
+        :param pulumi.Input[_builtins.bool] send_activity_logs: Should the Azure Activity Logs should be sent to the Elasticsearch cluster?
+        :param pulumi.Input[_builtins.bool] send_azuread_logs: Should the AzureAD Logs should be sent to the Elasticsearch cluster?
+        :param pulumi.Input[_builtins.bool] send_subscription_logs: Should the Azure Subscription Logs should be sent to the Elasticsearch cluster?
         """
         pulumi.set(__self__, "filtering_tags", filtering_tags)
         pulumi.set(__self__, "send_activity_logs", send_activity_logs)
@@ -218,63 +218,63 @@ class GetElasticsearchLogArgs:
 
     @_builtins.property
     @pulumi.getter(name="filteringTags")
-    def filtering_tags(self) -> Sequence['GetElasticsearchLogFilteringTagArgs']:
+    def filtering_tags(self) -> pulumi.Input[Sequence[pulumi.Input['GetElasticsearchLogFilteringTagArgs']]]:
         """
         A list of `filtering_tag` blocks as defined above.
         """
         return pulumi.get(self, "filtering_tags")
 
     @filtering_tags.setter
-    def filtering_tags(self, value: Sequence['GetElasticsearchLogFilteringTagArgs']):
+    def filtering_tags(self, value: pulumi.Input[Sequence[pulumi.Input['GetElasticsearchLogFilteringTagArgs']]]):
         pulumi.set(self, "filtering_tags", value)
 
     @_builtins.property
     @pulumi.getter(name="sendActivityLogs")
-    def send_activity_logs(self) -> _builtins.bool:
+    def send_activity_logs(self) -> pulumi.Input[_builtins.bool]:
         """
         Should the Azure Activity Logs should be sent to the Elasticsearch cluster?
         """
         return pulumi.get(self, "send_activity_logs")
 
     @send_activity_logs.setter
-    def send_activity_logs(self, value: _builtins.bool):
+    def send_activity_logs(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "send_activity_logs", value)
 
     @_builtins.property
     @pulumi.getter(name="sendAzureadLogs")
-    def send_azuread_logs(self) -> _builtins.bool:
+    def send_azuread_logs(self) -> pulumi.Input[_builtins.bool]:
         """
         Should the AzureAD Logs should be sent to the Elasticsearch cluster?
         """
         return pulumi.get(self, "send_azuread_logs")
 
     @send_azuread_logs.setter
-    def send_azuread_logs(self, value: _builtins.bool):
+    def send_azuread_logs(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "send_azuread_logs", value)
 
     @_builtins.property
     @pulumi.getter(name="sendSubscriptionLogs")
-    def send_subscription_logs(self) -> _builtins.bool:
+    def send_subscription_logs(self) -> pulumi.Input[_builtins.bool]:
         """
         Should the Azure Subscription Logs should be sent to the Elasticsearch cluster?
         """
         return pulumi.get(self, "send_subscription_logs")
 
     @send_subscription_logs.setter
-    def send_subscription_logs(self, value: _builtins.bool):
+    def send_subscription_logs(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "send_subscription_logs", value)
 
 
 class GetElasticsearchLogFilteringTagArgsDict(TypedDict):
-    action: _builtins.str
+    action: pulumi.Input[_builtins.str]
     """
     The type of action which is taken when the Tag matches the `name` and `value`.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the Elasticsearch resource.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     The value of the Tag which should be filtered.
     """
@@ -282,13 +282,13 @@ class GetElasticsearchLogFilteringTagArgsDict(TypedDict):
 @pulumi.input_type
 class GetElasticsearchLogFilteringTagArgs:
     def __init__(__self__, *,
-                 action: _builtins.str,
-                 name: _builtins.str,
-                 value: _builtins.str):
+                 action: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str action: The type of action which is taken when the Tag matches the `name` and `value`.
-        :param _builtins.str name: The name of the Elasticsearch resource.
-        :param _builtins.str value: The value of the Tag which should be filtered.
+        :param pulumi.Input[_builtins.str] action: The type of action which is taken when the Tag matches the `name` and `value`.
+        :param pulumi.Input[_builtins.str] name: The name of the Elasticsearch resource.
+        :param pulumi.Input[_builtins.str] value: The value of the Tag which should be filtered.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "name", name)
@@ -296,38 +296,38 @@ class GetElasticsearchLogFilteringTagArgs:
 
     @_builtins.property
     @pulumi.getter
-    def action(self) -> _builtins.str:
+    def action(self) -> pulumi.Input[_builtins.str]:
         """
         The type of action which is taken when the Tag matches the `name` and `value`.
         """
         return pulumi.get(self, "action")
 
     @action.setter
-    def action(self, value: _builtins.str):
+    def action(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "action", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the Elasticsearch resource.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         The value of the Tag which should be filtered.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 

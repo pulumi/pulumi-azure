@@ -289,7 +289,7 @@ def get_grafana(identity: Optional[Union['GetGrafanaIdentityArgs', 'GetGrafanaId
         sku=pulumi.get(__ret__, 'sku'),
         tags=pulumi.get(__ret__, 'tags'),
         zone_redundancy_enabled=pulumi.get(__ret__, 'zone_redundancy_enabled'))
-def get_grafana_output(identity: pulumi.Input[Optional[Optional[Union['GetGrafanaIdentityArgs', 'GetGrafanaIdentityArgsDict', 'outputs.GetGrafanaIdentityResult']]]] = None,
+def get_grafana_output(identity: pulumi.Input[Optional[Union['GetGrafanaIdentityArgs', 'GetGrafanaIdentityArgsDict', 'outputs.GetGrafanaIdentityResult']]] = None,
                        name: pulumi.Input[Optional[_builtins.str]] = None,
                        resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGrafanaResult]:

@@ -194,11 +194,11 @@ def get_share(acls: Optional[Sequence[Union['GetShareAclArgs', 'GetShareAclArgsD
         resource_manager_id=pulumi.get(__ret__, 'resource_manager_id'),
         storage_account_id=pulumi.get(__ret__, 'storage_account_id'),
         storage_account_name=pulumi.get(__ret__, 'storage_account_name'))
-def get_share_output(acls: pulumi.Input[Optional[Optional[Sequence[Union['GetShareAclArgs', 'GetShareAclArgsDict', 'outputs.GetShareAclResult']]]]] = None,
-                     metadata: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_share_output(acls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetShareAclArgs', 'GetShareAclArgsDict', 'outputs.GetShareAclResult']]]]] = None,
+                     metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                      name: pulumi.Input[Optional[_builtins.str]] = None,
-                     storage_account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     storage_account_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     storage_account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                     storage_account_name: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetShareResult]:
     """
     Use this data source to access information about an existing File Share.

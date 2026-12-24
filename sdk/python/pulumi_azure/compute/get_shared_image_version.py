@@ -251,8 +251,8 @@ def get_shared_image_version_output(gallery_name: pulumi.Input[Optional[_builtin
                                     image_name: pulumi.Input[Optional[_builtins.str]] = None,
                                     name: pulumi.Input[Optional[_builtins.str]] = None,
                                     resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                    sort_versions_by_semver: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                    tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                                    sort_versions_by_semver: pulumi.Input[Optional[_builtins.bool]] = None,
+                                    tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSharedImageVersionResult]:
     """
     Use this data source to access information about an existing Version of a Shared Image within a Shared Image Gallery.

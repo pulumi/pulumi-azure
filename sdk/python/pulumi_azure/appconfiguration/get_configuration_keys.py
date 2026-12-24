@@ -133,8 +133,8 @@ def get_configuration_keys(configuration_store_id: Optional[_builtins.str] = Non
         key=pulumi.get(__ret__, 'key'),
         label=pulumi.get(__ret__, 'label'))
 def get_configuration_keys_output(configuration_store_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  label: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  key: pulumi.Input[Optional[_builtins.str]] = None,
+                                  label: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConfigurationKeysResult]:
     """
     Use this data source to access information about existing Azure App Configuration Keys.

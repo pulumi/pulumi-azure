@@ -219,7 +219,7 @@ def get_secret(key_vault_id: Optional[_builtins.str] = None,
         versionless_id=pulumi.get(__ret__, 'versionless_id'))
 def get_secret_output(key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                       name: pulumi.Input[Optional[_builtins.str]] = None,
-                      version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      version: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretResult]:
     """
     Use this data source to access information about an existing Key Vault Secret.

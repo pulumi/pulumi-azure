@@ -3044,18 +3044,18 @@ class VolumeGroupSapHanaVolumeExportPolicyRuleArgs:
 
 
 class GetAccountIdentityArgsDict(TypedDict):
-    principal_id: _builtins.str
-    tenant_id: _builtins.str
-    type: _builtins.str
-    identity_ids: NotRequired[Sequence[_builtins.str]]
+    principal_id: pulumi.Input[_builtins.str]
+    tenant_id: pulumi.Input[_builtins.str]
+    type: pulumi.Input[_builtins.str]
+    identity_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
 
 @pulumi.input_type
 class GetAccountIdentityArgs:
     def __init__(__self__, *,
-                 principal_id: _builtins.str,
-                 tenant_id: _builtins.str,
-                 type: _builtins.str,
-                 identity_ids: Optional[Sequence[_builtins.str]] = None):
+                 principal_id: pulumi.Input[_builtins.str],
+                 tenant_id: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 identity_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         pulumi.set(__self__, "principal_id", principal_id)
         pulumi.set(__self__, "tenant_id", tenant_id)
         pulumi.set(__self__, "type", type)
@@ -3064,38 +3064,38 @@ class GetAccountIdentityArgs:
 
     @_builtins.property
     @pulumi.getter(name="principalId")
-    def principal_id(self) -> _builtins.str:
+    def principal_id(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "principal_id")
 
     @principal_id.setter
-    def principal_id(self, value: _builtins.str):
+    def principal_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "principal_id", value)
 
     @_builtins.property
     @pulumi.getter(name="tenantId")
-    def tenant_id(self) -> _builtins.str:
+    def tenant_id(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "tenant_id")
 
     @tenant_id.setter
-    def tenant_id(self, value: _builtins.str):
+    def tenant_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tenant_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="identityIds")
-    def identity_ids(self) -> Optional[Sequence[_builtins.str]]:
+    def identity_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "identity_ids")
 
     @identity_ids.setter
-    def identity_ids(self, value: Optional[Sequence[_builtins.str]]):
+    def identity_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "identity_ids", value)
 
 

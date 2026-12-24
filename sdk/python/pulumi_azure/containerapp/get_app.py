@@ -315,7 +315,7 @@ def get_app(name: Optional[_builtins.str] = None,
         templates=pulumi.get(__ret__, 'templates'),
         workload_profile_name=pulumi.get(__ret__, 'workload_profile_name'))
 def get_app_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                   read_secrets: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                   read_secrets: pulumi.Input[Optional[_builtins.bool]] = None,
                    resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppResult]:
     """

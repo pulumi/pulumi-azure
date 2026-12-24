@@ -140,7 +140,7 @@ def get_iot_hub(name: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'))
 def get_iot_hub_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                        resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                       tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                       tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIotHubResult]:
     """
     Use this data source to access information about an existing IoTHub.

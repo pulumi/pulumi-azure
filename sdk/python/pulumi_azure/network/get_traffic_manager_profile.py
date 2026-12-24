@@ -208,8 +208,8 @@ def get_traffic_manager_profile(name: Optional[_builtins.str] = None,
         traffic_view_enabled=pulumi.get(__ret__, 'traffic_view_enabled'))
 def get_traffic_manager_profile_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                        resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                       tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                                       traffic_view_enabled: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                       tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                                       traffic_view_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTrafficManagerProfileResult]:
     """
     Use this data source to access information about an existing Traffic Manager Profile.
