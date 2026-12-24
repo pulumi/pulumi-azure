@@ -259,6 +259,8 @@ class AppIngress(dict):
             suggest = "external_enabled"
         elif key == "ipSecurityRestrictions":
             suggest = "ip_security_restrictions"
+        elif key == "sessionAffinityEnabled":
+            suggest = "session_affinity_enabled"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in AppIngress. Access the value via the '{suggest}' property getter instead.")
@@ -282,6 +284,7 @@ class AppIngress(dict):
                  external_enabled: Optional[_builtins.bool] = None,
                  fqdn: Optional[_builtins.str] = None,
                  ip_security_restrictions: Optional[Sequence['outputs.AppIngressIpSecurityRestriction']] = None,
+                 session_affinity_enabled: Optional[_builtins.bool] = None,
                  transport: Optional[_builtins.str] = None):
         """
         :param _builtins.int target_port: The target port on the container for the Ingress traffic.
@@ -296,6 +299,9 @@ class AppIngress(dict):
         :param _builtins.bool external_enabled: Are connections to this Ingress from outside the Container App Environment enabled? Defaults to `false`.
         :param _builtins.str fqdn: The FQDN of the ingress.
         :param Sequence['AppIngressIpSecurityRestrictionArgs'] ip_security_restrictions: One or more `ip_security_restriction` blocks for IP-filtering rules as defined below.
+        :param _builtins.bool session_affinity_enabled: Is session affinity enabled. Defaults to `false`.
+               
+               > **Note:** Session affinity requires `Single` `revision_mode` and an ingress `transport` of `auto`, `http`, or `http2`.
         :param _builtins.str transport: The transport method for the Ingress. Possible values are `auto`, `http`, `http2` and `tcp`. Defaults to `auto`.
                
                > **Note:** if `transport` is set to `tcp`, `exposed_port` and `target_port` should be set at the same time.
@@ -318,6 +324,8 @@ class AppIngress(dict):
             pulumi.set(__self__, "fqdn", fqdn)
         if ip_security_restrictions is not None:
             pulumi.set(__self__, "ip_security_restrictions", ip_security_restrictions)
+        if session_affinity_enabled is not None:
+            pulumi.set(__self__, "session_affinity_enabled", session_affinity_enabled)
         if transport is not None:
             pulumi.set(__self__, "transport", transport)
 
@@ -402,6 +410,16 @@ class AppIngress(dict):
         One or more `ip_security_restriction` blocks for IP-filtering rules as defined below.
         """
         return pulumi.get(self, "ip_security_restrictions")
+
+    @_builtins.property
+    @pulumi.getter(name="sessionAffinityEnabled")
+    def session_affinity_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Is session affinity enabled. Defaults to `false`.
+
+        > **Note:** Session affinity requires `Single` `revision_mode` and an ingress `transport` of `auto`, `http`, or `http2`.
+        """
+        return pulumi.get(self, "session_affinity_enabled")
 
     @_builtins.property
     @pulumi.getter
@@ -760,7 +778,7 @@ class AppRegistry(dict):
                  password_secret_name: Optional[_builtins.str] = None,
                  username: Optional[_builtins.str] = None):
         """
-        :param _builtins.str server: The hostname for the Container Registry.
+        :param _builtins.str server: The FQDN for the Container Registry.
                
                The authentication details must also be supplied, `identity` and `username`/`password_secret_name` are mutually exclusive.
         :param _builtins.str identity: Resource ID for the User Assigned Managed identity to use when pulling from the Container Registry.
@@ -781,7 +799,7 @@ class AppRegistry(dict):
     @pulumi.getter
     def server(self) -> _builtins.str:
         """
-        The hostname for the Container Registry.
+        The FQDN for the Container Registry.
 
         The authentication details must also be supplied, `identity` and `username`/`password_secret_name` are mutually exclusive.
         """
@@ -1472,8 +1490,6 @@ class AppTemplateContainerLivenessProbe(dict):
             suggest = "initial_delay"
         elif key == "intervalSeconds":
             suggest = "interval_seconds"
-        elif key == "terminationGracePeriodSeconds":
-            suggest = "termination_grace_period_seconds"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in AppTemplateContainerLivenessProbe. Access the value via the '{suggest}' property getter instead.")
@@ -1495,7 +1511,6 @@ class AppTemplateContainerLivenessProbe(dict):
                  initial_delay: Optional[_builtins.int] = None,
                  interval_seconds: Optional[_builtins.int] = None,
                  path: Optional[_builtins.str] = None,
-                 termination_grace_period_seconds: Optional[_builtins.int] = None,
                  timeout: Optional[_builtins.int] = None):
         """
         :param _builtins.int port: The port number on which to connect. Possible values are between `1` and `65535`.
@@ -1506,7 +1521,6 @@ class AppTemplateContainerLivenessProbe(dict):
         :param _builtins.int initial_delay: The number of seconds elapsed after the container has started before the probe is initiated. Possible values are between `0` and `60`. Defaults to `1` seconds.
         :param _builtins.int interval_seconds: How often, in seconds, the probe should run. Possible values are in the range `1` - `240`. Defaults to `10`.
         :param _builtins.str path: The URI to use with the `host` for http type probes. Not valid for `TCP` type probes. Defaults to `/`.
-        :param _builtins.int termination_grace_period_seconds: The time in seconds after the container is sent the termination signal before the process if forcibly killed.
         :param _builtins.int timeout: Time in seconds after which the probe times out. Possible values are in the range `1` - `240`. Defaults to `1`.
         """
         pulumi.set(__self__, "port", port)
@@ -1523,8 +1537,6 @@ class AppTemplateContainerLivenessProbe(dict):
             pulumi.set(__self__, "interval_seconds", interval_seconds)
         if path is not None:
             pulumi.set(__self__, "path", path)
-        if termination_grace_period_seconds is not None:
-            pulumi.set(__self__, "termination_grace_period_seconds", termination_grace_period_seconds)
         if timeout is not None:
             pulumi.set(__self__, "timeout", timeout)
 
@@ -1591,14 +1603,6 @@ class AppTemplateContainerLivenessProbe(dict):
         The URI to use with the `host` for http type probes. Not valid for `TCP` type probes. Defaults to `/`.
         """
         return pulumi.get(self, "path")
-
-    @_builtins.property
-    @pulumi.getter(name="terminationGracePeriodSeconds")
-    def termination_grace_period_seconds(self) -> Optional[_builtins.int]:
-        """
-        The time in seconds after the container is sent the termination signal before the process if forcibly killed.
-        """
-        return pulumi.get(self, "termination_grace_period_seconds")
 
     @_builtins.property
     @pulumi.getter
@@ -1826,8 +1830,6 @@ class AppTemplateContainerStartupProbe(dict):
             suggest = "initial_delay"
         elif key == "intervalSeconds":
             suggest = "interval_seconds"
-        elif key == "terminationGracePeriodSeconds":
-            suggest = "termination_grace_period_seconds"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in AppTemplateContainerStartupProbe. Access the value via the '{suggest}' property getter instead.")
@@ -1849,7 +1851,6 @@ class AppTemplateContainerStartupProbe(dict):
                  initial_delay: Optional[_builtins.int] = None,
                  interval_seconds: Optional[_builtins.int] = None,
                  path: Optional[_builtins.str] = None,
-                 termination_grace_period_seconds: Optional[_builtins.int] = None,
                  timeout: Optional[_builtins.int] = None):
         """
         :param _builtins.int port: The port number on which to connect. Possible values are between `1` and `65535`.
@@ -1860,7 +1861,6 @@ class AppTemplateContainerStartupProbe(dict):
         :param _builtins.int initial_delay: The number of seconds elapsed after the container has started before the probe is initiated. Possible values are between `0` and `60`. Defaults to `0` seconds.
         :param _builtins.int interval_seconds: How often, in seconds, the probe should run. Possible values are between `1` and `240`. Defaults to `10`
         :param _builtins.str path: The URI to use with the `host` for http type probes. Not valid for `TCP` type probes. Defaults to `/`.
-        :param _builtins.int termination_grace_period_seconds: The time in seconds after the container is sent the termination signal before the process if forcibly killed.
         :param _builtins.int timeout: Time in seconds after which the probe times out. Possible values are in the range `1` - `240`. Defaults to `1`.
         """
         pulumi.set(__self__, "port", port)
@@ -1877,8 +1877,6 @@ class AppTemplateContainerStartupProbe(dict):
             pulumi.set(__self__, "interval_seconds", interval_seconds)
         if path is not None:
             pulumi.set(__self__, "path", path)
-        if termination_grace_period_seconds is not None:
-            pulumi.set(__self__, "termination_grace_period_seconds", termination_grace_period_seconds)
         if timeout is not None:
             pulumi.set(__self__, "timeout", timeout)
 
@@ -1945,14 +1943,6 @@ class AppTemplateContainerStartupProbe(dict):
         The URI to use with the `host` for http type probes. Not valid for `TCP` type probes. Defaults to `/`.
         """
         return pulumi.get(self, "path")
-
-    @_builtins.property
-    @pulumi.getter(name="terminationGracePeriodSeconds")
-    def termination_grace_period_seconds(self) -> Optional[_builtins.int]:
-        """
-        The time in seconds after the container is sent the termination signal before the process if forcibly killed.
-        """
-        return pulumi.get(self, "termination_grace_period_seconds")
 
     @_builtins.property
     @pulumi.getter
@@ -2078,7 +2068,7 @@ class AppTemplateCustomScaleRule(dict):
                  authentications: Optional[Sequence['outputs.AppTemplateCustomScaleRuleAuthentication']] = None,
                  identity_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str custom_rule_type: The Custom rule type. Possible values include: `activemq`, `artemis-queue`, `kafka`, `pulsar`, `aws-cloudwatch`, `aws-dynamodb`, `aws-dynamodb-streams`, `aws-kinesis-stream`, `aws-sqs-queue`, `azure-app-insights`, `azure-blob`, `azure-data-explorer`, `azure-eventhub`, `azure-log-analytics`, `azure-monitor`, `azure-pipelines`, `azure-servicebus`, `azure-queue`, `cassandra`, `cpu`, `cron`, `datadog`, `elasticsearch`, `external`, `external-push`, `gcp-stackdriver`, `gcp-storage`, `gcp-pubsub`, `graphite`, `http`, `huawei-cloudeye`, `ibmmq`, `influxdb`, `kubernetes-workload`, `liiklus`, `memory`, `metrics-api`, `mongodb`, `mssql`, `mysql`, `nats-jetstream`, `stan`, `tcp`, `new-relic`, `openstack-metric`, `openstack-swift`, `postgresql`, `predictkube`, `prometheus`, `rabbitmq`, `redis`, `redis-cluster`, `redis-sentinel`, `redis-streams`, `redis-cluster-streams`, `redis-sentinel-streams`, `selenium-grid`,`solace-event-queue`, and `github-runner`.
+        :param _builtins.str custom_rule_type: The Custom rule type. Possible values include: `activemq`, `artemis-queue`, `kafka`, `pulsar`, `aws-cloudwatch`, `aws-dynamodb`, `aws-dynamodb-streams`, `aws-kinesis-stream`, `aws-sqs-queue`, `azure-app-insights`, `azure-blob`, `azure-data-explorer`, `azure-durabletask-scheduler`, `azure-eventhub`, `azure-log-analytics`, `azure-monitor`, `azure-pipelines`, `azure-servicebus`, `azure-queue`, `cassandra`, `cpu`, `cron`, `datadog`, `elasticsearch`, `external`, `external-push`, `gcp-stackdriver`, `gcp-storage`, `gcp-pubsub`, `graphite`, `http`, `huawei-cloudeye`, `ibmmq`, `influxdb`, `kubernetes-workload`, `liiklus`, `memory`, `metrics-api`, `mongodb`, `mssql`, `mysql`, `nats-jetstream`, `stan`, `tcp`, `new-relic`, `openstack-metric`, `openstack-swift`, `postgresql`, `predictkube`, `prometheus`, `rabbitmq`, `redis`, `redis-cluster`, `redis-sentinel`, `redis-streams`, `redis-cluster-streams`, `redis-sentinel-streams`, `selenium-grid`,`solace-event-queue`, `github-runner`, and `temporal`.
         :param Mapping[str, _builtins.str] metadata: A map of string key-value pairs to configure the Custom Scale Rule.
         :param _builtins.str name: The name of the Scaling Rule
         :param Sequence['AppTemplateCustomScaleRuleAuthenticationArgs'] authentications: Zero or more `authentication` blocks as defined below.
@@ -2098,7 +2088,7 @@ class AppTemplateCustomScaleRule(dict):
     @pulumi.getter(name="customRuleType")
     def custom_rule_type(self) -> _builtins.str:
         """
-        The Custom rule type. Possible values include: `activemq`, `artemis-queue`, `kafka`, `pulsar`, `aws-cloudwatch`, `aws-dynamodb`, `aws-dynamodb-streams`, `aws-kinesis-stream`, `aws-sqs-queue`, `azure-app-insights`, `azure-blob`, `azure-data-explorer`, `azure-eventhub`, `azure-log-analytics`, `azure-monitor`, `azure-pipelines`, `azure-servicebus`, `azure-queue`, `cassandra`, `cpu`, `cron`, `datadog`, `elasticsearch`, `external`, `external-push`, `gcp-stackdriver`, `gcp-storage`, `gcp-pubsub`, `graphite`, `http`, `huawei-cloudeye`, `ibmmq`, `influxdb`, `kubernetes-workload`, `liiklus`, `memory`, `metrics-api`, `mongodb`, `mssql`, `mysql`, `nats-jetstream`, `stan`, `tcp`, `new-relic`, `openstack-metric`, `openstack-swift`, `postgresql`, `predictkube`, `prometheus`, `rabbitmq`, `redis`, `redis-cluster`, `redis-sentinel`, `redis-streams`, `redis-cluster-streams`, `redis-sentinel-streams`, `selenium-grid`,`solace-event-queue`, and `github-runner`.
+        The Custom rule type. Possible values include: `activemq`, `artemis-queue`, `kafka`, `pulsar`, `aws-cloudwatch`, `aws-dynamodb`, `aws-dynamodb-streams`, `aws-kinesis-stream`, `aws-sqs-queue`, `azure-app-insights`, `azure-blob`, `azure-data-explorer`, `azure-durabletask-scheduler`, `azure-eventhub`, `azure-log-analytics`, `azure-monitor`, `azure-pipelines`, `azure-servicebus`, `azure-queue`, `cassandra`, `cpu`, `cron`, `datadog`, `elasticsearch`, `external`, `external-push`, `gcp-stackdriver`, `gcp-storage`, `gcp-pubsub`, `graphite`, `http`, `huawei-cloudeye`, `ibmmq`, `influxdb`, `kubernetes-workload`, `liiklus`, `memory`, `metrics-api`, `mongodb`, `mssql`, `mysql`, `nats-jetstream`, `stan`, `tcp`, `new-relic`, `openstack-metric`, `openstack-swift`, `postgresql`, `predictkube`, `prometheus`, `rabbitmq`, `redis`, `redis-cluster`, `redis-sentinel`, `redis-streams`, `redis-cluster-streams`, `redis-sentinel-streams`, `selenium-grid`,`solace-event-queue`, `github-runner`, and `temporal`.
         """
         return pulumi.get(self, "custom_rule_type")
 
@@ -2765,7 +2755,7 @@ class EnvironmentCertificateCertificateKeyVault(dict):
         :param _builtins.str key_vault_secret_id: The ID of the Key Vault Secret containing the certificate. Changing this forces a new resource to be created.
         :param _builtins.str identity: The managed identity to authenticate with Azure Key Vault. Possible values are the resource ID of user-assigned identity, and `System` for system-assigned identity. Defaults to `System`. Changing this forces a new resource to be created.
                
-               > **Note:** Please make sure [required permissions](https://learn.microsoft.com/en-us/azure/container-apps/key-vault-certificates-manage) are correctly configured for your Key Vault and managed identity.
+               > **Note:** Please make sure [required permissions](https://learn.microsoft.com/azure/container-apps/key-vault-certificates-manage) are correctly configured for your Key Vault and managed identity.
         """
         pulumi.set(__self__, "key_vault_secret_id", key_vault_secret_id)
         if identity is not None:
@@ -2785,7 +2775,7 @@ class EnvironmentCertificateCertificateKeyVault(dict):
         """
         The managed identity to authenticate with Azure Key Vault. Possible values are the resource ID of user-assigned identity, and `System` for system-assigned identity. Defaults to `System`. Changing this forces a new resource to be created.
 
-        > **Note:** Please make sure [required permissions](https://learn.microsoft.com/en-us/azure/container-apps/key-vault-certificates-manage) are correctly configured for your Key Vault and managed identity.
+        > **Note:** Please make sure [required permissions](https://learn.microsoft.com/azure/container-apps/key-vault-certificates-manage) are correctly configured for your Key Vault and managed identity.
         """
         return pulumi.get(self, "identity")
 
@@ -3024,6 +3014,8 @@ class EnvironmentWorkloadProfile(dict):
                > **Note:** Defining a `Consumption` profile is optional, however, Environments created without an initial Workload Profile cannot have them added at a later time and must be recreated. Similarly, an environment created with Profiles must always have at least one defined Profile, removing all profiles will force a recreation of the resource.
         :param _builtins.int maximum_count: The maximum number of instances of workload profile that can be deployed in the Container App Environment.
         :param _builtins.int minimum_count: The minimum number of instances of workload profile that can be deployed in the Container App Environment.
+               
+               > **Note:** The `maximum_count` and `minimum_count` arguments are not supported when `workload_profile_type` is set to `Consumption`, `Consumption-GPU-NC24-A100`, or `Consumption-GPU-NC8as-T4`.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "workload_profile_type", workload_profile_type)
@@ -3065,6 +3057,8 @@ class EnvironmentWorkloadProfile(dict):
     def minimum_count(self) -> Optional[_builtins.int]:
         """
         The minimum number of instances of workload profile that can be deployed in the Container App Environment.
+
+        > **Note:** The `maximum_count` and `minimum_count` arguments are not supported when `workload_profile_type` is set to `Consumption`, `Consumption-GPU-NC24-A100`, or `Consumption-GPU-NC8as-T4`.
         """
         return pulumi.get(self, "minimum_count")
 
@@ -3161,7 +3155,7 @@ class JobEventTriggerConfigScale(dict):
         :param _builtins.int max_executions: Maximum number of job executions that are created for a trigger.
         :param _builtins.int min_executions: Minimum number of job executions that are created for a trigger.
         :param _builtins.int polling_interval_in_seconds: Interval to check each event source in seconds.
-        :param Sequence['JobEventTriggerConfigScaleRuleArgs'] rules: A `rules` block as defined below.
+        :param Sequence['JobEventTriggerConfigScaleRuleArgs'] rules: One or more `rules` blocks as defined below.
         """
         if max_executions is not None:
             pulumi.set(__self__, "max_executions", max_executions)
@@ -3200,7 +3194,7 @@ class JobEventTriggerConfigScale(dict):
     @pulumi.getter
     def rules(self) -> Optional[Sequence['outputs.JobEventTriggerConfigScaleRule']]:
         """
-        A `rules` block as defined below.
+        One or more `rules` blocks as defined below.
         """
         return pulumi.get(self, "rules")
 
@@ -3233,10 +3227,10 @@ class JobEventTriggerConfigScaleRule(dict):
                  authentications: Optional[Sequence['outputs.JobEventTriggerConfigScaleRuleAuthentication']] = None,
                  identity_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str custom_rule_type: Type of the scale rule. Possible values are `activemq`, `artemis-queue`, `kafka`, `pulsar`, `aws-cloudwatch`, `aws-dynamodb`, `aws-dynamodb-streams`, `aws-kinesis-stream`, `aws-sqs-queue`, `azure-app-insights`, `azure-blob`, `azure-data-explorer`, `azure-eventhub`, `azure-log-analytics`, `azure-monitor`, `azure-pipelines`, `azure-servicebus`, `azure-queue`, `cassandra`, `cpu`, `cron`, `datadog`, `elasticsearch`, `external`, `external-push`, `gcp-stackdriver`, `gcp-storage`, `gcp-pubsub`, `graphite`, `http`, `huawei-cloudeye`, `ibmmq`, `influxdb`, `kubernetes-workload`, `liiklus`, `memory`, `metrics-api`, `mongodb`, `mssql`, `mysql`, `nats-jetstream`, `stan`, `tcp`, `new-relic`, `openstack-metric`, `openstack-swift`, `postgresql`, `predictkube`, `prometheus`, `rabbitmq`, `redis`, `redis-cluster`, `redis-sentinel`, `redis-streams`, `redis-cluster-streams`, `redis-sentinel-streams`, `selenium-grid`, `solace-event-queue` and `github-runner`.
+        :param _builtins.str custom_rule_type: Type of the scale rule. Possible values are `activemq`, `artemis-queue`, `kafka`, `pulsar`, `aws-cloudwatch`, `aws-dynamodb`, `aws-dynamodb-streams`, `aws-kinesis-stream`, `aws-sqs-queue`, `azure-app-insights`, `azure-blob`, `azure-data-explorer`, `azure-durabletask-scheduler`, `azure-eventhub`, `azure-log-analytics`, `azure-monitor`, `azure-pipelines`, `azure-servicebus`, `azure-queue`, `cassandra`, `cpu`, `cron`, `datadog`, `elasticsearch`, `external`, `external-push`, `gcp-stackdriver`, `gcp-storage`, `gcp-pubsub`, `graphite`, `http`, `huawei-cloudeye`, `ibmmq`, `influxdb`, `kubernetes-workload`, `liiklus`, `memory`, `metrics-api`, `mongodb`, `mssql`, `mysql`, `nats-jetstream`, `stan`, `tcp`, `new-relic`, `openstack-metric`, `openstack-swift`, `postgresql`, `predictkube`, `prometheus`, `rabbitmq`, `redis`, `redis-cluster`, `redis-sentinel`, `redis-streams`, `redis-cluster-streams`, `redis-sentinel-streams`, `selenium-grid`, `solace-event-queue`, `github-runner` and `temporal`.
         :param Mapping[str, _builtins.str] metadata: Metadata properties to describe the scale rule.
         :param _builtins.str name: Name of the scale rule.
-        :param Sequence['JobEventTriggerConfigScaleRuleAuthenticationArgs'] authentications: A `authentication` block as defined below.
+        :param Sequence['JobEventTriggerConfigScaleRuleAuthenticationArgs'] authentications: One or more `authentication` blocks as defined below.
         :param _builtins.str identity_id: The ID of the identity used to authenticate with the scale rule backend. This can either be the Resource ID of a User Assigned Identity, or `System` for the System Assigned Identity.
         """
         pulumi.set(__self__, "custom_rule_type", custom_rule_type)
@@ -3251,7 +3245,7 @@ class JobEventTriggerConfigScaleRule(dict):
     @pulumi.getter(name="customRuleType")
     def custom_rule_type(self) -> _builtins.str:
         """
-        Type of the scale rule. Possible values are `activemq`, `artemis-queue`, `kafka`, `pulsar`, `aws-cloudwatch`, `aws-dynamodb`, `aws-dynamodb-streams`, `aws-kinesis-stream`, `aws-sqs-queue`, `azure-app-insights`, `azure-blob`, `azure-data-explorer`, `azure-eventhub`, `azure-log-analytics`, `azure-monitor`, `azure-pipelines`, `azure-servicebus`, `azure-queue`, `cassandra`, `cpu`, `cron`, `datadog`, `elasticsearch`, `external`, `external-push`, `gcp-stackdriver`, `gcp-storage`, `gcp-pubsub`, `graphite`, `http`, `huawei-cloudeye`, `ibmmq`, `influxdb`, `kubernetes-workload`, `liiklus`, `memory`, `metrics-api`, `mongodb`, `mssql`, `mysql`, `nats-jetstream`, `stan`, `tcp`, `new-relic`, `openstack-metric`, `openstack-swift`, `postgresql`, `predictkube`, `prometheus`, `rabbitmq`, `redis`, `redis-cluster`, `redis-sentinel`, `redis-streams`, `redis-cluster-streams`, `redis-sentinel-streams`, `selenium-grid`, `solace-event-queue` and `github-runner`.
+        Type of the scale rule. Possible values are `activemq`, `artemis-queue`, `kafka`, `pulsar`, `aws-cloudwatch`, `aws-dynamodb`, `aws-dynamodb-streams`, `aws-kinesis-stream`, `aws-sqs-queue`, `azure-app-insights`, `azure-blob`, `azure-data-explorer`, `azure-durabletask-scheduler`, `azure-eventhub`, `azure-log-analytics`, `azure-monitor`, `azure-pipelines`, `azure-servicebus`, `azure-queue`, `cassandra`, `cpu`, `cron`, `datadog`, `elasticsearch`, `external`, `external-push`, `gcp-stackdriver`, `gcp-storage`, `gcp-pubsub`, `graphite`, `http`, `huawei-cloudeye`, `ibmmq`, `influxdb`, `kubernetes-workload`, `liiklus`, `memory`, `metrics-api`, `mongodb`, `mssql`, `mysql`, `nats-jetstream`, `stan`, `tcp`, `new-relic`, `openstack-metric`, `openstack-swift`, `postgresql`, `predictkube`, `prometheus`, `rabbitmq`, `redis`, `redis-cluster`, `redis-sentinel`, `redis-streams`, `redis-cluster-streams`, `redis-sentinel-streams`, `selenium-grid`, `solace-event-queue`, `github-runner` and `temporal`.
         """
         return pulumi.get(self, "custom_rule_type")
 
@@ -3275,7 +3269,7 @@ class JobEventTriggerConfigScaleRule(dict):
     @pulumi.getter
     def authentications(self) -> Optional[Sequence['outputs.JobEventTriggerConfigScaleRuleAuthentication']]:
         """
-        A `authentication` block as defined below.
+        One or more `authentication` blocks as defined below.
         """
         return pulumi.get(self, "authentications")
 
@@ -3987,8 +3981,6 @@ class JobTemplateContainerLivenessProbe(dict):
             suggest = "initial_delay"
         elif key == "intervalSeconds":
             suggest = "interval_seconds"
-        elif key == "terminationGracePeriodSeconds":
-            suggest = "termination_grace_period_seconds"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in JobTemplateContainerLivenessProbe. Access the value via the '{suggest}' property getter instead.")
@@ -4010,7 +4002,6 @@ class JobTemplateContainerLivenessProbe(dict):
                  initial_delay: Optional[_builtins.int] = None,
                  interval_seconds: Optional[_builtins.int] = None,
                  path: Optional[_builtins.str] = None,
-                 termination_grace_period_seconds: Optional[_builtins.int] = None,
                  timeout: Optional[_builtins.int] = None):
         """
         :param _builtins.int port: The port number on which to connect. Possible values are between `1` and `65535`.
@@ -4021,7 +4012,6 @@ class JobTemplateContainerLivenessProbe(dict):
         :param _builtins.int initial_delay: The time in seconds to wait after the container has started before the probe is started.
         :param _builtins.int interval_seconds: How often, in seconds, the probe should run. Possible values are in the range `1` - `240`. Defaults to `10`.
         :param _builtins.str path: The URI to use with the `host` for http type probes. Not valid for `TCP` type probes. Defaults to `/`.
-        :param _builtins.int termination_grace_period_seconds: The time in seconds after the container is sent the termination signal before the process if forcibly killed.
         :param _builtins.int timeout: Time in seconds after which the probe times out. Possible values are in the range `1` - `240`. Defaults to `1`.
         """
         pulumi.set(__self__, "port", port)
@@ -4038,8 +4028,6 @@ class JobTemplateContainerLivenessProbe(dict):
             pulumi.set(__self__, "interval_seconds", interval_seconds)
         if path is not None:
             pulumi.set(__self__, "path", path)
-        if termination_grace_period_seconds is not None:
-            pulumi.set(__self__, "termination_grace_period_seconds", termination_grace_period_seconds)
         if timeout is not None:
             pulumi.set(__self__, "timeout", timeout)
 
@@ -4106,14 +4094,6 @@ class JobTemplateContainerLivenessProbe(dict):
         The URI to use with the `host` for http type probes. Not valid for `TCP` type probes. Defaults to `/`.
         """
         return pulumi.get(self, "path")
-
-    @_builtins.property
-    @pulumi.getter(name="terminationGracePeriodSeconds")
-    def termination_grace_period_seconds(self) -> Optional[_builtins.int]:
-        """
-        The time in seconds after the container is sent the termination signal before the process if forcibly killed.
-        """
-        return pulumi.get(self, "termination_grace_period_seconds")
 
     @_builtins.property
     @pulumi.getter
@@ -4341,8 +4321,6 @@ class JobTemplateContainerStartupProbe(dict):
             suggest = "initial_delay"
         elif key == "intervalSeconds":
             suggest = "interval_seconds"
-        elif key == "terminationGracePeriodSeconds":
-            suggest = "termination_grace_period_seconds"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in JobTemplateContainerStartupProbe. Access the value via the '{suggest}' property getter instead.")
@@ -4364,7 +4342,6 @@ class JobTemplateContainerStartupProbe(dict):
                  initial_delay: Optional[_builtins.int] = None,
                  interval_seconds: Optional[_builtins.int] = None,
                  path: Optional[_builtins.str] = None,
-                 termination_grace_period_seconds: Optional[_builtins.int] = None,
                  timeout: Optional[_builtins.int] = None):
         """
         :param _builtins.int port: The port number on which to connect. Possible values are between `1` and `65535`.
@@ -4375,7 +4352,6 @@ class JobTemplateContainerStartupProbe(dict):
         :param _builtins.int initial_delay: The number of seconds elapsed after the container has started before the probe is initiated. Possible values are between `0` and `60`. Defaults to `0` seconds.
         :param _builtins.int interval_seconds: How often, in seconds, the probe should run. Possible values are between `1` and `240`. Defaults to `10`
         :param _builtins.str path: The URI to use with the `host` for http type probes. Not valid for `TCP` type probes. Defaults to `/`.
-        :param _builtins.int termination_grace_period_seconds: The time in seconds after the container is sent the termination signal before the process if forcibly killed.
         :param _builtins.int timeout: Time in seconds after which the probe times out. Possible values are in the range `1` - `240`. Defaults to `1`.
         """
         pulumi.set(__self__, "port", port)
@@ -4392,8 +4368,6 @@ class JobTemplateContainerStartupProbe(dict):
             pulumi.set(__self__, "interval_seconds", interval_seconds)
         if path is not None:
             pulumi.set(__self__, "path", path)
-        if termination_grace_period_seconds is not None:
-            pulumi.set(__self__, "termination_grace_period_seconds", termination_grace_period_seconds)
         if timeout is not None:
             pulumi.set(__self__, "timeout", timeout)
 
@@ -4460,14 +4434,6 @@ class JobTemplateContainerStartupProbe(dict):
         The URI to use with the `host` for http type probes. Not valid for `TCP` type probes. Defaults to `/`.
         """
         return pulumi.get(self, "path")
-
-    @_builtins.property
-    @pulumi.getter(name="terminationGracePeriodSeconds")
-    def termination_grace_period_seconds(self) -> Optional[_builtins.int]:
-        """
-        The time in seconds after the container is sent the termination signal before the process if forcibly killed.
-        """
-        return pulumi.get(self, "termination_grace_period_seconds")
 
     @_builtins.property
     @pulumi.getter
@@ -4995,6 +4961,7 @@ class GetAppIngressResult(dict):
                  external_enabled: _builtins.bool,
                  fqdn: _builtins.str,
                  ip_security_restrictions: Sequence['outputs.GetAppIngressIpSecurityRestrictionResult'],
+                 session_affinity_enabled: _builtins.bool,
                  target_port: _builtins.int,
                  traffic_weights: Sequence['outputs.GetAppIngressTrafficWeightResult'],
                  transport: _builtins.str):
@@ -5007,6 +4974,7 @@ class GetAppIngressResult(dict):
         :param _builtins.bool external_enabled: Is this an external Ingress.
         :param _builtins.str fqdn: The FQDN of the ingress.
         :param Sequence['GetAppIngressIpSecurityRestrictionArgs'] ip_security_restrictions: One or more `ip_security_restriction` blocks for IP-filtering rules as defined below.
+        :param _builtins.bool session_affinity_enabled: Is session affinity enabled.
         :param _builtins.int target_port: The target port on the container for the Ingress traffic.
         :param Sequence['GetAppIngressTrafficWeightArgs'] traffic_weights: A `traffic_weight` block as detailed below.
         :param _builtins.str transport: The transport method for the Ingress.
@@ -5019,6 +4987,7 @@ class GetAppIngressResult(dict):
         pulumi.set(__self__, "external_enabled", external_enabled)
         pulumi.set(__self__, "fqdn", fqdn)
         pulumi.set(__self__, "ip_security_restrictions", ip_security_restrictions)
+        pulumi.set(__self__, "session_affinity_enabled", session_affinity_enabled)
         pulumi.set(__self__, "target_port", target_port)
         pulumi.set(__self__, "traffic_weights", traffic_weights)
         pulumi.set(__self__, "transport", transport)
@@ -5086,6 +5055,14 @@ class GetAppIngressResult(dict):
         One or more `ip_security_restriction` blocks for IP-filtering rules as defined below.
         """
         return pulumi.get(self, "ip_security_restrictions")
+
+    @_builtins.property
+    @pulumi.getter(name="sessionAffinityEnabled")
+    def session_affinity_enabled(self) -> _builtins.bool:
+        """
+        Is session affinity enabled.
+        """
+        return pulumi.get(self, "session_affinity_enabled")
 
     @_builtins.property
     @pulumi.getter(name="targetPort")
@@ -5337,7 +5314,7 @@ class GetAppRegistryResult(dict):
         """
         :param _builtins.str identity: Resource ID for the User Assigned Managed identity to use when pulling from the Container Registry.
         :param _builtins.str password_secret_name: The name of the Secret Reference containing the password value for the user on the Container Registry.
-        :param _builtins.str server: The hostname for the Container Registry.
+        :param _builtins.str server: The FQDN for the Container Registry.
         :param _builtins.str username: The username used for this Container Registry.
         """
         pulumi.set(__self__, "identity", identity)
@@ -5365,7 +5342,7 @@ class GetAppRegistryResult(dict):
     @pulumi.getter
     def server(self) -> _builtins.str:
         """
-        The hostname for the Container Registry.
+        The FQDN for the Container Registry.
         """
         return pulumi.get(self, "server")
 
@@ -5817,7 +5794,6 @@ class GetAppTemplateContainerLivenessProbeResult(dict):
                  interval_seconds: _builtins.int,
                  path: _builtins.str,
                  port: _builtins.int,
-                 termination_grace_period_seconds: _builtins.int,
                  timeout: _builtins.int,
                  transport: _builtins.str):
         """
@@ -5828,7 +5804,6 @@ class GetAppTemplateContainerLivenessProbeResult(dict):
         :param _builtins.int interval_seconds: How often, in seconds, the probe should run.
         :param _builtins.str path: The path in the container at which to mount this volume.
         :param _builtins.int port: The port number on which to connect.
-        :param _builtins.int termination_grace_period_seconds: The time in seconds after the container is sent the termination signal before the process if forcibly killed.
         :param _builtins.int timeout: Time in seconds after which the probe times out.
         :param _builtins.str transport: The transport method for the Ingress.
         """
@@ -5839,7 +5814,6 @@ class GetAppTemplateContainerLivenessProbeResult(dict):
         pulumi.set(__self__, "interval_seconds", interval_seconds)
         pulumi.set(__self__, "path", path)
         pulumi.set(__self__, "port", port)
-        pulumi.set(__self__, "termination_grace_period_seconds", termination_grace_period_seconds)
         pulumi.set(__self__, "timeout", timeout)
         pulumi.set(__self__, "transport", transport)
 
@@ -5898,14 +5872,6 @@ class GetAppTemplateContainerLivenessProbeResult(dict):
         The port number on which to connect.
         """
         return pulumi.get(self, "port")
-
-    @_builtins.property
-    @pulumi.getter(name="terminationGracePeriodSeconds")
-    def termination_grace_period_seconds(self) -> _builtins.int:
-        """
-        The time in seconds after the container is sent the termination signal before the process if forcibly killed.
-        """
-        return pulumi.get(self, "termination_grace_period_seconds")
 
     @_builtins.property
     @pulumi.getter
@@ -6109,7 +6075,6 @@ class GetAppTemplateContainerStartupProbeResult(dict):
                  interval_seconds: _builtins.int,
                  path: _builtins.str,
                  port: _builtins.int,
-                 termination_grace_period_seconds: _builtins.int,
                  timeout: _builtins.int,
                  transport: _builtins.str):
         """
@@ -6120,7 +6085,6 @@ class GetAppTemplateContainerStartupProbeResult(dict):
         :param _builtins.int interval_seconds: How often, in seconds, the probe should run.
         :param _builtins.str path: The path in the container at which to mount this volume.
         :param _builtins.int port: The port number on which to connect.
-        :param _builtins.int termination_grace_period_seconds: The time in seconds after the container is sent the termination signal before the process if forcibly killed.
         :param _builtins.int timeout: Time in seconds after which the probe times out.
         :param _builtins.str transport: The transport method for the Ingress.
         """
@@ -6131,7 +6095,6 @@ class GetAppTemplateContainerStartupProbeResult(dict):
         pulumi.set(__self__, "interval_seconds", interval_seconds)
         pulumi.set(__self__, "path", path)
         pulumi.set(__self__, "port", port)
-        pulumi.set(__self__, "termination_grace_period_seconds", termination_grace_period_seconds)
         pulumi.set(__self__, "timeout", timeout)
         pulumi.set(__self__, "transport", transport)
 
@@ -6190,14 +6153,6 @@ class GetAppTemplateContainerStartupProbeResult(dict):
         The port number on which to connect.
         """
         return pulumi.get(self, "port")
-
-    @_builtins.property
-    @pulumi.getter(name="terminationGracePeriodSeconds")
-    def termination_grace_period_seconds(self) -> _builtins.int:
-        """
-        The time in seconds after the container is sent the termination signal before the process if forcibly killed.
-        """
-        return pulumi.get(self, "termination_grace_period_seconds")
 
     @_builtins.property
     @pulumi.getter

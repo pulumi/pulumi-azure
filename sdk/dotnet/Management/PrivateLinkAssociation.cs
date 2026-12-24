@@ -43,11 +43,11 @@ namespace Pulumi.Azure.Management
     ///         Location = exampleResourceGroup.Location,
     ///     });
     /// 
-    ///     var exampleUuid = new Random.Uuid("example");
+    ///     var exampleRandomUuid = new Random.RandomUuid("example");
     /// 
     ///     var examplePrivateLinkAssociation = new Azure.Management.PrivateLinkAssociation("example", new()
     ///     {
-    ///         Name = exampleUuid.Result,
+    ///         Name = exampleRandomUuid.Result,
     ///         ManagementGroupId = exampleAzurermManagementGroup.Id,
     ///         ResourceManagementPrivateLinkId = examplePrivateLink.Id,
     ///         PublicNetworkAccessEnabled = true,
@@ -77,7 +77,7 @@ namespace Pulumi.Azure.Management
         /// <summary>
         /// Specifies the Management Group ID within which this Private Link Association should exist. Changing this forces a new Private Link Association to be created.
         /// 
-        /// &gt; **Note:** For now, `ManagementGroupId` must be the ID of [Root Management Group](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview#root-management-group-for-each-directory).
+        /// &gt; **Note:** For now, `ManagementGroupId` must be the ID of [Root Management Group](https://learn.microsoft.com/azure/governance/management-groups/overview#root-management-group-for-each-directory).
         /// </summary>
         [Output("managementGroupId")]
         public Output<string> ManagementGroupId { get; private set; } = null!;
@@ -155,7 +155,7 @@ namespace Pulumi.Azure.Management
         /// <summary>
         /// Specifies the Management Group ID within which this Private Link Association should exist. Changing this forces a new Private Link Association to be created.
         /// 
-        /// &gt; **Note:** For now, `ManagementGroupId` must be the ID of [Root Management Group](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview#root-management-group-for-each-directory).
+        /// &gt; **Note:** For now, `ManagementGroupId` must be the ID of [Root Management Group](https://learn.microsoft.com/azure/governance/management-groups/overview#root-management-group-for-each-directory).
         /// </summary>
         [Input("managementGroupId", required: true)]
         public Input<string> ManagementGroupId { get; set; } = null!;
@@ -189,7 +189,7 @@ namespace Pulumi.Azure.Management
         /// <summary>
         /// Specifies the Management Group ID within which this Private Link Association should exist. Changing this forces a new Private Link Association to be created.
         /// 
-        /// &gt; **Note:** For now, `ManagementGroupId` must be the ID of [Root Management Group](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview#root-management-group-for-each-directory).
+        /// &gt; **Note:** For now, `ManagementGroupId` must be the ID of [Root Management Group](https://learn.microsoft.com/azure/governance/management-groups/overview#root-management-group-for-each-directory).
         /// </summary>
         [Input("managementGroupId")]
         public Input<string>? ManagementGroupId { get; set; }

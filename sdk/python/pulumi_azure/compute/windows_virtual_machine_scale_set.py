@@ -32,6 +32,8 @@ class WindowsVirtualMachineScaleSetArgs:
                  additional_unattend_contents: pulumi.Input[Optional[Sequence[pulumi.Input['WindowsVirtualMachineScaleSetAdditionalUnattendContentArgs']]]] = None,
                  automatic_instance_repair: pulumi.Input[Optional['WindowsVirtualMachineScaleSetAutomaticInstanceRepairArgs']] = None,
                  automatic_os_upgrade_policy: pulumi.Input[Optional['WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs']] = None,
+                 automatic_updates_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  boot_diagnostics: pulumi.Input[Optional['WindowsVirtualMachineScaleSetBootDiagnosticsArgs']] = None,
                  capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -39,7 +41,6 @@ class WindowsVirtualMachineScaleSetArgs:
                  data_disks: pulumi.Input[Optional[Sequence[pulumi.Input['WindowsVirtualMachineScaleSetDataDiskArgs']]]] = None,
                  do_not_run_extensions_on_overprovisioned_machines: pulumi.Input[Optional[_builtins.bool]] = None,
                  edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-                 enable_automatic_updates: pulumi.Input[Optional[_builtins.bool]] = None,
                  encryption_at_host_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  eviction_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  extension_operations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -96,8 +97,12 @@ class WindowsVirtualMachineScaleSetArgs:
                
                > **Note:** For more information about Automatic Instance Repair, please refer to [this doc](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-automatic-instance-repairs).
         :param pulumi.Input['WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs'] automatic_os_upgrade_policy: An `automatic_os_upgrade_policy` block as defined below. This can only be specified when `upgrade_mode` is set to either `Automatic` or `Rolling`.
+        :param pulumi.Input[_builtins.bool] automatic_updates_enabled: (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] automatic_zone_rebalancing_enabled: Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
         :param pulumi.Input['WindowsVirtualMachineScaleSetBootDiagnosticsArgs'] boot_diagnostics: A `boot_diagnostics` block as defined below.
-        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+               
+               > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
                
                > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
                
@@ -109,7 +114,6 @@ class WindowsVirtualMachineScaleSetArgs:
         :param pulumi.Input[Sequence[pulumi.Input['WindowsVirtualMachineScaleSetDataDiskArgs']]] data_disks: One or more `data_disk` blocks as defined below.
         :param pulumi.Input[_builtins.bool] do_not_run_extensions_on_overprovisioned_machines: Should Virtual Machine Extensions be run on Overprovisioned Virtual Machines in the Scale Set? Defaults to `false`.
         :param pulumi.Input[_builtins.str] edge_zone: Specifies the Edge Zone within the Azure Region where this Windows Virtual Machine Scale Set should exist. Changing this forces a new Windows Virtual Machine Scale Set to be created.
-        :param pulumi.Input[_builtins.bool] enable_automatic_updates: Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
         :param pulumi.Input[_builtins.bool] encryption_at_host_enabled: Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
         :param pulumi.Input[_builtins.str] eviction_policy: Specifies the eviction policy for Virtual Machines in this Scale Set. Possible values are `Deallocate` and `Delete`. Changing this forces a new resource to be created.
                
@@ -123,7 +127,7 @@ class WindowsVirtualMachineScaleSetArgs:
         :param pulumi.Input[_builtins.str] health_probe_id: The ID of a Load Balancer Probe which should be used to determine the health of an instance. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`.
         :param pulumi.Input[_builtins.str] host_group_id: Specifies the ID of the dedicated host group that the virtual machine scale set resides in. Changing this forces a new resource to be created.
         :param pulumi.Input['WindowsVirtualMachineScaleSetIdentityArgs'] identity: An `identity` block as defined below.
-        :param pulumi.Input[_builtins.str] license_type: Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+        :param pulumi.Input[_builtins.str] license_type: Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
         :param pulumi.Input[_builtins.str] location: The Azure location where the Windows Virtual Machine Scale Set should exist. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.float] max_bid_price: The maximum price you're willing to pay for each Virtual Machine in this Scale Set, in US Dollars; which must be greater than the current spot price. If this bid price falls below the current spot price the Virtual Machines in the Scale Set will be evicted using the `eviction_policy`. Defaults to `-1`, which means that each Virtual Machine in the Scale Set should not be evicted for price reasons.
                
@@ -139,13 +143,15 @@ class WindowsVirtualMachineScaleSetArgs:
                > **Note:** When `priority` is set to `Spot` an `eviction_policy` must be specified.
         :param pulumi.Input[_builtins.bool] provision_vm_agent: Should the Azure VM Agent be provisioned on each Virtual Machine in the Scale Set? Defaults to `true`. Changing this value forces a new resource to be created.
         :param pulumi.Input[_builtins.str] proximity_placement_group_id: The ID of the Proximity Placement Group in which the Virtual Machine Scale Set should be assigned to. Changing this forces a new resource to be created.
-        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Whether `resilient VM creation` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
-        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+               > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
+        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Whether `resilient VM deletion` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
-        :param pulumi.Input['WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs'] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+               > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
+        :param pulumi.Input['WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs'] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+               
+               > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         :param pulumi.Input['WindowsVirtualMachineScaleSetScaleInArgs'] scale_in: A `scale_in` block as defined below.
         :param pulumi.Input[Sequence[pulumi.Input['WindowsVirtualMachineScaleSetSecretArgs']]] secrets: One or more `secret` blocks as defined below.
         :param pulumi.Input[_builtins.bool] secure_boot_enabled: Specifies if Secure Boot and Trusted Launch is enabled for the Virtual Machine. Changing this forces a new resource to be created.
@@ -188,6 +194,10 @@ class WindowsVirtualMachineScaleSetArgs:
             pulumi.set(__self__, "automatic_instance_repair", automatic_instance_repair)
         if automatic_os_upgrade_policy is not None:
             pulumi.set(__self__, "automatic_os_upgrade_policy", automatic_os_upgrade_policy)
+        if automatic_updates_enabled is not None:
+            pulumi.set(__self__, "automatic_updates_enabled", automatic_updates_enabled)
+        if automatic_zone_rebalancing_enabled is not None:
+            pulumi.set(__self__, "automatic_zone_rebalancing_enabled", automatic_zone_rebalancing_enabled)
         if boot_diagnostics is not None:
             pulumi.set(__self__, "boot_diagnostics", boot_diagnostics)
         if capacity_reservation_group_id is not None:
@@ -202,8 +212,6 @@ class WindowsVirtualMachineScaleSetArgs:
             pulumi.set(__self__, "do_not_run_extensions_on_overprovisioned_machines", do_not_run_extensions_on_overprovisioned_machines)
         if edge_zone is not None:
             pulumi.set(__self__, "edge_zone", edge_zone)
-        if enable_automatic_updates is not None:
-            pulumi.set(__self__, "enable_automatic_updates", enable_automatic_updates)
         if encryption_at_host_enabled is not None:
             pulumi.set(__self__, "encryption_at_host_enabled", encryption_at_host_enabled)
         if eviction_policy is not None:
@@ -418,6 +426,30 @@ class WindowsVirtualMachineScaleSetArgs:
         pulumi.set(self, "automatic_os_upgrade_policy", value)
 
     @_builtins.property
+    @pulumi.getter(name="automaticUpdatesEnabled")
+    def automatic_updates_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+        """
+        return pulumi.get(self, "automatic_updates_enabled")
+
+    @automatic_updates_enabled.setter
+    def automatic_updates_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "automatic_updates_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="automaticZoneRebalancingEnabled")
+    def automatic_zone_rebalancing_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
+        """
+        return pulumi.get(self, "automatic_zone_rebalancing_enabled")
+
+    @automatic_zone_rebalancing_enabled.setter
+    def automatic_zone_rebalancing_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "automatic_zone_rebalancing_enabled", value)
+
+    @_builtins.property
     @pulumi.getter(name="bootDiagnostics")
     def boot_diagnostics(self) -> pulumi.Input[Optional['WindowsVirtualMachineScaleSetBootDiagnosticsArgs']]:
         """
@@ -433,7 +465,9 @@ class WindowsVirtualMachineScaleSetArgs:
     @pulumi.getter(name="capacityReservationGroupId")
     def capacity_reservation_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+
+        > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
 
         > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
 
@@ -506,18 +540,6 @@ class WindowsVirtualMachineScaleSetArgs:
     @edge_zone.setter
     def edge_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "edge_zone", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enableAutomaticUpdates")
-    def enable_automatic_updates(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-        """
-        return pulumi.get(self, "enable_automatic_updates")
-
-    @enable_automatic_updates.setter
-    def enable_automatic_updates(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_automatic_updates", value)
 
     @_builtins.property
     @pulumi.getter(name="encryptionAtHostEnabled")
@@ -635,7 +657,7 @@ class WindowsVirtualMachineScaleSetArgs:
     @pulumi.getter(name="licenseType")
     def license_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+        Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
         """
         return pulumi.get(self, "license_type")
 
@@ -761,9 +783,9 @@ class WindowsVirtualMachineScaleSetArgs:
     @pulumi.getter(name="resilientVmCreationEnabled")
     def resilient_vm_creation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        Whether `resilient VM creation` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         """
         return pulumi.get(self, "resilient_vm_creation_enabled")
 
@@ -775,9 +797,9 @@ class WindowsVirtualMachineScaleSetArgs:
     @pulumi.getter(name="resilientVmDeletionEnabled")
     def resilient_vm_deletion_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+        Whether `resilient VM deletion` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         """
         return pulumi.get(self, "resilient_vm_deletion_enabled")
 
@@ -789,7 +811,9 @@ class WindowsVirtualMachineScaleSetArgs:
     @pulumi.getter(name="rollingUpgradePolicy")
     def rolling_upgrade_policy(self) -> pulumi.Input[Optional['WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs']]:
         """
-        A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+
+        > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         """
         return pulumi.get(self, "rolling_upgrade_policy")
 
@@ -1009,6 +1033,8 @@ class _WindowsVirtualMachineScaleSetState:
                  admin_username: pulumi.Input[Optional[_builtins.str]] = None,
                  automatic_instance_repair: pulumi.Input[Optional['WindowsVirtualMachineScaleSetAutomaticInstanceRepairArgs']] = None,
                  automatic_os_upgrade_policy: pulumi.Input[Optional['WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs']] = None,
+                 automatic_updates_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  boot_diagnostics: pulumi.Input[Optional['WindowsVirtualMachineScaleSetBootDiagnosticsArgs']] = None,
                  capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1016,7 +1042,6 @@ class _WindowsVirtualMachineScaleSetState:
                  data_disks: pulumi.Input[Optional[Sequence[pulumi.Input['WindowsVirtualMachineScaleSetDataDiskArgs']]]] = None,
                  do_not_run_extensions_on_overprovisioned_machines: pulumi.Input[Optional[_builtins.bool]] = None,
                  edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-                 enable_automatic_updates: pulumi.Input[Optional[_builtins.bool]] = None,
                  encryption_at_host_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  eviction_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  extension_operations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1072,8 +1097,12 @@ class _WindowsVirtualMachineScaleSetState:
                
                > **Note:** For more information about Automatic Instance Repair, please refer to [this doc](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-automatic-instance-repairs).
         :param pulumi.Input['WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs'] automatic_os_upgrade_policy: An `automatic_os_upgrade_policy` block as defined below. This can only be specified when `upgrade_mode` is set to either `Automatic` or `Rolling`.
+        :param pulumi.Input[_builtins.bool] automatic_updates_enabled: (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] automatic_zone_rebalancing_enabled: Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
         :param pulumi.Input['WindowsVirtualMachineScaleSetBootDiagnosticsArgs'] boot_diagnostics: A `boot_diagnostics` block as defined below.
-        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+               
+               > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
                
                > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
                
@@ -1085,7 +1114,6 @@ class _WindowsVirtualMachineScaleSetState:
         :param pulumi.Input[Sequence[pulumi.Input['WindowsVirtualMachineScaleSetDataDiskArgs']]] data_disks: One or more `data_disk` blocks as defined below.
         :param pulumi.Input[_builtins.bool] do_not_run_extensions_on_overprovisioned_machines: Should Virtual Machine Extensions be run on Overprovisioned Virtual Machines in the Scale Set? Defaults to `false`.
         :param pulumi.Input[_builtins.str] edge_zone: Specifies the Edge Zone within the Azure Region where this Windows Virtual Machine Scale Set should exist. Changing this forces a new Windows Virtual Machine Scale Set to be created.
-        :param pulumi.Input[_builtins.bool] enable_automatic_updates: Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
         :param pulumi.Input[_builtins.bool] encryption_at_host_enabled: Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
         :param pulumi.Input[_builtins.str] eviction_policy: Specifies the eviction policy for Virtual Machines in this Scale Set. Possible values are `Deallocate` and `Delete`. Changing this forces a new resource to be created.
                
@@ -1102,7 +1130,7 @@ class _WindowsVirtualMachineScaleSetState:
         :param pulumi.Input[_builtins.int] instances: The number of Virtual Machines in the Scale Set.
                
                > **NOTE:** If you're using AutoScaling, you may wish to use [`Ignore Changes` functionality](https://www.pulumi.com/docs/intro/concepts/programming-model/#ignorechanges) to ignore changes to this field.
-        :param pulumi.Input[_builtins.str] license_type: Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+        :param pulumi.Input[_builtins.str] license_type: Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
         :param pulumi.Input[_builtins.str] location: The Azure location where the Windows Virtual Machine Scale Set should exist. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.float] max_bid_price: The maximum price you're willing to pay for each Virtual Machine in this Scale Set, in US Dollars; which must be greater than the current spot price. If this bid price falls below the current spot price the Virtual Machines in the Scale Set will be evicted using the `eviction_policy`. Defaults to `-1`, which means that each Virtual Machine in the Scale Set should not be evicted for price reasons.
                
@@ -1120,14 +1148,16 @@ class _WindowsVirtualMachineScaleSetState:
                > **Note:** When `priority` is set to `Spot` an `eviction_policy` must be specified.
         :param pulumi.Input[_builtins.bool] provision_vm_agent: Should the Azure VM Agent be provisioned on each Virtual Machine in the Scale Set? Defaults to `true`. Changing this value forces a new resource to be created.
         :param pulumi.Input[_builtins.str] proximity_placement_group_id: The ID of the Proximity Placement Group in which the Virtual Machine Scale Set should be assigned to. Changing this forces a new resource to be created.
-        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Whether `resilient VM creation` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
-        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+               > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
+        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Whether `resilient VM deletion` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+               > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group in which the Windows Virtual Machine Scale Set should be exist. Changing this forces a new resource to be created.
-        :param pulumi.Input['WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs'] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        :param pulumi.Input['WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs'] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+               
+               > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         :param pulumi.Input['WindowsVirtualMachineScaleSetScaleInArgs'] scale_in: A `scale_in` block as defined below.
         :param pulumi.Input[Sequence[pulumi.Input['WindowsVirtualMachineScaleSetSecretArgs']]] secrets: One or more `secret` blocks as defined below.
         :param pulumi.Input[_builtins.bool] secure_boot_enabled: Specifies if Secure Boot and Trusted Launch is enabled for the Virtual Machine. Changing this forces a new resource to be created.
@@ -1169,6 +1199,10 @@ class _WindowsVirtualMachineScaleSetState:
             pulumi.set(__self__, "automatic_instance_repair", automatic_instance_repair)
         if automatic_os_upgrade_policy is not None:
             pulumi.set(__self__, "automatic_os_upgrade_policy", automatic_os_upgrade_policy)
+        if automatic_updates_enabled is not None:
+            pulumi.set(__self__, "automatic_updates_enabled", automatic_updates_enabled)
+        if automatic_zone_rebalancing_enabled is not None:
+            pulumi.set(__self__, "automatic_zone_rebalancing_enabled", automatic_zone_rebalancing_enabled)
         if boot_diagnostics is not None:
             pulumi.set(__self__, "boot_diagnostics", boot_diagnostics)
         if capacity_reservation_group_id is not None:
@@ -1183,8 +1217,6 @@ class _WindowsVirtualMachineScaleSetState:
             pulumi.set(__self__, "do_not_run_extensions_on_overprovisioned_machines", do_not_run_extensions_on_overprovisioned_machines)
         if edge_zone is not None:
             pulumi.set(__self__, "edge_zone", edge_zone)
-        if enable_automatic_updates is not None:
-            pulumi.set(__self__, "enable_automatic_updates", enable_automatic_updates)
         if encryption_at_host_enabled is not None:
             pulumi.set(__self__, "encryption_at_host_enabled", encryption_at_host_enabled)
         if eviction_policy is not None:
@@ -1349,6 +1381,30 @@ class _WindowsVirtualMachineScaleSetState:
         pulumi.set(self, "automatic_os_upgrade_policy", value)
 
     @_builtins.property
+    @pulumi.getter(name="automaticUpdatesEnabled")
+    def automatic_updates_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+        """
+        return pulumi.get(self, "automatic_updates_enabled")
+
+    @automatic_updates_enabled.setter
+    def automatic_updates_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "automatic_updates_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="automaticZoneRebalancingEnabled")
+    def automatic_zone_rebalancing_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
+        """
+        return pulumi.get(self, "automatic_zone_rebalancing_enabled")
+
+    @automatic_zone_rebalancing_enabled.setter
+    def automatic_zone_rebalancing_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "automatic_zone_rebalancing_enabled", value)
+
+    @_builtins.property
     @pulumi.getter(name="bootDiagnostics")
     def boot_diagnostics(self) -> pulumi.Input[Optional['WindowsVirtualMachineScaleSetBootDiagnosticsArgs']]:
         """
@@ -1364,7 +1420,9 @@ class _WindowsVirtualMachineScaleSetState:
     @pulumi.getter(name="capacityReservationGroupId")
     def capacity_reservation_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+
+        > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
 
         > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
 
@@ -1437,18 +1495,6 @@ class _WindowsVirtualMachineScaleSetState:
     @edge_zone.setter
     def edge_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "edge_zone", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enableAutomaticUpdates")
-    def enable_automatic_updates(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-        """
-        return pulumi.get(self, "enable_automatic_updates")
-
-    @enable_automatic_updates.setter
-    def enable_automatic_updates(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_automatic_updates", value)
 
     @_builtins.property
     @pulumi.getter(name="encryptionAtHostEnabled")
@@ -1580,7 +1626,7 @@ class _WindowsVirtualMachineScaleSetState:
     @pulumi.getter(name="licenseType")
     def license_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+        Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
         """
         return pulumi.get(self, "license_type")
 
@@ -1730,9 +1776,9 @@ class _WindowsVirtualMachineScaleSetState:
     @pulumi.getter(name="resilientVmCreationEnabled")
     def resilient_vm_creation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        Whether `resilient VM creation` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         """
         return pulumi.get(self, "resilient_vm_creation_enabled")
 
@@ -1744,9 +1790,9 @@ class _WindowsVirtualMachineScaleSetState:
     @pulumi.getter(name="resilientVmDeletionEnabled")
     def resilient_vm_deletion_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+        Whether `resilient VM deletion` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         """
         return pulumi.get(self, "resilient_vm_deletion_enabled")
 
@@ -1770,7 +1816,9 @@ class _WindowsVirtualMachineScaleSetState:
     @pulumi.getter(name="rollingUpgradePolicy")
     def rolling_upgrade_policy(self) -> pulumi.Input[Optional['WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs']]:
         """
-        A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+
+        > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         """
         return pulumi.get(self, "rolling_upgrade_policy")
 
@@ -2017,6 +2065,8 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
                  admin_username: pulumi.Input[Optional[_builtins.str]] = None,
                  automatic_instance_repair: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetAutomaticInstanceRepairArgs', 'WindowsVirtualMachineScaleSetAutomaticInstanceRepairArgsDict', 'outputs.WindowsVirtualMachineScaleSetAutomaticInstanceRepair']]] = None,
                  automatic_os_upgrade_policy: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy']]] = None,
+                 automatic_updates_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  boot_diagnostics: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetBootDiagnosticsArgs', 'WindowsVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.WindowsVirtualMachineScaleSetBootDiagnostics']]] = None,
                  capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2024,7 +2074,6 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
                  data_disks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WindowsVirtualMachineScaleSetDataDiskArgs', 'WindowsVirtualMachineScaleSetDataDiskArgsDict', 'outputs.WindowsVirtualMachineScaleSetDataDisk']]]]] = None,
                  do_not_run_extensions_on_overprovisioned_machines: pulumi.Input[Optional[_builtins.bool]] = None,
                  edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-                 enable_automatic_updates: pulumi.Input[Optional[_builtins.bool]] = None,
                  encryption_at_host_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  eviction_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  extension_operations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2159,8 +2208,12 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
                
                > **Note:** For more information about Automatic Instance Repair, please refer to [this doc](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-automatic-instance-repairs).
         :param pulumi.Input[Union['WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy']] automatic_os_upgrade_policy: An `automatic_os_upgrade_policy` block as defined below. This can only be specified when `upgrade_mode` is set to either `Automatic` or `Rolling`.
+        :param pulumi.Input[_builtins.bool] automatic_updates_enabled: (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] automatic_zone_rebalancing_enabled: Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
         :param pulumi.Input[Union['WindowsVirtualMachineScaleSetBootDiagnosticsArgs', 'WindowsVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.WindowsVirtualMachineScaleSetBootDiagnostics']] boot_diagnostics: A `boot_diagnostics` block as defined below.
-        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+               
+               > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
                
                > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
                
@@ -2172,7 +2225,6 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['WindowsVirtualMachineScaleSetDataDiskArgs', 'WindowsVirtualMachineScaleSetDataDiskArgsDict', 'outputs.WindowsVirtualMachineScaleSetDataDisk']]]] data_disks: One or more `data_disk` blocks as defined below.
         :param pulumi.Input[_builtins.bool] do_not_run_extensions_on_overprovisioned_machines: Should Virtual Machine Extensions be run on Overprovisioned Virtual Machines in the Scale Set? Defaults to `false`.
         :param pulumi.Input[_builtins.str] edge_zone: Specifies the Edge Zone within the Azure Region where this Windows Virtual Machine Scale Set should exist. Changing this forces a new Windows Virtual Machine Scale Set to be created.
-        :param pulumi.Input[_builtins.bool] enable_automatic_updates: Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
         :param pulumi.Input[_builtins.bool] encryption_at_host_enabled: Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
         :param pulumi.Input[_builtins.str] eviction_policy: Specifies the eviction policy for Virtual Machines in this Scale Set. Possible values are `Deallocate` and `Delete`. Changing this forces a new resource to be created.
                
@@ -2189,7 +2241,7 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] instances: The number of Virtual Machines in the Scale Set.
                
                > **NOTE:** If you're using AutoScaling, you may wish to use [`Ignore Changes` functionality](https://www.pulumi.com/docs/intro/concepts/programming-model/#ignorechanges) to ignore changes to this field.
-        :param pulumi.Input[_builtins.str] license_type: Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+        :param pulumi.Input[_builtins.str] license_type: Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
         :param pulumi.Input[_builtins.str] location: The Azure location where the Windows Virtual Machine Scale Set should exist. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.float] max_bid_price: The maximum price you're willing to pay for each Virtual Machine in this Scale Set, in US Dollars; which must be greater than the current spot price. If this bid price falls below the current spot price the Virtual Machines in the Scale Set will be evicted using the `eviction_policy`. Defaults to `-1`, which means that each Virtual Machine in the Scale Set should not be evicted for price reasons.
                
@@ -2207,14 +2259,16 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
                > **Note:** When `priority` is set to `Spot` an `eviction_policy` must be specified.
         :param pulumi.Input[_builtins.bool] provision_vm_agent: Should the Azure VM Agent be provisioned on each Virtual Machine in the Scale Set? Defaults to `true`. Changing this value forces a new resource to be created.
         :param pulumi.Input[_builtins.str] proximity_placement_group_id: The ID of the Proximity Placement Group in which the Virtual Machine Scale Set should be assigned to. Changing this forces a new resource to be created.
-        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Whether `resilient VM creation` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
-        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+               > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
+        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Whether `resilient VM deletion` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+               > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group in which the Windows Virtual Machine Scale Set should be exist. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs', 'WindowsVirtualMachineScaleSetRollingUpgradePolicyArgsDict', 'outputs.WindowsVirtualMachineScaleSetRollingUpgradePolicy']] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs', 'WindowsVirtualMachineScaleSetRollingUpgradePolicyArgsDict', 'outputs.WindowsVirtualMachineScaleSetRollingUpgradePolicy']] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+               
+               > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         :param pulumi.Input[Union['WindowsVirtualMachineScaleSetScaleInArgs', 'WindowsVirtualMachineScaleSetScaleInArgsDict', 'outputs.WindowsVirtualMachineScaleSetScaleIn']] scale_in: A `scale_in` block as defined below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['WindowsVirtualMachineScaleSetSecretArgs', 'WindowsVirtualMachineScaleSetSecretArgsDict', 'outputs.WindowsVirtualMachineScaleSetSecret']]]] secrets: One or more `secret` blocks as defined below.
         :param pulumi.Input[_builtins.bool] secure_boot_enabled: Specifies if Secure Boot and Trusted Launch is enabled for the Virtual Machine. Changing this forces a new resource to be created.
@@ -2350,6 +2404,8 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
                  admin_username: pulumi.Input[Optional[_builtins.str]] = None,
                  automatic_instance_repair: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetAutomaticInstanceRepairArgs', 'WindowsVirtualMachineScaleSetAutomaticInstanceRepairArgsDict', 'outputs.WindowsVirtualMachineScaleSetAutomaticInstanceRepair']]] = None,
                  automatic_os_upgrade_policy: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy']]] = None,
+                 automatic_updates_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  boot_diagnostics: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetBootDiagnosticsArgs', 'WindowsVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.WindowsVirtualMachineScaleSetBootDiagnostics']]] = None,
                  capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2357,7 +2413,6 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
                  data_disks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WindowsVirtualMachineScaleSetDataDiskArgs', 'WindowsVirtualMachineScaleSetDataDiskArgsDict', 'outputs.WindowsVirtualMachineScaleSetDataDisk']]]]] = None,
                  do_not_run_extensions_on_overprovisioned_machines: pulumi.Input[Optional[_builtins.bool]] = None,
                  edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-                 enable_automatic_updates: pulumi.Input[Optional[_builtins.bool]] = None,
                  encryption_at_host_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  eviction_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  extension_operations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2420,6 +2475,8 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
             __props__.__dict__["admin_username"] = admin_username
             __props__.__dict__["automatic_instance_repair"] = automatic_instance_repair
             __props__.__dict__["automatic_os_upgrade_policy"] = automatic_os_upgrade_policy
+            __props__.__dict__["automatic_updates_enabled"] = automatic_updates_enabled
+            __props__.__dict__["automatic_zone_rebalancing_enabled"] = automatic_zone_rebalancing_enabled
             __props__.__dict__["boot_diagnostics"] = boot_diagnostics
             __props__.__dict__["capacity_reservation_group_id"] = capacity_reservation_group_id
             __props__.__dict__["computer_name_prefix"] = computer_name_prefix
@@ -2427,7 +2484,6 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
             __props__.__dict__["data_disks"] = data_disks
             __props__.__dict__["do_not_run_extensions_on_overprovisioned_machines"] = do_not_run_extensions_on_overprovisioned_machines
             __props__.__dict__["edge_zone"] = edge_zone
-            __props__.__dict__["enable_automatic_updates"] = enable_automatic_updates
             __props__.__dict__["encryption_at_host_enabled"] = encryption_at_host_enabled
             __props__.__dict__["eviction_policy"] = eviction_policy
             __props__.__dict__["extension_operations_enabled"] = extension_operations_enabled
@@ -2500,6 +2556,8 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
             admin_username: pulumi.Input[Optional[_builtins.str]] = None,
             automatic_instance_repair: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetAutomaticInstanceRepairArgs', 'WindowsVirtualMachineScaleSetAutomaticInstanceRepairArgsDict', 'outputs.WindowsVirtualMachineScaleSetAutomaticInstanceRepair']]] = None,
             automatic_os_upgrade_policy: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy']]] = None,
+            automatic_updates_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             boot_diagnostics: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetBootDiagnosticsArgs', 'WindowsVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.WindowsVirtualMachineScaleSetBootDiagnostics']]] = None,
             capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2507,7 +2565,6 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
             data_disks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WindowsVirtualMachineScaleSetDataDiskArgs', 'WindowsVirtualMachineScaleSetDataDiskArgsDict', 'outputs.WindowsVirtualMachineScaleSetDataDisk']]]]] = None,
             do_not_run_extensions_on_overprovisioned_machines: pulumi.Input[Optional[_builtins.bool]] = None,
             edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-            enable_automatic_updates: pulumi.Input[Optional[_builtins.bool]] = None,
             encryption_at_host_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             eviction_policy: pulumi.Input[Optional[_builtins.str]] = None,
             extension_operations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2567,8 +2624,12 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
                
                > **Note:** For more information about Automatic Instance Repair, please refer to [this doc](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-automatic-instance-repairs).
         :param pulumi.Input[Union['WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy']] automatic_os_upgrade_policy: An `automatic_os_upgrade_policy` block as defined below. This can only be specified when `upgrade_mode` is set to either `Automatic` or `Rolling`.
+        :param pulumi.Input[_builtins.bool] automatic_updates_enabled: (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] automatic_zone_rebalancing_enabled: Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
         :param pulumi.Input[Union['WindowsVirtualMachineScaleSetBootDiagnosticsArgs', 'WindowsVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.WindowsVirtualMachineScaleSetBootDiagnostics']] boot_diagnostics: A `boot_diagnostics` block as defined below.
-        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] capacity_reservation_group_id: Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+               
+               > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
                
                > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
                
@@ -2580,7 +2641,6 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['WindowsVirtualMachineScaleSetDataDiskArgs', 'WindowsVirtualMachineScaleSetDataDiskArgsDict', 'outputs.WindowsVirtualMachineScaleSetDataDisk']]]] data_disks: One or more `data_disk` blocks as defined below.
         :param pulumi.Input[_builtins.bool] do_not_run_extensions_on_overprovisioned_machines: Should Virtual Machine Extensions be run on Overprovisioned Virtual Machines in the Scale Set? Defaults to `false`.
         :param pulumi.Input[_builtins.str] edge_zone: Specifies the Edge Zone within the Azure Region where this Windows Virtual Machine Scale Set should exist. Changing this forces a new Windows Virtual Machine Scale Set to be created.
-        :param pulumi.Input[_builtins.bool] enable_automatic_updates: Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
         :param pulumi.Input[_builtins.bool] encryption_at_host_enabled: Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
         :param pulumi.Input[_builtins.str] eviction_policy: Specifies the eviction policy for Virtual Machines in this Scale Set. Possible values are `Deallocate` and `Delete`. Changing this forces a new resource to be created.
                
@@ -2597,7 +2657,7 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] instances: The number of Virtual Machines in the Scale Set.
                
                > **NOTE:** If you're using AutoScaling, you may wish to use [`Ignore Changes` functionality](https://www.pulumi.com/docs/intro/concepts/programming-model/#ignorechanges) to ignore changes to this field.
-        :param pulumi.Input[_builtins.str] license_type: Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+        :param pulumi.Input[_builtins.str] license_type: Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
         :param pulumi.Input[_builtins.str] location: The Azure location where the Windows Virtual Machine Scale Set should exist. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.float] max_bid_price: The maximum price you're willing to pay for each Virtual Machine in this Scale Set, in US Dollars; which must be greater than the current spot price. If this bid price falls below the current spot price the Virtual Machines in the Scale Set will be evicted using the `eviction_policy`. Defaults to `-1`, which means that each Virtual Machine in the Scale Set should not be evicted for price reasons.
                
@@ -2615,14 +2675,16 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
                > **Note:** When `priority` is set to `Spot` an `eviction_policy` must be specified.
         :param pulumi.Input[_builtins.bool] provision_vm_agent: Should the Azure VM Agent be provisioned on each Virtual Machine in the Scale Set? Defaults to `true`. Changing this value forces a new resource to be created.
         :param pulumi.Input[_builtins.str] proximity_placement_group_id: The ID of the Proximity Placement Group in which the Virtual Machine Scale Set should be assigned to. Changing this forces a new resource to be created.
-        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] resilient_vm_creation_enabled: Whether `resilient VM creation` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
-        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+               > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
+        :param pulumi.Input[_builtins.bool] resilient_vm_deletion_enabled: Whether `resilient VM deletion` is enabled. Defaults to `false`.
                
-               > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+               > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group in which the Windows Virtual Machine Scale Set should be exist. Changing this forces a new resource to be created.
-        :param pulumi.Input[Union['WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs', 'WindowsVirtualMachineScaleSetRollingUpgradePolicyArgsDict', 'outputs.WindowsVirtualMachineScaleSetRollingUpgradePolicy']] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        :param pulumi.Input[Union['WindowsVirtualMachineScaleSetRollingUpgradePolicyArgs', 'WindowsVirtualMachineScaleSetRollingUpgradePolicyArgsDict', 'outputs.WindowsVirtualMachineScaleSetRollingUpgradePolicy']] rolling_upgrade_policy: A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+               
+               > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         :param pulumi.Input[Union['WindowsVirtualMachineScaleSetScaleInArgs', 'WindowsVirtualMachineScaleSetScaleInArgsDict', 'outputs.WindowsVirtualMachineScaleSetScaleIn']] scale_in: A `scale_in` block as defined below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['WindowsVirtualMachineScaleSetSecretArgs', 'WindowsVirtualMachineScaleSetSecretArgsDict', 'outputs.WindowsVirtualMachineScaleSetSecret']]]] secrets: One or more `secret` blocks as defined below.
         :param pulumi.Input[_builtins.bool] secure_boot_enabled: Specifies if Secure Boot and Trusted Launch is enabled for the Virtual Machine. Changing this forces a new resource to be created.
@@ -2662,6 +2724,8 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
         __props__.__dict__["admin_username"] = admin_username
         __props__.__dict__["automatic_instance_repair"] = automatic_instance_repair
         __props__.__dict__["automatic_os_upgrade_policy"] = automatic_os_upgrade_policy
+        __props__.__dict__["automatic_updates_enabled"] = automatic_updates_enabled
+        __props__.__dict__["automatic_zone_rebalancing_enabled"] = automatic_zone_rebalancing_enabled
         __props__.__dict__["boot_diagnostics"] = boot_diagnostics
         __props__.__dict__["capacity_reservation_group_id"] = capacity_reservation_group_id
         __props__.__dict__["computer_name_prefix"] = computer_name_prefix
@@ -2669,7 +2733,6 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
         __props__.__dict__["data_disks"] = data_disks
         __props__.__dict__["do_not_run_extensions_on_overprovisioned_machines"] = do_not_run_extensions_on_overprovisioned_machines
         __props__.__dict__["edge_zone"] = edge_zone
-        __props__.__dict__["enable_automatic_updates"] = enable_automatic_updates
         __props__.__dict__["encryption_at_host_enabled"] = encryption_at_host_enabled
         __props__.__dict__["eviction_policy"] = eviction_policy
         __props__.__dict__["extension_operations_enabled"] = extension_operations_enabled
@@ -2725,6 +2788,8 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
             admin_username: pulumi.Input[Optional[_builtins.str]] = None,
             automatic_instance_repair: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetAutomaticInstanceRepairArgs', 'WindowsVirtualMachineScaleSetAutomaticInstanceRepairArgsDict', 'outputs.WindowsVirtualMachineScaleSetAutomaticInstanceRepair']]] = None,
             automatic_os_upgrade_policy: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgs', 'WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicyArgsDict', 'outputs.WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy']]] = None,
+            automatic_updates_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            automatic_zone_rebalancing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             boot_diagnostics: pulumi.Input[Optional[Union['WindowsVirtualMachineScaleSetBootDiagnosticsArgs', 'WindowsVirtualMachineScaleSetBootDiagnosticsArgsDict', 'outputs.WindowsVirtualMachineScaleSetBootDiagnostics']]] = None,
             capacity_reservation_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             computer_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2732,7 +2797,6 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
             data_disks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WindowsVirtualMachineScaleSetDataDiskArgs', 'WindowsVirtualMachineScaleSetDataDiskArgsDict', 'outputs.WindowsVirtualMachineScaleSetDataDisk']]]]] = None,
             do_not_run_extensions_on_overprovisioned_machines: pulumi.Input[Optional[_builtins.bool]] = None,
             edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-            enable_automatic_updates: pulumi.Input[Optional[_builtins.bool]] = None,
             encryption_at_host_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             eviction_policy: pulumi.Input[Optional[_builtins.str]] = None,
             extension_operations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2784,6 +2848,8 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
         __props__["adminUsername"] = admin_username
         __props__["automaticInstanceRepair"] = automatic_instance_repair
         __props__["automaticOsUpgradePolicy"] = automatic_os_upgrade_policy
+        __props__["automaticUpdatesEnabled"] = automatic_updates_enabled
+        __props__["automaticZoneRebalancingEnabled"] = automatic_zone_rebalancing_enabled
         __props__["bootDiagnostics"] = boot_diagnostics
         __props__["capacityReservationGroupId"] = capacity_reservation_group_id
         __props__["computerNamePrefix"] = computer_name_prefix
@@ -2791,7 +2857,6 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
         __props__["dataDisks"] = data_disks
         __props__["doNotRunExtensionsOnOverprovisionedMachines"] = do_not_run_extensions_on_overprovisioned_machines
         __props__["edgeZone"] = edge_zone
-        __props__["enableAutomaticUpdates"] = enable_automatic_updates
         __props__["encryptionAtHostEnabled"] = encryption_at_host_enabled
         __props__["evictionPolicy"] = eviction_policy
         __props__["extensionOperationsEnabled"] = extension_operations_enabled
@@ -2889,6 +2954,22 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
         return pulumi.get(self, "automatic_os_upgrade_policy")
 
     @_builtins.property
+    @pulumi.getter(name="automaticUpdatesEnabled")
+    def automatic_updates_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        (Optional) Whether to enable automatic update for this Virtual Machine. Defaults to `true`.
+        """
+        return pulumi.get(self, "automatic_updates_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="automaticZoneRebalancingEnabled")
+    def automatic_zone_rebalancing_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether to enable automatic zone balance. Defaults to `false`. Requires `zones` to be set. When set to `true`, a `health_probe_id` or a health extension must be configured.
+        """
+        return pulumi.get(self, "automatic_zone_rebalancing_enabled")
+
+    @_builtins.property
     @pulumi.getter(name="bootDiagnostics")
     def boot_diagnostics(self) -> pulumi.Output[Optional['outputs.WindowsVirtualMachineScaleSetBootDiagnostics']]:
         """
@@ -2900,7 +2981,9 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
     @pulumi.getter(name="capacityReservationGroupId")
     def capacity_reservation_group_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
+        Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to.
+
+        > **Note:** Associating a `capacity_reservation_group_id` with a Virtual Machine Scale Set with `zones` configured is applied in-place. Changing or removing an existing `capacity_reservation_group_id`, or any change on a Virtual Machine Scale Set without `zones` configured, forces a new resource to be created.
 
         > **Note:** `capacity_reservation_group_id` cannot be used with `proximity_placement_group_id`
 
@@ -2949,14 +3032,6 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
         Specifies the Edge Zone within the Azure Region where this Windows Virtual Machine Scale Set should exist. Changing this forces a new Windows Virtual Machine Scale Set to be created.
         """
         return pulumi.get(self, "edge_zone")
-
-    @_builtins.property
-    @pulumi.getter(name="enableAutomaticUpdates")
-    def enable_automatic_updates(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
-        """
-        return pulumi.get(self, "enable_automatic_updates")
 
     @_builtins.property
     @pulumi.getter(name="encryptionAtHostEnabled")
@@ -3048,7 +3123,7 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
     @pulumi.getter(name="licenseType")
     def license_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
+        Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
         """
         return pulumi.get(self, "license_type")
 
@@ -3150,9 +3225,9 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
     @pulumi.getter(name="resilientVmCreationEnabled")
     def resilient_vm_creation_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
+        Whether `resilient VM creation` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_creation_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service attempts to create Virtual Machines in alternative fault domains or zones if the primary location fails during creation.
         """
         return pulumi.get(self, "resilient_vm_creation_enabled")
 
@@ -3160,9 +3235,9 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
     @pulumi.getter(name="resilientVmDeletionEnabled")
     def resilient_vm_deletion_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
+        Whether `resilient VM deletion` is enabled. Defaults to `false`.
 
-        > **Note:** `resilient_vm_deletion_enabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
+        > **Note:** When enabled, the service uses a more resilient deletion process that attempts to gracefully handle failures during Virtual Machine termination.
         """
         return pulumi.get(self, "resilient_vm_deletion_enabled")
 
@@ -3178,7 +3253,9 @@ class WindowsVirtualMachineScaleSet(pulumi.CustomResource):
     @pulumi.getter(name="rollingUpgradePolicy")
     def rolling_upgrade_policy(self) -> pulumi.Output[Optional['outputs.WindowsVirtualMachineScaleSetRollingUpgradePolicy']]:
         """
-        A `rolling_upgrade_policy` block as defined below. This is Required and can only be specified when `upgrade_mode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
+        A `rolling_upgrade_policy` block as defined below. Changing this forces a new resource to be created.
+
+        > **Note:** `rolling_upgrade_policy` is required for `Rolling`, optional for `Automatic`, and cannot be specified for `Manual`. When omitted with `Automatic`, Azure sets this block to its default values.
         """
         return pulumi.get(self, "rolling_upgrade_policy")
 

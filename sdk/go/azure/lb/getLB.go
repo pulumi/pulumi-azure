@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,7 +20,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/lb"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/lb"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -46,7 +46,7 @@ import (
 // <!-- This section is generated, changes will be overwritten -->
 // This data source uses the following Azure API Providers:
 //
-// * `Microsoft.Network` - 2023-09-01
+// * `Microsoft.Network` - 2025-07-01
 func GetLB(ctx *pulumi.Context, args *GetLBArgs, opts ...pulumi.InvokeOption) (*GetLBResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetLBResult
@@ -67,7 +67,7 @@ type GetLBArgs struct {
 
 // A collection of values returned by getLB.
 type GetLBResult struct {
-	// A `frontendIpConfiguration` block as documented below.
+	// A `frontendIpConfiguration` block as defined below.
 	FrontendIpConfigurations []GetLBFrontendIpConfiguration `pulumi:"frontendIpConfigurations"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
@@ -118,7 +118,7 @@ func (o GetLBResultOutput) ToGetLBResultOutputWithContext(ctx context.Context) G
 	return o
 }
 
-// A `frontendIpConfiguration` block as documented below.
+// A `frontendIpConfiguration` block as defined below.
 func (o GetLBResultOutput) FrontendIpConfigurations() GetLBFrontendIpConfigurationArrayOutput {
 	return o.ApplyT(func(v GetLBResult) []GetLBFrontendIpConfiguration { return v.FrontendIpConfigurations }).(GetLBFrontendIpConfigurationArrayOutput)
 }

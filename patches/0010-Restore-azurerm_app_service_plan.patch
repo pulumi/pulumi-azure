@@ -1,0 +1,715 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Zaid Ajaj <zaid.naom@gmail.com>
+Date: Mon, 7 Dec 2026 23:19:39 +0100
+Subject: [PATCH] Restore azurerm_app_service_plan
+
+Upstream removed azurerm_app_service_plan in v5.0. Pulumi keeps it so
+that programs using azure.appservice.Plan keep working on v7 without a
+migration. The schema is unchanged from v4.81.0, so existing state
+reads as-is; the implementation moves from the retired track-1 SDK to
+the web/2023-12-01 appserviceplans client azurerm_service_plan uses.
+
+diff --git a/internal/services/web/app_service_plan_resource.go b/internal/services/web/app_service_plan_resource.go
+new file mode 100644
+index 000000000000..18f30d045896
+--- /dev/null
++++ b/internal/services/web/app_service_plan_resource.go
+@@ -0,0 +1,355 @@
++// Copyright IBM Corp. 2014, 2025
++// SPDX-License-Identifier: MPL-2.0
++
++package web
++
++// Pulumi keeps `azurerm_app_service_plan`, which upstream removed in v5.0, so that
++// programs using it keep working without a migration. The schema is unchanged from
++// v4.81.0, so existing state reads as-is. The implementation is ported from the
++// retired track-1 SDK to the same client `azurerm_service_plan` uses.
++
++import (
++	"fmt"
++	"log"
++	"strings"
++	"time"
++
++	"github.com/hashicorp/go-azure-helpers/lang/pointer"
++	"github.com/hashicorp/go-azure-helpers/lang/response"
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/commonids"
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/commonschema"
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/location"
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/tags"
++	"github.com/hashicorp/go-azure-sdk/resource-manager/web/2023-12-01/appserviceplans"
++	"github.com/hashicorp/terraform-provider-azurerm/helpers/tf"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/clients"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/services/web/migration"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/services/web/validate"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/suppress"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/validation"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/timeouts"
++)
++
++func resourceAppServicePlan() *pluginsdk.Resource {
++	return &pluginsdk.Resource{
++		Create: resourceAppServicePlanCreateUpdate,
++		Read:   resourceAppServicePlanRead,
++		Update: resourceAppServicePlanCreateUpdate,
++		Delete: resourceAppServicePlanDelete,
++		Importer: pluginsdk.ImporterValidatingResourceId(func(id string) error {
++			_, err := commonids.ParseAppServicePlanID(id)
++			return err
++		}),
++
++		DeprecationMessage: "The `azurerm_app_service_plan` resource has been superseded by the `azurerm_service_plan` resource.",
++
++		Timeouts: &pluginsdk.ResourceTimeout{
++			Create: pluginsdk.DefaultTimeout(60 * time.Minute),
++			Read:   pluginsdk.DefaultTimeout(5 * time.Minute),
++			Update: pluginsdk.DefaultTimeout(60 * time.Minute),
++			Delete: pluginsdk.DefaultTimeout(60 * time.Minute),
++		},
++
++		SchemaVersion: 1,
++
++		StateUpgraders: pluginsdk.StateUpgrades(map[int]pluginsdk.StateUpgrade{
++			0: migration.AppServicePlanV0toV1{},
++		}),
++
++		Schema: map[string]*pluginsdk.Schema{
++			"name": {
++				Type:         pluginsdk.TypeString,
++				Required:     true,
++				ForceNew:     true,
++				ValidateFunc: validate.AppServicePlanName,
++			},
++
++			"resource_group_name": commonschema.ResourceGroupName(),
++
++			"location": commonschema.Location(),
++
++			"kind": {
++				Type:     pluginsdk.TypeString,
++				Optional: true,
++				Default:  "Windows",
++				ForceNew: true,
++				ValidateFunc: validation.StringInSlice([]string{
++					// `App` is the older representation of `Windows`, so it's accepted to be
++					// able to import resources without recreating them. `xenon` is used for
++					// Windows Containers.
++					"App",
++					"elastic",
++					"FunctionApp",
++					"Linux",
++					"Windows",
++					"xenon",
++				}, true),
++				DiffSuppressFunc: suppress.CaseDifference,
++			},
++
++			"sku": {
++				Type:     pluginsdk.TypeList,
++				Required: true,
++				MaxItems: 1,
++				Elem: &pluginsdk.Resource{
++					Schema: map[string]*pluginsdk.Schema{
++						"tier": {
++							Type:     pluginsdk.TypeString,
++							Required: true,
++						},
++						"size": {
++							Type:     pluginsdk.TypeString,
++							Required: true,
++						},
++						"capacity": {
++							Type:     pluginsdk.TypeInt,
++							Optional: true,
++							Computed: true,
++						},
++					},
++				},
++			},
++
++			// / AppServicePlanProperties
++			"app_service_environment_id": {
++				Type:     pluginsdk.TypeString,
++				Optional: true,
++				ForceNew: true,
++			},
++
++			"per_site_scaling": {
++				Type:     pluginsdk.TypeBool,
++				Optional: true,
++			},
++
++			"reserved": {
++				Type:     pluginsdk.TypeBool,
++				Optional: true,
++			},
++
++			"maximum_elastic_worker_count": {
++				Type:         pluginsdk.TypeInt,
++				Optional:     true,
++				Computed:     true,
++				ValidateFunc: validation.IntAtLeast(0),
++			},
++
++			"maximum_number_of_workers": {
++				Type:     pluginsdk.TypeInt,
++				Computed: true,
++			},
++
++			"is_xenon": {
++				Type:     pluginsdk.TypeBool,
++				Optional: true,
++			},
++
++			"zone_redundant": {
++				Type:     pluginsdk.TypeBool,
++				ForceNew: true,
++				Optional: true,
++			},
++
++			"tags": commonschema.Tags(),
++		},
++	}
++}
++
++func resourceAppServicePlanCreateUpdate(d *pluginsdk.ResourceData, meta interface{}) error {
++	client := meta.(*clients.Client).AppService.ServicePlanClient
++	subscriptionId := meta.(*clients.Client).Account.SubscriptionId
++	ctx, cancel := timeouts.ForCreateUpdate(meta.(*clients.Client).StopContext, d)
++	defer cancel()
++
++	id := commonids.NewAppServicePlanID(subscriptionId, d.Get("resource_group_name").(string), d.Get("name").(string))
++
++	if d.IsNewResource() {
++		if !meta.(*clients.Client).Features.SkipImportCheckOnCreateAndAllowOverwritingExistingResources {
++			existing, err := client.Get(ctx, id)
++			if err != nil && !response.WasNotFound(existing.HttpResponse) {
++				return fmt.Errorf("checking for presence of existing %s: %+v", id, err)
++			}
++
++			if !response.WasNotFound(existing.HttpResponse) {
++				return tf.ImportAsExistsError("azurerm_app_service_plan", id.ID())
++			}
++		}
++	}
++
++	kind := d.Get("kind").(string)
++
++	isXenon := d.Get("is_xenon").(bool)
++	if kind == "xenon" && !isXenon {
++		return fmt.Errorf("creating or updating %s: when kind is set to xenon, is_xenon property should be set to true", id)
++	}
++
++	appServicePlan := appserviceplans.AppServicePlan{
++		Location: location.Normalize(d.Get("location").(string)),
++		Kind:     pointer.To(kind),
++		Sku:      expandAppServicePlanSku(d),
++		Tags:     tags.Expand(d.Get("tags").(map[string]interface{})),
++		Properties: &appserviceplans.AppServicePlanProperties{
++			IsXenon: pointer.To(isXenon),
++		},
++	}
++
++	if v := d.Get("app_service_environment_id").(string); v != "" {
++		appServicePlan.Properties.HostingEnvironmentProfile = &appserviceplans.HostingEnvironmentProfile{
++			Id: pointer.To(v),
++		}
++	}
++
++	if v := d.Get("per_site_scaling").(bool); v {
++		appServicePlan.Properties.PerSiteScaling = pointer.To(v)
++	}
++
++	reserved := d.Get("reserved").(bool)
++	if strings.EqualFold(kind, "Linux") && !reserved {
++		return fmt.Errorf("`reserved` has to be set to true when kind is set to `Linux`")
++	}
++
++	if strings.EqualFold(kind, "Windows") && reserved {
++		return fmt.Errorf("`reserved` has to be set to false when kind is set to `Windows`")
++	}
++
++	if v := d.Get("maximum_elastic_worker_count").(int); v > 0 {
++		appServicePlan.Properties.MaximumElasticWorkerCount = pointer.To(int64(v))
++	}
++
++	if v := d.Get("zone_redundant").(bool); v {
++		appServicePlan.Properties.ZoneRedundant = pointer.To(v)
++	}
++
++	if reserved {
++		appServicePlan.Properties.Reserved = pointer.To(reserved)
++	}
++
++	if err := client.CreateOrUpdateThenPoll(ctx, id, appServicePlan); err != nil {
++		return fmt.Errorf("creating/updating %s: %+v", id, err)
++	}
++
++	if d.IsNewResource() {
++		d.SetId(id.ID())
++	}
++
++	return resourceAppServicePlanRead(d, meta)
++}
++
++func resourceAppServicePlanRead(d *pluginsdk.ResourceData, meta interface{}) error {
++	client := meta.(*clients.Client).AppService.ServicePlanClient
++	ctx, cancel := timeouts.ForRead(meta.(*clients.Client).StopContext, d)
++	defer cancel()
++
++	id, err := commonids.ParseAppServicePlanID(d.Id())
++	if err != nil {
++		return err
++	}
++
++	resp, err := client.Get(ctx, *id)
++	if err != nil {
++		if response.WasNotFound(resp.HttpResponse) {
++			log.Printf("[DEBUG] %s was not found - removing from state!", id)
++			d.SetId("")
++			return nil
++		}
++
++		return fmt.Errorf("retrieving %s: %+v", id, err)
++	}
++
++	d.Set("name", id.ServerFarmName)
++	d.Set("resource_group_name", id.ResourceGroupName)
++
++	model := resp.Model
++	if model == nil {
++		return fmt.Errorf("retrieving %s: model was nil", id)
++	}
++
++	d.Set("location", location.Normalize(model.Location))
++	d.Set("kind", model.Kind)
++
++	if props := model.Properties; props != nil {
++		appServiceEnvironmentId := ""
++		if props.HostingEnvironmentProfile != nil && props.HostingEnvironmentProfile.Id != nil {
++			appServiceEnvironmentId = *props.HostingEnvironmentProfile.Id
++		}
++		d.Set("app_service_environment_id", appServiceEnvironmentId)
++
++		d.Set("maximum_number_of_workers", int(pointer.From(props.MaximumNumberOfWorkers)))
++		d.Set("maximum_elastic_worker_count", int(pointer.From(props.MaximumElasticWorkerCount)))
++		d.Set("per_site_scaling", props.PerSiteScaling)
++		d.Set("reserved", props.Reserved)
++		d.Set("is_xenon", props.IsXenon)
++		d.Set("zone_redundant", props.ZoneRedundant)
++	}
++
++	if err := d.Set("sku", flattenAppServicePlanSku(model.Sku)); err != nil {
++		return fmt.Errorf("setting `sku`: %+v", err)
++	}
++
++	return tags.FlattenAndSet(d, model.Tags)
++}
++
++func resourceAppServicePlanDelete(d *pluginsdk.ResourceData, meta interface{}) error {
++	client := meta.(*clients.Client).AppService.ServicePlanClient
++	ctx, cancel := timeouts.ForDelete(meta.(*clients.Client).StopContext, d)
++	defer cancel()
++
++	id, err := commonids.ParseAppServicePlanID(d.Id())
++	if err != nil {
++		return err
++	}
++
++	if resp, err := client.Delete(ctx, *id); err != nil {
++		if !response.WasNotFound(resp.HttpResponse) {
++			return fmt.Errorf("deleting %s: %+v", id, err)
++		}
++	}
++
++	return nil
++}
++
++func expandAppServicePlanSku(d *pluginsdk.ResourceData) *appserviceplans.SkuDescription {
++	configs := d.Get("sku").([]interface{})
++	config := configs[0].(map[string]interface{})
++
++	tier := config["tier"].(string)
++	size := config["size"].(string)
++
++	sku := appserviceplans.SkuDescription{
++		Name: pointer.To(size),
++		Tier: pointer.To(tier),
++		Size: pointer.To(size),
++	}
++
++	if v, ok := config["capacity"]; ok {
++		sku.Capacity = pointer.To(int64(v.(int)))
++	}
++
++	return &sku
++}
++
++func flattenAppServicePlanSku(input *appserviceplans.SkuDescription) []interface{} {
++	outputs := make([]interface{}, 0)
++	if input == nil {
++		return outputs
++	}
++
++	output := make(map[string]interface{}, 3)
++
++	if input.Tier != nil {
++		output["tier"] = *input.Tier
++	}
++
++	if input.Size != nil {
++		output["size"] = *input.Size
++	}
++
++	if input.Capacity != nil {
++		output["capacity"] = int(*input.Capacity)
++	}
++
++	outputs = append(outputs, output)
++
++	return outputs
++}
+diff --git a/internal/services/web/migration/app_service_plan.go b/internal/services/web/migration/app_service_plan.go
+new file mode 100644
+index 000000000000..4175cf974e06
+--- /dev/null
++++ b/internal/services/web/migration/app_service_plan.go
+@@ -0,0 +1,128 @@
++// Copyright IBM Corp. 2014, 2025
++// SPDX-License-Identifier: MPL-2.0
++
++package migration
++
++import (
++	"context"
++
++	"github.com/hashicorp/go-azure-helpers/resourcemanager/commonids"
++	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
++	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
++)
++
++type AppServicePlanV0toV1 struct{}
++
++var _ pluginsdk.StateUpgrade = AppServicePlanV0toV1{}
++
++func (a AppServicePlanV0toV1) Schema() map[string]*pluginsdk.Schema {
++	return map[string]*pluginsdk.Schema{
++		"name": {
++			Type:     pluginsdk.TypeString,
++			Required: true,
++			ForceNew: true,
++		},
++
++		"resource_group_name": {
++			Type:     schema.TypeString,
++			Required: true,
++			ForceNew: true,
++		},
++
++		"location": {
++			Type:     schema.TypeString,
++			Required: true,
++			ForceNew: true,
++		},
++
++		"kind": {
++			Type:     pluginsdk.TypeString,
++			Optional: true,
++			Default:  "Windows",
++			ForceNew: true,
++		},
++
++		"sku": {
++			Type:     pluginsdk.TypeList,
++			Required: true,
++			MaxItems: 1,
++			Elem: &pluginsdk.Resource{
++				Schema: map[string]*pluginsdk.Schema{
++					"tier": {
++						Type:     pluginsdk.TypeString,
++						Required: true,
++					},
++					"size": {
++						Type:     pluginsdk.TypeString,
++						Required: true,
++					},
++					"capacity": {
++						Type:     pluginsdk.TypeInt,
++						Optional: true,
++						Computed: true,
++					},
++				},
++			},
++		},
++
++		// / AppServicePlanProperties
++		"app_service_environment_id": {
++			Type:     pluginsdk.TypeString,
++			Optional: true,
++			ForceNew: true,
++		},
++
++		"per_site_scaling": {
++			Type:     pluginsdk.TypeBool,
++			Optional: true,
++		},
++
++		"reserved": {
++			Type:     pluginsdk.TypeBool,
++			Optional: true,
++		},
++
++		"maximum_elastic_worker_count": {
++			Type:     pluginsdk.TypeInt,
++			Optional: true,
++			Computed: true,
++		},
++
++		"maximum_number_of_workers": {
++			Type:     pluginsdk.TypeInt,
++			Computed: true,
++		},
++
++		"is_xenon": {
++			Type:     pluginsdk.TypeBool,
++			Optional: true,
++		},
++
++		"zone_redundant": {
++			Type:     pluginsdk.TypeBool,
++			ForceNew: true,
++			Optional: true,
++		},
++
++		"tags": {
++			Type:     pluginsdk.TypeMap,
++			Optional: true,
++			Elem: &pluginsdk.Schema{
++				Type: pluginsdk.TypeString,
++			},
++		},
++	}
++}
++
++func (a AppServicePlanV0toV1) UpgradeFunc() pluginsdk.StateUpgraderFunc {
++	return func(ctx context.Context, rawState map[string]interface{}, meta interface{}) (map[string]interface{}, error) {
++		oldId := rawState["id"].(string)
++		parsedId, err := commonids.ParseAppServicePlanIDInsensitively(oldId)
++		if err != nil {
++			return nil, err
++		}
++		newId := parsedId.ID()
++		rawState["id"] = newId
++		return rawState, nil
++	}
++}
+diff --git a/internal/services/web/registration.go b/internal/services/web/registration.go
+index 693ddceef9a4..82b273a8a0c4 100644
+--- a/internal/services/web/registration.go
++++ b/internal/services/web/registration.go
+@@ -47,6 +47,7 @@ func (r Registration) SupportedResources() map[string]*pluginsdk.Resource {
+ 		"azurerm_app_service_certificate_order":                     resourceAppServiceCertificateOrder(),
+ 		"azurerm_app_service_custom_hostname_binding":               resourceAppServiceCustomHostnameBinding(),
+ 		"azurerm_app_service_managed_certificate":                   resourceAppServiceManagedCertificate(),
++		"azurerm_app_service_plan":                                  resourceAppServicePlan(),
+ 		"azurerm_app_service_public_certificate":                    resourceAppServicePublicCertificate(),
+ 		"azurerm_app_service_slot_custom_hostname_binding":          resourceAppServiceSlotCustomHostnameBinding(),
+ 		"azurerm_app_service_slot_virtual_network_swift_connection": resourceAppServiceSlotVirtualNetworkSwiftConnection(),
+diff --git a/internal/services/web/validate/app_service_plan_name.go b/internal/services/web/validate/app_service_plan_name.go
+new file mode 100644
+index 000000000000..45da214fbac4
+--- /dev/null
++++ b/internal/services/web/validate/app_service_plan_name.go
+@@ -0,0 +1,19 @@
++// Copyright IBM Corp. 2014, 2025
++// SPDX-License-Identifier: MPL-2.0
++
++package validate
++
++import (
++	"fmt"
++	"regexp"
++)
++
++func AppServicePlanName(v interface{}, k string) (warnings []string, errors []error) {
++	value := v.(string)
++
++	if matched := regexp.MustCompile(`^[0-9a-zA-Z-_]{1,60}$`).Match([]byte(value)); !matched {
++		errors = append(errors, fmt.Errorf("%q may only contain alphanumeric characters, dashes and underscores up to 60 characters in length", k))
++	}
++
++	return warnings, errors
++}
+diff --git a/website/docs/r/app_service_plan.html.markdown b/website/docs/r/app_service_plan.html.markdown
+new file mode 100644
+index 000000000000..2e2861ff6cc1
+--- /dev/null
++++ b/website/docs/r/app_service_plan.html.markdown
+@@ -0,0 +1,166 @@
++---
++subcategory: "App Service (Web Apps)"
++layout: "azurerm"
++page_title: "Azure Resource Manager: azurerm_app_service_plan"
++description: |-
++  Manages an App Service Plan component.
++---
++
++# azurerm_app_service_plan
++
++Manages an App Service Plan component.
++
++!> **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use [`azurerm_service_plan`](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/service_plan) resource instead.
++
++## Example Usage (Dedicated)
++
++```hcl
++resource "azurerm_resource_group" "example" {
++  name     = "api-rg-pro"
++  location = "West Europe"
++}
++
++resource "azurerm_app_service_plan" "example" {
++  name                = "api-appserviceplan-pro"
++  location            = azurerm_resource_group.example.location
++  resource_group_name = azurerm_resource_group.example.name
++
++  sku {
++    tier = "Standard"
++    size = "S1"
++  }
++}
++```
++
++## Example Usage (Shared / Consumption Plan)
++
++```hcl
++resource "azurerm_resource_group" "example" {
++  name     = "api-rg-pro"
++  location = "West Europe"
++}
++
++resource "azurerm_app_service_plan" "example" {
++  name                = "api-appserviceplan-pro"
++  location            = azurerm_resource_group.example.location
++  resource_group_name = azurerm_resource_group.example.name
++  kind                = "FunctionApp"
++
++  sku {
++    tier = "Dynamic"
++    size = "Y1"
++  }
++}
++```
++
++## Example Usage (Linux)
++
++```hcl
++resource "azurerm_resource_group" "example" {
++  name     = "api-rg-pro"
++  location = "West Europe"
++}
++
++resource "azurerm_app_service_plan" "example" {
++  name                = "api-appserviceplan-pro"
++  location            = azurerm_resource_group.example.location
++  resource_group_name = azurerm_resource_group.example.name
++  kind                = "Linux"
++  reserved            = true
++
++  sku {
++    tier = "Standard"
++    size = "S1"
++  }
++}
++```
++
++## Example Usage (Windows Container)
++
++```hcl
++resource "azurerm_resource_group" "example" {
++  name     = "api-rg-pro"
++  location = "West Europe"
++}
++
++resource "azurerm_app_service_plan" "example" {
++  name                = "api-appserviceplan-pro"
++  location            = azurerm_resource_group.example.location
++  resource_group_name = azurerm_resource_group.example.name
++  kind                = "xenon"
++  is_xenon            = true
++
++  sku {
++    tier = "PremiumContainer"
++    size = "PC2"
++  }
++}
++```
++
++## Arguments Reference
++
++The following arguments are supported:
++
++* `name` - (Required) Specifies the name of the App Service Plan component. Changing this forces a new resource to be created.
++
++* `resource_group_name` - (Required) The name of the resource group in which to create the App Service Plan component. Changing this forces a new resource to be created.
++
++* `location` - (Required) Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
++
++* `kind` - (Optional) The kind of the App Service Plan to create. Possible values are `Windows` (also available as `App`), `Linux`, `elastic` (for Premium Consumption), `xenon` and `FunctionApp` (for a Consumption Plan). Defaults to `Windows`. Changing this forces a new resource to be created.
++
++~> **NOTE:** When creating a `Linux` App Service Plan, the `reserved` field must be set to `true`, and when creating a `Windows`/`app` App Service Plan the `reserved` field must be set to `false`.
++
++* `maximum_elastic_worker_count` - (Optional) The maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan.
++
++* `sku` - (Required) A `sku` block as documented below.
++
++* `app_service_environment_id` - (Optional) The ID of the App Service Environment where the App Service Plan should be located. Changing forces a new resource to be created.
++
++~> **NOTE:** Attaching to an App Service Environment requires the App Service Plan use a `Premium` SKU (when using an ASEv1) and the `Isolated` SKU (for an ASEv2).
++
++* `reserved` - (Optional) Is this App Service Plan `Reserved`.
++
++* `per_site_scaling` - (Optional) Can Apps assigned to this App Service Plan be scaled independently? If set to `false` apps assigned to this plan will scale to all instances of the plan.
++
++* `is_xenon` - (Optional) Whether to create a xenon App Service Plan.
++
++* `zone_redundant` - (Optional) Specifies if the App Service Plan should be Zone Redundant. Changing this forces a new resource to be created.
++
++~> **NOTE:** Requires either `PremiumV2` or `PremiumV3` SKU and that at least 3 instances. For more information, please see the [App Service Team Blog](https://azure.github.io/AppService/2021/08/25/App-service-support-for-availability-zones.html).
++
++* `tags` - (Optional) A mapping of tags to assign to the resource.
++
++---
++
++The `sku` block supports the following:
++
++* `tier` - (Required) Specifies the plan's pricing tier.
++
++* `size` - (Required) Specifies the plan's instance size.
++
++* `capacity` - (Optional) Specifies the number of workers associated with this App Service Plan.
++
++## Attributes Reference
++
++In addition to the Arguments listed above - the following Attributes are exported:
++
++* `id` - The ID of the App Service Plan component.
++* `maximum_number_of_workers` - The maximum number of workers supported with the App Service Plan's sku.
++
++## Timeouts
++
++The `timeouts` block allows you to specify [timeouts](https://developer.hashicorp.com/terraform/language/resources/configure#define-operation-timeouts) for certain actions:
++
++* `create` - (Defaults to 60 minutes) Used when creating the App Service Plan.
++* `update` - (Defaults to 60 minutes) Used when updating the App Service Plan.
++* `read` - (Defaults to 5 minutes) Used when retrieving the App Service Plan.
++* `delete` - (Defaults to 60 minutes) Used when deleting the App Service Plan.
++
++## Import
++
++App Service Plan instances can be imported using the `resource id`, e.g.
++
++```shell
++terraform import azurerm_app_service_plan.instance1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Web/serverFarms/instance1
++```

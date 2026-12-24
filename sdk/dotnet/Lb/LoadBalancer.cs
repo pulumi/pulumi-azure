@@ -59,7 +59,7 @@ namespace Pulumi.Azure.Lb
     /// &lt;!-- This section is generated, changes will be overwritten --&gt;
     /// This resource uses the following Azure API Providers:
     /// 
-    /// * `Microsoft.Network` - 2023-09-01
+    /// * `Microsoft.Network` - 2025-07-01
     /// 
     /// ## Import
     /// 
@@ -79,7 +79,7 @@ namespace Pulumi.Azure.Lb
         public Output<string?> EdgeZone { get; private set; } = null!;
 
         /// <summary>
-        /// One or more `FrontendIpConfiguration` blocks as documented below.
+        /// One or more `FrontendIpConfiguration` blocks as defined below.
         /// 
         /// &gt; **Note:** Azure Load Balancer does not allow the complete removal of all previously attached frontend configurations. If you have previously applied with one or more `FrontendIpConfiguration` arguments, the removal of them all will result in a replacement  (destroy/create) of the Load Balancer.
         /// </summary>
@@ -111,12 +111,6 @@ namespace Pulumi.Azure.Lb
         public Output<ImmutableArray<string>> PrivateIpAddresses { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of a Public IP Address which is associated with this Load Balancer.
-        /// </summary>
-        [Output("publicIpAddressId")]
-        public Output<string> PublicIpAddressId { get; private set; } = null!;
-
-        /// <summary>
         /// The name of the Resource Group in which to create the Load Balancer. Changing this forces a new resource to be created.
         /// </summary>
         [Output("resourceGroupName")]
@@ -135,12 +129,6 @@ namespace Pulumi.Azure.Lb
         /// </summary>
         [Output("skuTier")]
         public Output<string?> SkuTier { get; private set; } = null!;
-
-        /// <summary>
-        /// The ID of the Subnet which is associated with the IP Configuration.
-        /// </summary>
-        [Output("subnetId")]
-        public Output<string> SubnetId { get; private set; } = null!;
 
         /// <summary>
         /// A mapping of tags to assign to the resource.
@@ -204,7 +192,7 @@ namespace Pulumi.Azure.Lb
         private InputList<Inputs.LoadBalancerFrontendIpConfigurationArgs>? _frontendIpConfigurations;
 
         /// <summary>
-        /// One or more `FrontendIpConfiguration` blocks as documented below.
+        /// One or more `FrontendIpConfiguration` blocks as defined below.
         /// 
         /// &gt; **Note:** Azure Load Balancer does not allow the complete removal of all previously attached frontend configurations. If you have previously applied with one or more `FrontendIpConfiguration` arguments, the removal of them all will result in a replacement  (destroy/create) of the Load Balancer.
         /// </summary>
@@ -227,12 +215,6 @@ namespace Pulumi.Azure.Lb
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The ID of a Public IP Address which is associated with this Load Balancer.
-        /// </summary>
-        [Input("publicIpAddressId")]
-        public Input<string>? PublicIpAddressId { get; set; }
-
-        /// <summary>
         /// The name of the Resource Group in which to create the Load Balancer. Changing this forces a new resource to be created.
         /// </summary>
         [Input("resourceGroupName", required: true)]
@@ -251,12 +233,6 @@ namespace Pulumi.Azure.Lb
         /// </summary>
         [Input("skuTier")]
         public Input<string>? SkuTier { get; set; }
-
-        /// <summary>
-        /// The ID of the Subnet which is associated with the IP Configuration.
-        /// </summary>
-        [Input("subnetId")]
-        public Input<string>? SubnetId { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;
@@ -288,7 +264,7 @@ namespace Pulumi.Azure.Lb
         private InputList<Inputs.LoadBalancerFrontendIpConfigurationGetArgs>? _frontendIpConfigurations;
 
         /// <summary>
-        /// One or more `FrontendIpConfiguration` blocks as documented below.
+        /// One or more `FrontendIpConfiguration` blocks as defined below.
         /// 
         /// &gt; **Note:** Azure Load Balancer does not allow the complete removal of all previously attached frontend configurations. If you have previously applied with one or more `FrontendIpConfiguration` arguments, the removal of them all will result in a replacement  (destroy/create) of the Load Balancer.
         /// </summary>
@@ -329,12 +305,6 @@ namespace Pulumi.Azure.Lb
         }
 
         /// <summary>
-        /// The ID of a Public IP Address which is associated with this Load Balancer.
-        /// </summary>
-        [Input("publicIpAddressId")]
-        public Input<string>? PublicIpAddressId { get; set; }
-
-        /// <summary>
         /// The name of the Resource Group in which to create the Load Balancer. Changing this forces a new resource to be created.
         /// </summary>
         [Input("resourceGroupName")]
@@ -353,12 +323,6 @@ namespace Pulumi.Azure.Lb
         /// </summary>
         [Input("skuTier")]
         public Input<string>? SkuTier { get; set; }
-
-        /// <summary>
-        /// The ID of the Subnet which is associated with the IP Configuration.
-        /// </summary>
-        [Input("subnetId")]
-        public Input<string>? SubnetId { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;

@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,8 +23,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/authorization"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/authorization"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -60,8 +60,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/authorization"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/authorization"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -117,8 +117,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/authorization"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/authorization"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -174,9 +174,9 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/authorization"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/management"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/authorization"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/management"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -238,8 +238,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/authorization"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/authorization"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi-std/sdk/go/std"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
@@ -342,9 +342,9 @@ import (
 type Assignment struct {
 	pulumi.CustomResourceState
 
-	// The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.
+	// The condition that limits the resources that the role can be assigned to.
 	Condition pulumi.StringPtrOutput `pulumi:"condition"`
-	// The version of the condition. Possible values are `1.0` or `2.0`. Changing this forces a new resource to be created.
+	// The version of the condition. Possible values are `1.0` or `2.0`.
 	//
 	// > **Note:** `condition` is required when `conditionVersion` is set.
 	ConditionVersion pulumi.StringOutput `pulumi:"conditionVersion"`
@@ -352,9 +352,11 @@ type Assignment struct {
 	//
 	// > **Note:** This field is only used in cross tenant scenarios.
 	DelegatedManagedIdentityResourceId pulumi.StringPtrOutput `pulumi:"delegatedManagedIdentityResourceId"`
-	// The description for this Role Assignment. Changing this forces a new resource to be created.
+	// The description for this Role Assignment.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+	// The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+	//
+	// > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The ID of the Principal (User, Group or Service Principal) to assign the Role Definition to. Changing this forces a new resource to be created.
 	//
@@ -412,9 +414,9 @@ func GetAssignment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Assignment resources.
 type assignmentState struct {
-	// The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.
+	// The condition that limits the resources that the role can be assigned to.
 	Condition *string `pulumi:"condition"`
-	// The version of the condition. Possible values are `1.0` or `2.0`. Changing this forces a new resource to be created.
+	// The version of the condition. Possible values are `1.0` or `2.0`.
 	//
 	// > **Note:** `condition` is required when `conditionVersion` is set.
 	ConditionVersion *string `pulumi:"conditionVersion"`
@@ -422,9 +424,11 @@ type assignmentState struct {
 	//
 	// > **Note:** This field is only used in cross tenant scenarios.
 	DelegatedManagedIdentityResourceId *string `pulumi:"delegatedManagedIdentityResourceId"`
-	// The description for this Role Assignment. Changing this forces a new resource to be created.
+	// The description for this Role Assignment.
 	Description *string `pulumi:"description"`
-	// A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+	// The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+	//
+	// > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
 	Name *string `pulumi:"name"`
 	// The ID of the Principal (User, Group or Service Principal) to assign the Role Definition to. Changing this forces a new resource to be created.
 	//
@@ -447,9 +451,9 @@ type assignmentState struct {
 }
 
 type AssignmentState struct {
-	// The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.
+	// The condition that limits the resources that the role can be assigned to.
 	Condition pulumi.StringPtrInput
-	// The version of the condition. Possible values are `1.0` or `2.0`. Changing this forces a new resource to be created.
+	// The version of the condition. Possible values are `1.0` or `2.0`.
 	//
 	// > **Note:** `condition` is required when `conditionVersion` is set.
 	ConditionVersion pulumi.StringPtrInput
@@ -457,9 +461,11 @@ type AssignmentState struct {
 	//
 	// > **Note:** This field is only used in cross tenant scenarios.
 	DelegatedManagedIdentityResourceId pulumi.StringPtrInput
-	// The description for this Role Assignment. Changing this forces a new resource to be created.
+	// The description for this Role Assignment.
 	Description pulumi.StringPtrInput
-	// A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+	// The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+	//
+	// > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
 	Name pulumi.StringPtrInput
 	// The ID of the Principal (User, Group or Service Principal) to assign the Role Definition to. Changing this forces a new resource to be created.
 	//
@@ -492,9 +498,9 @@ func AssignmentExists(ctx *pulumi.Context,
 }
 
 type assignmentArgs struct {
-	// The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.
+	// The condition that limits the resources that the role can be assigned to.
 	Condition *string `pulumi:"condition"`
-	// The version of the condition. Possible values are `1.0` or `2.0`. Changing this forces a new resource to be created.
+	// The version of the condition. Possible values are `1.0` or `2.0`.
 	//
 	// > **Note:** `condition` is required when `conditionVersion` is set.
 	ConditionVersion *string `pulumi:"conditionVersion"`
@@ -502,9 +508,11 @@ type assignmentArgs struct {
 	//
 	// > **Note:** This field is only used in cross tenant scenarios.
 	DelegatedManagedIdentityResourceId *string `pulumi:"delegatedManagedIdentityResourceId"`
-	// The description for this Role Assignment. Changing this forces a new resource to be created.
+	// The description for this Role Assignment.
 	Description *string `pulumi:"description"`
-	// A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+	// The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+	//
+	// > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
 	Name *string `pulumi:"name"`
 	// The ID of the Principal (User, Group or Service Principal) to assign the Role Definition to. Changing this forces a new resource to be created.
 	//
@@ -528,9 +536,9 @@ type assignmentArgs struct {
 
 // The set of arguments for constructing a Assignment resource.
 type AssignmentArgs struct {
-	// The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.
+	// The condition that limits the resources that the role can be assigned to.
 	Condition pulumi.StringPtrInput
-	// The version of the condition. Possible values are `1.0` or `2.0`. Changing this forces a new resource to be created.
+	// The version of the condition. Possible values are `1.0` or `2.0`.
 	//
 	// > **Note:** `condition` is required when `conditionVersion` is set.
 	ConditionVersion pulumi.StringPtrInput
@@ -538,9 +546,11 @@ type AssignmentArgs struct {
 	//
 	// > **Note:** This field is only used in cross tenant scenarios.
 	DelegatedManagedIdentityResourceId pulumi.StringPtrInput
-	// The description for this Role Assignment. Changing this forces a new resource to be created.
+	// The description for this Role Assignment.
 	Description pulumi.StringPtrInput
-	// A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+	// The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+	//
+	// > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
 	Name pulumi.StringPtrInput
 	// The ID of the Principal (User, Group or Service Principal) to assign the Role Definition to. Changing this forces a new resource to be created.
 	//
@@ -649,12 +659,12 @@ func (o AssignmentOutput) ToAssignmentOutputWithContext(ctx context.Context) Ass
 	return o
 }
 
-// The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.
+// The condition that limits the resources that the role can be assigned to.
 func (o AssignmentOutput) Condition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Assignment) pulumi.StringPtrOutput { return v.Condition }).(pulumi.StringPtrOutput)
 }
 
-// The version of the condition. Possible values are `1.0` or `2.0`. Changing this forces a new resource to be created.
+// The version of the condition. Possible values are `1.0` or `2.0`.
 //
 // > **Note:** `condition` is required when `conditionVersion` is set.
 func (o AssignmentOutput) ConditionVersion() pulumi.StringOutput {
@@ -668,12 +678,14 @@ func (o AssignmentOutput) DelegatedManagedIdentityResourceId() pulumi.StringPtrO
 	return o.ApplyT(func(v *Assignment) pulumi.StringPtrOutput { return v.DelegatedManagedIdentityResourceId }).(pulumi.StringPtrOutput)
 }
 
-// The description for this Role Assignment. Changing this forces a new resource to be created.
+// The description for this Role Assignment.
 func (o AssignmentOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Assignment) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.
+// The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.
+//
+// > **Note:** When `name` is omitted, a deterministic UUIDv5 is generated from the `scope`, `principalId`, and `roleDefinitionId`, matching the naming behavior used by ARM templates, Bicep, and the Azure CLI.
 func (o AssignmentOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Assignment) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }

@@ -133,7 +133,7 @@ namespace Pulumi.Azure.Network
     /// &lt;!-- This section is generated, changes will be overwritten --&gt;
     /// This resource uses the following Azure API Providers:
     /// 
-    /// * `Microsoft.Network` - 2025-01-01
+    /// * `Microsoft.Network` - 2025-07-01
     /// 
     /// ## Import
     /// 
@@ -156,7 +156,7 @@ namespace Pulumi.Azure.Network
         /// If `True`, BGP (Border Gateway Protocol) will be enabled for this Virtual Network Gateway. Defaults to `False`.
         /// </summary>
         [Output("bgpEnabled")]
-        public Output<bool> BgpEnabled { get; private set; } = null!;
+        public Output<bool?> BgpEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Is BGP Route Translation for NAT enabled? Defaults to `False`.
@@ -165,7 +165,7 @@ namespace Pulumi.Azure.Network
         public Output<bool?> BgpRouteTranslationForNatEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// A `BgpSettings` block which is documented below. In this block the BGP specific settings can be defined.
+        /// A `BgpSettings` block which is defined below. In this block the BGP specific settings can be defined.
         /// </summary>
         [Output("bgpSettings")]
         public Output<Outputs.VirtualNetworkGatewayBgpSettings> BgpSettings { get; private set; } = null!;
@@ -193,10 +193,6 @@ namespace Pulumi.Azure.Network
         /// </summary>
         [Output("edgeZone")]
         public Output<string?> EdgeZone { get; private set; } = null!;
-
-        [Output("enableBgp")]
-        [Obsolete(@"the `EnableBgp` property has been deprecated in favour of the `BgpEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Output<bool> EnableBgp { get; private set; } = null!;
 
         /// <summary>
         /// The Generation of the Virtual Network gateway. Possible values include `Generation1`, `Generation2` or `None`. Changing this forces a new resource to be created.
@@ -303,7 +299,7 @@ namespace Pulumi.Azure.Network
         public Output<bool?> VirtualWanTrafficEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// A `VpnClientConfiguration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+        /// A `VpnClientConfiguration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
         /// </summary>
         [Output("vpnClientConfiguration")]
         public Output<Outputs.VirtualNetworkGatewayVpnClientConfiguration?> VpnClientConfiguration { get; private set; } = null!;
@@ -379,7 +375,7 @@ namespace Pulumi.Azure.Network
         public Input<bool>? BgpRouteTranslationForNatEnabled { get; set; }
 
         /// <summary>
-        /// A `BgpSettings` block which is documented below. In this block the BGP specific settings can be defined.
+        /// A `BgpSettings` block which is defined below. In this block the BGP specific settings can be defined.
         /// </summary>
         [Input("bgpSettings")]
         public Input<Inputs.VirtualNetworkGatewayBgpSettingsArgs>? BgpSettings { get; set; }
@@ -407,10 +403,6 @@ namespace Pulumi.Azure.Network
         /// </summary>
         [Input("edgeZone")]
         public Input<string>? EdgeZone { get; set; }
-
-        [Input("enableBgp")]
-        [Obsolete(@"the `EnableBgp` property has been deprecated in favour of the `BgpEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? EnableBgp { get; set; }
 
         /// <summary>
         /// The Generation of the Virtual Network gateway. Possible values include `Generation1`, `Generation2` or `None`. Changing this forces a new resource to be created.
@@ -535,7 +527,7 @@ namespace Pulumi.Azure.Network
         public Input<bool>? VirtualWanTrafficEnabled { get; set; }
 
         /// <summary>
-        /// A `VpnClientConfiguration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+        /// A `VpnClientConfiguration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
         /// </summary>
         [Input("vpnClientConfiguration")]
         public Input<Inputs.VirtualNetworkGatewayVpnClientConfigurationArgs>? VpnClientConfiguration { get; set; }
@@ -573,7 +565,7 @@ namespace Pulumi.Azure.Network
         public Input<bool>? BgpRouteTranslationForNatEnabled { get; set; }
 
         /// <summary>
-        /// A `BgpSettings` block which is documented below. In this block the BGP specific settings can be defined.
+        /// A `BgpSettings` block which is defined below. In this block the BGP specific settings can be defined.
         /// </summary>
         [Input("bgpSettings")]
         public Input<Inputs.VirtualNetworkGatewayBgpSettingsGetArgs>? BgpSettings { get; set; }
@@ -601,10 +593,6 @@ namespace Pulumi.Azure.Network
         /// </summary>
         [Input("edgeZone")]
         public Input<string>? EdgeZone { get; set; }
-
-        [Input("enableBgp")]
-        [Obsolete(@"the `EnableBgp` property has been deprecated in favour of the `BgpEnabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? EnableBgp { get; set; }
 
         /// <summary>
         /// The Generation of the Virtual Network gateway. Possible values include `Generation1`, `Generation2` or `None`. Changing this forces a new resource to be created.
@@ -729,7 +717,7 @@ namespace Pulumi.Azure.Network
         public Input<bool>? VirtualWanTrafficEnabled { get; set; }
 
         /// <summary>
-        /// A `VpnClientConfiguration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+        /// A `VpnClientConfiguration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
         /// </summary>
         [Input("vpnClientConfiguration")]
         public Input<Inputs.VirtualNetworkGatewayVpnClientConfigurationGetArgs>? VpnClientConfiguration { get; set; }

@@ -9,9 +9,9 @@ import * as utilities from "../utilities";
 /**
  * Manages an App Service (within an App Service Plan).
  *
- * > **NOTE:** This resource has been deprecated and will be removed in version 6.0 of the provider. Please use `azure.appservice.LinuxWebApp` and `azure.appservice.WindowsWebApp` resources instead.
+ * > **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use `azure.appservice.LinuxWebApp` and `azure.appservice.WindowsWebApp` resources instead.
  *
- * > **Note:** When using Slots - the `appSettings`, `connectionString` and `siteConfig` blocks on the `azure.appservice.AppService` resource will be overwritten when promoting a Slot using the `azure.appservice.ActiveSlot` resource.
+ * > **Note:** When using Slots - the `appSettings`, `connectionString` and `siteConfig` blocks on the `azure.appservice.AppService` resource will be overwritten when promoting a Slot using the `azurermAppServiceActiveSlot` resource.
  *
  * ## Example Usage
  *
@@ -61,6 +61,8 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import azure:appservice/appService:AppService instance1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Web/sites/instance1
  * ```
+ *
+ * @deprecated azure.appservice.AppService has been deprecated in favor of azure.appservice.LinuxWebApp and azure.appservice.WindowsWebApp and will be removed in a future major version of the provider.
  */
 export class AppService extends pulumi.CustomResource {
     /**
@@ -73,6 +75,7 @@ export class AppService extends pulumi.CustomResource {
      * @param opts Optional settings to control the behavior of the CustomResource.
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: AppServiceState, opts?: pulumi.CustomResourceOptions): AppService {
+        pulumi.log.warn("AppService is deprecated: azure.appservice.AppService has been deprecated in favor of azure.appservice.LinuxWebApp and azure.appservice.WindowsWebApp and will be removed in a future major version of the provider.")
         return new AppService(name, <any>state, { ...opts, id: id });
     }
 
@@ -217,8 +220,11 @@ export class AppService extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
+    /** @deprecated azure.appservice.AppService has been deprecated in favor of azure.appservice.LinuxWebApp and azure.appservice.WindowsWebApp and will be removed in a future major version of the provider. */
     constructor(name: string, args: AppServiceArgs, opts?: pulumi.CustomResourceOptions)
+    /** @deprecated azure.appservice.AppService has been deprecated in favor of azure.appservice.LinuxWebApp and azure.appservice.WindowsWebApp and will be removed in a future major version of the provider. */
     constructor(name: string, argsOrState?: AppServiceArgs | AppServiceState, opts?: pulumi.CustomResourceOptions) {
+        pulumi.log.warn("AppService is deprecated: azure.appservice.AppService has been deprecated in favor of azure.appservice.LinuxWebApp and azure.appservice.WindowsWebApp and will be removed in a future major version of the provider.")
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {

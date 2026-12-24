@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -1063,7 +1063,7 @@ type AutomaticClusterServiceMeshCertificateAuthority struct {
 	CertificateObjectName string `pulumi:"certificateObjectName"`
 	// The intermediate certificate private key object name in Azure Key Vault.
 	//
-	// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+	// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
 	KeyObjectName string `pulumi:"keyObjectName"`
 	// The resource ID of the Key Vault.
 	KeyVaultId string `pulumi:"keyVaultId"`
@@ -1089,7 +1089,7 @@ type AutomaticClusterServiceMeshCertificateAuthorityArgs struct {
 	CertificateObjectName pulumi.StringInput `pulumi:"certificateObjectName"`
 	// The intermediate certificate private key object name in Azure Key Vault.
 	//
-	// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+	// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
 	KeyObjectName pulumi.StringInput `pulumi:"keyObjectName"`
 	// The resource ID of the Key Vault.
 	KeyVaultId pulumi.StringInput `pulumi:"keyVaultId"`
@@ -1186,7 +1186,7 @@ func (o AutomaticClusterServiceMeshCertificateAuthorityOutput) CertificateObject
 
 // The intermediate certificate private key object name in Azure Key Vault.
 //
-// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
 func (o AutomaticClusterServiceMeshCertificateAuthorityOutput) KeyObjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v AutomaticClusterServiceMeshCertificateAuthority) string { return v.KeyObjectName }).(pulumi.StringOutput)
 }
@@ -1247,7 +1247,7 @@ func (o AutomaticClusterServiceMeshCertificateAuthorityPtrOutput) CertificateObj
 
 // The intermediate certificate private key object name in Azure Key Vault.
 //
-// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
 func (o AutomaticClusterServiceMeshCertificateAuthorityPtrOutput) KeyObjectName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AutomaticClusterServiceMeshCertificateAuthority) *string {
 		if v == nil {
@@ -7431,7 +7431,7 @@ type KubernetesClusterAciConnectorLinux struct {
 	// package main
 	//
 	// import (
-	// 	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/network"
+	// 	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/network"
 	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	// )
 	//
@@ -7484,7 +7484,7 @@ type KubernetesClusterAciConnectorLinuxArgs struct {
 	// package main
 	//
 	// import (
-	// 	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/network"
+	// 	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/network"
 	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	// )
 	//
@@ -7608,7 +7608,7 @@ func (o KubernetesClusterAciConnectorLinuxOutput) ConnectorIdentities() Kubernet
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/network"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/network"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -7685,7 +7685,7 @@ func (o KubernetesClusterAciConnectorLinuxPtrOutput) ConnectorIdentities() Kuber
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/network"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/network"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -9036,7 +9036,7 @@ type KubernetesClusterDefaultNodePool struct {
 	NodeCount *int   `pulumi:"nodeCount"`
 	// A map of Kubernetes labels which should be applied to nodes in the Default Node Pool.
 	NodeLabels map[string]string `pulumi:"nodeLabels"`
-	// A `nodeNetworkProfile` block as documented below.
+	// A `nodeNetworkProfile` block as defined below.
 	NodeNetworkProfile *KubernetesClusterDefaultNodePoolNodeNetworkProfile `pulumi:"nodeNetworkProfile"`
 	// Should nodes in this Node Pool have a Public IP Address? `temporaryNameForRotation` must be specified when changing this property.
 	NodePublicIpEnabled *bool `pulumi:"nodePublicIpEnabled"`
@@ -9044,7 +9044,7 @@ type KubernetesClusterDefaultNodePool struct {
 	NodePublicIpPrefixId *string `pulumi:"nodePublicIpPrefixId"`
 	// Enabling this option will taint default node pool with `CriticalAddonsOnly=true:NoSchedule` taint. `temporaryNameForRotation` must be specified when changing this property.
 	OnlyCriticalAddonsEnabled *bool `pulumi:"onlyCriticalAddonsEnabled"`
-	// Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/en-us/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
+	// Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
 	//
 	// > **Note:** This version must be supported by the Kubernetes Cluster - as such the version of Kubernetes used on the Cluster/Control Plane may need to be upgraded first.
 	OrchestratorVersion *string `pulumi:"orchestratorVersion"`
@@ -9052,7 +9052,7 @@ type KubernetesClusterDefaultNodePool struct {
 	OsDiskSizeGb *int `pulumi:"osDiskSizeGb"`
 	// The type of disk which should be used for the Operating System. Possible values are `Ephemeral` and `Managed`. Defaults to `Managed`. `temporaryNameForRotation` must be specified when attempting a change.
 	OsDiskType *string `pulumi:"osDiskType"`
-	// Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019` and `Windows2022`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
+	// Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019`, `Windows2022` and `Windows2025`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
 	//
 	// > **Note:** `Windows2019` is deprecated and not supported for Kubernetes version ≥1.33.
 	OsSku *string `pulumi:"osSku"`
@@ -9062,6 +9062,10 @@ type KubernetesClusterDefaultNodePool struct {
 	ProximityPlacementGroupId *string `pulumi:"proximityPlacementGroupId"`
 	// Specifies the autoscaling behaviour of the Kubernetes Cluster. Allowed values are `Delete` and `Deallocate`. Defaults to `Delete`.
 	ScaleDownMode *string `pulumi:"scaleDownMode"`
+	// A `security` block as documented below.
+	//
+	// > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
+	Security *KubernetesClusterDefaultNodePoolSecurity `pulumi:"security"`
 	// The ID of the Snapshot which should be used to create this default Node Pool. `temporaryNameForRotation` must be specified when changing this property.
 	SnapshotId *string `pulumi:"snapshotId"`
 	// A mapping of tags to assign to the Node Pool.
@@ -9072,11 +9076,11 @@ type KubernetesClusterDefaultNodePool struct {
 	TemporaryNameForRotation *string `pulumi:"temporaryNameForRotation"`
 	// The type of Node Pool which should be created. Possible values are `VirtualMachineScaleSets`. Defaults to `VirtualMachineScaleSets`. Changing this forces a new resource to be created.
 	//
-	// > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools#limitations).
+	// > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/azure/aks/use-multiple-node-pools#limitations).
 	Type *string `pulumi:"type"`
 	// Used to specify whether the UltraSSD is enabled in the Default Node Pool. Defaults to `false`. See [the documentation](https://docs.microsoft.com/azure/aks/use-ultra-disks) for more information. `temporaryNameForRotation` must be specified when attempting a change.
 	UltraSsdEnabled *bool `pulumi:"ultraSsdEnabled"`
-	// A `upgradeSettings` block as documented below.
+	// A `upgradeSettings` block as defined below.
 	UpgradeSettings *KubernetesClusterDefaultNodePoolUpgradeSettings `pulumi:"upgradeSettings"`
 	// The size of the Virtual Machine, such as `Standard_DS2_v2`. `temporaryNameForRotation` must be specified when attempting a resize.
 	VmSize *string `pulumi:"vmSize"`
@@ -9141,7 +9145,7 @@ type KubernetesClusterDefaultNodePoolArgs struct {
 	NodeCount pulumi.IntPtrInput `pulumi:"nodeCount"`
 	// A map of Kubernetes labels which should be applied to nodes in the Default Node Pool.
 	NodeLabels pulumi.StringMapInput `pulumi:"nodeLabels"`
-	// A `nodeNetworkProfile` block as documented below.
+	// A `nodeNetworkProfile` block as defined below.
 	NodeNetworkProfile KubernetesClusterDefaultNodePoolNodeNetworkProfilePtrInput `pulumi:"nodeNetworkProfile"`
 	// Should nodes in this Node Pool have a Public IP Address? `temporaryNameForRotation` must be specified when changing this property.
 	NodePublicIpEnabled pulumi.BoolPtrInput `pulumi:"nodePublicIpEnabled"`
@@ -9149,7 +9153,7 @@ type KubernetesClusterDefaultNodePoolArgs struct {
 	NodePublicIpPrefixId pulumi.StringPtrInput `pulumi:"nodePublicIpPrefixId"`
 	// Enabling this option will taint default node pool with `CriticalAddonsOnly=true:NoSchedule` taint. `temporaryNameForRotation` must be specified when changing this property.
 	OnlyCriticalAddonsEnabled pulumi.BoolPtrInput `pulumi:"onlyCriticalAddonsEnabled"`
-	// Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/en-us/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
+	// Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
 	//
 	// > **Note:** This version must be supported by the Kubernetes Cluster - as such the version of Kubernetes used on the Cluster/Control Plane may need to be upgraded first.
 	OrchestratorVersion pulumi.StringPtrInput `pulumi:"orchestratorVersion"`
@@ -9157,7 +9161,7 @@ type KubernetesClusterDefaultNodePoolArgs struct {
 	OsDiskSizeGb pulumi.IntPtrInput `pulumi:"osDiskSizeGb"`
 	// The type of disk which should be used for the Operating System. Possible values are `Ephemeral` and `Managed`. Defaults to `Managed`. `temporaryNameForRotation` must be specified when attempting a change.
 	OsDiskType pulumi.StringPtrInput `pulumi:"osDiskType"`
-	// Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019` and `Windows2022`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
+	// Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019`, `Windows2022` and `Windows2025`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
 	//
 	// > **Note:** `Windows2019` is deprecated and not supported for Kubernetes version ≥1.33.
 	OsSku pulumi.StringPtrInput `pulumi:"osSku"`
@@ -9167,6 +9171,10 @@ type KubernetesClusterDefaultNodePoolArgs struct {
 	ProximityPlacementGroupId pulumi.StringPtrInput `pulumi:"proximityPlacementGroupId"`
 	// Specifies the autoscaling behaviour of the Kubernetes Cluster. Allowed values are `Delete` and `Deallocate`. Defaults to `Delete`.
 	ScaleDownMode pulumi.StringPtrInput `pulumi:"scaleDownMode"`
+	// A `security` block as documented below.
+	//
+	// > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
+	Security KubernetesClusterDefaultNodePoolSecurityPtrInput `pulumi:"security"`
 	// The ID of the Snapshot which should be used to create this default Node Pool. `temporaryNameForRotation` must be specified when changing this property.
 	SnapshotId pulumi.StringPtrInput `pulumi:"snapshotId"`
 	// A mapping of tags to assign to the Node Pool.
@@ -9177,11 +9185,11 @@ type KubernetesClusterDefaultNodePoolArgs struct {
 	TemporaryNameForRotation pulumi.StringPtrInput `pulumi:"temporaryNameForRotation"`
 	// The type of Node Pool which should be created. Possible values are `VirtualMachineScaleSets`. Defaults to `VirtualMachineScaleSets`. Changing this forces a new resource to be created.
 	//
-	// > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools#limitations).
+	// > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/azure/aks/use-multiple-node-pools#limitations).
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// Used to specify whether the UltraSSD is enabled in the Default Node Pool. Defaults to `false`. See [the documentation](https://docs.microsoft.com/azure/aks/use-ultra-disks) for more information. `temporaryNameForRotation` must be specified when attempting a change.
 	UltraSsdEnabled pulumi.BoolPtrInput `pulumi:"ultraSsdEnabled"`
-	// A `upgradeSettings` block as documented below.
+	// A `upgradeSettings` block as defined below.
 	UpgradeSettings KubernetesClusterDefaultNodePoolUpgradeSettingsPtrInput `pulumi:"upgradeSettings"`
 	// The size of the Virtual Machine, such as `Standard_DS2_v2`. `temporaryNameForRotation` must be specified when attempting a resize.
 	VmSize pulumi.StringPtrInput `pulumi:"vmSize"`
@@ -9363,7 +9371,7 @@ func (o KubernetesClusterDefaultNodePoolOutput) NodeLabels() pulumi.StringMapOut
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePool) map[string]string { return v.NodeLabels }).(pulumi.StringMapOutput)
 }
 
-// A `nodeNetworkProfile` block as documented below.
+// A `nodeNetworkProfile` block as defined below.
 func (o KubernetesClusterDefaultNodePoolOutput) NodeNetworkProfile() KubernetesClusterDefaultNodePoolNodeNetworkProfilePtrOutput {
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePool) *KubernetesClusterDefaultNodePoolNodeNetworkProfile {
 		return v.NodeNetworkProfile
@@ -9385,7 +9393,7 @@ func (o KubernetesClusterDefaultNodePoolOutput) OnlyCriticalAddonsEnabled() pulu
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePool) *bool { return v.OnlyCriticalAddonsEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/en-us/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
+// Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
 //
 // > **Note:** This version must be supported by the Kubernetes Cluster - as such the version of Kubernetes used on the Cluster/Control Plane may need to be upgraded first.
 func (o KubernetesClusterDefaultNodePoolOutput) OrchestratorVersion() pulumi.StringPtrOutput {
@@ -9402,7 +9410,7 @@ func (o KubernetesClusterDefaultNodePoolOutput) OsDiskType() pulumi.StringPtrOut
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePool) *string { return v.OsDiskType }).(pulumi.StringPtrOutput)
 }
 
-// Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019` and `Windows2022`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
+// Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019`, `Windows2022` and `Windows2025`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
 //
 // > **Note:** `Windows2019` is deprecated and not supported for Kubernetes version ≥1.33.
 func (o KubernetesClusterDefaultNodePoolOutput) OsSku() pulumi.StringPtrOutput {
@@ -9424,6 +9432,13 @@ func (o KubernetesClusterDefaultNodePoolOutput) ScaleDownMode() pulumi.StringPtr
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePool) *string { return v.ScaleDownMode }).(pulumi.StringPtrOutput)
 }
 
+// A `security` block as documented below.
+//
+// > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
+func (o KubernetesClusterDefaultNodePoolOutput) Security() KubernetesClusterDefaultNodePoolSecurityPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterDefaultNodePool) *KubernetesClusterDefaultNodePoolSecurity { return v.Security }).(KubernetesClusterDefaultNodePoolSecurityPtrOutput)
+}
+
 // The ID of the Snapshot which should be used to create this default Node Pool. `temporaryNameForRotation` must be specified when changing this property.
 func (o KubernetesClusterDefaultNodePoolOutput) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePool) *string { return v.SnapshotId }).(pulumi.StringPtrOutput)
@@ -9443,7 +9458,7 @@ func (o KubernetesClusterDefaultNodePoolOutput) TemporaryNameForRotation() pulum
 
 // The type of Node Pool which should be created. Possible values are `VirtualMachineScaleSets`. Defaults to `VirtualMachineScaleSets`. Changing this forces a new resource to be created.
 //
-// > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools#limitations).
+// > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/azure/aks/use-multiple-node-pools#limitations).
 func (o KubernetesClusterDefaultNodePoolOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePool) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -9453,7 +9468,7 @@ func (o KubernetesClusterDefaultNodePoolOutput) UltraSsdEnabled() pulumi.BoolPtr
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePool) *bool { return v.UltraSsdEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// A `upgradeSettings` block as documented below.
+// A `upgradeSettings` block as defined below.
 func (o KubernetesClusterDefaultNodePoolOutput) UpgradeSettings() KubernetesClusterDefaultNodePoolUpgradeSettingsPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePool) *KubernetesClusterDefaultNodePoolUpgradeSettings {
 		return v.UpgradeSettings
@@ -9673,7 +9688,7 @@ func (o KubernetesClusterDefaultNodePoolPtrOutput) NodeLabels() pulumi.StringMap
 	}).(pulumi.StringMapOutput)
 }
 
-// A `nodeNetworkProfile` block as documented below.
+// A `nodeNetworkProfile` block as defined below.
 func (o KubernetesClusterDefaultNodePoolPtrOutput) NodeNetworkProfile() KubernetesClusterDefaultNodePoolNodeNetworkProfilePtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterDefaultNodePool) *KubernetesClusterDefaultNodePoolNodeNetworkProfile {
 		if v == nil {
@@ -9713,7 +9728,7 @@ func (o KubernetesClusterDefaultNodePoolPtrOutput) OnlyCriticalAddonsEnabled() p
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/en-us/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
+// Version of Kubernetes used for the Agents. If not specified, the default node pool will be created with the version specified by `kubernetesVersion`. If both are unspecified, the latest recommended version will be used at provisioning time (but won't auto-upgrade). AKS does not require an exact patch version to be specified, minor version aliases such as `1.22` are also supported. - The minor version's latest GA patch is automatically chosen in that case. More details can be found in [the documentation](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions?tabs=azure-cli#alias-minor-version).
 //
 // > **Note:** This version must be supported by the Kubernetes Cluster - as such the version of Kubernetes used on the Cluster/Control Plane may need to be upgraded first.
 func (o KubernetesClusterDefaultNodePoolPtrOutput) OrchestratorVersion() pulumi.StringPtrOutput {
@@ -9745,7 +9760,7 @@ func (o KubernetesClusterDefaultNodePoolPtrOutput) OsDiskType() pulumi.StringPtr
 	}).(pulumi.StringPtrOutput)
 }
 
-// Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019` and `Windows2022`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
+// Specifies the OS SKU used by the agent pool. Possible values are `AzureLinux`, `AzureLinux3`, `Ubuntu`, `Ubuntu2204`, `Ubuntu2404`, `Windows2019`, `Windows2022` and `Windows2025`. If not specified, the default is `Ubuntu` when os_type=Linux or `Windows2019` if os_type=Windows (`Windows2022` Kubernetes ≥1.33). Changing between `AzureLinux` and `Ubuntu` does not replace the resource; otherwise `temporaryNameForRotation` must be specified when attempting a change.
 //
 // > **Note:** `Windows2019` is deprecated and not supported for Kubernetes version ≥1.33.
 func (o KubernetesClusterDefaultNodePoolPtrOutput) OsSku() pulumi.StringPtrOutput {
@@ -9787,6 +9802,18 @@ func (o KubernetesClusterDefaultNodePoolPtrOutput) ScaleDownMode() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
+// A `security` block as documented below.
+//
+// > **Note:** Changing either flag in `security` reimages the nodes in this pool and can disrupt workloads.
+func (o KubernetesClusterDefaultNodePoolPtrOutput) Security() KubernetesClusterDefaultNodePoolSecurityPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterDefaultNodePool) *KubernetesClusterDefaultNodePoolSecurity {
+		if v == nil {
+			return nil
+		}
+		return v.Security
+	}).(KubernetesClusterDefaultNodePoolSecurityPtrOutput)
+}
+
 // The ID of the Snapshot which should be used to create this default Node Pool. `temporaryNameForRotation` must be specified when changing this property.
 func (o KubernetesClusterDefaultNodePoolPtrOutput) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterDefaultNodePool) *string {
@@ -9821,7 +9848,7 @@ func (o KubernetesClusterDefaultNodePoolPtrOutput) TemporaryNameForRotation() pu
 
 // The type of Node Pool which should be created. Possible values are `VirtualMachineScaleSets`. Defaults to `VirtualMachineScaleSets`. Changing this forces a new resource to be created.
 //
-// > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools#limitations).
+// > **Note:** When creating a cluster that supports multiple node pools, the cluster must use `VirtualMachineScaleSets`. For more information on the limitations of clusters using multiple node pools see [the documentation](https://learn.microsoft.com/azure/aks/use-multiple-node-pools#limitations).
 func (o KubernetesClusterDefaultNodePoolPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterDefaultNodePool) *string {
 		if v == nil {
@@ -9841,7 +9868,7 @@ func (o KubernetesClusterDefaultNodePoolPtrOutput) UltraSsdEnabled() pulumi.Bool
 	}).(pulumi.BoolPtrOutput)
 }
 
-// A `upgradeSettings` block as documented below.
+// A `upgradeSettings` block as defined below.
 func (o KubernetesClusterDefaultNodePoolPtrOutput) UpgradeSettings() KubernetesClusterDefaultNodePoolUpgradeSettingsPtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterDefaultNodePool) *KubernetesClusterDefaultNodePoolUpgradeSettings {
 		if v == nil {
@@ -9902,8 +9929,6 @@ type KubernetesClusterDefaultNodePoolKubeletConfig struct {
 	AllowedUnsafeSysctls []string `pulumi:"allowedUnsafeSysctls"`
 	// Specifies the maximum number of container log files that can be present for a container. Must be at least 2.
 	ContainerLogMaxFiles *int `pulumi:"containerLogMaxFiles"`
-	// Deprecated: `containerLogMaxLine` has been renamed to `containerLogMaxFiles` to align with the API property name and will be removed in v5.0 of the AzureRM Provider
-	ContainerLogMaxLine *int `pulumi:"containerLogMaxLine"`
 	// Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
 	ContainerLogMaxSizeMb *int `pulumi:"containerLogMaxSizeMb"`
 	// Is CPU CFS quota enforcement for containers enabled? Defaults to `true`.
@@ -9938,8 +9963,6 @@ type KubernetesClusterDefaultNodePoolKubeletConfigArgs struct {
 	AllowedUnsafeSysctls pulumi.StringArrayInput `pulumi:"allowedUnsafeSysctls"`
 	// Specifies the maximum number of container log files that can be present for a container. Must be at least 2.
 	ContainerLogMaxFiles pulumi.IntPtrInput `pulumi:"containerLogMaxFiles"`
-	// Deprecated: `containerLogMaxLine` has been renamed to `containerLogMaxFiles` to align with the API property name and will be removed in v5.0 of the AzureRM Provider
-	ContainerLogMaxLine pulumi.IntPtrInput `pulumi:"containerLogMaxLine"`
 	// Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
 	ContainerLogMaxSizeMb pulumi.IntPtrInput `pulumi:"containerLogMaxSizeMb"`
 	// Is CPU CFS quota enforcement for containers enabled? Defaults to `true`.
@@ -10045,11 +10068,6 @@ func (o KubernetesClusterDefaultNodePoolKubeletConfigOutput) ContainerLogMaxFile
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePoolKubeletConfig) *int { return v.ContainerLogMaxFiles }).(pulumi.IntPtrOutput)
 }
 
-// Deprecated: `containerLogMaxLine` has been renamed to `containerLogMaxFiles` to align with the API property name and will be removed in v5.0 of the AzureRM Provider
-func (o KubernetesClusterDefaultNodePoolKubeletConfigOutput) ContainerLogMaxLine() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v KubernetesClusterDefaultNodePoolKubeletConfig) *int { return v.ContainerLogMaxLine }).(pulumi.IntPtrOutput)
-}
-
 // Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
 func (o KubernetesClusterDefaultNodePoolKubeletConfigOutput) ContainerLogMaxSizeMb() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePoolKubeletConfig) *int { return v.ContainerLogMaxSizeMb }).(pulumi.IntPtrOutput)
@@ -10131,16 +10149,6 @@ func (o KubernetesClusterDefaultNodePoolKubeletConfigPtrOutput) ContainerLogMaxF
 			return nil
 		}
 		return v.ContainerLogMaxFiles
-	}).(pulumi.IntPtrOutput)
-}
-
-// Deprecated: `containerLogMaxLine` has been renamed to `containerLogMaxFiles` to align with the API property name and will be removed in v5.0 of the AzureRM Provider
-func (o KubernetesClusterDefaultNodePoolKubeletConfigPtrOutput) ContainerLogMaxLine() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *KubernetesClusterDefaultNodePoolKubeletConfig) *int {
-		if v == nil {
-			return nil
-		}
-		return v.ContainerLogMaxLine
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -10233,8 +10241,6 @@ type KubernetesClusterDefaultNodePoolLinuxOsConfig struct {
 	TransparentHugePage *string `pulumi:"transparentHugePage"`
 	// specifies the defrag configuration for Transparent Huge Page. Possible values are `always`, `defer`, `defer+madvise`, `madvise` and `never`.
 	TransparentHugePageDefrag *string `pulumi:"transparentHugePageDefrag"`
-	// Deprecated: this property has been deprecated in favour of `transparentHugePage` and will be removed in version 5.0 of the Provider.
-	TransparentHugePageEnabled *string `pulumi:"transparentHugePageEnabled"`
 }
 
 // KubernetesClusterDefaultNodePoolLinuxOsConfigInput is an input type that accepts KubernetesClusterDefaultNodePoolLinuxOsConfigArgs and KubernetesClusterDefaultNodePoolLinuxOsConfigOutput values.
@@ -10257,8 +10263,6 @@ type KubernetesClusterDefaultNodePoolLinuxOsConfigArgs struct {
 	TransparentHugePage pulumi.StringPtrInput `pulumi:"transparentHugePage"`
 	// specifies the defrag configuration for Transparent Huge Page. Possible values are `always`, `defer`, `defer+madvise`, `madvise` and `never`.
 	TransparentHugePageDefrag pulumi.StringPtrInput `pulumi:"transparentHugePageDefrag"`
-	// Deprecated: this property has been deprecated in favour of `transparentHugePage` and will be removed in version 5.0 of the Provider.
-	TransparentHugePageEnabled pulumi.StringPtrInput `pulumi:"transparentHugePageEnabled"`
 }
 
 func (KubernetesClusterDefaultNodePoolLinuxOsConfigArgs) ElementType() reflect.Type {
@@ -10360,11 +10364,6 @@ func (o KubernetesClusterDefaultNodePoolLinuxOsConfigOutput) TransparentHugePage
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePoolLinuxOsConfig) *string { return v.TransparentHugePageDefrag }).(pulumi.StringPtrOutput)
 }
 
-// Deprecated: this property has been deprecated in favour of `transparentHugePage` and will be removed in version 5.0 of the Provider.
-func (o KubernetesClusterDefaultNodePoolLinuxOsConfigOutput) TransparentHugePageEnabled() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v KubernetesClusterDefaultNodePoolLinuxOsConfig) *string { return v.TransparentHugePageEnabled }).(pulumi.StringPtrOutput)
-}
-
 type KubernetesClusterDefaultNodePoolLinuxOsConfigPtrOutput struct{ *pulumi.OutputState }
 
 func (KubernetesClusterDefaultNodePoolLinuxOsConfigPtrOutput) ElementType() reflect.Type {
@@ -10429,16 +10428,6 @@ func (o KubernetesClusterDefaultNodePoolLinuxOsConfigPtrOutput) TransparentHugeP
 	}).(pulumi.StringPtrOutput)
 }
 
-// Deprecated: this property has been deprecated in favour of `transparentHugePage` and will be removed in version 5.0 of the Provider.
-func (o KubernetesClusterDefaultNodePoolLinuxOsConfigPtrOutput) TransparentHugePageEnabled() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *KubernetesClusterDefaultNodePoolLinuxOsConfig) *string {
-		if v == nil {
-			return nil
-		}
-		return v.TransparentHugePageEnabled
-	}).(pulumi.StringPtrOutput)
-}
-
 type KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfig struct {
 	// The sysctl setting fs.aio-max-nr. Must be between `65536` and `6553500`.
 	FsAioMaxNr *int `pulumi:"fsAioMaxNr"`
@@ -10486,7 +10475,7 @@ type KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfig struct {
 	NetIpv4TcpMaxSynBacklog *int `pulumi:"netIpv4TcpMaxSynBacklog"`
 	// The sysctl setting net.ipv4.tcp_max_tw_buckets. Must be between `8000` and `1440000`.
 	NetIpv4TcpMaxTwBuckets *int `pulumi:"netIpv4TcpMaxTwBuckets"`
-	// The sysctl setting net.ipv4.tcp_tw_reuse.
+	// Is sysctl setting net.ipv4.tcp_tw_reuse enabled?
 	NetIpv4TcpTwReuse *bool `pulumi:"netIpv4TcpTwReuse"`
 	// The sysctl setting net.netfilter.nf_conntrack_buckets. Must be between `65536` and `524288`.
 	NetNetfilterNfConntrackBuckets *int `pulumi:"netNetfilterNfConntrackBuckets"`
@@ -10558,7 +10547,7 @@ type KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfigArgs struct {
 	NetIpv4TcpMaxSynBacklog pulumi.IntPtrInput `pulumi:"netIpv4TcpMaxSynBacklog"`
 	// The sysctl setting net.ipv4.tcp_max_tw_buckets. Must be between `8000` and `1440000`.
 	NetIpv4TcpMaxTwBuckets pulumi.IntPtrInput `pulumi:"netIpv4TcpMaxTwBuckets"`
-	// The sysctl setting net.ipv4.tcp_tw_reuse.
+	// Is sysctl setting net.ipv4.tcp_tw_reuse enabled?
 	NetIpv4TcpTwReuse pulumi.BoolPtrInput `pulumi:"netIpv4TcpTwReuse"`
 	// The sysctl setting net.netfilter.nf_conntrack_buckets. Must be between `65536` and `524288`.
 	NetNetfilterNfConntrackBuckets pulumi.IntPtrInput `pulumi:"netNetfilterNfConntrackBuckets"`
@@ -10788,7 +10777,7 @@ func (o KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfigOutput) NetIpv4
 	}).(pulumi.IntPtrOutput)
 }
 
-// The sysctl setting net.ipv4.tcp_tw_reuse.
+// Is sysctl setting net.ipv4.tcp_tw_reuse enabled?
 func (o KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfigOutput) NetIpv4TcpTwReuse() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfig) *bool { return v.NetIpv4TcpTwReuse }).(pulumi.BoolPtrOutput)
 }
@@ -11076,7 +11065,7 @@ func (o KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfigPtrOutput) NetI
 	}).(pulumi.IntPtrOutput)
 }
 
-// The sysctl setting net.ipv4.tcp_tw_reuse.
+// Is sysctl setting net.ipv4.tcp_tw_reuse enabled?
 func (o KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfigPtrOutput) NetIpv4TcpTwReuse() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterDefaultNodePoolLinuxOsConfigSysctlConfig) *bool {
 		if v == nil {
@@ -11432,8 +11421,164 @@ func (o KubernetesClusterDefaultNodePoolNodeNetworkProfileAllowedHostPortArrayOu
 	}).(KubernetesClusterDefaultNodePoolNodeNetworkProfileAllowedHostPortOutput)
 }
 
+type KubernetesClusterDefaultNodePoolSecurity struct {
+	// Specifies whether Secure Boot should be enabled for this Default Node Pool. Defaults to `false`.
+	SecureBootEnabled *bool `pulumi:"secureBootEnabled"`
+	// Specifies whether vTPM should be enabled for this Default Node Pool. Defaults to `false`.
+	VtpmEnabled *bool `pulumi:"vtpmEnabled"`
+}
+
+// KubernetesClusterDefaultNodePoolSecurityInput is an input type that accepts KubernetesClusterDefaultNodePoolSecurityArgs and KubernetesClusterDefaultNodePoolSecurityOutput values.
+// You can construct a concrete instance of `KubernetesClusterDefaultNodePoolSecurityInput` via:
+//
+//	KubernetesClusterDefaultNodePoolSecurityArgs{...}
+type KubernetesClusterDefaultNodePoolSecurityInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterDefaultNodePoolSecurityOutput() KubernetesClusterDefaultNodePoolSecurityOutput
+	ToKubernetesClusterDefaultNodePoolSecurityOutputWithContext(context.Context) KubernetesClusterDefaultNodePoolSecurityOutput
+}
+
+type KubernetesClusterDefaultNodePoolSecurityArgs struct {
+	// Specifies whether Secure Boot should be enabled for this Default Node Pool. Defaults to `false`.
+	SecureBootEnabled pulumi.BoolPtrInput `pulumi:"secureBootEnabled"`
+	// Specifies whether vTPM should be enabled for this Default Node Pool. Defaults to `false`.
+	VtpmEnabled pulumi.BoolPtrInput `pulumi:"vtpmEnabled"`
+}
+
+func (KubernetesClusterDefaultNodePoolSecurityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterDefaultNodePoolSecurity)(nil)).Elem()
+}
+
+func (i KubernetesClusterDefaultNodePoolSecurityArgs) ToKubernetesClusterDefaultNodePoolSecurityOutput() KubernetesClusterDefaultNodePoolSecurityOutput {
+	return i.ToKubernetesClusterDefaultNodePoolSecurityOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterDefaultNodePoolSecurityArgs) ToKubernetesClusterDefaultNodePoolSecurityOutputWithContext(ctx context.Context) KubernetesClusterDefaultNodePoolSecurityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterDefaultNodePoolSecurityOutput)
+}
+
+func (i KubernetesClusterDefaultNodePoolSecurityArgs) ToKubernetesClusterDefaultNodePoolSecurityPtrOutput() KubernetesClusterDefaultNodePoolSecurityPtrOutput {
+	return i.ToKubernetesClusterDefaultNodePoolSecurityPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterDefaultNodePoolSecurityArgs) ToKubernetesClusterDefaultNodePoolSecurityPtrOutputWithContext(ctx context.Context) KubernetesClusterDefaultNodePoolSecurityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterDefaultNodePoolSecurityOutput).ToKubernetesClusterDefaultNodePoolSecurityPtrOutputWithContext(ctx)
+}
+
+// KubernetesClusterDefaultNodePoolSecurityPtrInput is an input type that accepts KubernetesClusterDefaultNodePoolSecurityArgs, KubernetesClusterDefaultNodePoolSecurityPtr and KubernetesClusterDefaultNodePoolSecurityPtrOutput values.
+// You can construct a concrete instance of `KubernetesClusterDefaultNodePoolSecurityPtrInput` via:
+//
+//	        KubernetesClusterDefaultNodePoolSecurityArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesClusterDefaultNodePoolSecurityPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterDefaultNodePoolSecurityPtrOutput() KubernetesClusterDefaultNodePoolSecurityPtrOutput
+	ToKubernetesClusterDefaultNodePoolSecurityPtrOutputWithContext(context.Context) KubernetesClusterDefaultNodePoolSecurityPtrOutput
+}
+
+type kubernetesClusterDefaultNodePoolSecurityPtrType KubernetesClusterDefaultNodePoolSecurityArgs
+
+func KubernetesClusterDefaultNodePoolSecurityPtr(v *KubernetesClusterDefaultNodePoolSecurityArgs) KubernetesClusterDefaultNodePoolSecurityPtrInput {
+	return (*kubernetesClusterDefaultNodePoolSecurityPtrType)(v)
+}
+
+func (*kubernetesClusterDefaultNodePoolSecurityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterDefaultNodePoolSecurity)(nil)).Elem()
+}
+
+func (i *kubernetesClusterDefaultNodePoolSecurityPtrType) ToKubernetesClusterDefaultNodePoolSecurityPtrOutput() KubernetesClusterDefaultNodePoolSecurityPtrOutput {
+	return i.ToKubernetesClusterDefaultNodePoolSecurityPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesClusterDefaultNodePoolSecurityPtrType) ToKubernetesClusterDefaultNodePoolSecurityPtrOutputWithContext(ctx context.Context) KubernetesClusterDefaultNodePoolSecurityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterDefaultNodePoolSecurityPtrOutput)
+}
+
+type KubernetesClusterDefaultNodePoolSecurityOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterDefaultNodePoolSecurityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterDefaultNodePoolSecurity)(nil)).Elem()
+}
+
+func (o KubernetesClusterDefaultNodePoolSecurityOutput) ToKubernetesClusterDefaultNodePoolSecurityOutput() KubernetesClusterDefaultNodePoolSecurityOutput {
+	return o
+}
+
+func (o KubernetesClusterDefaultNodePoolSecurityOutput) ToKubernetesClusterDefaultNodePoolSecurityOutputWithContext(ctx context.Context) KubernetesClusterDefaultNodePoolSecurityOutput {
+	return o
+}
+
+func (o KubernetesClusterDefaultNodePoolSecurityOutput) ToKubernetesClusterDefaultNodePoolSecurityPtrOutput() KubernetesClusterDefaultNodePoolSecurityPtrOutput {
+	return o.ToKubernetesClusterDefaultNodePoolSecurityPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesClusterDefaultNodePoolSecurityOutput) ToKubernetesClusterDefaultNodePoolSecurityPtrOutputWithContext(ctx context.Context) KubernetesClusterDefaultNodePoolSecurityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesClusterDefaultNodePoolSecurity) *KubernetesClusterDefaultNodePoolSecurity {
+		return &v
+	}).(KubernetesClusterDefaultNodePoolSecurityPtrOutput)
+}
+
+// Specifies whether Secure Boot should be enabled for this Default Node Pool. Defaults to `false`.
+func (o KubernetesClusterDefaultNodePoolSecurityOutput) SecureBootEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterDefaultNodePoolSecurity) *bool { return v.SecureBootEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Specifies whether vTPM should be enabled for this Default Node Pool. Defaults to `false`.
+func (o KubernetesClusterDefaultNodePoolSecurityOutput) VtpmEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterDefaultNodePoolSecurity) *bool { return v.VtpmEnabled }).(pulumi.BoolPtrOutput)
+}
+
+type KubernetesClusterDefaultNodePoolSecurityPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterDefaultNodePoolSecurityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterDefaultNodePoolSecurity)(nil)).Elem()
+}
+
+func (o KubernetesClusterDefaultNodePoolSecurityPtrOutput) ToKubernetesClusterDefaultNodePoolSecurityPtrOutput() KubernetesClusterDefaultNodePoolSecurityPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterDefaultNodePoolSecurityPtrOutput) ToKubernetesClusterDefaultNodePoolSecurityPtrOutputWithContext(ctx context.Context) KubernetesClusterDefaultNodePoolSecurityPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterDefaultNodePoolSecurityPtrOutput) Elem() KubernetesClusterDefaultNodePoolSecurityOutput {
+	return o.ApplyT(func(v *KubernetesClusterDefaultNodePoolSecurity) KubernetesClusterDefaultNodePoolSecurity {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesClusterDefaultNodePoolSecurity
+		return ret
+	}).(KubernetesClusterDefaultNodePoolSecurityOutput)
+}
+
+// Specifies whether Secure Boot should be enabled for this Default Node Pool. Defaults to `false`.
+func (o KubernetesClusterDefaultNodePoolSecurityPtrOutput) SecureBootEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterDefaultNodePoolSecurity) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SecureBootEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Specifies whether vTPM should be enabled for this Default Node Pool. Defaults to `false`.
+func (o KubernetesClusterDefaultNodePoolSecurityPtrOutput) VtpmEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterDefaultNodePoolSecurity) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.VtpmEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
 type KubernetesClusterDefaultNodePoolUpgradeSettings struct {
-	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
 	DrainTimeoutInMinutes *int `pulumi:"drainTimeoutInMinutes"`
 	// The maximum number or percentage of nodes which will be added to the Node Pool size during an upgrade.
 	//
@@ -11459,7 +11604,7 @@ type KubernetesClusterDefaultNodePoolUpgradeSettingsInput interface {
 }
 
 type KubernetesClusterDefaultNodePoolUpgradeSettingsArgs struct {
-	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
 	DrainTimeoutInMinutes pulumi.IntPtrInput `pulumi:"drainTimeoutInMinutes"`
 	// The maximum number or percentage of nodes which will be added to the Node Pool size during an upgrade.
 	//
@@ -11550,7 +11695,7 @@ func (o KubernetesClusterDefaultNodePoolUpgradeSettingsOutput) ToKubernetesClust
 	}).(KubernetesClusterDefaultNodePoolUpgradeSettingsPtrOutput)
 }
 
-// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
 func (o KubernetesClusterDefaultNodePoolUpgradeSettingsOutput) DrainTimeoutInMinutes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterDefaultNodePoolUpgradeSettings) *int { return v.DrainTimeoutInMinutes }).(pulumi.IntPtrOutput)
 }
@@ -11598,7 +11743,7 @@ func (o KubernetesClusterDefaultNodePoolUpgradeSettingsPtrOutput) Elem() Kuberne
 	}).(KubernetesClusterDefaultNodePoolUpgradeSettingsOutput)
 }
 
-// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours pod disruption budgets for upgrades. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
 func (o KubernetesClusterDefaultNodePoolUpgradeSettingsPtrOutput) DrainTimeoutInMinutes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterDefaultNodePoolUpgradeSettings) *int {
 		if v == nil {
@@ -12762,9 +12907,13 @@ func (o KubernetesClusterIngressApplicationGatewayIngressApplicationGatewayIdent
 }
 
 type KubernetesClusterKeyManagementService struct {
-	// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
+	// The ID of the Key Vault in which the key is located.
+	//
+	// > **Note:** This must be provided in cross-subscription scenarios when `keyVaultNetworkAccess` is set to `Private` or when using the new KMS experience (a versionless `keyVaultKeyId`).
+	KeyVaultId *string `pulumi:"keyVaultId"`
+	// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details. A versioned key ID uses the legacy KMS experience, while a versionless key ID uses the new KMS experience with automatic key rotation. For more details, please visit [KMS data encryption concepts](https://learn.microsoft.com/azure/aks/kms-data-encryption-concepts).
 	KeyVaultKeyId string `pulumi:"keyVaultKeyId"`
-	// Network access of the key vault Network access of key vault. The possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
+	// Network access of the key vault Network access of key vault. Possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
 	KeyVaultNetworkAccess *string `pulumi:"keyVaultNetworkAccess"`
 }
 
@@ -12780,9 +12929,13 @@ type KubernetesClusterKeyManagementServiceInput interface {
 }
 
 type KubernetesClusterKeyManagementServiceArgs struct {
-	// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
+	// The ID of the Key Vault in which the key is located.
+	//
+	// > **Note:** This must be provided in cross-subscription scenarios when `keyVaultNetworkAccess` is set to `Private` or when using the new KMS experience (a versionless `keyVaultKeyId`).
+	KeyVaultId pulumi.StringPtrInput `pulumi:"keyVaultId"`
+	// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details. A versioned key ID uses the legacy KMS experience, while a versionless key ID uses the new KMS experience with automatic key rotation. For more details, please visit [KMS data encryption concepts](https://learn.microsoft.com/azure/aks/kms-data-encryption-concepts).
 	KeyVaultKeyId pulumi.StringInput `pulumi:"keyVaultKeyId"`
-	// Network access of the key vault Network access of key vault. The possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
+	// Network access of the key vault Network access of key vault. Possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
 	KeyVaultNetworkAccess pulumi.StringPtrInput `pulumi:"keyVaultNetworkAccess"`
 }
 
@@ -12863,12 +13016,19 @@ func (o KubernetesClusterKeyManagementServiceOutput) ToKubernetesClusterKeyManag
 	}).(KubernetesClusterKeyManagementServicePtrOutput)
 }
 
-// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
+// The ID of the Key Vault in which the key is located.
+//
+// > **Note:** This must be provided in cross-subscription scenarios when `keyVaultNetworkAccess` is set to `Private` or when using the new KMS experience (a versionless `keyVaultKeyId`).
+func (o KubernetesClusterKeyManagementServiceOutput) KeyVaultId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterKeyManagementService) *string { return v.KeyVaultId }).(pulumi.StringPtrOutput)
+}
+
+// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details. A versioned key ID uses the legacy KMS experience, while a versionless key ID uses the new KMS experience with automatic key rotation. For more details, please visit [KMS data encryption concepts](https://learn.microsoft.com/azure/aks/kms-data-encryption-concepts).
 func (o KubernetesClusterKeyManagementServiceOutput) KeyVaultKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v KubernetesClusterKeyManagementService) string { return v.KeyVaultKeyId }).(pulumi.StringOutput)
 }
 
-// Network access of the key vault Network access of key vault. The possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
+// Network access of the key vault Network access of key vault. Possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
 func (o KubernetesClusterKeyManagementServiceOutput) KeyVaultNetworkAccess() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterKeyManagementService) *string { return v.KeyVaultNetworkAccess }).(pulumi.StringPtrOutput)
 }
@@ -12897,7 +13057,19 @@ func (o KubernetesClusterKeyManagementServicePtrOutput) Elem() KubernetesCluster
 	}).(KubernetesClusterKeyManagementServiceOutput)
 }
 
-// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
+// The ID of the Key Vault in which the key is located.
+//
+// > **Note:** This must be provided in cross-subscription scenarios when `keyVaultNetworkAccess` is set to `Private` or when using the new KMS experience (a versionless `keyVaultKeyId`).
+func (o KubernetesClusterKeyManagementServicePtrOutput) KeyVaultId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterKeyManagementService) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KeyVaultId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details. A versioned key ID uses the legacy KMS experience, while a versionless key ID uses the new KMS experience with automatic key rotation. For more details, please visit [KMS data encryption concepts](https://learn.microsoft.com/azure/aks/kms-data-encryption-concepts).
 func (o KubernetesClusterKeyManagementServicePtrOutput) KeyVaultKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterKeyManagementService) *string {
 		if v == nil {
@@ -12907,7 +13079,7 @@ func (o KubernetesClusterKeyManagementServicePtrOutput) KeyVaultKeyId() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
-// Network access of the key vault Network access of key vault. The possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
+// Network access of the key vault Network access of key vault. Possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. Defaults to `Public`.
 func (o KubernetesClusterKeyManagementServicePtrOutput) KeyVaultNetworkAccess() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterKeyManagementService) *string {
 		if v == nil {
@@ -16201,7 +16373,7 @@ func (o KubernetesClusterNetworkProfileAdvancedNetworkingPtrOutput) SecurityEnab
 }
 
 type KubernetesClusterNetworkProfileLoadBalancerProfile struct {
-	// The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/en-us/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
+	// The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
 	BackendPoolType *string `pulumi:"backendPoolType"`
 	// The outcome (resource IDs) of the specified arguments.
 	EffectiveOutboundIps []string `pulumi:"effectiveOutboundIps"`
@@ -16237,7 +16409,7 @@ type KubernetesClusterNetworkProfileLoadBalancerProfileInput interface {
 }
 
 type KubernetesClusterNetworkProfileLoadBalancerProfileArgs struct {
-	// The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/en-us/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
+	// The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
 	BackendPoolType pulumi.StringPtrInput `pulumi:"backendPoolType"`
 	// The outcome (resource IDs) of the specified arguments.
 	EffectiveOutboundIps pulumi.StringArrayInput `pulumi:"effectiveOutboundIps"`
@@ -16338,7 +16510,7 @@ func (o KubernetesClusterNetworkProfileLoadBalancerProfileOutput) ToKubernetesCl
 	}).(KubernetesClusterNetworkProfileLoadBalancerProfilePtrOutput)
 }
 
-// The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/en-us/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
+// The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
 func (o KubernetesClusterNetworkProfileLoadBalancerProfileOutput) BackendPoolType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterNetworkProfileLoadBalancerProfile) *string { return v.BackendPoolType }).(pulumi.StringPtrOutput)
 }
@@ -16408,7 +16580,7 @@ func (o KubernetesClusterNetworkProfileLoadBalancerProfilePtrOutput) Elem() Kube
 	}).(KubernetesClusterNetworkProfileLoadBalancerProfileOutput)
 }
 
-// The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/en-us/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
+// The type of the managed inbound Load Balancer Backend Pool. Possible values are `NodeIP` and `NodeIPConfiguration`. Defaults to `NodeIPConfiguration`. See [the documentation](https://learn.microsoft.com/azure/aks/load-balancer-standard#change-the-inbound-pool-type) for more information.
 func (o KubernetesClusterNetworkProfileLoadBalancerProfilePtrOutput) BackendPoolType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterNetworkProfileLoadBalancerProfile) *string {
 		if v == nil {
@@ -16674,8 +16846,6 @@ type KubernetesClusterNodePoolKubeletConfig struct {
 	AllowedUnsafeSysctls []string `pulumi:"allowedUnsafeSysctls"`
 	// Specifies the maximum number of container log files that can be present for a container. Must be at least 2.
 	ContainerLogMaxFiles *int `pulumi:"containerLogMaxFiles"`
-	// Deprecated: `containerLogMaxLine` has been renamed to `containerLogMaxFiles` to align with the API property name and will be removed in v5.0 of the AzureRM Provider
-	ContainerLogMaxLine *int `pulumi:"containerLogMaxLine"`
 	// Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
 	ContainerLogMaxSizeMb *int `pulumi:"containerLogMaxSizeMb"`
 	// Is CPU CFS quota enforcement for containers enabled? Defaults to `true`.
@@ -16710,8 +16880,6 @@ type KubernetesClusterNodePoolKubeletConfigArgs struct {
 	AllowedUnsafeSysctls pulumi.StringArrayInput `pulumi:"allowedUnsafeSysctls"`
 	// Specifies the maximum number of container log files that can be present for a container. Must be at least 2.
 	ContainerLogMaxFiles pulumi.IntPtrInput `pulumi:"containerLogMaxFiles"`
-	// Deprecated: `containerLogMaxLine` has been renamed to `containerLogMaxFiles` to align with the API property name and will be removed in v5.0 of the AzureRM Provider
-	ContainerLogMaxLine pulumi.IntPtrInput `pulumi:"containerLogMaxLine"`
 	// Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
 	ContainerLogMaxSizeMb pulumi.IntPtrInput `pulumi:"containerLogMaxSizeMb"`
 	// Is CPU CFS quota enforcement for containers enabled? Defaults to `true`.
@@ -16817,11 +16985,6 @@ func (o KubernetesClusterNodePoolKubeletConfigOutput) ContainerLogMaxFiles() pul
 	return o.ApplyT(func(v KubernetesClusterNodePoolKubeletConfig) *int { return v.ContainerLogMaxFiles }).(pulumi.IntPtrOutput)
 }
 
-// Deprecated: `containerLogMaxLine` has been renamed to `containerLogMaxFiles` to align with the API property name and will be removed in v5.0 of the AzureRM Provider
-func (o KubernetesClusterNodePoolKubeletConfigOutput) ContainerLogMaxLine() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v KubernetesClusterNodePoolKubeletConfig) *int { return v.ContainerLogMaxLine }).(pulumi.IntPtrOutput)
-}
-
 // Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
 func (o KubernetesClusterNodePoolKubeletConfigOutput) ContainerLogMaxSizeMb() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterNodePoolKubeletConfig) *int { return v.ContainerLogMaxSizeMb }).(pulumi.IntPtrOutput)
@@ -16903,16 +17066,6 @@ func (o KubernetesClusterNodePoolKubeletConfigPtrOutput) ContainerLogMaxFiles() 
 			return nil
 		}
 		return v.ContainerLogMaxFiles
-	}).(pulumi.IntPtrOutput)
-}
-
-// Deprecated: `containerLogMaxLine` has been renamed to `containerLogMaxFiles` to align with the API property name and will be removed in v5.0 of the AzureRM Provider
-func (o KubernetesClusterNodePoolKubeletConfigPtrOutput) ContainerLogMaxLine() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *KubernetesClusterNodePoolKubeletConfig) *int {
-		if v == nil {
-			return nil
-		}
-		return v.ContainerLogMaxLine
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -17005,8 +17158,6 @@ type KubernetesClusterNodePoolLinuxOsConfig struct {
 	TransparentHugePage *string `pulumi:"transparentHugePage"`
 	// specifies the defrag configuration for Transparent Huge Page. Possible values are `always`, `defer`, `defer+madvise`, `madvise` and `never`.
 	TransparentHugePageDefrag *string `pulumi:"transparentHugePageDefrag"`
-	// Deprecated: this property has been deprecated in favour of `transparentHugePage` and will be removed in version 5.0 of the Provider.
-	TransparentHugePageEnabled *string `pulumi:"transparentHugePageEnabled"`
 }
 
 // KubernetesClusterNodePoolLinuxOsConfigInput is an input type that accepts KubernetesClusterNodePoolLinuxOsConfigArgs and KubernetesClusterNodePoolLinuxOsConfigOutput values.
@@ -17029,8 +17180,6 @@ type KubernetesClusterNodePoolLinuxOsConfigArgs struct {
 	TransparentHugePage pulumi.StringPtrInput `pulumi:"transparentHugePage"`
 	// specifies the defrag configuration for Transparent Huge Page. Possible values are `always`, `defer`, `defer+madvise`, `madvise` and `never`.
 	TransparentHugePageDefrag pulumi.StringPtrInput `pulumi:"transparentHugePageDefrag"`
-	// Deprecated: this property has been deprecated in favour of `transparentHugePage` and will be removed in version 5.0 of the Provider.
-	TransparentHugePageEnabled pulumi.StringPtrInput `pulumi:"transparentHugePageEnabled"`
 }
 
 func (KubernetesClusterNodePoolLinuxOsConfigArgs) ElementType() reflect.Type {
@@ -17132,11 +17281,6 @@ func (o KubernetesClusterNodePoolLinuxOsConfigOutput) TransparentHugePageDefrag(
 	return o.ApplyT(func(v KubernetesClusterNodePoolLinuxOsConfig) *string { return v.TransparentHugePageDefrag }).(pulumi.StringPtrOutput)
 }
 
-// Deprecated: this property has been deprecated in favour of `transparentHugePage` and will be removed in version 5.0 of the Provider.
-func (o KubernetesClusterNodePoolLinuxOsConfigOutput) TransparentHugePageEnabled() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v KubernetesClusterNodePoolLinuxOsConfig) *string { return v.TransparentHugePageEnabled }).(pulumi.StringPtrOutput)
-}
-
 type KubernetesClusterNodePoolLinuxOsConfigPtrOutput struct{ *pulumi.OutputState }
 
 func (KubernetesClusterNodePoolLinuxOsConfigPtrOutput) ElementType() reflect.Type {
@@ -17198,16 +17342,6 @@ func (o KubernetesClusterNodePoolLinuxOsConfigPtrOutput) TransparentHugePageDefr
 			return nil
 		}
 		return v.TransparentHugePageDefrag
-	}).(pulumi.StringPtrOutput)
-}
-
-// Deprecated: this property has been deprecated in favour of `transparentHugePage` and will be removed in version 5.0 of the Provider.
-func (o KubernetesClusterNodePoolLinuxOsConfigPtrOutput) TransparentHugePageEnabled() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *KubernetesClusterNodePoolLinuxOsConfig) *string {
-		if v == nil {
-			return nil
-		}
-		return v.TransparentHugePageEnabled
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -17889,7 +18023,7 @@ type KubernetesClusterNodePoolNodeNetworkProfile struct {
 	ApplicationSecurityGroupIds []string `pulumi:"applicationSecurityGroupIds"`
 	// Specifies a mapping of tags to the instance-level public IPs. Changing this forces a new resource to be created.
 	//
-	// > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/en-us/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
+	// > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
 	NodePublicIpTags map[string]string `pulumi:"nodePublicIpTags"`
 }
 
@@ -17911,7 +18045,7 @@ type KubernetesClusterNodePoolNodeNetworkProfileArgs struct {
 	ApplicationSecurityGroupIds pulumi.StringArrayInput `pulumi:"applicationSecurityGroupIds"`
 	// Specifies a mapping of tags to the instance-level public IPs. Changing this forces a new resource to be created.
 	//
-	// > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/en-us/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
+	// > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
 	NodePublicIpTags pulumi.StringMapInput `pulumi:"nodePublicIpTags"`
 }
 
@@ -18006,7 +18140,7 @@ func (o KubernetesClusterNodePoolNodeNetworkProfileOutput) ApplicationSecurityGr
 
 // Specifies a mapping of tags to the instance-level public IPs. Changing this forces a new resource to be created.
 //
-// > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/en-us/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
+// > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
 func (o KubernetesClusterNodePoolNodeNetworkProfileOutput) NodePublicIpTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v KubernetesClusterNodePoolNodeNetworkProfile) map[string]string { return v.NodePublicIpTags }).(pulumi.StringMapOutput)
 }
@@ -18057,7 +18191,7 @@ func (o KubernetesClusterNodePoolNodeNetworkProfilePtrOutput) ApplicationSecurit
 
 // Specifies a mapping of tags to the instance-level public IPs. Changing this forces a new resource to be created.
 //
-// > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/en-us/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
+// > **Note:** To set the application security group, you must allow at least one host port. Without this, the configuration will fail silently. [Learn More](https://learn.microsoft.com/azure/aks/use-node-public-ips#allow-host-port-connections-and-add-node-pools-to-application-security-groups).
 func (o KubernetesClusterNodePoolNodeNetworkProfilePtrOutput) NodePublicIpTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *KubernetesClusterNodePoolNodeNetworkProfile) map[string]string {
 		if v == nil {
@@ -18182,8 +18316,164 @@ func (o KubernetesClusterNodePoolNodeNetworkProfileAllowedHostPortArrayOutput) I
 	}).(KubernetesClusterNodePoolNodeNetworkProfileAllowedHostPortOutput)
 }
 
+type KubernetesClusterNodePoolSecurity struct {
+	// Specifies whether Secure Boot should be enabled for this Node Pool. Defaults to `false`.
+	SecureBootEnabled *bool `pulumi:"secureBootEnabled"`
+	// Specifies whether vTPM should be enabled for this Node Pool. Defaults to `false`.
+	VtpmEnabled *bool `pulumi:"vtpmEnabled"`
+}
+
+// KubernetesClusterNodePoolSecurityInput is an input type that accepts KubernetesClusterNodePoolSecurityArgs and KubernetesClusterNodePoolSecurityOutput values.
+// You can construct a concrete instance of `KubernetesClusterNodePoolSecurityInput` via:
+//
+//	KubernetesClusterNodePoolSecurityArgs{...}
+type KubernetesClusterNodePoolSecurityInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterNodePoolSecurityOutput() KubernetesClusterNodePoolSecurityOutput
+	ToKubernetesClusterNodePoolSecurityOutputWithContext(context.Context) KubernetesClusterNodePoolSecurityOutput
+}
+
+type KubernetesClusterNodePoolSecurityArgs struct {
+	// Specifies whether Secure Boot should be enabled for this Node Pool. Defaults to `false`.
+	SecureBootEnabled pulumi.BoolPtrInput `pulumi:"secureBootEnabled"`
+	// Specifies whether vTPM should be enabled for this Node Pool. Defaults to `false`.
+	VtpmEnabled pulumi.BoolPtrInput `pulumi:"vtpmEnabled"`
+}
+
+func (KubernetesClusterNodePoolSecurityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterNodePoolSecurity)(nil)).Elem()
+}
+
+func (i KubernetesClusterNodePoolSecurityArgs) ToKubernetesClusterNodePoolSecurityOutput() KubernetesClusterNodePoolSecurityOutput {
+	return i.ToKubernetesClusterNodePoolSecurityOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterNodePoolSecurityArgs) ToKubernetesClusterNodePoolSecurityOutputWithContext(ctx context.Context) KubernetesClusterNodePoolSecurityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolSecurityOutput)
+}
+
+func (i KubernetesClusterNodePoolSecurityArgs) ToKubernetesClusterNodePoolSecurityPtrOutput() KubernetesClusterNodePoolSecurityPtrOutput {
+	return i.ToKubernetesClusterNodePoolSecurityPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterNodePoolSecurityArgs) ToKubernetesClusterNodePoolSecurityPtrOutputWithContext(ctx context.Context) KubernetesClusterNodePoolSecurityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolSecurityOutput).ToKubernetesClusterNodePoolSecurityPtrOutputWithContext(ctx)
+}
+
+// KubernetesClusterNodePoolSecurityPtrInput is an input type that accepts KubernetesClusterNodePoolSecurityArgs, KubernetesClusterNodePoolSecurityPtr and KubernetesClusterNodePoolSecurityPtrOutput values.
+// You can construct a concrete instance of `KubernetesClusterNodePoolSecurityPtrInput` via:
+//
+//	        KubernetesClusterNodePoolSecurityArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesClusterNodePoolSecurityPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterNodePoolSecurityPtrOutput() KubernetesClusterNodePoolSecurityPtrOutput
+	ToKubernetesClusterNodePoolSecurityPtrOutputWithContext(context.Context) KubernetesClusterNodePoolSecurityPtrOutput
+}
+
+type kubernetesClusterNodePoolSecurityPtrType KubernetesClusterNodePoolSecurityArgs
+
+func KubernetesClusterNodePoolSecurityPtr(v *KubernetesClusterNodePoolSecurityArgs) KubernetesClusterNodePoolSecurityPtrInput {
+	return (*kubernetesClusterNodePoolSecurityPtrType)(v)
+}
+
+func (*kubernetesClusterNodePoolSecurityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterNodePoolSecurity)(nil)).Elem()
+}
+
+func (i *kubernetesClusterNodePoolSecurityPtrType) ToKubernetesClusterNodePoolSecurityPtrOutput() KubernetesClusterNodePoolSecurityPtrOutput {
+	return i.ToKubernetesClusterNodePoolSecurityPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesClusterNodePoolSecurityPtrType) ToKubernetesClusterNodePoolSecurityPtrOutputWithContext(ctx context.Context) KubernetesClusterNodePoolSecurityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolSecurityPtrOutput)
+}
+
+type KubernetesClusterNodePoolSecurityOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterNodePoolSecurityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterNodePoolSecurity)(nil)).Elem()
+}
+
+func (o KubernetesClusterNodePoolSecurityOutput) ToKubernetesClusterNodePoolSecurityOutput() KubernetesClusterNodePoolSecurityOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolSecurityOutput) ToKubernetesClusterNodePoolSecurityOutputWithContext(ctx context.Context) KubernetesClusterNodePoolSecurityOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolSecurityOutput) ToKubernetesClusterNodePoolSecurityPtrOutput() KubernetesClusterNodePoolSecurityPtrOutput {
+	return o.ToKubernetesClusterNodePoolSecurityPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesClusterNodePoolSecurityOutput) ToKubernetesClusterNodePoolSecurityPtrOutputWithContext(ctx context.Context) KubernetesClusterNodePoolSecurityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesClusterNodePoolSecurity) *KubernetesClusterNodePoolSecurity {
+		return &v
+	}).(KubernetesClusterNodePoolSecurityPtrOutput)
+}
+
+// Specifies whether Secure Boot should be enabled for this Node Pool. Defaults to `false`.
+func (o KubernetesClusterNodePoolSecurityOutput) SecureBootEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolSecurity) *bool { return v.SecureBootEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Specifies whether vTPM should be enabled for this Node Pool. Defaults to `false`.
+func (o KubernetesClusterNodePoolSecurityOutput) VtpmEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolSecurity) *bool { return v.VtpmEnabled }).(pulumi.BoolPtrOutput)
+}
+
+type KubernetesClusterNodePoolSecurityPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterNodePoolSecurityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterNodePoolSecurity)(nil)).Elem()
+}
+
+func (o KubernetesClusterNodePoolSecurityPtrOutput) ToKubernetesClusterNodePoolSecurityPtrOutput() KubernetesClusterNodePoolSecurityPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolSecurityPtrOutput) ToKubernetesClusterNodePoolSecurityPtrOutputWithContext(ctx context.Context) KubernetesClusterNodePoolSecurityPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolSecurityPtrOutput) Elem() KubernetesClusterNodePoolSecurityOutput {
+	return o.ApplyT(func(v *KubernetesClusterNodePoolSecurity) KubernetesClusterNodePoolSecurity {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesClusterNodePoolSecurity
+		return ret
+	}).(KubernetesClusterNodePoolSecurityOutput)
+}
+
+// Specifies whether Secure Boot should be enabled for this Node Pool. Defaults to `false`.
+func (o KubernetesClusterNodePoolSecurityPtrOutput) SecureBootEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterNodePoolSecurity) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SecureBootEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Specifies whether vTPM should be enabled for this Node Pool. Defaults to `false`.
+func (o KubernetesClusterNodePoolSecurityPtrOutput) VtpmEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterNodePoolSecurity) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.VtpmEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
 type KubernetesClusterNodePoolUpgradeSettings struct {
-	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
 	DrainTimeoutInMinutes *int `pulumi:"drainTimeoutInMinutes"`
 	// The maximum number or percentage of nodes which will be added to the Node Pool size during an upgrade.
 	MaxSurge *string `pulumi:"maxSurge"`
@@ -18209,7 +18499,7 @@ type KubernetesClusterNodePoolUpgradeSettingsInput interface {
 }
 
 type KubernetesClusterNodePoolUpgradeSettingsArgs struct {
-	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
 	DrainTimeoutInMinutes pulumi.IntPtrInput `pulumi:"drainTimeoutInMinutes"`
 	// The maximum number or percentage of nodes which will be added to the Node Pool size during an upgrade.
 	MaxSurge pulumi.StringPtrInput `pulumi:"maxSurge"`
@@ -18300,7 +18590,7 @@ func (o KubernetesClusterNodePoolUpgradeSettingsOutput) ToKubernetesClusterNodeP
 	}).(KubernetesClusterNodePoolUpgradeSettingsPtrOutput)
 }
 
-// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
 func (o KubernetesClusterNodePoolUpgradeSettingsOutput) DrainTimeoutInMinutes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterNodePoolUpgradeSettings) *int { return v.DrainTimeoutInMinutes }).(pulumi.IntPtrOutput)
 }
@@ -18351,7 +18641,7 @@ func (o KubernetesClusterNodePoolUpgradeSettingsPtrOutput) Elem() KubernetesClus
 	}).(KubernetesClusterNodePoolUpgradeSettingsOutput)
 }
 
-// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
+// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails. Unsetting this after configuring it will force a new resource to be created.
 func (o KubernetesClusterNodePoolUpgradeSettingsPtrOutput) DrainTimeoutInMinutes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterNodePoolUpgradeSettings) *int {
 		if v == nil {
@@ -18707,6 +18997,8 @@ type KubernetesClusterOmsAgent struct {
 	MsiAuthForMonitoringEnabled *bool `pulumi:"msiAuthForMonitoringEnabled"`
 	// An `omsAgentIdentity` block is exported. The exported attributes are defined below.
 	OmsAgentIdentities []KubernetesClusterOmsAgentOmsAgentIdentity `pulumi:"omsAgentIdentities"`
+	// Is Retina Flow Logs collection enabled?
+	RetinaFlowLogsEnabled *bool `pulumi:"retinaFlowLogsEnabled"`
 }
 
 // KubernetesClusterOmsAgentInput is an input type that accepts KubernetesClusterOmsAgentArgs and KubernetesClusterOmsAgentOutput values.
@@ -18727,6 +19019,8 @@ type KubernetesClusterOmsAgentArgs struct {
 	MsiAuthForMonitoringEnabled pulumi.BoolPtrInput `pulumi:"msiAuthForMonitoringEnabled"`
 	// An `omsAgentIdentity` block is exported. The exported attributes are defined below.
 	OmsAgentIdentities KubernetesClusterOmsAgentOmsAgentIdentityArrayInput `pulumi:"omsAgentIdentities"`
+	// Is Retina Flow Logs collection enabled?
+	RetinaFlowLogsEnabled pulumi.BoolPtrInput `pulumi:"retinaFlowLogsEnabled"`
 }
 
 func (KubernetesClusterOmsAgentArgs) ElementType() reflect.Type {
@@ -18823,6 +19117,11 @@ func (o KubernetesClusterOmsAgentOutput) OmsAgentIdentities() KubernetesClusterO
 	}).(KubernetesClusterOmsAgentOmsAgentIdentityArrayOutput)
 }
 
+// Is Retina Flow Logs collection enabled?
+func (o KubernetesClusterOmsAgentOutput) RetinaFlowLogsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterOmsAgent) *bool { return v.RetinaFlowLogsEnabled }).(pulumi.BoolPtrOutput)
+}
+
 type KubernetesClusterOmsAgentPtrOutput struct{ *pulumi.OutputState }
 
 func (KubernetesClusterOmsAgentPtrOutput) ElementType() reflect.Type {
@@ -18875,6 +19174,16 @@ func (o KubernetesClusterOmsAgentPtrOutput) OmsAgentIdentities() KubernetesClust
 		}
 		return v.OmsAgentIdentities
 	}).(KubernetesClusterOmsAgentOmsAgentIdentityArrayOutput)
+}
+
+// Is Retina Flow Logs collection enabled?
+func (o KubernetesClusterOmsAgentPtrOutput) RetinaFlowLogsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterOmsAgent) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RetinaFlowLogsEnabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 type KubernetesClusterOmsAgentOmsAgentIdentity struct {
@@ -19003,7 +19312,7 @@ type KubernetesClusterServiceMeshProfile struct {
 	InternalIngressGatewayEnabled *bool `pulumi:"internalIngressGatewayEnabled"`
 	// The mode of the service mesh. Possible value is `Istio`.
 	Mode string `pulumi:"mode"`
-	// Specify 1 or 2 Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`, or leave it empty (the `revisions` will only be known after apply). To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
+	// Specify `1` or `2` Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`. To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
 	//
 	// > **NOTE:** Upgrading to a new (canary) revision does not affect existing sidecar proxies. You need to apply the canary revision label to selected namespaces and restart pods with kubectl to inject the new sidecar proxy. [Learn more](https://istio.io/latest/docs/setup/upgrade/canary/#data-plane).
 	Revisions []string `pulumi:"revisions"`
@@ -19031,7 +19340,7 @@ type KubernetesClusterServiceMeshProfileArgs struct {
 	InternalIngressGatewayEnabled pulumi.BoolPtrInput `pulumi:"internalIngressGatewayEnabled"`
 	// The mode of the service mesh. Possible value is `Istio`.
 	Mode pulumi.StringInput `pulumi:"mode"`
-	// Specify 1 or 2 Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`, or leave it empty (the `revisions` will only be known after apply). To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
+	// Specify `1` or `2` Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`. To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
 	//
 	// > **NOTE:** Upgrading to a new (canary) revision does not affect existing sidecar proxies. You need to apply the canary revision label to selected namespaces and restart pods with kubectl to inject the new sidecar proxy. [Learn more](https://istio.io/latest/docs/setup/upgrade/canary/#data-plane).
 	Revisions pulumi.StringArrayInput `pulumi:"revisions"`
@@ -19138,7 +19447,7 @@ func (o KubernetesClusterServiceMeshProfileOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v KubernetesClusterServiceMeshProfile) string { return v.Mode }).(pulumi.StringOutput)
 }
 
-// Specify 1 or 2 Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`, or leave it empty (the `revisions` will only be known after apply). To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
+// Specify `1` or `2` Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`. To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
 //
 // > **NOTE:** Upgrading to a new (canary) revision does not affect existing sidecar proxies. You need to apply the canary revision label to selected namespaces and restart pods with kubectl to inject the new sidecar proxy. [Learn more](https://istio.io/latest/docs/setup/upgrade/canary/#data-plane).
 func (o KubernetesClusterServiceMeshProfileOutput) Revisions() pulumi.StringArrayOutput {
@@ -19211,7 +19520,7 @@ func (o KubernetesClusterServiceMeshProfilePtrOutput) Mode() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-// Specify 1 or 2 Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`, or leave it empty (the `revisions` will only be known after apply). To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
+// Specify `1` or `2` Istio control plane revisions for managing minor upgrades using the canary upgrade process. For example, create the resource with `revisions` set to `["asm-1-27"]`. To start the canary upgrade, change `revisions` to `["asm-1-27", "asm-1-28"]`. To roll back the canary upgrade, revert to `["asm-1-27"]`. To confirm the upgrade, change to `["asm-1-28"]`.
 //
 // > **NOTE:** Upgrading to a new (canary) revision does not affect existing sidecar proxies. You need to apply the canary revision label to selected namespaces and restart pods with kubectl to inject the new sidecar proxy. [Learn more](https://istio.io/latest/docs/setup/upgrade/canary/#data-plane).
 func (o KubernetesClusterServiceMeshProfilePtrOutput) Revisions() pulumi.StringArrayOutput {
@@ -19230,7 +19539,7 @@ type KubernetesClusterServiceMeshProfileCertificateAuthority struct {
 	CertObjectName string `pulumi:"certObjectName"`
 	// The intermediate certificate private key object name in Azure Key Vault.
 	//
-	// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+	// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
 	KeyObjectName string `pulumi:"keyObjectName"`
 	// The resource ID of the Key Vault.
 	KeyVaultId string `pulumi:"keyVaultId"`
@@ -19256,7 +19565,7 @@ type KubernetesClusterServiceMeshProfileCertificateAuthorityArgs struct {
 	CertObjectName pulumi.StringInput `pulumi:"certObjectName"`
 	// The intermediate certificate private key object name in Azure Key Vault.
 	//
-	// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+	// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
 	KeyObjectName pulumi.StringInput `pulumi:"keyObjectName"`
 	// The resource ID of the Key Vault.
 	KeyVaultId pulumi.StringInput `pulumi:"keyVaultId"`
@@ -19353,7 +19662,7 @@ func (o KubernetesClusterServiceMeshProfileCertificateAuthorityOutput) CertObjec
 
 // The intermediate certificate private key object name in Azure Key Vault.
 //
-// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
 func (o KubernetesClusterServiceMeshProfileCertificateAuthorityOutput) KeyObjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v KubernetesClusterServiceMeshProfileCertificateAuthority) string { return v.KeyObjectName }).(pulumi.StringOutput)
 }
@@ -19414,7 +19723,7 @@ func (o KubernetesClusterServiceMeshProfileCertificateAuthorityPtrOutput) CertOb
 
 // The intermediate certificate private key object name in Azure Key Vault.
 //
-// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/en-us/azure/aks/istio-plugin-ca),
+// > **Note:** For more information on [Istio-based service mesh add-on with plug-in CA certificates and how to generate these certificates](https://learn.microsoft.com/azure/aks/istio-plugin-ca),
 func (o KubernetesClusterServiceMeshProfileCertificateAuthorityPtrOutput) KeyObjectName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterServiceMeshProfileCertificateAuthority) *string {
 		if v == nil {
@@ -21431,10 +21740,10 @@ func (o RegistryEncryptionPtrOutput) KeyVaultKeyId() pulumi.StringPtrOutput {
 }
 
 type RegistryGeoreplication struct {
+	// Whether this geo-replicated location participates in global endpoint routing for the Container Registry's geo-replicated login server.
+	GlobalEndpointRoutingEnabled bool `pulumi:"globalEndpointRoutingEnabled"`
 	// A location where the container registry should be geo-replicated.
 	Location string `pulumi:"location"`
-	// Whether regional endpoint is enabled for this Container Registry?
-	RegionalEndpointEnabled *bool `pulumi:"regionalEndpointEnabled"`
 	// A mapping of tags to assign to this replication location.
 	Tags map[string]string `pulumi:"tags"`
 	// Whether zone redundancy is enabled for this replication location? Defaults to `false`.
@@ -21455,10 +21764,10 @@ type RegistryGeoreplicationInput interface {
 }
 
 type RegistryGeoreplicationArgs struct {
+	// Whether this geo-replicated location participates in global endpoint routing for the Container Registry's geo-replicated login server.
+	GlobalEndpointRoutingEnabled pulumi.BoolInput `pulumi:"globalEndpointRoutingEnabled"`
 	// A location where the container registry should be geo-replicated.
 	Location pulumi.StringInput `pulumi:"location"`
-	// Whether regional endpoint is enabled for this Container Registry?
-	RegionalEndpointEnabled pulumi.BoolPtrInput `pulumi:"regionalEndpointEnabled"`
 	// A mapping of tags to assign to this replication location.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// Whether zone redundancy is enabled for this replication location? Defaults to `false`.
@@ -21518,14 +21827,14 @@ func (o RegistryGeoreplicationOutput) ToRegistryGeoreplicationOutputWithContext(
 	return o
 }
 
+// Whether this geo-replicated location participates in global endpoint routing for the Container Registry's geo-replicated login server.
+func (o RegistryGeoreplicationOutput) GlobalEndpointRoutingEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v RegistryGeoreplication) bool { return v.GlobalEndpointRoutingEnabled }).(pulumi.BoolOutput)
+}
+
 // A location where the container registry should be geo-replicated.
 func (o RegistryGeoreplicationOutput) Location() pulumi.StringOutput {
 	return o.ApplyT(func(v RegistryGeoreplication) string { return v.Location }).(pulumi.StringOutput)
-}
-
-// Whether regional endpoint is enabled for this Container Registry?
-func (o RegistryGeoreplicationOutput) RegionalEndpointEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v RegistryGeoreplication) *bool { return v.RegionalEndpointEnabled }).(pulumi.BoolPtrOutput)
 }
 
 // A mapping of tags to assign to this replication location.
@@ -24728,8 +25037,1218 @@ func (o TokenPasswordPassword2PtrOutput) Value() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type GetAutomaticClusterApiServerAccess struct {
+	// A list of IP ranges authorised to access the API server.
+	AuthorizedIpRanges []string `pulumi:"authorizedIpRanges"`
+	// The ID of the subnet that the API server is accessible from.
+	SubnetId string `pulumi:"subnetId"`
+}
+
+// GetAutomaticClusterApiServerAccessInput is an input type that accepts GetAutomaticClusterApiServerAccessArgs and GetAutomaticClusterApiServerAccessOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterApiServerAccessInput` via:
+//
+//	GetAutomaticClusterApiServerAccessArgs{...}
+type GetAutomaticClusterApiServerAccessInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterApiServerAccessOutput() GetAutomaticClusterApiServerAccessOutput
+	ToGetAutomaticClusterApiServerAccessOutputWithContext(context.Context) GetAutomaticClusterApiServerAccessOutput
+}
+
+type GetAutomaticClusterApiServerAccessArgs struct {
+	// A list of IP ranges authorised to access the API server.
+	AuthorizedIpRanges pulumi.StringArrayInput `pulumi:"authorizedIpRanges"`
+	// The ID of the subnet that the API server is accessible from.
+	SubnetId pulumi.StringInput `pulumi:"subnetId"`
+}
+
+func (GetAutomaticClusterApiServerAccessArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterApiServerAccess)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterApiServerAccessArgs) ToGetAutomaticClusterApiServerAccessOutput() GetAutomaticClusterApiServerAccessOutput {
+	return i.ToGetAutomaticClusterApiServerAccessOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterApiServerAccessArgs) ToGetAutomaticClusterApiServerAccessOutputWithContext(ctx context.Context) GetAutomaticClusterApiServerAccessOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterApiServerAccessOutput)
+}
+
+// GetAutomaticClusterApiServerAccessArrayInput is an input type that accepts GetAutomaticClusterApiServerAccessArray and GetAutomaticClusterApiServerAccessArrayOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterApiServerAccessArrayInput` via:
+//
+//	GetAutomaticClusterApiServerAccessArray{ GetAutomaticClusterApiServerAccessArgs{...} }
+type GetAutomaticClusterApiServerAccessArrayInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterApiServerAccessArrayOutput() GetAutomaticClusterApiServerAccessArrayOutput
+	ToGetAutomaticClusterApiServerAccessArrayOutputWithContext(context.Context) GetAutomaticClusterApiServerAccessArrayOutput
+}
+
+type GetAutomaticClusterApiServerAccessArray []GetAutomaticClusterApiServerAccessInput
+
+func (GetAutomaticClusterApiServerAccessArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterApiServerAccess)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterApiServerAccessArray) ToGetAutomaticClusterApiServerAccessArrayOutput() GetAutomaticClusterApiServerAccessArrayOutput {
+	return i.ToGetAutomaticClusterApiServerAccessArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterApiServerAccessArray) ToGetAutomaticClusterApiServerAccessArrayOutputWithContext(ctx context.Context) GetAutomaticClusterApiServerAccessArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterApiServerAccessArrayOutput)
+}
+
+type GetAutomaticClusterApiServerAccessOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterApiServerAccessOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterApiServerAccess)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterApiServerAccessOutput) ToGetAutomaticClusterApiServerAccessOutput() GetAutomaticClusterApiServerAccessOutput {
+	return o
+}
+
+func (o GetAutomaticClusterApiServerAccessOutput) ToGetAutomaticClusterApiServerAccessOutputWithContext(ctx context.Context) GetAutomaticClusterApiServerAccessOutput {
+	return o
+}
+
+// A list of IP ranges authorised to access the API server.
+func (o GetAutomaticClusterApiServerAccessOutput) AuthorizedIpRanges() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAutomaticClusterApiServerAccess) []string { return v.AuthorizedIpRanges }).(pulumi.StringArrayOutput)
+}
+
+// The ID of the subnet that the API server is accessible from.
+func (o GetAutomaticClusterApiServerAccessOutput) SubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterApiServerAccess) string { return v.SubnetId }).(pulumi.StringOutput)
+}
+
+type GetAutomaticClusterApiServerAccessArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterApiServerAccessArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterApiServerAccess)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterApiServerAccessArrayOutput) ToGetAutomaticClusterApiServerAccessArrayOutput() GetAutomaticClusterApiServerAccessArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterApiServerAccessArrayOutput) ToGetAutomaticClusterApiServerAccessArrayOutputWithContext(ctx context.Context) GetAutomaticClusterApiServerAccessArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterApiServerAccessArrayOutput) Index(i pulumi.IntInput) GetAutomaticClusterApiServerAccessOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutomaticClusterApiServerAccess {
+		return vs[0].([]GetAutomaticClusterApiServerAccess)[vs[1].(int)]
+	}).(GetAutomaticClusterApiServerAccessOutput)
+}
+
+type GetAutomaticClusterHostedSystem struct {
+	// The ID of the subnet used for the hosted system nodes.
+	NodeSubnetId string `pulumi:"nodeSubnetId"`
+	// The ID of the subnet used for the system nodes.
+	SystemNodeSubnetId string `pulumi:"systemNodeSubnetId"`
+}
+
+// GetAutomaticClusterHostedSystemInput is an input type that accepts GetAutomaticClusterHostedSystemArgs and GetAutomaticClusterHostedSystemOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterHostedSystemInput` via:
+//
+//	GetAutomaticClusterHostedSystemArgs{...}
+type GetAutomaticClusterHostedSystemInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterHostedSystemOutput() GetAutomaticClusterHostedSystemOutput
+	ToGetAutomaticClusterHostedSystemOutputWithContext(context.Context) GetAutomaticClusterHostedSystemOutput
+}
+
+type GetAutomaticClusterHostedSystemArgs struct {
+	// The ID of the subnet used for the hosted system nodes.
+	NodeSubnetId pulumi.StringInput `pulumi:"nodeSubnetId"`
+	// The ID of the subnet used for the system nodes.
+	SystemNodeSubnetId pulumi.StringInput `pulumi:"systemNodeSubnetId"`
+}
+
+func (GetAutomaticClusterHostedSystemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterHostedSystem)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterHostedSystemArgs) ToGetAutomaticClusterHostedSystemOutput() GetAutomaticClusterHostedSystemOutput {
+	return i.ToGetAutomaticClusterHostedSystemOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterHostedSystemArgs) ToGetAutomaticClusterHostedSystemOutputWithContext(ctx context.Context) GetAutomaticClusterHostedSystemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterHostedSystemOutput)
+}
+
+// GetAutomaticClusterHostedSystemArrayInput is an input type that accepts GetAutomaticClusterHostedSystemArray and GetAutomaticClusterHostedSystemArrayOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterHostedSystemArrayInput` via:
+//
+//	GetAutomaticClusterHostedSystemArray{ GetAutomaticClusterHostedSystemArgs{...} }
+type GetAutomaticClusterHostedSystemArrayInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterHostedSystemArrayOutput() GetAutomaticClusterHostedSystemArrayOutput
+	ToGetAutomaticClusterHostedSystemArrayOutputWithContext(context.Context) GetAutomaticClusterHostedSystemArrayOutput
+}
+
+type GetAutomaticClusterHostedSystemArray []GetAutomaticClusterHostedSystemInput
+
+func (GetAutomaticClusterHostedSystemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterHostedSystem)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterHostedSystemArray) ToGetAutomaticClusterHostedSystemArrayOutput() GetAutomaticClusterHostedSystemArrayOutput {
+	return i.ToGetAutomaticClusterHostedSystemArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterHostedSystemArray) ToGetAutomaticClusterHostedSystemArrayOutputWithContext(ctx context.Context) GetAutomaticClusterHostedSystemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterHostedSystemArrayOutput)
+}
+
+type GetAutomaticClusterHostedSystemOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterHostedSystemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterHostedSystem)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterHostedSystemOutput) ToGetAutomaticClusterHostedSystemOutput() GetAutomaticClusterHostedSystemOutput {
+	return o
+}
+
+func (o GetAutomaticClusterHostedSystemOutput) ToGetAutomaticClusterHostedSystemOutputWithContext(ctx context.Context) GetAutomaticClusterHostedSystemOutput {
+	return o
+}
+
+// The ID of the subnet used for the hosted system nodes.
+func (o GetAutomaticClusterHostedSystemOutput) NodeSubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterHostedSystem) string { return v.NodeSubnetId }).(pulumi.StringOutput)
+}
+
+// The ID of the subnet used for the system nodes.
+func (o GetAutomaticClusterHostedSystemOutput) SystemNodeSubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterHostedSystem) string { return v.SystemNodeSubnetId }).(pulumi.StringOutput)
+}
+
+type GetAutomaticClusterHostedSystemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterHostedSystemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterHostedSystem)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterHostedSystemArrayOutput) ToGetAutomaticClusterHostedSystemArrayOutput() GetAutomaticClusterHostedSystemArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterHostedSystemArrayOutput) ToGetAutomaticClusterHostedSystemArrayOutputWithContext(ctx context.Context) GetAutomaticClusterHostedSystemArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterHostedSystemArrayOutput) Index(i pulumi.IntInput) GetAutomaticClusterHostedSystemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutomaticClusterHostedSystem {
+		return vs[0].([]GetAutomaticClusterHostedSystem)[vs[1].(int)]
+	}).(GetAutomaticClusterHostedSystemOutput)
+}
+
+type GetAutomaticClusterIdentity struct {
+	// The list of User Assigned Managed Identity IDs assigned to this Managed Kubernetes Automatic Cluster.
+	IdentityIds []string `pulumi:"identityIds"`
+	// The Principal ID of the System Assigned Managed Service Identity that is configured on this Managed Kubernetes Automatic Cluster.
+	PrincipalId string `pulumi:"principalId"`
+	// The Tenant ID of the System Assigned Managed Service Identity that is configured on this Managed Kubernetes Automatic Cluster.
+	TenantId string `pulumi:"tenantId"`
+	// The type of Managed Service Identity that is configured on this Managed Kubernetes Automatic Cluster.
+	Type string `pulumi:"type"`
+}
+
+// GetAutomaticClusterIdentityInput is an input type that accepts GetAutomaticClusterIdentityArgs and GetAutomaticClusterIdentityOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterIdentityInput` via:
+//
+//	GetAutomaticClusterIdentityArgs{...}
+type GetAutomaticClusterIdentityInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterIdentityOutput() GetAutomaticClusterIdentityOutput
+	ToGetAutomaticClusterIdentityOutputWithContext(context.Context) GetAutomaticClusterIdentityOutput
+}
+
+type GetAutomaticClusterIdentityArgs struct {
+	// The list of User Assigned Managed Identity IDs assigned to this Managed Kubernetes Automatic Cluster.
+	IdentityIds pulumi.StringArrayInput `pulumi:"identityIds"`
+	// The Principal ID of the System Assigned Managed Service Identity that is configured on this Managed Kubernetes Automatic Cluster.
+	PrincipalId pulumi.StringInput `pulumi:"principalId"`
+	// The Tenant ID of the System Assigned Managed Service Identity that is configured on this Managed Kubernetes Automatic Cluster.
+	TenantId pulumi.StringInput `pulumi:"tenantId"`
+	// The type of Managed Service Identity that is configured on this Managed Kubernetes Automatic Cluster.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetAutomaticClusterIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterIdentity)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterIdentityArgs) ToGetAutomaticClusterIdentityOutput() GetAutomaticClusterIdentityOutput {
+	return i.ToGetAutomaticClusterIdentityOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterIdentityArgs) ToGetAutomaticClusterIdentityOutputWithContext(ctx context.Context) GetAutomaticClusterIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterIdentityOutput)
+}
+
+// GetAutomaticClusterIdentityArrayInput is an input type that accepts GetAutomaticClusterIdentityArray and GetAutomaticClusterIdentityArrayOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterIdentityArrayInput` via:
+//
+//	GetAutomaticClusterIdentityArray{ GetAutomaticClusterIdentityArgs{...} }
+type GetAutomaticClusterIdentityArrayInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterIdentityArrayOutput() GetAutomaticClusterIdentityArrayOutput
+	ToGetAutomaticClusterIdentityArrayOutputWithContext(context.Context) GetAutomaticClusterIdentityArrayOutput
+}
+
+type GetAutomaticClusterIdentityArray []GetAutomaticClusterIdentityInput
+
+func (GetAutomaticClusterIdentityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterIdentity)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterIdentityArray) ToGetAutomaticClusterIdentityArrayOutput() GetAutomaticClusterIdentityArrayOutput {
+	return i.ToGetAutomaticClusterIdentityArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterIdentityArray) ToGetAutomaticClusterIdentityArrayOutputWithContext(ctx context.Context) GetAutomaticClusterIdentityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterIdentityArrayOutput)
+}
+
+type GetAutomaticClusterIdentityOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterIdentity)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterIdentityOutput) ToGetAutomaticClusterIdentityOutput() GetAutomaticClusterIdentityOutput {
+	return o
+}
+
+func (o GetAutomaticClusterIdentityOutput) ToGetAutomaticClusterIdentityOutputWithContext(ctx context.Context) GetAutomaticClusterIdentityOutput {
+	return o
+}
+
+// The list of User Assigned Managed Identity IDs assigned to this Managed Kubernetes Automatic Cluster.
+func (o GetAutomaticClusterIdentityOutput) IdentityIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAutomaticClusterIdentity) []string { return v.IdentityIds }).(pulumi.StringArrayOutput)
+}
+
+// The Principal ID of the System Assigned Managed Service Identity that is configured on this Managed Kubernetes Automatic Cluster.
+func (o GetAutomaticClusterIdentityOutput) PrincipalId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterIdentity) string { return v.PrincipalId }).(pulumi.StringOutput)
+}
+
+// The Tenant ID of the System Assigned Managed Service Identity that is configured on this Managed Kubernetes Automatic Cluster.
+func (o GetAutomaticClusterIdentityOutput) TenantId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterIdentity) string { return v.TenantId }).(pulumi.StringOutput)
+}
+
+// The type of Managed Service Identity that is configured on this Managed Kubernetes Automatic Cluster.
+func (o GetAutomaticClusterIdentityOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterIdentity) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetAutomaticClusterIdentityArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterIdentityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterIdentity)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterIdentityArrayOutput) ToGetAutomaticClusterIdentityArrayOutput() GetAutomaticClusterIdentityArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterIdentityArrayOutput) ToGetAutomaticClusterIdentityArrayOutputWithContext(ctx context.Context) GetAutomaticClusterIdentityArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterIdentityArrayOutput) Index(i pulumi.IntInput) GetAutomaticClusterIdentityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutomaticClusterIdentity {
+		return vs[0].([]GetAutomaticClusterIdentity)[vs[1].(int)]
+	}).(GetAutomaticClusterIdentityOutput)
+}
+
+type GetAutomaticClusterKubeConfig struct {
+	// Base64 encoded public certificate used by clients to authenticate to the Kubernetes cluster.
+	ClientCertificate string `pulumi:"clientCertificate"`
+	// Base64 encoded private key used by clients to authenticate to the Kubernetes cluster.
+	ClientKey string `pulumi:"clientKey"`
+	// Base64 encoded public CA certificate used as the root of trust for the Kubernetes cluster.
+	ClusterCaCertificate string `pulumi:"clusterCaCertificate"`
+	// The Kubernetes cluster server host.
+	Host string `pulumi:"host"`
+	// A password or token used to authenticate to the Kubernetes cluster.
+	Password string `pulumi:"password"`
+	// A username used to authenticate to the Kubernetes cluster.
+	Username string `pulumi:"username"`
+}
+
+// GetAutomaticClusterKubeConfigInput is an input type that accepts GetAutomaticClusterKubeConfigArgs and GetAutomaticClusterKubeConfigOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterKubeConfigInput` via:
+//
+//	GetAutomaticClusterKubeConfigArgs{...}
+type GetAutomaticClusterKubeConfigInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterKubeConfigOutput() GetAutomaticClusterKubeConfigOutput
+	ToGetAutomaticClusterKubeConfigOutputWithContext(context.Context) GetAutomaticClusterKubeConfigOutput
+}
+
+type GetAutomaticClusterKubeConfigArgs struct {
+	// Base64 encoded public certificate used by clients to authenticate to the Kubernetes cluster.
+	ClientCertificate pulumi.StringInput `pulumi:"clientCertificate"`
+	// Base64 encoded private key used by clients to authenticate to the Kubernetes cluster.
+	ClientKey pulumi.StringInput `pulumi:"clientKey"`
+	// Base64 encoded public CA certificate used as the root of trust for the Kubernetes cluster.
+	ClusterCaCertificate pulumi.StringInput `pulumi:"clusterCaCertificate"`
+	// The Kubernetes cluster server host.
+	Host pulumi.StringInput `pulumi:"host"`
+	// A password or token used to authenticate to the Kubernetes cluster.
+	Password pulumi.StringInput `pulumi:"password"`
+	// A username used to authenticate to the Kubernetes cluster.
+	Username pulumi.StringInput `pulumi:"username"`
+}
+
+func (GetAutomaticClusterKubeConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterKubeConfig)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterKubeConfigArgs) ToGetAutomaticClusterKubeConfigOutput() GetAutomaticClusterKubeConfigOutput {
+	return i.ToGetAutomaticClusterKubeConfigOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterKubeConfigArgs) ToGetAutomaticClusterKubeConfigOutputWithContext(ctx context.Context) GetAutomaticClusterKubeConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterKubeConfigOutput)
+}
+
+// GetAutomaticClusterKubeConfigArrayInput is an input type that accepts GetAutomaticClusterKubeConfigArray and GetAutomaticClusterKubeConfigArrayOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterKubeConfigArrayInput` via:
+//
+//	GetAutomaticClusterKubeConfigArray{ GetAutomaticClusterKubeConfigArgs{...} }
+type GetAutomaticClusterKubeConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterKubeConfigArrayOutput() GetAutomaticClusterKubeConfigArrayOutput
+	ToGetAutomaticClusterKubeConfigArrayOutputWithContext(context.Context) GetAutomaticClusterKubeConfigArrayOutput
+}
+
+type GetAutomaticClusterKubeConfigArray []GetAutomaticClusterKubeConfigInput
+
+func (GetAutomaticClusterKubeConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterKubeConfig)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterKubeConfigArray) ToGetAutomaticClusterKubeConfigArrayOutput() GetAutomaticClusterKubeConfigArrayOutput {
+	return i.ToGetAutomaticClusterKubeConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterKubeConfigArray) ToGetAutomaticClusterKubeConfigArrayOutputWithContext(ctx context.Context) GetAutomaticClusterKubeConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterKubeConfigArrayOutput)
+}
+
+type GetAutomaticClusterKubeConfigOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterKubeConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterKubeConfig)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterKubeConfigOutput) ToGetAutomaticClusterKubeConfigOutput() GetAutomaticClusterKubeConfigOutput {
+	return o
+}
+
+func (o GetAutomaticClusterKubeConfigOutput) ToGetAutomaticClusterKubeConfigOutputWithContext(ctx context.Context) GetAutomaticClusterKubeConfigOutput {
+	return o
+}
+
+// Base64 encoded public certificate used by clients to authenticate to the Kubernetes cluster.
+func (o GetAutomaticClusterKubeConfigOutput) ClientCertificate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterKubeConfig) string { return v.ClientCertificate }).(pulumi.StringOutput)
+}
+
+// Base64 encoded private key used by clients to authenticate to the Kubernetes cluster.
+func (o GetAutomaticClusterKubeConfigOutput) ClientKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterKubeConfig) string { return v.ClientKey }).(pulumi.StringOutput)
+}
+
+// Base64 encoded public CA certificate used as the root of trust for the Kubernetes cluster.
+func (o GetAutomaticClusterKubeConfigOutput) ClusterCaCertificate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterKubeConfig) string { return v.ClusterCaCertificate }).(pulumi.StringOutput)
+}
+
+// The Kubernetes cluster server host.
+func (o GetAutomaticClusterKubeConfigOutput) Host() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterKubeConfig) string { return v.Host }).(pulumi.StringOutput)
+}
+
+// A password or token used to authenticate to the Kubernetes cluster.
+func (o GetAutomaticClusterKubeConfigOutput) Password() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterKubeConfig) string { return v.Password }).(pulumi.StringOutput)
+}
+
+// A username used to authenticate to the Kubernetes cluster.
+func (o GetAutomaticClusterKubeConfigOutput) Username() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterKubeConfig) string { return v.Username }).(pulumi.StringOutput)
+}
+
+type GetAutomaticClusterKubeConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterKubeConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterKubeConfig)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterKubeConfigArrayOutput) ToGetAutomaticClusterKubeConfigArrayOutput() GetAutomaticClusterKubeConfigArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterKubeConfigArrayOutput) ToGetAutomaticClusterKubeConfigArrayOutputWithContext(ctx context.Context) GetAutomaticClusterKubeConfigArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterKubeConfigArrayOutput) Index(i pulumi.IntInput) GetAutomaticClusterKubeConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutomaticClusterKubeConfig {
+		return vs[0].([]GetAutomaticClusterKubeConfig)[vs[1].(int)]
+	}).(GetAutomaticClusterKubeConfigOutput)
+}
+
+type GetAutomaticClusterKubeletIdentity struct {
+	// The Client ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+	ClientId string `pulumi:"clientId"`
+	// The Object ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+	ObjectId string `pulumi:"objectId"`
+	// The ID of the User Assigned Identity used by the Web App Routing ingress controller.
+	UserAssignedIdentityId string `pulumi:"userAssignedIdentityId"`
+}
+
+// GetAutomaticClusterKubeletIdentityInput is an input type that accepts GetAutomaticClusterKubeletIdentityArgs and GetAutomaticClusterKubeletIdentityOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterKubeletIdentityInput` via:
+//
+//	GetAutomaticClusterKubeletIdentityArgs{...}
+type GetAutomaticClusterKubeletIdentityInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterKubeletIdentityOutput() GetAutomaticClusterKubeletIdentityOutput
+	ToGetAutomaticClusterKubeletIdentityOutputWithContext(context.Context) GetAutomaticClusterKubeletIdentityOutput
+}
+
+type GetAutomaticClusterKubeletIdentityArgs struct {
+	// The Client ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The Object ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+	ObjectId pulumi.StringInput `pulumi:"objectId"`
+	// The ID of the User Assigned Identity used by the Web App Routing ingress controller.
+	UserAssignedIdentityId pulumi.StringInput `pulumi:"userAssignedIdentityId"`
+}
+
+func (GetAutomaticClusterKubeletIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterKubeletIdentity)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterKubeletIdentityArgs) ToGetAutomaticClusterKubeletIdentityOutput() GetAutomaticClusterKubeletIdentityOutput {
+	return i.ToGetAutomaticClusterKubeletIdentityOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterKubeletIdentityArgs) ToGetAutomaticClusterKubeletIdentityOutputWithContext(ctx context.Context) GetAutomaticClusterKubeletIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterKubeletIdentityOutput)
+}
+
+// GetAutomaticClusterKubeletIdentityArrayInput is an input type that accepts GetAutomaticClusterKubeletIdentityArray and GetAutomaticClusterKubeletIdentityArrayOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterKubeletIdentityArrayInput` via:
+//
+//	GetAutomaticClusterKubeletIdentityArray{ GetAutomaticClusterKubeletIdentityArgs{...} }
+type GetAutomaticClusterKubeletIdentityArrayInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterKubeletIdentityArrayOutput() GetAutomaticClusterKubeletIdentityArrayOutput
+	ToGetAutomaticClusterKubeletIdentityArrayOutputWithContext(context.Context) GetAutomaticClusterKubeletIdentityArrayOutput
+}
+
+type GetAutomaticClusterKubeletIdentityArray []GetAutomaticClusterKubeletIdentityInput
+
+func (GetAutomaticClusterKubeletIdentityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterKubeletIdentity)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterKubeletIdentityArray) ToGetAutomaticClusterKubeletIdentityArrayOutput() GetAutomaticClusterKubeletIdentityArrayOutput {
+	return i.ToGetAutomaticClusterKubeletIdentityArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterKubeletIdentityArray) ToGetAutomaticClusterKubeletIdentityArrayOutputWithContext(ctx context.Context) GetAutomaticClusterKubeletIdentityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterKubeletIdentityArrayOutput)
+}
+
+type GetAutomaticClusterKubeletIdentityOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterKubeletIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterKubeletIdentity)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterKubeletIdentityOutput) ToGetAutomaticClusterKubeletIdentityOutput() GetAutomaticClusterKubeletIdentityOutput {
+	return o
+}
+
+func (o GetAutomaticClusterKubeletIdentityOutput) ToGetAutomaticClusterKubeletIdentityOutputWithContext(ctx context.Context) GetAutomaticClusterKubeletIdentityOutput {
+	return o
+}
+
+// The Client ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+func (o GetAutomaticClusterKubeletIdentityOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterKubeletIdentity) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The Object ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+func (o GetAutomaticClusterKubeletIdentityOutput) ObjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterKubeletIdentity) string { return v.ObjectId }).(pulumi.StringOutput)
+}
+
+// The ID of the User Assigned Identity used by the Web App Routing ingress controller.
+func (o GetAutomaticClusterKubeletIdentityOutput) UserAssignedIdentityId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterKubeletIdentity) string { return v.UserAssignedIdentityId }).(pulumi.StringOutput)
+}
+
+type GetAutomaticClusterKubeletIdentityArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterKubeletIdentityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterKubeletIdentity)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterKubeletIdentityArrayOutput) ToGetAutomaticClusterKubeletIdentityArrayOutput() GetAutomaticClusterKubeletIdentityArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterKubeletIdentityArrayOutput) ToGetAutomaticClusterKubeletIdentityArrayOutputWithContext(ctx context.Context) GetAutomaticClusterKubeletIdentityArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterKubeletIdentityArrayOutput) Index(i pulumi.IntInput) GetAutomaticClusterKubeletIdentityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutomaticClusterKubeletIdentity {
+		return vs[0].([]GetAutomaticClusterKubeletIdentity)[vs[1].(int)]
+	}).(GetAutomaticClusterKubeletIdentityOutput)
+}
+
+type GetAutomaticClusterPrivateCluster struct {
+	// The ID of the Private DNS Zone used by this Managed Kubernetes Automatic Cluster.
+	PrivateDnsZoneId string `pulumi:"privateDnsZoneId"`
+	// If the public FQDN for this Managed Kubernetes Automatic Cluster is enabled.
+	PublicFullyQualifiedDomainNameEnabled bool `pulumi:"publicFullyQualifiedDomainNameEnabled"`
+}
+
+// GetAutomaticClusterPrivateClusterInput is an input type that accepts GetAutomaticClusterPrivateClusterArgs and GetAutomaticClusterPrivateClusterOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterPrivateClusterInput` via:
+//
+//	GetAutomaticClusterPrivateClusterArgs{...}
+type GetAutomaticClusterPrivateClusterInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterPrivateClusterOutput() GetAutomaticClusterPrivateClusterOutput
+	ToGetAutomaticClusterPrivateClusterOutputWithContext(context.Context) GetAutomaticClusterPrivateClusterOutput
+}
+
+type GetAutomaticClusterPrivateClusterArgs struct {
+	// The ID of the Private DNS Zone used by this Managed Kubernetes Automatic Cluster.
+	PrivateDnsZoneId pulumi.StringInput `pulumi:"privateDnsZoneId"`
+	// If the public FQDN for this Managed Kubernetes Automatic Cluster is enabled.
+	PublicFullyQualifiedDomainNameEnabled pulumi.BoolInput `pulumi:"publicFullyQualifiedDomainNameEnabled"`
+}
+
+func (GetAutomaticClusterPrivateClusterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterPrivateCluster)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterPrivateClusterArgs) ToGetAutomaticClusterPrivateClusterOutput() GetAutomaticClusterPrivateClusterOutput {
+	return i.ToGetAutomaticClusterPrivateClusterOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterPrivateClusterArgs) ToGetAutomaticClusterPrivateClusterOutputWithContext(ctx context.Context) GetAutomaticClusterPrivateClusterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterPrivateClusterOutput)
+}
+
+// GetAutomaticClusterPrivateClusterArrayInput is an input type that accepts GetAutomaticClusterPrivateClusterArray and GetAutomaticClusterPrivateClusterArrayOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterPrivateClusterArrayInput` via:
+//
+//	GetAutomaticClusterPrivateClusterArray{ GetAutomaticClusterPrivateClusterArgs{...} }
+type GetAutomaticClusterPrivateClusterArrayInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterPrivateClusterArrayOutput() GetAutomaticClusterPrivateClusterArrayOutput
+	ToGetAutomaticClusterPrivateClusterArrayOutputWithContext(context.Context) GetAutomaticClusterPrivateClusterArrayOutput
+}
+
+type GetAutomaticClusterPrivateClusterArray []GetAutomaticClusterPrivateClusterInput
+
+func (GetAutomaticClusterPrivateClusterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterPrivateCluster)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterPrivateClusterArray) ToGetAutomaticClusterPrivateClusterArrayOutput() GetAutomaticClusterPrivateClusterArrayOutput {
+	return i.ToGetAutomaticClusterPrivateClusterArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterPrivateClusterArray) ToGetAutomaticClusterPrivateClusterArrayOutputWithContext(ctx context.Context) GetAutomaticClusterPrivateClusterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterPrivateClusterArrayOutput)
+}
+
+type GetAutomaticClusterPrivateClusterOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterPrivateClusterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterPrivateCluster)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterPrivateClusterOutput) ToGetAutomaticClusterPrivateClusterOutput() GetAutomaticClusterPrivateClusterOutput {
+	return o
+}
+
+func (o GetAutomaticClusterPrivateClusterOutput) ToGetAutomaticClusterPrivateClusterOutputWithContext(ctx context.Context) GetAutomaticClusterPrivateClusterOutput {
+	return o
+}
+
+// The ID of the Private DNS Zone used by this Managed Kubernetes Automatic Cluster.
+func (o GetAutomaticClusterPrivateClusterOutput) PrivateDnsZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterPrivateCluster) string { return v.PrivateDnsZoneId }).(pulumi.StringOutput)
+}
+
+// If the public FQDN for this Managed Kubernetes Automatic Cluster is enabled.
+func (o GetAutomaticClusterPrivateClusterOutput) PublicFullyQualifiedDomainNameEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAutomaticClusterPrivateCluster) bool { return v.PublicFullyQualifiedDomainNameEnabled }).(pulumi.BoolOutput)
+}
+
+type GetAutomaticClusterPrivateClusterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterPrivateClusterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterPrivateCluster)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterPrivateClusterArrayOutput) ToGetAutomaticClusterPrivateClusterArrayOutput() GetAutomaticClusterPrivateClusterArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterPrivateClusterArrayOutput) ToGetAutomaticClusterPrivateClusterArrayOutputWithContext(ctx context.Context) GetAutomaticClusterPrivateClusterArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterPrivateClusterArrayOutput) Index(i pulumi.IntInput) GetAutomaticClusterPrivateClusterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutomaticClusterPrivateCluster {
+		return vs[0].([]GetAutomaticClusterPrivateCluster)[vs[1].(int)]
+	}).(GetAutomaticClusterPrivateClusterOutput)
+}
+
+type GetAutomaticClusterServiceMesh struct {
+	// A `certificateAuthority` block as documented below.
+	CertificateAuthorities []GetAutomaticClusterServiceMeshCertificateAuthority `pulumi:"certificateAuthorities"`
+	// If the Istio External Ingress Gateway is enabled.
+	ExternalIngressGatewayEnabled bool `pulumi:"externalIngressGatewayEnabled"`
+	// If the Istio Internal Ingress Gateway is enabled.
+	InternalIngressGatewayEnabled bool `pulumi:"internalIngressGatewayEnabled"`
+	// The proxy redirect mechanism configured for the Istio service mesh.
+	ProxyRedirectMechanism string `pulumi:"proxyRedirectMechanism"`
+	// List of revisions of the Istio control plane. When an upgrade is not in progress, this holds one value. When a canary upgrade is in progress, this can hold two consecutive values. [Learn More](https://learn.microsoft.com/azure/aks/istio-upgrade).
+	Revisions []string `pulumi:"revisions"`
+}
+
+// GetAutomaticClusterServiceMeshInput is an input type that accepts GetAutomaticClusterServiceMeshArgs and GetAutomaticClusterServiceMeshOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterServiceMeshInput` via:
+//
+//	GetAutomaticClusterServiceMeshArgs{...}
+type GetAutomaticClusterServiceMeshInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterServiceMeshOutput() GetAutomaticClusterServiceMeshOutput
+	ToGetAutomaticClusterServiceMeshOutputWithContext(context.Context) GetAutomaticClusterServiceMeshOutput
+}
+
+type GetAutomaticClusterServiceMeshArgs struct {
+	// A `certificateAuthority` block as documented below.
+	CertificateAuthorities GetAutomaticClusterServiceMeshCertificateAuthorityArrayInput `pulumi:"certificateAuthorities"`
+	// If the Istio External Ingress Gateway is enabled.
+	ExternalIngressGatewayEnabled pulumi.BoolInput `pulumi:"externalIngressGatewayEnabled"`
+	// If the Istio Internal Ingress Gateway is enabled.
+	InternalIngressGatewayEnabled pulumi.BoolInput `pulumi:"internalIngressGatewayEnabled"`
+	// The proxy redirect mechanism configured for the Istio service mesh.
+	ProxyRedirectMechanism pulumi.StringInput `pulumi:"proxyRedirectMechanism"`
+	// List of revisions of the Istio control plane. When an upgrade is not in progress, this holds one value. When a canary upgrade is in progress, this can hold two consecutive values. [Learn More](https://learn.microsoft.com/azure/aks/istio-upgrade).
+	Revisions pulumi.StringArrayInput `pulumi:"revisions"`
+}
+
+func (GetAutomaticClusterServiceMeshArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterServiceMesh)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterServiceMeshArgs) ToGetAutomaticClusterServiceMeshOutput() GetAutomaticClusterServiceMeshOutput {
+	return i.ToGetAutomaticClusterServiceMeshOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterServiceMeshArgs) ToGetAutomaticClusterServiceMeshOutputWithContext(ctx context.Context) GetAutomaticClusterServiceMeshOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterServiceMeshOutput)
+}
+
+// GetAutomaticClusterServiceMeshArrayInput is an input type that accepts GetAutomaticClusterServiceMeshArray and GetAutomaticClusterServiceMeshArrayOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterServiceMeshArrayInput` via:
+//
+//	GetAutomaticClusterServiceMeshArray{ GetAutomaticClusterServiceMeshArgs{...} }
+type GetAutomaticClusterServiceMeshArrayInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterServiceMeshArrayOutput() GetAutomaticClusterServiceMeshArrayOutput
+	ToGetAutomaticClusterServiceMeshArrayOutputWithContext(context.Context) GetAutomaticClusterServiceMeshArrayOutput
+}
+
+type GetAutomaticClusterServiceMeshArray []GetAutomaticClusterServiceMeshInput
+
+func (GetAutomaticClusterServiceMeshArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterServiceMesh)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterServiceMeshArray) ToGetAutomaticClusterServiceMeshArrayOutput() GetAutomaticClusterServiceMeshArrayOutput {
+	return i.ToGetAutomaticClusterServiceMeshArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterServiceMeshArray) ToGetAutomaticClusterServiceMeshArrayOutputWithContext(ctx context.Context) GetAutomaticClusterServiceMeshArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterServiceMeshArrayOutput)
+}
+
+type GetAutomaticClusterServiceMeshOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterServiceMeshOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterServiceMesh)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterServiceMeshOutput) ToGetAutomaticClusterServiceMeshOutput() GetAutomaticClusterServiceMeshOutput {
+	return o
+}
+
+func (o GetAutomaticClusterServiceMeshOutput) ToGetAutomaticClusterServiceMeshOutputWithContext(ctx context.Context) GetAutomaticClusterServiceMeshOutput {
+	return o
+}
+
+// A `certificateAuthority` block as documented below.
+func (o GetAutomaticClusterServiceMeshOutput) CertificateAuthorities() GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput {
+	return o.ApplyT(func(v GetAutomaticClusterServiceMesh) []GetAutomaticClusterServiceMeshCertificateAuthority {
+		return v.CertificateAuthorities
+	}).(GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput)
+}
+
+// If the Istio External Ingress Gateway is enabled.
+func (o GetAutomaticClusterServiceMeshOutput) ExternalIngressGatewayEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAutomaticClusterServiceMesh) bool { return v.ExternalIngressGatewayEnabled }).(pulumi.BoolOutput)
+}
+
+// If the Istio Internal Ingress Gateway is enabled.
+func (o GetAutomaticClusterServiceMeshOutput) InternalIngressGatewayEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAutomaticClusterServiceMesh) bool { return v.InternalIngressGatewayEnabled }).(pulumi.BoolOutput)
+}
+
+// The proxy redirect mechanism configured for the Istio service mesh.
+func (o GetAutomaticClusterServiceMeshOutput) ProxyRedirectMechanism() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterServiceMesh) string { return v.ProxyRedirectMechanism }).(pulumi.StringOutput)
+}
+
+// List of revisions of the Istio control plane. When an upgrade is not in progress, this holds one value. When a canary upgrade is in progress, this can hold two consecutive values. [Learn More](https://learn.microsoft.com/azure/aks/istio-upgrade).
+func (o GetAutomaticClusterServiceMeshOutput) Revisions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAutomaticClusterServiceMesh) []string { return v.Revisions }).(pulumi.StringArrayOutput)
+}
+
+type GetAutomaticClusterServiceMeshArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterServiceMeshArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterServiceMesh)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterServiceMeshArrayOutput) ToGetAutomaticClusterServiceMeshArrayOutput() GetAutomaticClusterServiceMeshArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterServiceMeshArrayOutput) ToGetAutomaticClusterServiceMeshArrayOutputWithContext(ctx context.Context) GetAutomaticClusterServiceMeshArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterServiceMeshArrayOutput) Index(i pulumi.IntInput) GetAutomaticClusterServiceMeshOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutomaticClusterServiceMesh {
+		return vs[0].([]GetAutomaticClusterServiceMesh)[vs[1].(int)]
+	}).(GetAutomaticClusterServiceMeshOutput)
+}
+
+type GetAutomaticClusterServiceMeshCertificateAuthority struct {
+	// The certificate chain object name in Azure Key Vault.
+	CertificateChainObjectName string `pulumi:"certificateChainObjectName"`
+	// The intermediate certificate object name in Azure Key Vault.
+	CertificateObjectName string `pulumi:"certificateObjectName"`
+	// The intermediate certificate private key object name in Azure Key Vault.
+	KeyObjectName string `pulumi:"keyObjectName"`
+	// The resource ID of the Key Vault.
+	KeyVaultId string `pulumi:"keyVaultId"`
+	// The root certificate object name in Azure Key Vault.
+	RootCertificateObjectName string `pulumi:"rootCertificateObjectName"`
+}
+
+// GetAutomaticClusterServiceMeshCertificateAuthorityInput is an input type that accepts GetAutomaticClusterServiceMeshCertificateAuthorityArgs and GetAutomaticClusterServiceMeshCertificateAuthorityOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterServiceMeshCertificateAuthorityInput` via:
+//
+//	GetAutomaticClusterServiceMeshCertificateAuthorityArgs{...}
+type GetAutomaticClusterServiceMeshCertificateAuthorityInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterServiceMeshCertificateAuthorityOutput() GetAutomaticClusterServiceMeshCertificateAuthorityOutput
+	ToGetAutomaticClusterServiceMeshCertificateAuthorityOutputWithContext(context.Context) GetAutomaticClusterServiceMeshCertificateAuthorityOutput
+}
+
+type GetAutomaticClusterServiceMeshCertificateAuthorityArgs struct {
+	// The certificate chain object name in Azure Key Vault.
+	CertificateChainObjectName pulumi.StringInput `pulumi:"certificateChainObjectName"`
+	// The intermediate certificate object name in Azure Key Vault.
+	CertificateObjectName pulumi.StringInput `pulumi:"certificateObjectName"`
+	// The intermediate certificate private key object name in Azure Key Vault.
+	KeyObjectName pulumi.StringInput `pulumi:"keyObjectName"`
+	// The resource ID of the Key Vault.
+	KeyVaultId pulumi.StringInput `pulumi:"keyVaultId"`
+	// The root certificate object name in Azure Key Vault.
+	RootCertificateObjectName pulumi.StringInput `pulumi:"rootCertificateObjectName"`
+}
+
+func (GetAutomaticClusterServiceMeshCertificateAuthorityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterServiceMeshCertificateAuthority)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterServiceMeshCertificateAuthorityArgs) ToGetAutomaticClusterServiceMeshCertificateAuthorityOutput() GetAutomaticClusterServiceMeshCertificateAuthorityOutput {
+	return i.ToGetAutomaticClusterServiceMeshCertificateAuthorityOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterServiceMeshCertificateAuthorityArgs) ToGetAutomaticClusterServiceMeshCertificateAuthorityOutputWithContext(ctx context.Context) GetAutomaticClusterServiceMeshCertificateAuthorityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterServiceMeshCertificateAuthorityOutput)
+}
+
+// GetAutomaticClusterServiceMeshCertificateAuthorityArrayInput is an input type that accepts GetAutomaticClusterServiceMeshCertificateAuthorityArray and GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterServiceMeshCertificateAuthorityArrayInput` via:
+//
+//	GetAutomaticClusterServiceMeshCertificateAuthorityArray{ GetAutomaticClusterServiceMeshCertificateAuthorityArgs{...} }
+type GetAutomaticClusterServiceMeshCertificateAuthorityArrayInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput() GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput
+	ToGetAutomaticClusterServiceMeshCertificateAuthorityArrayOutputWithContext(context.Context) GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput
+}
+
+type GetAutomaticClusterServiceMeshCertificateAuthorityArray []GetAutomaticClusterServiceMeshCertificateAuthorityInput
+
+func (GetAutomaticClusterServiceMeshCertificateAuthorityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterServiceMeshCertificateAuthority)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterServiceMeshCertificateAuthorityArray) ToGetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput() GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput {
+	return i.ToGetAutomaticClusterServiceMeshCertificateAuthorityArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterServiceMeshCertificateAuthorityArray) ToGetAutomaticClusterServiceMeshCertificateAuthorityArrayOutputWithContext(ctx context.Context) GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput)
+}
+
+type GetAutomaticClusterServiceMeshCertificateAuthorityOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterServiceMeshCertificateAuthorityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterServiceMeshCertificateAuthority)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterServiceMeshCertificateAuthorityOutput) ToGetAutomaticClusterServiceMeshCertificateAuthorityOutput() GetAutomaticClusterServiceMeshCertificateAuthorityOutput {
+	return o
+}
+
+func (o GetAutomaticClusterServiceMeshCertificateAuthorityOutput) ToGetAutomaticClusterServiceMeshCertificateAuthorityOutputWithContext(ctx context.Context) GetAutomaticClusterServiceMeshCertificateAuthorityOutput {
+	return o
+}
+
+// The certificate chain object name in Azure Key Vault.
+func (o GetAutomaticClusterServiceMeshCertificateAuthorityOutput) CertificateChainObjectName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterServiceMeshCertificateAuthority) string { return v.CertificateChainObjectName }).(pulumi.StringOutput)
+}
+
+// The intermediate certificate object name in Azure Key Vault.
+func (o GetAutomaticClusterServiceMeshCertificateAuthorityOutput) CertificateObjectName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterServiceMeshCertificateAuthority) string { return v.CertificateObjectName }).(pulumi.StringOutput)
+}
+
+// The intermediate certificate private key object name in Azure Key Vault.
+func (o GetAutomaticClusterServiceMeshCertificateAuthorityOutput) KeyObjectName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterServiceMeshCertificateAuthority) string { return v.KeyObjectName }).(pulumi.StringOutput)
+}
+
+// The resource ID of the Key Vault.
+func (o GetAutomaticClusterServiceMeshCertificateAuthorityOutput) KeyVaultId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterServiceMeshCertificateAuthority) string { return v.KeyVaultId }).(pulumi.StringOutput)
+}
+
+// The root certificate object name in Azure Key Vault.
+func (o GetAutomaticClusterServiceMeshCertificateAuthorityOutput) RootCertificateObjectName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterServiceMeshCertificateAuthority) string { return v.RootCertificateObjectName }).(pulumi.StringOutput)
+}
+
+type GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterServiceMeshCertificateAuthority)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput) ToGetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput() GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput) ToGetAutomaticClusterServiceMeshCertificateAuthorityArrayOutputWithContext(ctx context.Context) GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput) Index(i pulumi.IntInput) GetAutomaticClusterServiceMeshCertificateAuthorityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutomaticClusterServiceMeshCertificateAuthority {
+		return vs[0].([]GetAutomaticClusterServiceMeshCertificateAuthority)[vs[1].(int)]
+	}).(GetAutomaticClusterServiceMeshCertificateAuthorityOutput)
+}
+
+type GetAutomaticClusterWebAppRoutingIngress struct {
+	// The default Nginx controller for the web app routing ingress.
+	DefaultNginxController string `pulumi:"defaultNginxController"`
+	// A list of DNS Zone IDs associated with the web app routing ingress.
+	DnsZoneIds []string `pulumi:"dnsZoneIds"`
+	// If Istio is enabled for the web app routing ingress.
+	IstioEnabled bool `pulumi:"istioEnabled"`
+	// A `webAppRoutingIdentity` block as documented below.
+	WebAppRoutingIdentities []GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity `pulumi:"webAppRoutingIdentities"`
+}
+
+// GetAutomaticClusterWebAppRoutingIngressInput is an input type that accepts GetAutomaticClusterWebAppRoutingIngressArgs and GetAutomaticClusterWebAppRoutingIngressOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterWebAppRoutingIngressInput` via:
+//
+//	GetAutomaticClusterWebAppRoutingIngressArgs{...}
+type GetAutomaticClusterWebAppRoutingIngressInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterWebAppRoutingIngressOutput() GetAutomaticClusterWebAppRoutingIngressOutput
+	ToGetAutomaticClusterWebAppRoutingIngressOutputWithContext(context.Context) GetAutomaticClusterWebAppRoutingIngressOutput
+}
+
+type GetAutomaticClusterWebAppRoutingIngressArgs struct {
+	// The default Nginx controller for the web app routing ingress.
+	DefaultNginxController pulumi.StringInput `pulumi:"defaultNginxController"`
+	// A list of DNS Zone IDs associated with the web app routing ingress.
+	DnsZoneIds pulumi.StringArrayInput `pulumi:"dnsZoneIds"`
+	// If Istio is enabled for the web app routing ingress.
+	IstioEnabled pulumi.BoolInput `pulumi:"istioEnabled"`
+	// A `webAppRoutingIdentity` block as documented below.
+	WebAppRoutingIdentities GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayInput `pulumi:"webAppRoutingIdentities"`
+}
+
+func (GetAutomaticClusterWebAppRoutingIngressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterWebAppRoutingIngress)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterWebAppRoutingIngressArgs) ToGetAutomaticClusterWebAppRoutingIngressOutput() GetAutomaticClusterWebAppRoutingIngressOutput {
+	return i.ToGetAutomaticClusterWebAppRoutingIngressOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterWebAppRoutingIngressArgs) ToGetAutomaticClusterWebAppRoutingIngressOutputWithContext(ctx context.Context) GetAutomaticClusterWebAppRoutingIngressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterWebAppRoutingIngressOutput)
+}
+
+// GetAutomaticClusterWebAppRoutingIngressArrayInput is an input type that accepts GetAutomaticClusterWebAppRoutingIngressArray and GetAutomaticClusterWebAppRoutingIngressArrayOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterWebAppRoutingIngressArrayInput` via:
+//
+//	GetAutomaticClusterWebAppRoutingIngressArray{ GetAutomaticClusterWebAppRoutingIngressArgs{...} }
+type GetAutomaticClusterWebAppRoutingIngressArrayInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterWebAppRoutingIngressArrayOutput() GetAutomaticClusterWebAppRoutingIngressArrayOutput
+	ToGetAutomaticClusterWebAppRoutingIngressArrayOutputWithContext(context.Context) GetAutomaticClusterWebAppRoutingIngressArrayOutput
+}
+
+type GetAutomaticClusterWebAppRoutingIngressArray []GetAutomaticClusterWebAppRoutingIngressInput
+
+func (GetAutomaticClusterWebAppRoutingIngressArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterWebAppRoutingIngress)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterWebAppRoutingIngressArray) ToGetAutomaticClusterWebAppRoutingIngressArrayOutput() GetAutomaticClusterWebAppRoutingIngressArrayOutput {
+	return i.ToGetAutomaticClusterWebAppRoutingIngressArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterWebAppRoutingIngressArray) ToGetAutomaticClusterWebAppRoutingIngressArrayOutputWithContext(ctx context.Context) GetAutomaticClusterWebAppRoutingIngressArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterWebAppRoutingIngressArrayOutput)
+}
+
+type GetAutomaticClusterWebAppRoutingIngressOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterWebAppRoutingIngressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterWebAppRoutingIngress)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterWebAppRoutingIngressOutput) ToGetAutomaticClusterWebAppRoutingIngressOutput() GetAutomaticClusterWebAppRoutingIngressOutput {
+	return o
+}
+
+func (o GetAutomaticClusterWebAppRoutingIngressOutput) ToGetAutomaticClusterWebAppRoutingIngressOutputWithContext(ctx context.Context) GetAutomaticClusterWebAppRoutingIngressOutput {
+	return o
+}
+
+// The default Nginx controller for the web app routing ingress.
+func (o GetAutomaticClusterWebAppRoutingIngressOutput) DefaultNginxController() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterWebAppRoutingIngress) string { return v.DefaultNginxController }).(pulumi.StringOutput)
+}
+
+// A list of DNS Zone IDs associated with the web app routing ingress.
+func (o GetAutomaticClusterWebAppRoutingIngressOutput) DnsZoneIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAutomaticClusterWebAppRoutingIngress) []string { return v.DnsZoneIds }).(pulumi.StringArrayOutput)
+}
+
+// If Istio is enabled for the web app routing ingress.
+func (o GetAutomaticClusterWebAppRoutingIngressOutput) IstioEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAutomaticClusterWebAppRoutingIngress) bool { return v.IstioEnabled }).(pulumi.BoolOutput)
+}
+
+// A `webAppRoutingIdentity` block as documented below.
+func (o GetAutomaticClusterWebAppRoutingIngressOutput) WebAppRoutingIdentities() GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput {
+	return o.ApplyT(func(v GetAutomaticClusterWebAppRoutingIngress) []GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity {
+		return v.WebAppRoutingIdentities
+	}).(GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput)
+}
+
+type GetAutomaticClusterWebAppRoutingIngressArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterWebAppRoutingIngressArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterWebAppRoutingIngress)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterWebAppRoutingIngressArrayOutput) ToGetAutomaticClusterWebAppRoutingIngressArrayOutput() GetAutomaticClusterWebAppRoutingIngressArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterWebAppRoutingIngressArrayOutput) ToGetAutomaticClusterWebAppRoutingIngressArrayOutputWithContext(ctx context.Context) GetAutomaticClusterWebAppRoutingIngressArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterWebAppRoutingIngressArrayOutput) Index(i pulumi.IntInput) GetAutomaticClusterWebAppRoutingIngressOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutomaticClusterWebAppRoutingIngress {
+		return vs[0].([]GetAutomaticClusterWebAppRoutingIngress)[vs[1].(int)]
+	}).(GetAutomaticClusterWebAppRoutingIngressOutput)
+}
+
+type GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity struct {
+	// The Client ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+	ClientId string `pulumi:"clientId"`
+	// The Object ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+	ObjectId string `pulumi:"objectId"`
+	// The ID of the User Assigned Identity used by the Web App Routing ingress controller.
+	UserAssignedIdentityId string `pulumi:"userAssignedIdentityId"`
+}
+
+// GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityInput is an input type that accepts GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArgs and GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityInput` via:
+//
+//	GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArgs{...}
+type GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput() GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput
+	ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutputWithContext(context.Context) GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput
+}
+
+type GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArgs struct {
+	// The Client ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The Object ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+	ObjectId pulumi.StringInput `pulumi:"objectId"`
+	// The ID of the User Assigned Identity used by the Web App Routing ingress controller.
+	UserAssignedIdentityId pulumi.StringInput `pulumi:"userAssignedIdentityId"`
+}
+
+func (GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArgs) ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput() GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput {
+	return i.ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArgs) ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutputWithContext(ctx context.Context) GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput)
+}
+
+// GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayInput is an input type that accepts GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArray and GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput values.
+// You can construct a concrete instance of `GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayInput` via:
+//
+//	GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArray{ GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArgs{...} }
+type GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayInput interface {
+	pulumi.Input
+
+	ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput() GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput
+	ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutputWithContext(context.Context) GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput
+}
+
+type GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArray []GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityInput
+
+func (GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity)(nil)).Elem()
+}
+
+func (i GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArray) ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput() GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput {
+	return i.ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArray) ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutputWithContext(ctx context.Context) GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput)
+}
+
+type GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput) ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput() GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput {
+	return o
+}
+
+func (o GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput) ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutputWithContext(ctx context.Context) GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput {
+	return o
+}
+
+// The Client ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+func (o GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The Object ID of the user-defined Managed Identity used by the Web App Routing ingress controller.
+func (o GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput) ObjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity) string { return v.ObjectId }).(pulumi.StringOutput)
+}
+
+// The ID of the User Assigned Identity used by the Web App Routing ingress controller.
+func (o GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput) UserAssignedIdentityId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity) string {
+		return v.UserAssignedIdentityId
+	}).(pulumi.StringOutput)
+}
+
+type GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity)(nil)).Elem()
+}
+
+func (o GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput) ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput() GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput) ToGetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutputWithContext(ctx context.Context) GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput {
+	return o
+}
+
+func (o GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput) Index(i pulumi.IntInput) GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity {
+		return vs[0].([]GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentity)[vs[1].(int)]
+	}).(GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput)
+}
+
 type GetClusterNodePoolUpgradeSetting struct {
-	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
+	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
 	DrainTimeoutInMinutes int `pulumi:"drainTimeoutInMinutes"`
 	// The maximum number or percentage of nodes which will be added to the Node Pool size during an upgrade.
 	MaxSurge string `pulumi:"maxSurge"`
@@ -24753,7 +26272,7 @@ type GetClusterNodePoolUpgradeSettingInput interface {
 }
 
 type GetClusterNodePoolUpgradeSettingArgs struct {
-	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
+	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
 	DrainTimeoutInMinutes pulumi.IntInput `pulumi:"drainTimeoutInMinutes"`
 	// The maximum number or percentage of nodes which will be added to the Node Pool size during an upgrade.
 	MaxSurge pulumi.StringInput `pulumi:"maxSurge"`
@@ -24816,7 +26335,7 @@ func (o GetClusterNodePoolUpgradeSettingOutput) ToGetClusterNodePoolUpgradeSetti
 	return o
 }
 
-// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
+// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
 func (o GetClusterNodePoolUpgradeSettingOutput) DrainTimeoutInMinutes() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClusterNodePoolUpgradeSetting) int { return v.DrainTimeoutInMinutes }).(pulumi.IntOutput)
 }
@@ -25111,7 +26630,7 @@ type GetKubernetesClusterAgentPoolProfile struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The type of Managed Service Identity that is configured on this Kubernetes Cluster.
 	Type string `pulumi:"type"`
-	// A `upgradeSettings` block as documented below.
+	// A `upgradeSettings` block as defined below.
 	UpgradeSettings []GetKubernetesClusterAgentPoolProfileUpgradeSetting `pulumi:"upgradeSettings"`
 	// The size of each VM in the Agent Pool (e.g. `Standard_F1`).
 	VmSize string `pulumi:"vmSize"`
@@ -25161,7 +26680,7 @@ type GetKubernetesClusterAgentPoolProfileArgs struct {
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// The type of Managed Service Identity that is configured on this Kubernetes Cluster.
 	Type pulumi.StringInput `pulumi:"type"`
-	// A `upgradeSettings` block as documented below.
+	// A `upgradeSettings` block as defined below.
 	UpgradeSettings GetKubernetesClusterAgentPoolProfileUpgradeSettingArrayInput `pulumi:"upgradeSettings"`
 	// The size of each VM in the Agent Pool (e.g. `Standard_F1`).
 	VmSize pulumi.StringInput `pulumi:"vmSize"`
@@ -25295,7 +26814,7 @@ func (o GetKubernetesClusterAgentPoolProfileOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesClusterAgentPoolProfile) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// A `upgradeSettings` block as documented below.
+// A `upgradeSettings` block as defined below.
 func (o GetKubernetesClusterAgentPoolProfileOutput) UpgradeSettings() GetKubernetesClusterAgentPoolProfileUpgradeSettingArrayOutput {
 	return o.ApplyT(func(v GetKubernetesClusterAgentPoolProfile) []GetKubernetesClusterAgentPoolProfileUpgradeSetting {
 		return v.UpgradeSettings
@@ -25338,7 +26857,7 @@ func (o GetKubernetesClusterAgentPoolProfileArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetKubernetesClusterAgentPoolProfileUpgradeSetting struct {
-	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
+	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
 	DrainTimeoutInMinutes int `pulumi:"drainTimeoutInMinutes"`
 	// The maximum number or percentage of nodes that will be added to the Node Pool size during an upgrade.
 	MaxSurge       string `pulumi:"maxSurge"`
@@ -25361,7 +26880,7 @@ type GetKubernetesClusterAgentPoolProfileUpgradeSettingInput interface {
 }
 
 type GetKubernetesClusterAgentPoolProfileUpgradeSettingArgs struct {
-	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
+	// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
 	DrainTimeoutInMinutes pulumi.IntInput `pulumi:"drainTimeoutInMinutes"`
 	// The maximum number or percentage of nodes that will be added to the Node Pool size during an upgrade.
 	MaxSurge       pulumi.StringInput `pulumi:"maxSurge"`
@@ -25423,7 +26942,7 @@ func (o GetKubernetesClusterAgentPoolProfileUpgradeSettingOutput) ToGetKubernete
 	return o
 }
 
-// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honors waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
+// The amount of time in minutes to wait on eviction of pods and graceful termination per node. This eviction wait time honours waiting on pod disruption budgets. If this time is exceeded, the upgrade fails.
 func (o GetKubernetesClusterAgentPoolProfileUpgradeSettingOutput) DrainTimeoutInMinutes() pulumi.IntOutput {
 	return o.ApplyT(func(v GetKubernetesClusterAgentPoolProfileUpgradeSetting) int { return v.DrainTimeoutInMinutes }).(pulumi.IntOutput)
 }
@@ -26077,7 +27596,7 @@ func (o GetKubernetesClusterIngressApplicationGatewayIngressApplicationGatewayId
 }
 
 type GetKubernetesClusterKeyManagementService struct {
-	// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
+	// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
 	KeyVaultKeyId string `pulumi:"keyVaultKeyId"`
 	// Network access of the key vault. The possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link.
 	KeyVaultNetworkAccess string `pulumi:"keyVaultNetworkAccess"`
@@ -26095,7 +27614,7 @@ type GetKubernetesClusterKeyManagementServiceInput interface {
 }
 
 type GetKubernetesClusterKeyManagementServiceArgs struct {
-	// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
+	// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
 	KeyVaultKeyId pulumi.StringInput `pulumi:"keyVaultKeyId"`
 	// Network access of the key vault. The possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link.
 	KeyVaultNetworkAccess pulumi.StringInput `pulumi:"keyVaultNetworkAccess"`
@@ -26152,7 +27671,7 @@ func (o GetKubernetesClusterKeyManagementServiceOutput) ToGetKubernetesClusterKe
 	return o
 }
 
-// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
+// Identifier of Azure Key Vault key. See [key identifier format](https://learn.microsoft.com/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details.
 func (o GetKubernetesClusterKeyManagementServiceOutput) KeyVaultKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesClusterKeyManagementService) string { return v.KeyVaultKeyId }).(pulumi.StringOutput)
 }
@@ -26183,7 +27702,7 @@ func (o GetKubernetesClusterKeyManagementServiceArrayOutput) Index(i pulumi.IntI
 }
 
 type GetKubernetesClusterKeyVaultSecretsProvider struct {
-	// A `secretIdentity` block as documented below.
+	// A `secretIdentity` block as defined below.
 	SecretIdentities []GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity `pulumi:"secretIdentities"`
 	// Is secret rotation enabled?
 	SecretRotationEnabled bool `pulumi:"secretRotationEnabled"`
@@ -26203,7 +27722,7 @@ type GetKubernetesClusterKeyVaultSecretsProviderInput interface {
 }
 
 type GetKubernetesClusterKeyVaultSecretsProviderArgs struct {
-	// A `secretIdentity` block as documented below.
+	// A `secretIdentity` block as defined below.
 	SecretIdentities GetKubernetesClusterKeyVaultSecretsProviderSecretIdentityArrayInput `pulumi:"secretIdentities"`
 	// Is secret rotation enabled?
 	SecretRotationEnabled pulumi.BoolInput `pulumi:"secretRotationEnabled"`
@@ -26262,7 +27781,7 @@ func (o GetKubernetesClusterKeyVaultSecretsProviderOutput) ToGetKubernetesCluste
 	return o
 }
 
-// A `secretIdentity` block as documented below.
+// A `secretIdentity` block as defined below.
 func (o GetKubernetesClusterKeyVaultSecretsProviderOutput) SecretIdentities() GetKubernetesClusterKeyVaultSecretsProviderSecretIdentityArrayOutput {
 	return o.ApplyT(func(v GetKubernetesClusterKeyVaultSecretsProvider) []GetKubernetesClusterKeyVaultSecretsProviderSecretIdentity {
 		return v.SecretIdentities
@@ -27279,6 +28798,8 @@ type GetKubernetesClusterOmsAgent struct {
 	MsiAuthForMonitoringEnabled bool `pulumi:"msiAuthForMonitoringEnabled"`
 	// An `omsAgentIdentity` block as defined below.
 	OmsAgentIdentities []GetKubernetesClusterOmsAgentOmsAgentIdentity `pulumi:"omsAgentIdentities"`
+	// Is Retina Flow Logs collection enabled? Defaults to `false`.
+	RetinaFlowLogsEnabled bool `pulumi:"retinaFlowLogsEnabled"`
 }
 
 // GetKubernetesClusterOmsAgentInput is an input type that accepts GetKubernetesClusterOmsAgentArgs and GetKubernetesClusterOmsAgentOutput values.
@@ -27299,6 +28820,8 @@ type GetKubernetesClusterOmsAgentArgs struct {
 	MsiAuthForMonitoringEnabled pulumi.BoolInput `pulumi:"msiAuthForMonitoringEnabled"`
 	// An `omsAgentIdentity` block as defined below.
 	OmsAgentIdentities GetKubernetesClusterOmsAgentOmsAgentIdentityArrayInput `pulumi:"omsAgentIdentities"`
+	// Is Retina Flow Logs collection enabled? Defaults to `false`.
+	RetinaFlowLogsEnabled pulumi.BoolInput `pulumi:"retinaFlowLogsEnabled"`
 }
 
 func (GetKubernetesClusterOmsAgentArgs) ElementType() reflect.Type {
@@ -27367,6 +28890,11 @@ func (o GetKubernetesClusterOmsAgentOutput) OmsAgentIdentities() GetKubernetesCl
 	return o.ApplyT(func(v GetKubernetesClusterOmsAgent) []GetKubernetesClusterOmsAgentOmsAgentIdentity {
 		return v.OmsAgentIdentities
 	}).(GetKubernetesClusterOmsAgentOmsAgentIdentityArrayOutput)
+}
+
+// Is Retina Flow Logs collection enabled? Defaults to `false`.
+func (o GetKubernetesClusterOmsAgentOutput) RetinaFlowLogsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetKubernetesClusterOmsAgent) bool { return v.RetinaFlowLogsEnabled }).(pulumi.BoolOutput)
 }
 
 type GetKubernetesClusterOmsAgentArrayOutput struct{ *pulumi.OutputState }
@@ -27505,7 +29033,7 @@ func (o GetKubernetesClusterOmsAgentOmsAgentIdentityArrayOutput) Index(i pulumi.
 }
 
 type GetKubernetesClusterServiceMeshProfile struct {
-	// A `certificateAuthority` block as documented below.
+	// A `certificateAuthority` block as defined below.
 	CertificateAuthorities []GetKubernetesClusterServiceMeshProfileCertificateAuthority `pulumi:"certificateAuthorities"`
 	// Is Istio External Ingress Gateway enabled?
 	ExternalIngressGatewayEnabled bool `pulumi:"externalIngressGatewayEnabled"`
@@ -27529,7 +29057,7 @@ type GetKubernetesClusterServiceMeshProfileInput interface {
 }
 
 type GetKubernetesClusterServiceMeshProfileArgs struct {
-	// A `certificateAuthority` block as documented below.
+	// A `certificateAuthority` block as defined below.
 	CertificateAuthorities GetKubernetesClusterServiceMeshProfileCertificateAuthorityArrayInput `pulumi:"certificateAuthorities"`
 	// Is Istio External Ingress Gateway enabled?
 	ExternalIngressGatewayEnabled pulumi.BoolInput `pulumi:"externalIngressGatewayEnabled"`
@@ -27592,7 +29120,7 @@ func (o GetKubernetesClusterServiceMeshProfileOutput) ToGetKubernetesClusterServ
 	return o
 }
 
-// A `certificateAuthority` block as documented below.
+// A `certificateAuthority` block as defined below.
 func (o GetKubernetesClusterServiceMeshProfileOutput) CertificateAuthorities() GetKubernetesClusterServiceMeshProfileCertificateAuthorityArrayOutput {
 	return o.ApplyT(func(v GetKubernetesClusterServiceMeshProfile) []GetKubernetesClusterServiceMeshProfileCertificateAuthority {
 		return v.CertificateAuthorities
@@ -28207,6 +29735,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterDefaultNodePoolNodeNetworkProfilePtrInput)(nil)).Elem(), KubernetesClusterDefaultNodePoolNodeNetworkProfileArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterDefaultNodePoolNodeNetworkProfileAllowedHostPortInput)(nil)).Elem(), KubernetesClusterDefaultNodePoolNodeNetworkProfileAllowedHostPortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterDefaultNodePoolNodeNetworkProfileAllowedHostPortArrayInput)(nil)).Elem(), KubernetesClusterDefaultNodePoolNodeNetworkProfileAllowedHostPortArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterDefaultNodePoolSecurityInput)(nil)).Elem(), KubernetesClusterDefaultNodePoolSecurityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterDefaultNodePoolSecurityPtrInput)(nil)).Elem(), KubernetesClusterDefaultNodePoolSecurityArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterDefaultNodePoolUpgradeSettingsInput)(nil)).Elem(), KubernetesClusterDefaultNodePoolUpgradeSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterDefaultNodePoolUpgradeSettingsPtrInput)(nil)).Elem(), KubernetesClusterDefaultNodePoolUpgradeSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterExtensionAksAssignedIdentityInput)(nil)).Elem(), KubernetesClusterExtensionAksAssignedIdentityArgs{})
@@ -28273,6 +29803,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolNodeNetworkProfilePtrInput)(nil)).Elem(), KubernetesClusterNodePoolNodeNetworkProfileArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolNodeNetworkProfileAllowedHostPortInput)(nil)).Elem(), KubernetesClusterNodePoolNodeNetworkProfileAllowedHostPortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolNodeNetworkProfileAllowedHostPortArrayInput)(nil)).Elem(), KubernetesClusterNodePoolNodeNetworkProfileAllowedHostPortArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolSecurityInput)(nil)).Elem(), KubernetesClusterNodePoolSecurityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolSecurityPtrInput)(nil)).Elem(), KubernetesClusterNodePoolSecurityArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolUpgradeSettingsInput)(nil)).Elem(), KubernetesClusterNodePoolUpgradeSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolUpgradeSettingsPtrInput)(nil)).Elem(), KubernetesClusterNodePoolUpgradeSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolWindowsProfileInput)(nil)).Elem(), KubernetesClusterNodePoolWindowsProfileArgs{})
@@ -28349,6 +29881,26 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TokenPasswordPassword1PtrInput)(nil)).Elem(), TokenPasswordPassword1Args{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TokenPasswordPassword2Input)(nil)).Elem(), TokenPasswordPassword2Args{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TokenPasswordPassword2PtrInput)(nil)).Elem(), TokenPasswordPassword2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterApiServerAccessInput)(nil)).Elem(), GetAutomaticClusterApiServerAccessArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterApiServerAccessArrayInput)(nil)).Elem(), GetAutomaticClusterApiServerAccessArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterHostedSystemInput)(nil)).Elem(), GetAutomaticClusterHostedSystemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterHostedSystemArrayInput)(nil)).Elem(), GetAutomaticClusterHostedSystemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterIdentityInput)(nil)).Elem(), GetAutomaticClusterIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterIdentityArrayInput)(nil)).Elem(), GetAutomaticClusterIdentityArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterKubeConfigInput)(nil)).Elem(), GetAutomaticClusterKubeConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterKubeConfigArrayInput)(nil)).Elem(), GetAutomaticClusterKubeConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterKubeletIdentityInput)(nil)).Elem(), GetAutomaticClusterKubeletIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterKubeletIdentityArrayInput)(nil)).Elem(), GetAutomaticClusterKubeletIdentityArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterPrivateClusterInput)(nil)).Elem(), GetAutomaticClusterPrivateClusterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterPrivateClusterArrayInput)(nil)).Elem(), GetAutomaticClusterPrivateClusterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterServiceMeshInput)(nil)).Elem(), GetAutomaticClusterServiceMeshArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterServiceMeshArrayInput)(nil)).Elem(), GetAutomaticClusterServiceMeshArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterServiceMeshCertificateAuthorityInput)(nil)).Elem(), GetAutomaticClusterServiceMeshCertificateAuthorityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterServiceMeshCertificateAuthorityArrayInput)(nil)).Elem(), GetAutomaticClusterServiceMeshCertificateAuthorityArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterWebAppRoutingIngressInput)(nil)).Elem(), GetAutomaticClusterWebAppRoutingIngressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterWebAppRoutingIngressArrayInput)(nil)).Elem(), GetAutomaticClusterWebAppRoutingIngressArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityInput)(nil)).Elem(), GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayInput)(nil)).Elem(), GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterNodePoolUpgradeSettingInput)(nil)).Elem(), GetClusterNodePoolUpgradeSettingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterNodePoolUpgradeSettingArrayInput)(nil)).Elem(), GetClusterNodePoolUpgradeSettingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGroupIdentityInput)(nil)).Elem(), GetGroupIdentityArgs{})
@@ -28517,6 +30069,8 @@ func init() {
 	pulumi.RegisterOutputType(KubernetesClusterDefaultNodePoolNodeNetworkProfilePtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterDefaultNodePoolNodeNetworkProfileAllowedHostPortOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterDefaultNodePoolNodeNetworkProfileAllowedHostPortArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterDefaultNodePoolSecurityOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterDefaultNodePoolSecurityPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterDefaultNodePoolUpgradeSettingsOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterDefaultNodePoolUpgradeSettingsPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterExtensionAksAssignedIdentityOutput{})
@@ -28583,6 +30137,8 @@ func init() {
 	pulumi.RegisterOutputType(KubernetesClusterNodePoolNodeNetworkProfilePtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterNodePoolNodeNetworkProfileAllowedHostPortOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterNodePoolNodeNetworkProfileAllowedHostPortArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterNodePoolSecurityOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterNodePoolSecurityPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterNodePoolUpgradeSettingsOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterNodePoolUpgradeSettingsPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterNodePoolWindowsProfileOutput{})
@@ -28659,6 +30215,26 @@ func init() {
 	pulumi.RegisterOutputType(TokenPasswordPassword1PtrOutput{})
 	pulumi.RegisterOutputType(TokenPasswordPassword2Output{})
 	pulumi.RegisterOutputType(TokenPasswordPassword2PtrOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterApiServerAccessOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterApiServerAccessArrayOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterHostedSystemOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterHostedSystemArrayOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterIdentityOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterIdentityArrayOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterKubeConfigOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterKubeConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterKubeletIdentityOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterKubeletIdentityArrayOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterPrivateClusterOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterPrivateClusterArrayOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterServiceMeshOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterServiceMeshArrayOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterServiceMeshCertificateAuthorityOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterServiceMeshCertificateAuthorityArrayOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterWebAppRoutingIngressOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterWebAppRoutingIngressArrayOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityOutput{})
+	pulumi.RegisterOutputType(GetAutomaticClusterWebAppRoutingIngressWebAppRoutingIdentityArrayOutput{})
 	pulumi.RegisterOutputType(GetClusterNodePoolUpgradeSettingOutput{})
 	pulumi.RegisterOutputType(GetClusterNodePoolUpgradeSettingArrayOutput{})
 	pulumi.RegisterOutputType(GetGroupIdentityOutput{})

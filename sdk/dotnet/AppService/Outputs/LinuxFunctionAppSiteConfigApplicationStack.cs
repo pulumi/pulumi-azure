@@ -18,7 +18,7 @@ namespace Pulumi.Azure.AppService.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.LinuxFunctionAppSiteConfigApplicationStackDocker> Dockers;
         /// <summary>
-        /// The version of .NET to use. Possible values include `3.1`, `6.0`, `7.0`, `8.0`, `9.0` and `10.0`.
+        /// The version of .NET to use. Possible values include `3.1`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0` and `11.0`.
         /// </summary>
         public readonly string? DotnetVersion;
         /// <summary>
@@ -32,7 +32,7 @@ namespace Pulumi.Azure.AppService.Outputs
         /// </summary>
         public readonly string? NodeVersion;
         /// <summary>
-        /// The version of PowerShell Core to run. Possible values are `7`, `7.2`, and `7.4`.
+        /// The version of PowerShell Core to run. Possible values are `7`, `7.2`, `7.4`, and `7.6`.
         /// </summary>
         public readonly string? PowershellCoreVersion;
         /// <summary>

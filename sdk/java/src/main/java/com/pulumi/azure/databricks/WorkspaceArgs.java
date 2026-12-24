@@ -40,14 +40,14 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A `customParameters` block as documented below.
+     * A `customParameters` block as defined below.
      * 
      */
     @Import(name="customParameters")
     private @Nullable Output<WorkspaceCustomParametersArgs> customParameters;
 
     /**
-     * @return A `customParameters` block as documented below.
+     * @return A `customParameters` block as defined below.
      * 
      */
     public Optional<Output<WorkspaceCustomParametersArgs>> customParameters() {
@@ -85,14 +85,14 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
+     * An `enhancedSecurityCompliance` block as defined below. This feature is only valid if `sku` is set to `premium`.
      * 
      */
     @Import(name="enhancedSecurityCompliance")
     private @Nullable Output<WorkspaceEnhancedSecurityComplianceArgs> enhancedSecurityCompliance;
 
     /**
-     * @return An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
+     * @return An `enhancedSecurityCompliance` block as defined below. This feature is only valid if `sku` is set to `premium`.
      * 
      */
     public Optional<Output<WorkspaceEnhancedSecurityComplianceArgs>> enhancedSecurityCompliance() {
@@ -147,22 +147,20 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
      * 
-     * &gt; **Note:** The `managedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedDiskCmkKeyVaultId` field is not specified it is assumed that the `managedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-     * 
-     * &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+     * @deprecated `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
      * 
      */
+    @Deprecated
     @Import(name="managedDiskCmkKeyVaultId")
     private @Nullable Output<String> managedDiskCmkKeyVaultId;
 
     /**
      * @return Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
      * 
-     * &gt; **Note:** The `managedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedDiskCmkKeyVaultId` field is not specified it is assumed that the `managedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-     * 
-     * &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+     * @deprecated `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
      * 
      */
+    @Deprecated
     public Optional<Output<String>> managedDiskCmkKeyVaultId() {
         return Optional.ofNullable(this.managedDiskCmkKeyVaultId);
     }
@@ -219,22 +217,20 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
      * 
-     * &gt; **Note:** The `managedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedServicesCmkKeyVaultId` field is not specified it is assumed that the `managedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-     * 
-     * &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+     * @deprecated `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
      * 
      */
+    @Deprecated
     @Import(name="managedServicesCmkKeyVaultId")
     private @Nullable Output<String> managedServicesCmkKeyVaultId;
 
     /**
      * @return Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
      * 
-     * &gt; **Note:** The `managedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedServicesCmkKeyVaultId` field is not specified it is assumed that the `managedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-     * 
-     * &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+     * @deprecated `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
      * 
      */
+    @Deprecated
     public Optional<Output<String>> managedServicesCmkKeyVaultId() {
         return Optional.ofNullable(this.managedServicesCmkKeyVaultId);
     }
@@ -417,7 +413,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param customParameters A `customParameters` block as documented below.
+         * @param customParameters A `customParameters` block as defined below.
          * 
          * @return builder
          * 
@@ -428,7 +424,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param customParameters A `customParameters` block as documented below.
+         * @param customParameters A `customParameters` block as defined below.
          * 
          * @return builder
          * 
@@ -480,7 +476,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enhancedSecurityCompliance An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
+         * @param enhancedSecurityCompliance An `enhancedSecurityCompliance` block as defined below. This feature is only valid if `sku` is set to `premium`.
          * 
          * @return builder
          * 
@@ -491,7 +487,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enhancedSecurityCompliance An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
+         * @param enhancedSecurityCompliance An `enhancedSecurityCompliance` block as defined below. This feature is only valid if `sku` is set to `premium`.
          * 
          * @return builder
          * 
@@ -566,13 +562,12 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param managedDiskCmkKeyVaultId Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
          * 
-         * &gt; **Note:** The `managedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedDiskCmkKeyVaultId` field is not specified it is assumed that the `managedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-         * 
-         * &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
-         * 
          * @return builder
          * 
+         * @deprecated `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
+         * 
          */
+        @Deprecated
         public Builder managedDiskCmkKeyVaultId(@Nullable Output<String> managedDiskCmkKeyVaultId) {
             $.managedDiskCmkKeyVaultId = managedDiskCmkKeyVaultId;
             return this;
@@ -581,13 +576,12 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param managedDiskCmkKeyVaultId Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
          * 
-         * &gt; **Note:** The `managedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedDiskCmkKeyVaultId` field is not specified it is assumed that the `managedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-         * 
-         * &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
-         * 
          * @return builder
          * 
+         * @deprecated `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
+         * 
          */
+        @Deprecated
         public Builder managedDiskCmkKeyVaultId(String managedDiskCmkKeyVaultId) {
             return managedDiskCmkKeyVaultId(Output.of(managedDiskCmkKeyVaultId));
         }
@@ -662,13 +656,12 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param managedServicesCmkKeyVaultId Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
          * 
-         * &gt; **Note:** The `managedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedServicesCmkKeyVaultId` field is not specified it is assumed that the `managedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-         * 
-         * &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
-         * 
          * @return builder
          * 
+         * @deprecated `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
+         * 
          */
+        @Deprecated
         public Builder managedServicesCmkKeyVaultId(@Nullable Output<String> managedServicesCmkKeyVaultId) {
             $.managedServicesCmkKeyVaultId = managedServicesCmkKeyVaultId;
             return this;
@@ -677,13 +670,12 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param managedServicesCmkKeyVaultId Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
          * 
-         * &gt; **Note:** The `managedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedServicesCmkKeyVaultId` field is not specified it is assumed that the `managedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-         * 
-         * &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
-         * 
          * @return builder
          * 
+         * @deprecated `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
+         * 
          */
+        @Deprecated
         public Builder managedServicesCmkKeyVaultId(String managedServicesCmkKeyVaultId) {
             return managedServicesCmkKeyVaultId(Output.of(managedServicesCmkKeyVaultId));
         }

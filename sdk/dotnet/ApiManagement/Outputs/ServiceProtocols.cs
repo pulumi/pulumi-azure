@@ -13,22 +13,14 @@ namespace Pulumi.Azure.ApiManagement.Outputs
     [OutputType]
     public sealed class ServiceProtocols
     {
-        [Obsolete(@"`protocols.enable_http2` has been deprecated in favour of the `protocols.http2_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public readonly bool? EnableHttp2;
         /// <summary>
         /// Should HTTP/2 be supported by the API Management Service? Defaults to `False`.
         /// </summary>
         public readonly bool? Http2Enabled;
 
         [OutputConstructor]
-        private ServiceProtocols(
-            bool? enableHttp2,
-
-            bool? http2Enabled)
+        private ServiceProtocols(bool? http2Enabled)
         {
-#pragma warning disable CS0618
-            EnableHttp2 = enableHttp2;
-#pragma warning restore CS0618
             Http2Enabled = http2Enabled;
         }
     }

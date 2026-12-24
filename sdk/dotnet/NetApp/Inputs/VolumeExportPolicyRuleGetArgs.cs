@@ -66,10 +66,6 @@ namespace Pulumi.Azure.NetApp.Inputs
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
 
-        [Input("protocolsEnabled")]
-        [Obsolete(@"this property has been deprecated in favour of `export_policy_rule.protocol` and will be removed in version 5.0 of the Provider.")]
-        public Input<string>? ProtocolsEnabled { get; set; }
-
         /// <summary>
         /// Is root access permitted to this volume?
         /// </summary>

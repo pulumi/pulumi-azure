@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,7 +21,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/compute"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/compute"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -104,7 +104,7 @@ type SharedImageVersion struct {
 	Location pulumi.StringOutput `pulumi:"location"`
 	// The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
 	//
-	// > **NOTE:** The ID can be sourced from the `compute.Image` data source or resource
+	// > **Note:** The ID can be sourced from the `compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
 	//
 	// > **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
 	ManagedImageId pulumi.StringPtrOutput `pulumi:"managedImageId"`
@@ -122,10 +122,12 @@ type SharedImageVersion struct {
 	//
 	// > **NOTE:** `blobUri` and `storageAccountId` must be specified together
 	StorageAccountId pulumi.StringPtrOutput `pulumi:"storageAccountId"`
-	// A collection of tags which should be applied to this resource.
+	// A mapping of tags which should be applied to this resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// One or more `targetRegion` blocks as documented below.
+	// One or more `targetRegion` blocks as defined below.
 	TargetRegions SharedImageVersionTargetRegionArrayOutput `pulumi:"targetRegions"`
+	// A `uefi` block as defined below. Changing this forces a new resource to be created.
+	Uefi SharedImageVersionUefiPtrOutput `pulumi:"uefi"`
 }
 
 // NewSharedImageVersion registers a new resource with the given unique name, arguments, and options.
@@ -190,7 +192,7 @@ type sharedImageVersionState struct {
 	Location *string `pulumi:"location"`
 	// The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
 	//
-	// > **NOTE:** The ID can be sourced from the `compute.Image` data source or resource
+	// > **Note:** The ID can be sourced from the `compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
 	//
 	// > **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
 	ManagedImageId *string `pulumi:"managedImageId"`
@@ -208,10 +210,12 @@ type sharedImageVersionState struct {
 	//
 	// > **NOTE:** `blobUri` and `storageAccountId` must be specified together
 	StorageAccountId *string `pulumi:"storageAccountId"`
-	// A collection of tags which should be applied to this resource.
+	// A mapping of tags which should be applied to this resource.
 	Tags map[string]string `pulumi:"tags"`
-	// One or more `targetRegion` blocks as documented below.
+	// One or more `targetRegion` blocks as defined below.
 	TargetRegions []SharedImageVersionTargetRegion `pulumi:"targetRegions"`
+	// A `uefi` block as defined below. Changing this forces a new resource to be created.
+	Uefi *SharedImageVersionUefi `pulumi:"uefi"`
 }
 
 type SharedImageVersionState struct {
@@ -235,7 +239,7 @@ type SharedImageVersionState struct {
 	Location pulumi.StringPtrInput
 	// The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
 	//
-	// > **NOTE:** The ID can be sourced from the `compute.Image` data source or resource
+	// > **Note:** The ID can be sourced from the `compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
 	//
 	// > **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
 	ManagedImageId pulumi.StringPtrInput
@@ -253,10 +257,12 @@ type SharedImageVersionState struct {
 	//
 	// > **NOTE:** `blobUri` and `storageAccountId` must be specified together
 	StorageAccountId pulumi.StringPtrInput
-	// A collection of tags which should be applied to this resource.
+	// A mapping of tags which should be applied to this resource.
 	Tags pulumi.StringMapInput
-	// One or more `targetRegion` blocks as documented below.
+	// One or more `targetRegion` blocks as defined below.
 	TargetRegions SharedImageVersionTargetRegionArrayInput
+	// A `uefi` block as defined below. Changing this forces a new resource to be created.
+	Uefi SharedImageVersionUefiPtrInput
 }
 
 func (SharedImageVersionState) ElementType() reflect.Type {
@@ -290,7 +296,7 @@ type sharedImageVersionArgs struct {
 	Location *string `pulumi:"location"`
 	// The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
 	//
-	// > **NOTE:** The ID can be sourced from the `compute.Image` data source or resource
+	// > **Note:** The ID can be sourced from the `compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
 	//
 	// > **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
 	ManagedImageId *string `pulumi:"managedImageId"`
@@ -308,10 +314,12 @@ type sharedImageVersionArgs struct {
 	//
 	// > **NOTE:** `blobUri` and `storageAccountId` must be specified together
 	StorageAccountId *string `pulumi:"storageAccountId"`
-	// A collection of tags which should be applied to this resource.
+	// A mapping of tags which should be applied to this resource.
 	Tags map[string]string `pulumi:"tags"`
-	// One or more `targetRegion` blocks as documented below.
+	// One or more `targetRegion` blocks as defined below.
 	TargetRegions []SharedImageVersionTargetRegion `pulumi:"targetRegions"`
+	// A `uefi` block as defined below. Changing this forces a new resource to be created.
+	Uefi *SharedImageVersionUefi `pulumi:"uefi"`
 }
 
 // The set of arguments for constructing a SharedImageVersion resource.
@@ -336,7 +344,7 @@ type SharedImageVersionArgs struct {
 	Location pulumi.StringPtrInput
 	// The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
 	//
-	// > **NOTE:** The ID can be sourced from the `compute.Image` data source or resource
+	// > **Note:** The ID can be sourced from the `compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
 	//
 	// > **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
 	ManagedImageId pulumi.StringPtrInput
@@ -354,10 +362,12 @@ type SharedImageVersionArgs struct {
 	//
 	// > **NOTE:** `blobUri` and `storageAccountId` must be specified together
 	StorageAccountId pulumi.StringPtrInput
-	// A collection of tags which should be applied to this resource.
+	// A mapping of tags which should be applied to this resource.
 	Tags pulumi.StringMapInput
-	// One or more `targetRegion` blocks as documented below.
+	// One or more `targetRegion` blocks as defined below.
 	TargetRegions SharedImageVersionTargetRegionArrayInput
+	// A `uefi` block as defined below. Changing this forces a new resource to be created.
+	Uefi SharedImageVersionUefiPtrInput
 }
 
 func (SharedImageVersionArgs) ElementType() reflect.Type {
@@ -488,7 +498,7 @@ func (o SharedImageVersionOutput) Location() pulumi.StringOutput {
 
 // The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
 //
-// > **NOTE:** The ID can be sourced from the `compute.Image` data source or resource
+// > **Note:** The ID can be sourced from the `compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
 //
 // > **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
 func (o SharedImageVersionOutput) ManagedImageId() pulumi.StringPtrOutput {
@@ -524,14 +534,19 @@ func (o SharedImageVersionOutput) StorageAccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SharedImageVersion) pulumi.StringPtrOutput { return v.StorageAccountId }).(pulumi.StringPtrOutput)
 }
 
-// A collection of tags which should be applied to this resource.
+// A mapping of tags which should be applied to this resource.
 func (o SharedImageVersionOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *SharedImageVersion) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// One or more `targetRegion` blocks as documented below.
+// One or more `targetRegion` blocks as defined below.
 func (o SharedImageVersionOutput) TargetRegions() SharedImageVersionTargetRegionArrayOutput {
 	return o.ApplyT(func(v *SharedImageVersion) SharedImageVersionTargetRegionArrayOutput { return v.TargetRegions }).(SharedImageVersionTargetRegionArrayOutput)
+}
+
+// A `uefi` block as defined below. Changing this forces a new resource to be created.
+func (o SharedImageVersionOutput) Uefi() SharedImageVersionUefiPtrOutput {
+	return o.ApplyT(func(v *SharedImageVersion) SharedImageVersionUefiPtrOutput { return v.Uefi }).(SharedImageVersionUefiPtrOutput)
 }
 
 type SharedImageVersionArrayOutput struct{ *pulumi.OutputState }

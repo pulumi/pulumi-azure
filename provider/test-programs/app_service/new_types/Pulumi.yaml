@@ -1,0 +1,90 @@
+name: app_service
+runtime: yaml
+
+# The app_service program after changing each deprecated resource to the type that supersedes it,
+# keeping its name. ServicePlan, WindowsWebApp and LinuxWebApp alias the old types, so the preview
+# from the 6.40.1 deployment updates them in place instead of replacing them.
+resources:
+
+  exampleResourceGroup:
+    type: azure:core:ResourceGroup
+    properties:
+      location: East US
+
+  windowsPlan:
+    type: azure:appservice:ServicePlan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      osType: Windows
+      skuName: B1
+
+  linuxPlan:
+    type: azure:appservice:ServicePlan
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      osType: Linux
+      skuName: B1
+
+  windowsApp:
+    type: azure:appservice:WindowsWebApp
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      servicePlanId: ${windowsPlan.id}
+      httpsOnly: true
+      clientAffinityEnabled: false
+      appSettings:
+        SOME_KEY: some-value
+      connectionStrings:
+        - name: Database
+          type: SQLServer
+          value: Server=some-server.mydomain.com;Integrated Security=SSPI
+      identity:
+        type: SystemAssigned
+      logs:
+        detailedErrorMessages: true
+        httpLogs:
+          fileSystem:
+            retentionInDays: 7
+            retentionInMb: 35
+      siteConfig:
+        alwaysOn: true
+        ftpsState: Disabled
+        http2Enabled: true
+        minimumTlsVersion: "1.2"
+        use32BitWorker: true
+        defaultDocuments:
+          - index.html
+        ipRestrictions:
+          - name: office
+            ipAddress: 203.0.113.0/24
+            priority: 100
+            action: Allow
+        cors:
+          allowedOrigins:
+            - https://example.com
+        applicationStack:
+          currentStack: dotnet
+          dotnetVersion: v6.0
+      tags:
+        environment: test
+
+  linuxApp:
+    type: azure:appservice:LinuxWebApp
+    properties:
+      resourceGroupName: ${exampleResourceGroup.name}
+      location: ${exampleResourceGroup.location}
+      servicePlanId: ${linuxPlan.id}
+      appSettings:
+        WEBSITES_ENABLE_APP_SERVICE_STORAGE: "false"
+      siteConfig:
+        alwaysOn: true
+        ftpsState: FtpsOnly
+        applicationStack:
+          nodeVersion: 20-lts
+
+outputs:
+  windowsHostname: ${windowsApp.defaultHostname}
+  linuxHostname: ${linuxApp.defaultHostname}

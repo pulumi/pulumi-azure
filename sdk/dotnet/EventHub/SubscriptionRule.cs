@@ -133,7 +133,7 @@ namespace Pulumi.Azure.EventHub
     /// &lt;!-- This section is generated, changes will be overwritten --&gt;
     /// This resource uses the following Azure API Providers:
     /// 
-    /// * `Microsoft.ServiceBus` - 2024-01-01
+    /// * `Microsoft.ServiceBus` - 2026-01-01
     /// 
     /// ## Import
     /// 
@@ -154,7 +154,7 @@ namespace Pulumi.Azure.EventHub
         public Output<string?> Action { get; private set; } = null!;
 
         /// <summary>
-        /// A `CorrelationFilter` block as documented below to be evaluated against a BrokeredMessage. Required when `FilterType` is set to `CorrelationFilter`.
+        /// A `CorrelationFilter` block as defined below to be evaluated against a BrokeredMessage. Required when `FilterType` is set to `CorrelationFilter`.
         /// </summary>
         [Output("correlationFilter")]
         public Output<Outputs.SubscriptionRuleCorrelationFilter?> CorrelationFilter { get; private set; } = null!;
@@ -239,7 +239,7 @@ namespace Pulumi.Azure.EventHub
         public Input<string>? Action { get; set; }
 
         /// <summary>
-        /// A `CorrelationFilter` block as documented below to be evaluated against a BrokeredMessage. Required when `FilterType` is set to `CorrelationFilter`.
+        /// A `CorrelationFilter` block as defined below to be evaluated against a BrokeredMessage. Required when `FilterType` is set to `CorrelationFilter`.
         /// </summary>
         [Input("correlationFilter")]
         public Input<Inputs.SubscriptionRuleCorrelationFilterArgs>? CorrelationFilter { get; set; }
@@ -283,7 +283,7 @@ namespace Pulumi.Azure.EventHub
         public Input<string>? Action { get; set; }
 
         /// <summary>
-        /// A `CorrelationFilter` block as documented below to be evaluated against a BrokeredMessage. Required when `FilterType` is set to `CorrelationFilter`.
+        /// A `CorrelationFilter` block as defined below to be evaluated against a BrokeredMessage. Required when `FilterType` is set to `CorrelationFilter`.
         /// </summary>
         [Input("correlationFilter")]
         public Input<Inputs.SubscriptionRuleCorrelationFilterGetArgs>? CorrelationFilter { get; set; }

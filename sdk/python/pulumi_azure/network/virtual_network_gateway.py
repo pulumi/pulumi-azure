@@ -33,7 +33,6 @@ class VirtualNetworkGatewayArgs:
                  default_local_network_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dns_forwarding_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-                 enable_bgp: pulumi.Input[Optional[_builtins.bool]] = None,
                  generation: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_sec_replay_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
@@ -61,7 +60,7 @@ class VirtualNetworkGatewayArgs:
         :param pulumi.Input[_builtins.bool] active_active: If `true`, an active-active Virtual Network Gateway will be created. An active-active gateway requires a `HighPerformance` or an `UltraPerformance` SKU. If `false`, an active-standby gateway will be created. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] bgp_enabled: If `true`, BGP (Border Gateway Protocol) will be enabled for this Virtual Network Gateway. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] bgp_route_translation_for_nat_enabled: Is BGP Route Translation for NAT enabled? Defaults to `false`.
-        :param pulumi.Input['VirtualNetworkGatewayBgpSettingsArgs'] bgp_settings: A `bgp_settings` block which is documented below. In this block the BGP specific settings can be defined.
+        :param pulumi.Input['VirtualNetworkGatewayBgpSettingsArgs'] bgp_settings: A `bgp_settings` block which is defined below. In this block the BGP specific settings can be defined.
         :param pulumi.Input['VirtualNetworkGatewayCustomRouteArgs'] custom_route: A `custom_route` block as defined below. Specifies a custom routes address space for a virtual network gateway and a VpnClient.
         :param pulumi.Input[_builtins.str] default_local_network_gateway_id: The ID of the local network gateway through which outbound Internet traffic from the virtual network in which the gateway is created will be routed (*forced tunnelling*). Refer to the [Azure documentation on forced tunnelling](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-forced-tunneling-rm). If not specified, forced tunnelling is disabled.
         :param pulumi.Input[_builtins.bool] dns_forwarding_enabled: Is DNS forwarding enabled?
@@ -87,7 +86,7 @@ class VirtualNetworkGatewayArgs:
         :param pulumi.Input[_builtins.bool] remote_vnet_traffic_enabled: Is remote vnet traffic that is used to configure this gateway to accept traffic from other Azure Virtual Networks enabled? Defaults to `false`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.bool] virtual_wan_traffic_enabled: Is remote vnet traffic that is used to configure this gateway to accept traffic from remote Virtual WAN networks enabled? Defaults to `false`.
-        :param pulumi.Input['VirtualNetworkGatewayVpnClientConfigurationArgs'] vpn_client_configuration: A `vpn_client_configuration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+        :param pulumi.Input['VirtualNetworkGatewayVpnClientConfigurationArgs'] vpn_client_configuration: A `vpn_client_configuration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
         :param pulumi.Input[_builtins.str] vpn_type: The routing type of the Virtual Network Gateway. Valid options are `RouteBased` or `PolicyBased`. Defaults to `RouteBased`. Changing this forces a new resource to be created.
         """
         pulumi.set(__self__, "ip_configurations", ip_configurations)
@@ -110,11 +109,6 @@ class VirtualNetworkGatewayArgs:
             pulumi.set(__self__, "dns_forwarding_enabled", dns_forwarding_enabled)
         if edge_zone is not None:
             pulumi.set(__self__, "edge_zone", edge_zone)
-        if enable_bgp is not None:
-            warnings.warn("""the `enable_bgp` property has been deprecated in favour of the `bgp_enabled` property and will be removed in v5.0 of the AzureRM Provider""", DeprecationWarning)
-            pulumi.log.warn("""enable_bgp is deprecated: the `enable_bgp` property has been deprecated in favour of the `bgp_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-        if enable_bgp is not None:
-            pulumi.set(__self__, "enable_bgp", enable_bgp)
         if generation is not None:
             pulumi.set(__self__, "generation", generation)
         if ip_sec_replay_protection_enabled is not None:
@@ -234,7 +228,7 @@ class VirtualNetworkGatewayArgs:
     @pulumi.getter(name="bgpSettings")
     def bgp_settings(self) -> pulumi.Input[Optional['VirtualNetworkGatewayBgpSettingsArgs']]:
         """
-        A `bgp_settings` block which is documented below. In this block the BGP specific settings can be defined.
+        A `bgp_settings` block which is defined below. In this block the BGP specific settings can be defined.
         """
         return pulumi.get(self, "bgp_settings")
 
@@ -289,16 +283,6 @@ class VirtualNetworkGatewayArgs:
     @edge_zone.setter
     def edge_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "edge_zone", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enableBgp")
-    @_utilities.deprecated("""the `enable_bgp` property has been deprecated in favour of the `bgp_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-    def enable_bgp(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "enable_bgp")
-
-    @enable_bgp.setter
-    def enable_bgp(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_bgp", value)
 
     @_builtins.property
     @pulumi.getter
@@ -446,7 +430,7 @@ class VirtualNetworkGatewayArgs:
     @pulumi.getter(name="vpnClientConfiguration")
     def vpn_client_configuration(self) -> pulumi.Input[Optional['VirtualNetworkGatewayVpnClientConfigurationArgs']]:
         """
-        A `vpn_client_configuration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+        A `vpn_client_configuration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
         """
         return pulumi.get(self, "vpn_client_configuration")
 
@@ -478,7 +462,6 @@ class _VirtualNetworkGatewayState:
                  default_local_network_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dns_forwarding_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-                 enable_bgp: pulumi.Input[Optional[_builtins.bool]] = None,
                  generation: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['VirtualNetworkGatewayIpConfigurationArgs']]]] = None,
                  ip_sec_replay_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -502,7 +485,7 @@ class _VirtualNetworkGatewayState:
         :param pulumi.Input[_builtins.bool] active_active: If `true`, an active-active Virtual Network Gateway will be created. An active-active gateway requires a `HighPerformance` or an `UltraPerformance` SKU. If `false`, an active-standby gateway will be created. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] bgp_enabled: If `true`, BGP (Border Gateway Protocol) will be enabled for this Virtual Network Gateway. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] bgp_route_translation_for_nat_enabled: Is BGP Route Translation for NAT enabled? Defaults to `false`.
-        :param pulumi.Input['VirtualNetworkGatewayBgpSettingsArgs'] bgp_settings: A `bgp_settings` block which is documented below. In this block the BGP specific settings can be defined.
+        :param pulumi.Input['VirtualNetworkGatewayBgpSettingsArgs'] bgp_settings: A `bgp_settings` block which is defined below. In this block the BGP specific settings can be defined.
         :param pulumi.Input['VirtualNetworkGatewayCustomRouteArgs'] custom_route: A `custom_route` block as defined below. Specifies a custom routes address space for a virtual network gateway and a VpnClient.
         :param pulumi.Input[_builtins.str] default_local_network_gateway_id: The ID of the local network gateway through which outbound Internet traffic from the virtual network in which the gateway is created will be routed (*forced tunnelling*). Refer to the [Azure documentation on forced tunnelling](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-forced-tunneling-rm). If not specified, forced tunnelling is disabled.
         :param pulumi.Input[_builtins.bool] dns_forwarding_enabled: Is DNS forwarding enabled?
@@ -536,7 +519,7 @@ class _VirtualNetworkGatewayState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] type: The type of the Virtual Network Gateway. Valid options are `Vpn` or `ExpressRoute`. Changing the type forces a new resource to be created.
         :param pulumi.Input[_builtins.bool] virtual_wan_traffic_enabled: Is remote vnet traffic that is used to configure this gateway to accept traffic from remote Virtual WAN networks enabled? Defaults to `false`.
-        :param pulumi.Input['VirtualNetworkGatewayVpnClientConfigurationArgs'] vpn_client_configuration: A `vpn_client_configuration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+        :param pulumi.Input['VirtualNetworkGatewayVpnClientConfigurationArgs'] vpn_client_configuration: A `vpn_client_configuration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
         :param pulumi.Input[_builtins.str] vpn_type: The routing type of the Virtual Network Gateway. Valid options are `RouteBased` or `PolicyBased`. Defaults to `RouteBased`. Changing this forces a new resource to be created.
         """
         if active_active is not None:
@@ -555,11 +538,6 @@ class _VirtualNetworkGatewayState:
             pulumi.set(__self__, "dns_forwarding_enabled", dns_forwarding_enabled)
         if edge_zone is not None:
             pulumi.set(__self__, "edge_zone", edge_zone)
-        if enable_bgp is not None:
-            warnings.warn("""the `enable_bgp` property has been deprecated in favour of the `bgp_enabled` property and will be removed in v5.0 of the AzureRM Provider""", DeprecationWarning)
-            pulumi.log.warn("""enable_bgp is deprecated: the `enable_bgp` property has been deprecated in favour of the `bgp_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-        if enable_bgp is not None:
-            pulumi.set(__self__, "enable_bgp", enable_bgp)
         if generation is not None:
             pulumi.set(__self__, "generation", generation)
         if ip_configurations is not None:
@@ -635,7 +613,7 @@ class _VirtualNetworkGatewayState:
     @pulumi.getter(name="bgpSettings")
     def bgp_settings(self) -> pulumi.Input[Optional['VirtualNetworkGatewayBgpSettingsArgs']]:
         """
-        A `bgp_settings` block which is documented below. In this block the BGP specific settings can be defined.
+        A `bgp_settings` block which is defined below. In this block the BGP specific settings can be defined.
         """
         return pulumi.get(self, "bgp_settings")
 
@@ -690,16 +668,6 @@ class _VirtualNetworkGatewayState:
     @edge_zone.setter
     def edge_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "edge_zone", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enableBgp")
-    @_utilities.deprecated("""the `enable_bgp` property has been deprecated in favour of the `bgp_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-    def enable_bgp(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "enable_bgp")
-
-    @enable_bgp.setter
-    def enable_bgp(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_bgp", value)
 
     @_builtins.property
     @pulumi.getter
@@ -899,7 +867,7 @@ class _VirtualNetworkGatewayState:
     @pulumi.getter(name="vpnClientConfiguration")
     def vpn_client_configuration(self) -> pulumi.Input[Optional['VirtualNetworkGatewayVpnClientConfigurationArgs']]:
         """
-        A `vpn_client_configuration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+        A `vpn_client_configuration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
         """
         return pulumi.get(self, "vpn_client_configuration")
 
@@ -934,7 +902,6 @@ class VirtualNetworkGateway(pulumi.CustomResource):
                  default_local_network_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dns_forwarding_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-                 enable_bgp: pulumi.Input[Optional[_builtins.bool]] = None,
                  generation: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VirtualNetworkGatewayIpConfigurationArgs', 'VirtualNetworkGatewayIpConfigurationArgsDict', 'outputs.VirtualNetworkGatewayIpConfiguration']]]]] = None,
                  ip_sec_replay_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1035,7 +1002,7 @@ class VirtualNetworkGateway(pulumi.CustomResource):
         <!-- This section is generated, changes will be overwritten -->
         This resource uses the following Azure API Providers:
 
-        * `Microsoft.Network` - 2025-01-01
+        * `Microsoft.Network` - 2025-07-01
 
         ## Import
 
@@ -1051,7 +1018,7 @@ class VirtualNetworkGateway(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] active_active: If `true`, an active-active Virtual Network Gateway will be created. An active-active gateway requires a `HighPerformance` or an `UltraPerformance` SKU. If `false`, an active-standby gateway will be created. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] bgp_enabled: If `true`, BGP (Border Gateway Protocol) will be enabled for this Virtual Network Gateway. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] bgp_route_translation_for_nat_enabled: Is BGP Route Translation for NAT enabled? Defaults to `false`.
-        :param pulumi.Input[Union['VirtualNetworkGatewayBgpSettingsArgs', 'VirtualNetworkGatewayBgpSettingsArgsDict', 'outputs.VirtualNetworkGatewayBgpSettings']] bgp_settings: A `bgp_settings` block which is documented below. In this block the BGP specific settings can be defined.
+        :param pulumi.Input[Union['VirtualNetworkGatewayBgpSettingsArgs', 'VirtualNetworkGatewayBgpSettingsArgsDict', 'outputs.VirtualNetworkGatewayBgpSettings']] bgp_settings: A `bgp_settings` block which is defined below. In this block the BGP specific settings can be defined.
         :param pulumi.Input[Union['VirtualNetworkGatewayCustomRouteArgs', 'VirtualNetworkGatewayCustomRouteArgsDict', 'outputs.VirtualNetworkGatewayCustomRoute']] custom_route: A `custom_route` block as defined below. Specifies a custom routes address space for a virtual network gateway and a VpnClient.
         :param pulumi.Input[_builtins.str] default_local_network_gateway_id: The ID of the local network gateway through which outbound Internet traffic from the virtual network in which the gateway is created will be routed (*forced tunnelling*). Refer to the [Azure documentation on forced tunnelling](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-forced-tunneling-rm). If not specified, forced tunnelling is disabled.
         :param pulumi.Input[_builtins.bool] dns_forwarding_enabled: Is DNS forwarding enabled?
@@ -1085,7 +1052,7 @@ class VirtualNetworkGateway(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] type: The type of the Virtual Network Gateway. Valid options are `Vpn` or `ExpressRoute`. Changing the type forces a new resource to be created.
         :param pulumi.Input[_builtins.bool] virtual_wan_traffic_enabled: Is remote vnet traffic that is used to configure this gateway to accept traffic from remote Virtual WAN networks enabled? Defaults to `false`.
-        :param pulumi.Input[Union['VirtualNetworkGatewayVpnClientConfigurationArgs', 'VirtualNetworkGatewayVpnClientConfigurationArgsDict', 'outputs.VirtualNetworkGatewayVpnClientConfiguration']] vpn_client_configuration: A `vpn_client_configuration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+        :param pulumi.Input[Union['VirtualNetworkGatewayVpnClientConfigurationArgs', 'VirtualNetworkGatewayVpnClientConfigurationArgsDict', 'outputs.VirtualNetworkGatewayVpnClientConfiguration']] vpn_client_configuration: A `vpn_client_configuration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
         :param pulumi.Input[_builtins.str] vpn_type: The routing type of the Virtual Network Gateway. Valid options are `RouteBased` or `PolicyBased`. Defaults to `RouteBased`. Changing this forces a new resource to be created.
         """
         ...
@@ -1176,7 +1143,7 @@ class VirtualNetworkGateway(pulumi.CustomResource):
         <!-- This section is generated, changes will be overwritten -->
         This resource uses the following Azure API Providers:
 
-        * `Microsoft.Network` - 2025-01-01
+        * `Microsoft.Network` - 2025-07-01
 
         ## Import
 
@@ -1210,7 +1177,6 @@ class VirtualNetworkGateway(pulumi.CustomResource):
                  default_local_network_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dns_forwarding_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-                 enable_bgp: pulumi.Input[Optional[_builtins.bool]] = None,
                  generation: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VirtualNetworkGatewayIpConfigurationArgs', 'VirtualNetworkGatewayIpConfigurationArgsDict', 'outputs.VirtualNetworkGatewayIpConfiguration']]]]] = None,
                  ip_sec_replay_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1245,7 +1211,6 @@ class VirtualNetworkGateway(pulumi.CustomResource):
             __props__.__dict__["default_local_network_gateway_id"] = default_local_network_gateway_id
             __props__.__dict__["dns_forwarding_enabled"] = dns_forwarding_enabled
             __props__.__dict__["edge_zone"] = edge_zone
-            __props__.__dict__["enable_bgp"] = enable_bgp
             __props__.__dict__["generation"] = generation
             if ip_configurations is None and not opts.urn:
                 raise TypeError("Missing required property 'ip_configurations'")
@@ -1289,7 +1254,6 @@ class VirtualNetworkGateway(pulumi.CustomResource):
             default_local_network_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
             dns_forwarding_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-            enable_bgp: pulumi.Input[Optional[_builtins.bool]] = None,
             generation: pulumi.Input[Optional[_builtins.str]] = None,
             ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VirtualNetworkGatewayIpConfigurationArgs', 'VirtualNetworkGatewayIpConfigurationArgsDict', 'outputs.VirtualNetworkGatewayIpConfiguration']]]]] = None,
             ip_sec_replay_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1317,7 +1281,7 @@ class VirtualNetworkGateway(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] active_active: If `true`, an active-active Virtual Network Gateway will be created. An active-active gateway requires a `HighPerformance` or an `UltraPerformance` SKU. If `false`, an active-standby gateway will be created. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] bgp_enabled: If `true`, BGP (Border Gateway Protocol) will be enabled for this Virtual Network Gateway. Defaults to `false`.
         :param pulumi.Input[_builtins.bool] bgp_route_translation_for_nat_enabled: Is BGP Route Translation for NAT enabled? Defaults to `false`.
-        :param pulumi.Input[Union['VirtualNetworkGatewayBgpSettingsArgs', 'VirtualNetworkGatewayBgpSettingsArgsDict', 'outputs.VirtualNetworkGatewayBgpSettings']] bgp_settings: A `bgp_settings` block which is documented below. In this block the BGP specific settings can be defined.
+        :param pulumi.Input[Union['VirtualNetworkGatewayBgpSettingsArgs', 'VirtualNetworkGatewayBgpSettingsArgsDict', 'outputs.VirtualNetworkGatewayBgpSettings']] bgp_settings: A `bgp_settings` block which is defined below. In this block the BGP specific settings can be defined.
         :param pulumi.Input[Union['VirtualNetworkGatewayCustomRouteArgs', 'VirtualNetworkGatewayCustomRouteArgsDict', 'outputs.VirtualNetworkGatewayCustomRoute']] custom_route: A `custom_route` block as defined below. Specifies a custom routes address space for a virtual network gateway and a VpnClient.
         :param pulumi.Input[_builtins.str] default_local_network_gateway_id: The ID of the local network gateway through which outbound Internet traffic from the virtual network in which the gateway is created will be routed (*forced tunnelling*). Refer to the [Azure documentation on forced tunnelling](https://docs.microsoft.com/azure/vpn-gateway/vpn-gateway-forced-tunneling-rm). If not specified, forced tunnelling is disabled.
         :param pulumi.Input[_builtins.bool] dns_forwarding_enabled: Is DNS forwarding enabled?
@@ -1351,7 +1315,7 @@ class VirtualNetworkGateway(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] type: The type of the Virtual Network Gateway. Valid options are `Vpn` or `ExpressRoute`. Changing the type forces a new resource to be created.
         :param pulumi.Input[_builtins.bool] virtual_wan_traffic_enabled: Is remote vnet traffic that is used to configure this gateway to accept traffic from remote Virtual WAN networks enabled? Defaults to `false`.
-        :param pulumi.Input[Union['VirtualNetworkGatewayVpnClientConfigurationArgs', 'VirtualNetworkGatewayVpnClientConfigurationArgsDict', 'outputs.VirtualNetworkGatewayVpnClientConfiguration']] vpn_client_configuration: A `vpn_client_configuration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+        :param pulumi.Input[Union['VirtualNetworkGatewayVpnClientConfigurationArgs', 'VirtualNetworkGatewayVpnClientConfigurationArgsDict', 'outputs.VirtualNetworkGatewayVpnClientConfiguration']] vpn_client_configuration: A `vpn_client_configuration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
         :param pulumi.Input[_builtins.str] vpn_type: The routing type of the Virtual Network Gateway. Valid options are `RouteBased` or `PolicyBased`. Defaults to `RouteBased`. Changing this forces a new resource to be created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1366,7 +1330,6 @@ class VirtualNetworkGateway(pulumi.CustomResource):
         __props__.__dict__["default_local_network_gateway_id"] = default_local_network_gateway_id
         __props__.__dict__["dns_forwarding_enabled"] = dns_forwarding_enabled
         __props__.__dict__["edge_zone"] = edge_zone
-        __props__.__dict__["enable_bgp"] = enable_bgp
         __props__.__dict__["generation"] = generation
         __props__.__dict__["ip_configurations"] = ip_configurations
         __props__.__dict__["ip_sec_replay_protection_enabled"] = ip_sec_replay_protection_enabled
@@ -1397,7 +1360,6 @@ class VirtualNetworkGateway(pulumi.CustomResource):
             default_local_network_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
             dns_forwarding_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             edge_zone: pulumi.Input[Optional[_builtins.str]] = None,
-            enable_bgp: pulumi.Input[Optional[_builtins.bool]] = None,
             generation: pulumi.Input[Optional[_builtins.str]] = None,
             ip_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VirtualNetworkGatewayIpConfigurationArgs', 'VirtualNetworkGatewayIpConfigurationArgsDict', 'outputs.VirtualNetworkGatewayIpConfiguration']]]]] = None,
             ip_sec_replay_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1424,7 +1386,6 @@ class VirtualNetworkGateway(pulumi.CustomResource):
         __props__["defaultLocalNetworkGatewayId"] = default_local_network_gateway_id
         __props__["dnsForwardingEnabled"] = dns_forwarding_enabled
         __props__["edgeZone"] = edge_zone
-        __props__["enableBgp"] = enable_bgp
         __props__["generation"] = generation
         __props__["ipConfigurations"] = ip_configurations
         __props__["ipSecReplayProtectionEnabled"] = ip_sec_replay_protection_enabled
@@ -1454,7 +1415,7 @@ class VirtualNetworkGateway(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="bgpEnabled")
-    def bgp_enabled(self) -> pulumi.Output[_builtins.bool]:
+    def bgp_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         If `true`, BGP (Border Gateway Protocol) will be enabled for this Virtual Network Gateway. Defaults to `false`.
         """
@@ -1472,7 +1433,7 @@ class VirtualNetworkGateway(pulumi.CustomResource):
     @pulumi.getter(name="bgpSettings")
     def bgp_settings(self) -> pulumi.Output['outputs.VirtualNetworkGatewayBgpSettings']:
         """
-        A `bgp_settings` block which is documented below. In this block the BGP specific settings can be defined.
+        A `bgp_settings` block which is defined below. In this block the BGP specific settings can be defined.
         """
         return pulumi.get(self, "bgp_settings")
 
@@ -1507,12 +1468,6 @@ class VirtualNetworkGateway(pulumi.CustomResource):
         Specifies the Edge Zone within the Azure Region where this Virtual Network Gateway should exist. Changing this forces a new Virtual Network Gateway to be created.
         """
         return pulumi.get(self, "edge_zone")
-
-    @_builtins.property
-    @pulumi.getter(name="enableBgp")
-    @_utilities.deprecated("""the `enable_bgp` property has been deprecated in favour of the `bgp_enabled` property and will be removed in v5.0 of the AzureRM Provider""")
-    def enable_bgp(self) -> pulumi.Output[_builtins.bool]:
-        return pulumi.get(self, "enable_bgp")
 
     @_builtins.property
     @pulumi.getter
@@ -1652,7 +1607,7 @@ class VirtualNetworkGateway(pulumi.CustomResource):
     @pulumi.getter(name="vpnClientConfiguration")
     def vpn_client_configuration(self) -> pulumi.Output[Optional['outputs.VirtualNetworkGatewayVpnClientConfiguration']]:
         """
-        A `vpn_client_configuration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+        A `vpn_client_configuration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
         """
         return pulumi.get(self, "vpn_client_configuration")
 

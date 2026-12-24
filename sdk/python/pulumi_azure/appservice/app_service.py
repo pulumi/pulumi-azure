@@ -786,8 +786,13 @@ class _AppServiceState:
         pulumi.set(self, "tags", value)
 
 
+warnings.warn("""azure.appservice.AppService has been deprecated in favor of azure.appservice.LinuxWebApp and azure.appservice.WindowsWebApp and will be removed in a future major version of the provider.""", DeprecationWarning)
+
+
 @pulumi.type_token("azure:appservice/appService:AppService")
 class AppService(pulumi.CustomResource):
+    warnings.warn("""azure.appservice.AppService has been deprecated in favor of azure.appservice.LinuxWebApp and azure.appservice.WindowsWebApp and will be removed in a future major version of the provider.""", DeprecationWarning)
+
     @overload
     def __init__(__self__,
                  resource_name: str,
@@ -816,9 +821,9 @@ class AppService(pulumi.CustomResource):
         """
         Manages an App Service (within an App Service Plan).
 
-        > **NOTE:** This resource has been deprecated and will be removed in version 6.0 of the provider. Please use `appservice.LinuxWebApp` and `appservice.WindowsWebApp` resources instead.
+        > **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use `appservice.LinuxWebApp` and `appservice.WindowsWebApp` resources instead.
 
-        > **Note:** When using Slots - the `app_settings`, `connection_string` and `site_config` blocks on the `appservice.AppService` resource will be overwritten when promoting a Slot using the `appservice.ActiveSlot` resource.
+        > **Note:** When using Slots - the `app_settings`, `connection_string` and `site_config` blocks on the `appservice.AppService` resource will be overwritten when promoting a Slot using the `azurerm_app_service_active_slot` resource.
 
         ## Example Usage
 
@@ -899,9 +904,9 @@ class AppService(pulumi.CustomResource):
         """
         Manages an App Service (within an App Service Plan).
 
-        > **NOTE:** This resource has been deprecated and will be removed in version 6.0 of the provider. Please use `appservice.LinuxWebApp` and `appservice.WindowsWebApp` resources instead.
+        > **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use `appservice.LinuxWebApp` and `appservice.WindowsWebApp` resources instead.
 
-        > **Note:** When using Slots - the `app_settings`, `connection_string` and `site_config` blocks on the `appservice.AppService` resource will be overwritten when promoting a Slot using the `appservice.ActiveSlot` resource.
+        > **Note:** When using Slots - the `app_settings`, `connection_string` and `site_config` blocks on the `appservice.AppService` resource will be overwritten when promoting a Slot using the `azurerm_app_service_active_slot` resource.
 
         ## Example Usage
 
@@ -986,6 +991,7 @@ class AppService(pulumi.CustomResource):
                  storage_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AppServiceStorageAccountArgs', 'AppServiceStorageAccountArgsDict', 'outputs.AppServiceStorageAccount']]]]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
+        pulumi.log.warn("""AppService is deprecated: azure.appservice.AppService has been deprecated in favor of azure.appservice.LinuxWebApp and azure.appservice.WindowsWebApp and will be removed in a future major version of the provider.""")
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
             raise TypeError('Expected resource options to be a ResourceOptions instance')

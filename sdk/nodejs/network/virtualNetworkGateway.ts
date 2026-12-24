@@ -93,7 +93,7 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This resource uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  *
  * ## Import
  *
@@ -149,13 +149,13 @@ export class VirtualNetworkGateway extends pulumi.CustomResource {
     /**
      * If `true`, BGP (Border Gateway Protocol) will be enabled for this Virtual Network Gateway. Defaults to `false`.
      */
-    declare public readonly bgpEnabled: pulumi.Output<boolean>;
+    declare public readonly bgpEnabled: pulumi.Output<boolean | undefined>;
     /**
      * Is BGP Route Translation for NAT enabled? Defaults to `false`.
      */
     declare public readonly bgpRouteTranslationForNatEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * A `bgpSettings` block which is documented below. In this block the BGP specific settings can be defined.
+     * A `bgpSettings` block which is defined below. In this block the BGP specific settings can be defined.
      */
     declare public readonly bgpSettings: pulumi.Output<outputs.network.VirtualNetworkGatewayBgpSettings>;
     /**
@@ -174,10 +174,6 @@ export class VirtualNetworkGateway extends pulumi.CustomResource {
      * Specifies the Edge Zone within the Azure Region where this Virtual Network Gateway should exist. Changing this forces a new Virtual Network Gateway to be created.
      */
     declare public readonly edgeZone: pulumi.Output<string | undefined>;
-    /**
-     * @deprecated the `enableBgp` property has been deprecated in favour of the `bgpEnabled` property and will be removed in v5.0 of the AzureRM Provider
-     */
-    declare public readonly enableBgp: pulumi.Output<boolean>;
     /**
      * The Generation of the Virtual Network gateway. Possible values include `Generation1`, `Generation2` or `None`. Changing this forces a new resource to be created.
      *
@@ -253,7 +249,7 @@ export class VirtualNetworkGateway extends pulumi.CustomResource {
      */
     declare public readonly virtualWanTrafficEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * A `vpnClientConfiguration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+     * A `vpnClientConfiguration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
      */
     declare public readonly vpnClientConfiguration: pulumi.Output<outputs.network.VirtualNetworkGatewayVpnClientConfiguration | undefined>;
     /**
@@ -282,7 +278,6 @@ export class VirtualNetworkGateway extends pulumi.CustomResource {
             resourceInputs["defaultLocalNetworkGatewayId"] = state?.defaultLocalNetworkGatewayId;
             resourceInputs["dnsForwardingEnabled"] = state?.dnsForwardingEnabled;
             resourceInputs["edgeZone"] = state?.edgeZone;
-            resourceInputs["enableBgp"] = state?.enableBgp;
             resourceInputs["generation"] = state?.generation;
             resourceInputs["ipConfigurations"] = state?.ipConfigurations;
             resourceInputs["ipSecReplayProtectionEnabled"] = state?.ipSecReplayProtectionEnabled;
@@ -322,7 +317,6 @@ export class VirtualNetworkGateway extends pulumi.CustomResource {
             resourceInputs["defaultLocalNetworkGatewayId"] = args?.defaultLocalNetworkGatewayId;
             resourceInputs["dnsForwardingEnabled"] = args?.dnsForwardingEnabled;
             resourceInputs["edgeZone"] = args?.edgeZone;
-            resourceInputs["enableBgp"] = args?.enableBgp;
             resourceInputs["generation"] = args?.generation;
             resourceInputs["ipConfigurations"] = args?.ipConfigurations;
             resourceInputs["ipSecReplayProtectionEnabled"] = args?.ipSecReplayProtectionEnabled;
@@ -363,7 +357,7 @@ export interface VirtualNetworkGatewayState {
      */
     bgpRouteTranslationForNatEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * A `bgpSettings` block which is documented below. In this block the BGP specific settings can be defined.
+     * A `bgpSettings` block which is defined below. In this block the BGP specific settings can be defined.
      */
     bgpSettings?: pulumi.Input<inputs.network.VirtualNetworkGatewayBgpSettings | undefined>;
     /**
@@ -382,10 +376,6 @@ export interface VirtualNetworkGatewayState {
      * Specifies the Edge Zone within the Azure Region where this Virtual Network Gateway should exist. Changing this forces a new Virtual Network Gateway to be created.
      */
     edgeZone?: pulumi.Input<string | undefined>;
-    /**
-     * @deprecated the `enableBgp` property has been deprecated in favour of the `bgpEnabled` property and will be removed in v5.0 of the AzureRM Provider
-     */
-    enableBgp?: pulumi.Input<boolean | undefined>;
     /**
      * The Generation of the Virtual Network gateway. Possible values include `Generation1`, `Generation2` or `None`. Changing this forces a new resource to be created.
      *
@@ -461,7 +451,7 @@ export interface VirtualNetworkGatewayState {
      */
     virtualWanTrafficEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * A `vpnClientConfiguration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+     * A `vpnClientConfiguration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
      */
     vpnClientConfiguration?: pulumi.Input<inputs.network.VirtualNetworkGatewayVpnClientConfiguration | undefined>;
     /**
@@ -487,7 +477,7 @@ export interface VirtualNetworkGatewayArgs {
      */
     bgpRouteTranslationForNatEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * A `bgpSettings` block which is documented below. In this block the BGP specific settings can be defined.
+     * A `bgpSettings` block which is defined below. In this block the BGP specific settings can be defined.
      */
     bgpSettings?: pulumi.Input<inputs.network.VirtualNetworkGatewayBgpSettings | undefined>;
     /**
@@ -506,10 +496,6 @@ export interface VirtualNetworkGatewayArgs {
      * Specifies the Edge Zone within the Azure Region where this Virtual Network Gateway should exist. Changing this forces a new Virtual Network Gateway to be created.
      */
     edgeZone?: pulumi.Input<string | undefined>;
-    /**
-     * @deprecated the `enableBgp` property has been deprecated in favour of the `bgpEnabled` property and will be removed in v5.0 of the AzureRM Provider
-     */
-    enableBgp?: pulumi.Input<boolean | undefined>;
     /**
      * The Generation of the Virtual Network gateway. Possible values include `Generation1`, `Generation2` or `None`. Changing this forces a new resource to be created.
      *
@@ -585,7 +571,7 @@ export interface VirtualNetworkGatewayArgs {
      */
     virtualWanTrafficEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * A `vpnClientConfiguration` block which is documented below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
+     * A `vpnClientConfiguration` block which is defined below. In this block the Virtual Network Gateway can be configured to accept IPSec point-to-site connections.
      */
     vpnClientConfiguration?: pulumi.Input<inputs.network.VirtualNetworkGatewayVpnClientConfiguration | undefined>;
     /**

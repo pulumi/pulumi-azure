@@ -54,7 +54,6 @@ namespace Pulumi.Azure.DataBricks
     /// * Databricks Workspace with Root Databricks File System Customer Managed Keys
     /// * Databricks Workspace with Root Databricks File System Customer Managed Keys in a Different Subscription
     /// * Databricks Workspace with Customer Managed Keys for Managed Services
-    /// * Databricks Workspace with Customer Managed Keys for Managed Services with Key Vault and Key in a Different Subscription
     /// 
     /// ## API Providers
     /// 
@@ -63,7 +62,7 @@ namespace Pulumi.Azure.DataBricks
     /// 
     /// * `Microsoft.Databricks` - 2026-01-01
     /// 
-    /// * `Microsoft.Network` - 2025-01-01, 2023-09-01
+    /// * `Microsoft.Network` - 2025-07-01
     /// 
     /// ## Import
     /// 
@@ -85,7 +84,7 @@ namespace Pulumi.Azure.DataBricks
         public Output<string?> AccessConnectorId { get; private set; } = null!;
 
         /// <summary>
-        /// A `CustomParameters` block as documented below.
+        /// A `CustomParameters` block as defined below.
         /// </summary>
         [Output("customParameters")]
         public Output<Outputs.WorkspaceCustomParameters> CustomParameters { get; private set; } = null!;
@@ -109,7 +108,7 @@ namespace Pulumi.Azure.DataBricks
         public Output<string> DiskEncryptionSetId { get; private set; } = null!;
 
         /// <summary>
-        /// An `EnhancedSecurityCompliance` block as documented below. This feature is only valid if `Sku` is set to `Premium`.
+        /// An `EnhancedSecurityCompliance` block as defined below. This feature is only valid if `Sku` is set to `Premium`.
         /// </summary>
         [Output("enhancedSecurityCompliance")]
         public Output<Outputs.WorkspaceEnhancedSecurityCompliance?> EnhancedSecurityCompliance { get; private set; } = null!;
@@ -134,12 +133,9 @@ namespace Pulumi.Azure.DataBricks
 
         /// <summary>
         /// Resource ID of the Key Vault which contains the `ManagedDiskCmkKeyVaultKeyId` key.
-        /// 
-        /// &gt; **Note:** The `ManagedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `ManagedDiskCmkKeyVaultId` field is not specified it is assumed that the `ManagedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-        /// 
-        /// &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
         /// </summary>
         [Output("managedDiskCmkKeyVaultId")]
+        [Obsolete(@"`ManagedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Output<string?> ManagedDiskCmkKeyVaultId { get; private set; } = null!;
 
         /// <summary>
@@ -155,7 +151,7 @@ namespace Pulumi.Azure.DataBricks
         public Output<bool?> ManagedDiskCmkRotationToLatestVersionEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// A `ManagedDiskIdentity` block as documented below.
+        /// A `ManagedDiskIdentity` block as defined below.
         /// </summary>
         [Output("managedDiskIdentities")]
         public Output<ImmutableArray<Outputs.WorkspaceManagedDiskIdentity>> ManagedDiskIdentities { get; private set; } = null!;
@@ -176,12 +172,9 @@ namespace Pulumi.Azure.DataBricks
 
         /// <summary>
         /// Resource ID of the Key Vault which contains the `ManagedServicesCmkKeyVaultKeyId` key.
-        /// 
-        /// &gt; **Note:** The `ManagedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `ManagedServicesCmkKeyVaultId` field is not specified it is assumed that the `ManagedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-        /// 
-        /// &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
         /// </summary>
         [Output("managedServicesCmkKeyVaultId")]
+        [Obsolete(@"`ManagedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Output<string?> ManagedServicesCmkKeyVaultId { get; private set; } = null!;
 
         /// <summary>
@@ -223,7 +216,7 @@ namespace Pulumi.Azure.DataBricks
         public Output<string> Sku { get; private set; } = null!;
 
         /// <summary>
-        /// A `StorageAccountIdentity` block as documented below.
+        /// A `StorageAccountIdentity` block as defined below.
         /// </summary>
         [Output("storageAccountIdentities")]
         public Output<ImmutableArray<Outputs.WorkspaceStorageAccountIdentity>> StorageAccountIdentities { get; private set; } = null!;
@@ -241,7 +234,7 @@ namespace Pulumi.Azure.DataBricks
         public Output<string> WorkspaceId { get; private set; } = null!;
 
         /// <summary>
-        /// The workspace URL which is of the format 'adb-{workspaceId}.{random}.azuredatabricks.net'
+        /// The workspace URL which is of the format `adb-{workspaceId}.{random}.azuredatabricks.net`
         /// </summary>
         [Output("workspaceUrl")]
         public Output<string> WorkspaceUrl { get; private set; } = null!;
@@ -301,7 +294,7 @@ namespace Pulumi.Azure.DataBricks
         public Input<string>? AccessConnectorId { get; set; }
 
         /// <summary>
-        /// A `CustomParameters` block as documented below.
+        /// A `CustomParameters` block as defined below.
         /// </summary>
         [Input("customParameters")]
         public Input<Inputs.WorkspaceCustomParametersArgs>? CustomParameters { get; set; }
@@ -319,7 +312,7 @@ namespace Pulumi.Azure.DataBricks
         public Input<bool>? DefaultStorageFirewallEnabled { get; set; }
 
         /// <summary>
-        /// An `EnhancedSecurityCompliance` block as documented below. This feature is only valid if `Sku` is set to `Premium`.
+        /// An `EnhancedSecurityCompliance` block as defined below. This feature is only valid if `Sku` is set to `Premium`.
         /// </summary>
         [Input("enhancedSecurityCompliance")]
         public Input<Inputs.WorkspaceEnhancedSecurityComplianceArgs>? EnhancedSecurityCompliance { get; set; }
@@ -344,12 +337,9 @@ namespace Pulumi.Azure.DataBricks
 
         /// <summary>
         /// Resource ID of the Key Vault which contains the `ManagedDiskCmkKeyVaultKeyId` key.
-        /// 
-        /// &gt; **Note:** The `ManagedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `ManagedDiskCmkKeyVaultId` field is not specified it is assumed that the `ManagedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-        /// 
-        /// &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
         /// </summary>
         [Input("managedDiskCmkKeyVaultId")]
+        [Obsolete(@"`ManagedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? ManagedDiskCmkKeyVaultId { get; set; }
 
         /// <summary>
@@ -374,12 +364,9 @@ namespace Pulumi.Azure.DataBricks
 
         /// <summary>
         /// Resource ID of the Key Vault which contains the `ManagedServicesCmkKeyVaultKeyId` key.
-        /// 
-        /// &gt; **Note:** The `ManagedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `ManagedServicesCmkKeyVaultId` field is not specified it is assumed that the `ManagedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-        /// 
-        /// &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
         /// </summary>
         [Input("managedServicesCmkKeyVaultId")]
+        [Obsolete(@"`ManagedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? ManagedServicesCmkKeyVaultId { get; set; }
 
         /// <summary>
@@ -449,7 +436,7 @@ namespace Pulumi.Azure.DataBricks
         public Input<string>? AccessConnectorId { get; set; }
 
         /// <summary>
-        /// A `CustomParameters` block as documented below.
+        /// A `CustomParameters` block as defined below.
         /// </summary>
         [Input("customParameters")]
         public Input<Inputs.WorkspaceCustomParametersGetArgs>? CustomParameters { get; set; }
@@ -473,7 +460,7 @@ namespace Pulumi.Azure.DataBricks
         public Input<string>? DiskEncryptionSetId { get; set; }
 
         /// <summary>
-        /// An `EnhancedSecurityCompliance` block as documented below. This feature is only valid if `Sku` is set to `Premium`.
+        /// An `EnhancedSecurityCompliance` block as defined below. This feature is only valid if `Sku` is set to `Premium`.
         /// </summary>
         [Input("enhancedSecurityCompliance")]
         public Input<Inputs.WorkspaceEnhancedSecurityComplianceGetArgs>? EnhancedSecurityCompliance { get; set; }
@@ -498,12 +485,9 @@ namespace Pulumi.Azure.DataBricks
 
         /// <summary>
         /// Resource ID of the Key Vault which contains the `ManagedDiskCmkKeyVaultKeyId` key.
-        /// 
-        /// &gt; **Note:** The `ManagedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `ManagedDiskCmkKeyVaultId` field is not specified it is assumed that the `ManagedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-        /// 
-        /// &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
         /// </summary>
         [Input("managedDiskCmkKeyVaultId")]
+        [Obsolete(@"`ManagedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? ManagedDiskCmkKeyVaultId { get; set; }
 
         /// <summary>
@@ -522,7 +506,7 @@ namespace Pulumi.Azure.DataBricks
         private InputList<Inputs.WorkspaceManagedDiskIdentityGetArgs>? _managedDiskIdentities;
 
         /// <summary>
-        /// A `ManagedDiskIdentity` block as documented below.
+        /// A `ManagedDiskIdentity` block as defined below.
         /// </summary>
         public InputList<Inputs.WorkspaceManagedDiskIdentityGetArgs> ManagedDiskIdentities
         {
@@ -546,12 +530,9 @@ namespace Pulumi.Azure.DataBricks
 
         /// <summary>
         /// Resource ID of the Key Vault which contains the `ManagedServicesCmkKeyVaultKeyId` key.
-        /// 
-        /// &gt; **Note:** The `ManagedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `ManagedServicesCmkKeyVaultId` field is not specified it is assumed that the `ManagedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-        /// 
-        /// &gt; **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `azure.keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
         /// </summary>
         [Input("managedServicesCmkKeyVaultId")]
+        [Obsolete(@"`ManagedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.")]
         public Input<string>? ManagedServicesCmkKeyVaultId { get; set; }
 
         /// <summary>
@@ -596,7 +577,7 @@ namespace Pulumi.Azure.DataBricks
         private InputList<Inputs.WorkspaceStorageAccountIdentityGetArgs>? _storageAccountIdentities;
 
         /// <summary>
-        /// A `StorageAccountIdentity` block as documented below.
+        /// A `StorageAccountIdentity` block as defined below.
         /// </summary>
         public InputList<Inputs.WorkspaceStorageAccountIdentityGetArgs> StorageAccountIdentities
         {
@@ -623,7 +604,7 @@ namespace Pulumi.Azure.DataBricks
         public Input<string>? WorkspaceId { get; set; }
 
         /// <summary>
-        /// The workspace URL which is of the format 'adb-{workspaceId}.{random}.azuredatabricks.net'
+        /// The workspace URL which is of the format `adb-{workspaceId}.{random}.azuredatabricks.net`
         /// </summary>
         [Input("workspaceUrl")]
         public Input<string>? WorkspaceUrl { get; set; }

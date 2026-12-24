@@ -83,15 +83,17 @@ export class BackupVault extends pulumi.CustomResource {
     }
 
     /**
+     * Whether to enable Azure Monitor alerts for all job failures.
+     */
+    declare public readonly alertsForAllJobFailuresEnabled: pulumi.Output<boolean>;
+    /**
      * Whether to enable cross-region restore for the Backup Vault.
      *
      * > **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
      */
     declare public readonly crossRegionRestoreEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-     *
-     * > **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+     * Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
      */
     declare public readonly datastoreType: pulumi.Output<string>;
     /**
@@ -148,6 +150,7 @@ export class BackupVault extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BackupVaultState | undefined;
+            resourceInputs["alertsForAllJobFailuresEnabled"] = state?.alertsForAllJobFailuresEnabled;
             resourceInputs["crossRegionRestoreEnabled"] = state?.crossRegionRestoreEnabled;
             resourceInputs["datastoreType"] = state?.datastoreType;
             resourceInputs["identity"] = state?.identity;
@@ -170,6 +173,7 @@ export class BackupVault extends pulumi.CustomResource {
             if (args?.resourceGroupName === undefined && !opts.urn) {
                 throw new Error("Missing required property 'resourceGroupName'");
             }
+            resourceInputs["alertsForAllJobFailuresEnabled"] = args?.alertsForAllJobFailuresEnabled;
             resourceInputs["crossRegionRestoreEnabled"] = args?.crossRegionRestoreEnabled;
             resourceInputs["datastoreType"] = args?.datastoreType;
             resourceInputs["identity"] = args?.identity;
@@ -192,15 +196,17 @@ export class BackupVault extends pulumi.CustomResource {
  */
 export interface BackupVaultState {
     /**
+     * Whether to enable Azure Monitor alerts for all job failures.
+     */
+    alertsForAllJobFailuresEnabled?: pulumi.Input<boolean | undefined>;
+    /**
      * Whether to enable cross-region restore for the Backup Vault.
      *
      * > **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
      */
     crossRegionRestoreEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-     *
-     * > **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+     * Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
      */
     datastoreType?: pulumi.Input<string | undefined>;
     /**
@@ -250,15 +256,17 @@ export interface BackupVaultState {
  */
 export interface BackupVaultArgs {
     /**
+     * Whether to enable Azure Monitor alerts for all job failures.
+     */
+    alertsForAllJobFailuresEnabled?: pulumi.Input<boolean | undefined>;
+    /**
      * Whether to enable cross-region restore for the Backup Vault.
      *
      * > **Note:** The `crossRegionRestoreEnabled` can only be specified when `redundancy` is specified for `GeoRedundant`. Once `crossRegionRestoreEnabled` is enabled, it cannot be disabled.
      */
     crossRegionRestoreEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore`, `SnapshotStore` and `VaultStore`. Changing this forces a new resource to be created.
-     *
-     * > **Note:** The `SnapshotStore` will be removed in version 4.0 as it has been replaced by `OperationalStore`.
+     * Specifies the type of the data store. Possible values are `ArchiveStore`, `OperationalStore` and `VaultStore`. Changing this forces a new resource to be created.
      */
     datastoreType: pulumi.Input<string>;
     /**

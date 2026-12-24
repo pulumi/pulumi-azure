@@ -175,8 +175,8 @@ def get_service(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_azure as azure
 
-    example = azure.communication.get_service(name="existing",
-        resource_group_name="existing")
+    example = azure.communication.get_service(name="example-communication-service",
+        resource_group_name="example-resources")
     pulumi.export("id", example.id)
     ```
 
@@ -185,7 +185,7 @@ def get_service(name: Optional[_builtins.str] = None,
     <!-- This section is generated, changes will be overwritten -->
     This data source uses the following Azure API Providers:
 
-    * `Microsoft.Communication` - 2023-03-31
+    * `Microsoft.Communication` - 2026-03-18
 
 
     :param _builtins.str name: The name of this Communication Service.
@@ -223,8 +223,8 @@ def get_service_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     import pulumi
     import pulumi_azure as azure
 
-    example = azure.communication.get_service(name="existing",
-        resource_group_name="existing")
+    example = azure.communication.get_service(name="example-communication-service",
+        resource_group_name="example-resources")
     pulumi.export("id", example.id)
     ```
 
@@ -233,7 +233,7 @@ def get_service_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     <!-- This section is generated, changes will be overwritten -->
     This data source uses the following Azure API Providers:
 
-    * `Microsoft.Communication` - 2023-03-31
+    * `Microsoft.Communication` - 2026-03-18
 
 
     :param _builtins.str name: The name of this Communication Service.

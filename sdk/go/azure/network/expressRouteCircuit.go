@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,8 +21,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/network"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/network"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -65,7 +65,7 @@ import (
 // <!-- This section is generated, changes will be overwritten -->
 // This resource uses the following Azure API Providers:
 //
-// * `Microsoft.Network` - 2025-01-01
+// * `Microsoft.Network` - 2025-07-01
 //
 // ## Import
 //
@@ -99,7 +99,7 @@ type ExpressRouteCircuit struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The name of the peering location and **not** the Azure resource location. Changing this forces a new resource to be created.
 	PeeringLocation pulumi.StringPtrOutput `pulumi:"peeringLocation"`
-	// Enable [rate limiting](https://learn.microsoft.com/en-us/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
+	// Enable [rate limiting](https://learn.microsoft.com/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
 	RateLimitingEnabled pulumi.BoolPtrOutput `pulumi:"rateLimitingEnabled"`
 	// The name of the resource group in which to create the ExpressRoute circuit. Changing this forces a new resource to be created.
 	ResourceGroupName pulumi.StringOutput `pulumi:"resourceGroupName"`
@@ -109,7 +109,7 @@ type ExpressRouteCircuit struct {
 	ServiceProviderName pulumi.StringPtrOutput `pulumi:"serviceProviderName"`
 	// The ExpressRoute circuit provisioning state from your chosen service provider. Possible values are `NotProvisioned`, `Provisioning`, `Provisioned`, and `Deprovisioning`.
 	ServiceProviderProvisioningState pulumi.StringOutput `pulumi:"serviceProviderProvisioningState"`
-	// A `sku` block for the ExpressRoute circuit as documented below.
+	// A `sku` block for the ExpressRoute circuit as defined below.
 	Sku ExpressRouteCircuitSkuOutput `pulumi:"sku"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -181,7 +181,7 @@ type expressRouteCircuitState struct {
 	Name *string `pulumi:"name"`
 	// The name of the peering location and **not** the Azure resource location. Changing this forces a new resource to be created.
 	PeeringLocation *string `pulumi:"peeringLocation"`
-	// Enable [rate limiting](https://learn.microsoft.com/en-us/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
+	// Enable [rate limiting](https://learn.microsoft.com/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
 	RateLimitingEnabled *bool `pulumi:"rateLimitingEnabled"`
 	// The name of the resource group in which to create the ExpressRoute circuit. Changing this forces a new resource to be created.
 	ResourceGroupName *string `pulumi:"resourceGroupName"`
@@ -191,7 +191,7 @@ type expressRouteCircuitState struct {
 	ServiceProviderName *string `pulumi:"serviceProviderName"`
 	// The ExpressRoute circuit provisioning state from your chosen service provider. Possible values are `NotProvisioned`, `Provisioning`, `Provisioned`, and `Deprovisioning`.
 	ServiceProviderProvisioningState *string `pulumi:"serviceProviderProvisioningState"`
-	// A `sku` block for the ExpressRoute circuit as documented below.
+	// A `sku` block for the ExpressRoute circuit as defined below.
 	Sku *ExpressRouteCircuitSku `pulumi:"sku"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -220,7 +220,7 @@ type ExpressRouteCircuitState struct {
 	Name pulumi.StringPtrInput
 	// The name of the peering location and **not** the Azure resource location. Changing this forces a new resource to be created.
 	PeeringLocation pulumi.StringPtrInput
-	// Enable [rate limiting](https://learn.microsoft.com/en-us/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
+	// Enable [rate limiting](https://learn.microsoft.com/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
 	RateLimitingEnabled pulumi.BoolPtrInput
 	// The name of the resource group in which to create the ExpressRoute circuit. Changing this forces a new resource to be created.
 	ResourceGroupName pulumi.StringPtrInput
@@ -230,7 +230,7 @@ type ExpressRouteCircuitState struct {
 	ServiceProviderName pulumi.StringPtrInput
 	// The ExpressRoute circuit provisioning state from your chosen service provider. Possible values are `NotProvisioned`, `Provisioning`, `Provisioned`, and `Deprovisioning`.
 	ServiceProviderProvisioningState pulumi.StringPtrInput
-	// A `sku` block for the ExpressRoute circuit as documented below.
+	// A `sku` block for the ExpressRoute circuit as defined below.
 	Sku ExpressRouteCircuitSkuPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -269,13 +269,13 @@ type expressRouteCircuitArgs struct {
 	Name *string `pulumi:"name"`
 	// The name of the peering location and **not** the Azure resource location. Changing this forces a new resource to be created.
 	PeeringLocation *string `pulumi:"peeringLocation"`
-	// Enable [rate limiting](https://learn.microsoft.com/en-us/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
+	// Enable [rate limiting](https://learn.microsoft.com/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
 	RateLimitingEnabled *bool `pulumi:"rateLimitingEnabled"`
 	// The name of the resource group in which to create the ExpressRoute circuit. Changing this forces a new resource to be created.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
 	// The name of the ExpressRoute Service Provider. Changing this forces a new resource to be created.
 	ServiceProviderName *string `pulumi:"serviceProviderName"`
-	// A `sku` block for the ExpressRoute circuit as documented below.
+	// A `sku` block for the ExpressRoute circuit as defined below.
 	Sku ExpressRouteCircuitSku `pulumi:"sku"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -305,13 +305,13 @@ type ExpressRouteCircuitArgs struct {
 	Name pulumi.StringPtrInput
 	// The name of the peering location and **not** the Azure resource location. Changing this forces a new resource to be created.
 	PeeringLocation pulumi.StringPtrInput
-	// Enable [rate limiting](https://learn.microsoft.com/en-us/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
+	// Enable [rate limiting](https://learn.microsoft.com/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
 	RateLimitingEnabled pulumi.BoolPtrInput
 	// The name of the resource group in which to create the ExpressRoute circuit. Changing this forces a new resource to be created.
 	ResourceGroupName pulumi.StringInput
 	// The name of the ExpressRoute Service Provider. Changing this forces a new resource to be created.
 	ServiceProviderName pulumi.StringPtrInput
-	// A `sku` block for the ExpressRoute circuit as documented below.
+	// A `sku` block for the ExpressRoute circuit as defined below.
 	Sku ExpressRouteCircuitSkuInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -450,7 +450,7 @@ func (o ExpressRouteCircuitOutput) PeeringLocation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ExpressRouteCircuit) pulumi.StringPtrOutput { return v.PeeringLocation }).(pulumi.StringPtrOutput)
 }
 
-// Enable [rate limiting](https://learn.microsoft.com/en-us/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
+// Enable [rate limiting](https://learn.microsoft.com/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
 func (o ExpressRouteCircuitOutput) RateLimitingEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ExpressRouteCircuit) pulumi.BoolPtrOutput { return v.RateLimitingEnabled }).(pulumi.BoolPtrOutput)
 }
@@ -475,7 +475,7 @@ func (o ExpressRouteCircuitOutput) ServiceProviderProvisioningState() pulumi.Str
 	return o.ApplyT(func(v *ExpressRouteCircuit) pulumi.StringOutput { return v.ServiceProviderProvisioningState }).(pulumi.StringOutput)
 }
 
-// A `sku` block for the ExpressRoute circuit as documented below.
+// A `sku` block for the ExpressRoute circuit as defined below.
 func (o ExpressRouteCircuitOutput) Sku() ExpressRouteCircuitSkuOutput {
 	return o.ApplyT(func(v *ExpressRouteCircuit) ExpressRouteCircuitSkuOutput { return v.Sku }).(ExpressRouteCircuitSkuOutput)
 }

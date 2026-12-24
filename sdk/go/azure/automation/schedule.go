@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,8 +21,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/automation"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/automation"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -90,13 +90,15 @@ type Schedule struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The end time of the schedule.
 	ExpiryTime pulumi.StringOutput `pulumi:"expiryTime"`
-	// The frequency of the schedule. - can be either `OneTime`, `Day`, `Hour`, `Week`, or `Month`.
+	// The frequency of the schedule. - can be either `OneTime`, `Minute`, `Day`, `Hour`, `Week`, or `Month`.
 	Frequency pulumi.StringOutput `pulumi:"frequency"`
-	// The number of `frequency`s between runs. Only valid when frequency is `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+	// The number of `frequency`s between runs. Only valid when frequency is `Minute`, `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+	//
+	// > **Note:** `interval` must be set to at least `15` when `frequency` is `Minute`.
 	Interval pulumi.IntOutput `pulumi:"interval"`
 	// List of days of the month that the job should execute on. Must be between `1` and `31`. `-1` for last day of the month. Only valid when frequency is `Month`.
 	MonthDays pulumi.IntArrayOutput `pulumi:"monthDays"`
-	// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields documented below.
+	// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields defined below.
 	MonthlyOccurrence ScheduleMonthlyOccurrencePtrOutput `pulumi:"monthlyOccurrence"`
 	// Specifies the name of the Schedule. Changing this forces a new resource to be created.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -104,7 +106,7 @@ type Schedule struct {
 	ResourceGroupName pulumi.StringOutput `pulumi:"resourceGroupName"`
 	// Start time of the schedule. Must be at least five minutes in the future. Defaults to seven minutes in the future from the time the resource is created.
 	StartTime pulumi.StringOutput `pulumi:"startTime"`
-	// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/en-us/rest/api/maps/timezone/gettimezoneenumwindows>
+	// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/rest/api/maps/timezone/gettimezoneenumwindows>
 	Timezone pulumi.StringPtrOutput `pulumi:"timezone"`
 	// List of days of the week that the job should execute on. Only valid when frequency is `Week`. Possible values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` and `Sunday`.
 	WeekDays pulumi.StringArrayOutput `pulumi:"weekDays"`
@@ -155,13 +157,15 @@ type scheduleState struct {
 	Description *string `pulumi:"description"`
 	// The end time of the schedule.
 	ExpiryTime *string `pulumi:"expiryTime"`
-	// The frequency of the schedule. - can be either `OneTime`, `Day`, `Hour`, `Week`, or `Month`.
+	// The frequency of the schedule. - can be either `OneTime`, `Minute`, `Day`, `Hour`, `Week`, or `Month`.
 	Frequency *string `pulumi:"frequency"`
-	// The number of `frequency`s between runs. Only valid when frequency is `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+	// The number of `frequency`s between runs. Only valid when frequency is `Minute`, `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+	//
+	// > **Note:** `interval` must be set to at least `15` when `frequency` is `Minute`.
 	Interval *int `pulumi:"interval"`
 	// List of days of the month that the job should execute on. Must be between `1` and `31`. `-1` for last day of the month. Only valid when frequency is `Month`.
 	MonthDays []int `pulumi:"monthDays"`
-	// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields documented below.
+	// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields defined below.
 	MonthlyOccurrence *ScheduleMonthlyOccurrence `pulumi:"monthlyOccurrence"`
 	// Specifies the name of the Schedule. Changing this forces a new resource to be created.
 	Name *string `pulumi:"name"`
@@ -169,7 +173,7 @@ type scheduleState struct {
 	ResourceGroupName *string `pulumi:"resourceGroupName"`
 	// Start time of the schedule. Must be at least five minutes in the future. Defaults to seven minutes in the future from the time the resource is created.
 	StartTime *string `pulumi:"startTime"`
-	// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/en-us/rest/api/maps/timezone/gettimezoneenumwindows>
+	// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/rest/api/maps/timezone/gettimezoneenumwindows>
 	Timezone *string `pulumi:"timezone"`
 	// List of days of the week that the job should execute on. Only valid when frequency is `Week`. Possible values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` and `Sunday`.
 	WeekDays []string `pulumi:"weekDays"`
@@ -182,13 +186,15 @@ type ScheduleState struct {
 	Description pulumi.StringPtrInput
 	// The end time of the schedule.
 	ExpiryTime pulumi.StringPtrInput
-	// The frequency of the schedule. - can be either `OneTime`, `Day`, `Hour`, `Week`, or `Month`.
+	// The frequency of the schedule. - can be either `OneTime`, `Minute`, `Day`, `Hour`, `Week`, or `Month`.
 	Frequency pulumi.StringPtrInput
-	// The number of `frequency`s between runs. Only valid when frequency is `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+	// The number of `frequency`s between runs. Only valid when frequency is `Minute`, `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+	//
+	// > **Note:** `interval` must be set to at least `15` when `frequency` is `Minute`.
 	Interval pulumi.IntPtrInput
 	// List of days of the month that the job should execute on. Must be between `1` and `31`. `-1` for last day of the month. Only valid when frequency is `Month`.
 	MonthDays pulumi.IntArrayInput
-	// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields documented below.
+	// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields defined below.
 	MonthlyOccurrence ScheduleMonthlyOccurrencePtrInput
 	// Specifies the name of the Schedule. Changing this forces a new resource to be created.
 	Name pulumi.StringPtrInput
@@ -196,7 +202,7 @@ type ScheduleState struct {
 	ResourceGroupName pulumi.StringPtrInput
 	// Start time of the schedule. Must be at least five minutes in the future. Defaults to seven minutes in the future from the time the resource is created.
 	StartTime pulumi.StringPtrInput
-	// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/en-us/rest/api/maps/timezone/gettimezoneenumwindows>
+	// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/rest/api/maps/timezone/gettimezoneenumwindows>
 	Timezone pulumi.StringPtrInput
 	// List of days of the week that the job should execute on. Only valid when frequency is `Week`. Possible values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` and `Sunday`.
 	WeekDays pulumi.StringArrayInput
@@ -219,13 +225,15 @@ type scheduleArgs struct {
 	Description *string `pulumi:"description"`
 	// The end time of the schedule.
 	ExpiryTime *string `pulumi:"expiryTime"`
-	// The frequency of the schedule. - can be either `OneTime`, `Day`, `Hour`, `Week`, or `Month`.
+	// The frequency of the schedule. - can be either `OneTime`, `Minute`, `Day`, `Hour`, `Week`, or `Month`.
 	Frequency string `pulumi:"frequency"`
-	// The number of `frequency`s between runs. Only valid when frequency is `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+	// The number of `frequency`s between runs. Only valid when frequency is `Minute`, `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+	//
+	// > **Note:** `interval` must be set to at least `15` when `frequency` is `Minute`.
 	Interval *int `pulumi:"interval"`
 	// List of days of the month that the job should execute on. Must be between `1` and `31`. `-1` for last day of the month. Only valid when frequency is `Month`.
 	MonthDays []int `pulumi:"monthDays"`
-	// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields documented below.
+	// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields defined below.
 	MonthlyOccurrence *ScheduleMonthlyOccurrence `pulumi:"monthlyOccurrence"`
 	// Specifies the name of the Schedule. Changing this forces a new resource to be created.
 	Name *string `pulumi:"name"`
@@ -233,7 +241,7 @@ type scheduleArgs struct {
 	ResourceGroupName string `pulumi:"resourceGroupName"`
 	// Start time of the schedule. Must be at least five minutes in the future. Defaults to seven minutes in the future from the time the resource is created.
 	StartTime *string `pulumi:"startTime"`
-	// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/en-us/rest/api/maps/timezone/gettimezoneenumwindows>
+	// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/rest/api/maps/timezone/gettimezoneenumwindows>
 	Timezone *string `pulumi:"timezone"`
 	// List of days of the week that the job should execute on. Only valid when frequency is `Week`. Possible values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` and `Sunday`.
 	WeekDays []string `pulumi:"weekDays"`
@@ -247,13 +255,15 @@ type ScheduleArgs struct {
 	Description pulumi.StringPtrInput
 	// The end time of the schedule.
 	ExpiryTime pulumi.StringPtrInput
-	// The frequency of the schedule. - can be either `OneTime`, `Day`, `Hour`, `Week`, or `Month`.
+	// The frequency of the schedule. - can be either `OneTime`, `Minute`, `Day`, `Hour`, `Week`, or `Month`.
 	Frequency pulumi.StringInput
-	// The number of `frequency`s between runs. Only valid when frequency is `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+	// The number of `frequency`s between runs. Only valid when frequency is `Minute`, `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+	//
+	// > **Note:** `interval` must be set to at least `15` when `frequency` is `Minute`.
 	Interval pulumi.IntPtrInput
 	// List of days of the month that the job should execute on. Must be between `1` and `31`. `-1` for last day of the month. Only valid when frequency is `Month`.
 	MonthDays pulumi.IntArrayInput
-	// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields documented below.
+	// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields defined below.
 	MonthlyOccurrence ScheduleMonthlyOccurrencePtrInput
 	// Specifies the name of the Schedule. Changing this forces a new resource to be created.
 	Name pulumi.StringPtrInput
@@ -261,7 +271,7 @@ type ScheduleArgs struct {
 	ResourceGroupName pulumi.StringInput
 	// Start time of the schedule. Must be at least five minutes in the future. Defaults to seven minutes in the future from the time the resource is created.
 	StartTime pulumi.StringPtrInput
-	// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/en-us/rest/api/maps/timezone/gettimezoneenumwindows>
+	// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/rest/api/maps/timezone/gettimezoneenumwindows>
 	Timezone pulumi.StringPtrInput
 	// List of days of the week that the job should execute on. Only valid when frequency is `Week`. Possible values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` and `Sunday`.
 	WeekDays pulumi.StringArrayInput
@@ -369,12 +379,14 @@ func (o ScheduleOutput) ExpiryTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.ExpiryTime }).(pulumi.StringOutput)
 }
 
-// The frequency of the schedule. - can be either `OneTime`, `Day`, `Hour`, `Week`, or `Month`.
+// The frequency of the schedule. - can be either `OneTime`, `Minute`, `Day`, `Hour`, `Week`, or `Month`.
 func (o ScheduleOutput) Frequency() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.Frequency }).(pulumi.StringOutput)
 }
 
-// The number of `frequency`s between runs. Only valid when frequency is `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+// The number of `frequency`s between runs. Only valid when frequency is `Minute`, `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
+//
+// > **Note:** `interval` must be set to at least `15` when `frequency` is `Minute`.
 func (o ScheduleOutput) Interval() pulumi.IntOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.IntOutput { return v.Interval }).(pulumi.IntOutput)
 }
@@ -384,7 +396,7 @@ func (o ScheduleOutput) MonthDays() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.IntArrayOutput { return v.MonthDays }).(pulumi.IntArrayOutput)
 }
 
-// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields documented below.
+// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields defined below.
 func (o ScheduleOutput) MonthlyOccurrence() ScheduleMonthlyOccurrencePtrOutput {
 	return o.ApplyT(func(v *Schedule) ScheduleMonthlyOccurrencePtrOutput { return v.MonthlyOccurrence }).(ScheduleMonthlyOccurrencePtrOutput)
 }
@@ -404,7 +416,7 @@ func (o ScheduleOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/en-us/rest/api/maps/timezone/gettimezoneenumwindows>
+// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: <https://docs.microsoft.com/rest/api/maps/timezone/gettimezoneenumwindows>
 func (o ScheduleOutput) Timezone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringPtrOutput { return v.Timezone }).(pulumi.StringPtrOutput)
 }

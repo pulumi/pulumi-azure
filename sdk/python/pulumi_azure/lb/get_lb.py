@@ -60,7 +60,7 @@ class GetLBResult:
     @pulumi.getter(name="frontendIpConfigurations")
     def frontend_ip_configurations(self) -> Sequence['outputs.GetLBFrontendIpConfigurationResult']:
         """
-        A `frontend_ip_configuration` block as documented below.
+        A `frontend_ip_configuration` block as defined below.
         """
         return pulumi.get(self, "frontend_ip_configurations")
 
@@ -165,7 +165,7 @@ def get_lb(name: Optional[_builtins.str] = None,
     <!-- This section is generated, changes will be overwritten -->
     This data source uses the following Azure API Providers:
 
-    * `Microsoft.Network` - 2023-09-01
+    * `Microsoft.Network` - 2025-07-01
 
 
     :param _builtins.str name: Specifies the name of the Load Balancer.
@@ -209,7 +209,7 @@ def get_lb_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     <!-- This section is generated, changes will be overwritten -->
     This data source uses the following Azure API Providers:
 
-    * `Microsoft.Network` - 2023-09-01
+    * `Microsoft.Network` - 2025-07-01
 
 
     :param _builtins.str name: Specifies the name of the Load Balancer.

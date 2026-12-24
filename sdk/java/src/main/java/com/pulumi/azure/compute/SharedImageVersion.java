@@ -7,6 +7,7 @@ import com.pulumi.azure.Utilities;
 import com.pulumi.azure.compute.SharedImageVersionArgs;
 import com.pulumi.azure.compute.inputs.SharedImageVersionState;
 import com.pulumi.azure.compute.outputs.SharedImageVersionTargetRegion;
+import com.pulumi.azure.compute.outputs.SharedImageVersionUefi;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -206,7 +207,7 @@ public class SharedImageVersion extends com.pulumi.resources.CustomResource {
     /**
      * The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
      * 
-     * &gt; **NOTE:** The ID can be sourced from the `azure.compute.Image` data source or resource
+     * &gt; **Note:** The ID can be sourced from the `azure.compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
      * 
      * &gt; **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
      * 
@@ -217,7 +218,7 @@ public class SharedImageVersion extends com.pulumi.resources.CustomResource {
     /**
      * @return The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
      * 
-     * &gt; **NOTE:** The ID can be sourced from the `azure.compute.Image` data source or resource
+     * &gt; **Note:** The ID can be sourced from the `azure.compute.Image` data source or resource, or it can be a Virtual Machine ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}`.
      * 
      * &gt; **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
      * 
@@ -304,32 +305,46 @@ public class SharedImageVersion extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.storageAccountId);
     }
     /**
-     * A collection of tags which should be applied to this resource.
+     * A mapping of tags which should be applied to this resource.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A collection of tags which should be applied to this resource.
+     * @return A mapping of tags which should be applied to this resource.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * One or more `targetRegion` blocks as documented below.
+     * One or more `targetRegion` blocks as defined below.
      * 
      */
     @Export(name="targetRegions", refs={List.class,SharedImageVersionTargetRegion.class}, tree="[0,1]")
     private Output<List<SharedImageVersionTargetRegion>> targetRegions;
 
     /**
-     * @return One or more `targetRegion` blocks as documented below.
+     * @return One or more `targetRegion` blocks as defined below.
      * 
      */
     public Output<List<SharedImageVersionTargetRegion>> targetRegions() {
         return this.targetRegions;
+    }
+    /**
+     * A `uefi` block as defined below. Changing this forces a new resource to be created.
+     * 
+     */
+    @Export(name="uefi", refs={SharedImageVersionUefi.class}, tree="[0]")
+    private Output</* @Nullable */ SharedImageVersionUefi> uefi;
+
+    /**
+     * @return A `uefi` block as defined below. Changing this forces a new resource to be created.
+     * 
+     */
+    public Output<Optional<SharedImageVersionUefi>> uefi() {
+        return Codegen.optional(this.uefi);
     }
 
     /**

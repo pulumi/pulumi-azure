@@ -299,6 +299,8 @@ public class WindowsVirtualMachine extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **NOTE:** `capacityReservationGroupId` cannot be used with `availabilitySetId` or `proximityPlacementGroupId`
      * 
+     * &gt; **Note:** Associating `capacityReservationGroupId` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
+     * 
      */
     @Export(name="capacityReservationGroupId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> capacityReservationGroupId;
@@ -307,6 +309,8 @@ public class WindowsVirtualMachine extends com.pulumi.resources.CustomResource {
      * @return Specifies the ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
      * 
      * &gt; **NOTE:** `capacityReservationGroupId` cannot be used with `availabilitySetId` or `proximityPlacementGroupId`
+     * 
+     * &gt; **Note:** Associating `capacityReservationGroupId` on a Virtual Machine with a `zone` configured is applied in-place. Changing or removing the association, or any change on a Virtual Machine without a `zone` configured, requires the Virtual Machine to be deallocated and restarted.
      * 
      */
     public Output<Optional<String>> capacityReservationGroupId() {
@@ -395,17 +399,6 @@ public class WindowsVirtualMachine extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> edgeZone() {
         return Codegen.optional(this.edgeZone);
-    }
-    /**
-     * @deprecated this property has been deprecated in favour of automaticUpdatesEnabled and will be removed in 5.0 of the provider.
-     * 
-     */
-    @Deprecated
-    @Export(name="enableAutomaticUpdates", refs={Boolean.class}, tree="[0]")
-    private Output<Boolean> enableAutomaticUpdates;
-
-    public Output<Boolean> enableAutomaticUpdates() {
-        return this.enableAutomaticUpdates;
     }
     /**
      * Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
@@ -998,10 +991,7 @@ public class WindowsVirtualMachine extends com.pulumi.resources.CustomResource {
     /**
      * Specifies whether VMAgent Platform Updates is enabled. Defaults to `false`.
      * 
-     * @deprecated this property has been deprecated due to a breaking change introduced by the Service team, which redefined it as a read-only field within the API
-     * 
      */
-    @Deprecated
     @Export(name="vmAgentPlatformUpdatesEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> vmAgentPlatformUpdatesEnabled;
 

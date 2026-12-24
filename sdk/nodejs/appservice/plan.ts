@@ -11,7 +11,7 @@ import {Kind} from "./index";
 /**
  * Manages an App Service Plan component.
  *
- * > **NOTE:** This resource has been deprecated and will be removed in version 6.0 of the provider. Please use `azure.appservice.ServicePlan` resource instead.
+ * > **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use `azure.appservice.ServicePlan` resource instead.
  *
  * ## Example Usage
  *
@@ -111,6 +111,8 @@ import {Kind} from "./index";
  * ```sh
  * $ pulumi import azure:appservice/plan:Plan instance1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Web/serverFarms/instance1
  * ```
+ *
+ * @deprecated azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan and will be removed in a future major version of the provider.
  */
 export class Plan extends pulumi.CustomResource {
     /**
@@ -123,6 +125,7 @@ export class Plan extends pulumi.CustomResource {
      * @param opts Optional settings to control the behavior of the CustomResource.
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: PlanState, opts?: pulumi.CustomResourceOptions): Plan {
+        pulumi.log.warn("Plan is deprecated: azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan and will be removed in a future major version of the provider.")
         return new Plan(name, <any>state, { ...opts, id: id });
     }
 
@@ -217,8 +220,11 @@ export class Plan extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
+    /** @deprecated azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan and will be removed in a future major version of the provider. */
     constructor(name: string, args: PlanArgs, opts?: pulumi.CustomResourceOptions)
+    /** @deprecated azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan and will be removed in a future major version of the provider. */
     constructor(name: string, argsOrState?: PlanArgs | PlanState, opts?: pulumi.CustomResourceOptions) {
+        pulumi.log.warn("Plan is deprecated: azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan and will be removed in a future major version of the provider.")
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {

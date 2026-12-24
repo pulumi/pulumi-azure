@@ -93,7 +93,7 @@ export class Endpoint extends pulumi.CustomResource {
     }
 
     /**
-     * An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
+     * An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if `isCompressionEnabled` is `true`.
      */
     declare public readonly contentTypesToCompresses: pulumi.Output<string[] | undefined>;
     /**
@@ -105,7 +105,7 @@ export class Endpoint extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly fqdn: pulumi.Output<string>;
     /**
-     * A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
+     * A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields defined below.
      */
     declare public readonly geoFilters: pulumi.Output<outputs.cdn.EndpointGeoFilter[] | undefined>;
     /**
@@ -145,7 +145,7 @@ export class Endpoint extends pulumi.CustomResource {
      */
     declare public readonly originPath: pulumi.Output<string | undefined>;
     /**
-     * The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
+     * The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields defined below. Changing this forces a new resource to be created.
      */
     declare public readonly origins: pulumi.Output<outputs.cdn.EndpointOrigin[]>;
     /**
@@ -159,7 +159,7 @@ export class Endpoint extends pulumi.CustomResource {
      */
     declare public readonly profileName: pulumi.Output<string>;
     /**
-     * Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
+     * Sets query string caching behaviour. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
      */
     declare public readonly querystringCachingBehaviour: pulumi.Output<string | undefined>;
     /**
@@ -244,7 +244,7 @@ export class Endpoint extends pulumi.CustomResource {
  */
 export interface EndpointState {
     /**
-     * An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
+     * An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if `isCompressionEnabled` is `true`.
      */
     contentTypesToCompresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -256,7 +256,7 @@ export interface EndpointState {
      */
     fqdn?: pulumi.Input<string | undefined>;
     /**
-     * A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
+     * A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields defined below.
      */
     geoFilters?: pulumi.Input<pulumi.Input<inputs.cdn.EndpointGeoFilter>[] | undefined>;
     /**
@@ -296,7 +296,7 @@ export interface EndpointState {
      */
     originPath?: pulumi.Input<string | undefined>;
     /**
-     * The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
+     * The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields defined below. Changing this forces a new resource to be created.
      */
     origins?: pulumi.Input<pulumi.Input<inputs.cdn.EndpointOrigin>[] | undefined>;
     /**
@@ -310,7 +310,7 @@ export interface EndpointState {
      */
     profileName?: pulumi.Input<string | undefined>;
     /**
-     * Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
+     * Sets query string caching behaviour. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
      */
     querystringCachingBehaviour?: pulumi.Input<string | undefined>;
     /**
@@ -328,7 +328,7 @@ export interface EndpointState {
  */
 export interface EndpointArgs {
     /**
-     * An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
+     * An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if `isCompressionEnabled` is `true`.
      */
     contentTypesToCompresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -336,7 +336,7 @@ export interface EndpointArgs {
      */
     deliveryRules?: pulumi.Input<pulumi.Input<inputs.cdn.EndpointDeliveryRule>[] | undefined>;
     /**
-     * A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
+     * A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields defined below.
      */
     geoFilters?: pulumi.Input<pulumi.Input<inputs.cdn.EndpointGeoFilter>[] | undefined>;
     /**
@@ -376,7 +376,7 @@ export interface EndpointArgs {
      */
     originPath?: pulumi.Input<string | undefined>;
     /**
-     * The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
+     * The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields defined below. Changing this forces a new resource to be created.
      */
     origins: pulumi.Input<pulumi.Input<inputs.cdn.EndpointOrigin>[]>;
     /**
@@ -390,7 +390,7 @@ export interface EndpointArgs {
      */
     profileName: pulumi.Input<string>;
     /**
-     * Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
+     * Sets query string caching behaviour. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
      */
     querystringCachingBehaviour?: pulumi.Input<string | undefined>;
     /**

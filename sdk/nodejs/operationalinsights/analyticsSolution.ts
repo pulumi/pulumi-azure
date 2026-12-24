@@ -20,14 +20,14 @@ import * as utilities from "../utilities";
  *     name: "k8s-log-analytics-test",
  *     location: "West Europe",
  * });
- * const workspace = new random.index.Id("workspace", {
+ * const workspace = new random.RandomId("workspace", {
  *     keepers: {
- *         groupName: example.name,
+ *         group_name: example.name,
  *     },
  *     byteLength: 8,
  * });
  * const exampleAnalyticsWorkspace = new azure.operationalinsights.AnalyticsWorkspace("example", {
- *     name: `k8s-workspace-${workspace.hex}`,
+ *     name: pulumi.interpolate`k8s-workspace-${workspace.hex}`,
  *     location: example.location,
  *     resourceGroupName: example.name,
  *     sku: "PerGB2018",
@@ -104,7 +104,7 @@ export class AnalyticsSolution extends pulumi.CustomResource {
      */
     declare public readonly location: pulumi.Output<string>;
     /**
-     * A `plan` block as documented below.
+     * A `plan` block as defined below.
      */
     declare public readonly plan: pulumi.Output<outputs.operationalinsights.AnalyticsSolutionPlan>;
     /**
@@ -187,7 +187,7 @@ export interface AnalyticsSolutionState {
      */
     location?: pulumi.Input<string | undefined>;
     /**
-     * A `plan` block as documented below.
+     * A `plan` block as defined below.
      */
     plan?: pulumi.Input<inputs.operationalinsights.AnalyticsSolutionPlan | undefined>;
     /**
@@ -221,7 +221,7 @@ export interface AnalyticsSolutionArgs {
      */
     location?: pulumi.Input<string | undefined>;
     /**
-     * A `plan` block as documented below.
+     * A `plan` block as defined below.
      */
     plan: pulumi.Input<inputs.operationalinsights.AnalyticsSolutionPlan>;
     /**

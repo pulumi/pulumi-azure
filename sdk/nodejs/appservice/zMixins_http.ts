@@ -80,7 +80,7 @@ export interface HttpFunctionArgs extends mod.CallbackFunctionArgs<mod.Context<H
     methods?: pulumi.Input<pulumi.Input<string>[]>;
 }
 
-export interface HttpEventSubscriptionArgs extends HttpFunctionArgs, mod.CallbackFunctionAppArgs<mod.Context<HttpResponse>, HttpRequest, ExtendedHttpResponse> {
+export interface HttpEventSubscriptionArgs<OS extends mod.FunctionAppOS | undefined = undefined> extends HttpFunctionArgs, mod.CallbackFunctionAppArgs<mod.Context<HttpResponse>, HttpRequest, ExtendedHttpResponse, OS> {
     /**
      * Host settings specific to the HTTP plugin. These values can be provided here, or defaults will
      * be used in their place.
@@ -98,14 +98,14 @@ interface HttpBindingDefinition extends mod.BindingDefinition {
  * An Azure Function exposed via an HTTP endpoint that is implemented on top of a
  * JavaScript/TypeScript callback function.
  */
-export class HttpEventSubscription extends mod.EventSubscription<mod.Context<HttpResponse>, HttpRequest, ExtendedHttpResponse> {
+export class HttpEventSubscription<OS extends mod.FunctionAppOS | undefined = undefined> extends mod.EventSubscription<mod.Context<HttpResponse>, HttpRequest, ExtendedHttpResponse, OS> {
     /**
      * Endpoint where this FunctionApp can be invoked.
      */
     public readonly url: pulumi.Output<string>;
 
     constructor(name: string,
-                args: HttpEventSubscriptionArgs,
+                args: HttpEventSubscriptionArgs<OS>,
                 opts: pulumi.CustomResourceOptions = {}) {
         super("azure:appservice:HttpEventSubscription", name, new HttpFunction(name, args), args, opts);
 

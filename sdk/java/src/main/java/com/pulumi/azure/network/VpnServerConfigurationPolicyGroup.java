@@ -91,7 +91,7 @@ import javax.annotation.Nullable;
  * &lt;!-- This section is generated, changes will be overwritten --&gt;
  * This resource uses the following Azure API Providers:
  * 
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  * 
  * ## Import
  * 
@@ -133,14 +133,14 @@ public class VpnServerConfigurationPolicyGroup extends com.pulumi.resources.Cust
         return this.name;
     }
     /**
-     * One or more `policy` blocks as documented below.
+     * One or more `policy` blocks as defined below.
      * 
      */
     @Export(name="policies", refs={List.class,VpnServerConfigurationPolicyGroupPolicy.class}, tree="[0,1]")
     private Output<List<VpnServerConfigurationPolicyGroupPolicy>> policies;
 
     /**
-     * @return One or more `policy` blocks as documented below.
+     * @return One or more `policy` blocks as defined below.
      * 
      */
     public Output<List<VpnServerConfigurationPolicyGroupPolicy>> policies() {

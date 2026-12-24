@@ -29,7 +29,7 @@ Object.defineProperty(exports, "auxiliaryTenantIds", {
 });
 
 /**
- * Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+ * Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
  */
 export declare const clientCertificate: string | undefined;
 Object.defineProperty(exports, "clientCertificate", {
@@ -40,7 +40,7 @@ Object.defineProperty(exports, "clientCertificate", {
 });
 
 /**
- * The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+ * The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
  */
 export declare const clientCertificatePassword: string | undefined;
 Object.defineProperty(exports, "clientCertificatePassword", {
@@ -123,14 +123,6 @@ export declare const disableTerraformPartnerId: boolean | undefined;
 Object.defineProperty(exports, "disableTerraformPartnerId", {
     get() {
         return __config.getObject<boolean>("disableTerraformPartnerId");
-    },
-    enumerable: true,
-});
-
-export declare const enhancedValidation: outputs.config.EnhancedValidation | undefined;
-Object.defineProperty(exports, "enhancedValidation", {
-    get() {
-        return __config.getObject<outputs.config.EnhancedValidation>("enhancedValidation");
     },
     enumerable: true,
 });
@@ -273,17 +265,6 @@ Object.defineProperty(exports, "resourceProvidersToRegisters", {
 });
 
 /**
- * Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they're not already registered?
- */
-export declare const skipProviderRegistration: boolean;
-Object.defineProperty(exports, "skipProviderRegistration", {
-    get() {
-        return __config.getObject<boolean>("skipProviderRegistration") ?? (utilities.getEnvBoolean("ARM_SKIP_PROVIDER_REGISTRATION") || false);
-    },
-    enumerable: true,
-});
-
-/**
  * Should the AzureRM Provider use Azure AD Authentication when accessing the Storage Data Plane APIs?
  */
 export declare const storageUseAzuread: boolean;
@@ -350,7 +331,7 @@ Object.defineProperty(exports, "useMsi", {
 });
 
 /**
- * Allow OpenID Connect to be used for authentication
+ * Allow OpenID Connect to be used for authentication.
  */
 export declare const useOidc: boolean | undefined;
 Object.defineProperty(exports, "useOidc", {

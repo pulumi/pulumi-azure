@@ -17,8 +17,10 @@ const warmer = new azure.appservice.TimerFunction("Warmer", {
     },
 });
 
-// Create a Function App containing multiple functions
+// Create a Linux Function App containing multiple functions. Without `os`, the helpers create the
+// deprecated FunctionApp, as in v6; the other examples cover that path.
 const app = new azure.appservice.MultiCallbackFunctionApp("http-multi", {
+    os: "linux",
     resourceGroupName: resourceGroup.name,
     nodeVersion: "~22",
     functions: [ ...http, warmer],

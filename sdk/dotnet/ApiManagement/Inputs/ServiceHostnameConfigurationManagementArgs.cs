@@ -78,10 +78,6 @@ namespace Pulumi.Azure.ApiManagement.Inputs
         [Input("keyVaultCertificateId")]
         public Input<string>? KeyVaultCertificateId { get; set; }
 
-        [Input("keyVaultId")]
-        [Obsolete(@"`KeyVaultId` has been deprecated in favour of `KeyVaultCertificateId` and will be removed in v5.0 of the AzureRM provider")]
-        public Input<string>? KeyVaultId { get; set; }
-
         /// <summary>
         /// Should Client Certificate Negotiation be enabled for this Hostname? Defaults to `False`.
         /// </summary>

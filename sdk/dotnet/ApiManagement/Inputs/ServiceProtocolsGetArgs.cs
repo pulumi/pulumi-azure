@@ -12,10 +12,6 @@ namespace Pulumi.Azure.ApiManagement.Inputs
 
     public sealed class ServiceProtocolsGetArgs : global::Pulumi.ResourceArgs
     {
-        [Input("enableHttp2")]
-        [Obsolete(@"`protocols.enable_http2` has been deprecated in favour of the `protocols.http2_enabled` property and will be removed in v5.0 of the AzureRM Provider")]
-        public Input<bool>? EnableHttp2 { get; set; }
-
         /// <summary>
         /// Should HTTP/2 be supported by the API Management Service? Defaults to `False`.
         /// </summary>

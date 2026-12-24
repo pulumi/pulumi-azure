@@ -111,11 +111,11 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly containers: pulumi.Output<outputs.containerservice.GroupContainer[]>;
     /**
-     * A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+     * A `diagnostics` block as defined below. Changing this forces a new resource to be created.
      */
     declare public readonly diagnostics: pulumi.Output<outputs.containerservice.GroupDiagnostics | undefined>;
     /**
-     * A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+     * A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
      */
     declare public readonly dnsConfig: pulumi.Output<outputs.containerservice.GroupDnsConfig | undefined>;
     /**
@@ -143,7 +143,7 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly identity: pulumi.Output<outputs.containerservice.GroupIdentity | undefined>;
     /**
-     * An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+     * An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
      */
     declare public readonly imageRegistryCredentials: pulumi.Output<outputs.containerservice.GroupImageRegistryCredential[] | undefined>;
     /**
@@ -177,7 +177,7 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * @deprecated the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead
+     * @deprecated the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead
      */
     declare public readonly networkProfileId: pulumi.Output<string>;
     /**
@@ -306,11 +306,11 @@ export interface GroupState {
      */
     containers?: pulumi.Input<pulumi.Input<inputs.containerservice.GroupContainer>[] | undefined>;
     /**
-     * A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+     * A `diagnostics` block as defined below. Changing this forces a new resource to be created.
      */
     diagnostics?: pulumi.Input<inputs.containerservice.GroupDiagnostics | undefined>;
     /**
-     * A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+     * A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
      */
     dnsConfig?: pulumi.Input<inputs.containerservice.GroupDnsConfig | undefined>;
     /**
@@ -338,7 +338,7 @@ export interface GroupState {
      */
     identity?: pulumi.Input<inputs.containerservice.GroupIdentity | undefined>;
     /**
-     * An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+     * An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
      */
     imageRegistryCredentials?: pulumi.Input<pulumi.Input<inputs.containerservice.GroupImageRegistryCredential>[] | undefined>;
     /**
@@ -372,7 +372,7 @@ export interface GroupState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * @deprecated the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead
+     * @deprecated the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead
      */
     networkProfileId?: pulumi.Input<string | undefined>;
     /**
@@ -422,11 +422,11 @@ export interface GroupArgs {
      */
     containers: pulumi.Input<pulumi.Input<inputs.containerservice.GroupContainer>[]>;
     /**
-     * A `diagnostics` block as documented below. Changing this forces a new resource to be created.
+     * A `diagnostics` block as defined below. Changing this forces a new resource to be created.
      */
     diagnostics?: pulumi.Input<inputs.containerservice.GroupDiagnostics | undefined>;
     /**
-     * A `dnsConfig` block as documented below. Changing this forces a new resource to be created.
+     * A `dnsConfig` block as defined below. Changing this forces a new resource to be created.
      */
     dnsConfig?: pulumi.Input<inputs.containerservice.GroupDnsConfig | undefined>;
     /**
@@ -450,7 +450,7 @@ export interface GroupArgs {
      */
     identity?: pulumi.Input<inputs.containerservice.GroupIdentity | undefined>;
     /**
-     * An `imageRegistryCredential` block as documented below. Changing this forces a new resource to be created.
+     * An `imageRegistryCredential` block as defined below. Changing this forces a new resource to be created.
      */
     imageRegistryCredentials?: pulumi.Input<pulumi.Input<inputs.containerservice.GroupImageRegistryCredential>[] | undefined>;
     /**
@@ -480,7 +480,7 @@ export interface GroupArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * @deprecated the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 4.0 AzureRM provider. Please use the 'subnet_ids' field instead
+     * @deprecated the 'network_profile_id' has been removed from the latest versions of the container instance API and has been deprecated. It no longer functions and will be removed from the 6.0 AzureRM provider. Please use the 'subnet_ids' field instead
      */
     networkProfileId?: pulumi.Input<string | undefined>;
     /**

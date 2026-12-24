@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -29,8 +29,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/cdn"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/cdn"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -84,13 +84,13 @@ import (
 type Endpoint struct {
 	pulumi.CustomResourceState
 
-	// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
+	// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if `isCompressionEnabled` is `true`.
 	ContentTypesToCompresses pulumi.StringArrayOutput `pulumi:"contentTypesToCompresses"`
 	// Rules for the rules engine. An endpoint can contain up until 4 of those rules that consist of conditions and actions. A `deliveryRule` blocks as defined below.
 	DeliveryRules EndpointDeliveryRuleArrayOutput `pulumi:"deliveryRules"`
 	// The Fully Qualified Domain Name of the CDN Endpoint.
 	Fqdn pulumi.StringOutput `pulumi:"fqdn"`
-	// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
+	// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields defined below.
 	GeoFilters EndpointGeoFilterArrayOutput `pulumi:"geoFilters"`
 	// Actions that are valid for all resources regardless of any conditions. A `globalDeliveryRule` block as defined below.
 	GlobalDeliveryRule EndpointGlobalDeliveryRulePtrOutput `pulumi:"globalDeliveryRule"`
@@ -110,7 +110,7 @@ type Endpoint struct {
 	OriginHostHeader pulumi.StringPtrOutput `pulumi:"originHostHeader"`
 	// The path used at for origin requests.
 	OriginPath pulumi.StringPtrOutput `pulumi:"originPath"`
-	// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
+	// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields defined below. Changing this forces a new resource to be created.
 	Origins EndpointOriginArrayOutput `pulumi:"origins"`
 	// the path to a file hosted on the origin which helps accelerate delivery of the dynamic content and calculate the most optimal routes for the CDN. This is relative to the `originPath`.
 	//
@@ -118,7 +118,7 @@ type Endpoint struct {
 	ProbePath pulumi.StringPtrOutput `pulumi:"probePath"`
 	// The CDN Profile to which to attach the CDN Endpoint. Changing this forces a new resource to be created.
 	ProfileName pulumi.StringOutput `pulumi:"profileName"`
-	// Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
+	// Sets query string caching behaviour. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
 	QuerystringCachingBehaviour pulumi.StringPtrOutput `pulumi:"querystringCachingBehaviour"`
 	// The name of the resource group in which to create the CDN Endpoint. Changing this forces a new resource to be created.
 	ResourceGroupName pulumi.StringOutput `pulumi:"resourceGroupName"`
@@ -165,13 +165,13 @@ func GetEndpoint(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Endpoint resources.
 type endpointState struct {
-	// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
+	// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if `isCompressionEnabled` is `true`.
 	ContentTypesToCompresses []string `pulumi:"contentTypesToCompresses"`
 	// Rules for the rules engine. An endpoint can contain up until 4 of those rules that consist of conditions and actions. A `deliveryRule` blocks as defined below.
 	DeliveryRules []EndpointDeliveryRule `pulumi:"deliveryRules"`
 	// The Fully Qualified Domain Name of the CDN Endpoint.
 	Fqdn *string `pulumi:"fqdn"`
-	// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
+	// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields defined below.
 	GeoFilters []EndpointGeoFilter `pulumi:"geoFilters"`
 	// Actions that are valid for all resources regardless of any conditions. A `globalDeliveryRule` block as defined below.
 	GlobalDeliveryRule *EndpointGlobalDeliveryRule `pulumi:"globalDeliveryRule"`
@@ -191,7 +191,7 @@ type endpointState struct {
 	OriginHostHeader *string `pulumi:"originHostHeader"`
 	// The path used at for origin requests.
 	OriginPath *string `pulumi:"originPath"`
-	// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
+	// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields defined below. Changing this forces a new resource to be created.
 	Origins []EndpointOrigin `pulumi:"origins"`
 	// the path to a file hosted on the origin which helps accelerate delivery of the dynamic content and calculate the most optimal routes for the CDN. This is relative to the `originPath`.
 	//
@@ -199,7 +199,7 @@ type endpointState struct {
 	ProbePath *string `pulumi:"probePath"`
 	// The CDN Profile to which to attach the CDN Endpoint. Changing this forces a new resource to be created.
 	ProfileName *string `pulumi:"profileName"`
-	// Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
+	// Sets query string caching behaviour. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
 	QuerystringCachingBehaviour *string `pulumi:"querystringCachingBehaviour"`
 	// The name of the resource group in which to create the CDN Endpoint. Changing this forces a new resource to be created.
 	ResourceGroupName *string `pulumi:"resourceGroupName"`
@@ -208,13 +208,13 @@ type endpointState struct {
 }
 
 type EndpointState struct {
-	// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
+	// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if `isCompressionEnabled` is `true`.
 	ContentTypesToCompresses pulumi.StringArrayInput
 	// Rules for the rules engine. An endpoint can contain up until 4 of those rules that consist of conditions and actions. A `deliveryRule` blocks as defined below.
 	DeliveryRules EndpointDeliveryRuleArrayInput
 	// The Fully Qualified Domain Name of the CDN Endpoint.
 	Fqdn pulumi.StringPtrInput
-	// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
+	// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields defined below.
 	GeoFilters EndpointGeoFilterArrayInput
 	// Actions that are valid for all resources regardless of any conditions. A `globalDeliveryRule` block as defined below.
 	GlobalDeliveryRule EndpointGlobalDeliveryRulePtrInput
@@ -234,7 +234,7 @@ type EndpointState struct {
 	OriginHostHeader pulumi.StringPtrInput
 	// The path used at for origin requests.
 	OriginPath pulumi.StringPtrInput
-	// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
+	// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields defined below. Changing this forces a new resource to be created.
 	Origins EndpointOriginArrayInput
 	// the path to a file hosted on the origin which helps accelerate delivery of the dynamic content and calculate the most optimal routes for the CDN. This is relative to the `originPath`.
 	//
@@ -242,7 +242,7 @@ type EndpointState struct {
 	ProbePath pulumi.StringPtrInput
 	// The CDN Profile to which to attach the CDN Endpoint. Changing this forces a new resource to be created.
 	ProfileName pulumi.StringPtrInput
-	// Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
+	// Sets query string caching behaviour. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
 	QuerystringCachingBehaviour pulumi.StringPtrInput
 	// The name of the resource group in which to create the CDN Endpoint. Changing this forces a new resource to be created.
 	ResourceGroupName pulumi.StringPtrInput
@@ -261,11 +261,11 @@ func EndpointExists(ctx *pulumi.Context,
 }
 
 type endpointArgs struct {
-	// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
+	// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if `isCompressionEnabled` is `true`.
 	ContentTypesToCompresses []string `pulumi:"contentTypesToCompresses"`
 	// Rules for the rules engine. An endpoint can contain up until 4 of those rules that consist of conditions and actions. A `deliveryRule` blocks as defined below.
 	DeliveryRules []EndpointDeliveryRule `pulumi:"deliveryRules"`
-	// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
+	// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields defined below.
 	GeoFilters []EndpointGeoFilter `pulumi:"geoFilters"`
 	// Actions that are valid for all resources regardless of any conditions. A `globalDeliveryRule` block as defined below.
 	GlobalDeliveryRule *EndpointGlobalDeliveryRule `pulumi:"globalDeliveryRule"`
@@ -285,7 +285,7 @@ type endpointArgs struct {
 	OriginHostHeader *string `pulumi:"originHostHeader"`
 	// The path used at for origin requests.
 	OriginPath *string `pulumi:"originPath"`
-	// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
+	// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields defined below. Changing this forces a new resource to be created.
 	Origins []EndpointOrigin `pulumi:"origins"`
 	// the path to a file hosted on the origin which helps accelerate delivery of the dynamic content and calculate the most optimal routes for the CDN. This is relative to the `originPath`.
 	//
@@ -293,7 +293,7 @@ type endpointArgs struct {
 	ProbePath *string `pulumi:"probePath"`
 	// The CDN Profile to which to attach the CDN Endpoint. Changing this forces a new resource to be created.
 	ProfileName string `pulumi:"profileName"`
-	// Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
+	// Sets query string caching behaviour. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
 	QuerystringCachingBehaviour *string `pulumi:"querystringCachingBehaviour"`
 	// The name of the resource group in which to create the CDN Endpoint. Changing this forces a new resource to be created.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
@@ -303,11 +303,11 @@ type endpointArgs struct {
 
 // The set of arguments for constructing a Endpoint resource.
 type EndpointArgs struct {
-	// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
+	// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if `isCompressionEnabled` is `true`.
 	ContentTypesToCompresses pulumi.StringArrayInput
 	// Rules for the rules engine. An endpoint can contain up until 4 of those rules that consist of conditions and actions. A `deliveryRule` blocks as defined below.
 	DeliveryRules EndpointDeliveryRuleArrayInput
-	// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
+	// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields defined below.
 	GeoFilters EndpointGeoFilterArrayInput
 	// Actions that are valid for all resources regardless of any conditions. A `globalDeliveryRule` block as defined below.
 	GlobalDeliveryRule EndpointGlobalDeliveryRulePtrInput
@@ -327,7 +327,7 @@ type EndpointArgs struct {
 	OriginHostHeader pulumi.StringPtrInput
 	// The path used at for origin requests.
 	OriginPath pulumi.StringPtrInput
-	// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
+	// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields defined below. Changing this forces a new resource to be created.
 	Origins EndpointOriginArrayInput
 	// the path to a file hosted on the origin which helps accelerate delivery of the dynamic content and calculate the most optimal routes for the CDN. This is relative to the `originPath`.
 	//
@@ -335,7 +335,7 @@ type EndpointArgs struct {
 	ProbePath pulumi.StringPtrInput
 	// The CDN Profile to which to attach the CDN Endpoint. Changing this forces a new resource to be created.
 	ProfileName pulumi.StringInput
-	// Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
+	// Sets query string caching behaviour. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
 	QuerystringCachingBehaviour pulumi.StringPtrInput
 	// The name of the resource group in which to create the CDN Endpoint. Changing this forces a new resource to be created.
 	ResourceGroupName pulumi.StringInput
@@ -430,7 +430,7 @@ func (o EndpointOutput) ToEndpointOutputWithContext(ctx context.Context) Endpoin
 	return o
 }
 
-// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.
+// An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if `isCompressionEnabled` is `true`.
 func (o EndpointOutput) ContentTypesToCompresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Endpoint) pulumi.StringArrayOutput { return v.ContentTypesToCompresses }).(pulumi.StringArrayOutput)
 }
@@ -445,7 +445,7 @@ func (o EndpointOutput) Fqdn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Endpoint) pulumi.StringOutput { return v.Fqdn }).(pulumi.StringOutput)
 }
 
-// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields documented below.
+// A set of Geo Filters for this CDN Endpoint. Each `geoFilter` block supports fields defined below.
 func (o EndpointOutput) GeoFilters() EndpointGeoFilterArrayOutput {
 	return o.ApplyT(func(v *Endpoint) EndpointGeoFilterArrayOutput { return v.GeoFilters }).(EndpointGeoFilterArrayOutput)
 }
@@ -495,7 +495,7 @@ func (o EndpointOutput) OriginPath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Endpoint) pulumi.StringPtrOutput { return v.OriginPath }).(pulumi.StringPtrOutput)
 }
 
-// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields documented below. Changing this forces a new resource to be created.
+// The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each `origin` block supports fields defined below. Changing this forces a new resource to be created.
 func (o EndpointOutput) Origins() EndpointOriginArrayOutput {
 	return o.ApplyT(func(v *Endpoint) EndpointOriginArrayOutput { return v.Origins }).(EndpointOriginArrayOutput)
 }
@@ -512,7 +512,7 @@ func (o EndpointOutput) ProfileName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Endpoint) pulumi.StringOutput { return v.ProfileName }).(pulumi.StringOutput)
 }
 
-// Sets query string caching behavior. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
+// Sets query string caching behaviour. Allowed values are `IgnoreQueryString`, `BypassCaching` and `UseQueryString`. `NotSet` value can be used for `Premium Verizon` CDN profile. Defaults to `IgnoreQueryString`.
 func (o EndpointOutput) QuerystringCachingBehaviour() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Endpoint) pulumi.StringPtrOutput { return v.QuerystringCachingBehaviour }).(pulumi.StringPtrOutput)
 }

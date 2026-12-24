@@ -134,7 +134,7 @@ export interface ServiceBusFunctionArgs extends appservice.CallbackFunctionArgs<
     subscription?: Subscription;
 }
 
-export interface QueueEventSubscriptionArgs extends appservice.CallbackFunctionAppArgs<ServiceBusContext, string, appservice.FunctionDefaultResponse> {
+export interface QueueEventSubscriptionArgs<OS extends appservice.FunctionAppOS | undefined = undefined> extends appservice.CallbackFunctionAppArgs<ServiceBusContext, string, appservice.FunctionDefaultResponse, OS> {
     /**
      * The name of the resource group in which to create the event subscription. [resourceGroup] takes precedence over [resourceGroupName].
      * If none of the two is supplied, the Queue's resource group will be used.
@@ -156,8 +156,8 @@ declare module "./queue" {
          * A dedicated Function App is created behind the scenes with a single Azure Function in it.
          * Use [getEventFunction] if you want to compose multiple Functions into the same App manually.
          */
-        onEvent(
-            name: string, args: ServiceBusCallback | QueueEventSubscriptionArgs, opts?: pulumi.ComponentResourceOptions): QueueEventSubscription;
+        onEvent<OS extends appservice.FunctionAppOS | undefined = undefined>(
+            name: string, args: ServiceBusCallback | QueueEventSubscriptionArgs<OS>, opts?: pulumi.ComponentResourceOptions): QueueEventSubscription<OS>;
 
         /**
          * Creates a new Function triggered by messages in the given Queue using the callback provided.
@@ -170,7 +170,7 @@ declare module "./queue" {
 
 Queue.prototype.onEvent = function(this: Queue, name, args, opts) {
     const functionArgs = args instanceof Function
-        ? <QueueEventSubscriptionArgs>{ callback: args }
+        ? <QueueEventSubscriptionArgs<any>>{ callback: args }
         : args;
 
     return new QueueEventSubscription(name, this, functionArgs, opts);
@@ -184,12 +184,12 @@ Queue.prototype.getEventFunction = function(this: Queue, name, args) {
     return new ServiceBusFunction(name, functionArgs);
 };
 
-export class QueueEventSubscription extends appservice.EventSubscription<ServiceBusContext, string, appservice.FunctionDefaultResponse> {
+export class QueueEventSubscription<OS extends appservice.FunctionAppOS | undefined = undefined> extends appservice.EventSubscription<ServiceBusContext, string, appservice.FunctionDefaultResponse, OS> {
     readonly queue: Queue;
 
     constructor(
         name: string, queue: Queue,
-        args: QueueEventSubscriptionArgs, opts: pulumi.ComponentResourceOptions = {}) {
+        args: QueueEventSubscriptionArgs<OS>, opts: pulumi.ComponentResourceOptions = {}) {
         const resourceGroupName = appservice.getResourceGroupName(args, queue.resourceGroupName);
 
         super("azure:servicehub:QueueEventSubscription",
@@ -212,7 +212,7 @@ export interface GetTopicFunctionArgs extends appservice.CallbackFunctionArgs<Se
     subscription?: Subscription;
 }
 
-export interface TopicEventSubscriptionArgs extends GetTopicFunctionArgs, QueueEventSubscriptionArgs {
+export interface TopicEventSubscriptionArgs<OS extends appservice.FunctionAppOS | undefined = undefined> extends GetTopicFunctionArgs, QueueEventSubscriptionArgs<OS> {
     /**
      * The maximum number of deliveries.  Will default to 10 if not specified.
      */
@@ -227,8 +227,8 @@ declare module "./topic" {
          * A dedicated Function App is created behind the scenes with a single Azure Function in it.
          * Use [getEventFunction] if you want to compose multiple Functions into the same App manually.
          */
-        onEvent(
-            name: string, args: ServiceBusCallback | TopicEventSubscriptionArgs, opts?: pulumi.ComponentResourceOptions): TopicEventSubscription;
+        onEvent<OS extends appservice.FunctionAppOS | undefined = undefined>(
+            name: string, args: ServiceBusCallback | TopicEventSubscriptionArgs<OS>, opts?: pulumi.ComponentResourceOptions): TopicEventSubscription<OS>;
 
         /**
          * Creates a new Function triggered by messages in the given Topic using the callback provided.
@@ -241,7 +241,7 @@ declare module "./topic" {
 
 Topic.prototype.onEvent = function(this: Topic, name, args, opts) {
     const functionArgs = args instanceof Function
-        ? <TopicEventSubscriptionArgs>{ callback: args }
+        ? <TopicEventSubscriptionArgs<any>>{ callback: args }
         : args;
 
     return new TopicEventSubscription(name, this, functionArgs, opts);
@@ -251,13 +251,13 @@ Topic.prototype.getEventFunction = function(this: Topic, name, args) {
     return new ServiceBusFunction(name, { ...args, topic: this });
 };
 
-export class TopicEventSubscription extends appservice.EventSubscription<ServiceBusContext, string, appservice.FunctionDefaultResponse> {
+export class TopicEventSubscription<OS extends appservice.FunctionAppOS | undefined = undefined> extends appservice.EventSubscription<ServiceBusContext, string, appservice.FunctionDefaultResponse, OS> {
     readonly topic: Topic;
     readonly subscription: Subscription;
 
     constructor(
         name: string, topic: Topic,
-        args: TopicEventSubscriptionArgs, opts: pulumi.ComponentResourceOptions = {}) {
+        args: TopicEventSubscriptionArgs<OS>, opts: pulumi.ComponentResourceOptions = {}) {
 
         opts = { parent: topic, ...opts };
 

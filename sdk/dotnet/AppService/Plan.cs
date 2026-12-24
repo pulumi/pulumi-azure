@@ -12,7 +12,7 @@ namespace Pulumi.Azure.AppService
     /// <summary>
     /// Manages an App Service Plan component.
     /// 
-    /// &gt; **NOTE:** This resource has been deprecated and will be removed in version 6.0 of the provider. Please use `azure.appservice.ServicePlan` resource instead.
+    /// &gt; **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use `azure.appservice.ServicePlan` resource instead.
     /// 
     /// ## Example Usage
     /// 
@@ -153,6 +153,7 @@ namespace Pulumi.Azure.AppService
     /// $ pulumi import azure:appservice/plan:Plan instance1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Web/serverFarms/instance1
     /// ```
     /// </summary>
+    [Obsolete(@"azure.appservice.Plan has been deprecated in favor of azure.appservice.ServicePlan and will be removed in a future major version of the provider.")]
     [AzureResourceType("azure:appservice/plan:Plan")]
     public partial class Plan : global::Pulumi.CustomResource
     {

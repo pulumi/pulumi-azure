@@ -67,7 +67,7 @@ export class EventGridFunction<T> extends appservice.Function<EventGridContext<T
     }
 }
 
-export interface EventGridCallbackSubscriptionArgs<T> extends appservice.CallbackFunctionAppArgs<EventGridContext<T>, EventGridEvent<T>, appservice.FunctionDefaultResponse> {
+export interface EventGridCallbackSubscriptionArgs<T, OS extends appservice.FunctionAppOS | undefined = undefined> extends appservice.CallbackFunctionAppArgs<EventGridContext<T>, EventGridEvent<T>, appservice.FunctionDefaultResponse, OS> {
     /**
      * The name of the resource group in which to create the event subscription. [resourceGroup] takes precedence
      * over [resourceGroupName]. If none of the two is supplied, the Queue's resource group will be used.
@@ -111,12 +111,12 @@ export interface EventGridScope {
  * A callback-based subscription to events coming from Event Grid. Creates an Azure Function and
  * an Event Grid Event Subscription with the webhook URL pointing to the Azure Function.
  */
-export class EventGridCallbackSubscription<T> extends appservice.EventSubscription<EventGridContext<T>, EventGridEvent<T>, appservice.FunctionDefaultResponse> {
+export class EventGridCallbackSubscription<T, OS extends appservice.FunctionAppOS | undefined = undefined> extends appservice.EventSubscription<EventGridContext<T>, EventGridEvent<T>, appservice.FunctionDefaultResponse, OS> {
     public readonly subscription: EventSubscription;
 
     constructor(name: string,
                 scope: EventGridScope,
-                args: EventGridCallbackSubscriptionArgs<T>,
+                args: EventGridCallbackSubscriptionArgs<T, OS>,
                 opts: pulumi.ComponentResourceOptions = {}) {
 
         const resourceGroupName = appservice.getResourceGroupName(args, pulumi.output(scope.resourceGroupName));
@@ -143,7 +143,7 @@ export class EventGridCallbackSubscription<T> extends appservice.EventSubscripti
     }
 }
 
-function retrieveEventGridKey(functionApp: appservice.FunctionApp, attempts: number): pulumi.Output<string> {
+function retrieveEventGridKey(functionApp: pulumi.Resource & { getHostKeys(): pulumi.Output<appservice.FunctionHostKeys> }, attempts: number): pulumi.Output<string> {
     return functionApp.getHostKeys().apply(async ks => {
         const k = ks.systemKeys["eventgrid_extension"];
         if (k) return pulumi.output(k);
@@ -189,7 +189,7 @@ async function waitUntilEndpointIsUp(resource: pulumi.Resource, url: string): Pr
     throw new Error("timed out waiting for Webhook to become up");
 }
 
-export interface StorageAccountEventGridCallbackSubscriptionArgs<T> extends EventGridCallbackSubscriptionArgs<T> {
+export interface StorageAccountEventGridCallbackSubscriptionArgs<T, OS extends appservice.FunctionAppOS | undefined = undefined> extends EventGridCallbackSubscriptionArgs<T, OS> {
     /**
      * Storage Account to subscribe to. Event Grid events for this account trigger the callback execution.
      */
@@ -210,7 +210,7 @@ type ResourceGroupEvent =
     eventgrid.ResourceWriteFailureEventData |
     eventgrid.ResourceWriteSuccessEventData;
 
-export interface ResourceGroupEventGridCallbackSubscriptionArgs extends EventGridCallbackSubscriptionArgs<ResourceGroupEvent> {
+export interface ResourceGroupEventGridCallbackSubscriptionArgs<OS extends appservice.FunctionAppOS | undefined = undefined> extends EventGridCallbackSubscriptionArgs<ResourceGroupEvent, OS> {
     /**
      * Resource Group to subscribe to. Event Grid events for this resource group trigger the callback execution.
      */
@@ -225,9 +225,9 @@ export namespace events {
      * Creates a new subscription to events fired from Event Grid. The callback is executed whenever
      * a new Blob is created in a container of the Storage Account.
      */
-    export function onGridBlobCreated(name: string,
-                                      args: StorageAccountEventGridCallbackSubscriptionArgs<eventgrid.StorageBlobCreatedEventData>,
-                                      opts?: pulumi.ComponentResourceOptions): EventGridCallbackSubscription<eventgrid.StorageBlobCreatedEventData> {
+    export function onGridBlobCreated<OS extends appservice.FunctionAppOS | undefined = undefined>(name: string,
+                                      args: StorageAccountEventGridCallbackSubscriptionArgs<eventgrid.StorageBlobCreatedEventData, OS>,
+                                      opts?: pulumi.ComponentResourceOptions): EventGridCallbackSubscription<eventgrid.StorageBlobCreatedEventData, OS> {
         return new EventGridCallbackSubscription(
             name, args.storageAccount, { ...args, includedEventTypes: ["Microsoft.Storage.BlobCreated"] },
             { parent: args.storageAccount, ...opts });
@@ -238,9 +238,9 @@ export namespace events {
      * Creates a new subscription to events fired from Event Grid. The callback is executed whenever
      * a Blob is deleted from a container of the Storage Account.
      */
-    export function onGridBlobDeleted(name: string,
-                                      args: StorageAccountEventGridCallbackSubscriptionArgs<eventgrid.StorageBlobDeletedEventData>,
-                                      opts?: pulumi.ComponentResourceOptions): EventGridCallbackSubscription<eventgrid.StorageBlobDeletedEventData> {
+    export function onGridBlobDeleted<OS extends appservice.FunctionAppOS | undefined = undefined>(name: string,
+                                      args: StorageAccountEventGridCallbackSubscriptionArgs<eventgrid.StorageBlobDeletedEventData, OS>,
+                                      opts?: pulumi.ComponentResourceOptions): EventGridCallbackSubscription<eventgrid.StorageBlobDeletedEventData, OS> {
         return new EventGridCallbackSubscription(
             name, args.storageAccount, { ...args, includedEventTypes: ["Microsoft.Storage.BlobDeleted"] },
             { parent: args.storageAccount, ...opts });
@@ -250,9 +250,9 @@ export namespace events {
      * Creates a new subscription to events fired from Event Grid. The callback is executed whenever
      * an event associated with the Resource Group fires.
      */
-    export function onResourceGroupEvent(name: string,
-                                         args: ResourceGroupEventGridCallbackSubscriptionArgs,
-                                         opts?: pulumi.ComponentResourceOptions): EventGridCallbackSubscription<ResourceGroupEvent> {
+    export function onResourceGroupEvent<OS extends appservice.FunctionAppOS | undefined = undefined>(name: string,
+                                         args: ResourceGroupEventGridCallbackSubscriptionArgs<OS>,
+                                         opts?: pulumi.ComponentResourceOptions): EventGridCallbackSubscription<ResourceGroupEvent, OS> {
         return new EventGridCallbackSubscription(
             name, { id: args.resourceGroup.id, resourceGroupName: args.resourceGroup.name },
             args, { parent: args.resourceGroup, ...opts });

@@ -14,8 +14,8 @@ import * as utilities from "../utilities";
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.appservice.getServicePlan({
- *     name: "existing",
- *     resourceGroupName: "existing",
+ *     name: "example-service-plan",
+ *     resourceGroupName: "example-resources",
  * });
  * export const id = example.then(example => example.id);
  * ```
@@ -83,6 +83,10 @@ export interface GetServicePlanResult {
      */
     readonly perSiteScalingEnabled: boolean;
     /**
+     * Is premium plan autoscale enabled.
+     */
+    readonly premiumPlanAutoScaleEnabled: boolean;
+    /**
      * Whether this is a reserved Service Plan Type. `true` if `osType` is `Linux`, otherwise `false`.
      */
     readonly reserved: boolean;
@@ -114,8 +118,8 @@ export interface GetServicePlanResult {
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.appservice.getServicePlan({
- *     name: "existing",
- *     resourceGroupName: "existing",
+ *     name: "example-service-plan",
+ *     resourceGroupName: "example-resources",
  * });
  * export const id = example.then(example => example.id);
  * ```

@@ -16,9 +16,9 @@ import * as utilities from "../utilities";
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.netapp.getVolumeGroupSapHana({
- *     name: "existing application volume group name",
+ *     name: "example-volume-group",
  *     resourceGroupName: "resource group name where the account and volume group belong to",
- *     accountName: "existing account where the application volume group belong to",
+ *     accountName: "example-netapp-account",
  * });
  * export const id = example.then(example => example.id);
  * ```
@@ -28,7 +28,7 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.NetApp` - 2026-01-01
+ * * `Microsoft.NetApp` - 2026-05-01
  */
 export function getVolumeGroupSapHana(args: GetVolumeGroupSapHanaArgs, opts?: pulumi.InvokeOptions): Promise<GetVolumeGroupSapHanaResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -98,9 +98,9 @@ export interface GetVolumeGroupSapHanaResult {
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.netapp.getVolumeGroupSapHana({
- *     name: "existing application volume group name",
+ *     name: "example-volume-group",
  *     resourceGroupName: "resource group name where the account and volume group belong to",
- *     accountName: "existing account where the application volume group belong to",
+ *     accountName: "example-netapp-account",
  * });
  * export const id = example.then(example => example.id);
  * ```
@@ -110,7 +110,7 @@ export interface GetVolumeGroupSapHanaResult {
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.NetApp` - 2026-01-01
+ * * `Microsoft.NetApp` - 2026-05-01
  */
 export function getVolumeGroupSapHanaOutput(args: GetVolumeGroupSapHanaOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetVolumeGroupSapHanaResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

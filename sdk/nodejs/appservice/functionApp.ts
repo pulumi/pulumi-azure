@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * Manages a Function App.
  *
- * > **NOTE:** This resource has been deprecated and will be removed in version 6.0 of the provider. Please use `azure.appservice.LinuxFunctionApp` and `azure.appservice.WindowsFunctionApp` resources instead.
+ * > **NOTE:** This resource has been deprecated and will be removed in a future major version of the provider. Please use `azure.appservice.LinuxFunctionApp` and `azure.appservice.WindowsFunctionApp` resources instead.
  *
  * > **Note:** To connect an Azure Function App and a subnet within the same region `azure.appservice.VirtualNetworkSwiftConnection` can be used.
  * For an example, check the `azure.appservice.VirtualNetworkSwiftConnection` documentation.
@@ -142,6 +142,8 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import azure:appservice/functionApp:FunctionApp functionapp1 /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Web/sites/functionapp1
  * ```
+ *
+ * @deprecated azure.appservice.FunctionApp has been deprecated in favor of azure.appservice.LinuxFunctionApp and azure.appservice.WindowsFunctionApp and will be removed in a future major version of the provider.
  */
 export class FunctionApp extends pulumi.CustomResource {
     /**
@@ -154,6 +156,7 @@ export class FunctionApp extends pulumi.CustomResource {
      * @param opts Optional settings to control the behavior of the CustomResource.
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: FunctionAppState, opts?: pulumi.CustomResourceOptions): FunctionApp {
+        pulumi.log.warn("FunctionApp is deprecated: azure.appservice.FunctionApp has been deprecated in favor of azure.appservice.LinuxFunctionApp and azure.appservice.WindowsFunctionApp and will be removed in a future major version of the provider.")
         return new FunctionApp(name, <any>state, { ...opts, id: id });
     }
 
@@ -306,8 +309,11 @@ export class FunctionApp extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
+    /** @deprecated azure.appservice.FunctionApp has been deprecated in favor of azure.appservice.LinuxFunctionApp and azure.appservice.WindowsFunctionApp and will be removed in a future major version of the provider. */
     constructor(name: string, args: FunctionAppArgs, opts?: pulumi.CustomResourceOptions)
+    /** @deprecated azure.appservice.FunctionApp has been deprecated in favor of azure.appservice.LinuxFunctionApp and azure.appservice.WindowsFunctionApp and will be removed in a future major version of the provider. */
     constructor(name: string, argsOrState?: FunctionAppArgs | FunctionAppState, opts?: pulumi.CustomResourceOptions) {
+        pulumi.log.warn("FunctionApp is deprecated: azure.appservice.FunctionApp has been deprecated in favor of azure.appservice.LinuxFunctionApp and azure.appservice.WindowsFunctionApp and will be removed in a future major version of the provider.")
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {

@@ -26,8 +26,8 @@ namespace Pulumi.Azure.MSSql
         /// {
         ///     var example = Azure.MSSql.GetServer.Invoke(new()
         ///     {
-        ///         Name = "existingMsSqlServer",
-        ///         ResourceGroupName = "existingResGroup",
+        ///         Name = "example-mssql-server",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -42,7 +42,7 @@ namespace Pulumi.Azure.MSSql
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Sql` - 2023-08-01-preview
+        /// * `Microsoft.Sql` - 2025-01-01
         /// </summary>
         public static Task<GetServerResult> InvokeAsync(GetServerArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetServerResult>("azure:mssql/getServer:getServer", args ?? new GetServerArgs(), options.WithDefaults());
@@ -62,8 +62,8 @@ namespace Pulumi.Azure.MSSql
         /// {
         ///     var example = Azure.MSSql.GetServer.Invoke(new()
         ///     {
-        ///         Name = "existingMsSqlServer",
-        ///         ResourceGroupName = "existingResGroup",
+        ///         Name = "example-mssql-server",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -78,7 +78,7 @@ namespace Pulumi.Azure.MSSql
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Sql` - 2023-08-01-preview
+        /// * `Microsoft.Sql` - 2025-01-01
         /// </summary>
         public static Output<GetServerResult> Invoke(GetServerInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetServerResult>("azure:mssql/getServer:getServer", args ?? new GetServerInvokeArgs(), options.WithDefaults());
@@ -98,8 +98,8 @@ namespace Pulumi.Azure.MSSql
         /// {
         ///     var example = Azure.MSSql.GetServer.Invoke(new()
         ///     {
-        ///         Name = "existingMsSqlServer",
-        ///         ResourceGroupName = "existingResGroup",
+        ///         Name = "example-mssql-server",
+        ///         ResourceGroupName = "example-resources",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -114,7 +114,7 @@ namespace Pulumi.Azure.MSSql
         /// &lt;!-- This section is generated, changes will be overwritten --&gt;
         /// This data source uses the following Azure API Providers:
         /// 
-        /// * `Microsoft.Sql` - 2023-08-01-preview
+        /// * `Microsoft.Sql` - 2025-01-01
         /// </summary>
         public static Output<GetServerResult> Invoke(GetServerInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetServerResult>("azure:mssql/getServer:getServer", args ?? new GetServerInvokeArgs(), options.WithDefaults());

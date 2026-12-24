@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,7 +20,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/automation"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/automation"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -28,9 +28,9 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := automation.GetRunbook(ctx, &automation.GetRunbookArgs{
-//				Name:                  "existing-runbook",
-//				ResourceGroupName:     "existing",
-//				AutomationAccountName: "existing-automation",
+//				Name:                  "example-runbook",
+//				ResourceGroupName:     "example-resources",
+//				AutomationAccountName: "example-automation",
 //			}, nil)
 //			if err != nil {
 //				return err

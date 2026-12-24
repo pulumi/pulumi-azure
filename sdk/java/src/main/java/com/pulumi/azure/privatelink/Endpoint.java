@@ -294,8 +294,7 @@ import javax.annotation.Nullable;
  * 
  *         var exampleZoneVirtualNetworkLink = new ZoneVirtualNetworkLink("exampleZoneVirtualNetworkLink", ZoneVirtualNetworkLinkArgs.builder()
  *             .name("example-link")
- *             .resourceGroupName(example.name())
- *             .privateDnsZoneName(exampleZone.name())
+ *             .privateDnsZoneId(exampleZone.id())
  *             .virtualNetworkId(exampleVirtualNetwork.id())
  *             .build());
  * 
@@ -320,7 +319,7 @@ import javax.annotation.Nullable;
  * &lt;!-- This section is generated, changes will be overwritten --&gt;
  * This resource uses the following Azure API Providers:
  * 
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  * 
  * ## Import
  * 
@@ -388,6 +387,28 @@ public class Endpoint extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<List<EndpointIpConfiguration>>> ipConfigurations() {
         return Codegen.optional(this.ipConfigurations);
+    }
+    /**
+     * The IP version type for the Private Endpoint. Possible values are `IPv4`, `IPv6`, and `DualStack`. Defaults to `IPv4`.
+     * 
+     * &gt; **Note:** When `ipVersionType` is set to `IPv6` or `DualStack`, `privateEndpointVnetPolicies` must be set to `Basic` on the Virtual Network and all peered Virtual Networks. In addition, `privateEndpointNetworkPolicies` must be set to `RouteTableEnabled` on the Subnet. Refer to [document](https://learn.microsoft.com/azure/private-link/private-link-ipv6#prerequisites).
+     * 
+     * &gt; **Note:** Only changing `ipVersionType` from `IPv4` to `DualStack` updates the Private Endpoint in place. All other changes to `ipVersionType` force a new Private Endpoint to be created.
+     * 
+     */
+    @Export(name="ipVersionType", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> ipVersionType;
+
+    /**
+     * @return The IP version type for the Private Endpoint. Possible values are `IPv4`, `IPv6`, and `DualStack`. Defaults to `IPv4`.
+     * 
+     * &gt; **Note:** When `ipVersionType` is set to `IPv6` or `DualStack`, `privateEndpointVnetPolicies` must be set to `Basic` on the Virtual Network and all peered Virtual Networks. In addition, `privateEndpointNetworkPolicies` must be set to `RouteTableEnabled` on the Subnet. Refer to [document](https://learn.microsoft.com/azure/private-link/private-link-ipv6#prerequisites).
+     * 
+     * &gt; **Note:** Only changing `ipVersionType` from `IPv4` to `DualStack` updates the Private Endpoint in place. All other changes to `ipVersionType` force a new Private Endpoint to be created.
+     * 
+     */
+    public Output<Optional<String>> ipVersionType() {
+        return Codegen.optional(this.ipVersionType);
     }
     /**
      * The supported Azure location where the resource exists. Changing this forces a new resource to be created.

@@ -14,6 +14,8 @@ The Azure Classic provider for Pulumi can be used to provision many of the cloud
 
 Azure Classic must be configured with credentials to deploy and update resources in Azure; see [Installation & Configuration](./installation-configuration) for instructions.
 
+If you're upgrading from v6 to v7, please refer to the [v7 migration guide](./guides/v7-migration/).
+
 If you're upgrading from v5 to v6, please refer to the [v6 migration guide](./guides/v6-migration/).
 
 ## Example
@@ -48,7 +50,7 @@ my_group = azure.core.ResourceGroup("my-group", location="westus2")
 package main
 
 import (
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -139,4 +141,4 @@ resource "azure_core_resource_group" "my-group" {
 
 {{% /chooser %}}
 
-Visit the [Guides](./guides/) for the v6 migration guide.
+Visit the [Guides](./guides/) for the v6 and v7 migration guides.

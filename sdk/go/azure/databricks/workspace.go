@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/internal"
+	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,8 +21,8 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/core"
-//	"github.com/pulumi/pulumi-azure/sdk/v6/go/azure/databricks"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/core"
+//	"github.com/pulumi/pulumi-azure/sdk/v7/go/azure/databricks"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -65,7 +65,6 @@ import (
 // * Databricks Workspace with Root Databricks File System Customer Managed Keys
 // * Databricks Workspace with Root Databricks File System Customer Managed Keys in a Different Subscription
 // * Databricks Workspace with Customer Managed Keys for Managed Services
-// * Databricks Workspace with Customer Managed Keys for Managed Services with Key Vault and Key in a Different Subscription
 //
 // ## API Providers
 //
@@ -74,7 +73,7 @@ import (
 //
 // * `Microsoft.Databricks` - 2026-01-01
 //
-// * `Microsoft.Network` - 2025-01-01, 2023-09-01
+// * `Microsoft.Network` - 2025-07-01
 //
 // ## Import
 //
@@ -90,7 +89,7 @@ type Workspace struct {
 	//
 	// > **Note:** The `accessConnectorId` field is only required if `defaultStorageFirewallEnabled` is set to `true`.
 	AccessConnectorId pulumi.StringPtrOutput `pulumi:"accessConnectorId"`
-	// A `customParameters` block as documented below.
+	// A `customParameters` block as defined below.
 	CustomParameters WorkspaceCustomParametersOutput `pulumi:"customParameters"`
 	// Is the workspace enabled for customer managed key encryption? If `true` this enables the Managed Identity for the managed storage account. Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`.
 	CustomerManagedKeyEnabled pulumi.BoolPtrOutput `pulumi:"customerManagedKeyEnabled"`
@@ -98,7 +97,7 @@ type Workspace struct {
 	DefaultStorageFirewallEnabled pulumi.BoolPtrOutput `pulumi:"defaultStorageFirewallEnabled"`
 	// The ID of Managed Disk Encryption Set created by the Databricks Workspace.
 	DiskEncryptionSetId pulumi.StringOutput `pulumi:"diskEncryptionSetId"`
-	// An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
+	// An `enhancedSecurityCompliance` block as defined below. This feature is only valid if `sku` is set to `premium`.
 	EnhancedSecurityCompliance WorkspaceEnhancedSecurityCompliancePtrOutput `pulumi:"enhancedSecurityCompliance"`
 	// Is the Databricks File System root file system enabled with a secondary layer of encryption with platform managed keys? Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`. Changing this forces a new resource to be created.
 	InfrastructureEncryptionEnabled pulumi.BoolPtrOutput `pulumi:"infrastructureEncryptionEnabled"`
@@ -108,15 +107,13 @@ type Workspace struct {
 	Location pulumi.StringOutput `pulumi:"location"`
 	// Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
 	//
-	// > **Note:** The `managedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedDiskCmkKeyVaultId` field is not specified it is assumed that the `managedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-	//
-	// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+	// Deprecated: `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 	ManagedDiskCmkKeyVaultId pulumi.StringPtrOutput `pulumi:"managedDiskCmkKeyVaultId"`
 	// Customer managed encryption properties for the Databricks Workspace managed disks.
 	ManagedDiskCmkKeyVaultKeyId pulumi.StringPtrOutput `pulumi:"managedDiskCmkKeyVaultKeyId"`
 	// Whether customer managed keys for disk encryption will automatically be rotated to the latest version.
 	ManagedDiskCmkRotationToLatestVersionEnabled pulumi.BoolPtrOutput `pulumi:"managedDiskCmkRotationToLatestVersionEnabled"`
-	// A `managedDiskIdentity` block as documented below.
+	// A `managedDiskIdentity` block as defined below.
 	ManagedDiskIdentities WorkspaceManagedDiskIdentityArrayOutput `pulumi:"managedDiskIdentities"`
 	// The ID of the Managed Resource Group created by the Databricks Workspace.
 	ManagedResourceGroupId pulumi.StringOutput `pulumi:"managedResourceGroupId"`
@@ -126,9 +123,7 @@ type Workspace struct {
 	ManagedResourceGroupName pulumi.StringOutput `pulumi:"managedResourceGroupName"`
 	// Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
 	//
-	// > **Note:** The `managedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedServicesCmkKeyVaultId` field is not specified it is assumed that the `managedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-	//
-	// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+	// Deprecated: `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 	ManagedServicesCmkKeyVaultId pulumi.StringPtrOutput `pulumi:"managedServicesCmkKeyVaultId"`
 	// Customer managed encryption properties for the Databricks Workspace managed resources(e.g. Notebooks and Artifacts).
 	ManagedServicesCmkKeyVaultKeyId pulumi.StringPtrOutput `pulumi:"managedServicesCmkKeyVaultKeyId"`
@@ -144,13 +139,13 @@ type Workspace struct {
 	//
 	// > **Note:** Downgrading to a `trial sku` from a `standard` or `premium sku` will force a new resource to be created.
 	Sku pulumi.StringOutput `pulumi:"sku"`
-	// A `storageAccountIdentity` block as documented below.
+	// A `storageAccountIdentity` block as defined below.
 	StorageAccountIdentities WorkspaceStorageAccountIdentityArrayOutput `pulumi:"storageAccountIdentities"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The unique identifier of the databricks workspace in Databricks control plane.
 	WorkspaceId pulumi.StringOutput `pulumi:"workspaceId"`
-	// The workspace URL which is of the format 'adb-{workspaceId}.{random}.azuredatabricks.net'
+	// The workspace URL which is of the format `adb-{workspaceId}.{random}.azuredatabricks.net`
 	WorkspaceUrl pulumi.StringOutput `pulumi:"workspaceUrl"`
 }
 
@@ -194,7 +189,7 @@ type workspaceState struct {
 	//
 	// > **Note:** The `accessConnectorId` field is only required if `defaultStorageFirewallEnabled` is set to `true`.
 	AccessConnectorId *string `pulumi:"accessConnectorId"`
-	// A `customParameters` block as documented below.
+	// A `customParameters` block as defined below.
 	CustomParameters *WorkspaceCustomParameters `pulumi:"customParameters"`
 	// Is the workspace enabled for customer managed key encryption? If `true` this enables the Managed Identity for the managed storage account. Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`.
 	CustomerManagedKeyEnabled *bool `pulumi:"customerManagedKeyEnabled"`
@@ -202,7 +197,7 @@ type workspaceState struct {
 	DefaultStorageFirewallEnabled *bool `pulumi:"defaultStorageFirewallEnabled"`
 	// The ID of Managed Disk Encryption Set created by the Databricks Workspace.
 	DiskEncryptionSetId *string `pulumi:"diskEncryptionSetId"`
-	// An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
+	// An `enhancedSecurityCompliance` block as defined below. This feature is only valid if `sku` is set to `premium`.
 	EnhancedSecurityCompliance *WorkspaceEnhancedSecurityCompliance `pulumi:"enhancedSecurityCompliance"`
 	// Is the Databricks File System root file system enabled with a secondary layer of encryption with platform managed keys? Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`. Changing this forces a new resource to be created.
 	InfrastructureEncryptionEnabled *bool `pulumi:"infrastructureEncryptionEnabled"`
@@ -212,15 +207,13 @@ type workspaceState struct {
 	Location *string `pulumi:"location"`
 	// Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
 	//
-	// > **Note:** The `managedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedDiskCmkKeyVaultId` field is not specified it is assumed that the `managedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-	//
-	// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+	// Deprecated: `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 	ManagedDiskCmkKeyVaultId *string `pulumi:"managedDiskCmkKeyVaultId"`
 	// Customer managed encryption properties for the Databricks Workspace managed disks.
 	ManagedDiskCmkKeyVaultKeyId *string `pulumi:"managedDiskCmkKeyVaultKeyId"`
 	// Whether customer managed keys for disk encryption will automatically be rotated to the latest version.
 	ManagedDiskCmkRotationToLatestVersionEnabled *bool `pulumi:"managedDiskCmkRotationToLatestVersionEnabled"`
-	// A `managedDiskIdentity` block as documented below.
+	// A `managedDiskIdentity` block as defined below.
 	ManagedDiskIdentities []WorkspaceManagedDiskIdentity `pulumi:"managedDiskIdentities"`
 	// The ID of the Managed Resource Group created by the Databricks Workspace.
 	ManagedResourceGroupId *string `pulumi:"managedResourceGroupId"`
@@ -230,9 +223,7 @@ type workspaceState struct {
 	ManagedResourceGroupName *string `pulumi:"managedResourceGroupName"`
 	// Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
 	//
-	// > **Note:** The `managedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedServicesCmkKeyVaultId` field is not specified it is assumed that the `managedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-	//
-	// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+	// Deprecated: `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 	ManagedServicesCmkKeyVaultId *string `pulumi:"managedServicesCmkKeyVaultId"`
 	// Customer managed encryption properties for the Databricks Workspace managed resources(e.g. Notebooks and Artifacts).
 	ManagedServicesCmkKeyVaultKeyId *string `pulumi:"managedServicesCmkKeyVaultKeyId"`
@@ -248,13 +239,13 @@ type workspaceState struct {
 	//
 	// > **Note:** Downgrading to a `trial sku` from a `standard` or `premium sku` will force a new resource to be created.
 	Sku *string `pulumi:"sku"`
-	// A `storageAccountIdentity` block as documented below.
+	// A `storageAccountIdentity` block as defined below.
 	StorageAccountIdentities []WorkspaceStorageAccountIdentity `pulumi:"storageAccountIdentities"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// The unique identifier of the databricks workspace in Databricks control plane.
 	WorkspaceId *string `pulumi:"workspaceId"`
-	// The workspace URL which is of the format 'adb-{workspaceId}.{random}.azuredatabricks.net'
+	// The workspace URL which is of the format `adb-{workspaceId}.{random}.azuredatabricks.net`
 	WorkspaceUrl *string `pulumi:"workspaceUrl"`
 }
 
@@ -263,7 +254,7 @@ type WorkspaceState struct {
 	//
 	// > **Note:** The `accessConnectorId` field is only required if `defaultStorageFirewallEnabled` is set to `true`.
 	AccessConnectorId pulumi.StringPtrInput
-	// A `customParameters` block as documented below.
+	// A `customParameters` block as defined below.
 	CustomParameters WorkspaceCustomParametersPtrInput
 	// Is the workspace enabled for customer managed key encryption? If `true` this enables the Managed Identity for the managed storage account. Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`.
 	CustomerManagedKeyEnabled pulumi.BoolPtrInput
@@ -271,7 +262,7 @@ type WorkspaceState struct {
 	DefaultStorageFirewallEnabled pulumi.BoolPtrInput
 	// The ID of Managed Disk Encryption Set created by the Databricks Workspace.
 	DiskEncryptionSetId pulumi.StringPtrInput
-	// An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
+	// An `enhancedSecurityCompliance` block as defined below. This feature is only valid if `sku` is set to `premium`.
 	EnhancedSecurityCompliance WorkspaceEnhancedSecurityCompliancePtrInput
 	// Is the Databricks File System root file system enabled with a secondary layer of encryption with platform managed keys? Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`. Changing this forces a new resource to be created.
 	InfrastructureEncryptionEnabled pulumi.BoolPtrInput
@@ -281,15 +272,13 @@ type WorkspaceState struct {
 	Location pulumi.StringPtrInput
 	// Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
 	//
-	// > **Note:** The `managedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedDiskCmkKeyVaultId` field is not specified it is assumed that the `managedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-	//
-	// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+	// Deprecated: `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 	ManagedDiskCmkKeyVaultId pulumi.StringPtrInput
 	// Customer managed encryption properties for the Databricks Workspace managed disks.
 	ManagedDiskCmkKeyVaultKeyId pulumi.StringPtrInput
 	// Whether customer managed keys for disk encryption will automatically be rotated to the latest version.
 	ManagedDiskCmkRotationToLatestVersionEnabled pulumi.BoolPtrInput
-	// A `managedDiskIdentity` block as documented below.
+	// A `managedDiskIdentity` block as defined below.
 	ManagedDiskIdentities WorkspaceManagedDiskIdentityArrayInput
 	// The ID of the Managed Resource Group created by the Databricks Workspace.
 	ManagedResourceGroupId pulumi.StringPtrInput
@@ -299,9 +288,7 @@ type WorkspaceState struct {
 	ManagedResourceGroupName pulumi.StringPtrInput
 	// Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
 	//
-	// > **Note:** The `managedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedServicesCmkKeyVaultId` field is not specified it is assumed that the `managedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-	//
-	// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+	// Deprecated: `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 	ManagedServicesCmkKeyVaultId pulumi.StringPtrInput
 	// Customer managed encryption properties for the Databricks Workspace managed resources(e.g. Notebooks and Artifacts).
 	ManagedServicesCmkKeyVaultKeyId pulumi.StringPtrInput
@@ -317,13 +304,13 @@ type WorkspaceState struct {
 	//
 	// > **Note:** Downgrading to a `trial sku` from a `standard` or `premium sku` will force a new resource to be created.
 	Sku pulumi.StringPtrInput
-	// A `storageAccountIdentity` block as documented below.
+	// A `storageAccountIdentity` block as defined below.
 	StorageAccountIdentities WorkspaceStorageAccountIdentityArrayInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
 	// The unique identifier of the databricks workspace in Databricks control plane.
 	WorkspaceId pulumi.StringPtrInput
-	// The workspace URL which is of the format 'adb-{workspaceId}.{random}.azuredatabricks.net'
+	// The workspace URL which is of the format `adb-{workspaceId}.{random}.azuredatabricks.net`
 	WorkspaceUrl pulumi.StringPtrInput
 }
 
@@ -342,13 +329,13 @@ type workspaceArgs struct {
 	//
 	// > **Note:** The `accessConnectorId` field is only required if `defaultStorageFirewallEnabled` is set to `true`.
 	AccessConnectorId *string `pulumi:"accessConnectorId"`
-	// A `customParameters` block as documented below.
+	// A `customParameters` block as defined below.
 	CustomParameters *WorkspaceCustomParameters `pulumi:"customParameters"`
 	// Is the workspace enabled for customer managed key encryption? If `true` this enables the Managed Identity for the managed storage account. Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`.
 	CustomerManagedKeyEnabled *bool `pulumi:"customerManagedKeyEnabled"`
 	// Disallow public access to default storage account. Defaults to `false`.
 	DefaultStorageFirewallEnabled *bool `pulumi:"defaultStorageFirewallEnabled"`
-	// An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
+	// An `enhancedSecurityCompliance` block as defined below. This feature is only valid if `sku` is set to `premium`.
 	EnhancedSecurityCompliance *WorkspaceEnhancedSecurityCompliance `pulumi:"enhancedSecurityCompliance"`
 	// Is the Databricks File System root file system enabled with a secondary layer of encryption with platform managed keys? Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`. Changing this forces a new resource to be created.
 	InfrastructureEncryptionEnabled *bool `pulumi:"infrastructureEncryptionEnabled"`
@@ -358,9 +345,7 @@ type workspaceArgs struct {
 	Location *string `pulumi:"location"`
 	// Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
 	//
-	// > **Note:** The `managedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedDiskCmkKeyVaultId` field is not specified it is assumed that the `managedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-	//
-	// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+	// Deprecated: `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 	ManagedDiskCmkKeyVaultId *string `pulumi:"managedDiskCmkKeyVaultId"`
 	// Customer managed encryption properties for the Databricks Workspace managed disks.
 	ManagedDiskCmkKeyVaultKeyId *string `pulumi:"managedDiskCmkKeyVaultKeyId"`
@@ -372,9 +357,7 @@ type workspaceArgs struct {
 	ManagedResourceGroupName *string `pulumi:"managedResourceGroupName"`
 	// Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
 	//
-	// > **Note:** The `managedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedServicesCmkKeyVaultId` field is not specified it is assumed that the `managedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-	//
-	// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+	// Deprecated: `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 	ManagedServicesCmkKeyVaultId *string `pulumi:"managedServicesCmkKeyVaultId"`
 	// Customer managed encryption properties for the Databricks Workspace managed resources(e.g. Notebooks and Artifacts).
 	ManagedServicesCmkKeyVaultKeyId *string `pulumi:"managedServicesCmkKeyVaultKeyId"`
@@ -400,13 +383,13 @@ type WorkspaceArgs struct {
 	//
 	// > **Note:** The `accessConnectorId` field is only required if `defaultStorageFirewallEnabled` is set to `true`.
 	AccessConnectorId pulumi.StringPtrInput
-	// A `customParameters` block as documented below.
+	// A `customParameters` block as defined below.
 	CustomParameters WorkspaceCustomParametersPtrInput
 	// Is the workspace enabled for customer managed key encryption? If `true` this enables the Managed Identity for the managed storage account. Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`.
 	CustomerManagedKeyEnabled pulumi.BoolPtrInput
 	// Disallow public access to default storage account. Defaults to `false`.
 	DefaultStorageFirewallEnabled pulumi.BoolPtrInput
-	// An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
+	// An `enhancedSecurityCompliance` block as defined below. This feature is only valid if `sku` is set to `premium`.
 	EnhancedSecurityCompliance WorkspaceEnhancedSecurityCompliancePtrInput
 	// Is the Databricks File System root file system enabled with a secondary layer of encryption with platform managed keys? Possible values are `true` or `false`. Defaults to `false`. This field is only valid if the Databricks Workspace `sku` is set to `premium`. Changing this forces a new resource to be created.
 	InfrastructureEncryptionEnabled pulumi.BoolPtrInput
@@ -416,9 +399,7 @@ type WorkspaceArgs struct {
 	Location pulumi.StringPtrInput
 	// Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
 	//
-	// > **Note:** The `managedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedDiskCmkKeyVaultId` field is not specified it is assumed that the `managedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-	//
-	// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+	// Deprecated: `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 	ManagedDiskCmkKeyVaultId pulumi.StringPtrInput
 	// Customer managed encryption properties for the Databricks Workspace managed disks.
 	ManagedDiskCmkKeyVaultKeyId pulumi.StringPtrInput
@@ -430,9 +411,7 @@ type WorkspaceArgs struct {
 	ManagedResourceGroupName pulumi.StringPtrInput
 	// Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
 	//
-	// > **Note:** The `managedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedServicesCmkKeyVaultId` field is not specified it is assumed that the `managedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-	//
-	// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+	// Deprecated: `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 	ManagedServicesCmkKeyVaultId pulumi.StringPtrInput
 	// Customer managed encryption properties for the Databricks Workspace managed resources(e.g. Notebooks and Artifacts).
 	ManagedServicesCmkKeyVaultKeyId pulumi.StringPtrInput
@@ -546,7 +525,7 @@ func (o WorkspaceOutput) AccessConnectorId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringPtrOutput { return v.AccessConnectorId }).(pulumi.StringPtrOutput)
 }
 
-// A `customParameters` block as documented below.
+// A `customParameters` block as defined below.
 func (o WorkspaceOutput) CustomParameters() WorkspaceCustomParametersOutput {
 	return o.ApplyT(func(v *Workspace) WorkspaceCustomParametersOutput { return v.CustomParameters }).(WorkspaceCustomParametersOutput)
 }
@@ -566,7 +545,7 @@ func (o WorkspaceOutput) DiskEncryptionSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringOutput { return v.DiskEncryptionSetId }).(pulumi.StringOutput)
 }
 
-// An `enhancedSecurityCompliance` block as documented below. This feature is only valid if `sku` is set to `premium`.
+// An `enhancedSecurityCompliance` block as defined below. This feature is only valid if `sku` is set to `premium`.
 func (o WorkspaceOutput) EnhancedSecurityCompliance() WorkspaceEnhancedSecurityCompliancePtrOutput {
 	return o.ApplyT(func(v *Workspace) WorkspaceEnhancedSecurityCompliancePtrOutput { return v.EnhancedSecurityCompliance }).(WorkspaceEnhancedSecurityCompliancePtrOutput)
 }
@@ -588,9 +567,7 @@ func (o WorkspaceOutput) Location() pulumi.StringOutput {
 
 // Resource ID of the Key Vault which contains the `managedDiskCmkKeyVaultKeyId` key.
 //
-// > **Note:** The `managedDiskCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedDiskCmkKeyVaultId` field is not specified it is assumed that the `managedDiskCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-//
-// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+// Deprecated: `managedDiskCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 func (o WorkspaceOutput) ManagedDiskCmkKeyVaultId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringPtrOutput { return v.ManagedDiskCmkKeyVaultId }).(pulumi.StringPtrOutput)
 }
@@ -605,7 +582,7 @@ func (o WorkspaceOutput) ManagedDiskCmkRotationToLatestVersionEnabled() pulumi.B
 	return o.ApplyT(func(v *Workspace) pulumi.BoolPtrOutput { return v.ManagedDiskCmkRotationToLatestVersionEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// A `managedDiskIdentity` block as documented below.
+// A `managedDiskIdentity` block as defined below.
 func (o WorkspaceOutput) ManagedDiskIdentities() WorkspaceManagedDiskIdentityArrayOutput {
 	return o.ApplyT(func(v *Workspace) WorkspaceManagedDiskIdentityArrayOutput { return v.ManagedDiskIdentities }).(WorkspaceManagedDiskIdentityArrayOutput)
 }
@@ -624,9 +601,7 @@ func (o WorkspaceOutput) ManagedResourceGroupName() pulumi.StringOutput {
 
 // Resource ID of the Key Vault which contains the `managedServicesCmkKeyVaultKeyId` key.
 //
-// > **Note:** The `managedServicesCmkKeyVaultId` field is only required if the Key Vault exists in a different subscription than the Databricks Workspace. If the `managedServicesCmkKeyVaultId` field is not specified it is assumed that the `managedServicesCmkKeyVaultKeyId` is hosted in the same subscriptioin as the Databricks Workspace.
-//
-// > **Note:** If you are using multiple service principals to execute Terraform across subscriptions you will need to add an additional `keyvault.AccessPolicy` resource granting the service principal access to the key vault in that subscription.
+// Deprecated: `managedServicesCmkKeyVaultId` has been deprecated and will be removed in v6.0 of the AzureRM provider. This property is no longer required for cross-subscription scenarios.
 func (o WorkspaceOutput) ManagedServicesCmkKeyVaultId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringPtrOutput { return v.ManagedServicesCmkKeyVaultId }).(pulumi.StringPtrOutput)
 }
@@ -663,7 +638,7 @@ func (o WorkspaceOutput) Sku() pulumi.StringOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringOutput { return v.Sku }).(pulumi.StringOutput)
 }
 
-// A `storageAccountIdentity` block as documented below.
+// A `storageAccountIdentity` block as defined below.
 func (o WorkspaceOutput) StorageAccountIdentities() WorkspaceStorageAccountIdentityArrayOutput {
 	return o.ApplyT(func(v *Workspace) WorkspaceStorageAccountIdentityArrayOutput { return v.StorageAccountIdentities }).(WorkspaceStorageAccountIdentityArrayOutput)
 }
@@ -678,7 +653,7 @@ func (o WorkspaceOutput) WorkspaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringOutput { return v.WorkspaceId }).(pulumi.StringOutput)
 }
 
-// The workspace URL which is of the format 'adb-{workspaceId}.{random}.azuredatabricks.net'
+// The workspace URL which is of the format `adb-{workspaceId}.{random}.azuredatabricks.net`
 func (o WorkspaceOutput) WorkspaceUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringOutput { return v.WorkspaceUrl }).(pulumi.StringOutput)
 }

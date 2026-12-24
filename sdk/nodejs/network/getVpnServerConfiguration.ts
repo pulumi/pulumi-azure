@@ -16,8 +16,8 @@ import * as utilities from "../utilities";
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.network.getVpnServerConfiguration({
- *     name: "existing-local-vpn-server-configuration",
- *     resourceGroupName: "existing-resource-group",
+ *     name: "example-vpn-server-configuration",
+ *     resourceGroupName: "example-resources",
  * });
  * export const azurermVpnServerConfiguration = example.then(example => example.id);
  * ```
@@ -27,7 +27,7 @@ import * as utilities from "../utilities";
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  */
 export function getVpnServerConfiguration(args: GetVpnServerConfigurationArgs, opts?: pulumi.InvokeOptions): Promise<GetVpnServerConfigurationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -111,8 +111,8 @@ export interface GetVpnServerConfigurationResult {
  * import * as azure from "@pulumi/azure";
  *
  * const example = azure.network.getVpnServerConfiguration({
- *     name: "existing-local-vpn-server-configuration",
- *     resourceGroupName: "existing-resource-group",
+ *     name: "example-vpn-server-configuration",
+ *     resourceGroupName: "example-resources",
  * });
  * export const azurermVpnServerConfiguration = example.then(example => example.id);
  * ```
@@ -122,7 +122,7 @@ export interface GetVpnServerConfigurationResult {
  * <!-- This section is generated, changes will be overwritten -->
  * This data source uses the following Azure API Providers:
  *
- * * `Microsoft.Network` - 2025-01-01
+ * * `Microsoft.Network` - 2025-07-01
  */
 export function getVpnServerConfigurationOutput(args: GetVpnServerConfigurationOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetVpnServerConfigurationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

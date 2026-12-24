@@ -25,13 +25,13 @@ namespace Pulumi.Azure
         public Output<string?> AdoPipelineServiceConnectionId { get; private set; } = null!;
 
         /// <summary>
-        /// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+        /// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
         /// </summary>
         [Output("clientCertificate")]
         public Output<string?> ClientCertificate { get; private set; } = null!;
 
         /// <summary>
-        /// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+        /// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
         /// </summary>
         [Output("clientCertificatePassword")]
         public Output<string?> ClientCertificatePassword { get; private set; } = null!;
@@ -209,7 +209,7 @@ namespace Pulumi.Azure
         private Input<string>? _clientCertificate;
 
         /// <summary>
-        /// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate
+        /// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a Service Principal using a Client Certificate.
         /// </summary>
         public Input<string>? ClientCertificate
         {
@@ -225,7 +225,7 @@ namespace Pulumi.Azure
         private Input<string>? _clientCertificatePassword;
 
         /// <summary>
-        /// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate
+        /// The password associated with the Client Certificate. For use when authenticating as a Service Principal using a Client Certificate.
         /// </summary>
         public Input<string>? ClientCertificatePassword
         {
@@ -328,10 +328,6 @@ namespace Pulumi.Azure
         /// </summary>
         [Input("disableTerraformPartnerId", json: true)]
         public Input<bool>? DisableTerraformPartnerId { get; set; }
-
-        [Input("enhancedValidation", json: true)]
-        [Obsolete(@"This block has been deprecated and will be removed in version 5.0 of the AzureRM provider. Please use the `EnhancedValidation` block inside the `Features` block instead.")]
-        public Input<Inputs.ProviderEnhancedValidationArgs>? EnhancedValidation { get; set; }
 
         /// <summary>
         /// The Cloud Environment which should be used. Possible values are public, usgovernment, and china. Defaults to public. Not used and should not be specified when `MetadataHost` is specified.
@@ -439,13 +435,6 @@ namespace Pulumi.Azure
         }
 
         /// <summary>
-        /// Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they're not already registered?
-        /// </summary>
-        [Input("skipProviderRegistration", json: true)]
-        [Obsolete(@"This property is deprecated and will be removed in v5.0 of the AzureRM provider. Please use the `ResourceProviderRegistrations` property instead.")]
-        public Input<bool>? SkipProviderRegistration { get; set; }
-
-        /// <summary>
         /// Should the AzureRM Provider use Azure AD Authentication when accessing the Storage Data Plane APIs?
         /// </summary>
         [Input("storageUseAzuread", json: true)]
@@ -502,7 +491,7 @@ namespace Pulumi.Azure
         public Input<bool>? UseMsi { get; set; }
 
         /// <summary>
-        /// Allow OpenID Connect to be used for authentication
+        /// Allow OpenID Connect to be used for authentication.
         /// </summary>
         [Input("useOidc", json: true)]
         public Input<bool>? UseOidc { get; set; }
@@ -511,9 +500,6 @@ namespace Pulumi.Azure
         {
             Environment = Utilities.GetEnv("AZURE_ENVIRONMENT", "ARM_ENVIRONMENT") ?? "public";
             MetadataHost = Utilities.GetEnv("ARM_METADATA_HOSTNAME");
-#pragma warning disable CS0618
-            SkipProviderRegistration = Utilities.GetEnvBoolean("ARM_SKIP_PROVIDER_REGISTRATION") ?? false;
-#pragma warning restore CS0618
             StorageUseAzuread = Utilities.GetEnvBoolean("ARM_STORAGE_USE_AZUREAD") ?? false;
             SubscriptionId = Utilities.GetEnv("ARM_SUBSCRIPTION_ID") ?? "";
         }

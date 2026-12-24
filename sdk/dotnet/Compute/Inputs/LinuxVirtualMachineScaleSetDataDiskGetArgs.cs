@@ -72,14 +72,6 @@ namespace Pulumi.Azure.Compute.Inputs
         [Input("storageAccountType", required: true)]
         public Input<string> StorageAccountType { get; set; } = null!;
 
-        [Input("ultraSsdDiskIopsReadWrite")]
-        [Obsolete(@"`data_disk.ultra_ssd_disk_iops_read_write` has been deprecated in favour of `data_disk.disk_iops_read_write` and will be removed in v5.0 of the Provider")]
-        public Input<int>? UltraSsdDiskIopsReadWrite { get; set; }
-
-        [Input("ultraSsdDiskMbpsReadWrite")]
-        [Obsolete(@"`data_disk.ultra_ssd_disk_mbps_read_write` has been deprecated in favour of `data_disk.disk_mbps_read_write` and will be removed in v5.0 of the Provider")]
-        public Input<int>? UltraSsdDiskMbpsReadWrite { get; set; }
-
         /// <summary>
         /// Should Write Accelerator be enabled for this Data Disk? Defaults to `False`.
         /// 
