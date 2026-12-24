@@ -382,7 +382,7 @@ def get_volume_output(account_name: pulumi.Input[Optional[_builtins.str]] = None
                       name: pulumi.Input[Optional[_builtins.str]] = None,
                       pool_name: pulumi.Input[Optional[_builtins.str]] = None,
                       resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                      security_style: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      security_style: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeResult]:
     """
     Uses this data source to access information about an existing NetApp Volume.

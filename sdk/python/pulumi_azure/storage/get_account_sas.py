@@ -251,12 +251,12 @@ def get_account_sas(connection_string: Optional[_builtins.str] = None,
         start=pulumi.get(__ret__, 'start'))
 def get_account_sas_output(connection_string: pulumi.Input[Optional[_builtins.str]] = None,
                            expiry: pulumi.Input[Optional[_builtins.str]] = None,
-                           https_only: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                           ip_addresses: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           permissions: pulumi.Input[Optional[Optional[Union['GetAccountSASPermissionsArgs', 'GetAccountSASPermissionsArgsDict', 'outputs.GetAccountSASPermissionsResult']]]] = None,
+                           https_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                           ip_addresses: pulumi.Input[Optional[_builtins.str]] = None,
+                           permissions: pulumi.Input[Optional[Union['GetAccountSASPermissionsArgs', 'GetAccountSASPermissionsArgsDict', 'outputs.GetAccountSASPermissionsResult']]] = None,
                            resource_types: pulumi.Input[Optional[Union['GetAccountSASResourceTypesArgs', 'GetAccountSASResourceTypesArgsDict', 'outputs.GetAccountSASResourceTypesResult']]] = None,
                            services: pulumi.Input[Optional[Union['GetAccountSASServicesArgs', 'GetAccountSASServicesArgsDict', 'outputs.GetAccountSASServicesResult']]] = None,
-                           signed_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           signed_version: pulumi.Input[Optional[_builtins.str]] = None,
                            start: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountSASResult]:
     """

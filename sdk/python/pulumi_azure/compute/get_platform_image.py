@@ -150,7 +150,7 @@ def get_platform_image_output(location: pulumi.Input[Optional[_builtins.str]] = 
                               offer: pulumi.Input[Optional[_builtins.str]] = None,
                               publisher: pulumi.Input[Optional[_builtins.str]] = None,
                               sku: pulumi.Input[Optional[_builtins.str]] = None,
-                              version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              version: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPlatformImageResult]:
     """
     Use this data source to access information about a Platform Image.

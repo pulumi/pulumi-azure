@@ -229,7 +229,7 @@ def get_workspace(name: Optional[_builtins.str] = None,
         workspace_url=pulumi.get(__ret__, 'workspace_url'))
 def get_workspace_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                          resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                         tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                         tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceResult]:
     """
     Use this data source to access information about an existing Databricks workspace.

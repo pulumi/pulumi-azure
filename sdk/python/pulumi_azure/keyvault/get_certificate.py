@@ -280,7 +280,7 @@ def get_certificate(key_vault_id: Optional[_builtins.str] = None,
         versionless_secret_id=pulumi.get(__ret__, 'versionless_secret_id'))
 def get_certificate_output(key_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
                            name: pulumi.Input[Optional[_builtins.str]] = None,
-                           version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           version: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCertificateResult]:
     """
     Use this data source to access information about an existing Key Vault Certificate.
